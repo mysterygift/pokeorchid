@@ -680,3 +680,4 @@ gSpecials::
 	def_special Tarot_FieldDeal, waitstate=1
 	def_special Tarot_FieldTurnOthers
 	def_special Tarot_FieldEndDeal
+	def_special ShowPermitCertification, waitstate=1

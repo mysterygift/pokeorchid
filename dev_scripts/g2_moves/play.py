@@ -48,6 +48,24 @@ class Game(ES.Game):
         self.e.write(self.sb1() + VARS + 2 * 0x21, struct.pack('<H', 999))                  # VAR_REPEL_STEP_COUNT: no wild battles
         return self.pos()
 
+    def warp_at(self, folder, at):
+        """the debug warp, landing on the square `at` (sWarpDestination, warp id -1)"""
+        g, n = WHERE[folder]; e = self.e
+        e.press('R', 'START', after=60); e.press('A', after=30); e.press('DOWN'); e.press('A', after=30)
+        for _ in range(g): e.press('UP', after=4)
+        e.press('A', after=20)
+        for _ in range(n): e.press('UP', after=4)
+        e.press('A', after=20); e.press('A', after=2)
+        e.write(e.sym('sWarpDestination'), struct.pack('<bbbxhh', g, n, -1, at[0], at[1]))
+        e.frames(240); self.idle()
+        self.e.write(self.sb1() + VARS + 2 * 0x21, struct.pack('<H', 999))
+
+    def cb2(self):
+        return self.e.r32(self.e.sym('gMain') + 4) & ~1
+
+    def on(self, fn):
+        return self.cb2() == self.e.sym(fn) & ~1
+
     def club_party(self):
         e = self.e; e.press('R', 'START', after=60); e.press('DOWN', after=6); e.press('DOWN', after=6); e.press('A', after=30)
         for _ in range(10): e.press('DOWN', after=6)
@@ -259,7 +277,114 @@ def t_seng(g):
     log(g.has(ITEM_LUCKY_EGG) and not g.has(ITEM_HM01), f'Seng: a Lucky Egg, no HM01: {t[:200]!r}')
 
 
-TESTS = dict(aide=t_aide, hassan=t_hassan, batok=t_batok, drake=t_drake, angler=t_angler, seng=t_seng, casino=t_casino, licences=t_licences)   # licences last: it ends under water
+def t_sea(g):
+    """Routes 312 to 314 run by sea from Wavebreak Town round to the Inka Seawall: no walking in at either end, Surf in at both"""
+    g.party_moves(0, [MOVE_SURF]); surfing = lambda: bool(g.e.r8('gPlayerAvatar') & 8)
+    for town, edge, face, sea in (('WavebreakTown', (11, 33), 'DOWN', 'Route312'), ('InkaSeawall', (8, 14), 'LEFT', 'Route314')):
+        if town == 'WavebreakTown': g.warpto(town, 0)
+        else:
+            for t in range(10, 18): g.setflag(0x500 + t)                                   # the Seawall's Trainers, beaten
+            g.warpto('InkaCity', 2); g.go('InkaCity', (0, 18)); g.step('LEFT'); g.idle()
+        log(g.at(town) and g.go(town, edge), f'{town}: on the last square of land {g.pos()}')
+        g.setflag(F['BADGE05'], False); g.step(face); g.step(face); g.idle(); g.press('A', after=60); g.idle(key='B')
+        log(g.at(town) and g.pos()[:2] == edge and not surfing(), f'{town}: no way on foot or without Mo\'s Badge, still at {g.pos()}')
+        g.setflag(F['BADGE05']); g.face(face); g.press('A', after=60); t = g.text(); g.press('A', after=200); g.idle(key='A')
+        shot(g, 'sea_' + town)
+        log(surfing(), f'{town}: Surf with Mo\'s Badge ({t[-60:]!r})')
+        for _ in range(12):
+            if g.at(sea): break
+            g.step1(face)
+        g.idle(); log(g.at(sea) and surfing(), f'{town}: surfed out onto {sea} {g.pos()}'); shot(g, 'sea_' + sea)
+    g.setflag(F['BADGE05'], False)
+
+
+def t_stamp(g, skip=False):
+    """Hana's badge script opens the Permit on its stamp page and stamps Cut; frames into shots/stamp_*.png. With
+    skip, A is pressed as the stamper falls and the page must close at once, stamped. Puts the Badges and Hana's flag
+    back as they were, so the tests after it see the same game"""
+    keep = [F['BADGE05'] - 4 + b for b in range(8)] + [0x500 + 265]                             # Badges 1-8, Hana beaten
+    was = [g.flag(f) for f in keep]
+    try:
+        _stamp(g, skip)
+    finally:
+        for f, v in zip(keep, was): g.setflag(f, bool(v))
+
+
+def _stamp(g, skip):
+    for b in range(1, 8): g.setflag(F['BADGE05'] - 4 + b)                                      # Badges 2-8, so Lv 100s obey
+    g.setflag(F['BADGE05'] - 4, False); g.setflag(0x500 + 265, False)
+    g.warp_at('TimahCity_Gym', (7, 4)); g.face('UP'); g.press('A', after=60)
+    for _ in range(60):                                                                         # through her lines
+        if g.on('BattleMainCB2'): break
+        g.press('A', after=30)
+    log(g.on('BattleMainCB2'), 'Hana: battle started')
+    for _ in range(600):                                                                        # win it
+        if not (g.on('BattleMainCB2') or g.on('CB2_UpdatePartyMenu')): break
+        if g.on('CB2_UpdatePartyMenu'):
+            g.e.press('B', after=20)
+            if g.on('CB2_UpdatePartyMenu'): g.e.press('DOWN', after=10); g.e.press('A', after=20); g.e.press('A', after=20)
+        else:
+            g.e.press('A', after=20)
+    log(not g.on('BattleMainCB2'), f'Hana beaten (cb2 {g.cb2():#x})')
+    card = False
+    for _ in range(40):                                                                         # the badge line, then the card
+        for _ in range(40):
+            if g.on('CB2_TrainerCard'): card = True; break
+            g.e.frames(2)
+        if card: break
+        g.e.press('A', after=2)
+    log(card, 'the Permit opened by itself after the badge line')
+    n = 0
+    for i in range(160):
+        if not g.on('CB2_TrainerCard'): break
+        if skip and i == 34:
+            g.e.press('A', hold=2, after=0)
+        else:
+            if i % 2 == 0 and not skip: g.e.shot(OUT + 'stamp_%03d.png' % n); n += 1
+            g.e.frames(1)
+        if skip: n = i
+    if skip:
+        log(n < 70, f'A as the stamper fell skipped to the end: the page closed {n} frames in, not 102')
+    else:
+        log(4 < n < 75, f'the certification ran {n * 2} frames, under two seconds, and closed by itself')
+    for _ in range(120):
+        if g.on('CB2_Overworld'): break
+        g.e.frames(2)
+    g.e.frames(60); g.idle(); shot(g, 'stamp_after')
+    log(g.on('CB2_Overworld') and not g.busy() and g.flag(F['BADGE05'] - 4), f'back in the Gym with the Orchid Badge, script finished (cb2 {g.cb2():#x})')
+
+
+def t_permit(g):
+    """the Permit from the start menu: front, A to the back, A to the stamp page, B back, A on the page closes it"""
+    e = g.e; e.press('START', after=40)
+    acts = list(e.read(e.sym('sCurrentStartMenuActions'), e.r8('sNumStartMenuActions')))
+    cur = e.r8('sStartMenuCursorPos')
+    for _ in range((acts.index(4) - cur) % len(acts)): e.press('DOWN', after=8)
+    e.press('A', after=10)
+    for _ in range(90):
+        if g.on('CB2_TrainerCard'): break
+        e.frames(2)
+    e.frames(60); shot(g, 'permit_front')
+    e.press('A', after=70); shot(g, 'permit_back')
+    e.press('A', after=70); shot(g, 'permit_stamps')
+    from PIL import Image, ImageChops
+    im = {k: Image.open(OUT + 'permit_%s.png' % k).convert('RGB') for k in ('front', 'back', 'stamps')}
+    log(g.on('CB2_TrainerCard') and ImageChops.difference(im['back'], im['stamps']).getbbox() is not None
+        and ImageChops.difference(im['front'], im['stamps']).getbbox() is not None, 'Permit: A on the back turned to a third face')
+    e.press('B', after=70); shot(g, 'permit_back_again')
+    card = (10 * 2, 10 * 2, 230 * 2, 150 * 2)                                                   # the grid behind it scrolls
+    log(ImageChops.difference(im['back'].crop(card), Image.open(OUT + 'permit_back_again.png').convert('RGB').crop(card)).getbbox() is None,
+        'Permit: B on the stamp page went back to the back')
+    e.press('A', after=70); e.press('A', after=60)
+    for _ in range(90):
+        if not g.on('CB2_TrainerCard'): break
+        e.frames(2)
+    log(not g.on('CB2_TrainerCard'), 'Permit: A on the stamp page closed it')
+    for _ in range(4): e.press('B', after=30)
+    g.idle()
+
+
+TESTS = dict(aide=t_aide, hassan=t_hassan, batok=t_batok, drake=t_drake, angler=t_angler, seng=t_seng, casino=t_casino, sea=t_sea, stamp=t_stamp, stampskip=lambda g: t_stamp(g, True), permit=t_permit, licences=t_licences)   # licences last: it ends under water
 
 if __name__ == '__main__':
     g = Game(sys.argv[1], int(os.environ.get('G2_PORT', 2345)))

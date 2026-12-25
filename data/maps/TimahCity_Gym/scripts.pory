@@ -24,6 +24,8 @@ script TimahCity_Gym_EventScript_Defeated {
         setvar(VAR_ORCHID_RESEARCH, 1)   // Professor Palm calls once you step outside (TimahCity_OnFrame)
     }
     msgbox(format("{PLAYER} received the Orchid Badge!"))
+    setvar(VAR_0x8004, 0)
+    call(Common_EventScript_StampPermit)          // the Permit's stamp page (G2)
     release
 }
 

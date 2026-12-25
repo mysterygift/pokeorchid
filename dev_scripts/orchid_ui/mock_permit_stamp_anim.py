@@ -82,29 +82,10 @@ def shadow(img, sx, sy, alpha, grow=0):
     img.alpha_composite(sh, (sx - grow, sy))
 
 
-# ---- the V2 stamper, drawn in 3/4: rubber, block (top face seen), turned handle and knob ----------------------
-WOOD = [(74, 49, 24), (148, 98, 49), (197, 139, 74), (222, 180, 115)]     # outline, shade, face, light (vanilla browns)
-SLATE = [(40, 40, 64), (66, 74, 90), (98, 106, 123)]
+from stamp_tool import stamper as _stamper
+SHADED = os.environ.get("STAMPER", "shaded") == "shaded"
 def stamper(squash=0):
-    """the block's footprint is the stamp's (52 x 38), extruded: top face 28 deep, front 8, rubber 4"""
-    w, h = SW + 4, 92; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    rb = h - 1; rt = rb - 3                                                                       # rubber at the foot
-    d.rectangle([1, rt, w - 2, rb], fill=SLATE[1], outline=SLATE[0]); d.line([2, rt + 1, w - 3, rt + 1], fill=SLATE[2])
-    bt = rt - 8 + squash                                                                          # block front
-    d.rectangle([0, bt, w - 1, rt], fill=WOOD[2], outline=WOOD[0])
-    d.line([1, rt - 1, w - 2, rt - 1], fill=WOOD[1]); d.line([w - 2, bt + 1, w - 2, rt - 1], fill=WOOD[1])
-    tt = bt - 28 + squash                                                                         # block top, seen from above
-    d.polygon([(3, tt), (w - 4, tt), (w - 1, bt), (0, bt)], fill=WOOD[3], outline=WOOD[0])
-    d.line([4, tt + 1, w - 5, tt + 1], fill=(240, 212, 156))                                      # the far edge catches light
-    d.line([w - 3, tt + 2, w - 2, bt - 1], fill=WOOD[2])
-    cx = w // 2; cy = (tt + bt) // 2 + 2
-    d.ellipse([cx - 10, cy - 4, cx + 10, cy + 4], fill=WOOD[2], outline=WOOD[0])                  # collar, sat on the top
-    nt = cy - 22 + squash
-    d.rectangle([cx - 5, nt, cx + 5, cy], fill=WOOD[2], outline=WOOD[0])                          # neck
-    d.line([cx + 3, nt + 1, cx + 3, cy - 1], fill=WOOD[1]); d.line([cx - 3, nt + 1, cx - 3, cy - 1], fill=WOOD[3])
-    d.ellipse([cx - 10, nt - 11, cx + 10, nt + 2], fill=WOOD[2], outline=WOOD[0])                 # knob
-    d.arc([cx - 8, nt - 9, cx + 8, nt], 200, 320, fill=WOOD[3]); d.arc([cx - 8, nt - 9, cx + 8, nt], 20, 140, fill=WOOD[1])
-    return im.crop((0, max(0, nt - 12), w, h))
+    return _stamper(squash, SHADED)
 
 
 def ease_in(t): return t * t
@@ -158,6 +139,10 @@ for ver in ("V1", "V2"):
         S.paste(frames[f].resize((W, H), Image.NEAREST), (x, y)); d.text((x, y + H + 6), f"frame {f} ({f / 60:.2f} s): {cap}", fill=(40, 40, 40))
     S.save(os.path.join(OUT, f"stamp_anim_{ver}_strip.png"))
 # the new art alone, big, for the owner to judge
-st = stamper(0); Z = Image.new("RGBA", (st.width * 6 + 40, st.height * 6 + 40), (250, 250, 246, 255))
-Z.alpha_composite(st.resize((st.width * 6, st.height * 6), Image.NEAREST), (20, 20)); Z.convert("RGB").save(os.path.join(OUT, "stamp_anim_V2_stamper.png"))
+pair = [_stamper(0, False), _stamper(0, True)]; st = pair[0]
+Z = Image.new("RGBA", (st.width * 12 + 80, st.height * 6 + 60), (250, 250, 246, 255)); dz = ImageDraw.Draw(Z)
+for i, s in enumerate(pair):
+    Z.alpha_composite(s.resize((s.width * 6, s.height * 6), Image.NEAREST), (20 + i * (st.width * 6 + 40), 40))
+    dz.text((20 + i * (st.width * 6 + 40), 14), ("V2 as picked", "V2 after the shading pass")[i], fill=(30, 30, 30))
+Z.convert("RGB").save(os.path.join(OUT, "stamp_anim_V2_stamper.png"))
 print("ok")

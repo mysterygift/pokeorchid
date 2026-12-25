@@ -106,6 +106,20 @@ struct TrainerCardData
     u8 orchidNumRows;
     u8 orchidRows[OCARD_BACK_MAX_ROWS];
     u8 orchidRowValue[OCARD_BACK_MAX_ROWS][24];
+    // the stamp page (G2): a third face after the back, and the stamp a Leader presses on when they certify you
+    u8 face;                // FACE_*
+    u8 flipTo;              // the face the card is turning to
+    u8 certify;             // 1 + the stamp being certified (ShowPermitCertification), 0 when the player opened the Permit
+    u8 certifyFrame;
+    u8 stamperSpriteId;
+    u8 inkSpriteId;
+    u16 stampsTilemap[600];
+};
+
+enum {
+    FACE_FRONT,
+    FACE_BACK,
+    FACE_STAMPS,
 };
 
 // EWRAM
@@ -198,6 +212,11 @@ static void OrchidCard_SetSockets(u32 earned);
 static void OrchidCard_PrintCaption(bool32 clear);
 static void OrchidCard_UpdateCaption(void);
 static void OrchidCard_StartSlide(s32 dir);
+static bool32 OrchidCard_HasStamps(void);
+static bool8 OrchidCard_PrintStamps(void);
+static void OrchidCard_DrawStamps(void);
+static void OrchidCard_FlipTo(u32 face);
+static bool32 OrchidCard_StepCertify(void);
 static bool32 OrchidCard_StepSlide(void);
 static void FillCardTilemapBuffer(u16 *ptr);
 
@@ -546,6 +565,9 @@ static void CloseTrainerCard(u8 taskId)
 #define STATE_WAIT_LINK_PARTNER   15
 #define STATE_CLOSE_CARD_LINK     16
 #define STATE_SLIDE_BADGES        17
+#define STATE_WAIT_FLIP_TO_STAMPS 18
+#define STATE_HANDLE_INPUT_STAMPS 19
+#define STATE_CERTIFY             20
 
 static void Task_TrainerCard(u8 taskId)
 {
@@ -560,7 +582,7 @@ static void Task_TrainerCard(u8 taskId)
         }
         break;
     case 1:
-        if (PrintAllOnCardFront())
+        if (sData->certify ? OrchidCard_PrintStamps() : PrintAllOnCardFront())
             sData->mainState++;
         break;
     case 2:
@@ -569,7 +591,8 @@ static void Task_TrainerCard(u8 taskId)
         break;
     case 3:
         FillWindowPixelBuffer(WIN_TRAINER_PIC, PIXEL_FILL(0));
-        CreateTrainerCardTrainerPic();
+        if (!sData->certify)
+            CreateTrainerCardTrainerPic();
         DrawTrainerCardWindow(WIN_TRAINER_PIC);
         sData->mainState++;
         break;
@@ -578,13 +601,21 @@ static void Task_TrainerCard(u8 taskId)
         sData->mainState++;
         break;
     case 5:
-        DrawCardFrontOrBack(sData->frontTilemap);
+        DrawCardFrontOrBack(sData->certify ? sData->stampsTilemap : sData->frontTilemap);
         sData->mainState++;
         break;
     case 6:
-        DrawStarsAndBadgesOnCard();
-        if (sData->seviiBadges)
-            OrchidCard_InitBadgeRows();
+        if (sData->certify)
+        {
+            OrchidCard_DrawStamps();
+            CopyBgTilemapBufferToVram(3);
+        }
+        else
+        {
+            DrawStarsAndBadgesOnCard();
+            if (sData->seviiBadges)
+                OrchidCard_InitBadgeRows();
+        }
         sData->mainState++;
         break;
     // Fade in
@@ -603,7 +634,7 @@ static void Task_TrainerCard(u8 taskId)
         if (!UpdatePaletteFade() && !IsDma3ManagerBusyWithBgCopy())
         {
             PlaySE(SE_RG_CARD_OPEN);
-            sData->mainState = STATE_HANDLE_INPUT_FRONT;
+            sData->mainState = sData->certify ? STATE_CERTIFY : STATE_HANDLE_INPUT_FRONT;
         }
         break;
     case 9:
@@ -627,7 +658,7 @@ static void Task_TrainerCard(u8 taskId)
         }
         else if (JOY_NEW(A_BUTTON))
         {
-            FlipTrainerCard();
+            OrchidCard_FlipTo(FACE_BACK);
             PlaySE(SE_RG_CARD_FLIP);
             sData->mainState = STATE_WAIT_FLIP_TO_BACK;
         }
@@ -665,7 +696,7 @@ static void Task_TrainerCard(u8 taskId)
             }
             else
             {
-                FlipTrainerCard();
+                OrchidCard_FlipTo(FACE_FRONT);
                 sData->mainState = STATE_WAIT_FLIP_TO_FRONT;
                 PlaySE(SE_RG_CARD_FLIP);
             }
@@ -675,6 +706,13 @@ static void Task_TrainerCard(u8 taskId)
            if (gReceivedRemoteLinkPlayers && sData->isLink && InUnionRoom() == TRUE)
            {
                sData->mainState = STATE_WAIT_LINK_PARTNER;
+           }
+           else if (OrchidCard_HasStamps())
+           {
+               // Orchid: the stamp page comes after the back
+               OrchidCard_FlipTo(FACE_STAMPS);
+               PlaySE(SE_RG_CARD_FLIP);
+               sData->mainState = STATE_WAIT_FLIP_TO_STAMPS;
            }
            else
            {
@@ -711,6 +749,33 @@ static void Task_TrainerCard(u8 taskId)
     case STATE_SLIDE_BADGES:
         if (!OrchidCard_StepSlide())
             sData->mainState = STATE_HANDLE_INPUT_FRONT;
+        break;
+    case STATE_WAIT_FLIP_TO_STAMPS:
+        if (IsCardFlipTaskActive())
+        {
+            PlaySE(SE_RG_CARD_OPEN);
+            sData->mainState = STATE_HANDLE_INPUT_STAMPS;
+        }
+        break;
+    case STATE_HANDLE_INPUT_STAMPS:
+        if (JOY_NEW(B_BUTTON))
+        {
+            OrchidCard_FlipTo(FACE_BACK);
+            PlaySE(SE_RG_CARD_FLIP);
+            sData->mainState = STATE_WAIT_FLIP_TO_BACK;
+        }
+        else if (JOY_NEW(A_BUTTON))
+        {
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, sData->blendColor);
+            sData->mainState = STATE_CLOSE_CARD;
+        }
+        break;
+    case STATE_CERTIFY:
+        if (!OrchidCard_StepCertify())
+        {
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, sData->blendColor);
+            sData->mainState = STATE_CLOSE_CARD;
+        }
         break;
    }
 }
@@ -1682,6 +1747,8 @@ static u8 SetCardBgsAndPals(void)
         if (sData->orchid)
         {
             LoadBgTiles(3, gOrchidCardBadges_Gfx, OCARD_NUM_BADGE_TILES * TILE_SIZE_4BPP, 0);
+            if (OrchidCard_HasStamps())
+                LoadBgTiles(3, gOrchidCardStamps_Gfx, OCARD_NUM_STAMP_TILES * TILE_SIZE_4BPP, OCARD_STAMP_BASE);
             if (sData->seviiBadges)
                 LoadBgTiles(3, gOrchidCardSeviiBadges_Gfx + TILE_SIZE_4BPP, (OCARD_NUM_SEVII_TILES - 1) * TILE_SIZE_4BPP, OCARD_NUM_BADGE_TILES);
             break;
@@ -1982,7 +2049,12 @@ static bool8 Task_DrawFlippedCardSide(struct Task *task)
             FillBgTilemapBufferRect_Palette0(3, 0, 0, 0, 0x20, 0x20);
             break;
         case 1:
-            if (!sData->onBack)
+            if (sData->flipTo == FACE_STAMPS)
+            {
+                if (!OrchidCard_PrintStamps())
+                    return FALSE;
+            }
+            else if (sData->flipTo == FACE_BACK)
             {
                 if (!PrintAllOnCardBack())
                     return FALSE;
@@ -1998,10 +2070,15 @@ static bool8 Task_DrawFlippedCardSide(struct Task *task)
             // to VRAM together in Task_SetCardFlipped
             if (sData->orchid)
             {
-                if (!sData->onBack)
+                if (sData->flipTo == FACE_BACK)
                     FillCardTilemapBuffer(sData->backTilemap);
+                else if (sData->flipTo == FACE_STAMPS)
+                {
+                    FillCardTilemapBuffer(sData->stampsTilemap);
+                    OrchidCard_DrawStamps();
+                }
             }
-            else if (!sData->onBack)
+            else if (sData->flipTo != FACE_FRONT)
             {
                 DrawCardFrontOrBack(sData->backTilemap);
             }
@@ -2011,7 +2088,7 @@ static bool8 Task_DrawFlippedCardSide(struct Task *task)
             }
             break;
         case 3:
-            if (!sData->onBack)
+            if (sData->flipTo != FACE_FRONT)
             {
                 if (!sData->orchid)
                     DrawCardBackStats();
@@ -2022,7 +2099,7 @@ static bool8 Task_DrawFlippedCardSide(struct Task *task)
             }
             break;
         case 4:
-            if (sData->onBack)
+            if (sData->flipTo == FACE_FRONT)
                 CreateTrainerCardTrainerPic();
             break;
         default:
@@ -2042,7 +2119,7 @@ static bool8 Task_SetCardFlipped(struct Task *task)
     sData->allowDMACopy = FALSE;
 
     // If on back of card, draw front of card because its being flipped
-    if (sData->onBack)
+    if (sData->flipTo == FACE_FRONT)
     {
         DrawTrainerCardWindow(WIN_TRAINER_PIC);
         DrawCardScreenBackground(sData->bgTilemap);
@@ -2055,7 +2132,8 @@ static bool8 Task_SetCardFlipped(struct Task *task)
         CopyBgTilemapBufferToVram(3);
     }
     DrawTrainerCardWindow(WIN_CARD_TEXT);
-    sData->onBack ^= 1;
+    sData->face = sData->flipTo;
+    sData->onBack = (sData->face != FACE_FRONT);
     task->tFlipState++;
     sData->allowDMACopy = TRUE;
     PlaySE(SE_RG_CARD_FLIPPING);
@@ -2153,7 +2231,8 @@ static void InitTrainerCardData(void)
     sData->mainState = 0;
     sData->timeColonBlinkTimer = gSaveBlock2Ptr->playTimeVBlanks;
     sData->timeColonInvisible = FALSE;
-    sData->onBack = FALSE;
+    sData->onBack = (sData->certify != 0);
+    sData->face = sData->certify ? FACE_STAMPS : FACE_FRONT;
     sData->flipBlendY = 0;
     sData->cardType = GetSetCardType();
     // Orchid art for the player's card in either format and for Emerald / R/S link cards;
@@ -2314,6 +2393,7 @@ static void OrchidCard_BuildTilemaps(void)
 
     CpuCopy16(sData->isLink ? sOrchidCardLinkFront : sOrchidCardFront, front, sizeof(sOrchidCardFront));
     CpuCopy16(sData->trainerCard.gender != MALE ? sOrchidCardBackFemale : sOrchidCardBackMale, back, sizeof(sOrchidCardBackMale));
+    CpuCopy16(sOrchidCardStampsFace, sData->stampsTilemap, sizeof(sOrchidCardStampsFace));
 
     for (j = 0; j < OCARD_PIP_H; j++)
     {
@@ -2321,6 +2401,7 @@ static void OrchidCard_BuildTilemaps(void)
         {
             front[(OCARD_PIP_Y + j) * 30 + OCARD_PIP_X + i] = sOrchidCardPips[tier][j][i];
             back[(OCARD_PIP_Y + j) * 30 + OCARD_PIP_X + i] = sOrchidCardPips[tier][j][i];
+            sData->stampsTilemap[(OCARD_PIP_Y + j) * 30 + OCARD_PIP_X + i] = sOrchidCardPips[tier][j][i];
         }
     }
 
@@ -2710,3 +2791,253 @@ static bool32 OrchidCard_StepSlide(void)
     SetGpuReg(REG_OFFSET_WIN0H, DISPLAY_WIDTH);
     return FALSE;
 }
+
+// ---------------------------------------------------------------- the stamp page (G2)
+// A third face, after the back: a stamp for each field move a Gym Leader certifies you for, faint until they do.
+// The stamps are BG3 patches over the plain face (BG0); the Leaders' names are text. When a Leader certifies you, their
+// script calls ShowPermitCertification: the Permit opens on this page and a wooden stamper presses the stamp on.
+
+#define TAG_STAMPER     0x7C03
+#define TAG_STAMP_INK   0x7C04
+
+// the frames of a certification, counted once the page has faded in
+#define CERTIFY_IMPACT  16      // the stamper drops in from above the screen and lands here: thump, the stamp is on, wet
+#define CERTIFY_LIFTED  28      // the stamper has lifted away; the Leader's name shows
+#define CERTIFY_WET     24      // the ink stops spreading
+#define CERTIFY_DRY     34      // and is dry
+#define CERTIFY_END     54
+
+static const u16 sStampBadgeFlags[OCARD_NUM_STAMPS] = {
+    FLAG_BADGE01_GET,   // Cut: Hana
+    FLAG_BADGE04_GET,   // Strength: Tork
+    FLAG_BADGE05_GET,   // Surf: Mo
+    FLAG_BADGE06_GET,   // Dive: Marina
+    FLAG_BADGE07_GET,   // Waterfall: Larry
+};
+static const u8 *const sStampLeaders[OCARD_NUM_STAMPS] = {
+    COMPOUND_STRING("HANA"),
+    COMPOUND_STRING("TORK"),
+    COMPOUND_STRING("MO"),
+    COMPOUND_STRING("MARINA"),
+    COMPOUND_STRING("LARRY"),
+};
+static const u8 sText_StampUnknown[] = _("???");
+static const u8 sOrchidCardStampNameColors[] = {TEXT_COLOR_TRANSPARENT, 7, TEXT_COLOR_TRANSPARENT};     // ACCENT_DARK
+static const u8 sOrchidCardStampUnknownColors[] = {TEXT_COLOR_TRANSPARENT, 6, TEXT_COLOR_TRANSPARENT};  // PANEL_DARK
+static const s8 sCertifyShake[] = {2, 2, 1, -1, 1, 0};   // the page from CERTIFY_IMPACT, px down
+
+static const struct OamData sOam_Stamp64 = { .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 0 };
+static const struct SpriteTemplate sSpriteTemplate_Stamper =
+{
+    .tileTag = TAG_STAMPER,
+    .paletteTag = TAG_STAMPER,
+    .oam = &sOam_Stamp64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+static const struct SpriteTemplate sSpriteTemplate_StampInk =
+{
+    .tileTag = TAG_STAMP_INK,
+    .paletteTag = TAG_STAMP_INK,
+    .oam = &sOam_Stamp64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+// Only the player's own Permit has the page
+static bool32 OrchidCard_HasStamps(void)
+{
+    return sData->orchid && sData->ownCard && !sData->isLink && !gReceivedRemoteLinkPlayers;
+}
+
+static bool32 OrchidCard_StampEarned(u32 k)
+{
+    if (sData->certify == k + 1 && sData->certifyFrame < CERTIFY_IMPACT)
+        return FALSE;
+    return FlagGet(sStampBadgeFlags[k]);
+}
+
+static void OrchidCard_PrintStampName(u32 k, bool32 clear)
+{
+    bool32 have = OrchidCard_StampEarned(k);
+    const u8 *str = have ? sStampLeaders[k] : sText_StampUnknown;
+    u32 x = sOrchidCardStampNameX[k] - GetStringWidth(FONT_SMALL, str, 0) / 2;
+
+    if (clear)
+        FillWindowPixelRect(WIN_CARD_TEXT, PIXEL_FILL(0), sOrchidCardStampNameX[k] - 24, sOrchidCardStampNameY[k], 48, 12);
+    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_SMALL, x, sOrchidCardStampNameY[k],
+                                 have ? sOrchidCardStampNameColors : sOrchidCardStampUnknownColors, TEXT_SKIP_DRAW, str);
+}
+
+static bool8 OrchidCard_PrintStamps(void)
+{
+    u32 k;
+
+    OrchidCard_PrintHeader();
+    for (k = 0; k < OCARD_NUM_STAMPS; k++)
+        OrchidCard_PrintStampName(k, FALSE);
+    return TRUE;
+}
+
+static void OrchidCard_DrawStamp(u32 k)
+{
+    const struct OrchidCardStamp *st = &sOrchidCardStamps[k];
+    u32 i, j, have = OrchidCard_StampEarned(k);
+    u16 *map = GetBgTilemapBuffer(3);
+
+    for (j = 0; j < st->h; j++)
+    {
+        for (i = 0; i < st->w; i++)
+            map[(st->y + j) * 32 + st->x + i] = st->map[have][j][i] ? (st->map[have][j][i] | (OCARD_PAL_CARD << 12)) : 0;
+    }
+}
+
+// BG3 buffer only: the flip commits it with the rest
+static void OrchidCard_DrawStamps(void)
+{
+    u32 k;
+
+    FillBgTilemapBufferRect_Palette0(3, 0, 0, 0, 32, 32);
+    for (k = 0; k < OCARD_NUM_STAMPS; k++)
+        OrchidCard_DrawStamp(k);
+}
+
+static void OrchidCard_FlipTo(u32 face)
+{
+    sData->flipTo = face;
+    FlipTrainerCard();
+}
+
+// A Leader certifies the player for a field move: VAR_0x8004 = the stamp (0 Cut, 1 Strength, 2 Surf, 3 Dive, 4 Waterfall).
+// Set its Badge's flag first, fade to black, then `special ShowPermitCertification` (it waits by itself: waitstate=1).
+void ShowPermitCertification(void)
+{
+    ShowPlayerTrainerCard(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    sData->certify = min(gSpecialVar_0x8004, OCARD_NUM_STAMPS - 1) + 1;
+}
+
+static void OrchidCard_StartCertify(void)
+{
+    const struct OrchidCardStamp *st = &sOrchidCardStamps[sData->certify - 1];
+    struct CompressedSpriteSheet sheets[] =
+    {
+        { gOrchidCardStamper_Gfx, 2 * 64 * TILE_SIZE_4BPP, TAG_STAMPER },
+        { gOrchidCardStampInk_Gfx, 2 * OCARD_NUM_STAMPS * 64 * TILE_SIZE_4BPP, TAG_STAMP_INK },
+    };
+    struct SpritePalette pals[] =
+    {
+        { gOrchidCardStamper_Pal, TAG_STAMPER },
+        { &gPlttBufferUnfaded[BG_PLTT_ID(OCARD_PAL_CARD)], TAG_STAMP_INK },   // the card's own ink, whatever its theme
+        {}
+    };
+
+    LoadCompressedSpriteSheet(&sheets[0]);
+    LoadCompressedSpriteSheet(&sheets[1]);
+    LoadSpritePalettes(pals);
+    // the stamper's foot sits on the stamp's bottom row; the ink's top left is a pixel up and left of the stamp's
+    sData->stamperSpriteId = CreateSprite(&sSpriteTemplate_Stamper, st->px - 2 + 32, st->py + 38 - 32, 0);
+    sData->inkSpriteId = CreateSprite(&sSpriteTemplate_StampInk, st->px - 1 + 32, st->py - 1 + 32, 1);   // under the stamper
+    if (sData->inkSpriteId != MAX_SPRITES)
+    {
+        gSprites[sData->inkSpriteId].oam.tileNum += (sData->certify - 1) * 2 * 64;
+        gSprites[sData->inkSpriteId].invisible = TRUE;
+    }
+    if (sData->stamperSpriteId != MAX_SPRITES)
+        gSprites[sData->stamperSpriteId].invisible = TRUE;
+}
+
+static void OrchidCard_SetShake(s32 px)
+{
+    ChangeBgY(0, -px << 8, BG_COORD_SET);
+    ChangeBgY(1, -px << 8, BG_COORD_SET);
+    ChangeBgY(3, -px << 8, BG_COORD_SET);
+}
+
+// One frame of a certification. FALSE when it's over (or A or B skipped it); the page is then left as it ends.
+static bool32 OrchidCard_StepCertify(void)
+{
+    u32 f = sData->certifyFrame, k = sData->certify - 1, inkTiles;
+    s32 shake = 0;
+    struct Sprite *stamper, *ink;
+
+    if (f == 0)
+        OrchidCard_StartCertify();
+    stamper = (sData->stamperSpriteId != MAX_SPRITES) ? &gSprites[sData->stamperSpriteId] : NULL;
+    ink = (sData->inkSpriteId != MAX_SPRITES) ? &gSprites[sData->inkSpriteId] : NULL;
+    inkTiles = GetSpriteTileStartByTag(TAG_STAMP_INK) + k * 2 * 64;
+
+    if (f > 0 && JOY_NEW(A_BUTTON | B_BUTTON))
+        f = CERTIFY_END;
+
+    if (f >= CERTIFY_END)
+    {
+        // the end, or skipped to it: the stamp and the name on the page, nothing moving
+        sData->certifyFrame = CERTIFY_END;
+        OrchidCard_DrawStamp(k);
+        CopyBgTilemapBufferToVram(3);
+        OrchidCard_PrintStampName(k, TRUE);
+        CopyWindowToVram(WIN_CARD_TEXT, COPYWIN_GFX);
+        OrchidCard_SetShake(0);
+        if (stamper != NULL)
+            stamper->invisible = TRUE;
+        if (ink != NULL)
+            ink->invisible = TRUE;
+        return FALSE;
+    }
+
+    if (stamper != NULL)
+    {
+        if (f < CERTIFY_IMPACT)
+        {
+            // from just above the screen to the square, faster as it falls
+            s32 drop = sOrchidCardStamps[k].py + 38 + 1, t = f + 1;
+            stamper->invisible = FALSE;
+            stamper->y2 = -(drop * (CERTIFY_IMPACT * CERTIFY_IMPACT - t * t)) / (CERTIFY_IMPACT * CERTIFY_IMPACT);
+        }
+        else if (f < CERTIFY_LIFTED)
+        {
+            u32 lift = (f >= CERTIFY_IMPACT + 2) ? f - (CERTIFY_IMPACT + 2) : 0;
+            stamper->x2 = lift * lift;
+            stamper->y2 = -(s32)(2 * lift * lift);
+            stamper->oam.tileNum = GetSpriteTileStartByTag(TAG_STAMPER) + (f < CERTIFY_IMPACT + 2 ? 64 : 0);   // pressed
+            if (stamper->y + stamper->y2 < -32)
+                stamper->invisible = TRUE;   // off the top: a sprite's y wraps round to the bottom
+        }
+        else
+            stamper->invisible = TRUE;
+    }
+
+    if (f == CERTIFY_IMPACT)
+    {
+        PlaySE(SE_BANG);
+        sData->certifyFrame = f;   // the stamp counts as on the page from here
+        OrchidCard_DrawStamp(k);
+        CopyBgTilemapBufferToVram(3);
+    }
+    if (ink != NULL && f >= CERTIFY_IMPACT)
+    {
+        ink->invisible = (f >= CERTIFY_DRY);
+        ink->oam.tileNum = inkTiles + (f < CERTIFY_WET ? 0 : 64);
+    }
+    if (f == CERTIFY_LIFTED)
+    {
+        OrchidCard_PrintStampName(k, TRUE);
+        CopyWindowToVram(WIN_CARD_TEXT, COPYWIN_GFX);
+    }
+
+    if (f >= CERTIFY_IMPACT && f - CERTIFY_IMPACT < ARRAY_COUNT(sCertifyShake))
+        shake = sCertifyShake[f - CERTIFY_IMPACT];
+    OrchidCard_SetShake(shake);
+    if (stamper != NULL)
+        stamper->y2 += shake;
+    if (ink != NULL)
+        ink->y2 = shake;
+
+    sData->certifyFrame = f + 1;
+    return TRUE;
+}
+

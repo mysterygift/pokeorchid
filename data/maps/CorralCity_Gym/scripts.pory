@@ -22,6 +22,8 @@ script CorralCity_Gym_EventScript_Defeated {
     settrainerflag(TRAINER_NURIN)
     settrainerflag(TRAINER_HAZIQ)
     msgbox(format("{PLAYER} received the Pearl Badge!"))
+    setvar(VAR_0x8004, 3)
+    call(Common_EventScript_StampPermit)          // the Permit's stamp page (G2)
     msgbox(CorralCity_Gym_Text_MarinaPost)
     release
 }

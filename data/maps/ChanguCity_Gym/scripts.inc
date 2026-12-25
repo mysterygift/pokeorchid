@@ -581,153 +581,157 @@ ChanguCity_Gym_EventScript_Defeated::
 # 312 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Defeated_Text_2
 # 313 "data/maps/ChanguCity_Gym/scripts.pory"
-	msgbox ChanguCity_Gym_Text_Post
+	setvar VAR_0x8004, 4
 # 314 "data/maps/ChanguCity_Gym/scripts.pory"
+	call Common_EventScript_StampPermit
+# 315 "data/maps/ChanguCity_Gym/scripts.pory"
+	msgbox ChanguCity_Gym_Text_Post
+# 316 "data/maps/ChanguCity_Gym/scripts.pory"
 	release
 	end
 
 
 ChanguCity_Gym_EventScript_LarryDesk::
-# 319 "data/maps/ChanguCity_Gym/scripts.pory"
+# 321 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_LarryDesk_Text_0, MSGBOX_SIGN
 	return
 
 
 ChanguCity_Gym_EventScript_Board2F_1::
-# 337 "data/maps/ChanguCity_Gym/scripts.pory"
+# 339 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Board2F_1_Text_0, MSGBOX_SIGN
 	return
 
 
 ChanguCity_Gym_EventScript_Board2F_2::
-# 341 "data/maps/ChanguCity_Gym/scripts.pory"
+# 343 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Board2F_2_Text_0, MSGBOX_SIGN
 	return
 
 
 ChanguCity_Gym_EventScript_Board3F_1::
-# 345 "data/maps/ChanguCity_Gym/scripts.pory"
+# 347 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Board3F_1_Text_0, MSGBOX_SIGN
 	return
 
 
 ChanguCity_Gym_EventScript_Board3F_2::
-# 349 "data/maps/ChanguCity_Gym/scripts.pory"
+# 351 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Board3F_2_Text_0, MSGBOX_SIGN
 	return
 
 
 ChanguCity_Gym_EventScript_Board4F::
-# 353 "data/maps/ChanguCity_Gym/scripts.pory"
+# 355 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Board4F_Text_0, MSGBOX_SIGN
 	return
 
 
 ChanguCity_Gym_EventScript_Board5F::
-# 357 "data/maps/ChanguCity_Gym/scripts.pory"
+# 359 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Board5F_Text_0, MSGBOX_SIGN
 	return
 
 
 ChanguCity_Gym_EventScript_JiaWei::
-# 363 "data/maps/ChanguCity_Gym/scripts.pory"
+# 365 "data/maps/ChanguCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_JIA_WEI, ChanguCity_Gym_Text_JiaWeiIntro, ChanguCity_Gym_Text_JiaWeiDefeat
-# 364 "data/maps/ChanguCity_Gym/scripts.pory"
+# 366 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_JiaWei_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 ChanguCity_Gym_EventScript_Rajan::
-# 377 "data/maps/ChanguCity_Gym/scripts.pory"
+# 379 "data/maps/ChanguCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_RAJAN, ChanguCity_Gym_Text_RajanIntro, ChanguCity_Gym_Text_RajanDefeat
-# 378 "data/maps/ChanguCity_Gym/scripts.pory"
+# 380 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Rajan_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 ChanguCity_Gym_EventScript_ZhenYu::
-# 391 "data/maps/ChanguCity_Gym/scripts.pory"
+# 393 "data/maps/ChanguCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_ZHEN_YU, ChanguCity_Gym_Text_ZhenYuIntro, ChanguCity_Gym_Text_ZhenYuDefeat
-# 392 "data/maps/ChanguCity_Gym/scripts.pory"
+# 394 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_ZhenYu_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 ChanguCity_Gym_EventScript_Syafiq::
-# 405 "data/maps/ChanguCity_Gym/scripts.pory"
+# 407 "data/maps/ChanguCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_SYAFIQ, ChanguCity_Gym_Text_SyafiqIntro, ChanguCity_Gym_Text_SyafiqDefeat
-# 406 "data/maps/ChanguCity_Gym/scripts.pory"
+# 408 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Syafiq_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 ChanguCity_Gym_EventScript_XinYi::
-# 419 "data/maps/ChanguCity_Gym/scripts.pory"
+# 421 "data/maps/ChanguCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_XIN_YI, ChanguCity_Gym_Text_XinYiIntro, ChanguCity_Gym_Text_XinYiDefeat
-# 420 "data/maps/ChanguCity_Gym/scripts.pory"
+# 422 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_XinYi_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 ChanguCity_Gym_EventScript_Suresh::
-# 433 "data/maps/ChanguCity_Gym/scripts.pory"
+# 435 "data/maps/ChanguCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_SURESH, ChanguCity_Gym_Text_SureshIntro, ChanguCity_Gym_Text_SureshDefeat
-# 434 "data/maps/ChanguCity_Gym/scripts.pory"
+# 436 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Suresh_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 ChanguCity_Gym_EventScript_WeeKiat::
-# 447 "data/maps/ChanguCity_Gym/scripts.pory"
+# 449 "data/maps/ChanguCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_WEE_KIAT, ChanguCity_Gym_Text_WeeKiatIntro, ChanguCity_Gym_Text_WeeKiatDefeat
-# 448 "data/maps/ChanguCity_Gym/scripts.pory"
+# 450 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_WeeKiat_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 ChanguCity_Gym_EventScript_BoonHuat::
-# 461 "data/maps/ChanguCity_Gym/scripts.pory"
+# 463 "data/maps/ChanguCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_BOON_HUAT, ChanguCity_Gym_Text_BoonHuatIntro, ChanguCity_Gym_Text_BoonHuatDefeat
-# 462 "data/maps/ChanguCity_Gym/scripts.pory"
+# 464 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_BoonHuat_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 ChanguCity_Gym_EventScript_Rematch::
-# 477 "data/maps/ChanguCity_Gym/scripts.pory"
-	lock
-# 478 "data/maps/ChanguCity_Gym/scripts.pory"
-	faceplayer
 # 479 "data/maps/ChanguCity_Gym/scripts.pory"
+	lock
+# 480 "data/maps/ChanguCity_Gym/scripts.pory"
+	faceplayer
+# 481 "data/maps/ChanguCity_Gym/scripts.pory"
 	goto_if_set FLAG_DAILY_REMATCH_LARRY, ChanguCity_Gym_EventScript_Rematch_2
-# 484 "data/maps/ChanguCity_Gym/scripts.pory"
+# 486 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Rematch_Text_1, MSGBOX_YESNO
-# 485 "data/maps/ChanguCity_Gym/scripts.pory"
+# 487 "data/maps/ChanguCity_Gym/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq ChanguCity_Gym_EventScript_Rematch_5
-# 490 "data/maps/ChanguCity_Gym/scripts.pory"
-	closemessage
-# 491 "data/maps/ChanguCity_Gym/scripts.pory"
-	trainerbattle_no_intro TRAINER_LEADER_LARRY_2, ChanguCity_Gym_Text_RematchDefeat
 # 492 "data/maps/ChanguCity_Gym/scripts.pory"
-	setflag FLAG_DAILY_REMATCH_LARRY
+	closemessage
 # 493 "data/maps/ChanguCity_Gym/scripts.pory"
-	msgbox ChanguCity_Gym_EventScript_Rematch_Text_3
+	trainerbattle_no_intro TRAINER_LEADER_LARRY_2, ChanguCity_Gym_Text_RematchDefeat
 # 494 "data/maps/ChanguCity_Gym/scripts.pory"
+	setflag FLAG_DAILY_REMATCH_LARRY
+# 495 "data/maps/ChanguCity_Gym/scripts.pory"
+	msgbox ChanguCity_Gym_EventScript_Rematch_Text_3
+# 496 "data/maps/ChanguCity_Gym/scripts.pory"
 	release
 	end
 
 ChanguCity_Gym_EventScript_Rematch_2:
-# 480 "data/maps/ChanguCity_Gym/scripts.pory"
+# 482 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Rematch_Text_0
-# 481 "data/maps/ChanguCity_Gym/scripts.pory"
+# 483 "data/maps/ChanguCity_Gym/scripts.pory"
 	release
 	end
 
 ChanguCity_Gym_EventScript_Rematch_5:
-# 486 "data/maps/ChanguCity_Gym/scripts.pory"
+# 488 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Rematch_Text_2
-# 487 "data/maps/ChanguCity_Gym/scripts.pory"
+# 489 "data/maps/ChanguCity_Gym/scripts.pory"
 	release
 	end
 
@@ -972,12 +976,12 @@ ChanguCity_Gym_EventScript_Defeated_Text_2:
 	.string "I've never needed to.$"
 
 ChanguCity_Gym_EventScript_LarryDesk_Text_0:
-# 319 "data/maps/ChanguCity_Gym/scripts.pory"
+# 321 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Three reports, all finished early, and a\n"
 	.string "takeaway menu with one dish circled.$"
 
 ChanguCity_Gym_EventScript_Board2F_1_Text_0:
-# 337 "data/maps/ChanguCity_Gym/scripts.pory"
+# 339 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "ADMISSIONS NOTICE\p"
 	.string "Staff leaving a pass on a desk should\n"
 	.string "know that it opens every door of its\l"
@@ -985,105 +989,105 @@ ChanguCity_Gym_EventScript_Board2F_1_Text_0:
 	.string "This is a feature.$"
 
 ChanguCity_Gym_EventScript_Board2F_2_Text_0:
-# 341 "data/maps/ChanguCity_Gym/scripts.pory"
+# 343 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "LOST PROPERTY\p"
 	.string "One umbrella, one lunch box, one\n"
 	.string "Director's Pass (claimed).$"
 
 ChanguCity_Gym_EventScript_Board3F_1_Text_0:
-# 345 "data/maps/ChanguCity_Gym/scripts.pory"
+# 347 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "IT NOTICE\p"
 	.string "The stairs are two red doors away from\n"
 	.string "the lift. Yes, we know. Your ticket is\l"
 	.string "number 4,016 in the queue.$"
 
 ChanguCity_Gym_EventScript_Board3F_2_Text_0:
-# 349 "data/maps/ChanguCity_Gym/scripts.pory"
+# 351 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "IT NOTICE\p"
 	.string "The red door won't close while the Red\n"
 	.string "Pass is on this desk. It's not broken.\l"
 	.string "Please stop reporting it.$"
 
 ChanguCity_Gym_EventScript_Board4F_Text_0:
-# 353 "data/maps/ChanguCity_Gym/scripts.pory"
+# 355 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "ACCOUNTS NOTICE\p"
 	.string "The way to the back stairs is through\n"
 	.string "the yellow doors. Claims for shoe\l"
 	.string "leather will not be accepted.$"
 
 ChanguCity_Gym_EventScript_Board5F_Text_0:
-# 357 "data/maps/ChanguCity_Gym/scripts.pory"
+# 359 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "MANAGEMENT NOTICE\p"
 	.string "This floor is for Blue Pass holders.\n"
 	.string "Everyone else should ask a Blue Pass to\l"
 	.string "wait here for them.$"
 
 ChanguCity_Gym_EventScript_JiaWei_Text_0:
-# 364 "data/maps/ChanguCity_Gym/scripts.pory"
+# 366 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Jia Wei: I'm only here for two years. I\n"
 	.string "count the days on the back of my pass.$"
 
 ChanguCity_Gym_EventScript_Rajan_Text_0:
-# 378 "data/maps/ChanguCity_Gym/scripts.pory"
+# 380 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Rajan: The Director's Pass is just up\n"
 	.string "there. Getting it out again is the other\l"
 	.string "half of the job.$"
 
 ChanguCity_Gym_EventScript_ZhenYu_Text_0:
-# 392 "data/maps/ChanguCity_Gym/scripts.pory"
+# 394 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Zhen Yu: You can come down here\n"
 	.string "without wearing Red, you know. Just\l"
 	.string "leave it on our desk.$"
 
 ChanguCity_Gym_EventScript_Syafiq_Text_0:
-# 406 "data/maps/ChanguCity_Gym/scripts.pory"
+# 408 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Syafiq: I've guarded this sofa since\n"
 	.string "March. It's never once tried to escape.$"
 
 ChanguCity_Gym_EventScript_XinYi_Text_0:
-# 420 "data/maps/ChanguCity_Gym/scripts.pory"
+# 422 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Xin Yi: I do our posts. Larry's lunch\n"
 	.string "photo got nine thousand likes. He\l"
 	.string "doesn't know.$"
 
 ChanguCity_Gym_EventScript_Suresh_Text_0:
-# 434 "data/maps/ChanguCity_Gym/scripts.pory"
+# 436 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Suresh: The stairs at the back go down\n"
 	.string "to 3F, on the far side from the lift.$"
 
 ChanguCity_Gym_EventScript_WeeKiat_Text_0:
-# 448 "data/maps/ChanguCity_Gym/scripts.pory"
+# 450 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Wee Kiat: Up here twice in one day?\n"
 	.string "You're working harder than I am.$"
 
 ChanguCity_Gym_EventScript_BoonHuat_Text_0:
-# 462 "data/maps/ChanguCity_Gym/scripts.pory"
+# 464 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Boon Huat: There's nothing on this side\n"
 	.string "of the floor but me and the coffee.\l"
 	.string "That's why I like it.$"
 
 ChanguCity_Gym_EventScript_Rematch_Text_0:
-# 480 "data/maps/ChanguCity_Gym/scripts.pory"
+# 482 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "One battle a day. That's normal. Come\n"
 	.string "back tomorrow.$"
 
 ChanguCity_Gym_EventScript_Rematch_Text_1:
-# 484 "data/maps/ChanguCity_Gym/scripts.pory"
+# 486 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Larry: Oh. You again. The League says I\n"
 	.string "have to offer you a rematch. So.\l"
 	.string "Rematch?$"
 
 ChanguCity_Gym_EventScript_Rematch_Text_2:
-# 486 "data/maps/ChanguCity_Gym/scripts.pory"
+# 488 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Good. I'll get back to my nap.$"
 
 ChanguCity_Gym_EventScript_Rematch_Text_3:
-# 493 "data/maps/ChanguCity_Gym/scripts.pory"
+# 495 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Tomorrow, if you must. I'll be here.\n"
 	.string "Unfortunately.$"
 
 ChanguCity_Gym_Text_Intro::
-# 322 "data/maps/ChanguCity_Gym/scripts.pory"
+# 324 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Larry: I'm Larry. Paldea's Champion sent\n"
 	.string "me here to build bridges with the Tosa\l"
 	.string "League.\p"
@@ -1091,88 +1095,88 @@ ChanguCity_Gym_Text_Intro::
 	.string "this over with.$"
 
 ChanguCity_Gym_Text_Defeat::
-# 326 "data/maps/ChanguCity_Gym/scripts.pory"
+# 328 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "…Well. That's that, then.$"
 
 ChanguCity_Gym_Text_Post::
-# 330 "data/maps/ChanguCity_Gym/scripts.pory"
+# 332 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Larry: I'd like to go home and have a\n"
 	.string "nap now. That's normal, isn't it?$"
 
 ChanguCity_Gym_Text_JiaWeiIntro::
-# 368 "data/maps/ChanguCity_Gym/scripts.pory"
+# 370 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Halt! Pass, please! Oh, it's the right\n"
 	.string "one. Can we battle anyway?$"
 
 ChanguCity_Gym_Text_JiaWeiDefeat::
-# 372 "data/maps/ChanguCity_Gym/scripts.pory"
+# 374 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Sir! Yes, sir! I lost, sir!$"
 
 ChanguCity_Gym_Text_RajanIntro::
-# 382 "data/maps/ChanguCity_Gym/scripts.pory"
+# 384 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "I retired from this office ten years\n"
 	.string "ago. I still can't find the way out.$"
 
 ChanguCity_Gym_Text_RajanDefeat::
-# 386 "data/maps/ChanguCity_Gym/scripts.pory"
+# 388 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Splendid. I haven't had that much fun\n"
 	.string "since the last audit.$"
 
 ChanguCity_Gym_Text_ZhenYuIntro::
-# 396 "data/maps/ChanguCity_Gym/scripts.pory"
+# 398 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Don't touch the servers! Don't look at\n"
 	.string "the servers! Don't breathe near the\l"
 	.string "servers!$"
 
 ChanguCity_Gym_Text_ZhenYuDefeat::
-# 400 "data/maps/ChanguCity_Gym/scripts.pory"
+# 402 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Fatal error.$"
 
 ChanguCity_Gym_Text_SyafiqIntro::
-# 410 "data/maps/ChanguCity_Gym/scripts.pory"
+# 412 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "You came in the back way? Nobody comes\n"
 	.string "in the back way!$"
 
 ChanguCity_Gym_Text_SyafiqDefeat::
-# 414 "data/maps/ChanguCity_Gym/scripts.pory"
+# 416 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "I'll have to write a report about this.$"
 
 ChanguCity_Gym_Text_XinYiIntro::
-# 424 "data/maps/ChanguCity_Gym/scripts.pory"
+# 426 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "A challenger in Accounts! Hold still,\n"
 	.string "this is going straight on our story!$"
 
 ChanguCity_Gym_Text_XinYiDefeat::
-# 428 "data/maps/ChanguCity_Gym/scripts.pory"
+# 430 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Okay, I'm cropping that bit out.$"
 
 ChanguCity_Gym_Text_SureshIntro::
-# 438 "data/maps/ChanguCity_Gym/scripts.pory"
+# 440 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Have you got five minutes? It's never\n"
 	.string "five minutes.$"
 
 ChanguCity_Gym_Text_SureshDefeat::
-# 442 "data/maps/ChanguCity_Gym/scripts.pory"
+# 444 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Let's take this offline.$"
 
 ChanguCity_Gym_Text_WeeKiatIntro::
-# 452 "data/maps/ChanguCity_Gym/scripts.pory"
+# 454 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Who let you onto the Management floor?\n"
 	.string "Never mind. Show me your numbers!$"
 
 ChanguCity_Gym_Text_WeeKiatDefeat::
-# 456 "data/maps/ChanguCity_Gym/scripts.pory"
+# 458 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "Those are very good numbers.$"
 
 ChanguCity_Gym_Text_BoonHuatIntro::
-# 466 "data/maps/ChanguCity_Gym/scripts.pory"
+# 468 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "I teach the managers to breathe. In…\n"
 	.string "and out… and battle!$"
 
 ChanguCity_Gym_Text_BoonHuatDefeat::
-# 470 "data/maps/ChanguCity_Gym/scripts.pory"
+# 472 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "And… relax.$"
 
 ChanguCity_Gym_Text_RematchDefeat::
-# 498 "data/maps/ChanguCity_Gym/scripts.pory"
+# 500 "data/maps/ChanguCity_Gym/scripts.pory"
 	.string "…Well. That's that, then. Again.$"
