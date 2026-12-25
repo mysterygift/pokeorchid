@@ -89,44 +89,59 @@ EverGrandeCity_DrakesRoom_EventScript_Drake::
 # 45 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 # 46 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	msgbox EverGrandeCity_DrakesRoom_Text_IntroSpeech, MSGBOX_DEFAULT
+	goto_if_set FLAG_IS_CHAMPION, EverGrandeCity_DrakesRoom_EventScript_Rematch
 # 47 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	trainerbattle_no_intro TRAINER_MAWRAY, EverGrandeCity_DrakesRoom_Text_Defeat
+	msgbox EverGrandeCity_DrakesRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 # 48 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	goto EverGrandeCity_DrakesRoom_EventScript_Defeated
+	trainerbattle_no_intro TRAINER_MAWRAY, EverGrandeCity_DrakesRoom_Text_Defeat
 # 49 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	end
+	goto EverGrandeCity_DrakesRoom_EventScript_Defeated
 # 50 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-
-# 51 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-EverGrandeCity_DrakesRoom_EventScript_PostBattleSpeech::
-# 52 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	msgbox EverGrandeCity_DrakesRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
-# 53 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	release
-# 54 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 	end
-# 55 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+# 51 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 
-# 56 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-EverGrandeCity_DrakesRoom_EventScript_Defeated::
-# 57 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	setvar VAR_0x8004, FANCOUNTER_DEFEATED_DRAKE
-# 58 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	special Script_TryGainNewFanFromCounter
-# 59 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	setflag FLAG_DEFEATED_ELITE_4_DRAKE
-# 60 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	call PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles
-# 61 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+# 52 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+EverGrandeCity_DrakesRoom_EventScript_PostBattleSpeech::
+# 53 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 	msgbox EverGrandeCity_DrakesRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
-# 62 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+# 54 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 	release
+# 55 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+	end
+# 56 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+
+# 57 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+EverGrandeCity_DrakesRoom_EventScript_Defeated::
+# 58 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+	setvar VAR_0x8004, FANCOUNTER_DEFEATED_DRAKE
+# 59 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+	special Script_TryGainNewFanFromCounter
+# 60 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+	setflag FLAG_DEFEATED_ELITE_4_DRAKE
+# 61 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+	call PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles
+# 62 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+	msgbox EverGrandeCity_DrakesRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
 # 63 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+	release
+# 64 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+	end
+
+# 81 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+
+# 82 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+EverGrandeCity_DrakesRoom_EventScript_Rematch::
+# 83 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+	msgbox EverGrandeCity_DrakesRoom_Text_RematchIntro, MSGBOX_DEFAULT
+# 84 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+	trainerbattle_no_intro TRAINER_MAWRAY_2, EverGrandeCity_DrakesRoom_Text_Defeat
+# 85 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+	goto EverGrandeCity_DrakesRoom_EventScript_Defeated
+# 86 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 	end
 
 EverGrandeCity_DrakesRoom_Text_IntroSpeech::
-# 66 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+# 67 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 	.string "So you have reached the last of the\n"
 	.string "Elite Four. My name is Mawray.\p"
 	.string "People think that dragons belong to\n"
@@ -137,13 +152,19 @@ EverGrandeCity_DrakesRoom_Text_IntroSpeech::
 	.string "Let me show you how far down it goes.$"
 
 EverGrandeCity_DrakesRoom_Text_Defeat::
-# 70 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+# 71 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 	.string "You touched the bottom, and you came\n"
 	.string "back up again.$"
 
 EverGrandeCity_DrakesRoom_Text_PostBattleSpeech::
-# 74 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+# 75 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 	.string "I have nothing left to teach you, and I\n"
 	.string "am glad of it.\p"
 	.string "The Champion is through that door. Walk\n"
 	.string "in as though you had always meant to.$"
+
+EverGrandeCity_DrakesRoom_Text_RematchIntro::
+# 89 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
+	.string "You came down again. Good.\p"
+	.string "Since your last visit, mine have been\n"
+	.string "diving even deeper.$"

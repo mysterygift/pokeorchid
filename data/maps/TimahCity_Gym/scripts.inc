@@ -11,809 +11,861 @@ TimahCity_Gym_MapScripts_MAP_SCRIPT_ON_LOAD:
 
 TimahCity_Gym_EventScript_Leader::
 # 12 "data/maps/TimahCity_Gym/scripts.pory"
+	goto_if_set FLAG_IS_CHAMPION, TimahCity_Gym_EventScript_Leader_3
+TimahCity_Gym_EventScript_Leader_1:
+# 15 "data/maps/TimahCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_LEADER_HANA, TimahCity_Gym_Text_Intro, TimahCity_Gym_Text_Defeat, TimahCity_Gym_EventScript_Defeated, NO_MUSIC
-# 13 "data/maps/TimahCity_Gym/scripts.pory"
+# 16 "data/maps/TimahCity_Gym/scripts.pory"
 	msgbox TimahCity_Gym_Text_Post, MSGBOX_AUTOCLOSE
 	return
 
+TimahCity_Gym_EventScript_Leader_2:
+# 13 "data/maps/TimahCity_Gym/scripts.pory"
+	goto TimahCity_Gym_EventScript_Rematch
+	goto TimahCity_Gym_EventScript_Leader_1
+
+TimahCity_Gym_EventScript_Leader_3:
+# 12 "data/maps/TimahCity_Gym/scripts.pory"
+	goto_if_set FLAG_BADGE01_GET, TimahCity_Gym_EventScript_Leader_2
+	goto TimahCity_Gym_EventScript_Leader_1
+
 
 TimahCity_Gym_EventScript_Defeated::
-# 17 "data/maps/TimahCity_Gym/scripts.pory"
-	setflag FLAG_BADGE01_GET
-# 18 "data/maps/TimahCity_Gym/scripts.pory"
-	setvar VAR_0x8008, 1
-# 19 "data/maps/TimahCity_Gym/scripts.pory"
-	call Common_EventScript_SetGymTrainers
 # 20 "data/maps/TimahCity_Gym/scripts.pory"
+	setflag FLAG_BADGE01_GET
+# 21 "data/maps/TimahCity_Gym/scripts.pory"
+	setvar VAR_0x8008, 1
+# 22 "data/maps/TimahCity_Gym/scripts.pory"
+	call Common_EventScript_SetGymTrainers
+# 23 "data/maps/TimahCity_Gym/scripts.pory"
 	compare VAR_ORCHID_RESEARCH, 0
 	goto_if_eq TimahCity_Gym_EventScript_Defeated_2
 TimahCity_Gym_EventScript_Defeated_1:
-# 23 "data/maps/TimahCity_Gym/scripts.pory"
+# 26 "data/maps/TimahCity_Gym/scripts.pory"
 	msgbox TimahCity_Gym_EventScript_Defeated_Text_0
-# 24 "data/maps/TimahCity_Gym/scripts.pory"
+# 27 "data/maps/TimahCity_Gym/scripts.pory"
 	release
 	return
 
 TimahCity_Gym_EventScript_Defeated_2:
-# 21 "data/maps/TimahCity_Gym/scripts.pory"
+# 24 "data/maps/TimahCity_Gym/scripts.pory"
 	setvar VAR_ORCHID_RESEARCH, 1
 	goto TimahCity_Gym_EventScript_Defeated_1
 
 
 TimahCity_Gym_EventScript_Guide::
-# 28 "data/maps/TimahCity_Gym/scripts.pory"
+# 31 "data/maps/TimahCity_Gym/scripts.pory"
 	lock
-# 29 "data/maps/TimahCity_Gym/scripts.pory"
+# 32 "data/maps/TimahCity_Gym/scripts.pory"
 	faceplayer
-# 30 "data/maps/TimahCity_Gym/scripts.pory"
-	goto_if_set FLAG_BADGE01_GET, TimahCity_Gym_EventScript_Guide_2
 # 33 "data/maps/TimahCity_Gym/scripts.pory"
+	goto_if_set FLAG_BADGE01_GET, TimahCity_Gym_EventScript_Guide_2
+# 36 "data/maps/TimahCity_Gym/scripts.pory"
 	msgbox TimahCity_Gym_EventScript_Guide_Text_1
 TimahCity_Gym_EventScript_Guide_1:
-# 35 "data/maps/TimahCity_Gym/scripts.pory"
+# 38 "data/maps/TimahCity_Gym/scripts.pory"
 	release
 	return
 
 TimahCity_Gym_EventScript_Guide_2:
-# 31 "data/maps/TimahCity_Gym/scripts.pory"
+# 34 "data/maps/TimahCity_Gym/scripts.pory"
 	msgbox TimahCity_Gym_EventScript_Guide_Text_0
 	goto TimahCity_Gym_EventScript_Guide_1
 
 
 TimahCity_Gym_EventScript_Statue::
-# 39 "data/maps/TimahCity_Gym/scripts.pory"
-	goto_if_set FLAG_BADGE01_GET, TimahCity_Gym_EventScript_Statue_1
 # 42 "data/maps/TimahCity_Gym/scripts.pory"
+	goto_if_set FLAG_BADGE01_GET, TimahCity_Gym_EventScript_Statue_1
+# 45 "data/maps/TimahCity_Gym/scripts.pory"
 	msgbox TimahCity_Gym_EventScript_Statue_Text_1, MSGBOX_SIGN
 	return
 
 TimahCity_Gym_EventScript_Statue_1:
-# 40 "data/maps/TimahCity_Gym/scripts.pory"
+# 43 "data/maps/TimahCity_Gym/scripts.pory"
 	msgbox TimahCity_Gym_EventScript_Statue_Text_0, MSGBOX_SIGN
 	return
 
 
 TimahCity_Gym_EventScript_Suria::
-# 47 "data/maps/TimahCity_Gym/scripts.pory"
+# 50 "data/maps/TimahCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_SURIA, TimahCity_Gym_Text_SuriaIntro, TimahCity_Gym_Text_SuriaDefeat
-# 48 "data/maps/TimahCity_Gym/scripts.pory"
+# 51 "data/maps/TimahCity_Gym/scripts.pory"
 	msgbox TimahCity_Gym_Text_SuriaPost, MSGBOX_AUTOCLOSE
 	end
 
 
 TimahCity_Gym_EventScript_WeiMing::
-# 53 "data/maps/TimahCity_Gym/scripts.pory"
+# 56 "data/maps/TimahCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_WEI_MING, TimahCity_Gym_Text_WeiMingIntro, TimahCity_Gym_Text_WeiMingDefeat
-# 54 "data/maps/TimahCity_Gym/scripts.pory"
+# 57 "data/maps/TimahCity_Gym/scripts.pory"
 	msgbox TimahCity_Gym_Text_WeiMingPost, MSGBOX_AUTOCLOSE
 	end
 
 
 TimahCity_Gym_EventScript_Kamala::
-# 59 "data/maps/TimahCity_Gym/scripts.pory"
+# 62 "data/maps/TimahCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_KAMALA, TimahCity_Gym_Text_KamalaIntro, TimahCity_Gym_Text_KamalaDefeat
-# 60 "data/maps/TimahCity_Gym/scripts.pory"
+# 63 "data/maps/TimahCity_Gym/scripts.pory"
 	msgbox TimahCity_Gym_Text_KamalaPost, MSGBOX_AUTOCLOSE
 	end
 
 
 TimahCity_Gym_EventScript_Sprinkler1::
-# 69 "data/maps/TimahCity_Gym/scripts.pory"
+# 72 "data/maps/TimahCity_Gym/scripts.pory"
 	lockall
-# 70 "data/maps/TimahCity_Gym/scripts.pory"
+# 73 "data/maps/TimahCity_Gym/scripts.pory"
 	compare VAR_TEMP_1, 0
 	goto_if_eq TimahCity_Gym_EventScript_Sprinkler1_2
-# 74 "data/maps/TimahCity_Gym/scripts.pory"
+# 77 "data/maps/TimahCity_Gym/scripts.pory"
 	call TimahCity_Gym_EventScript_Sprinkler1_ToW
-# 75 "data/maps/TimahCity_Gym/scripts.pory"
+# 78 "data/maps/TimahCity_Gym/scripts.pory"
 	setvar VAR_TEMP_1, 0
 TimahCity_Gym_EventScript_Sprinkler1_1:
-# 77 "data/maps/TimahCity_Gym/scripts.pory"
+# 80 "data/maps/TimahCity_Gym/scripts.pory"
 	releaseall
 	return
 
 TimahCity_Gym_EventScript_Sprinkler1_2:
-# 71 "data/maps/TimahCity_Gym/scripts.pory"
+# 74 "data/maps/TimahCity_Gym/scripts.pory"
 	call TimahCity_Gym_EventScript_Sprinkler1_ToE
-# 72 "data/maps/TimahCity_Gym/scripts.pory"
+# 75 "data/maps/TimahCity_Gym/scripts.pory"
 	setvar VAR_TEMP_1, 1
 	goto TimahCity_Gym_EventScript_Sprinkler1_1
 
 
 TimahCity_Gym_EventScript_Sprinkler1_ToE::
-# 81 "data/maps/TimahCity_Gym/scripts.pory"
-	playse SE_SWITCH
-# 82 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 16, 0x263, TRUE
-# 83 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 6, 16, 0x247, TRUE
 # 84 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	playse SE_SWITCH
 # 85 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 5, 16, 0x263, TRUE
 # 86 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 16, 0x264, TRUE
+	setmetatile 6, 16, 0x247, TRUE
 # 87 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 16, 0x256, TRUE
+	special DrawWholeMapView
 # 88 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	delay 4
 # 89 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 4, 16, 0x264, TRUE
 # 90 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 3, 16, 0x265, TRUE
+	setmetatile 5, 16, 0x256, TRUE
 # 91 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 16, 0x21F, FALSE
-# 92 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
-# 93 "data/maps/TimahCity_Gym/scripts.pory"
+# 92 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
+# 93 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 3, 16, 0x265, TRUE
 # 94 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 3, 16, 0x21D, FALSE
+	setmetatile 4, 16, 0x21F, FALSE
 # 95 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 96 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 6
+	delay 4
 # 97 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 16, 0x25F, TRUE
+	setmetatile 3, 16, 0x21D, FALSE
 # 98 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 99 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	delay 6
 # 100 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 16, 0x25E, TRUE
+	setmetatile 7, 16, 0x25F, TRUE
 # 101 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 102 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 103 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 16, 0x25D, TRUE
+	setmetatile 7, 16, 0x25E, TRUE
 # 104 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 105 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 106 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 16, 0x257, TRUE
+	setmetatile 7, 16, 0x25D, TRUE
 # 107 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 108 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 109 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 8, 16, 0x266, TRUE
+	setmetatile 7, 16, 0x257, TRUE
 # 110 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 111 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 112 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 8, 16, 0x258, TRUE
+	setmetatile 8, 16, 0x266, TRUE
 # 113 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 16, 0x267, TRUE
+	special DrawWholeMapView
 # 114 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	delay 4
 # 115 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 8, 16, 0x258, TRUE
 # 116 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 16, 0x259, TRUE
+	setmetatile 9, 16, 0x267, TRUE
 # 117 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 16, 0x268, TRUE
-# 118 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
-# 119 "data/maps/TimahCity_Gym/scripts.pory"
-	playse SE_PUDDLE
-# 120 "data/maps/TimahCity_Gym/scripts.pory"
+# 118 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
+# 119 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 9, 16, 0x259, TRUE
+# 120 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 10, 16, 0x268, TRUE
 # 121 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 16, 0x23E, TRUE
+	special DrawWholeMapView
 # 122 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 11, 16, 0x23F, TRUE
+	playse SE_PUDDLE
 # 123 "data/maps/TimahCity_Gym/scripts.pory"
+	delay 4
+# 124 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 10, 16, 0x23E, TRUE
+# 125 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 11, 16, 0x23F, TRUE
+# 126 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 	return
 
 
 TimahCity_Gym_EventScript_Sprinkler1_ToW::
-# 128 "data/maps/TimahCity_Gym/scripts.pory"
-	playse SE_SWITCH
-# 129 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 8, 16, 0x247, TRUE
-# 130 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 16, 0x25A, TRUE
 # 131 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	playse SE_SWITCH
 # 132 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 8, 16, 0x247, TRUE
 # 133 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 16, 0x248, TRUE
+	setmetatile 9, 16, 0x25A, TRUE
 # 134 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 16, 0x25B, TRUE
+	special DrawWholeMapView
 # 135 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	delay 4
 # 136 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 9, 16, 0x248, TRUE
 # 137 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 16, 0x21D, FALSE
+	setmetatile 10, 16, 0x25B, TRUE
 # 138 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 11, 16, 0x25C, TRUE
-# 139 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
-# 140 "data/maps/TimahCity_Gym/scripts.pory"
+# 139 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
+# 140 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 10, 16, 0x21D, FALSE
 # 141 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 11, 16, 0x21F, FALSE
+	setmetatile 11, 16, 0x25C, TRUE
 # 142 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 143 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 6
+	delay 4
 # 144 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 16, 0x25D, TRUE
+	setmetatile 11, 16, 0x21F, FALSE
 # 145 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 146 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	delay 6
 # 147 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 16, 0x25E, TRUE
+	setmetatile 7, 16, 0x25D, TRUE
 # 148 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 149 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 150 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 16, 0x25F, TRUE
+	setmetatile 7, 16, 0x25E, TRUE
 # 151 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 152 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 153 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 16, 0x246, TRUE
+	setmetatile 7, 16, 0x25F, TRUE
 # 154 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 155 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 156 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 6, 16, 0x260, TRUE
+	setmetatile 7, 16, 0x246, TRUE
 # 157 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 158 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 159 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 16, 0x261, TRUE
+	setmetatile 6, 16, 0x260, TRUE
 # 160 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 6, 16, 0x245, TRUE
+	special DrawWholeMapView
 # 161 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	delay 4
 # 162 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 5, 16, 0x261, TRUE
 # 163 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 16, 0x262, TRUE
+	setmetatile 6, 16, 0x245, TRUE
 # 164 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 16, 0x244, TRUE
-# 165 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
-# 166 "data/maps/TimahCity_Gym/scripts.pory"
-	playse SE_PUDDLE
-# 167 "data/maps/TimahCity_Gym/scripts.pory"
+# 165 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
+# 166 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 4, 16, 0x262, TRUE
+# 167 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 5, 16, 0x244, TRUE
 # 168 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 3, 16, 0x227, TRUE
+	special DrawWholeMapView
 # 169 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 16, 0x228, TRUE
+	playse SE_PUDDLE
 # 170 "data/maps/TimahCity_Gym/scripts.pory"
+	delay 4
+# 171 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 3, 16, 0x227, TRUE
+# 172 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 4, 16, 0x228, TRUE
+# 173 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 	return
 
 
 TimahCity_Gym_EventScript_Sprinkler1_SetE::
-# 175 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 3, 16, 0x21D, FALSE
-# 176 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 16, 0x21F, FALSE
-# 177 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 16, 0x256, TRUE
 # 178 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 6, 16, 0x247, TRUE
+	setmetatile 3, 16, 0x21D, FALSE
 # 179 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 16, 0x257, TRUE
+	setmetatile 4, 16, 0x21F, FALSE
 # 180 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 8, 16, 0x258, TRUE
+	setmetatile 5, 16, 0x256, TRUE
 # 181 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 16, 0x259, TRUE
+	setmetatile 6, 16, 0x247, TRUE
 # 182 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 16, 0x23E, TRUE
+	setmetatile 7, 16, 0x257, TRUE
 # 183 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 8, 16, 0x258, TRUE
+# 184 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 9, 16, 0x259, TRUE
+# 185 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 10, 16, 0x23E, TRUE
+# 186 "data/maps/TimahCity_Gym/scripts.pory"
 	setmetatile 11, 16, 0x23F, TRUE
 	return
 
 
 TimahCity_Gym_EventScript_Sprinkler2::
-# 188 "data/maps/TimahCity_Gym/scripts.pory"
+# 191 "data/maps/TimahCity_Gym/scripts.pory"
 	lockall
-# 189 "data/maps/TimahCity_Gym/scripts.pory"
+# 192 "data/maps/TimahCity_Gym/scripts.pory"
 	compare VAR_TEMP_2, 0
 	goto_if_eq TimahCity_Gym_EventScript_Sprinkler2_2
-# 193 "data/maps/TimahCity_Gym/scripts.pory"
+# 196 "data/maps/TimahCity_Gym/scripts.pory"
 	call TimahCity_Gym_EventScript_Sprinkler2_ToE
-# 194 "data/maps/TimahCity_Gym/scripts.pory"
+# 197 "data/maps/TimahCity_Gym/scripts.pory"
 	setvar VAR_TEMP_2, 0
 TimahCity_Gym_EventScript_Sprinkler2_1:
-# 196 "data/maps/TimahCity_Gym/scripts.pory"
+# 199 "data/maps/TimahCity_Gym/scripts.pory"
 	releaseall
 	return
 
 TimahCity_Gym_EventScript_Sprinkler2_2:
-# 190 "data/maps/TimahCity_Gym/scripts.pory"
+# 193 "data/maps/TimahCity_Gym/scripts.pory"
 	call TimahCity_Gym_EventScript_Sprinkler2_ToW
-# 191 "data/maps/TimahCity_Gym/scripts.pory"
+# 194 "data/maps/TimahCity_Gym/scripts.pory"
 	setvar VAR_TEMP_2, 1
 	goto TimahCity_Gym_EventScript_Sprinkler2_1
 
 
 TimahCity_Gym_EventScript_Sprinkler2_ToW::
-# 200 "data/maps/TimahCity_Gym/scripts.pory"
-	playse SE_SWITCH
-# 201 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 8, 11, 0x269, TRUE
-# 202 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 11, 0x26A, TRUE
 # 203 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	playse SE_SWITCH
 # 204 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 8, 11, 0x269, TRUE
 # 205 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 11, 0x26B, TRUE
+	setmetatile 9, 11, 0x26A, TRUE
 # 206 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 11, 0x25B, TRUE
+	special DrawWholeMapView
 # 207 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	delay 4
 # 208 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 9, 11, 0x26B, TRUE
 # 209 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 11, 0x21D, FALSE
+	setmetatile 10, 11, 0x25B, TRUE
 # 210 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 11, 11, 0x25C, TRUE
-# 211 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
-# 212 "data/maps/TimahCity_Gym/scripts.pory"
+# 211 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
+# 212 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 10, 11, 0x21D, FALSE
 # 213 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 11, 11, 0x21F, FALSE
+	setmetatile 11, 11, 0x25C, TRUE
 # 214 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 215 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 6
+	delay 4
 # 216 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 11, 0x26C, TRUE
+	setmetatile 11, 11, 0x21F, FALSE
 # 217 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 218 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	delay 6
 # 219 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 11, 0x26D, TRUE
+	setmetatile 7, 11, 0x26C, TRUE
 # 220 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 221 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 222 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 11, 0x26E, TRUE
+	setmetatile 7, 11, 0x26D, TRUE
 # 223 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 224 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 225 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 11, 0x26F, TRUE
+	setmetatile 7, 11, 0x26E, TRUE
 # 226 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 227 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 228 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 6, 11, 0x270, TRUE
+	setmetatile 7, 11, 0x26F, TRUE
 # 229 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 230 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 231 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 11, 0x271, TRUE
+	setmetatile 6, 11, 0x270, TRUE
 # 232 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 6, 11, 0x272, TRUE
+	special DrawWholeMapView
 # 233 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	delay 4
 # 234 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 5, 11, 0x271, TRUE
 # 235 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 11, 0x262, TRUE
+	setmetatile 6, 11, 0x272, TRUE
 # 236 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 11, 0x273, TRUE
-# 237 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
-# 238 "data/maps/TimahCity_Gym/scripts.pory"
-	playse SE_PUDDLE
-# 239 "data/maps/TimahCity_Gym/scripts.pory"
+# 237 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
+# 238 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 4, 11, 0x262, TRUE
+# 239 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 5, 11, 0x273, TRUE
 # 240 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 3, 11, 0x227, TRUE
+	special DrawWholeMapView
 # 241 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 11, 0x228, TRUE
+	playse SE_PUDDLE
 # 242 "data/maps/TimahCity_Gym/scripts.pory"
+	delay 4
+# 243 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 3, 11, 0x227, TRUE
+# 244 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 4, 11, 0x228, TRUE
+# 245 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 	return
 
 
 TimahCity_Gym_EventScript_Sprinkler2_ToE::
-# 247 "data/maps/TimahCity_Gym/scripts.pory"
-	playse SE_SWITCH
-# 248 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 11, 0x274, TRUE
-# 249 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 6, 11, 0x23A, TRUE
 # 250 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	playse SE_SWITCH
 # 251 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 5, 11, 0x274, TRUE
 # 252 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 11, 0x264, TRUE
+	setmetatile 6, 11, 0x23A, TRUE
 # 253 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 11, 0x239, TRUE
+	special DrawWholeMapView
 # 254 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	delay 4
 # 255 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 4, 11, 0x264, TRUE
 # 256 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 3, 11, 0x265, TRUE
+	setmetatile 5, 11, 0x239, TRUE
 # 257 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 11, 0x21F, FALSE
-# 258 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
-# 259 "data/maps/TimahCity_Gym/scripts.pory"
+# 258 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
+# 259 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 3, 11, 0x265, TRUE
 # 260 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 3, 11, 0x21D, FALSE
+	setmetatile 4, 11, 0x21F, FALSE
 # 261 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 262 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 6
+	delay 4
 # 263 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 11, 0x26E, TRUE
+	setmetatile 3, 11, 0x21D, FALSE
 # 264 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 265 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	delay 6
 # 266 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 11, 0x26D, TRUE
+	setmetatile 7, 11, 0x26E, TRUE
 # 267 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 268 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 269 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 11, 0x26C, TRUE
+	setmetatile 7, 11, 0x26D, TRUE
 # 270 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 271 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 272 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 11, 0x23B, TRUE
+	setmetatile 7, 11, 0x26C, TRUE
 # 273 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 274 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 275 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 8, 11, 0x275, TRUE
+	setmetatile 7, 11, 0x23B, TRUE
 # 276 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 277 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 278 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 8, 11, 0x23C, TRUE
+	setmetatile 8, 11, 0x275, TRUE
 # 279 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 11, 0x276, TRUE
+	special DrawWholeMapView
 # 280 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	delay 4
 # 281 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 8, 11, 0x23C, TRUE
 # 282 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 11, 0x23D, TRUE
+	setmetatile 9, 11, 0x276, TRUE
 # 283 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 11, 0x268, TRUE
-# 284 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
-# 285 "data/maps/TimahCity_Gym/scripts.pory"
-	playse SE_PUDDLE
-# 286 "data/maps/TimahCity_Gym/scripts.pory"
+# 284 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
+# 285 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 9, 11, 0x23D, TRUE
+# 286 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 10, 11, 0x268, TRUE
 # 287 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 11, 0x23E, TRUE
+	special DrawWholeMapView
 # 288 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 11, 11, 0x23F, TRUE
+	playse SE_PUDDLE
 # 289 "data/maps/TimahCity_Gym/scripts.pory"
+	delay 4
+# 290 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 10, 11, 0x23E, TRUE
+# 291 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 11, 11, 0x23F, TRUE
+# 292 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 	return
 
 
 TimahCity_Gym_EventScript_Sprinkler2_SetW::
-# 294 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 3, 11, 0x227, TRUE
-# 295 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 11, 0x228, TRUE
-# 296 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 11, 0x273, TRUE
 # 297 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 6, 11, 0x272, TRUE
+	setmetatile 3, 11, 0x227, TRUE
 # 298 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 11, 0x26F, TRUE
+	setmetatile 4, 11, 0x228, TRUE
 # 299 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 8, 11, 0x269, TRUE
+	setmetatile 5, 11, 0x273, TRUE
 # 300 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 11, 0x26B, TRUE
+	setmetatile 6, 11, 0x272, TRUE
 # 301 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 11, 0x21D, FALSE
+	setmetatile 7, 11, 0x26F, TRUE
 # 302 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 8, 11, 0x269, TRUE
+# 303 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 9, 11, 0x26B, TRUE
+# 304 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 10, 11, 0x21D, FALSE
+# 305 "data/maps/TimahCity_Gym/scripts.pory"
 	setmetatile 11, 11, 0x21F, FALSE
 	return
 
 
 TimahCity_Gym_EventScript_Sprinkler3::
-# 307 "data/maps/TimahCity_Gym/scripts.pory"
+# 310 "data/maps/TimahCity_Gym/scripts.pory"
 	lockall
-# 308 "data/maps/TimahCity_Gym/scripts.pory"
+# 311 "data/maps/TimahCity_Gym/scripts.pory"
 	compare VAR_TEMP_3, 0
 	goto_if_eq TimahCity_Gym_EventScript_Sprinkler3_2
-# 312 "data/maps/TimahCity_Gym/scripts.pory"
+# 315 "data/maps/TimahCity_Gym/scripts.pory"
 	call TimahCity_Gym_EventScript_Sprinkler3_ToW
-# 313 "data/maps/TimahCity_Gym/scripts.pory"
+# 316 "data/maps/TimahCity_Gym/scripts.pory"
 	setvar VAR_TEMP_3, 0
 TimahCity_Gym_EventScript_Sprinkler3_1:
-# 315 "data/maps/TimahCity_Gym/scripts.pory"
+# 318 "data/maps/TimahCity_Gym/scripts.pory"
 	releaseall
 	return
 
 TimahCity_Gym_EventScript_Sprinkler3_2:
-# 309 "data/maps/TimahCity_Gym/scripts.pory"
+# 312 "data/maps/TimahCity_Gym/scripts.pory"
 	call TimahCity_Gym_EventScript_Sprinkler3_ToE
-# 310 "data/maps/TimahCity_Gym/scripts.pory"
+# 313 "data/maps/TimahCity_Gym/scripts.pory"
 	setvar VAR_TEMP_3, 1
 	goto TimahCity_Gym_EventScript_Sprinkler3_1
 
 
 TimahCity_Gym_EventScript_Sprinkler3_ToE::
-# 319 "data/maps/TimahCity_Gym/scripts.pory"
-	playse SE_SWITCH
-# 320 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 6, 0x286, TRUE
-# 321 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 6, 6, 0x278, TRUE
 # 322 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	playse SE_SWITCH
 # 323 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 5, 6, 0x286, TRUE
 # 324 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 6, 0x264, TRUE
+	setmetatile 6, 6, 0x278, TRUE
 # 325 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 6, 0x277, TRUE
+	special DrawWholeMapView
 # 326 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	delay 4
 # 327 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 4, 6, 0x264, TRUE
 # 328 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 3, 6, 0x265, TRUE
+	setmetatile 5, 6, 0x277, TRUE
 # 329 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 6, 0x21F, FALSE
-# 330 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
-# 331 "data/maps/TimahCity_Gym/scripts.pory"
+# 330 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
+# 331 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 3, 6, 0x265, TRUE
 # 332 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 3, 6, 0x21D, FALSE
+	setmetatile 4, 6, 0x21F, FALSE
 # 333 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 334 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 6
+	delay 4
 # 335 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 6, 0x283, TRUE
+	setmetatile 3, 6, 0x21D, FALSE
 # 336 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 337 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	delay 6
 # 338 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 6, 0x282, TRUE
+	setmetatile 7, 6, 0x283, TRUE
 # 339 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 340 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 341 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 6, 0x281, TRUE
+	setmetatile 7, 6, 0x282, TRUE
 # 342 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 343 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 344 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 6, 0x279, TRUE
+	setmetatile 7, 6, 0x281, TRUE
 # 345 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 346 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 347 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 8, 6, 0x287, TRUE
+	setmetatile 7, 6, 0x279, TRUE
 # 348 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 349 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 350 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 8, 6, 0x27A, TRUE
+	setmetatile 8, 6, 0x287, TRUE
 # 351 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 6, 0x288, TRUE
+	special DrawWholeMapView
 # 352 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	delay 4
 # 353 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 8, 6, 0x27A, TRUE
 # 354 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 6, 0x27B, TRUE
+	setmetatile 9, 6, 0x288, TRUE
 # 355 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 6, 0x289, TRUE
-# 356 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
-# 357 "data/maps/TimahCity_Gym/scripts.pory"
-	playse SE_PUDDLE
-# 358 "data/maps/TimahCity_Gym/scripts.pory"
+# 356 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
+# 357 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 9, 6, 0x27B, TRUE
+# 358 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 10, 6, 0x289, TRUE
 # 359 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 6, 0x27C, TRUE
+	special DrawWholeMapView
 # 360 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 11, 6, 0x27D, TRUE
+	playse SE_PUDDLE
 # 361 "data/maps/TimahCity_Gym/scripts.pory"
+	delay 4
+# 362 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 10, 6, 0x27C, TRUE
+# 363 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 11, 6, 0x27D, TRUE
+# 364 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 	return
 
 
 TimahCity_Gym_EventScript_Sprinkler3_ToW::
-# 366 "data/maps/TimahCity_Gym/scripts.pory"
-	playse SE_SWITCH
-# 367 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 8, 6, 0x22C, TRUE
-# 368 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 6, 0x27E, TRUE
 # 369 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	playse SE_SWITCH
 # 370 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 8, 6, 0x22C, TRUE
 # 371 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 6, 0x22C, TRUE
+	setmetatile 9, 6, 0x27E, TRUE
 # 372 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 6, 0x27F, TRUE
+	special DrawWholeMapView
 # 373 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	delay 4
 # 374 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 9, 6, 0x22C, TRUE
 # 375 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 6, 0x22C, TRUE
+	setmetatile 10, 6, 0x27F, TRUE
 # 376 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 11, 6, 0x280, TRUE
-# 377 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
-# 378 "data/maps/TimahCity_Gym/scripts.pory"
+# 377 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
+# 378 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 10, 6, 0x22C, TRUE
 # 379 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 11, 6, 0x22D, TRUE
+	setmetatile 11, 6, 0x280, TRUE
 # 380 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 381 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 6
+	delay 4
 # 382 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 6, 0x281, TRUE
+	setmetatile 11, 6, 0x22D, TRUE
 # 383 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 384 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	delay 6
 # 385 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 6, 0x282, TRUE
+	setmetatile 7, 6, 0x281, TRUE
 # 386 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 387 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 388 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 6, 0x283, TRUE
+	setmetatile 7, 6, 0x282, TRUE
 # 389 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 390 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 391 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 6, 0x22B, TRUE
+	setmetatile 7, 6, 0x283, TRUE
 # 392 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 393 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 394 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 6, 6, 0x284, TRUE
+	setmetatile 7, 6, 0x22B, TRUE
 # 395 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 # 396 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
 # 397 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 6, 0x285, TRUE
+	setmetatile 6, 6, 0x284, TRUE
 # 398 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 6, 6, 0x22A, TRUE
+	special DrawWholeMapView
 # 399 "data/maps/TimahCity_Gym/scripts.pory"
-	special DrawWholeMapView
+	delay 4
 # 400 "data/maps/TimahCity_Gym/scripts.pory"
-	delay 4
+	setmetatile 5, 6, 0x285, TRUE
 # 401 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 6, 0x262, TRUE
+	setmetatile 6, 6, 0x22A, TRUE
 # 402 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 6, 0x229, TRUE
-# 403 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
-# 404 "data/maps/TimahCity_Gym/scripts.pory"
-	playse SE_PUDDLE
-# 405 "data/maps/TimahCity_Gym/scripts.pory"
+# 403 "data/maps/TimahCity_Gym/scripts.pory"
 	delay 4
+# 404 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 4, 6, 0x262, TRUE
+# 405 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 5, 6, 0x229, TRUE
 # 406 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 3, 6, 0x227, TRUE
+	special DrawWholeMapView
 # 407 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 6, 0x228, TRUE
+	playse SE_PUDDLE
 # 408 "data/maps/TimahCity_Gym/scripts.pory"
+	delay 4
+# 409 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 3, 6, 0x227, TRUE
+# 410 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 4, 6, 0x228, TRUE
+# 411 "data/maps/TimahCity_Gym/scripts.pory"
 	special DrawWholeMapView
 	return
 
 
 TimahCity_Gym_EventScript_Sprinkler3_SetE::
-# 413 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 3, 6, 0x21D, FALSE
-# 414 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 4, 6, 0x21F, FALSE
-# 415 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 5, 6, 0x277, TRUE
 # 416 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 6, 6, 0x278, TRUE
+	setmetatile 3, 6, 0x21D, FALSE
 # 417 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 7, 6, 0x279, TRUE
+	setmetatile 4, 6, 0x21F, FALSE
 # 418 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 8, 6, 0x27A, TRUE
+	setmetatile 5, 6, 0x277, TRUE
 # 419 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 9, 6, 0x27B, TRUE
+	setmetatile 6, 6, 0x278, TRUE
 # 420 "data/maps/TimahCity_Gym/scripts.pory"
-	setmetatile 10, 6, 0x27C, TRUE
+	setmetatile 7, 6, 0x279, TRUE
 # 421 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 8, 6, 0x27A, TRUE
+# 422 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 9, 6, 0x27B, TRUE
+# 423 "data/maps/TimahCity_Gym/scripts.pory"
+	setmetatile 10, 6, 0x27C, TRUE
+# 424 "data/maps/TimahCity_Gym/scripts.pory"
 	setmetatile 11, 6, 0x27D, TRUE
 	return
 
 
 TimahCity_Gym_EventScript_RestoreSprinklers::
-# 426 "data/maps/TimahCity_Gym/scripts.pory"
+# 429 "data/maps/TimahCity_Gym/scripts.pory"
 	compare VAR_TEMP_1, 1
 	goto_if_eq TimahCity_Gym_EventScript_RestoreSprinklers_2
 TimahCity_Gym_EventScript_RestoreSprinklers_1:
-# 429 "data/maps/TimahCity_Gym/scripts.pory"
+# 432 "data/maps/TimahCity_Gym/scripts.pory"
 	compare VAR_TEMP_2, 1
 	goto_if_eq TimahCity_Gym_EventScript_RestoreSprinklers_5
 TimahCity_Gym_EventScript_RestoreSprinklers_4:
-# 432 "data/maps/TimahCity_Gym/scripts.pory"
+# 435 "data/maps/TimahCity_Gym/scripts.pory"
 	compare VAR_TEMP_3, 1
 	goto_if_eq TimahCity_Gym_EventScript_RestoreSprinklers_8
 TimahCity_Gym_EventScript_RestoreSprinklers_7:
 	return
 
 TimahCity_Gym_EventScript_RestoreSprinklers_2:
-# 427 "data/maps/TimahCity_Gym/scripts.pory"
+# 430 "data/maps/TimahCity_Gym/scripts.pory"
 	call TimahCity_Gym_EventScript_Sprinkler1_SetE
 	goto TimahCity_Gym_EventScript_RestoreSprinklers_1
 
 TimahCity_Gym_EventScript_RestoreSprinklers_5:
-# 430 "data/maps/TimahCity_Gym/scripts.pory"
+# 433 "data/maps/TimahCity_Gym/scripts.pory"
 	call TimahCity_Gym_EventScript_Sprinkler2_SetW
 	goto TimahCity_Gym_EventScript_RestoreSprinklers_4
 
 TimahCity_Gym_EventScript_RestoreSprinklers_8:
-# 433 "data/maps/TimahCity_Gym/scripts.pory"
+# 436 "data/maps/TimahCity_Gym/scripts.pory"
 	call TimahCity_Gym_EventScript_Sprinkler3_SetE
 	goto TimahCity_Gym_EventScript_RestoreSprinklers_7
 
 
+TimahCity_Gym_EventScript_Rematch::
+# 493 "data/maps/TimahCity_Gym/scripts.pory"
+	lock
+# 494 "data/maps/TimahCity_Gym/scripts.pory"
+	faceplayer
+# 495 "data/maps/TimahCity_Gym/scripts.pory"
+	goto_if_set FLAG_DAILY_REMATCH_HANA, TimahCity_Gym_EventScript_Rematch_2
+# 500 "data/maps/TimahCity_Gym/scripts.pory"
+	msgbox TimahCity_Gym_EventScript_Rematch_Text_1, MSGBOX_YESNO
+# 501 "data/maps/TimahCity_Gym/scripts.pory"
+	compare VAR_RESULT, NO
+	goto_if_eq TimahCity_Gym_EventScript_Rematch_5
+# 506 "data/maps/TimahCity_Gym/scripts.pory"
+	closemessage
+# 507 "data/maps/TimahCity_Gym/scripts.pory"
+	trainerbattle_no_intro TRAINER_LEADER_HANA_2, TimahCity_Gym_Text_RematchDefeat
+# 508 "data/maps/TimahCity_Gym/scripts.pory"
+	setflag FLAG_DAILY_REMATCH_HANA
+# 509 "data/maps/TimahCity_Gym/scripts.pory"
+	msgbox TimahCity_Gym_EventScript_Rematch_Text_3
+# 510 "data/maps/TimahCity_Gym/scripts.pory"
+	release
+	end
+
+TimahCity_Gym_EventScript_Rematch_2:
+# 496 "data/maps/TimahCity_Gym/scripts.pory"
+	msgbox TimahCity_Gym_EventScript_Rematch_Text_0
+# 497 "data/maps/TimahCity_Gym/scripts.pory"
+	release
+	end
+
+TimahCity_Gym_EventScript_Rematch_5:
+# 502 "data/maps/TimahCity_Gym/scripts.pory"
+	msgbox TimahCity_Gym_EventScript_Rematch_Text_2
+# 503 "data/maps/TimahCity_Gym/scripts.pory"
+	release
+	end
+
+
 TimahCity_Gym_EventScript_Defeated_Text_0:
-# 23 "data/maps/TimahCity_Gym/scripts.pory"
+# 26 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "{PLAYER} received the Orchid Badge!$"
 
 TimahCity_Gym_EventScript_Guide_Text_0:
-# 31 "data/maps/TimahCity_Gym/scripts.pory"
+# 34 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "You beat Hana! Her garden's never\n"
 	.string "looked so well watered.$"
 
 TimahCity_Gym_EventScript_Guide_Text_1:
-# 33 "data/maps/TimahCity_Gym/scripts.pory"
+# 36 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "Hey, Challenger! Hana's garden is\n"
 	.string "watered by sprinklers, and their spray\l"
 	.string "closes off the gaps in the hedges.\p"
@@ -825,72 +877,99 @@ TimahCity_Gym_EventScript_Guide_Text_1:
 	.string "them!$"
 
 TimahCity_Gym_EventScript_Statue_Text_0:
-# 40 "data/maps/TimahCity_Gym/scripts.pory"
+# 43 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "Timah City Pokémon Gym\p"
 	.string "Hana's certified Trainers:\n"
 	.string "{PLAYER}$"
 
 TimahCity_Gym_EventScript_Statue_Text_1:
-# 42 "data/maps/TimahCity_Gym/scripts.pory"
+# 45 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "Timah City Pokémon Gym\p"
 	.string "Hana's certified Trainers:\n"
 	.string "None yet.$"
 
+TimahCity_Gym_EventScript_Rematch_Text_0:
+# 496 "data/maps/TimahCity_Gym/scripts.pory"
+	.string "We've battled once today. Let the soil\n"
+	.string "rest, and come back tomorrow.$"
+
+TimahCity_Gym_EventScript_Rematch_Text_1:
+# 500 "data/maps/TimahCity_Gym/scripts.pory"
+	.string "Back in my garden? Everything has\n"
+	.string "grown since you were here, my Pokémon\l"
+	.string "most of all.\p"
+	.string "Shall I show you?$"
+
+TimahCity_Gym_EventScript_Rematch_Text_2:
+# 502 "data/maps/TimahCity_Gym/scripts.pory"
+	.string "Then stop and smell the orchids on your\n"
+	.string "way out.$"
+
+TimahCity_Gym_EventScript_Rematch_Text_3:
+# 509 "data/maps/TimahCity_Gym/scripts.pory"
+	.string "Come again tomorrow. A garden needs a\n"
+	.string "day to recover.$"
+
 TimahCity_Gym_Text_Intro::
-# 439 "data/maps/TimahCity_Gym/scripts.pory"
+# 442 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "Welcome to my garden. My orchids bloom\n"
 	.string "nowhere else in the world, and neither\l"
 	.string "does my battling style!$"
 
 TimahCity_Gym_Text_Defeat::
-# 443 "data/maps/TimahCity_Gym/scripts.pory"
+# 446 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "Oh my… you pruned my team right back.$"
 
 TimahCity_Gym_Text_Post::
-# 447 "data/maps/TimahCity_Gym/scripts.pory"
+# 450 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "Treat every living thing as gently as an\n"
 	.string "orchid and it will grow strong for you.$"
 
 TimahCity_Gym_Text_SuriaIntro::
-# 451 "data/maps/TimahCity_Gym/scripts.pory"
+# 454 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "I water these beds every morning. Don't\n"
 	.string "you dare trample them!$"
 
 TimahCity_Gym_Text_SuriaDefeat::
-# 455 "data/maps/TimahCity_Gym/scripts.pory"
+# 458 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "Wilted…$"
 
 TimahCity_Gym_Text_SuriaPost::
-# 459 "data/maps/TimahCity_Gym/scripts.pory"
+# 462 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "Each sprinkler only waters one side at a\n"
 	.string "time. Think about which gap you want\l"
 	.string "open.$"
 
 TimahCity_Gym_Text_WeiMingIntro::
-# 463 "data/maps/TimahCity_Gym/scripts.pory"
+# 466 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "You found your way in here? Then you've\n"
 	.string "earned a battle!$"
 
 TimahCity_Gym_Text_WeiMingDefeat::
-# 467 "data/maps/TimahCity_Gym/scripts.pory"
+# 470 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "I got lost in the hedges again…$"
 
 TimahCity_Gym_Text_WeiMingPost::
-# 471 "data/maps/TimahCity_Gym/scripts.pory"
+# 474 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "Sometimes you have to turn a sprinkler\n"
 	.string "you've already turned once.$"
 
 TimahCity_Gym_Text_KamalaIntro::
-# 475 "data/maps/TimahCity_Gym/scripts.pory"
+# 478 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "Smell that? Fresh blooms after the rain.\n"
 	.string "My Pokémon love it.$"
 
 TimahCity_Gym_Text_KamalaDefeat::
-# 479 "data/maps/TimahCity_Gym/scripts.pory"
+# 482 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "Such a lovely battle. Like a breath of\n"
 	.string "spring air.$"
 
 TimahCity_Gym_Text_KamalaPost::
-# 483 "data/maps/TimahCity_Gym/scripts.pory"
+# 486 "data/maps/TimahCity_Gym/scripts.pory"
 	.string "Hana is just up ahead. Her Iyepure is\n"
 	.string "her pride and joy.$"
+
+TimahCity_Gym_Text_RematchDefeat::
+# 514 "data/maps/TimahCity_Gym/scripts.pory"
+	.string "Pruned right back again! They'll grow\n"
+	.string "thicker for it.$"

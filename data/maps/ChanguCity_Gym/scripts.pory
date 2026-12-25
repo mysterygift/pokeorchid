@@ -286,6 +286,9 @@ script ChanguCity_Gym_EventScript_Lift {
 // ------------------------------------------------------------------ 6F: Larry
 
 script ChanguCity_Gym_EventScript_Larry {
+    if (flag(FLAG_IS_CHAMPION) && flag(FLAG_BADGE07_GET)) {
+        goto(ChanguCity_Gym_EventScript_Rematch)
+    }
     trainerbattle_single(TRAINER_LEADER_LARRY, ChanguCity_Gym_Text_Intro, ChanguCity_Gym_Text_Defeat, ChanguCity_Gym_EventScript_Defeated, NO_MUSIC)
     msgbox(ChanguCity_Gym_Text_Post, MSGBOX_AUTOCLOSE)
     end
@@ -467,3 +470,32 @@ text ChanguCity_Gym_Text_BoonHuatIntro {
 text ChanguCity_Gym_Text_BoonHuatDefeat {
     format("And… relax.")
 }
+
+// ------------------------------------------------------------------ G6: rematch
+// Once the player is Champion, once a day, with TRAINER_LEADER_LARRY_2 (dev_scripts/g6_rematches/install.py)
+script ChanguCity_Gym_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_REMATCH_LARRY)) {
+        msgbox(format("One battle a day. That's normal. Come back tomorrow."))
+        release
+        end
+    }
+    msgbox(format("Larry: Oh. You again. The League says I have to offer you a rematch. So. Rematch?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Good. I'll get back to my nap."))
+        release
+        end
+    }
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_LARRY_2, ChanguCity_Gym_Text_RematchDefeat)
+    setflag(FLAG_DAILY_REMATCH_LARRY)
+    msgbox(format("Tomorrow, if you must. I'll be here. Unfortunately."))
+    release
+    end
+}
+
+text ChanguCity_Gym_Text_RematchDefeat {
+    format("…Well. That's that, then. Again.")
+}
+// ------------------------------------------------------------------ end of G6

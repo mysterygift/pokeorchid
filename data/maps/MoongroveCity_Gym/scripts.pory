@@ -18,6 +18,9 @@ script MoongroveCity_Gym_EventScript_Boat {
 }
 
 script MoongroveCity_Gym_EventScript_Leader {
+    if (flag(FLAG_IS_CHAMPION) && flag(FLAG_BADGE04_GET)) {
+        goto(MoongroveCity_Gym_EventScript_Rematch)
+    }
     trainerbattle_double(TRAINER_LEADER_TORK, MoongroveCity_Gym_Text_Intro, MoongroveCity_Gym_Text_Defeat, MoongroveCity_Gym_Text_NotEnough, MoongroveCity_Gym_EventScript_Defeated, NO_MUSIC)
     msgbox(MoongroveCity_Gym_Text_Post, MSGBOX_AUTOCLOSE)
 }
@@ -136,3 +139,32 @@ text MoongroveCity_Gym_Text_JunHaoDefeat {
 text MoongroveCity_Gym_Text_JunHaoPost {
     format("Tork's deck is just over there. He's been sitting so still I thought he was a statue.")
 }
+
+// ------------------------------------------------------------------ G6: rematch
+// Once the player is Champion, once a day, with TRAINER_LEADER_TORK_2 (dev_scripts/g6_rematches/install.py)
+script MoongroveCity_Gym_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_REMATCH_TORK)) {
+        msgbox(format("I've fished enough for one day. The tide's out. Tomorrow."))
+        release
+        end
+    }
+    msgbox(format("Tork: Back for another cast? My Pokémon have been biting all week. Fish in pairs again?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Patience. The fish aren't going anywhere."))
+        release
+        end
+    }
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_TORK_2, MoongroveCity_Gym_Text_RematchDefeat)
+    setflag(FLAG_DAILY_REMATCH_TORK)
+    msgbox(format("Come back tomorrow. The tide'll be different."))
+    release
+    end
+}
+
+text MoongroveCity_Gym_Text_RematchDefeat {
+    format("Got away from me again. The big ones always do.")
+}
+// ------------------------------------------------------------------ end of G6
