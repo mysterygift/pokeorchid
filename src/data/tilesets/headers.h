@@ -2898,3 +2898,123 @@ const struct Tileset gTileset_EightIsland =
     .metatileAttributes = gMetatileAttributes_EightIsland,
     .callback = InitTilesetAnim_Rustboro,
 };
+
+// Sevii: the owner's pieces for the longer sea routes, at half size (dev_scripts/sevii_sea_routes/install.py)
+const struct Tileset gTileset_SeviiSea =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiSea,
+    .palettes = gTilesetPalettes_SeviiSea,
+    .metatiles = gMetatiles_SeviiSea,
+    .metatileAttributes = gMetatileAttributes_SeviiSea,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 2 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit2,
+    .palettes = gTilesetPalettes_IndustrialParkUnit2,
+    .metatiles = gMetatiles_IndustrialParkUnit2,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit2,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 4 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit4 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit4,
+    .palettes = gTilesetPalettes_IndustrialParkUnit4,
+    .metatiles = gMetatiles_IndustrialParkUnit4,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit4,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 3 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit3,
+    .palettes = gTilesetPalettes_IndustrialParkUnit3,
+    .metatiles = gMetatiles_IndustrialParkUnit3,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit3,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 1 office at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit1Office =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit1Office,
+    .palettes = gTilesetPalettes_IndustrialParkUnit1Office,
+    .metatiles = gMetatiles_IndustrialParkUnit1Office,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit1Office,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 1 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit1,
+    .palettes = gTilesetPalettes_IndustrialParkUnit1,
+    .metatiles = gMetatiles_IndustrialParkUnit1,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit1,
+    .callback = NULL,
+};
+
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const struct Tileset gTileset_BattleGarden =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleGarden,
+    .palettes = gTilesetPalettes_BattleGarden,
+    .metatiles = gMetatiles_BattleGarden,
+    .metatileAttributes = gMetatileAttributes_BattleGarden,
+    .callback = NULL,
+};
+
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const struct Tileset gTileset_BattleGardenPavilion =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleGardenPavilion,
+    .palettes = gTilesetPalettes_BattleGardenPavilion,
+    .metatiles = gMetatiles_BattleGardenPavilion,
+    .metatileAttributes = gMetatileAttributes_BattleGardenPavilion,
+    .callback = NULL,
+};
+
+// Bura City and Route 309: gTileset_TosaPort with the TV studio (same ids and tile slots for everything TosaPort's maps use here)
+const struct Tileset gTileset_BuraCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BuraCity,
+    .palettes = gTilesetPalettes_BuraCity,
+    .metatiles = gMetatiles_BuraCity,
+    .metatileAttributes = gMetatileAttributes_BuraCity,
+    .callback = InitTilesetAnim_BuraCity,
+};
+
+// Inside the Bura City TV studio (primary gTileset_Building)
+const struct Tileset gTileset_TVStudio =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TVStudio,
+    .palettes = gTilesetPalettes_TVStudio,
+    .metatiles = gMetatiles_TVStudio,
+    .metatileAttributes = gMetatileAttributes_TVStudio,
+    .callback = NULL,
+};

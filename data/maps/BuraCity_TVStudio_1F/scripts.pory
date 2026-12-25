@@ -1,0 +1,14 @@
+// 1F  reception: written by dev_scripts/tv_studio/install.py
+mapscripts BuraCity_TVStudio_1F_MapScripts {}
+
+script BuraCity_TVStudio_1F_EventScript_Receptionist {
+    msgbox(format("Welcome to the studio! We're live right now, so please keep your voice down near the studio door. If you're a guest, take a seat and someone will come and fetch you."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_1F_EventScript_Guest {
+    msgbox(format("I'm on tomorrow's programme to talk about my Skitty's sailing club. They gave me a script, but I keep reading it to the sofa. I just hope I don't freeze when the camera turns my way."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_1F_EventScript_SecurityGuard {
+    msgbox(format("I'm the security guard. Everyone who comes in signs in at the desk, and I walk guests up when they're called.\pMostly I stop people's Pokémon from wandering into the lift."), MSGBOX_NPC)
+}

@@ -1,0 +1,92 @@
+// Orchid W7: Marlin Co.'s Unit 4, "No entry", the second of the four units (docs/orchid/water_plant_w7.md, part 1).
+// In from Unit 2's door. The belts carry the player (the game's moving floors, MB_WALK_*: each belt square's own behaviour). The lever
+// in the booth turns every belt round: src/marlin_co.c paints the room's other state, packed by dev_scripts/water_plant/w7_install.py.
+// The lever stays pulled through battles and goes back when the player leaves (FLAG_TEMP_MARLIN_TURNED). w7_proofs.py proves the room:
+// the crate with code 2 needs the belts both ways round, and nothing traps the player. Code 2 opens the door to Unit 3.
+
+mapscripts IndustrialPark_Unit4_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_TEMP_MARLIN_TURNED)) {
+            call(IndustrialPark_Unit4_EventScript_PaintBelts)
+        }
+        if (flag(FLAG_MARLIN_UNIT3_DOOR)) {
+            call(IndustrialPark_Unit4_EventScript_OpenDoor)
+        }
+    }
+}
+
+script IndustrialPark_Unit4_EventScript_PaintBelts {
+    setvar(VAR_0x8004, 0)
+    if (flag(FLAG_TEMP_MARLIN_TURNED)) {
+        setvar(VAR_0x8005, TRUE)
+    } else {
+        setvar(VAR_0x8005, FALSE)
+    }
+    callnative(MarlinCo_PaintState)
+}
+
+script IndustrialPark_Unit4_EventScript_OpenDoor {
+    setvar(VAR_0x8004, 24)
+    setvar(VAR_0x8005, 1)
+    callnative(MarlinCo_OpenSquare)
+}
+
+script IndustrialPark_Unit4_EventScript_Lever {
+    lockall
+    msgbox(format("It's the lever for the sorting belts. Pull it?"), MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        if (flag(FLAG_TEMP_MARLIN_TURNED)) {
+            clearflag(FLAG_TEMP_MARLIN_TURNED)
+        } else {
+            setflag(FLAG_TEMP_MARLIN_TURNED)
+        }
+        playse(SE_SWITCH)
+        call(IndustrialPark_Unit4_EventScript_PaintBelts)
+        special(DrawWholeMapView)
+        playse(SE_BANG)
+        waitse
+        msgbox(format("Clunk! Every belt in the unit has turned round."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script IndustrialPark_Unit4_EventScript_Crate {
+    lockall
+    msgbox(format("It's a crate addressed to Changu City. Somebody has stencilled 6082 on its lid, under an arrow to Unit 3."), MSGBOX_DEFAULT)
+    setflag(FLAG_MARLIN_CODE_2)
+    releaseall
+}
+
+script IndustrialPark_Unit4_EventScript_Keypad {
+    lockall
+    if (flag(FLAG_MARLIN_UNIT3_DOOR)) {
+        msgbox(format("The door to the next unit is open."), MSGBOX_DEFAULT)
+    } elif (flag(FLAG_MARLIN_CODE_2)) {
+        msgbox(format("You key in the code from the crate."), MSGBOX_DEFAULT)
+        playse(SE_PIN)
+        waitse
+        setflag(FLAG_MARLIN_UNIT3_DOOR)
+        call(IndustrialPark_Unit4_EventScript_OpenDoor)
+        special(DrawWholeMapView)
+        playse(SE_DOOR)
+        msgbox(format("The lock clicks, and the door to Unit 3 opens."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("The door is locked. The keypad beside it wants a four-digit code."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script IndustrialPark_Unit4_EventScript_Worker {
+    msgbox(format("Everything in here goes round on the belts. The booth turns them round."), MSGBOX_NPC)
+}
+
+script IndustrialPark_Unit4_EventScript_GruntNorth {
+    trainerbattle_single(TRAINER_GRUNT_MARLIN_3, format("No entry means no entry! Didn't you read the sign?"), format("Go on, then. The belts will take you for a ride."))
+    msgbox(format("Every crate in here is water for some town. They'll pay what we ask for it, too."), MSGBOX_AUTOCLOSE)
+}
+
+script IndustrialPark_Unit4_EventScript_GruntSouth {
+    trainerbattle_single(TRAINER_GRUNT_MARLIN_4, format("Keep your hands off that lever. It's my job to pull it!"), format("Fine, pull it yourself, then."))
+    msgbox(format("I've been riding these belts all day. I'm starting to feel seasick."), MSGBOX_AUTOCLOSE)
+}

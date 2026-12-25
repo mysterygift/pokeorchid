@@ -132,11 +132,11 @@
 #define FLAG_RECEIVED_SECRET_POWER           0x60
 #define FLAG_MET_TEAM_AQUA_HARBOR            0x61
 #define FLAG_TV_EXPLAINED                    0x62 // FREE
-#define FLAG_MAUVILLE_GYM_BARRIERS_STATE     0x63 // FREE
+#define FLAG_MARLIN_OFFICE_REACHED           0x63 // Orchid W7: the player has been up to Unit 1's office, so its crane stays clear of the stairs (was FLAG_MAUVILLE_GYM_BARRIERS_STATE)
 #define FLAG_MOSSDEEP_GYM_SWITCH_1           0x64 // FREE - vanilla: Leftover from the RS version of Mossdeep Gym, functionally unused
-#define FLAG_MOSSDEEP_GYM_SWITCH_2           0x65 // FREE
-#define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 // FREE
-#define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 // FREE
+#define FLAG_MARLIN_POWER_LIGHTS             0x65 // Orchid W7: Unit 3's panel: the lights take power (was FLAG_MOSSDEEP_GYM_SWITCH_2)
+#define FLAG_MARLIN_POWER_LIFT               0x66 // Orchid W7: Unit 3's panel: the goods lift takes power (was FLAG_MOSSDEEP_GYM_SWITCH_3)
+#define FLAG_MARLIN_POWER_SHUTTER            0x67 // Orchid W7: Unit 3's panel: the shutter to Unit 1 takes power (was FLAG_MOSSDEEP_GYM_SWITCH_4)
 
 #define FLAG_HIDE_NEWMOON_DARKRAI 0x68 // Orchid voyages: Darkrai gone until the next voyage
 
@@ -319,17 +319,17 @@
 #define FLAG_RECEIVED_EXP_SHARE              0x110
 #define FLAG_POKERUS_EXPLAINED               0x111
 #define FLAG_RECEIVED_RUNNING_SHOES          0x112
-#define FLAG_RECEIVED_QUICK_CLAW             0x113 // FREE
-#define FLAG_RECEIVED_KINGS_ROCK             0x114 // FREE
-#define FLAG_RECEIVED_MACHO_BRACE            0x115 // FREE
-#define FLAG_RECEIVED_SOOTHE_BELL            0x116 // FREE
-#define FLAG_RECEIVED_WHITE_HERB             0x117 // FREE
+#define FLAG_MARLIN_CODE_1           0x113 // Orchid W7: Unit 2's clipboard has been read: code 1, for the door to Unit 4 (was FLAG_RECEIVED_QUICK_CLAW)
+#define FLAG_MARLIN_UNIT4_DOOR       0x114 // Orchid W7: code 1 keyed in: Unit 2's door to Unit 4 is open (was FLAG_RECEIVED_KINGS_ROCK)
+#define FLAG_MARLIN_CODE_2           0x115 // Orchid W7: the crate in Unit 4 has been read: code 2, for the door to Unit 3 (was FLAG_RECEIVED_MACHO_BRACE)
+#define FLAG_MARLIN_UNIT3_DOOR       0x116 // Orchid W7: code 2 keyed in: Unit 4's door to Unit 3 is open (was FLAG_RECEIVED_SOOTHE_BELL)
+#define FLAG_MARLIN_CODE_3           0x117 // Orchid W7: Unit 3's whiteboard has been read: code 3, for the fire door to Unit 1 (was FLAG_RECEIVED_WHITE_HERB)
 #define FLAG_RECEIVED_CHEF_OLD_GATEAU        0x118 // Orchid: Tosa Port chef's free Old Gateau (A Taste of Home); was FLAG_RECEIVED_SOFT_SAND
 #define FLAG_ENABLE_PROF_BIRCH_MATCH_CALL    0x119
 #define FLAG_ENABLE_PROF_PALM_MATCH_CALL     FLAG_ENABLE_PROF_BIRCH_MATCH_CALL // Orchid: Birch's phone contact is Prof. Palm
-#define FLAG_RECEIVED_CLEANSE_TAG            0x11A // FREE
-#define FLAG_RECEIVED_FOCUS_BAND             0x11B // FREE
-#define FLAG_DECLINED_WALLY_BATTLE_MAUVILLE  0x11C // FREE
+#define FLAG_MARLIN_UNIT1_DOOR       0x11A // Orchid W7: code 3 keyed in: Unit 3's fire door to Unit 1 is open (was FLAG_RECEIVED_CLEANSE_TAG)
+#define FLAG_MARLIN_SHIP_PAPERS      0x11B // Orchid W7: the foreman in Unit 1's office is beaten and the ship's papers are found (was FLAG_RECEIVED_FOCUS_BAND)
+#define FLAG_MARLIN_FRONT_OPEN       0x11C // Orchid W7: Unit 1's front shutter has been raised from inside, onto the Industrial Park (was FLAG_DECLINED_WALLY_BATTLE_MAUVILLE)
 #define FLAG_RECEIVED_DEVON_SCOPE            0x11D // FREE
 #define FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE  0x11E // FREE
 #define FLAG_MET_DEVON_EMPLOYEE              0x11F // FREE
@@ -1150,29 +1150,29 @@
 #define FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL                   0x43B // FREE
 #define FLAG_ITEM_SEVII_SIX_ISLAND_WATER_PATH_ELIXIR                0x43C // Sevii (was FLAG_ITEM_VICTORY_ROAD_1F_MAX_ELIXIR)
 #define FLAG_ITEM_VICTORY_ROAD_1F_PP_UP                             0x43D // FREE
-#define FLAG_ITEM_VICTORY_ROAD_B1F_TM_PSYCHIC                       0x43E // FREE
+#define FLAG_ITEM_SEVII_SEA_ROUTE_A_BIG_PEARL                       0x43E // Sevii (was FLAG_ITEM_VICTORY_ROAD_B1F_TM_PSYCHIC)
 #define FLAG_ITEM_SEVII_FOUR_ISLAND_ICEFALL_CAVE_B1F_FULL_RESTORE   0x43F // Sevii (was FLAG_ITEM_VICTORY_ROAD_B1F_FULL_RESTORE)
-#define FLAG_ITEM_VICTORY_ROAD_B2F_FULL_HEAL                        0x440 // FREE
-#define FLAG_ITEM_MT_PYRE_6F_TM_SHADOW_BALL                         0x441 // FREE
-#define FLAG_ITEM_SEAFLOOR_CAVERN_ROOM_9_TM_EARTHQUAKE              0x442 // FREE
-#define FLAG_ITEM_FIERY_PATH_TM_TOXIC                               0x443 // FREE
-#define FLAG_ITEM_ROUTE_124_RED_SHARD                               0x444 // FREE
-#define FLAG_ITEM_ROUTE_124_BLUE_SHARD                              0x445 // FREE
+#define FLAG_ITEM_SEVII_SEA_ROUTE_A_MIRACLE_SEED                    0x440 // Sevii (was FLAG_ITEM_VICTORY_ROAD_B2F_FULL_HEAL)
+#define FLAG_ITEM_SEVII_SEA_ROUTE_B_HARD_STONE                      0x441 // Sevii (was FLAG_ITEM_MT_PYRE_6F_TM_SHADOW_BALL)
+#define FLAG_ITEM_SEVII_SEA_ROUTE_B_MAX_REVIVE                      0x442 // Sevii (was FLAG_ITEM_SEAFLOOR_CAVERN_ROOM_9_TM_EARTHQUAKE)
+#define FLAG_ITEM_SEVII_SEA_ROUTE_C_SUN_STONE                       0x443 // Sevii (was FLAG_ITEM_FIERY_PATH_TM_TOXIC)
+#define FLAG_ITEM_SEVII_SEA_ROUTE_C_LEAF_STONE                      0x444 // Sevii (was FLAG_ITEM_ROUTE_124_RED_SHARD)
+#define FLAG_ITEM_SEVII_SEA_ROUTE_C2_KINGS_ROCK                     0x445 // Sevii (was FLAG_ITEM_ROUTE_124_BLUE_SHARD)
 #define FLAG_ITEM_NIGHT_SAFARI_DUSK_STONE                           0x446
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_1F_HARBOR_MAIL               0x447 // FREE
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_ESCAPE_ROPE              0x448 // FREE
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_B1F_DIVE_BALL              0x449 // FREE
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_TM_ICE_BEAM              0x44A // FREE
+#define FLAG_ITEM_SEVII_SEA_ROUTE_C2_SILVER_POWDER                  0x447 // Sevii (was FLAG_ITEM_ABANDONED_SHIP_ROOMS_1F_HARBOR_MAIL)
+#define FLAG_ITEM_SEVII_SEA_ROUTE_D2_SHARP_BEAK                     0x448 // Sevii (was FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_ESCAPE_ROPE)
+#define FLAG_ITEM_SEVII_SEA_ROUTE_D2_NUGGET                         0x449 // Sevii (was FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_B1F_DIVE_BALL)
+#define FLAG_ITEM_SEVII_SEA_ROUTE_D_DUSK_STONE                      0x44A // Sevii (was FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_TM_ICE_BEAM)
 #define FLAG_ITEM_SEVII_TWO_ISLAND_REVIVE                           0x44B // Sevii (was FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_1F_REVIVE)
-#define FLAG_ITEM_ABANDONED_SHIP_CAPTAINS_OFFICE_STORAGE_KEY        0x44C // FREE
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_3_WATER_STONE    0x44D // FREE
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_1_TM_RAIN_DANCE  0x44E // FREE
-#define FLAG_ITEM_ROUTE_121_CARBOS                                  0x44F // FREE
+#define FLAG_ITEM_SEVII_SEA_ROUTE_D_BLACK_GLASSES                   0x44C // Sevii (was FLAG_ITEM_ABANDONED_SHIP_CAPTAINS_OFFICE_STORAGE_KEY)
+#define FLAG_ITEM_SEVII_UNDERWATER_A_STAR_PIECE                     0x44D // Sevii (was FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_3_WATER_STONE)
+#define FLAG_ITEM_SEVII_UNDERWATER_B_BIG_PEARL                      0x44E // Sevii (was FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_1_TM_RAIN_DANCE)
+#define FLAG_ITEM_SEVII_UNDERWATER_C_HEART_SCALE                    0x44F // Sevii (was FLAG_ITEM_ROUTE_121_CARBOS)
 #define FLAG_ITEM_EON_ISLAND_LATIASITE                              0x450 // Orchid voyages: Eon Island mega stone item ball
 #define FLAG_ITEM_EON_ISLAND_LATIOSITE                              0x451 // Orchid voyages: Eon Island mega stone item ball
-#define FLAG_ITEM_ROUTE_119_HYPER_POTION_2                          0x452 // FREE
-#define FLAG_ITEM_ROUTE_120_HYPER_POTION                            0x453 // FREE
-#define FLAG_ITEM_ROUTE_120_NEST_BALL                               0x454 // FREE
+#define FLAG_ITEM_SEVII_UNDERWATER_C2_MYSTIC_WATER                  0x452 // Sevii (was FLAG_ITEM_ROUTE_119_HYPER_POTION_2)
+#define FLAG_ITEM_SEVII_UNDERWATER_D2_DRAGON_SCALE                  0x453 // Sevii (was FLAG_ITEM_ROUTE_120_HYPER_POTION)
+#define FLAG_ITEM_SEVII_UNDERWATER_D_PP_UP                          0x454 // Sevii (was FLAG_ITEM_ROUTE_120_NEST_BALL)
 #define FLAG_ITEM_ROUTE_123_ELIXIR                                  0x455 // FREE
 #define FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE                        0x456 // FREE
 #define FLAG_ITEM_FIERY_PATH_FIRE_STONE                             0x457 // FREE
@@ -1853,6 +1853,7 @@
 #define FLAG_TEMP_WATER_SITE_HIDE_6             FLAG_TEMP_16
 #define FLAG_TEMP_WATER_SITE_HIDE_7             FLAG_TEMP_17 // WATER_PLANT_OPEN
 #define FLAG_TEMP_KANTU_SPRING_HIDE_HELP        FLAG_TEMP_1  // Orchid: hides Meru and the two Rangers in Kantu Cave's Spring until Courtney is beaten (W6)
+#define FLAG_TEMP_MARLIN_TURNED                 FLAG_TEMP_1  // Orchid: a Marlin Co. room's lever is pulled (Unit 4's belts turned round, W7); a map change puts it back
 
 // FRLG flags
 

@@ -11,6 +11,7 @@
 #include "field_effect_helpers.h"
 #include "field_screen_effect.h"
 #include "field_tiksi.h"
+#include "marlin_co.h"
 #include "sevii_gyms.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
@@ -1046,11 +1047,12 @@ static bool8 ShouldJumpLedge(s16 x, s16 y, enum Direction direction)
 
 static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
 {
-    if (FlagGet(FLAG_SYS_USE_STRENGTH))
-    {
-        u8 objectEventId = GetObjectEventIdByXY(x, y);
+    u8 objectEventId = GetObjectEventIdByXY(x, y);
+    bool32 pallet = objectEventId != OBJECT_EVENTS_COUNT && MarlinCo_IsPallet(gObjectEvents[objectEventId].graphicsId);  // Orchid: no Strength needed
 
-        if (objectEventId != OBJECT_EVENTS_COUNT && (gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER || gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG
+    if (FlagGet(FLAG_SYS_USE_STRENGTH) || pallet)
+    {
+        if (objectEventId != OBJECT_EVENTS_COUNT && (pallet || gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER || gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG
          || AbyssalRuins_IsGuardian(&gObjectEvents[objectEventId])))
         {
             x = gObjectEvents[objectEventId].currentCoords.x;
@@ -1059,7 +1061,8 @@ static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
             if (GetCollisionAtCoords(&gObjectEvents[objectEventId], x, y, direction) == COLLISION_NONE
              && MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)) == FALSE
              && !RegolisShrine_StopsBoulder(x, y)
-             && !SeviiGyms_StopsBoulder(x, y))
+             && !SeviiGyms_StopsBoulder(x, y)
+             && !(pallet && MarlinCo_StopsPallet(x, y)))
             {
                 StartStrengthAnim(objectEventId, direction);
                 return TRUE;
@@ -1933,6 +1936,7 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
         Tiksi_BoulderPushed(boulder);
         SeviiGyms_BoulderPushed(boulder);
         AbyssalRuins_BoulderPushed(boulder);
+        MarlinCo_PalletPushed(boulder);
     }
     return FALSE;
 }

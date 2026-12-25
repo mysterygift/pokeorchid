@@ -12,9 +12,8 @@ So there are three pieces. **Owner** marks the owner's own decisions. The rest i
 
 ## 1. The Battle Garden as a series of gardens
 
-**Today:** the guide in the Garden's hall sends you to `BattleGarden_Field`, one square field of tall grass with a hedge (a placeholder from
-`dev_scripts/battle_facilities/garden_maps.py`). You catch up to six Pokémon with 15 Park Balls in 400 steps, then fight seven Trainers in
-`BattleGarden_Court`, which is the Battle Tower's room. The court's seasons turn every two turns. The Head Gardener ends sets 3 and 7.
+**Before 25 December 2026:** the guide sent you to one square field of tall grass (`BattleGarden_Field`), then seven Trainers in
+`BattleGarden_Court`, the Battle Tower's room. Both are replaced by the six gardens below (built, see "What waits for what", item 5).
 
 **The idea:** you walk through the Tosa Reserve's show gardens, one gate after another, planted by its Rangers. Each garden is a habitat of
 Tosa or one of Singapore's gardens. Three ways a set could run (`mockups/garden_routes.png`). **The owner picked A: catch first, then battle,** so the rules stay as they are and only the places change:
@@ -120,4 +119,25 @@ each win, if you have a Coin Case (100, 150, 200, then 500), and a Lucky Egg the
    The owner asked for walls round the sides and bottom too, so each garden reads as a contained garden: side walls show only their
    tiled tops (they run edge-on), the near wall its top and a band of its outer face, with the way out between two piers. Then: moon gates as dark openings with the floor lit at their foot,
    and the near wall and piers rebuilt as solids (`depth.Stage`), piers 3 px proud of the wall with hipped caps, the coping running
-   into their sides (`mockups/gardens_walls_closeup.png`). Waiting for the owner's pick. Building would mean one new secondary tileset for all six maps, copying the reused pieces into it.
+   into their sides (`mockups/gardens_walls_closeup.png`). The owner approved them on 25 December 2026.
+5. **Built (25 December 2026):** `dev_scripts/battle_garden/install_gardens.py` cuts the six maps out of `gardens.py`'s pictures, so
+   nothing was redrawn. Untouched ground stays General's own metatiles, so tall grass, water and flowers still work and animate. Every
+   other cell is a metatile of one of two new tilesets: the ground underneath, the new art on top, and shadows in the ground's own darker
+   colours. gTileset_BattleGarden is for the four catch gardens (232 tiles, 116 metatiles, 6 palettes) and
+   gTileset_BattleGardenPavilion for the pavilion and the glasshouse (234, 113, 5). Collision and elevation come from the maps already
+   using each piece; footbridges follow `install_props.py`'s elevations.
+   - **The walk:** the guide sends you to the Meadow. Moon gates (north) and the gateways in the near walls (south) join the Meadow,
+     Lotus pond, Rainforest and Orchid garden, and you can walk back and forth while catching. The Meadow's gateway asks whether to go
+     back to the hall, which ends the challenge. The Orchid garden's moon gate asks whether to go on to the pavilion, which ends the
+     catch. So does the Ranger in the Meadow, as do Retire, running out of steps or balls, and catching six.
+   - **Rarer farther in:** the Meadow draws only from the outer beds' sets, the Lotus pond 1 in 3 from the inner ones, the Rainforest
+     2 in 3, and the Orchid garden only from the inner ones (`GardenDepth` in `src/orchid_garden.c`). The Lotus pond and the
+     Rainforest can be fished and surfed.
+   - **The battles:** battles 1 to 6 of a set are fought in front of the pavilion, the opponent coming down its steps. Then the far gate
+     leads to the glasshouse, where battle 7 waits on the paving: Linden at sets 3 and 7, an elite Trainer otherwise.
+   - **What changed from the mockups:** the glasshouse's glints and the palm shadows behind the glass now repeat every pane, to fit the
+     tiles. The glasshouse has no mist: both of the game's fogs wash it out (the owner can ask for one).
+   - The Meadow and the Pavilion took the old Field's and Court's slots in gMapGroup_BattlePark, so no other map's number moved.
+     `dev_scripts/battle_facilities/garden_maps.py` is gone.
+   - Tested in the emulator: the whole walk with catches, all six pavilion battles, the glasshouse, a second set, and Linden's silver
+     battle with its stamp. The owner hasn't played it.

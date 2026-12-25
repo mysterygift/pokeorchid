@@ -1,0 +1,34 @@
+// 3F  gallery and newsroom: written by dev_scripts/tv_studio/install.py
+mapscripts BuraCity_TVStudio_3F_MapScripts {}
+
+script BuraCity_TVStudio_3F_EventScript_NewsEditor {
+    msgbox(format("I'm the news editor. Every story comes across my desk, and I decide what goes on tonight and what can wait.\pThe Wingull stealing chips at the port made it in. Nobody can resist a Wingull."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_3F_EventScript_Producer {
+    msgbox(format("I keep the running order, so I know what's on and how long each part takes. We're two minutes over, so the chat show will have to be quick today. Once we're off air, I start planning tomorrow's programme."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_3F_EventScript_AutocueOperator {
+    msgbox(format("I run the autocue. The presenter's words scroll up a little screen in front of the camera lens.\pI keep pace with whoever's reading. If they stop for a sip of kopi, so do I."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_3F_EventScript_Director {
+    msgbox(format("I decide which camera goes out to everyone's television. The big screen in the red frame is what Tosa is watching right now. The little ones show everything else, including the Skitty that wandered in after lunch."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_3F_EventScript_VisionMixer {
+    msgbox(format("I press the buttons that cut from one camera to the next, right when the director says so. This lever fades the picture across to the weather. Get it wrong and the whole region sees a camera operator's elbow."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_3F_EventScript_GraphicsOperator {
+    msgbox(format("I do the graphics: the names under people's faces, the sport scores and the weather map.\pI type them in here, and the director puts them on the picture. Spelling the guests' names right is half my job."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_3F_EventScript_Researcher {
+    msgbox(format("I'm a researcher. Before anything goes on air, I check it: names, dates, and whether that Trainer really used just a Skitty.\pThen I ring round to find guests for the chat show."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_3F_EventScript_Runner {
+    msgbox(format("I'm the runner, so I take scripts, tea and spare batteries wherever they're needed. The presenters want fresh notes on the Bura Gym before the sport. Nobody runs in the studio, though, so I just walk very fast."), MSGBOX_NPC)
+}

@@ -879,7 +879,17 @@ In `dev_scripts/water_plant/mockups/`. Sheets 10 to 12 (the petition) are picked
 7. The visitor centre's room with its crowd, the museums it's made from, and Courtney in plain clothes (sheet 14).
 8. Every new piece: before, after, and the nearest one from Emerald (sheet 16).
 
-Still to come, with their phases: the Industrial Park with Marlin Co.'s door and its warehouse; the ship on Route 312, in two or three looks; and the ship's four rooms.
+For W7 (`unit2.py`, `ship_out.py`, `ship_in.py`):
+
+9. Unit 2's way in, three ways (sheet 19). **C is picked:** the shed's own shutter raised over two squares.
+10. The warehouse inside Unit 2, full or half packed up, from the cargo room's pieces (sheet 21).
+11. The ship on Route 312: a tanker, an old cargo ship or a container ship, and its ladder up and down (sheet 20). Route 312 gets a tileset of its own, which keeps the 16 Tosa Port pieces Wavebreak Town's edge needs at their numbers and leaves three palettes and about 470 tiles for the ship.
+12. The passage, a cabin with the chart, and the hold, copied from the S.S. Tidal, as they are or worn (palettes only), with the chart, water tanks and cages drawn in a first pass (sheet 22).
+
+13. **The owner's pick for the ship, 25 December 2026: C, the container ship, "much bigger", with only part of it on screen, and the ladder leading to a deck map of its own, which leads to the rooms inside.** Redrawn 36 squares long and 15 high on Route 312, south of the sand island on rows 19 to 33, where one rock at (17, 27) has to move (sheet 23, `ship_big.py`).
+14. The deck map, 44 x 18 squares at the player's scale, with the sea as its border: containers against the far rail, a walkway along the near one, the bridge tower aft with its door, a gate across the walkway that opens after the bridge, and Matt in the bow, dry and in the rain (sheet 24). The way through: ladder, deck, tower door, passage and cabins, hold, bridge, then out past the gate to Matt. The foredeck is no longer a room of its own: it's the deck map's bow.
+
+After four more answers from the owner on 25 December 2026, Unit 2 became a dungeon through all four warehouses, and the ship a dungeon through every part of a container ship, ending with Matt on the bridge. Their plan and sheets 22b, 25 and 26 are in `water_plant_w7.md`, which replaces "Marlin Co. moves to the Industrial Park" and "The ship" here where they differ.
 
 ## Questions for the owner
 

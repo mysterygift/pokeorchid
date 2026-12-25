@@ -67,6 +67,8 @@ extern const struct Tileset gTileset_SSAnne;
 extern const struct Tileset gTileset_SeaCottage;
 extern const struct Tileset gTileset_TrainerTower;
 extern const struct Tileset gTileset_TosaPort;
+extern const struct Tileset gTileset_BuraCity;
+extern const struct Tileset gTileset_TVStudio;
 extern const struct Tileset gTileset_JuranCity;
 extern const struct Tileset gTileset_PoketopiaCoast;
 extern const struct Tileset gTileset_ResortBoardwalk;
@@ -165,5 +167,10 @@ extern const struct Tileset gTileset_KantuPeakMelting;
 extern const struct Tileset gTileset_KantuCaveIce;
 extern const struct Tileset gTileset_KantuCaveOpened;
 extern const struct Tileset gTileset_KantuFallsVisitorCentre;
+extern const struct Tileset gTileset_IndustrialParkUnit2;
+extern const struct Tileset gTileset_IndustrialParkUnit4;
+extern const struct Tileset gTileset_IndustrialParkUnit3;
+extern const struct Tileset gTileset_IndustrialParkUnit1Office;
+extern const struct Tileset gTileset_IndustrialParkUnit1;
 
 #endif //GUARD_tilesets_H

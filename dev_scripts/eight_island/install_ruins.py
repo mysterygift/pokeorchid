@@ -21,16 +21,24 @@ from PIL import Image                                                 # noqa: E4
 
 DIR = 'underwater'
 ANIM = set(range(512 + 496, 512 + 500))                               # InitTilesetAnim_Underwater writes the seaweed here
-RUIN_PAL, SEA_PAL = 12, 7
+RUIN_PAL, SEA_PAL = 7, 6                                             # the kit on the one free palette; the pieces on the weed's own palette (option 2)
 SOLID = 0x400
 MB = {n: i for i, n in enumerate(l.split(',')[0].strip() for l in open(K.P('include/constants/metatile_behaviors.h')) if l.strip().startswith('MB_'))}
-UW_LAYOUTS = ['Underwater_CorralCity_Gym', 'Underwater_SeviiSeaRouteA', 'Underwater_SeviiSeaRouteB', 'Underwater_SeviiSeaRouteC',
-              'Underwater_SeviiSeaRouteD', 'Underwater_SovalTrench']
+UW_LAYOUTS = [l['name'][:-len('_Layout')] for l in json.load(open(K.P('data/layouts/layouts.json')))['layouts']   # every other map on the set,
+              if l.get('secondary_tileset') == 'gTileset_Underwater' and not l['name'].startswith(('AbyssalRuins_', 'Underwater_EightIsland'))]  # the sea routes' C2 and D2 too
 ROCK, FLOOR_UW, EMERGE, WEED_UW, PLAQUE = 0x213, 0x2A9, 0x216, 0x281, 0x270
 BLACK, RING = ('f', 0x280), ('f', 0x2C2)              # the filler round the treasury; the Still Room's ring and the guardians' stones
 
 
 def rgb5(c): return tuple(min(248, v // 8 * 8) for v in c[:3])
+
+
+def route_c_floor():
+    """Sea Route C's sea floor as the mockup cut it, before the sea routes rebuilt Route C (so read from git, not the file)"""
+    return X.git_bin('data/layouts/Underwater_SeviiSeaRouteC/map.bin', commit=ROUTE_C_AT)
+
+
+ROUTE_C_AT = 'cc5ec7a3e1'
 
 
 def layout_cells(name):
@@ -116,9 +124,10 @@ def build_tileset(specs):
     used = set()
     for n in UW_LAYOUTS:
         used |= {v & 1023 for v in layout_cells(n)} | {v & 1023 for v in struct.unpack('<4H', open(K.P(f'data/layouts/{n}/border.bin'), 'rb').read())}
+    used |= {v & 1023 for v in route_c_floor()}                       # the sea floor under the bay is cut from it
     used = {v for v in used if v >= 512} | {PLAQUE, WEED_UW, EMERGE, FLOOR_UW, ROCK}
     s.keep(used); s.free = [n for n in s.free if n not in ANIM]
-    for p in (RUIN_PAL, SEA_PAL): assert not any(e >> 12 == p for v in used for e in s.metas[v - 512] if e & 1023), ('palette in use', p)
+    assert not any(e >> 12 == RUIN_PAL for v in used for e in s.metas[v - 512] if e & 1023), ('palette in use', RUIN_PAL)
     blank = [512 + i for i in range(len(s.metas)) if 512 + i not in used]
     def slot():
         if blank: return blank.pop(0)
@@ -131,7 +140,8 @@ def build_tileset(specs):
         out = []
         for t in quarters(im):
             if not any(c for r in t for c in r): out.append(0); continue
-            idx = [[s.pals[pal].index(c) if c else 0 for c in r] for r in t]; e = s.tile(idx); out.append(e | pal << 12)
+            look = {rgb5(c): i for i, c in list(enumerate(s.pals[pal]))[:0:-1]}
+            idx = [[look[c] if c else 0 for c in r] for r in t]; e = s.tile(idx); out.append(e | pal << 12)
         return tuple(out)
     kit = {}
     for c in cells:
@@ -142,8 +152,17 @@ def build_tileset(specs):
                        ('west', ('d', 0x3B4), 'MB_WEST_ARROW_WARP'), ('east', ('d', 0x3B4), 'MB_EAST_ARROW_WARP')):
         m = slot(); s.metas[m - 512] = s.metas[kit[c] - 512]; s.attrs[m - 512] = K.COVERED | MB[b]; var[name] = m
     # the sea-floor pieces, on palette 7, over the floor they lie on
-    sea = sea_pieces(); allc = sorted({rgb5(p) for im in sea.values() for p in im.getdata() if p[3] > 127}, key=lambda c: -sum(c))
-    assert len(allc) <= 15, ('sea-floor colours', len(allc)); s.pals[SEA_PAL][:] = [(0, 0, 0)] + allc + [(0, 0, 0)] * (15 - len(allc))
+    # each colour onto the nearest of palette 6's own (it holds the weed's blue-greys, the dark and nearly all the rock's purples)
+    own = [c for c in s.pals[SEA_PAL][1:] if c != (255, 0, 255)]
+    near = lambda c: rgb5(min(own, key=lambda o: S.dist(c, o)))
+    sea = sea_pieces()
+    for n, im in sea.items():
+        px = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                q = px[x, y]
+                px[x, y] = near(q[:3]) + (255,) if q[3] > 127 else (0, 0, 0, 0)
+    allc = sorted({p[:3] for im in sea.values() for p in im.getdata() if p[3]})
     pieces = {}
     for n, im in sea.items():
         w, h = im.width // 16, im.height // 16; grid = []
@@ -369,7 +388,7 @@ def underwater(kit, var, pieces):
     places them, and the hatch"""
     W_, H_ = 84, 38
     isl = layout_cells('EightIsland'); deep = {(i % W_, i // W_) for i, v in enumerate(isl) if v & 1023 in (0x14E, 0x14F)}
-    c = layout_cells('Underwater_SeviiSeaRouteC'); cw, ch = 40, 24
+    c = route_c_floor(); cw, ch = 40, 24; assert len(c) == cw * ch
     def score(ox, oy):
         """how many of the bay's dive squares land on Route C's open floor"""
         n = 0
@@ -381,7 +400,7 @@ def underwater(kit, var, pieces):
     best, ox, oy = max((score(ox, oy), ox, oy) for ox in range(W_ - cw + 1) for oy in range(H_ - ch + 1))
     assert best >= len(deep) - 6, ('the bay fits badly', best, len(deep))  # the rest are opened out of the rock
     # the pieces as seafloor.place puts them, but kept off the dive water and a square round it
-    g = F.floor_map(); keep_off = {(x - ox + i, y - oy + j) for x, y in deep for i in (-1, 0, 1) for j in (-1, 0, 1)}
+    g = [[v & 0x3FF for v in c[i:i + cw]] for i in range(0, len(c), cw)]; keep_off = {(x - ox + i, y - oy + j) for x, y in deep for i in (-1, 0, 1) for j in (-1, 0, 1)}
     used, spots = set(keep_off), []
     for n, x0, y0 in F.WANT:
         im, _ = S.raw(n); w, h = im.width // 16, im.height // 16

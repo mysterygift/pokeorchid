@@ -307,40 +307,40 @@
 #define TRAINER_KAVITHA                     281  // Corral Gym (was TRAINER_GEORGIA)
 #define TRAINER_KAREN_2                     282 // FREE
 #define TRAINER_KAREN_3                     283 // FREE
-#define TRAINER_KAREN_4                     284 // FREE
-#define TRAINER_KAREN_5                     285 // FREE
+#define TRAINER_EMRYS                       284  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_KAREN_4)
+#define TRAINER_IOLO                        285  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_KAREN_5)
 #define TRAINER_GERALDINE                   286  // Resort boardwalk (was TRAINER_KATE_AND_JOY)
 #define TRAINER_ANNA_AND_MEG_1              287
-#define TRAINER_ANNA_AND_MEG_2              288 // FREE
-#define TRAINER_ANNA_AND_MEG_3              289 // FREE
-#define TRAINER_ANNA_AND_MEG_4              290 // FREE
-#define TRAINER_ANNA_AND_MEG_5              291 // FREE
+#define TRAINER_IDRIS                       288  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_ANNA_AND_MEG_2)
+#define TRAINER_BRENNAN                     289  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_ANNA_AND_MEG_3)
+#define TRAINER_GETHIN                      290  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_ANNA_AND_MEG_4)
+#define TRAINER_OLLIE                       291  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_ANNA_AND_MEG_5)
 #define TRAINER_ZHI_HAO                     292  // Corral Gym (was TRAINER_VICTOR)
 #define TRAINER_MIGUEL_1                    293
 #define TRAINER_CHOI_STORY_BAKRI            294  // Orchid: Tycoon Choi, part one. Telok Town (was TRAINER_COLTON)
-#define TRAINER_MIGUEL_2                    295 // FREE
-#define TRAINER_MIGUEL_3                    296 // FREE
-#define TRAINER_MIGUEL_4                    297 // FREE
-#define TRAINER_MIGUEL_5                    298 // FREE
+#define TRAINER_MORAG                       295  // Sevii: the sea between Four and Five Island, the longer route (was TRAINER_MIGUEL_2)
+#define TRAINER_ANGUS                       296  // Sevii: the sea between Four and Five Island, the longer route (was TRAINER_MIGUEL_3)
+#define TRAINER_HEATHER                     297  // Sevii: the sea between Four and Five Island, the longer route (was TRAINER_MIGUEL_4)
+#define TRAINER_CALLUM                      298  // Sevii: the sea between Four and Five Island, the longer route (was TRAINER_MIGUEL_5)
 #define TRAINER_NURIN                       299  // Corral Gym (was TRAINER_VICTORIA)
 #define TRAINER_SIEW_LING                   300
 #define TRAINER_BETHANY                     301
 #define TRAINER_ISABEL_1                    302
-#define TRAINER_ISABEL_2                    303 // FREE
-#define TRAINER_ISABEL_3                    304 // FREE
-#define TRAINER_ISABEL_4                    305 // FREE
-#define TRAINER_ISABEL_5                    306 // FREE
+#define TRAINER_ALFIE                       303  // Sevii: the sea between Four and Five Island, the longer route (was TRAINER_ISABEL_2)
+#define TRAINER_EWAN                        304  // Sevii: the sea between Four and Five Island, the longer route (was TRAINER_ISABEL_3)
+#define TRAINER_RHIAN                       305  // Sevii: the sea between Two and Three Island, the longer route (was TRAINER_ISABEL_4)
+#define TRAINER_OWAIN                       306  // Sevii: the sea between Two and Three Island, the longer route (was TRAINER_ISABEL_5)
 #define TRAINER_TIMOTHY_1                   307
-#define TRAINER_TIMOTHY_2                   308 // FREE
-#define TRAINER_TIMOTHY_3                   309 // FREE
-#define TRAINER_TIMOTHY_4                   310 // FREE
-#define TRAINER_TIMOTHY_5                   311 // FREE
+#define TRAINER_GARETH                      308  // Sevii: the sea between Two and Three Island, the longer route (was TRAINER_TIMOTHY_2)
+#define TRAINER_HAL                         309  // Sevii: the sea between One and Two Island, the longer route (was TRAINER_TIMOTHY_3)
+#define TRAINER_TILLY                       310  // Sevii: the sea between One and Two Island, the longer route (was TRAINER_TIMOTHY_4)
+#define TRAINER_ROWAN                       311  // Sevii: the sea between One and Two Island, the longer route (was TRAINER_TIMOTHY_5)
 #define TRAINER_HAZIQ                       312  // Corral Gym (was TRAINER_VICKY)
 #define TRAINER_SHELBY_1                    313
-#define TRAINER_SHELBY_2                    314 // FREE
-#define TRAINER_SHELBY_3                    315 // FREE
-#define TRAINER_SHELBY_4                    316 // FREE
-#define TRAINER_SHELBY_5                    317 // FREE
+#define TRAINER_JUNE                        314  // Sevii: the sea between One and Two Island, the longer route (was TRAINER_SHELBY_2)
+#define TRAINER_MARISA                      315  // Sevii: the sea between One and Two Island, the longer route (was TRAINER_SHELBY_3)
+#define TRAINER_DORIAN                      316  // Sevii: the sea between One and Two Island, the longer route (was TRAINER_SHELBY_4)
+#define TRAINER_BRYN                        317  // Sevii: the sea between Two and Three Island, the longer route (was TRAINER_SHELBY_5)
 #define TRAINER_CALVIN_1                    318
 #define TRAINER_JIA_WEI                     319  // Changu Gym (was TRAINER_BILLY)
 #define TRAINER_SURIA                       320
@@ -351,10 +351,10 @@
 #define TRAINER_SYAFIQ                      325  // Changu Gym (was TRAINER_KATELYNN)
 #define TRAINER_XIN_YI                      326  // Changu Gym (was TRAINER_JAYLEN)
 #define TRAINER_SURESH                      327  // Changu Gym (was TRAINER_DILLON)
-#define TRAINER_CALVIN_2                    328 // FREE
-#define TRAINER_CALVIN_3                    329 // FREE
-#define TRAINER_CALVIN_4                    330 // FREE
-#define TRAINER_CALVIN_5                    331 // FREE
+#define TRAINER_FFION                       328  // Sevii: the sea between Two and Three Island, the longer route (was TRAINER_CALVIN_2)
+#define TRAINER_NIA                         329  // Sevii: the sea between Two and Three Island, the longer route (was TRAINER_CALVIN_3)
+#define TRAINER_POPPY                       330  // Sevii: the sea between Four and Five Island, the longer route (was TRAINER_CALVIN_4)
+#define TRAINER_ISLA                        331  // Sevii: the sea between Four and Five Island, the longer route (was TRAINER_CALVIN_5)
 #define TRAINER_WEE_KIAT                    332  // Changu Gym (was TRAINER_EDDIE)
 #define TRAINER_BOON_HUAT                   333  // Changu Gym (was TRAINER_ALLEN)
 #define TRAINER_FAIZAL                      334  // Resort boardwalk (was TRAINER_TIMMY)
@@ -369,22 +369,22 @@
 #define TRAINER_TIMO                        343  // Route 401 (was TRAINER_BARNY)
 #define TRAINER_ANSEL                       344  // Route 401 (was TRAINER_WADE)
 #define TRAINER_MARIT                       345  // Route 401 (was TRAINER_CARTER)
-#define TRAINER_ELLIOT_2                    346 // FREE
-#define TRAINER_ELLIOT_3                    347 // FREE
-#define TRAINER_ELLIOT_4                    348 // FREE
-#define TRAINER_ELLIOT_5                    349 // FREE
+#define TRAINER_HAMISH                      346  // Sevii: the sea between Four and Five Island, the longer route (was TRAINER_ELLIOT_2)
+#define TRAINER_BONNIE                      347  // Sevii: the sea between Four and Five Island, the longer route (was TRAINER_ELLIOT_3)
+#define TRAINER_FERGUS                      348  // Sevii: the sea between Four and Five Island, the longer route (was TRAINER_ELLIOT_4)
+#define TRAINER_LACHLAN                     349  // Sevii: the sea between Four and Five Island, the longer route (was TRAINER_ELLIOT_5)
 #define TRAINER_ALDOUS                      350  // Route 401 (was TRAINER_RONALD)
 #define TRAINER_AZRI                        351  // Resort boardwalk (was TRAINER_JACOB)
 #define TRAINER_MADAM_ONG                   352  // Battle Resort café (was TRAINER_ANTHONY)
 #define TRAINER_BENJAMIN_1                  353
-#define TRAINER_BENJAMIN_2                  354 // FREE
-#define TRAINER_BENJAMIN_3                  355 // FREE
-#define TRAINER_BENJAMIN_4                  356 // FREE
-#define TRAINER_BENJAMIN_5                  357 // FREE
+#define TRAINER_WREN                        354  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_BENJAMIN_2)
+#define TRAINER_BRYONY                      355  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_BENJAMIN_3)
+#define TRAINER_RONAN                       356  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_BENJAMIN_4)
+#define TRAINER_CORWEN                      357  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_BENJAMIN_5)
 #define TRAINER_ABIGAIL_1                   358
 #define TRAINER_FLORIAN                     359  // Silph Co., Ube City (was TRAINER_JASMINE)
-#define TRAINER_ABIGAIL_2                   360 // FREE
-#define TRAINER_ABIGAIL_3                   361 // FREE
+#define TRAINER_ELIN                        360  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_ABIGAIL_2)
+#define TRAINER_SEREN                       361  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_ABIGAIL_3)
 #define TRAINER_ABIGAIL_4                   362 // FREE
 #define TRAINER_ABIGAIL_5                   363 // FREE
 #define TRAINER_DYLAN_1                     364
@@ -648,7 +648,7 @@
 #define TRAINER_GRUNT_KANTU_CAVE_3          622 // Orchid: Kantu Cave, W5 (was TRAINER_JAMES_2)
 #define TRAINER_GRUNT_KANTU_CAVE_4          623 // Orchid: Kantu Cave, W5 (was TRAINER_JAMES_3)
 #define TRAINER_COURTNEY_KANTU             624 // Orchid: Courtney in Kantu Cave's Spring, W6 (was TRAINER_JAMES_4)
-#define TRAINER_JAMES_5                     625 // FREE
+#define TRAINER_GRUNT_MARLIN_1             625 // Orchid: Unit 2, by the bay, W7 (was TRAINER_JAMES_5)
 #define TRAINER_NERYS                       626  // Sevii: Outcast Island (was TRAINER_BRICE)
 #define TRAINER_TRENT_1                     627
 #define TRAINER_CASPIAN                     628  // Sevii: Outcast Island (was TRAINER_LENNY)
@@ -659,17 +659,17 @@
 #define TRAINER_TANSY                       633  // Sevii: Pattern Bush (was TRAINER_LUCAS_2)
 #define TRAINER_WILF                        634  // Sevii: Pattern Bush (was TRAINER_MIKE_1)
 #define TRAINER_MERLE                       635  // Sevii: Pattern Bush (was TRAINER_MIKE_2)
-#define TRAINER_TRENT_2                     636 // FREE
-#define TRAINER_TRENT_3                     637 // FREE
-#define TRAINER_TRENT_4                     638 // FREE
-#define TRAINER_TRENT_5                     639 // FREE
+#define TRAINER_GRUNT_MARLIN_2             636 // Orchid: Unit 2, the dispatch office, W7 (was TRAINER_TRENT_2)
+#define TRAINER_GRUNT_MARLIN_3             637 // Orchid: Unit 4, by the belts, W7 (was TRAINER_TRENT_3)
+#define TRAINER_GRUNT_MARLIN_4             638 // Orchid: Unit 4, the sorting floor, W7 (was TRAINER_TRENT_4)
+#define TRAINER_GRUNT_MARLIN_5             639 // Orchid: Unit 3, in the dark, W7 (was TRAINER_TRENT_5)
 #define TRAINER_UNA_AND_KIT                 640  // Sevii: Six Island Gym (was TRAINER_DEZ_AND_LUKE)
 #define TRAINER_LEA_AND_JED                 641
 #define TRAINER_KIRA_AND_DAN_1              642
-#define TRAINER_KIRA_AND_DAN_2              643 // FREE
-#define TRAINER_KIRA_AND_DAN_3              644 // FREE
-#define TRAINER_KIRA_AND_DAN_4              645 // FREE
-#define TRAINER_KIRA_AND_DAN_5              646 // FREE
+#define TRAINER_GRUNT_MARLIN_6             643 // Orchid: Unit 3, the mezzanine, W7 (was TRAINER_KIRA_AND_DAN_2)
+#define TRAINER_GRUNT_MARLIN_7             644 // Orchid: Unit 1, by the crane, W7 (was TRAINER_KIRA_AND_DAN_3)
+#define TRAINER_GRUNT_MARLIN_8             645 // Orchid: Unit 1, the loading dock, W7 (was TRAINER_KIRA_AND_DAN_4)
+#define TRAINER_MARLIN_FOREMAN             646 // Orchid: Unit 1, the office: the last Trainer in the warehouses, W7 (was TRAINER_KIRA_AND_DAN_5)
 #define TRAINER_THADDEUS                    647  // Sevii: Six Island Gym (was TRAINER_JOHANNA)
 #define TRAINER_JUN_HAO                     648
 #define TRAINER_VIVIAN                      649
