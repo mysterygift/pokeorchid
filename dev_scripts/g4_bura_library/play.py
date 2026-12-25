@@ -9,6 +9,8 @@ G3_RUNNER / G3_PORT as in dev_scripts/g3_city_hall/play.py, for a private port. 
   3  today's paper: the hawkers at first, then the newest story news as its flags are set
   4  the reader's trade: she asks for a Psyduck, and "No" leaves her be
   5  the room's collision against the layout: shelves and desks block, the rugs don't
+  7  through the north entrance into Bura; Bura, the Reserve, Route 309 and East Tosa Reserve 2 draw their neighbours as the
+     files say (the library's cells are the forest only from the Reserve)
   6  outside: Bura's warp 10 at the library door, in and out again; then from East Tosa Reserve's south edge the library's cells are the forest
 """
 import json
@@ -41,6 +43,67 @@ DEFS = dict(re.findall(r"#define\s+(\w+)\s+([^\n/]+)", SRC))
 def fl(n):
     v = DEFS[n].strip()
     return eval(re.sub(r"\b([A-Z_][A-Z0-9_]+)\b", lambda m: str(fl(m.group(1))) if m.group(1) != "SYSTEM_FLAGS" else "0x860", v))
+
+
+# ------------------------------------------------------------------ the live map buffer against the files
+LAYOUTS = {l["id"]: l for l in json.load(open(os.path.join(WT, "data/layouts/layouts.json")))["layouts"] if "id" in l}
+STAND_INS = {"LAYOUT_BURA_CITY": (2, 1, 14, 6)}         # src/fieldmap.c, sConnectionStandIns
+
+
+def layout(folder):
+    m = json.load(open(os.path.join(WT, "data/maps", folder, "map.json")))
+    L = LAYOUTS[m["layout"]]
+    w, h = L["width"], L["height"]
+    cells = struct.unpack("<%dH" % (w * h), open(os.path.join(WT, L["blockdata_filepath"]), "rb").read()[:w * h * 2])
+    return m, L, w, h, cells
+
+
+FOLDER = {}
+for _f in os.listdir(os.path.join(WT, "data/maps")):
+    try:
+        FOLDER[json.load(open(os.path.join(WT, "data/maps", _f, "map.json")))["id"]] = _f
+    except (OSError, ValueError, KeyError):
+        pass
+
+
+def buffer_vs_files(folder):
+    """every cell of the live buffer that the current map or a neighbour fills, against the layout files (with the
+    stand-ins where the secondaries differ). Returns (cells compared, cells off, stand-in cells, neighbours)"""
+    m, L, w, h, own = layout(folder)
+    bw, bh, ptr = struct.unpack("<iiI", e.read(e.sym("gBackupMapLayout"), 12))
+    live = struct.unpack("<%dH" % (bw * bh), e.read(ptr, bw * bh * 2))
+    want = {}
+    for y in range(h):
+        for x in range(w):
+            want[(x + 7, y + 7)] = own[y * w + x]
+    stood, names = 0, []
+    for c in m.get("connections") or []:
+        cf = FOLDER[c["map"]]
+        _, cL, cw, ch, cc = layout(cf)
+        names.append(cf)
+        o, d = c["offset"], c["direction"]
+        si = STAND_INS.get(cL["id"]) if cL["secondary_tileset"] != L["secondary_tileset"] else None
+        for X in range(bw):
+            for Y in range(bh):
+                if d == "down" and h + 7 <= Y < h + 14:
+                    cx, cy = X - 7 - o, Y - h - 7
+                elif d == "up" and Y < 7:
+                    cx, cy = X - 7 - o, ch - 7 + Y
+                elif d == "left" and X < 7:
+                    cx, cy = cw - 7 + X, Y - 7 - o
+                elif d == "right" and w + 7 <= X < w + 15:
+                    cx, cy = X - w - 7, Y - 7 - o
+                else:
+                    continue
+                if not (0 <= cx < cw and 0 <= cy < ch):
+                    continue
+                v = cc[cy * cw + cx]
+                if si and si[0] <= cx <= si[2] and si[1] <= cy <= si[3]:
+                    v = (v & 0xF000) | 0x0C00 | ((0x1E4 if cy & 1 else 0x1D4) + (cx & 1))
+                    stood += 1
+                want[(X, Y)] = v
+    off = [(k, hex(v), hex(live[k[1] * bw + k[0]])) for k, v in want.items() if live[k[1] * bw + k[0]] & 0xFFF != v & 0xFFF]
+    return len(want), off, stood, names
 
 
 log = ES.log
@@ -168,8 +231,31 @@ live = struct.unpack("<%dH" % (w * h), e.read(ptr, w * h * 2))
 # Bura's (bx, by) is the Reserve's (bx + 16, 80 + by); the buffer has 7 cells of margin
 cells = {(bx, by): live[(80 + by + 7) * w + bx + 16 + 7] & 0x3FF for bx in range(2, 15) for by in range(1, 7)}
 trees = all(v == (0x1E4 if by & 1 else 0x1D4) + (bx & 1) for (bx, by), v in cells.items())
-outside = live[(80 + 7 + 7) * w + 8 + 16 + 7] & 0x3FF                 # Bura (8, 7), the path: drawn as it is
-log(ok and p[3] != ES.NUM["BuraCity"] and trees and outside == 0x208,
-    "from East Tosa Reserve the library's cells are the treeline: %s, path below 0x%X (shots 05a, 05b, at %s)" % (
-        trees, outside, g.pos()[:2]))
+log(ok and p[3] != ES.NUM["BuraCity"] and trees,
+    "from East Tosa Reserve the library's cells are the treeline: %s (shots 05a, 05b, at %s)" % (trees, g.pos()[:2]))
+# 7  into Bura through the north entrance; every map on either side draws its neighbours as the files say
+n, off, stood, names = buffer_vs_files("EastTosaReserve")
+log(not off and stood == 13 * 6, "East Tosa Reserve: %d cells against the files (%s), %d off, %d stand-ins %s" % (
+    n, ", ".join(names), len(off), stood, off[:4]))
+for d in ["RIGHT"] * 10 + ["DOWN"] * 3:
+    g.step(d)
+g.wait(60)
+g.shot("06_into_bura")
+p = g.pos()
+n, off, stood, names = buffer_vs_files("BuraCity")
+log(p[3] == ES.NUM["BuraCity"] and p[1] <= 1 and not off and not stood,
+    "through the north entrance into Bura at %s: %d cells against the files (%s), %d off %s" % (p, n, ", ".join(names), len(off), off[:4]))
+for folder, goal, d in (("Route309", (0, 16), "LEFT"), ("EastTosaReserve2", (39, 16), "RIGHT")):
+    ok = ES.walk_to(g, "BuraCity", goal)
+    g.step(d), g.step(d)
+    g.wait(60)
+    p = g.pos()
+    n, off, stood, names = buffer_vs_files(folder)
+    g.shot("07_%s" % folder)
+    log(ok and p[3] != ES.NUM["BuraCity"] and not off and not stood,
+        "%s at %s: %d cells against the files (%s), %d off %s" % (folder, p, n, ", ".join(names), len(off), off[:4]))
+    for _ in range(3):
+        g.step("RIGHT" if d == "LEFT" else "LEFT")
+    g.wait(60)
+
 print("\n%d of %d passed" % (sum(ok for ok, _ in ES.RESULTS), len(ES.RESULTS)))
