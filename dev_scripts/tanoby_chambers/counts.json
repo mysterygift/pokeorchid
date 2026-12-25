@@ -1,0 +1,371 @@
+{
+ "counts": {
+  "A": {
+   "sevii": {
+    "placed_metatiles": 98,
+    "unique_tiles": 95,
+    "primary_tiles": 1,
+    "palettes": [
+     7,
+     8,
+     9,
+     11,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 85,
+    "new_palettes": [
+     8,
+     9,
+     11
+    ],
+    "new_metatiles": 99,
+    "tiles_total": 512,
+    "free_tile_slots_left": 40,
+    "metatiles_total": 512,
+    "unused_metatiles_overwritten": 24,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": false
+   },
+   "delta": {
+    "placed_metatiles": 49,
+    "unique_tiles": 168,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     9,
+     10,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 85,
+    "new_palettes": [
+     8,
+     9,
+     11
+    ],
+    "new_metatiles": 99,
+    "tiles_total": 512,
+    "free_tile_slots_left": 40,
+    "metatiles_total": 512,
+    "unused_metatiles_overwritten": 24,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": false
+   },
+   "both": {
+    "placed_metatiles": 144,
+    "unique_tiles": 243,
+    "primary_tiles": 1,
+    "palettes": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 85,
+    "new_palettes": [
+     8,
+     9,
+     11
+    ],
+    "new_metatiles": 99,
+    "tiles_total": 512,
+    "free_tile_slots_left": 40,
+    "metatiles_total": 512,
+    "unused_metatiles_overwritten": 24,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": false
+   }
+  },
+  "B": {
+   "sevii": {
+    "placed_metatiles": 27,
+    "unique_tiles": 55,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 0,
+    "new_palettes": [],
+    "new_metatiles": 18,
+    "tiles_total": 512,
+    "free_tile_slots_left": 125,
+    "metatiles_total": 455,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   },
+   "delta": {
+    "placed_metatiles": 45,
+    "unique_tiles": 156,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     10,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 0,
+    "new_palettes": [],
+    "new_metatiles": 18,
+    "tiles_total": 512,
+    "free_tile_slots_left": 125,
+    "metatiles_total": 455,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   },
+   "both": {
+    "placed_metatiles": 63,
+    "unique_tiles": 172,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     10,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 0,
+    "new_palettes": [],
+    "new_metatiles": 18,
+    "tiles_total": 512,
+    "free_tile_slots_left": 125,
+    "metatiles_total": 455,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   }
+  },
+  "C": {
+   "sevii": {
+    "placed_metatiles": 42,
+    "unique_tiles": 90,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 31,
+    "new_palettes": [],
+    "new_metatiles": 33,
+    "tiles_total": 512,
+    "free_tile_slots_left": 94,
+    "metatiles_total": 470,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   },
+   "delta": {
+    "placed_metatiles": 51,
+    "unique_tiles": 176,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     10,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 31,
+    "new_palettes": [],
+    "new_metatiles": 33,
+    "tiles_total": 512,
+    "free_tile_slots_left": 94,
+    "metatiles_total": 470,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   },
+   "both": {
+    "placed_metatiles": 78,
+    "unique_tiles": 207,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     10,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 31,
+    "new_palettes": [],
+    "new_metatiles": 33,
+    "tiles_total": 512,
+    "free_tile_slots_left": 94,
+    "metatiles_total": 470,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   }
+  },
+  "C_V1": {
+   "sevii": {
+    "placed_metatiles": 39,
+    "unique_tiles": 85,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 26,
+    "new_palettes": [],
+    "new_metatiles": 30,
+    "tiles_total": 512,
+    "free_tile_slots_left": 99,
+    "metatiles_total": 467,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   },
+   "delta": null,
+   "both": {
+    "placed_metatiles": 39,
+    "unique_tiles": 85,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 26,
+    "new_palettes": [],
+    "new_metatiles": 30,
+    "tiles_total": 512,
+    "free_tile_slots_left": 99,
+    "metatiles_total": 467,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   }
+  },
+  "D": {
+   "sevii": {
+    "placed_metatiles": 21,
+    "unique_tiles": 31,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     8,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 22,
+    "new_palettes": [
+     8
+    ],
+    "new_metatiles": 20,
+    "tiles_total": 512,
+    "free_tile_slots_left": 103,
+    "metatiles_total": 457,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   },
+   "delta": {
+    "placed_metatiles": 52,
+    "unique_tiles": 172,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     8,
+     10,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 22,
+    "new_palettes": [
+     8
+    ],
+    "new_metatiles": 20,
+    "tiles_total": 512,
+    "free_tile_slots_left": 103,
+    "metatiles_total": 457,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   },
+   "both": {
+    "placed_metatiles": 64,
+    "unique_tiles": 179,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     8,
+     10,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 22,
+    "new_palettes": [
+     8
+    ],
+    "new_metatiles": 20,
+    "tiles_total": 512,
+    "free_tile_slots_left": 103,
+    "metatiles_total": 457,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   }
+  },
+  "now": {
+   "sevii": {
+    "placed_metatiles": 15,
+    "unique_tiles": 54,
+    "primary_tiles": 0,
+    "palettes": [
+     6,
+     7,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 0,
+    "new_palettes": [],
+    "new_metatiles": 0,
+    "tiles_total": 512,
+    "free_tile_slots_left": 125,
+    "metatiles_total": 437,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   },
+   "delta": {
+    "placed_metatiles": 45,
+    "unique_tiles": 156,
+    "primary_tiles": 0,
+    "palettes": [
+     7,
+     10,
+     12
+    ],
+    "clashes": 0,
+    "new_tiles": 0,
+    "new_palettes": [],
+    "new_metatiles": 0,
+    "tiles_total": 512,
+    "free_tile_slots_left": 125,
+    "metatiles_total": 437,
+    "unused_metatiles_overwritten": 0,
+    "unused_tile_slots_overwritten": 0,
+    "fits_as_is": true
+   }
+  }
+ },
+ "cells_changed_behaviour_or_collision": {
+  "now": 0,
+  "A": 0,
+  "B": 0,
+  "C": 0,
+  "C_V1": 0,
+  "D": 0
+ },
+ "d_quadrant_fallbacks": [],
+ "d_unmapped_colours": [],
+ "d_order_swaps": [],
+ "a_stone_order_swaps": null
+}
