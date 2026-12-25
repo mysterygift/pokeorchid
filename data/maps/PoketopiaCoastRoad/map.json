@@ -137,6 +137,13 @@
       "elevation": 0,
       "dest_map": "MAP_BATTLE_FRONTIER_RECEPTION_GATE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 31,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_POKETOPIA_COAST_ROAD_DIVER_HOUSE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

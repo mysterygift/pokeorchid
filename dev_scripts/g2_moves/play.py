@@ -23,8 +23,8 @@ FLAGS, VARS, CAUGHT, SEEN = 0x1270, 0x139C, 13861, 13720
 B_ITEMS, B_KEY, B_TM, ENC, COINS = 1376, 1496, 1680, 172, 1172
 LESSON, LESSONS_DONE, CASINO = 751, 752, 807                                                  # CASINO: bits 1-3
 MOVE_SURF, MOVE_DIVE, MOVE_CUT = 57, 291, 15
-ITEM_HM01, ITEM_HM03, ITEM_HM04, ITEM_OLD_ROD, ITEM_LUCKY_EGG, ITEM_COIN_CASE = 682, 684, 685, 709, 470, 718
-F = dict(STRENGTH_ON=2185, BADGE05=2155, BADGE06=2156, HM_SURF=122, HM_STRENGTH=106)
+ITEM_HM01, ITEM_HM03, ITEM_HM04, ITEM_HM08, ITEM_OLD_ROD, ITEM_LUCKY_EGG, ITEM_COIN_CASE = 682, 684, 685, 689, 709, 470, 718
+F = dict(STRENGTH_ON=2185, BADGE05=2155, BADGE06=2156, HM_SURF=122, HM_STRENGTH=106, HM_DIVE=0x7B)
 SUB1 = [1, 1, 2, 3, 2, 3, 0, 0, 0, 0, 0, 0, 2, 3, 1, 1, 3, 2, 2, 3, 1, 1, 3, 2]                 # where the moves' substruct sits
 
 
@@ -142,6 +142,28 @@ class Game(ES.Game):
         for i, (it, q) in enumerate(self.pocket(off, 30)):
             if it == 0:
                 self.e.write(a + 4 * i, struct.pack('<HH', item, qty ^ k)); return
+
+    def take(self, off, item):
+        """empties the pocket slot holding item"""
+        for i, (it, q) in enumerate(self.pocket(off, 64 if off == B_TM else 30)):
+            if it == item: self.e.write(self.sb1() + off + 4 * i, struct.pack('<HH', 0, self.key()))
+
+    def answer(self, word, key, presses=40):
+        """press A until the question with `word` is up, answer it with `key` (A yes, B no), then read the rest"""
+        seen = []; self.press('A', after=30)
+        for _ in range(presses):
+            t = self.text()
+            if t and (not seen or seen[-1] != t): seen.append(t)
+            if word in t: break
+            self.press('A', after=30)
+        self.e.frames(40); self.press(key, after=30)
+        for _ in range(presses):
+            t = self.text()
+            if t and (not seen or seen[-1] != t): seen.append(t)
+            if not self.busy(): break
+            self.press('A', after=30)
+        self.idle()
+        return ' / '.join(seen)
 
     def coins(self, n=None):
         a = self.sb1() + COINS
@@ -384,7 +406,32 @@ def t_permit(g):
     g.idle()
 
 
-TESTS = dict(aide=t_aide, hassan=t_hassan, batok=t_batok, drake=t_drake, angler=t_angler, seng=t_seng, casino=t_casino, sea=t_sea, stamp=t_stamp, stampskip=lambda g: t_stamp(g, True), permit=t_permit, licences=t_licences)   # licences last: it ends under water
+def t_diver(g):
+    """Uncle Raj no longer gives Dive and sends you to the grey house; you can walk there from Corral City; the diver
+    gives HM08 Dive whether you say Yes or No"""
+    g.setflag(F['HM_DIVE'], False); g.take(B_TM, ITEM_HM08)
+    g.warpto('CorralCity', 4)                                                                  # the Gym door, by Raj
+    ok = g.go('CorralCity', (32, 16)); g.face('RIGHT'); t = g.talk(); shot(g, 'diver_1_raj')
+    log(ok and 'grey house' in t and not g.has(ITEM_HM08) and not g.flag(F['HM_DIVE']),
+        f'Uncle Raj: no HM, points at the grey house: {t[:200]!r}')
+    edge = next(((0, y) for y in range(42) if g.go('CorralCity', (0, y))), None)
+    g.step('LEFT'); g.e.frames(30)
+    log(edge and g.at('PoketopiaCoastRoad'), f'walked to the west edge {edge} and onto the coast road {g.pos()}')
+    ok = g.go('PoketopiaCoastRoad', (31, 39)); shot(g, 'diver_2_house')
+    g.step('UP'); g.e.frames(120); g.idle()
+    log(ok and g.at('PoketopiaCoastRoad_DiverHouse'), f'through the grey house door: {g.pos()}')
+    log(g.go('PoketopiaCoastRoad_DiverHouse', (3, 6)), f'in front of the diver {g.pos()}')
+    g.e.frames(30); g.face('UP'); g.e.frames(10); t = g.answer('love the sea', 'A'); shot(g, 'diver_3_yes')
+    log("you'll love this" in t and g.has(ITEM_HM08) and g.flag(F['HM_DIVE']), f'Yes: HM08 Dive: {t[:200]!r}')
+    t = g.talk(); log('every morning' in t and 'love the sea' not in t, f'after: {t[:120]!r}')
+    g.setflag(F['HM_DIVE'], False); g.take(B_TM, ITEM_HM08)
+    g.face('UP'); t = g.answer('love the sea', 'B'); shot(g, 'diver_4_no')
+    log("come to love it" in t and g.has(ITEM_HM08) and g.flag(F['HM_DIVE']), f'No: HM08 Dive all the same: {t[:200]!r}')
+    t = g.talk(); g.warpto('CorralCity', 4); g.go('CorralCity', (32, 16)); g.face('RIGHT'); t = g.talk()
+    log('grey house' not in t and 'licence' in t, f'Uncle Raj once you have it: {t[:140]!r}')
+
+
+TESTS = dict(aide=t_aide, hassan=t_hassan, batok=t_batok, drake=t_drake, angler=t_angler, seng=t_seng, casino=t_casino, sea=t_sea, stamp=t_stamp, stampskip=lambda g: t_stamp(g, True), permit=t_permit, diver=t_diver, licences=t_licences)   # licences last: it ends under water
 
 if __name__ == '__main__':
     g = Game(sys.argv[1], int(os.environ.get('G2_PORT', 2345)))

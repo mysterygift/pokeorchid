@@ -587,7 +587,8 @@
     "BattleGarden_LotusPond",
     "BattleGarden_Rainforest",
     "BattleGarden_OrchidGarden",
-    "BattleGarden_Glasshouse"
+    "BattleGarden_Glasshouse",
+    "PoketopiaCoastRoad_DiverHouse"
   ],
   "gMapGroup_NightSafari": [
     "NightSafari_Gate",
