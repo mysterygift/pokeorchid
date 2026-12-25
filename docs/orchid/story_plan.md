@@ -284,6 +284,34 @@ are set in Holon. Worth using, to be checked against the cards themselves:
 - **Dragon Frontiers:** Holon's Delta dragons.
 - **Holon Phantoms** featured Deoxys, but **Deoxys isn't used in Holon** (decided). It gets an event of its own on Six Island (section 10).
 
+### The cards' own story (the owner, 25 December)
+
+The owner sent the cards' account of Holon and Mirage Forest as the one to follow:
+
+- **Holon was built on the Power Spot.** Researchers came to study a place deep in Mirage Forest whose power was said to
+  heal people, and built their village on top of it. In time the village and the Power Spot were both called Holon.
+- **The tower changes the Pokémon.** The Research Tower makes a strong magnetic field, which wakes a power sleeping in the
+  Pokémon nearby, so their types change. These are the Delta Species. Fully evolved ones sometimes gain Steel as well.
+- **Holon's own Pokémon** can turn themselves into energy. From them and the Delta Species, the researchers made three
+  kinds of synthetic Holon Energy: FF, GL and WP.
+- **Mirage Forest** is a dense forest that looks Jurassic, home to Fossil Pokémon and Mew. Its ground is studded with rock
+  and broken by clearings, with a stretch of dead, leafless trees and hills of bare rock. It reaches the sea, with a beach
+  and pink coral, perhaps an ice sheet, and a smoking volcano.
+- **Its landmarks:** a modern town of stone brick, with paved streets, glass windows and streetlights; the Cursed Shrine,
+  a cave entrance; the Lasting Flame, a Poké Ball-shaped ring of fire in a clearing that never goes out; the Strange Large
+  Tree (the Power Tree) in a clearing; the Giant Stump of an even bigger tree; the Strange Cave, full of stalactites and
+  lit a soft yellow; and the Power Spot itself, deep in the forest.
+
+**What this changes in the plan below, still to agree with the owner:** the legend says the energy rising from the ground
+changed the Pokémon. In the cards it's the tower's field, so Faba's tower would be the cause of the Delta Species, not
+only a drain on the Power Spot. Mirage Forest gets far more than twisting paths: the dead trees, the coast, the Lasting
+Flame, the Power Tree and the Giant Stump, the Cursed Shrine and the Strange Cave. Mew and the Fossil Pokémon live there,
+which ties in with Eight Island's Lab.
+
+**Mew (the owner, 25 December):** "there's also a mew encounter that should happen in [Holon] – in the Faraway Forest."
+The Faraway Forest is read here as its own place deep in Mirage Forest, named after Emerald's Faraway Island, where Mew is
+met. Its look, how it's reached and how the encounter plays are still to design, with mockups first.
+
 ### How you find it
 
 1. **After Matt, in Tiksi.** On the voyage home, Stern sees one of your Pokémon and says he once saw one like it with the
