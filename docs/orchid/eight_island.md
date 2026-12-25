@@ -70,7 +70,7 @@ Sheet1 is used as it came, with no clean-up. Each piece is cut on the grid as it
 | Sailing boat | sheet1 0,560 (3 x 3) | Eight Island: pulled up on Billy's beach (A) | as above |
 | Bench | sheet1 48,96 (2 x 1) | Eight Island: outside the Fossil Lab, all three layouts | as above |
 | Big rock | sheet2 0,0 (3 x 3) | Underwater_EightIsland | gTileset_Underwater's blue-grey |
-| Pale silt patch | sheet2 0,48 (3 x 3) | Underwater_EightIsland: where the daily silt is dug | gTileset_Underwater's lilac |
+| Pale patch | sheet2 0,48 (3 x 3) | Underwater_EightIsland: a pale patch of sea floor you swim over | gTileset_Underwater's lilac |
 | Boulder row | sheet2 48,48 (4 x 1) | Underwater_EightIsland | blue-grey |
 | Kelp | sheet2 48,96 (1 x 2) | Underwater_EightIsland, and the weed in the chambers | gTileset_Underwater's purple |
 | Trench | sheet2 64,96 (4 x 2) | Underwater_EightIsland | blue-grey |
@@ -91,7 +91,7 @@ what the Tanoby chambers are made of, so it sits with the ruins as it is.
 
 ## 1. How you get there
 
-**The gate is `FLAG_SEVII_BADGE08_GET`**: Lance beaten, the end of the Sevii League. Other choices are in the questions at the end.
+**The gate is `FLAG_SEVII_CUP_WON`**: the Navel Cup won (the owner's answer, question 1). The Cup is Lance's, at the Nine Island Gym.
 
 The old sailor's ferry gets an eighth stop. His harbour list is built in `data/scripts/sevii.inc` by `dev_scripts/voyages/sevii/build_sevii.py`,
 so the change goes in the generator:
@@ -99,10 +99,10 @@ so the change goes in the generator:
 - a new flag, `FLAG_SEVII_EIGHT_FERRY`;
 - "EIGHT ISLAND" in each harbour's `dynmultichoice`, after SEVEN ISLAND, which warps to `MAP_EIGHT_ISLAND_HARBOR, 8, 4`.
 
-He tells you once: the first time you talk to him with the eighth Badge, he says the lines below and sets the flag. His Nine Island
+He tells you once: the first time you talk to him after winning the Navel Cup, he says the lines below and sets the flag. His Nine Island
 offer ends "And before you ask, there's no Eight. I've looked." Those words stay, so this is the payoff:
 
-> Well, look at you! The whole Sevii League, done and dusted.
+> Well, look at you! The Navel Cup, no less. They'll be talking about that on every pier from here to One Island.
 >
 > Listen, I owe you an apology. Remember when I told you there's no Eight? Turns out I was wrong.
 >
@@ -131,7 +131,7 @@ So the words ("to the right of 6 island") and the picture point to two places. B
 | Nearest sea | Six Island's Water Path, which has no east edge | Sea Route C |
 
 Either way, **you get there by ferry only**. Neither Water Path nor Route C gets a connection to Eight, so you can't Surf past
-the post-League gate. The sea-routes session (lengthening Route D west of Six) needs no edge for Eight.
+the Navel Cup gate. The sea-routes session (lengthening Route D west of Six) needs no edge for Eight.
 
 The other picture (images/2) is not a sea map in Orchid. It is FireRed's unused prototype layout `LAYOUT_PROTOTYPE_SEVII_ISLE_8`
 (84 x 20), and it becomes Eight Island's own map (section 2).
@@ -222,12 +222,14 @@ The island sheets show Option 1. `island_lab_options.png` puts both on layout A.
 **Install:** copy the Lab's tiles and metatiles into gTileset_SeviiIslands, or a small Eight Island secondary, and recolour them onto
 one free palette. They need about 30 tiles. Pick an option first.
 
+**The owner picked Option 1, Sea-glass** (question 10).
+
 ### The two houses inside
 
 - **Billy's house** (`inside_billys_house.png`), 17 x 11: the west half of Pewter Museum 1F (BuildingFrlg + Museum_Frlg). It has:
   - two glass display cases, which fill as you sell him relics (a metatile swap per case);
   - shelves and a stand;
-  - stairs to a room upstairs (see the questions).
+  - no upstairs: the museum's stairs are taken out and the floor runs through (the owner, question 9).
 - **The Fossil Lab** (`inside_fossil_lab.png`), 24 x 11: the left of Cinnabar Lab's entrance hall (BuildingFrlg + Lab_Frlg) with a
   doorway into the Experiment Room. FireRed's fossil machine is in the corner, and the restorer's bench is in the middle.
 
@@ -274,7 +276,7 @@ Both tileset pairs are FireRed's. Seven Island's houses already load BuildingFrl
   never lose items, and each dive gets you further.
 - **You can leave any time**: swim back up through the hatch and press B over the dive spot. On the sea floor your Pokémon can breathe,
   so the count refills to 300 when you go back in.
-- **Whether you see the count** is question 2. My pick: the Start menu shows "AIR 214", the way the Safari Zone shows its balls.
+- **The count stays hidden** (the owner, question 2): only the two warnings tell you how you're doing. Nothing in the Start menu.
 
 The first time you run out, Billy is waiting on the beach:
 
@@ -345,11 +347,43 @@ Round the island and over the ruins:
 
 There are no wild fossil Pokémon: they come from the Lab.
 
-**Silt patches**: six of them, one each in the Gate Hall, Rubble Hall, Walk, Guardians' Hall, Echo Halls and Altar.
-- Each can be searched once a day (question 6).
-- A random find: Relic Copper, Relic Silver, a Rare Bone, or rarely a Relic Gold. If the owner keeps the Galar halves (question 12),
-  also a Fossilized Bird, Fish, Drake or Dino half.
-- This is where repeat relics, and repeat halves, come from.
+### Things lying about (the owner's answer to question 6)
+
+There's no silt to dig. Instead, **items lie about the chambers at random**, and each has its own rarity: the expensive relics are very
+rare, and fossils are rare. How I've read "once a day":
+- **A fresh scatter each day.** The first time you go down on a given day, the game rolls that day's scatter: which item lies in each
+  spot, and where in its chamber it lies.
+- **Re-entering the same day changes nothing.** What you've picked up stays picked up, and what you left is still where it was. So you
+  can't leave and come back to roll again. Tomorrow there's a new scatter.
+- **Twelve spots** across the nine chambers: two each in the Gate Hall, Guardians' Hall and Altar, one in each of the others. Each spot
+  has three squares it might be on.
+- **The fixed items stay**, one of each, picked up once: the Plates, the three Kanto fossils that open the Oldest Door, and one of every
+  relic, so Billy's set can always be finished. The scatter is where the repeats come from.
+
+Each spot draws from this table (out of 1,000):
+
+| Rarity | Item | Weight |
+|---|---|---|
+| Common | Relic Copper | 300 |
+| | Pearl | 150 |
+| | Stardust | 100 |
+| | Heart Scale | 100 |
+| Uncommon | Relic Silver | 120 |
+| | Big Pearl | 60 |
+| | Star Piece | 40 |
+| | Rare Bone | 30 |
+| Rare | a fossil (Helix, Dome or Old Amber; and the Galar halves, if kept: question 12) | 60 |
+| | Relic Vase | 20 |
+| Very rare | Relic Band | 10 |
+| | Relic Gold | 6 |
+| | Relic Statue | 3 |
+| | Relic Crown | 1 |
+
+So on an average day the twelve spots hold about four Relic Coppers, and a Relic Crown turns up about once in eighty days.
+
+How it works: one Sevii var holds the day's seed, rolled when the day changes. Each spot is an item-ball object, moved to one of
+its three squares with `setobjectxyperm` when the chamber loads, its item picked from the seed and the spot's number. Picking it up
+sets one of twelve daily flags, which clear at midnight with the other Sevii daily flags.
 
 Interacting with a plaque:
 
@@ -418,17 +452,25 @@ Billy is an item maniac in the `gentleman` sprite: rich, kind, and dizzy about a
 
 With relics: a list of the relics in the Bag, then his line for that kind, his price, YES/NO.
 
-| Relic | His line | Billy pays | Mart pays |
+| Relic | His line | Billy pays | Anyone else |
 |---|---|---|---|
 | Relic Copper | A copper coin! They paid for their fish with these. | ¥2,000 | nothing |
 | Relic Silver | A silver coin! The fish must have been better. | ¥10,000 | nothing |
-| Relic Gold | A gold coin! The Mart would give you thirty thousand. I'll give you forty, for the history. | ¥40,000 | ¥30,000 (see question 7) |
+| Relic Gold | A gold coin! Nobody else on the islands would even make you an offer. I'll give you forty thousand, for the history. | ¥40,000 | nothing |
 | Relic Vase | Not a chip on it. They kept water in these, of all things. Water! Under the sea! | ¥60,000 | nothing |
 | Relic Band | A bracelet. Someone wore this every day for years. | ¥100,000 | nothing |
 | Relic Statue | A little Pokémon in stone. A Kabuto, I'd say. They knew it even then. | ¥150,000 | nothing |
 | Relic Crown | Oh my. Oh my, oh my. Their king's own crown. I need to sit down. | ¥300,000 | nothing |
 
 These prices are mine. I couldn't check B2W2's, so I haven't copied them. Copper to Crown come to ¥662,000 for a set.
+
+**Who else buys relics** (the owner, question 7): only Billy, and "the guy in Orchard Avenue near Changu". No shop buys them:
+- Relic Gold is the only relic with a price today (¥60,000 in `src/data/items.h`, Gen 6 pricing), so it is the only one a Mart
+  will take. Its price goes to 0. Every relic then has price 0, and a Mart won't buy an item with no price.
+- **Orchard Avenue has no relic buyer yet.** I looked: its Antiques shop (`ORCHARD_SHOP_ANTIQUES`, `src/orchard_avenue.c`) sells
+  mystery boxes, some with relics inside, and buys nothing. I've read the owner's "guy" as that shopkeeper, and given the Antiques
+  shop a new service, "Sell relics", once it's built. He pays half of Billy's prices: Billy pays more, "for the history". This is
+  a guess, so it's in the list at the end.
 
 > I'll give you ¥60,000 for it. Deal?
 
@@ -450,15 +492,22 @@ Asked for a Plate:
 >
 > I insist you take this. I've no use for it, and you've a long way to go.
 
-(He gives an ABILITY PATCH, question 8.) Afterwards:
+(He gives three GOLD BOTTLE CAPS: the owner, question 8. Billy is the only place in Orchid to get them.)
+
+Each set after that, since the daily scatter brings relics back:
+
+> Another whole set! You'll make a museum of me yet. Here, for your trouble.
+
+(He gives one GOLD BOTTLE CAP.) Bits 0-6 of `VAR_SEVII_BILLY` count the relics sold since the last set and clear when he pays out;
+`FLAG_EIGHT_BILLY_SET` keeps his cases full after the first. Afterwards:
 
 > Come and see the cases whenever you like. I polish them every morning.
 
 **Around the house:**
-- Bookshelf (the Braille chart):
-  > A well-read book: "Reading the Dots". One page shows the Braille alphabet.
+- Bookshelf:
+  > A well-read book: "Reading the Dots". Billy has underlined a lot of it and understood very little.
 
-  Then a full-screen page with A to Z and each letter's dots (question 3).
+  There's no Braille chart in the game (the owner, question 3): players read the plaques themselves, as in Emerald.
 - Second shelf:
   > A book: "The City That Went Under". It says the people of the old city chose to give it to the sea.
 - Third shelf:
@@ -476,14 +525,16 @@ Asked for a Plate:
 
 ## 5. The Pokémon Fossil Lab
 
-**What's shared with Silph Co.** Ube City's Silph Co. already wakes fossils, in `UbeCity_SilphCo_1F_EventScript_Fossils`:
-- Lv 60, the first fossil in the Bag, after `FLAG_TEAM_TORRENT_FINISHED`;
-- in its own Tiksi voice.
-
-Its list and the giving move into one shared script, `Common_EventScript_ReviveFossil` in a new `data/scripts/fossils.inc`.
-- **Both places call it**, and each keeps its own words.
-- **Silph stays where it is.** Nothing moves.
-- The shared script asks which fossil when you carry more than one; today Silph takes the first.
+**Eight's Lab is now the only place that wakes fossils** (the owner, question 11: Lv 60, and Silph in Tiksi stops).
+- Today Ube City's Silph Co. wakes them: its sample clerk, after `FLAG_TEAM_TORRENT_FINISHED`, calls
+  `UbeCity_SilphCo_1F_EventScript_Fossils` (Lv 60, the first fossil in the Bag).
+- **That script moves to Eight**, as the Lab's own `EightIsland_FossilLab_EventScript_Revive`, still Lv 60. It now asks which fossil
+  when you carry more than one; Silph took the first.
+- **The Silph clerk gets new words** after Team Torrent, in Ube City's own Tiksi voice (Tiksi people still say "Outsider"):
+  > The fossil machine? Gone, Outsider. Shipped off to some Lab on an island past Sevii that nobody had heard of.
+  >
+  > If you've got old stones in your Bag, that's where they'll wake. Not here.
+- Fossils from Tiksi's old tunnels and Orchard Avenue's antique boxes now wake only at Eight, after the Navel Cup.
 
 These are gifts, not wild Pokémon, so the Kanto and Johto rule doesn't decide them: the owner does (question 12). Only the first
 three are from Kanto or Johto.
@@ -502,8 +553,8 @@ three are from Kanto or Johto.
 | Jaw Fossil | Tyrunt | outside: Kalos (Gen 6) |
 | Sail Fossil | Amaura | outside: Kalos (Gen 6) |
 
-My pick: Eight's Lab wakes only the three Kanto fossils, and the rest stay with Silph in Ube City. The shared script takes a list,
-so each lab can have its own.
+With Silph stopping, **Eight's Lab wakes all eleven**: otherwise the eight from outside Kanto and Johto, which Tiksi's tunnels and
+Orchard Avenue's boxes already give out, could never be woken. That's my reading; question 12 is still the owner's to change.
 
 **New, only here, if the owner wants them: the Galar halves** (all four outside Kanto and Johto, Gen 8). The restorer joins a top
 half and a bottom half, one of each, both used up, Lv 60. Without them the restorer goes, and so does the Director's gift.
@@ -518,14 +569,14 @@ The four items exist and nothing uses them yet: `ITEM_FOSSILIZED_BIRD`, `_FISH`,
 
 Where the halves come from:
 - Bird: from the Director, the first time you visit;
-- Fish, Drake and Dino: the silt, daily. The chambers now hold the three Kanto fossils instead (Rubble Hall, Guardians' Hall and
-  Echo Halls), so the Oldest Door can always be opened.
+- Fish, Drake and Dino: the daily scatter, as rare finds. The chambers' fixed fossils are the three Kanto ones instead (Rubble Hall,
+  Guardians' Hall and Echo Halls), so the Oldest Door can always be opened.
 
 **The Director** (`scientist`, by the machine). First visit (`FLAG_EIGHT_LAB_GIFT`):
 
 > Welcome to the Pokémon Fossil Lab! We wake up Pokémon that have been asleep in stone for a very, very long time.
 >
-> Silph Co. in Ube City built our machine's twin. Bring me any fossil and I'll do the rest.
+> Silph Co. in Ube City sent us their machine. It works better by the sea. Bring me any fossil and I'll do the rest.
 >
 > And since you came all this way, take this. It washed up on the beach.
 >
@@ -662,7 +713,7 @@ Recheck both on dev and the live branches when building, then claim by renaming 
 |---|---|
 | 0xFA FLAG_RECEIVED_WATMEL_BERRY | FLAG_SEVII_EIGHT_FERRY |
 | 0xFB FLAG_RECEIVED_DURIN_BERRY | FLAG_EIGHT_BILLY_MET |
-| 0xFC FLAG_RECEIVED_BELUE_BERRY | FLAG_EIGHT_BILLY_SET (full set reward given) |
+| 0xFC FLAG_RECEIVED_BELUE_BERRY | FLAG_EIGHT_BILLY_SET (first full set: three Gold Bottle Caps given, cases full) |
 | 0xFE FLAG_RECEIVED_CHARCOAL | FLAG_RUINS_LAMP_RUBBLE |
 | 0x100 FLAG_RECEIVED_REPEAT_BALL | FLAG_RUINS_LAMP_STILL |
 | 0x101 FLAG_RECEIVED_OLD_ROD | FLAG_RUINS_LAMP_DARK |
@@ -695,7 +746,7 @@ skipping the ones in use). They work for hidden items too: a hidden item stores 
 | Guardians' Hall (3) | Relic Band, Dome Fossil, Big Pearl |
 | Echo Halls (3) | Relic Gold, Old Amber, Relic Silver |
 | Oldest Door (2) | Big Nugget, Ability Capsule |
-| Treasury (4) | Pixie Plate, Relic Crown, Gold Bottle Cap, Rare Bone |
+| Treasury (4) | Pixie Plate, Relic Crown, PP Max, Rare Bone |
 
 **The four Plates are the last four placed nowhere else in Orchid**: Fist, Toxic, Spooky and Pixie. The other thirteen are already on
 Tiksi and Sevii maps.
@@ -704,21 +755,35 @@ Tiksi and Sevii maps.
 - relics 157-163;
 - the Helix Fossil, Dome Fossil and Old Amber, and the Galar halves 176-179;
 - Plates;
-- Pearl, Big Pearl, Star Piece, Stardust, Comet Shard, Big Nugget, Ability Capsule, Ability Patch, Gold Bottle Cap, Rare Bone.
+- Pearl, Big Pearl, Star Piece, Stardust, Comet Shard, Big Nugget, Ability Capsule, PP Max, Heart Scale, Gold Bottle Cap, Rare Bone.
+
+**Gold Bottle Caps from Billy only** (the owner, question 8). Orchid gives them in four other places today. Each needs something else
+(my picks, to check):
+
+| Where | Today | Instead |
+|---|---|---|
+| Nine Island Gym, the first Navel Cup win (`data/maps/NineIsland_Gym/scripts.pory`) | a Gold Bottle Cap "from all eight of us" | an Ability Patch, from all eight Leaders |
+| Tanoby Delta, Oriel's 20-knot reward (`data/maps/TanobyDelta/scripts.pory`) | a Gold Bottle Cap | three Bottle Caps |
+| Two Island's stall (`SeviiStall_Items` in `data/scripts/sevii.inc`, made by `build_sevii.py`) | sells Gold Bottle Caps | taken off the list |
+| Pinestamp allotment stamp card, third prize (`sStampPrizes` in `src/data/allotment.h`) | a Gold Bottle Cap | a Bottle Cap |
+
+The Treasury's Gold Bottle Cap in this plan becomes a PP Max.
 
 If the owner later wants a key item (say, a Braille chart to carry), these vanilla key items have no uses and could be renamed:
 Devon Scope, Basement Key, Scanner, Go-Goggles, Meteorite, Room 1 Key, Storage Key, Magma Emblem, Old Sea Map, Letter, Soot Sack,
 Dowsing Machine, Itemfinder.
 
-**Sevii vars: 3 of the 11 free** (0x0D-0x0F and 0x18-0x1F).
+**Sevii vars: 4 of the 11 free** (0x0D-0x0F and 0x18-0x1F).
 
 | Var | Holds |
 |---|---|
 | 0x0D `VAR_SEVII_AIR` | Air left (0-300) |
 | 0x0E `VAR_SEVII_ECHO` | Right turns in the Echo Halls (0-4) |
-| 0x0F `VAR_SEVII_BILLY` | Bits 0-6: which relics he has (the cases); bit 7: the set reward |
+| 0x0F `VAR_SEVII_BILLY` | Bits 0-6: which relics he's bought since his last set |
+| 0x18 `VAR_SEVII_RUINS_SEED` | The day's scatter, rolled when the day changes |
 
-**Sevii daily flags: 6** of the 23 free in the DAILY block. `FLAG_SEVII_DAILY_SILT_1` to `_6` are `SEVII_FLAGS_DAILY + 0x09` to `+ 0x0E`.
+**Sevii daily flags: 12** of the 23 free in the DAILY block. `FLAG_SEVII_DAILY_RUINS_1` to `_12` (the scatter's spots) are
+`SEVII_FLAGS_DAILY + 0x09` to `+ 0x14`.
 
 **Trainers: 4 slots**, 379-382, as in section 6.
 
@@ -745,48 +810,58 @@ Each phase ends on dev, tested headless.
    - Mapsec, heal location, region map, map preview.
    - Islanders and the four Trainers.
    - Rerun the camera check on the real map.
-2. **E2, Billy.** Selling (the relic list, prices, lines), the cases' metatile swaps, the bookshelf and Braille chart page, the
-   housekeeper, the set reward.
-3. **E3, the Lab.** Move Silph's fossil list into `Common_EventScript_ReviveFossil` and test that Silph still works the same. Then the
-   Director, the restorer's Galar halves, the aide and the visitor.
+2. **E2, Billy.** Selling (the relic list, prices, lines), the cases' metatile swaps, the bookshelves, the housekeeper, the
+   Gold Bottle Caps. Relic Gold's price to 0. Take out the other Gold Bottle Caps (section 7).
+3. **E3, the Lab.** Move Silph's fossil script to the Lab (with a choice when you carry more than one), give Silph's clerk the new
+   words, then the Director, the restorer's Galar halves (if kept), the aide and the visitor.
 4. **E4, the ruins' tiles.**
-   - Repack gTileset_Underwater, or make the copy (question 5).
+   - Repack gTileset_Underwater (the owner, question 5).
    - Add the Tanoby-chamber kit and doors, recoloured onto palette 12 (V2).
    - Check Orchid's six underwater maps still look the same.
-5. **E5, air.** The step hook, `VAR_SEVII_AIR`, the warnings, the faint-and-wake on Billy's beach, the Start menu count, and the hatch.
+5. **E5, air.** The step hook, `VAR_SEVII_AIR`, the two warnings, the faint-and-wake on Billy's beach, and the hatch.
 6. **E6, the first half.**
-   - Gate Hall, Rubble Hall, Still Room and Dark Gallery, with their Braille, lamps, items, weed and silt.
+   - The daily scatter (seed, spots, table).
+   - Gate Hall, Rubble Hall, Still Room and Dark Gallery, with their Braille, lamps, items and weed.
    - Check that Strength, Rock Smash and darkness work underwater; Rock Smash already does.
 7. **E7, the second half.** The Walk, Guardians' Hall, Echo Halls, Oldest Door, and Altar and Treasury, plus the current home.
-8. **E8, the playtest.** Tune the air (300?) so a well-planned dive reaches the Altar with a little to spare, tune the prices, and
-   check everything is reachable from a fresh post-League save.
+8. **E8, the playtest.** Check that 300 steps of air (the owner's figure) lets a well-planned dive reach the Altar with a little to
+   spare, tune the prices and the scatter, and check everything is reachable from a fresh save with the Navel Cup won.
 
 ## 9. Questions for the owner
 
-1. **Which flag opens the island?**
-   - My pick: Lance beaten, `FLAG_SEVII_BADGE08_GET`.
-   - Or the Navel Cup won (`FLAG_SEVII_CUP_WON`).
-   - Or the Sevii story finished (`FLAG_SEVII_ARC_FINISHED`).
-2. **Air: 300 steps?** And should the count show in the Start menu (my pick), or stay hidden with only the two warnings?
-3. **The Braille chart.**
-   - My pick: a page in Billy's book.
-   - Or a key item to carry.
-   - Or no chart, and players read Braille themselves as in Emerald.
-4. **Layout A, B or C?** My pick is A.
-5. **The ruins' tiles.** Repack gTileset_Underwater to make room (my pick, about 400 tiles freed), or a copy of it just for the ruins?
-6. **Silt once a day, or once ever?** Daily keeps relics (and Galar halves, if kept) coming.
-7. **Prices.**
-   - Are Billy's right?
-   - Should Relic Gold's Mart price (¥30,000, from Gen 6 pricing) go to 0, so the Mart buys no relics at all and Billy is the only buyer?
-8. **The set reward.** An Ability Patch? Orchid already gives them on One Island (Pokémon Center), at Tanoby Delta and in
-   `sevii.inc`, so it isn't unique. A Gold Bottle Cap, or something only Billy has, would be.
-9. **Billy's upstairs.** Leave the stairs as decoration, or give him a bedroom?
-10. **The Fossil Lab outside.** Option 1 (Sea-glass) or Option 2 (Straits jade)?
-11. **Lv 60** for revived fossils, the same as Silph's, or higher for the post-League?
-12. **Fossils from outside Kanto and Johto.** Wild Pokémon here are 1-251 only. For the Lab:
-    - My pick: only Helix, Dome and Old Amber at Eight's Lab; the other eight stay at Silph in Ube City.
-    - Or all eleven, as Silph has.
-    - And the Galar halves (Dracozolt, Arctozolt, Dracovish, Arctovish): keep them here with the restorer, or drop them?
+### Answered (the owner, 25 Dec)
+
+| # | Question | Answer, and what changed here |
+|---|---|---|
+| 1 | Which flag opens the island? | The Navel Cup won: `FLAG_SEVII_CUP_WON`. The sailor's lines name the Cup |
+| 2 | Air | 300 steps, hidden, with only the two warnings |
+| 3 | The Braille chart | None. Billy's bookshelf just has a book |
+| 4 | Layout | B, with a staggered border: the reefs step in and out on every side, and so does the forest's edge (`island_B.png`) |
+| 5 | The ruins' tiles | Repack gTileset_Underwater |
+| 6 | Silt | No silt: items lie about at random, a fresh scatter each day, each item with its own rarity (section 3) |
+| 7 | Prices | Billy, and the man in Orchard Avenue, are the only buyers. Relic Gold's price goes to 0 (section 4) |
+| 8 | The set reward | Gold Bottle Caps, from Billy only. The four other places that give them change (section 7) |
+| 9 | Billy's upstairs | None: the stairs are gone (`inside_billys_house.png`) |
+| 10 | The Lab outside | Option 1, Sea-glass |
+| 11 | Revived fossils | Lv 60. Silph in Tiksi stops waking fossils; the Lab does them all (section 5) |
+
+### Still open
+
+12. **Fossils from outside Kanto and Johto.** With Silph stopping, the Lab wakes all eleven (my reading). Keep that, or only the three
+    Kanto fossils here? And the Galar halves (Dracozolt, Arctozolt, Dracovish, Arctovish): keep them with the restorer, or drop them?
 13. **Where on the region map?** Spot A, east of Six Island as the owner said (my pick, with FireRed's island art copied over), or
     spot B, the unused island in the owner's picture, beside the Four-Five Strait?
 14. **The sea floor's colours.** The owner's pieces on gTileset_Underwater's purple (A, my pick), or in the sheet's own teal (B)?
+
+### What I've guessed (to check with the owner)
+
+- **The Orchard Avenue buyer.** There's no relic buyer there today. I've made it the Antiques shopkeeper, with a new "Sell relics"
+  service at half Billy's prices.
+- **"Once a day" for the scatter.** A fresh scatter the first time you go down each day; the same day, what's left stays put, so you
+  can't reroll by leaving.
+- **The scatter's numbers**: twelve spots, the rarity table in section 3, and the fixed one-of-each items kept.
+- **How many Gold Bottle Caps**: three for the first full set, one for each set after.
+- **What replaces the other Gold Bottle Caps**: the Navel Cup gives an Ability Patch, Oriel three Bottle Caps, the stamp card a
+  Bottle Cap, and Two Island's stall stops selling them.
+- **All eleven fossils at Eight**, since Silph stops.
+- **Silph's clerk's new lines.**

@@ -39,7 +39,7 @@ PIECES = {
     'kelp':        ('sheet2_underwater', (48, 96, 64, 128), 'sea', 'Sea floor over the ruins, and the weed rooms'),
     'tuft':        ('sheet2_underwater', (64, 16, 80, 32), 'sea', 'Sea floor over the ruins'),
     'mound':       ('sheet2_underwater', (0, 0, 48, 48), 'sea', 'Sea floor over the ruins: the big rocks'),
-    'floor':       ('sheet2_underwater', (0, 48, 48, 96), 'sea', 'Sea floor over the ruins: a patch of pale silt (the daily silt)'),
+    'floor':       ('sheet2_underwater', (0, 48, 48, 96), 'sea', 'Sea floor over the ruins: a pale patch you swim over'),
     'boulders':    ('sheet2_underwater', (48, 48, 112, 64), 'sea', 'Sea floor over the ruins'),
     'trench':      ('sheet2_underwater', (64, 96, 128, 128), 'sea', 'Sea floor: the trench the hatch opens from'),
     'monolith':    ('sheet3_cliffs_ruins', (0, 352, 48, 416), 'ruin', 'Ruins: a carved stone either side of the Deep Door, and the Altar'),

@@ -1,8 +1,7 @@
 """The sea floor over the Abyssal Ruins (Underwater_EightIsland), dressed with the owner's supplied pieces. Read only.
 
 The floor itself is Orchid's own: Underwater_SeviiSeaRouteC as it is on dev, so the dive map matches the other Sevii sea floors. On it
-go the owner's pieces from sheet2 and sheet3 (supplied.py): rocks, a boulder row, kelp, the pale silt patch (where the daily
-silt is), the trench and the hatch that leads into the ruins. Two looks:
+go the owner's pieces from sheet2 and sheet3 (supplied.py): rocks, a boulder row, kelp, a pale patch of sea floor, the trench and the hatch that leads into the ruins. Two looks:
   A, onto gTileset_Underwater's own ramps (supplied.onto_underwater): the purple and blue-grey of every Emerald sea floor;
   B, the sheet's own teal, recoloured onto the nearest vanilla colours (supplied.piece), as in supplied_pieces.png.
 
@@ -66,7 +65,7 @@ def main():
         d.text((pad, y), cap, font=font(28, True), fill=GOLD); o.paste(im, (pad, y + 44)); y += im.height + 80
     for i, line in enumerate((
             'Pieces: the hatch (sheet3) is the way into the ruins, filled with the ruins\' dark; the trench, the big rock, the boulder row and kelp',
-            '(sheet2); the pale silt patch (sheet2) is where the daily silt is dug. Every piece is solid except the silt, which you swim over.',
+            '(sheet2), and a pale patch of sea floor (sheet2). Every piece is solid except the pale patch, which you swim over.',
             'A sits with every other Sevii sea floor. B keeps the sheet\'s look, but its teal and greens are new to the sea floor and clash with the purple.',
             'My pick: A on the sea floor; the carved stone (sheet3) goes inside the ruins, either side of the Deep Door, in the Tanoby colours.')):
         d.text((pad, y + i * 36), line, font=font(24), fill=SOFT)

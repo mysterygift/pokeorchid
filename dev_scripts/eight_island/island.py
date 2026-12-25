@@ -135,6 +135,37 @@ def grow_north(g, m, people, notes):
     return new, people, notes
 
 
+# ---------------------------------------------------------------------------------------------------------- a staggered border
+def stagger(g, people, keep=(), seed=8):
+    """the owner's ask for layout B: the border steps in and out as vanilla's does, never a straight line. Down each side the reefs
+    run one, two or three deep, in runs of two to four; the forest's front edge steps the same way. `keep` boxes (x0, x1, y0, y1)
+    stay open water (the ferry's way in)"""
+    h, w = len(g), len(g[0]); s = Sea(w, h); s.g = g; r = [seed]
+    taken = {(p[1], p[2]) for p in people}
+    def rnd(n):
+        r[0] = (r[0] * 1103515245 + 12345) & 0x7FFFFFFF
+        return r[0] % n
+    def runs(n):
+        out, d = [], 1
+        while len(out) < n:
+            d = 1 + (d + rnd(2)) % 3; out += [d] * (2 + rnd(3))
+        return out[:n]
+    def put(x, y):
+        cells = {(x + i, y + j) for i in (0, 1) for j in (0, 1)}
+        if s.free(x, y) and not cells & taken and not any(a <= x <= b and c <= y <= e for a, b, c, e in keep):
+            stamp(g, x, y, [[0x150, 0x151], [0x158, 0x159]])
+    for side in ('top', 'bottom', 'left', 'right'):
+        along = range(0, (w if side in ('top', 'bottom') else h) - 1, 2)
+        for k, d in zip(along, runs(len(along))):
+            for i in range(d):
+                x, y = {'top': (k, 2 * i), 'bottom': (k, h - 2 - 2 * i), 'left': (2 * i, k), 'right': (w - 2 - 2 * i, k)}[side]
+                put(x, y)
+    for x, d in zip(range(0, w - 1, 2), runs(w // 2)):          # the forest's front edge: a second row of trees here and there
+        if d == 3 and all(g[BAND + j][x + i] == GRASS and (x + i, BAND + j) not in BLOCK for i in (0, 1) for j in (0, 1)):
+            stamp(g, x, BAND, TREE)
+    return g
+
+
 # ---------------------------------------------------------------------------------------------------------- the camera
 GROUND = {GRASS, FLOWER, 0x121, 0xAF, 0xCF, WATER, 0x14E, 0x14F, SAND, SHALLOW, *PATH.values(), *SAND_IN_SHALLOW, *SHALLOW_IN_SEA, *range(0x3DD, 0x3E3)}
 SEA_OK = {WATER, 0x14E, 0x14F, *REEF, *SPIRE}
@@ -250,7 +281,8 @@ def layout_b():
              (5, 'The ferry terminal', 'Outside the bay, at the end of a long pier on the east arm.', (62, 22.6)),
              (6, 'The bay', 'Dark water inside the arms of the island: the ruins are under it.', (44, 22.2)),
              (7, 'The beach', 'Steps down from the village to the bay.', (45, 17.4)))
-    return grow_north(g, m, people, notes)
+    g, people, notes = grow_north(g, m, people, notes)
+    return stagger(g, people, keep=[(54, 70, 28, 38)]), people, notes
 
 
 # ---------------------------------------------------------------------------------------------------------- layout C
@@ -337,7 +369,7 @@ def main():
     o.paste(p, (40, 150)); o.save(os.path.join(OUT, 'island_0_the_picture.png')); print('island_0', o.size)
     checks = []
     for k, (f, t, sub) in enumerate(((layout_a, 'Layout A: the islet grows where it is (84 x 28)', 'One island in the middle of the strip, eight rows taller than the picture, wooded at the back; the old L of rock kept as a crag. Ferry on the south, the dive spot off Billy\'s beach.'),
-                                     (layout_b, 'Layout B: a cove (84 x 38: ten rows added to the south, eight to the north)', 'The island wraps round a bay, and the ruins lie under the bay. The pier runs out from the east arm.'),
+                                     (layout_b, 'Layout B: a cove (84 x 38: ten rows added to the south, eight to the north)', 'The owner\'s pick. The island wraps round a bay, and the ruins lie under the bay. The pier runs out from the east arm. The border steps in and out.'),
                                      (layout_c, 'Layout C: two islands, as in the picture (84 x 28)', 'The village on the islet, and Billy alone on the corner rock, over a plank walk. The dive spot is between them.'))):
         print(f.__name__); g, people, notes = f()
         seen, bad = camera(g, people); print('  camera: %d squares reachable, %d see past the edge' % (len(seen), len(bad)))

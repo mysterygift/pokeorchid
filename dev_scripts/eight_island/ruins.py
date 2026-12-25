@@ -177,8 +177,8 @@ def rubble_hall():
     stamp(g, 8, 8, [[('f', 0x2C3)]]) if False else None
     things = [('rock', 15, 8), ('rock', 13, 8), ('rock', 11, 8), ('rock', 9, 8), ('rock', 7, 8), ('rock', 5, 8), ('ball', 3, 10), ('ball', 11, 10), ('diver', 17, 7)]
     plaques = [((9, 5), ['BREAK THE', 'THIRD STONE', 'FROM THE', 'DOOR.'], 'Break the third stone from the door.', 'Rock Smash, on the third cracked stone from the opening. Behind it, the lamp.')]
-    notes = ['Six cracked stones in a row from the door. The third hides the lamp; the others hold silt (relics, daily) or nothing.',
-             'The lamp lights when it\'s uncovered. The Fist Plate sits beside it.', 'Silt, and a Helix Fossil in the wall.']
+    notes = ['Six cracked stones in a row from the door. The third hides the lamp; the others hold nothing.',
+             'The lamp lights when it\'s uncovered. The Fist Plate sits beside it.', 'A Helix Fossil in the wall. Each day, a few things lie about at random.']
     return 'ruins_2_rubble_hall.png', '2. The Rubble Hall (west)', g, things, plaques, notes
 
 

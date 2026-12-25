@@ -27,6 +27,9 @@ def billys_house():
     for y in range(0, 3): g[y][15] = MUSEUM[y][14]; g[y][16] = MUSEUM[y][14]
     stamp(g, 13, 4, cut(MUSEUM, 22, 3, 22, 4))                        # a stand from the museum's east half
     g[10] = [0x008] * 17; g[10][13:16] = [0x01A, 0x01B, 0x01C]          # the door mat
+    for x, y in ((11, 5), (10, 6), (11, 6), (9, 7), (10, 7), (11, 7), (8, 8), (9, 8), (10, 8), (11, 8), (9, 9), (10, 9), (11, 9)):
+        g[y][x] = 0x281                                                 # the owner: no upstairs, so the museum's stairs go
+    for y in range(6, 10): g[y][12] = 0x281                             # and the rail they stood against
     return g
 
 
@@ -55,12 +58,11 @@ def sheet(name, title, sub, g, T, people, notes):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    sheet('inside_billys_house.png', "Billy Billions' house", 'Pewter Museum\'s cases and shelves (FireRed), at 3x. Every case holds something he bought.',
+    sheet('inside_billys_house.png', "Billy Billions' house", 'Pewter Museum\'s cases and shelves (FireRed), at 3x, with no stairs: the house has no upstairs. Every case holds something he bought.',
           billys_house(), FTiles('museum_frlg'),
           (('gentleman', 14, 7), ('maid', 4, 9) if os.path.exists(os.path.join(ROOT, 'graphics/object_events/pics/people/maid.png')) else ('woman_5', 8, 9), ('brendan/walking', 14, 9)),
           (("Billy, by his stand", 'Talk to him to sell relics. He names his price for each, and you can say no.', (14, 5.6)),
            ('The two glass cases', 'Relics he has bought: they fill as you sell him more (a metatile swap once he has one of each).', (4.5, 2.6)),
-           ('The stairs', 'Up to his vault, a second room (optional: the museum\'s own 2F). Shut until you\'ve sold him a Relic Crown.', (10, 6.6)),
            ('The shelves', 'Books on the ancient sea people, each with a line when read.', (2, 0.4)),
            ('His housekeeper', 'Placeholder: keeps the place tidy and has opinions about the vase.', (8, 8.6))))
     sheet('inside_fossil_lab.png', 'The Pokémon Fossil Lab', "Cinnabar Lab's front room and Experiment Room (FireRed), at 3x. The machine in the corner is FireRed's own fossil machine.",
