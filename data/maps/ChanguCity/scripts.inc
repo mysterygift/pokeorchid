@@ -135,8 +135,9 @@ ChanguCity_EventScript_GymSign_Text_0:
 
 ChanguCity_EventScript_Sign3_Text_0:
 # 21 "data/maps/ChanguCity/scripts.pory"
-	.string "CHANGU BUSINESS PARK\n"
-	.string "Offices to let.$"
+	.string "CHANGU CITY HALL\n"
+	.string "Open every day. Permit desk on the\l"
+	.string "ground floor.$"
 
 ChanguCity_EventScript_Npc1_Text_0:
 # 26 "data/maps/ChanguCity/scripts.pory"

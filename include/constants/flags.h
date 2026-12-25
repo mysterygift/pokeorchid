@@ -126,7 +126,7 @@
 #define FLAG_RECEIVED_BIKE                   0x5A
 #define FLAG_WATTSON_REMATCH_AVAILABLE       0x5B
 #define FLAG_COLLECTED_ALL_SILVER_SYMBOLS    0x5C
-#define FLAG_GOOD_LUCK_SAFARI_ZONE           0x5D // FREE - vanilla: Set after talking to NPC blocking Safari Zone entrance/exit once.
+#define FLAG_CITY_HALL_KEY_CARD              0x5D // Changu City Hall: the casino key card found after the dinner for the water fund (was FLAG_GOOD_LUCK_SAFARI_ZONE)
 #define FLAG_MATT_SHIP_KEY_CARD              0x5E // Orchid W7: Matt's ship (was FLAG_RECEIVED_WAILMER_PAIL)
 #define FLAG_RECEIVED_POKEBLOCK_CASE         0x5F
 #define FLAG_RECEIVED_SECRET_POWER           0x60
