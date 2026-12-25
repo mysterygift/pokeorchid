@@ -210,6 +210,8 @@ gStdScripts_End::
 	.include "data/maps/MoongroveMarsh/scripts.inc"
 	.include "data/maps/PowerPlant/scripts.inc"
 	.include "data/maps/IndustrialPark/scripts.inc"
+	.include "data/maps/IndustrialPark_Unit2/scripts.inc"
+	.include "data/maps/IndustrialPark_Unit4/scripts.inc"
 	.include "data/maps/AbandonedHouse/scripts.inc"
 	.include "data/maps/GalangalForest/scripts.inc"
 	.include "data/maps/KantuFalls/scripts.inc"

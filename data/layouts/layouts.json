@@ -9396,6 +9396,28 @@
       "border_filepath": "data/layouts/KantuFalls_VisitorCentre/border.bin",
       "blockdata_filepath": "data/layouts/KantuFalls_VisitorCentre/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INDUSTRIAL_PARK_UNIT2",
+      "name": "IndustrialPark_Unit2_Layout",
+      "width": 30,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_IndustrialParkUnit2",
+      "border_filepath": "data/layouts/IndustrialPark_Unit2/border.bin",
+      "blockdata_filepath": "data/layouts/IndustrialPark_Unit2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INDUSTRIAL_PARK_UNIT4",
+      "name": "IndustrialPark_Unit4_Layout",
+      "width": 28,
+      "height": 18,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_IndustrialParkUnit4",
+      "border_filepath": "data/layouts/IndustrialPark_Unit4/border.bin",
+      "blockdata_filepath": "data/layouts/IndustrialPark_Unit4/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -165,5 +165,7 @@ extern const struct Tileset gTileset_KantuPeakMelting;
 extern const struct Tileset gTileset_KantuCaveIce;
 extern const struct Tileset gTileset_KantuCaveOpened;
 extern const struct Tileset gTileset_KantuFallsVisitorCentre;
+extern const struct Tileset gTileset_IndustrialParkUnit2;
+extern const struct Tileset gTileset_IndustrialParkUnit4;
 
 #endif //GUARD_tilesets_H

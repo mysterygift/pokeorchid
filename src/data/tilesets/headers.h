@@ -2886,3 +2886,27 @@ const struct Tileset gTileset_KantuFallsVisitorCentre =
     .metatileAttributes = gMetatileAttributes_KantuFallsVisitorCentre,
     .callback = NULL,
 };
+
+// Marlin Co.'s Unit 2 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit2,
+    .palettes = gTilesetPalettes_IndustrialParkUnit2,
+    .metatiles = gMetatiles_IndustrialParkUnit2,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit2,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 4 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit4 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit4,
+    .palettes = gTilesetPalettes_IndustrialParkUnit4,
+    .metatiles = gMetatiles_IndustrialParkUnit4,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit4,
+    .callback = NULL,
+};

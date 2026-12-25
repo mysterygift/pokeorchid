@@ -100,7 +100,7 @@ Eight maps in `gMapGroup_Voyages`, which has five. The S.S. Tidal's own maps sta
 
 1. The deck's cranes are Inka Gym's machines, before the player has seen Frea's Gym. Keep them the same (the ship teaches the yard, and the yard is the ship's water's destination), or give the ship a simpler crane?
 2. Is eight rooms the right size, or should the hold and the pump room be one big room?
-3. The ship's length. It's 46 squares, nearly three screens, with the S.S. Anne's own 8-square deck. Route 312 must go from 40 to 50 squares wide to hold it, the most a map 140 squares long can be ((50 + 15) x (140 + 14) = 10,010, under the game's 10,240). A 58-square ship, closer to a real container ship's shape, would need Route 312 shortened from 140 to 120 squares. Keep 46, or shorten the route?
+3. The ship's length. It's 46 squares, nearly three screens, with the S.S. Anne's own 8-square deck. Route 312 must go from 40 to 50 squares wide to hold it, the most a map 140 squares long can be ((50 + 15) x (140 + 14) = 10,010, under the game's 10,240). A 58-square ship, closer to a real container ship's shape, would need Route 312 shortened from 140 to 120 squares. Keep 46, or shorten the route? **The owner, 25 December 2026: "Matt's ship should stay 46 squares long."** Route 312 stays 140 long and widens from 40 to 50.
 
 **Matt's sprite:** his own overworld sprite, `OBJ_EVENT_GFX_MATT`, is on dev, and the bridge mockups use it.
 
@@ -145,4 +145,4 @@ No 8 x 8 tile has more than 15 colours, so there are no clashes, and every room 
 
 **Palettes are the risk.** The palette figures come from a quick greedy count, which is pessimistic: the bare rooms already count 2 to 18 that way, though they fit the game's 13. Even so, the dressing roughly doubles or triples every room. When a room is installed, every borrowed piece gets remapped onto the room's own colour ramps (the owner's rule for supplied art), and the real packer counts again. If a room still won't fit, its least useful pieces come out. The warehouses are furthest over, because their pieces come from the most places.
 
-Every room in the plan now has a mockup. Next, once the owner approves sheets 23b, 24b and 29 to 31: prove each puzzle by program (checking that the original's solution fails on the new layout), then build.
+Every room in the plan now has a mockup. **Approved 25 December 2026:** "rest of the layouts are approved" (sheets 23b, 24b, 29, 30, 31), with two notes: the ship stays 46 squares, and the lockers are the hidden base's own ("also reuse the lockers from the base beneath changu cargo terminal"; `dev_scripts/airport_ops_tileset/kit.json`, "base lockers", and the cargo set's "lockers"), not sheet 31's new ones. The park's shutter: being picked from sheets 32 and 33. Next, as approved: prove each puzzle by program (checking that the original's solution fails on the new layout), then build.

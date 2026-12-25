@@ -723,3 +723,9 @@ const u16 gMetatileAttributes_SeviiEmber[] = INCBIN_U16("data/tilesets/secondary
 
 const u16 gMetatiles_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatiles.bin");
 const u16 gMetatileAttributes_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatile_attributes.bin");
+
+const u16 gMetatiles_IndustrialParkUnit2[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit2/metatiles.bin");
+const u16 gMetatileAttributes_IndustrialParkUnit2[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit2/metatile_attributes.bin");
+
+const u16 gMetatiles_IndustrialParkUnit4[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit4/metatiles.bin");
+const u16 gMetatileAttributes_IndustrialParkUnit4[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit4/metatile_attributes.bin");
