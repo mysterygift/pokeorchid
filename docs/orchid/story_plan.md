@@ -470,6 +470,42 @@ Forest: dense and Jurassic-looking, with rocky ground and clearings. Mockups fir
   other legends do. The player can never be trapped: the way out at the entrance always works.
 - **Room:** the game file was at 93.45% on 25 December. The forest should share Holon's or Mirage Forest's tileset if it can.
 
+## 12. Mt. Batok, all the way up (G19, asked for by the owner, 25 December)
+
+**The owner's words:** "is there a phase that accounts for expanding mt batok past faber town? There's mention of a
+section of it in the jirachi/deoxys quest lines but we'd need more floors and exterior maps for it on the way to the
+summit", and "this phase should flesh out the interiors of the mt maps properly with water passages as well".
+
+**What's there now (25 December).** Five cave maps on `gTileset_General` + `gTileset_Cave`, each with almost nothing in it:
+
+| Map | Size | Joins |
+|---|---|---|
+| `MtBatok_1F` | 44 × 32 | Route 302, 2F |
+| `MtBatok_2F` | 40 × 32 | 1F, 3F |
+| `MtBatok_3F` | 36 × 28 | 2F, Faber Town |
+| `MtBatok_East_1F` | 40 × 32 | Route 307, East 2F (the hiker with Strength is here) |
+| `MtBatok_East_2F` | 40 × 30 | East 1F, Faber Town |
+
+**What G19 builds:**
+
+1. **Past Faber Town, up to the summit.** New floors above the east side, and new outside maps on the mountain's face. The
+   path goes in and out of the mountain, inside and then along the outside, more and more often as it climbs (section 10),
+   and ends at the summit. The optional fork to the White Rock near the top is drawn and walkable here. Jirachi itself and
+   the Wish Tag stay in G17.
+2. **Every Mt. Batok cave fleshed out,** the five above included: real cave layouts with rooms, ledges, boulders for
+   Strength (east side), Trainers, items and the wild Pokémon they already have.
+3. **Water passages:** underground pools and streams that open side passages to items, shortcuts or a hidden room, reached
+   by Surf (and Waterfall where a stream drops, with Larry's stamp). The main way up never needs a move the player can't
+   have by the fifth Badge, so nobody is stuck.
+4. The rock Pokémon blocking the east side until the fifth Badge (G2) stay where they are, so the climb is all behind them.
+
+**Rules:** mockups first, of each new floor, the outside maps and the summit, reusing `gTileset_Cave` and the mountain
+tiles of Mt. Chimney, Meteor Falls and Kantu Peak before drawing anything new; any new tile gets its V1 and V2 passes. Long
+routes stay long. The player is never locked in: every water room and dead end has a way back out on foot.
+
+**To settle with the owner:** how many new floors and outside maps (four to six in all is a guess), what's at the summit
+besides the view, and whether the summit has a Trainer worth climbing for.
+
 ## Order of building
 
 | Phase | What | Waits for |
@@ -488,8 +524,9 @@ Forest: dense and Jurassic-looking, with rocky ground and clearings. Mockups fir
 | **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 |
 | **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
 | **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
-| **G17** | Jirachi: Mt. Batok's taller east side, the White Rock and the Wish Tag. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms | G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |
+| **G17** | Jirachi: the White Rock and the Wish Tag, on the mountain G19 builds. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms | G19 (Mt. Batok up to the summit), G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |
 | **G18** | Mew in the Faraway Forest: a new map deep in Mirage Forest, Mew transforming into one of the forest's Pokémon, the search for the real one (a wrong pick reshuffles them and sends you back to the entrance), and the battle | G15 (Mirage Forest fleshed out), and mockups of the Faraway Forest |
+| **G19** | Mt. Batok all the way up: new floors and outside maps past Faber Town to the summit, the White Rock's fork, every Mt. Batok cave fleshed out, and water passages by Surf and Waterfall | Mockups of the new floors, the outside and the summit. Before G17 |
 
 ## To check while building
 
