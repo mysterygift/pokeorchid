@@ -1,7 +1,32 @@
 mapscripts EightIsland_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_EIGHT_ISLAND)
+        if (var(VAR_SEVII_AIR) != 0xFFFF || flag(FLAG_RUINS_OUT_OF_AIR_ONCE)) {
+            setflag(FLAG_TEMP_1)
+        }
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_SEVII_AIR, 0xFFFF: EightIsland_EventScript_CameTo
+    ]
+}
+
+// out of air in the Abyssal Ruins (AbyssalRuins_EventScript_OutOfAir): you come to on Billy's beach. The first time, Billy is there
+script EightIsland_EventScript_CameTo {
+    lockall
+    setvar(VAR_SEVII_AIR, 0)
+    if (flag(FLAG_RUINS_OUT_OF_AIR_ONCE)) {
+        msgbox(format("You came to on the beach. Your Pokémon looks relieved."))
+        releaseall
+        end
+    }
+    turnobject(LOCALID_PLAYER, DIR_EAST)
+    msgbox(format("Goodness! Your Pokémon brought you all the way up. Are you all right?\pThat happens to everyone who goes down there. You'll get further next time."))
+    setflag(FLAG_RUINS_OUT_OF_AIR_ONCE)
+    releaseall
+}
+
+script EightIsland_EventScript_BeachBilly {
+    msgbox(format("Have a rest before you go down again. The ruins will still be there."), MSGBOX_NPC)
 }
 
 // The old sailor's Eight Island lines, the first time he's asked after the Navel Cup (SeviiFerry_EventScript_CheckEight)

@@ -1,0 +1,42 @@
+// The Oldest Door: it opens for a Pokémon woken from a fossil (AbyssalRuins_FossilMon)
+mapscripts AbyssalRuins_OldestDoor_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_RUINS_OLDEST_DOOR)) {
+            setmetatile(8, 1, 0x20c, TRUE)
+        setmetatile(8, 2, 0x26f, FALSE)
+        }
+    }
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(AbyssalRuins_Scatter)
+    }
+}
+
+script AbyssalRuins_OldestDoor_EventScript_Plaque {
+    lockall
+    msgbox(format("There's writing on the stone, in raised dots."))
+    braillemsgbox(AbyssalRuins_Braille_Oldest)
+    if (!flag(FLAG_RUINS_OLDEST_DOOR)) {
+        callnative(AbyssalRuins_FossilMon)
+        if (var(VAR_RESULT) < PARTY_SIZE) {
+            bufferpartymonnick(STR_VAR_1, VAR_RESULT)
+            msgbox(format("{STR_VAR_1} swims up to the door. The door knows it, and opens."))
+            closemessage
+            setflag(FLAG_RUINS_OLDEST_DOOR)
+            setmetatile(8, 1, 0x20c, TRUE)
+        setmetatile(8, 2, 0x26f, FALSE)
+            special(DrawWholeMapView)
+        } else {
+            msgbox(format("The door doesn't move."))
+        }
+    }
+    releaseall
+}
+
+raw `
+AbyssalRuins_Braille_Oldest:
+	brailleformat 0, 0, 0, 0, 0, 0
+	.braille "ONLY ONE\n"
+	.braille "OLDER THAN\n"
+	.braille "THE CITY\n"
+	.braille "MAY PASS.$"
+`

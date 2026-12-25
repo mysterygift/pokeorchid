@@ -1,0 +1,54 @@
+// The Dark Gallery: dark as a cave without Flash, unless a Chinchou or a Lanturn comes along (AbyssalRuins_HasLight)
+mapscripts AbyssalRuins_DarkGallery_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(AbyssalRuins_Scatter)
+        if (!flag(FLAG_RUINS_LAMP_DARK)) {
+            setflag(FLAG_TEMP_1)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 0: AbyssalRuins_DarkGallery_EventScript_Light
+    ]
+}
+
+script AbyssalRuins_DarkGallery_EventScript_Light {
+    setvar(VAR_TEMP_1, 1)
+    callnative(AbyssalRuins_LightMon)
+    if (var(VAR_RESULT) < PARTY_SIZE) {
+        lockall
+        bufferpartymonnick(STR_VAR_1, VAR_RESULT)
+        msgbox(format("{STR_VAR_1}'s light fills the gallery."))
+        releaseall
+    }
+}
+
+script AbyssalRuins_DarkGallery_EventScript_Plaque {
+    lockall
+    msgbox(format("There's writing on the stone, in raised dots."))
+    braillemsgbox(AbyssalRuins_Braille_Dark)
+    releaseall
+}
+
+script AbyssalRuins_DarkGallery_EventScript_Lamp {
+    lockall
+    if (flag(FLAG_RUINS_LAMP_DARK)) {
+        msgbox(format("The old lamp burns blue."))
+        releaseall
+        end
+    }
+    clearflag(FLAG_TEMP_1)
+    addobject(LOCALID_RUINS_DARK_LAMP)
+    msgbox(format("The old lamp flickers, then burns blue."))
+    setflag(FLAG_RUINS_LAMP_DARK)
+    call(AbyssalRuins_EventScript_LampLit)
+    releaseall
+}
+
+raw `
+AbyssalRuins_Braille_Dark:
+	brailleformat 0, 0, 0, 0, 0, 0
+	.braille "NO SUN\n"
+	.braille "REACHES HERE.\n"
+	.braille "BRING A LIGHT\n"
+	.braille "THAT SWIMS.$"
+`
