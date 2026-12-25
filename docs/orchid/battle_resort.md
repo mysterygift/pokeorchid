@@ -103,6 +103,11 @@ The gateway's back wall goes at the bottom, and you come in under an arch, walk 
   - Art: `dungeon.py` (the knoll drawn as solids, the arch, torches, trail and woods). Mockups in `mockups/dungeon/`: `v1_pieces.png` (two colourings), `v2_map.png` (the one built). `install_dungeon.py` put it in.
   - 140 tiles (15 of them in the primary) in the Seviper's old slots and the free ones, 43 blocks in the Seviper's. Palette 6 is the stone's; the flames are in `06.pla`, so they stay lit at night. 17 tiles and 31 blocks are left.
   - The door is still warp 2, so the Pyramid lobby's exit still lands there. Don't rerun `install_park.py` now: it would bring the Seviper back.
+- **The Dungeon's inside** (2026-12-25, look A V2 picked by the owner) is a cave too: the cave's rock walls (gTileset_Cave's Lost Cave pieces) with the Pyramid's grey flagstones, stairs and fire grates, and the Pyramid's sandstone kept where it was (look A).
+  - The lobby: rock walls, six wall sconces in the fire grates' colours, the outside's arch over the way down. Every event cell and scripted walk is where it was; the edge columns and the bottom row are wall now, but for the way out.
+  - The floors: still the 16 squares and the floor code's fixed tiles (0x28D floor, 0x28E way down), repainted in place. The walls are low rock ridges and the way down a hole with a ladder. The ridges are two layers: flagstones and shadow in palette 6, which each floor tier swaps, and the rock above in a palette of its own.
+  - Floor 30 is a chamber over Lavaridge's lava: a flagstone dais for the Master under the arch, a causeway lined with fire grates, sconces on all three walls, the lava lighting the walls' feet. The lava animates (Lavaridge's frames, slots 1-4, palette 9, queued in `TilesetAnim_BattlePyramid`). Its attendant is elevation 4 now, like every cell it walks.
+  - Art: `dungeon_inside.py`; mockups in `mockups/dungeon_inside/` (`v1_*` both looks, `v2_*` the one built, `ingame.png`). `install_dungeon_inside.py` put it in (run once: it asserts the old lobby). gTileset_BattlePyramid: 200 new tiles (147 slots left), palettes 9-11 (12 free), 293 metatiles.
 
 ### The Night Safari
 

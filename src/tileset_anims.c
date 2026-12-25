@@ -70,6 +70,7 @@ static void QueueAnimTiles_Mauville_Flowers(u16, u8);
 static void QueueAnimTiles_BikeShop_BlinkingLights(u16);
 static void QueueAnimTiles_BattlePyramid_Torch(u16);
 static void QueueAnimTiles_BattlePyramid_StatueShadow(u16);
+static void QueueAnimTiles_BattlePyramid_Lava(u16);
 static void BlendAnimPalette_BattleDome_FloorLights(u16);
 static void BlendAnimPalette_BattleDome_FloorLightsNoBlend(u16);
 static void QueueAnimTiles_Lavaridge_Steam(u8);
@@ -1707,6 +1708,8 @@ static void TilesetAnim_BattlePyramid(u16 timer)
         QueueAnimTiles_BattlePyramid_Torch(timer / 8);
         QueueAnimTiles_BattlePyramid_StatueShadow(timer / 8);
     }
+    if (timer % 16 == 1)
+        QueueAnimTiles_BattlePyramid_Lava(timer / 16);
 }
 
 static void TilesetAnim_BattleDome(u16 timer)
@@ -1774,6 +1777,14 @@ static void QueueAnimTiles_BattlePyramid_StatueShadow(u16 timer)
 {
     u16 i = timer % ARRAY_COUNT(gTilesetAnims_BattlePyramid_StatueShadow);
     AppendTilesetAnimToBuffer(gTilesetAnims_BattlePyramid_StatueShadow[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 135)), 8 * TILE_SIZE_4BPP);
+}
+
+// Orchid: the Battle Dungeon's deepest chamber sits in Lavaridge's lava (dev_scripts/battle_resort/install_dungeon_inside.py
+// put its first frame in slots 1-4, in palette 9, with the frames' colours at the same indices)
+static void QueueAnimTiles_BattlePyramid_Lava(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Lavaridge_Cave_Lava);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Lavaridge_Cave_Lava[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), 4 * TILE_SIZE_4BPP);
 }
 
 static void BlendAnimPalette_BattleDome_FloorLights(u16 timer)
