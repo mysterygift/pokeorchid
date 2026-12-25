@@ -41,6 +41,8 @@ ORCHID = [(246, 222, 255), (222, 164, 238), (189, 115, 213), (148, 74, 172), (98
 YELLOW = [(255, 246, 156), (246, 213, 82), (213, 164, 41)]
 GLASS = [(222, 246, 246), (189, 230, 238), (156, 205, 222), (115, 172, 197), (82, 131, 164)]
 FRAME = [(255, 255, 255), (222, 230, 238), (172, 189, 205), (115, 131, 156), (65, 74, 106)]
+VOID = (24, 24, 32)                                                  # open doorways, as in the game's dark doors
+FLOOR = [(164, 164, 164), (131, 131, 139), (98, 98, 123), (65, 74, 106), (41, 49, 90)]   # the gateway floor, near to far
 STONE = [(222, 222, 213), (197, 197, 189), (164, 164, 164), (131, 131, 139), (98, 98, 123)]
 
 
@@ -110,7 +112,8 @@ class Garden:
     def ground(self, x, y):
         c = self.at(x, y)
         if c == "s":
-            n, s, w, e = (self.at(x, y - 1) == "s", self.at(x, y + 1) == "s", self.at(x - 1, y) == "s", self.at(x + 1, y) == "s")
+            n, s, w, e = (self.at(x, y - 1) == "s" or y == self.wall, self.at(x, y + 1) == "s" or y == self.h - 1,
+                          self.at(x - 1, y) == "s", self.at(x + 1, y) == "s")                   # runs on through the gates
             k = ("T" if not n else "B" if not s else "") + ("L" if not w else "R" if not e else "")
             return SAND[k or "M"]
         if c in "wB":
@@ -240,20 +243,16 @@ def moon_wall(width, gates, v2=True, word="aeo"):
             for x in range(gx - R - 3, gx + R + 3):
                 dx, dy = x + .5 - gx, y + .5 - cy
                 d = (dx * dx + dy * dy) ** .5
-                if d < R:
-                    gy = y - (cy - R)
-                    if v2 and y >= H - 6:                            # the gateway's floor, through the wall
-                        c = STONE[1] if (y - H) % 3 else STONE[2]
-                        if y == H - 6:
-                            c = STONE[3]
-                    elif gy < 12:                                    # trees beyond
-                        c = (LEAF[1] if (x * 3 + y * 2) % 7 < 2 else LEAF[2] if (x + y) % 4 else LEAF[3]) if v2 else LEAF[2]
-                        if gy == 11 and v2:
-                            c = LEAF[3]
-                    elif abs(dx) < 4 + (gy - 12) * .3:               # the path running on, narrowing away from us
-                        c = sand[0] if (x + y) % 5 or not v2 else sand[1]
-                    else:
-                        c = GRASS[1] if gy < 20 or not v2 else GRASS[0]
+                if d < R:                                            # the opening: dark, its floor lit where our light reaches in
+                    up = H - 1 - y
+                    c = VOID
+                    if v2:
+                        for k, q in enumerate(FLOOR):
+                            if up < (k + 1) * 2:
+                                c = q
+                                break
+                    elif up < 3:
+                        c = STONE[3]
                     a.put(x, y, c)
                     shadow.discard((x, y))
                 elif d < R + 3 and y < H - 4:                        # the surround, a ring of grey tile
@@ -614,47 +613,82 @@ def side_wall(h, v2=True):
 
 
 def bottom_wall(width, g0, g1, v2=True):
-    """the near wall, seen from outside and above: its tiled top, then a band of its outer face, cut by a gateway between two
-    square piers with tiled caps. The face is foreshortened, as the near walls of Gen 3 rooms are"""
-    H = 32
-    a = Art(width, H + 10)
-    top = 10
-    for x in range(width):
-        if g0 - 16 <= x < g1 + 16:
-            continue
-        i = x % 4
-        for y in range(top, top + 3):                                   # far slope, away from us
-            a.put(x, y, TILE[2] if v2 else TILE[1])
-        a.put(x, top + 3, TILE[0] if v2 else TILE[1])                 # ridge
-        for y in range(top + 4, top + 8):
-            a.put(x, y, ((TILE[0], TILE[1], TILE[2], TILE[3])[i]) if v2 else (TILE[1] if i else TILE[3]))
-        a.put(x, top + 8, (TILE[1] if i in (1, 2) else TILE[3]) if v2 else TILE[3])
-        for y in range(top + 9, top + 28):
-            a.put(x, y, (PLASTER[3] if y < top + 11 else PLASTER[1]) if v2 else PLASTER[1])
-        for y in range(top + 28, top + 32):
-            c = STONE[1] if y == top + 28 else STONE[3] if y == top + 31 else STONE[2]
-            if v2 and x % 12 == 0 and top + 28 < y < top + 31:
-                c = STONE[3]
-            a.put(x, y, c)
-    for px in (g0 - 16, g1):                                           # the piers, a little taller than the wall
-        for y in range(0, 6):                                          # cap: a small hipped top
-            for x in range(16):
-                inset = max(0, 3 - y) if v2 else 0
-                if inset <= x < 16 - inset:
-                    c = (TILE[0] if x < 8 else TILE[2]) if v2 else TILE[1]
-                    if y == 5:
-                        c = TILE[3]
-                    a.put(px + x, y, c)
-        for y in range(6, H + 6):
-            for x in range(1, 15):
-                c = PLASTER[0] if (v2 and x < 4) else PLASTER[2] if (v2 and x > 11) else PLASTER[1]
-                if y < 8 and v2:
-                    c = PLASTER[3]                                     # under the cap
-                if y >= H + 2:
-                    c = STONE[2] if y < H + 5 else STONE[3]
-                a.put(px + x, y, c)
-        a.put(px, 6, TILE[3]), a.put(px + 15, 6, TILE[3])
+    """the near wall and its gateway, as solids (depth.Stage): a wall 6 px thick and 16 high under a ridged tile coping, and two
+    square piers either side of the way out, standing 3 px proud of the wall's face on both sides and 10 px above it, each with a
+    hipped tile cap. The wall's coping runs into the piers' sides, the piers shade the wall and the ground to their right.
+    v1: the same solids, one colour to a face. Returns the drawing and its ground shadow"""
+    A = 48
+    a = Art(width, A)
+    g = A - 3
+    st = depth.Stage(a, g)
+    Hw, Hp = 16, 26
+    piers = [(g0 - 16, g0 - 1), (g1, g1 + 15)]
+    inside = lambda x: any(p0 - 1 <= x <= p1 + 1 for p0, p1 in piers) or g0 <= x < g1  # noqa: E731
+
+    def face(x, z, _):
+        if z < 3:
+            return STONE[3] if z == 0 or (v2 and x % 12 == 0) else STONE[2]
+        if not v2:
+            return PLASTER[1]
+        return PLASTER[3] if z >= Hw - 2 else PLASTER[2] if z == Hw - 3 else PLASTER[1]
+    wall = {(x, y) for x in range(width) for y in range(-7, -1) if not inside(x)}
+    st.block(wall, 0, Hw, PLASTER[2], face)
+
+    def cop_h(x, y):
+        return Hw + 4 - abs(y + 4.5) * .75
+
+    def cop_c(x, y, z):
+        if not v2:
+            return TILE[1] if y >= -5 else TILE[2]
+        if abs(y + 4.5) < 1:
+            return TILE[0]
+        if y < -4.5:
+            return TILE[2]
+        return (TILE[0], TILE[1], TILE[2], TILE[3])[x % 4]
+    cop = {(x, y) for x in range(width) for y in range(-9, 0) if not inside(x)}
+    st.surface(cop, cop_h, cop_c, lambda x, n: ((TILE[1] if x % 4 in (1, 2) else TILE[3]) if v2 else TILE[3]) if n == 1 else None)
+
+    for p0, p1 in piers:
+        def pface(x, z, _, p0=p0, p1=p1):
+            if z < 4:
+                return STONE[3] if z == 0 else STONE[1] if z == 3 else STONE[2]
+            if not v2:
+                return PLASTER[1]
+            if z >= Hp - 2:
+                return PLASTER[3]                                  # under the cap
+            return PLASTER[0] if x < p0 + 4 else PLASTER[2] if x > p1 - 3 else PLASTER[1]
+        st.block({(x, y) for x in range(p0, p1 + 1) for y in range(-10, 1)}, 0, Hp, PLASTER[2], pface)
+        W, D, cx, cy = (p1 - p0 + 3) / 2, 7.5, (p0 + p1 + 1) / 2, -4.5
+
+        def cap_h(x, y, cx=cx):
+            X, Y = abs(x + .5 - cx) / W, abs(y + .5 - cy) / D
+            return Hp + 1 + 4 * (1 - max(X, Y))
+
+        def cap_c(x, y, z, cx=cx):
+            X, Y = (x + .5 - cx) / W, (y + .5 - cy) / D
+            if not v2:
+                return TILE[1]
+            if abs(abs(X) - abs(Y)) < .09:
+                return TILE[0] if X < 0 else TILE[2]                # the hip ridges
+            if abs(X) > abs(Y):
+                return TILE[0] if X < 0 else TILE[3]
+            if Y < 0:
+                return TILE[2]
+            return (TILE[0], TILE[1], TILE[1], TILE[2])[x % 4]
+        st.surface(depth.chamfer(p0 - 1, p1 + 1, -12, 3, 1), cap_h, cap_c, lambda x, n: TILE[3] if n == 1 else None)
+        if v2:                                                      # a small ball on top
+            for x, z, c in ((-1, 0, TILE[0]), (0, 0, TILE[1]), (-1, 1, TILE[0]), (0, 1, TILE[2])):
+                st.dot(int(cx) + x, int(cy), Hp + 6 + z, c)
     sh = set()
+    if v2:
+        for p0, p1 in piers:                                       # shade to the right of each pier: on the wall, or the ground
+            for x in range(p1 + 1, p1 + 4):
+                for y in range(A):
+                    c = a.get(x, y)
+                    if c in (PLASTER[1], PLASTER[2]):
+                        a.put(x, y, PLASTER[3])
+                    elif c is None and y > g - 12:
+                        sh.add((x, y))
     return a, sh
 
 

@@ -118,5 +118,6 @@ each win, if you have a Coin Case (100, 150, 200, then 500), and a Lucky Egg the
    and falls; the shrines' benches, lanterns, footbridge and rocks; Moongrove's willows and lily pads). New pieces, each with V1 and
    a V2 depth pass: the moon gate wall, lotus, orchids, orchid arch, pavilion (built from the shrines' solids) and glasshouse glass.
    The owner asked for walls round the sides and bottom too, so each garden reads as a contained garden: side walls show only their
-   tiled tops (they run edge-on), the near wall its top and a band of its outer face, with the way out between two piers. Waiting for
-   the owner's pick. Building would mean one new secondary tileset for all six maps, copying the reused pieces into it.
+   tiled tops (they run edge-on), the near wall its top and a band of its outer face, with the way out between two piers. Then: moon gates as dark openings with the floor lit at their foot,
+   and the near wall and piers rebuilt as solids (`depth.Stage`), piers 3 px proud of the wall with hipped caps, the coping running
+   into their sides (`mockups/gardens_walls_closeup.png`). Waiting for the owner's pick. Building would mean one new secondary tileset for all six maps, copying the reused pieces into it.
