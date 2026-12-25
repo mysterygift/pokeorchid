@@ -1,587 +1,672 @@
 TiksiTemple_Hall_MapScripts::
-# 5 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 7 "data/maps/TiksiTemple_Hall/scripts.pory"
 	map_script MAP_SCRIPT_ON_TRANSITION, TiksiTemple_Hall_MapScripts_MAP_SCRIPT_ON_TRANSITION
-# 12 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 17 "data/maps/TiksiTemple_Hall/scripts.pory"
 	map_script MAP_SCRIPT_ON_LOAD, TiksiTemple_Hall_MapScripts_MAP_SCRIPT_ON_LOAD
 	.byte 0
 
 TiksiTemple_Hall_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 6 "data/maps/TiksiTemple_Hall/scripts.pory"
-	setflag FLAG_TEMP_11
-# 7 "data/maps/TiksiTemple_Hall/scripts.pory"
-	setflag FLAG_TEMP_12
 # 8 "data/maps/TiksiTemple_Hall/scripts.pory"
+	setflag FLAG_TEMP_11
+# 9 "data/maps/TiksiTemple_Hall/scripts.pory"
+	setflag FLAG_TEMP_12
+# 10 "data/maps/TiksiTemple_Hall/scripts.pory"
 	goto_if_set FLAG_SYS_TIKSI_STORY_CLEAR, TiksiTemple_Hall_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 	return
 
 TiksiTemple_Hall_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-# 9 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 11 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setvar VAR_TEMP_1, 1
+# 12 "data/maps/TiksiTemple_Hall/scripts.pory"
+	goto_if_unset FLAG_CAUGHT_MERAPURA, TiksiTemple_Hall_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
+	return
+
+TiksiTemple_Hall_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
+# 13 "data/maps/TiksiTemple_Hall/scripts.pory"
+	setflag FLAG_TEMP_13
 	return
 
 TiksiTemple_Hall_MapScripts_MAP_SCRIPT_ON_LOAD:
-# 13 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 18 "data/maps/TiksiTemple_Hall/scripts.pory"
 	goto_if_set FLAG_SYS_TIKSI_STORY_CLEAR, TiksiTemple_Hall_MapScripts_MAP_SCRIPT_ON_LOAD_1
 	return
 
 TiksiTemple_Hall_MapScripts_MAP_SCRIPT_ON_LOAD_1:
-# 14 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 19 "data/maps/TiksiTemple_Hall/scripts.pory"
 	call TiksiTemple_Hall_EventScript_EmptyPool
 	return
 
 
 TiksiTemple_Hall_EventScript_Trigger11::
-# 20 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 25 "data/maps/TiksiTemple_Hall/scripts.pory"
 	lockall
-# 21 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 26 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_PLAYER, TiksiTemple_Hall_EventScript_Trigger11_Movement_0
-# 22 "data/maps/TiksiTemple_Hall/scripts.pory"
-	waitmovement 0
-# 23 "data/maps/TiksiTemple_Hall/scripts.pory"
-	goto TiksiTemple_Hall_EventScript_MattScene
-	return
-
-
-TiksiTemple_Hall_EventScript_Trigger12::
 # 27 "data/maps/TiksiTemple_Hall/scripts.pory"
-	lockall
+	waitmovement 0
 # 28 "data/maps/TiksiTemple_Hall/scripts.pory"
 	goto TiksiTemple_Hall_EventScript_MattScene
 	return
 
 
-TiksiTemple_Hall_EventScript_Trigger13::
+TiksiTemple_Hall_EventScript_Trigger12::
 # 32 "data/maps/TiksiTemple_Hall/scripts.pory"
 	lockall
 # 33 "data/maps/TiksiTemple_Hall/scripts.pory"
+	goto TiksiTemple_Hall_EventScript_MattScene
+	return
+
+
+TiksiTemple_Hall_EventScript_Trigger13::
+# 37 "data/maps/TiksiTemple_Hall/scripts.pory"
+	lockall
+# 38 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_PLAYER, TiksiTemple_Hall_EventScript_Trigger13_Movement_0
-# 34 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 39 "data/maps/TiksiTemple_Hall/scripts.pory"
 	waitmovement 0
-# 35 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 40 "data/maps/TiksiTemple_Hall/scripts.pory"
 	goto TiksiTemple_Hall_EventScript_MattScene
 	return
 
 
 TiksiTemple_Hall_EventScript_Trigger14::
-# 39 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 44 "data/maps/TiksiTemple_Hall/scripts.pory"
 	lockall
-# 40 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 45 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_PLAYER, TiksiTemple_Hall_EventScript_Trigger14_Movement_0
-# 41 "data/maps/TiksiTemple_Hall/scripts.pory"
-	waitmovement 0
-# 42 "data/maps/TiksiTemple_Hall/scripts.pory"
-	goto TiksiTemple_Hall_EventScript_MattScene
-	return
-
-
-TiksiTemple_Hall_EventScript_Matt::
 # 46 "data/maps/TiksiTemple_Hall/scripts.pory"
-	lockall
+	waitmovement 0
 # 47 "data/maps/TiksiTemple_Hall/scripts.pory"
 	goto TiksiTemple_Hall_EventScript_MattScene
 	return
 
 
-TiksiTemple_Hall_EventScript_MattScene::
+TiksiTemple_Hall_EventScript_Matt::
+# 51 "data/maps/TiksiTemple_Hall/scripts.pory"
+	lockall
 # 52 "data/maps/TiksiTemple_Hall/scripts.pory"
-	setvar VAR_TEMP_1, 1
-# 53 "data/maps/TiksiTemple_Hall/scripts.pory"
-	applymovement LOCALID_PLAYER, TiksiTemple_Hall_EventScript_MattScene_Movement_0
-# 54 "data/maps/TiksiTemple_Hall/scripts.pory"
-	waitmovement 0
-# 55 "data/maps/TiksiTemple_Hall/scripts.pory"
-	msgbox TiksiTemple_Hall_EventScript_MattScene_Text_0
-# 56 "data/maps/TiksiTemple_Hall/scripts.pory"
-	closemessage
+	goto TiksiTemple_Hall_EventScript_MattScene
+	return
+
+
+TiksiTemple_Hall_EventScript_MattScene::
 # 57 "data/maps/TiksiTemple_Hall/scripts.pory"
-	delay 20
+	setvar VAR_TEMP_1, 1
 # 58 "data/maps/TiksiTemple_Hall/scripts.pory"
-	applymovement LOCALID_TEMPLE_MATT, TiksiTemple_Hall_EventScript_MattScene_Movement_1
+	applymovement LOCALID_PLAYER, TiksiTemple_Hall_EventScript_MattScene_Movement_0
 # 59 "data/maps/TiksiTemple_Hall/scripts.pory"
 	waitmovement 0
 # 60 "data/maps/TiksiTemple_Hall/scripts.pory"
-	playbgm MUS_ENCOUNTER_AQUA, FALSE
+	msgbox TiksiTemple_Hall_EventScript_MattScene_Text_0
 # 61 "data/maps/TiksiTemple_Hall/scripts.pory"
-	msgbox TiksiTemple_Hall_EventScript_MattScene_Text_1
-# 62 "data/maps/TiksiTemple_Hall/scripts.pory"
-	msgbox TiksiTemple_Hall_EventScript_MattScene_Text_2
-# 63 "data/maps/TiksiTemple_Hall/scripts.pory"
 	closemessage
+# 62 "data/maps/TiksiTemple_Hall/scripts.pory"
+	delay 20
+# 63 "data/maps/TiksiTemple_Hall/scripts.pory"
+	applymovement LOCALID_TEMPLE_MATT, TiksiTemple_Hall_EventScript_MattScene_Movement_1
 # 64 "data/maps/TiksiTemple_Hall/scripts.pory"
-	trainerbattle_no_intro TRAINER_MATT_TEMPLE, TiksiTemple_Hall_Text_MattDefeat
+	waitmovement 0
 # 65 "data/maps/TiksiTemple_Hall/scripts.pory"
-	setflag FLAG_TEAM_TORRENT_FINISHED
+	playbgm MUS_ENCOUNTER_AQUA, FALSE
 # 66 "data/maps/TiksiTemple_Hall/scripts.pory"
-	setflag FLAG_SYS_TIKSI_STORY_CLEAR
+	msgbox TiksiTemple_Hall_EventScript_MattScene_Text_1
 # 67 "data/maps/TiksiTemple_Hall/scripts.pory"
-	msgbox TiksiTemple_Hall_EventScript_MattScene_Text_3
+	msgbox TiksiTemple_Hall_EventScript_MattScene_Text_2
 # 68 "data/maps/TiksiTemple_Hall/scripts.pory"
 	closemessage
 # 69 "data/maps/TiksiTemple_Hall/scripts.pory"
-	playse SE_M_ROCK_THROW
+	trainerbattle_no_intro TRAINER_MATT_TEMPLE, TiksiTemple_Hall_Text_MattDefeat
 # 70 "data/maps/TiksiTemple_Hall/scripts.pory"
-	call TiksiTemple_Hall_EventScript_Shake
+	setflag FLAG_TEAM_TORRENT_FINISHED
 # 71 "data/maps/TiksiTemple_Hall/scripts.pory"
-	applymovement LOCALID_TEMPLE_MATT, TiksiTemple_Hall_EventScript_MattScene_Movement_2
+	setflag FLAG_SYS_TIKSI_STORY_CLEAR
 # 72 "data/maps/TiksiTemple_Hall/scripts.pory"
-	waitmovement 0
+	msgbox TiksiTemple_Hall_EventScript_MattScene_Text_3
 # 73 "data/maps/TiksiTemple_Hall/scripts.pory"
-	playse SE_M_DIVE
-# 74 "data/maps/TiksiTemple_Hall/scripts.pory"
-	call TiksiTemple_Hall_EventScript_Shake
-# 75 "data/maps/TiksiTemple_Hall/scripts.pory"
-	call TiksiTemple_Hall_EventScript_EmptyPool
-# 76 "data/maps/TiksiTemple_Hall/scripts.pory"
-	special DrawWholeMapView
-# 77 "data/maps/TiksiTemple_Hall/scripts.pory"
-	delay 40
-# 78 "data/maps/TiksiTemple_Hall/scripts.pory"
-	msgbox TiksiTemple_Hall_EventScript_MattScene_Text_4
-# 79 "data/maps/TiksiTemple_Hall/scripts.pory"
-	msgbox TiksiTemple_Hall_EventScript_MattScene_Text_5
-# 80 "data/maps/TiksiTemple_Hall/scripts.pory"
 	closemessage
+# 74 "data/maps/TiksiTemple_Hall/scripts.pory"
+	playse SE_M_ROCK_THROW
+# 75 "data/maps/TiksiTemple_Hall/scripts.pory"
+	call TiksiTemple_Hall_EventScript_Shake
+# 76 "data/maps/TiksiTemple_Hall/scripts.pory"
+	applymovement LOCALID_TEMPLE_MATT, TiksiTemple_Hall_EventScript_MattScene_Movement_2
+# 77 "data/maps/TiksiTemple_Hall/scripts.pory"
+	waitmovement 0
+# 78 "data/maps/TiksiTemple_Hall/scripts.pory"
+	playse SE_M_DIVE
+# 79 "data/maps/TiksiTemple_Hall/scripts.pory"
+	call TiksiTemple_Hall_EventScript_Shake
+# 80 "data/maps/TiksiTemple_Hall/scripts.pory"
+	call TiksiTemple_Hall_EventScript_EmptyPool
 # 81 "data/maps/TiksiTemple_Hall/scripts.pory"
-	call TiksiTemple_Hall_EventScript_Arrest
+	special DrawWholeMapView
 # 82 "data/maps/TiksiTemple_Hall/scripts.pory"
-	call TiksiTemple_Hall_EventScript_Haru2
+	delay 40
 # 83 "data/maps/TiksiTemple_Hall/scripts.pory"
+	msgbox TiksiTemple_Hall_EventScript_MattScene_Text_4
+# 84 "data/maps/TiksiTemple_Hall/scripts.pory"
+	msgbox TiksiTemple_Hall_EventScript_MattScene_Text_5
+# 85 "data/maps/TiksiTemple_Hall/scripts.pory"
+	closemessage
+# 86 "data/maps/TiksiTemple_Hall/scripts.pory"
+	call TiksiTemple_Hall_EventScript_Arrest
+# 87 "data/maps/TiksiTemple_Hall/scripts.pory"
+	call TiksiTemple_Hall_EventScript_Haru2
+# 88 "data/maps/TiksiTemple_Hall/scripts.pory"
 	releaseall
 	return
 
 
-TiksiTemple_Hall_EventScript_Shake::
-# 91 "data/maps/TiksiTemple_Hall/scripts.pory"
-	setvar VAR_0x8004, 2
-# 92 "data/maps/TiksiTemple_Hall/scripts.pory"
-	setvar VAR_0x8005, 1
+TiksiTemple_Hall_EventScript_PoolNudge::
 # 93 "data/maps/TiksiTemple_Hall/scripts.pory"
-	setvar VAR_0x8006, 10
+	setvar VAR_TEMP_2, 1
 # 94 "data/maps/TiksiTemple_Hall/scripts.pory"
-	setvar VAR_0x8007, 5
+	goto_if_set FLAG_TEMP_13, TiksiTemple_Hall_EventScript_PoolNudge_1
+	return
+
+TiksiTemple_Hall_EventScript_PoolNudge_1:
 # 95 "data/maps/TiksiTemple_Hall/scripts.pory"
-	special ShakeCamera
+	lockall
 # 96 "data/maps/TiksiTemple_Hall/scripts.pory"
+	playse SE_PUDDLE
+# 97 "data/maps/TiksiTemple_Hall/scripts.pory"
+	msgbox TiksiTemple_Hall_EventScript_PoolNudge_Text_0
+# 98 "data/maps/TiksiTemple_Hall/scripts.pory"
+	closemessage
+# 99 "data/maps/TiksiTemple_Hall/scripts.pory"
+	releaseall
+	return
+
+
+TiksiTemple_Hall_EventScript_Pool::
+# 105 "data/maps/TiksiTemple_Hall/scripts.pory"
+	lockall
+# 106 "data/maps/TiksiTemple_Hall/scripts.pory"
+	goto_if_unset FLAG_TEMP_13, TiksiTemple_Hall_EventScript_Pool_2
+# 112 "data/maps/TiksiTemple_Hall/scripts.pory"
+	msgbox TiksiTemple_Hall_EventScript_Pool_Text_1
+# 113 "data/maps/TiksiTemple_Hall/scripts.pory"
+	closemessage
+# 114 "data/maps/TiksiTemple_Hall/scripts.pory"
+	playse SE_M_DIVE
+# 115 "data/maps/TiksiTemple_Hall/scripts.pory"
+	call TiksiTemple_Hall_EventScript_Shake
+# 116 "data/maps/TiksiTemple_Hall/scripts.pory"
+	playmoncry SPECIES_MERAPURA, CRY_MODE_ENCOUNTER
+# 117 "data/maps/TiksiTemple_Hall/scripts.pory"
+	delay 40
+# 118 "data/maps/TiksiTemple_Hall/scripts.pory"
+	waitmoncry
+# 119 "data/maps/TiksiTemple_Hall/scripts.pory"
+	setwildbattle SPECIES_MERAPURA, 75
+# 120 "data/maps/TiksiTemple_Hall/scripts.pory"
+	special BattleSetup_StartLegendaryBattle
+# 121 "data/maps/TiksiTemple_Hall/scripts.pory"
+	waitstate
+# 122 "data/maps/TiksiTemple_Hall/scripts.pory"
+	clearflag FLAG_TEMP_13
+# 123 "data/maps/TiksiTemple_Hall/scripts.pory"
+	specialvar VAR_RESULT, GetBattleOutcome
+# 124 "data/maps/TiksiTemple_Hall/scripts.pory"
+	compare VAR_RESULT, B_OUTCOME_CAUGHT
+	goto_if_eq TiksiTemple_Hall_EventScript_Pool_5
+# 129 "data/maps/TiksiTemple_Hall/scripts.pory"
+	msgbox TiksiTemple_Hall_EventScript_Pool_Text_2
+# 130 "data/maps/TiksiTemple_Hall/scripts.pory"
+	closemessage
+# 131 "data/maps/TiksiTemple_Hall/scripts.pory"
+	releaseall
+	return
+
+TiksiTemple_Hall_EventScript_Pool_2:
+# 107 "data/maps/TiksiTemple_Hall/scripts.pory"
+	msgbox TiksiTemple_Hall_EventScript_Pool_Text_0
+# 108 "data/maps/TiksiTemple_Hall/scripts.pory"
+	closemessage
+# 109 "data/maps/TiksiTemple_Hall/scripts.pory"
+	releaseall
+	end
+
+TiksiTemple_Hall_EventScript_Pool_5:
+# 125 "data/maps/TiksiTemple_Hall/scripts.pory"
+	setflag FLAG_CAUGHT_MERAPURA
+# 126 "data/maps/TiksiTemple_Hall/scripts.pory"
+	releaseall
+	end
+
+
+TiksiTemple_Hall_EventScript_Shake::
+# 139 "data/maps/TiksiTemple_Hall/scripts.pory"
+	setvar VAR_0x8004, 2
+# 140 "data/maps/TiksiTemple_Hall/scripts.pory"
+	setvar VAR_0x8005, 1
+# 141 "data/maps/TiksiTemple_Hall/scripts.pory"
+	setvar VAR_0x8006, 10
+# 142 "data/maps/TiksiTemple_Hall/scripts.pory"
+	setvar VAR_0x8007, 5
+# 143 "data/maps/TiksiTemple_Hall/scripts.pory"
+	special ShakeCamera
+# 144 "data/maps/TiksiTemple_Hall/scripts.pory"
 	waitstate
 	return
 
 
 TiksiTemple_Hall_EventScript_Arrest::
-# 101 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 149 "data/maps/TiksiTemple_Hall/scripts.pory"
 	clearflag FLAG_TEMP_11
-# 102 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 150 "data/maps/TiksiTemple_Hall/scripts.pory"
 	clearflag FLAG_TEMP_12
-# 103 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 151 "data/maps/TiksiTemple_Hall/scripts.pory"
 	addobject LOCALID_TEMPLE_HARU
-# 104 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 152 "data/maps/TiksiTemple_Hall/scripts.pory"
 	addobject LOCALID_TEMPLE_OFFICER_1
-# 105 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 153 "data/maps/TiksiTemple_Hall/scripts.pory"
 	addobject LOCALID_TEMPLE_OFFICER_2
-# 106 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 154 "data/maps/TiksiTemple_Hall/scripts.pory"
 	playse SE_PIN
-# 107 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 155 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_PLAYER, TiksiTemple_Hall_EventScript_Arrest_Movement_0
-# 108 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 156 "data/maps/TiksiTemple_Hall/scripts.pory"
 	waitmovement 0
-# 109 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 157 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_TEMPLE_HARU, TiksiTemple_Hall_EventScript_Arrest_Movement_1
-# 110 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 158 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_TEMPLE_OFFICER_1, TiksiTemple_Hall_EventScript_Arrest_Movement_2
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_TEMPLE_OFFICER_2, TiksiTemple_Hall_EventScript_Arrest_Movement_3
-# 112 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 160 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_TEMPLE_MATT, TiksiTemple_Hall_EventScript_Arrest_Movement_4
-# 113 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 161 "data/maps/TiksiTemple_Hall/scripts.pory"
 	waitmovement LOCALID_TEMPLE_OFFICER_2
-# 114 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 162 "data/maps/TiksiTemple_Hall/scripts.pory"
 	msgbox TiksiTemple_Hall_EventScript_Arrest_Text_0
-# 115 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 163 "data/maps/TiksiTemple_Hall/scripts.pory"
 	msgbox TiksiTemple_Hall_EventScript_Arrest_Text_1
-# 116 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 164 "data/maps/TiksiTemple_Hall/scripts.pory"
 	msgbox TiksiTemple_Hall_EventScript_Arrest_Text_2
-# 117 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 165 "data/maps/TiksiTemple_Hall/scripts.pory"
 	closemessage
-# 118 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 166 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_TEMPLE_OFFICER_2, TiksiTemple_Hall_EventScript_Arrest_Movement_5
-# 119 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 167 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_TEMPLE_OFFICER_1, TiksiTemple_Hall_EventScript_Arrest_Movement_5
-# 120 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 168 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_TEMPLE_MATT, TiksiTemple_Hall_EventScript_Arrest_Movement_5
-# 121 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 169 "data/maps/TiksiTemple_Hall/scripts.pory"
 	waitmovement LOCALID_TEMPLE_MATT
-# 122 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 170 "data/maps/TiksiTemple_Hall/scripts.pory"
 	removeobject LOCALID_TEMPLE_OFFICER_1
-# 123 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 171 "data/maps/TiksiTemple_Hall/scripts.pory"
 	removeobject LOCALID_TEMPLE_OFFICER_2
-# 124 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 172 "data/maps/TiksiTemple_Hall/scripts.pory"
 	removeobject LOCALID_TEMPLE_MATT
 	return
 
 
 TiksiTemple_Hall_EventScript_Haru2::
-# 128 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 176 "data/maps/TiksiTemple_Hall/scripts.pory"
 	fadedefaultbgm
-# 129 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 177 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_TEMPLE_HARU, TiksiTemple_Hall_EventScript_Haru2_Movement_0
-# 130 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 178 "data/maps/TiksiTemple_Hall/scripts.pory"
 	waitmovement 0
-# 131 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 179 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_PLAYER, TiksiTemple_Hall_EventScript_Haru2_Movement_1
-# 132 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 180 "data/maps/TiksiTemple_Hall/scripts.pory"
 	waitmovement 0
-# 133 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 181 "data/maps/TiksiTemple_Hall/scripts.pory"
 	msgbox TiksiTemple_Hall_EventScript_Haru2_Text_0
-# 134 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 182 "data/maps/TiksiTemple_Hall/scripts.pory"
 	closemessage
-# 135 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 183 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_TEMPLE_HARU, TiksiTemple_Hall_EventScript_Haru2_Movement_2
-# 136 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 184 "data/maps/TiksiTemple_Hall/scripts.pory"
 	waitmovement 0
-# 137 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 185 "data/maps/TiksiTemple_Hall/scripts.pory"
 	msgbox TiksiTemple_Hall_EventScript_Haru2_Text_1
-# 138 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 186 "data/maps/TiksiTemple_Hall/scripts.pory"
 	msgbox TiksiTemple_Hall_EventScript_Haru2_Text_2, MSGBOX_YESNO
-# 139 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 187 "data/maps/TiksiTemple_Hall/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq TiksiTemple_Hall_EventScript_Haru2_2
-# 148 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 196 "data/maps/TiksiTemple_Hall/scripts.pory"
 	msgbox TiksiTemple_Hall_EventScript_Haru2_Text_4
-# 149 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 197 "data/maps/TiksiTemple_Hall/scripts.pory"
 	closemessage
-# 150 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 198 "data/maps/TiksiTemple_Hall/scripts.pory"
 	applymovement LOCALID_TEMPLE_HARU, TiksiTemple_Hall_EventScript_Haru2_Movement_3
-# 151 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 199 "data/maps/TiksiTemple_Hall/scripts.pory"
 	waitmovement 0
-# 152 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 200 "data/maps/TiksiTemple_Hall/scripts.pory"
 	removeobject LOCALID_TEMPLE_HARU
 	return
 
 TiksiTemple_Hall_EventScript_Haru2_2:
-# 140 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 188 "data/maps/TiksiTemple_Hall/scripts.pory"
 	msgbox TiksiTemple_Hall_EventScript_Haru2_Text_3
-# 141 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 189 "data/maps/TiksiTemple_Hall/scripts.pory"
 	closemessage
-# 142 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 190 "data/maps/TiksiTemple_Hall/scripts.pory"
 	fadescreen FADE_TO_BLACK
-# 143 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 191 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay 60
-# 144 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 192 "data/maps/TiksiTemple_Hall/scripts.pory"
 	warpsilent MAP_FURONG_VILLAGE, 22, 11
-# 145 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 193 "data/maps/TiksiTemple_Hall/scripts.pory"
 	waitstate
 	end
 
 
-# 156 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 204 "data/maps/TiksiTemple_Hall/scripts.pory"
 
-# 157 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 205 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_EmptyPool::
-# 158 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 206 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 9, 7, 0x3C6, TRUE
-# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 207 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 10, 7, 0x3C7, TRUE
-# 160 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 208 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 11, 7, 0x3C7, TRUE
-# 161 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 209 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 12, 7, 0x3C7, TRUE
-# 162 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 210 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 13, 7, 0x3C7, TRUE
-# 163 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 211 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 14, 7, 0x3C7, TRUE
-# 164 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 212 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 15, 7, 0x3C7, TRUE
-# 165 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 213 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 16, 7, 0x3C8, TRUE
-# 166 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 214 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 9, 8, 0x3C9, TRUE
-# 167 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 215 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 10, 8, 0x3CA, TRUE
-# 168 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 216 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 11, 8, 0x3CA, TRUE
-# 169 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 217 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 12, 8, 0x3CA, TRUE
-# 170 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 218 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 13, 8, 0x3CA, TRUE
-# 171 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 219 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 14, 8, 0x3CA, TRUE
-# 172 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 220 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 15, 8, 0x3CA, TRUE
-# 173 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 221 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 16, 8, 0x3CB, TRUE
-# 174 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 222 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 9, 9, 0x3C9, TRUE
-# 175 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 223 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 10, 9, 0x3CA, TRUE
-# 176 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 224 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 11, 9, 0x3CA, TRUE
-# 177 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 225 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 12, 9, 0x3CA, TRUE
-# 178 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 226 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 13, 9, 0x3CA, TRUE
-# 179 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 227 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 14, 9, 0x3CA, TRUE
-# 180 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 228 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 15, 9, 0x3CA, TRUE
-# 181 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 229 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 16, 9, 0x3CB, TRUE
-# 182 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 230 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 9, 10, 0x3C9, TRUE
-# 183 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 231 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 10, 10, 0x3CA, TRUE
-# 184 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 232 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 11, 10, 0x3CA, TRUE
-# 185 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 233 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 12, 10, 0x3CA, TRUE
-# 186 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 234 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 13, 10, 0x3CA, TRUE
-# 187 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 235 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 14, 10, 0x3CA, TRUE
-# 188 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 236 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 15, 10, 0x3CA, TRUE
-# 189 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 237 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 16, 10, 0x3CB, TRUE
-# 190 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 238 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 9, 11, 0x3CC, TRUE
-# 191 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 239 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 10, 11, 0x3CD, TRUE
-# 192 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 240 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 11, 11, 0x3CD, TRUE
-# 193 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 241 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 12, 11, 0x3CD, TRUE
-# 194 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 242 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 13, 11, 0x3CD, TRUE
-# 195 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 243 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 14, 11, 0x3CD, TRUE
-# 196 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 244 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 15, 11, 0x3CD, TRUE
-# 197 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 245 "data/maps/TiksiTemple_Hall/scripts.pory"
 	setmetatile 16, 11, 0x3CE, TRUE
-# 198 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 246 "data/maps/TiksiTemple_Hall/scripts.pory"
 	return
 
-# 21 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 26 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Trigger11_Movement_0:
-# 21 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 26 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_right
 	step_end
 
-# 33 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 38 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Trigger13_Movement_0:
-# 33 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 38 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_left
 	step_end
 
-# 40 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 45 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Trigger14_Movement_0:
-# 40 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 45 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_left
-# 40 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 45 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_left
 	step_end
 
-# 53 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 58 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_MattScene_Movement_0:
-# 53 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 58 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
 	step_end
 
-# 58 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 63 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_MattScene_Movement_1:
-# 58 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 63 "data/maps/TiksiTemple_Hall/scripts.pory"
 	face_down
-# 58 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 63 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
 	step_end
 
-# 71 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 76 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_MattScene_Movement_2:
-# 71 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 76 "data/maps/TiksiTemple_Hall/scripts.pory"
 	face_up
-# 71 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 76 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 71 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 76 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
 	step_end
 
-# 107 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 155 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Arrest_Movement_0:
-# 107 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 155 "data/maps/TiksiTemple_Hall/scripts.pory"
 	emote_exclamation_mark
-# 107 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 155 "data/maps/TiksiTemple_Hall/scripts.pory"
 	face_down
-# 107 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 155 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 107 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 155 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 107 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 155 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_left
-# 107 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 155 "data/maps/TiksiTemple_Hall/scripts.pory"
 	face_down
 	step_end
 
-# 109 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 157 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Arrest_Movement_1:
-# 109 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 157 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 109 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 157 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 109 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 157 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 109 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 157 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 109 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 157 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 109 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 157 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 109 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 157 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_right
-# 109 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 157 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 109 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 157 "data/maps/TiksiTemple_Hall/scripts.pory"
 	face_left
 	step_end
 
-# 110 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 158 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Arrest_Movement_2:
-# 110 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 158 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 110 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 158 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 110 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 158 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 110 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 158 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 110 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 158 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 110 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 158 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 110 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 158 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 110 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 158 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_right
-# 110 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 158 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
 	step_end
 
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Arrest_Movement_3:
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_left
-# 111 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 159 "data/maps/TiksiTemple_Hall/scripts.pory"
 	face_up
 	step_end
 
-# 112 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 160 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Arrest_Movement_4:
-# 112 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 160 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 112 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 160 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 112 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 160 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 112 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 160 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 112 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 160 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 112 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 160 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 112 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 160 "data/maps/TiksiTemple_Hall/scripts.pory"
 	face_down
 	step_end
 
-# 118 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 166 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Arrest_Movement_5:
-# 118 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 166 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 118 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 166 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 118 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 166 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 118 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 166 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 118 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 166 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 118 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 166 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 118 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 166 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 118 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 166 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
 	step_end
 
-# 129 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 177 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Haru2_Movement_0:
-# 129 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 177 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_up
-# 129 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 177 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 129 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 177 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
-# 129 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 177 "data/maps/TiksiTemple_Hall/scripts.pory"
 	delay_16
 	step_end
 
-# 131 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 179 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Haru2_Movement_1:
-# 131 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 179 "data/maps/TiksiTemple_Hall/scripts.pory"
 	face_right
 	step_end
 
-# 135 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 183 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Haru2_Movement_2:
-# 135 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 183 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 135 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 183 "data/maps/TiksiTemple_Hall/scripts.pory"
 	face_left
 	step_end
 
-# 150 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 198 "data/maps/TiksiTemple_Hall/scripts.pory"
 TiksiTemple_Hall_EventScript_Haru2_Movement_3:
-# 150 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 198 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 150 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 198 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_left
-# 150 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 198 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 150 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 198 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 150 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 198 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 150 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 198 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 150 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 198 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 150 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 198 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
-# 150 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 198 "data/maps/TiksiTemple_Hall/scripts.pory"
 	walk_down
 	step_end
 
 TiksiTemple_Hall_EventScript_MattScene_Text_0:
-# 55 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 60 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Matt: Look at it. It doesn't fight. It\n"
 	.string "just waits.$"
 
 TiksiTemple_Hall_EventScript_MattScene_Text_1:
-# 61 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 66 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Matt: So. {PLAYER}. All the way from\n"
 	.string "Tosa to the top of the world.\p"
 	.string "Five giants, and a Guardian at every\n"
@@ -593,7 +678,7 @@ TiksiTemple_Hall_EventScript_MattScene_Text_1:
 	.string "see why.$"
 
 TiksiTemple_Hall_EventScript_MattScene_Text_2:
-# 62 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 67 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Matt: It was lying in the mouth of\n"
 	.string "Tosa's harbour before there was a\l"
 	.string "harbour. The lion of the sea. And now\l"
@@ -607,30 +692,49 @@ TiksiTemple_Hall_EventScript_MattScene_Text_2:
 	.string "{PLAYER}.$"
 
 TiksiTemple_Hall_EventScript_MattScene_Text_3:
-# 67 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 72 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Matt: It makes no difference! That net\n"
 	.string "is steel. Nobody can cut it. Nobody can\l"
 	.string "even lift…$"
 
 TiksiTemple_Hall_EventScript_MattScene_Text_4:
-# 78 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 83 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "The net tore from one end to the other.\p"
 	.string "Something huge turned over, once, and\n"
 	.string "went down through the mountain to the\l"
 	.string "sea.$"
 
 TiksiTemple_Hall_EventScript_MattScene_Text_5:
-# 79 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 84 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Matt: …No. No, no, no. Come BACK!$"
 
+TiksiTemple_Hall_EventScript_PoolNudge_Text_0:
+# 97 "data/maps/TiksiTemple_Hall/scripts.pory"
+	.string "Something is moving in the pool.$"
+
+TiksiTemple_Hall_EventScript_Pool_Text_0:
+# 107 "data/maps/TiksiTemple_Hall/scripts.pory"
+	.string "The torn net lies on the bottom of the\n"
+	.string "pool.$"
+
+TiksiTemple_Hall_EventScript_Pool_Text_1:
+# 112 "data/maps/TiksiTemple_Hall/scripts.pory"
+	.string "Something huge is rising through the\n"
+	.string "water…$"
+
+TiksiTemple_Hall_EventScript_Pool_Text_2:
+# 129 "data/maps/TiksiTemple_Hall/scripts.pory"
+	.string "It sank back down through the mountain\n"
+	.string "to the sea.$"
+
 TiksiTemple_Hall_EventScript_Arrest_Text_0:
-# 114 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 162 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Haru: {PLAYER}! That stair! Half of it\n"
 	.string "isn't even THERE!\p"
 	.string "It's all right. I brought some people.$"
 
 TiksiTemple_Hall_EventScript_Arrest_Text_1:
-# 115 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 163 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Officer: Matt, of Team Torrent? Tosa\n"
 	.string "and Tiksi have both signed this one. We\l"
 	.string "don't believe that's ever happened\l"
@@ -638,14 +742,14 @@ TiksiTemple_Hall_EventScript_Arrest_Text_1:
 	.string "You're under arrest. Mind the step.$"
 
 TiksiTemple_Hall_EventScript_Arrest_Text_2:
-# 116 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 164 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Matt: Take me, then. It won't stop. The\n"
 	.string "ships are paid for, and there's a man\l"
 	.string "who pays for them.\p"
 	.string "Somebody always takes over the books.$"
 
 TiksiTemple_Hall_EventScript_Haru2_Text_0:
-# 133 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 181 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Haru: …Was that it, just now? The lion\n"
 	.string "of the sea?\p"
 	.string "I ran all the way up here to see it. I\n"
@@ -653,7 +757,7 @@ TiksiTemple_Hall_EventScript_Haru2_Text_0:
 	.string "don't. It's gone home. That's better.$"
 
 TiksiTemple_Hall_EventScript_Haru2_Text_1:
-# 137 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 185 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Haru: I've caught so many Pokémon,\n"
 	.string "{PLAYER}. Do you know what I want\l"
 	.string "now? Somebody to battle. Somebody\l"
@@ -668,7 +772,7 @@ TiksiTemple_Hall_EventScript_Haru2_Text_1:
 	.string "better come!$"
 
 TiksiTemple_Hall_EventScript_Haru2_Text_2:
-# 138 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 186 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Haru: You needn't rush home, though.\n"
 	.string "Stern's keeping the ship at Furong\l"
 	.string "Village, and it can sail in daylight now.\l"
@@ -678,15 +782,15 @@ TiksiTemple_Hall_EventScript_Haru2_Text_2:
 	.string "want to walk with me?$"
 
 TiksiTemple_Hall_EventScript_Haru2_Text_3:
-# 140 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 188 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Haru: Race you to the clouds!$"
 
 TiksiTemple_Hall_EventScript_Haru2_Text_4:
-# 148 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 196 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Haru: Then I'll see you at the Battle\n"
 	.string "Park, {PLAYER}. Bring your best!$"
 
 TiksiTemple_Hall_Text_MattDefeat::
-# 86 "data/maps/TiksiTemple_Hall/scripts.pory"
+# 134 "data/maps/TiksiTemple_Hall/scripts.pory"
 	.string "Matt: Tosa. It's always somebody from\n"
 	.string "Tosa.$"

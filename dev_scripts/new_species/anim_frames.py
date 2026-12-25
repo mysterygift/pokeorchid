@@ -51,6 +51,8 @@ POSES = {
     # tosses its snout up while its horns flare brighter (they glow in the dark)
     "gyrewt":     [("bend", (0, 13, 24, 37), "v", 14, -2, 1.2),
                    ("recolour", (11, 30, 12, 32), {10: 11, 9: 10})],
+    # rears up to roar: head, mane and paws rise 2 px over the tail (stand-in sprite, 2026-12-25)
+    "merapura":    [(44, 2, 0, 63)],
 }
 
 

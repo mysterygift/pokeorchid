@@ -2565,6 +2565,7 @@ enum PokemonCry
     CRY_MAWLUSC,
     CRY_LUMEWT,
     CRY_GYREWT,
+    CRY_MERAPURA,
     CRY_COUNT,
 };
 
