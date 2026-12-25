@@ -29,220 +29,303 @@ NightSafari_EventScript_DayNightObjects_1:
 	return
 
 
-NightSafari_EventScript_PlantBerries::
-# 19 "data/maps/NightSafari_Plaza/scripts.pory"
-	setberrytree BERRY_TREE_NIGHT_SAFARI_1, BERRY_ID_LEPPA, BERRY_STAGE_BERRIES
+NightSafari_EventScript_Feeder::
 # 20 "data/maps/NightSafari_Plaza/scripts.pory"
-	setberrytree BERRY_TREE_NIGHT_SAFARI_2, BERRY_ID_LUM, BERRY_STAGE_BERRIES
+	lockall
 # 21 "data/maps/NightSafari_Plaza/scripts.pory"
-	setberrytree BERRY_TREE_NIGHT_SAFARI_3, BERRY_ID_KASIB, BERRY_STAGE_BERRIES
+	special NightSafari_GetFeederInFront
 # 22 "data/maps/NightSafari_Plaza/scripts.pory"
-	setberrytree BERRY_TREE_NIGHT_SAFARI_4, BERRY_ID_PAYAPA, BERRY_STAGE_BERRIES
+	compare VAR_RESULT, 2
+	goto_if_eq NightSafari_EventScript_Feeder_2
+# 27 "data/maps/NightSafari_Plaza/scripts.pory"
+	compare VAR_RESULT, 1
+	goto_if_eq NightSafari_EventScript_Feeder_5
+# 32 "data/maps/NightSafari_Plaza/scripts.pory"
+	msgbox NightSafari_EventScript_Feeder_Text_2, MSGBOX_YESNO
+# 33 "data/maps/NightSafari_Plaza/scripts.pory"
+	compare VAR_RESULT, NO
+	goto_if_eq NightSafari_EventScript_Feeder_8
+# 37 "data/maps/NightSafari_Plaza/scripts.pory"
+	fadescreen FADE_TO_BLACK
+# 38 "data/maps/NightSafari_Plaza/scripts.pory"
+	closemessage
+# 39 "data/maps/NightSafari_Plaza/scripts.pory"
+	special Bag_ChooseBerry
+# 40 "data/maps/NightSafari_Plaza/scripts.pory"
+	compare VAR_ITEM_ID, ITEM_NONE
+	goto_if_eq NightSafari_EventScript_Feeder_11
+# 44 "data/maps/NightSafari_Plaza/scripts.pory"
+	removeitem VAR_ITEM_ID
+# 45 "data/maps/NightSafari_Plaza/scripts.pory"
+	special NightSafari_StockFeeder
+# 46 "data/maps/NightSafari_Plaza/scripts.pory"
+	special DrawWholeMapView
+# 47 "data/maps/NightSafari_Plaza/scripts.pory"
+	bufferitemname STR_VAR_1, VAR_ITEM_ID
+# 48 "data/maps/NightSafari_Plaza/scripts.pory"
+	msgbox NightSafari_EventScript_Feeder_Text_3
+# 49 "data/maps/NightSafari_Plaza/scripts.pory"
+	releaseall
+	return
+
+NightSafari_EventScript_Feeder_2:
 # 23 "data/maps/NightSafari_Plaza/scripts.pory"
-	setberrytree BERRY_TREE_NIGHT_SAFARI_5, BERRY_ID_COLBUR, BERRY_STAGE_BERRIES
+	msgbox NightSafari_EventScript_Feeder_Text_0
 # 24 "data/maps/NightSafari_Plaza/scripts.pory"
+	releaseall
+	end
+
+NightSafari_EventScript_Feeder_5:
+# 28 "data/maps/NightSafari_Plaza/scripts.pory"
+	msgbox NightSafari_EventScript_Feeder_Text_1
+# 29 "data/maps/NightSafari_Plaza/scripts.pory"
+	releaseall
+	end
+
+NightSafari_EventScript_Feeder_8:
+# 34 "data/maps/NightSafari_Plaza/scripts.pory"
+	releaseall
+	end
+
+NightSafari_EventScript_Feeder_11:
+# 41 "data/maps/NightSafari_Plaza/scripts.pory"
+	releaseall
+	end
+
+
+NightSafari_EventScript_PlantBerries::
+# 53 "data/maps/NightSafari_Plaza/scripts.pory"
+	setberrytree BERRY_TREE_NIGHT_SAFARI_1, BERRY_ID_LEPPA, BERRY_STAGE_BERRIES
+# 54 "data/maps/NightSafari_Plaza/scripts.pory"
+	setberrytree BERRY_TREE_NIGHT_SAFARI_2, BERRY_ID_LUM, BERRY_STAGE_BERRIES
+# 55 "data/maps/NightSafari_Plaza/scripts.pory"
+	setberrytree BERRY_TREE_NIGHT_SAFARI_3, BERRY_ID_KASIB, BERRY_STAGE_BERRIES
+# 56 "data/maps/NightSafari_Plaza/scripts.pory"
+	setberrytree BERRY_TREE_NIGHT_SAFARI_4, BERRY_ID_PAYAPA, BERRY_STAGE_BERRIES
+# 57 "data/maps/NightSafari_Plaza/scripts.pory"
+	setberrytree BERRY_TREE_NIGHT_SAFARI_5, BERRY_ID_COLBUR, BERRY_STAGE_BERRIES
+# 58 "data/maps/NightSafari_Plaza/scripts.pory"
 	setberrytree BERRY_TREE_NIGHT_SAFARI_6, BERRY_ID_DURIN, BERRY_STAGE_BERRIES
-# 25 "data/maps/NightSafari_Plaza/scripts.pory"
+# 59 "data/maps/NightSafari_Plaza/scripts.pory"
 	setflag FLAG_NIGHT_SAFARI_BERRIES_PLANTED
 	return
 
 
 NightSafari_Plaza_EventScript_Gardener::
-# 29 "data/maps/NightSafari_Plaza/scripts.pory"
+# 63 "data/maps/NightSafari_Plaza/scripts.pory"
 	lock
-# 30 "data/maps/NightSafari_Plaza/scripts.pory"
+# 64 "data/maps/NightSafari_Plaza/scripts.pory"
 	faceplayer
-# 31 "data/maps/NightSafari_Plaza/scripts.pory"
+# 65 "data/maps/NightSafari_Plaza/scripts.pory"
 	goto_if_set FLAG_DAILY_NIGHT_SAFARI_BERRY, NightSafari_Plaza_EventScript_Gardener_2
-# 36 "data/maps/NightSafari_Plaza/scripts.pory"
+# 70 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_Gardener_Text_1
-# 37 "data/maps/NightSafari_Plaza/scripts.pory"
+# 71 "data/maps/NightSafari_Plaza/scripts.pory"
 	random 4
-# 38 "data/maps/NightSafari_Plaza/scripts.pory"
+# 72 "data/maps/NightSafari_Plaza/scripts.pory"
 	switch VAR_RESULT
-# 39 "data/maps/NightSafari_Plaza/scripts.pory"
+# 73 "data/maps/NightSafari_Plaza/scripts.pory"
 	case 0, NightSafari_Plaza_EventScript_Gardener_6
-# 40 "data/maps/NightSafari_Plaza/scripts.pory"
+# 74 "data/maps/NightSafari_Plaza/scripts.pory"
 	case 1, NightSafari_Plaza_EventScript_Gardener_7
-# 41 "data/maps/NightSafari_Plaza/scripts.pory"
+# 75 "data/maps/NightSafari_Plaza/scripts.pory"
 	case 2, NightSafari_Plaza_EventScript_Gardener_8
-# 42 "data/maps/NightSafari_Plaza/scripts.pory"
+# 76 "data/maps/NightSafari_Plaza/scripts.pory"
 	giveitem ITEM_DURIN_BERRY
 NightSafari_Plaza_EventScript_Gardener_4:
-# 44 "data/maps/NightSafari_Plaza/scripts.pory"
+# 78 "data/maps/NightSafari_Plaza/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq NightSafari_Plaza_EventScript_Gardener_11
-# 49 "data/maps/NightSafari_Plaza/scripts.pory"
+# 83 "data/maps/NightSafari_Plaza/scripts.pory"
 	setflag FLAG_DAILY_NIGHT_SAFARI_BERRY
-# 50 "data/maps/NightSafari_Plaza/scripts.pory"
+# 84 "data/maps/NightSafari_Plaza/scripts.pory"
 	release
 	return
 
 NightSafari_Plaza_EventScript_Gardener_2:
-# 32 "data/maps/NightSafari_Plaza/scripts.pory"
+# 66 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_Gardener_Text_0
-# 33 "data/maps/NightSafari_Plaza/scripts.pory"
+# 67 "data/maps/NightSafari_Plaza/scripts.pory"
 	release
 	end
 
 NightSafari_Plaza_EventScript_Gardener_6:
-# 39 "data/maps/NightSafari_Plaza/scripts.pory"
+# 73 "data/maps/NightSafari_Plaza/scripts.pory"
 	giveitem ITEM_KASIB_BERRY
 	goto NightSafari_Plaza_EventScript_Gardener_4
 
 NightSafari_Plaza_EventScript_Gardener_7:
-# 40 "data/maps/NightSafari_Plaza/scripts.pory"
+# 74 "data/maps/NightSafari_Plaza/scripts.pory"
 	giveitem ITEM_COLBUR_BERRY
 	goto NightSafari_Plaza_EventScript_Gardener_4
 
 NightSafari_Plaza_EventScript_Gardener_8:
-# 41 "data/maps/NightSafari_Plaza/scripts.pory"
+# 75 "data/maps/NightSafari_Plaza/scripts.pory"
 	giveitem ITEM_CHESTO_BERRY
 	goto NightSafari_Plaza_EventScript_Gardener_4
 
 NightSafari_Plaza_EventScript_Gardener_11:
-# 45 "data/maps/NightSafari_Plaza/scripts.pory"
+# 79 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_Gardener_Text_2
-# 46 "data/maps/NightSafari_Plaza/scripts.pory"
+# 80 "data/maps/NightSafari_Plaza/scripts.pory"
 	release
 	end
 
 
 NightSafari_Plaza_EventScript_NightRanger::
-# 54 "data/maps/NightSafari_Plaza/scripts.pory"
+# 88 "data/maps/NightSafari_Plaza/scripts.pory"
 	lock
-# 55 "data/maps/NightSafari_Plaza/scripts.pory"
+# 89 "data/maps/NightSafari_Plaza/scripts.pory"
 	faceplayer
-# 56 "data/maps/NightSafari_Plaza/scripts.pory"
+# 90 "data/maps/NightSafari_Plaza/scripts.pory"
 	goto_if_set FLAG_SYS_SAFARI_MODE, NightSafari_Plaza_EventScript_NightRanger_2
-# 59 "data/maps/NightSafari_Plaza/scripts.pory"
+# 93 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_NightRanger_Text_1
 NightSafari_Plaza_EventScript_NightRanger_1:
-# 61 "data/maps/NightSafari_Plaza/scripts.pory"
+# 95 "data/maps/NightSafari_Plaza/scripts.pory"
 	release
 	return
 
 NightSafari_Plaza_EventScript_NightRanger_2:
-# 57 "data/maps/NightSafari_Plaza/scripts.pory"
+# 91 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_NightRanger_Text_0
 	goto NightSafari_Plaza_EventScript_NightRanger_1
 
 
 NightSafari_Plaza_EventScript_Person1::
-# 65 "data/maps/NightSafari_Plaza/scripts.pory"
+# 99 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_Person1_Text_0, MSGBOX_NPC
 	return
 
 
 NightSafari_Plaza_EventScript_Person2::
-# 69 "data/maps/NightSafari_Plaza/scripts.pory"
+# 103 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_Person2_Text_0, MSGBOX_NPC
 	return
 
 
 NightSafari_Plaza_EventScript_Person3::
-# 73 "data/maps/NightSafari_Plaza/scripts.pory"
+# 107 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_Person3_Text_0, MSGBOX_NPC
 	return
 
 
 NightSafari_Plaza_EventScript_Person4::
-# 77 "data/maps/NightSafari_Plaza/scripts.pory"
+# 111 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_Person4_Text_0, MSGBOX_NPC
 	return
 
 
 NightSafari_Plaza_EventScript_PlazaBoard::
-# 81 "data/maps/NightSafari_Plaza/scripts.pory"
+# 115 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_PlazaBoard_Text_0, MSGBOX_SIGN
 	return
 
 
 NightSafari_Plaza_EventScript_PlazaWest::
-# 85 "data/maps/NightSafari_Plaza/scripts.pory"
+# 119 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_PlazaWest_Text_0, MSGBOX_SIGN
 	return
 
 
 NightSafari_Plaza_EventScript_PlazaNorth::
-# 89 "data/maps/NightSafari_Plaza/scripts.pory"
+# 123 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_PlazaNorth_Text_0, MSGBOX_SIGN
 	return
 
 
 NightSafari_Plaza_EventScript_PlazaEast::
-# 93 "data/maps/NightSafari_Plaza/scripts.pory"
+# 127 "data/maps/NightSafari_Plaza/scripts.pory"
 	msgbox NightSafari_Plaza_EventScript_PlazaEast_Text_0, MSGBOX_SIGN
 	return
 
 
-NightSafari_Plaza_EventScript_Gardener_Text_0:
+NightSafari_EventScript_Feeder_Text_0:
+# 23 "data/maps/NightSafari_Plaza/scripts.pory"
+	.string "A feeder for the night's visitors. The\n"
+	.string "tray is empty.$"
+
+NightSafari_EventScript_Feeder_Text_1:
+# 28 "data/maps/NightSafari_Plaza/scripts.pory"
+	.string "There are berries in the tray.$"
+
+NightSafari_EventScript_Feeder_Text_2:
 # 32 "data/maps/NightSafari_Plaza/scripts.pory"
+	.string "The feeder's tray is empty. Put a berry\n"
+	.string "in?$"
+
+NightSafari_EventScript_Feeder_Text_3:
+# 48 "data/maps/NightSafari_Plaza/scripts.pory"
+	.string "{PLAYER} put the {STR_VAR_1} in\n"
+	.string "the tray.$"
+
+NightSafari_Plaza_EventScript_Gardener_Text_0:
+# 66 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "Come back tomorrow, dear. Berry trees\n"
 	.string "need their rest, same as us.$"
 
 NightSafari_Plaza_EventScript_Gardener_Text_1:
-# 36 "data/maps/NightSafari_Plaza/scripts.pory"
+# 70 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "I grow berries for the night keepers.\n"
 	.string "Here, take one for your journey.$"
 
 NightSafari_Plaza_EventScript_Gardener_Text_2:
-# 45 "data/maps/NightSafari_Plaza/scripts.pory"
+# 79 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "Oh, your bag is full. Make some room and\n"
 	.string "come back.$"
 
 NightSafari_Plaza_EventScript_NightRanger_Text_0:
-# 57 "data/maps/NightSafari_Plaza/scripts.pory"
+# 91 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "Safari Pokémon can run at any moment.\n"
 	.string "Get close quietly, then throw.$"
 
 NightSafari_Plaza_EventScript_NightRanger_Text_1:
-# 59 "data/maps/NightSafari_Plaza/scripts.pory"
+# 93 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "You'll need a ticket from the lodge\n"
 	.string "counter to catch anything tonight.$"
 
 NightSafari_Plaza_EventScript_Person1_Text_0:
-# 65 "data/maps/NightSafari_Plaza/scripts.pory"
+# 99 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "Welcome to the Night Safari! By day it's\n"
 	.string "a quiet park. The real show starts at 8\l"
 	.string "PM.$"
 
 NightSafari_Plaza_EventScript_Person2_Text_0:
-# 69 "data/maps/NightSafari_Plaza/scripts.pory"
+# 103 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "Our class came to sketch the trails.\n"
 	.string "Everything's asleep, so I drew a lot of\l"
 	.string "bushes.$"
 
 NightSafari_Plaza_EventScript_Person3_Text_0:
-# 73 "data/maps/NightSafari_Plaza/scripts.pory"
+# 107 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "I took the train from Juran just for\n"
 	.string "this. I'll stay up all night if I have to!$"
 
 NightSafari_Plaza_EventScript_Person4_Text_0:
-# 77 "data/maps/NightSafari_Plaza/scripts.pory"
+# 111 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "No flash allowed on the trails. My best\n"
 	.string "photo so far is a very dark bush.$"
 
 NightSafari_Plaza_EventScript_PlazaBoard_Text_0:
-# 81 "data/maps/NightSafari_Plaza/scripts.pory"
+# 115 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "Night Safari Trail Map\n"
 	.string "West: Riverbank. North: Rainforest.\l"
 	.string "East: Grassland and the Ridge.$"
 
 NightSafari_Plaza_EventScript_PlazaWest_Text_0:
-# 85 "data/maps/NightSafari_Plaza/scripts.pory"
+# 119 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "Riverbank Trail\n"
 	.string "Bring a rod. The river is busiest after\l"
 	.string "dark.$"
 
 NightSafari_Plaza_EventScript_PlazaNorth_Text_0:
-# 89 "data/maps/NightSafari_Plaza/scripts.pory"
+# 123 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "Rainforest Trail\n"
 	.string "Mind the roots. Ghost and Poison\l"
 	.string "Pokémon roam here.$"
 
 NightSafari_Plaza_EventScript_PlazaEast_Text_0:
-# 93 "data/maps/NightSafari_Plaza/scripts.pory"
+# 127 "data/maps/NightSafari_Plaza/scripts.pory"
 	.string "Grassland Trail\n"
 	.string "Open plains. The Ridge Trail climbs from\l"
 	.string "the far side.$"
