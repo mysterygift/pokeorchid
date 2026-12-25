@@ -1,4 +1,11 @@
-mapscripts UbeCity_SilphCo_2F_MapScripts {}
+mapscripts UbeCity_SilphCo_2F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_UBE_SILPH_3F_OPEN)) {
+            setobjectxyperm(LOCALID_UBE_SILPH_STAIR_CLERK, 3, 3)
+            setobjectmovementtype(LOCALID_UBE_SILPH_STAIR_CLERK, MOVEMENT_TYPE_FACE_LEFT)
+        }
+    }
+}
 
 // The manager knows how the Pokémon came in: by boat, not by plane.
 script UbeCity_SilphCo_2F_EventScript_Manager {
@@ -14,6 +21,10 @@ script UbeCity_SilphCo_2F_EventScript_Manager {
         }
         setflag(FLAG_RECEIVED_SILPH_CO_UP_GRADE)
     }
+    if (!flag(FLAG_UBE_SILPH_IMPOSTOR_FLED)) {
+        msgbox(format("And between you and me, the President isn't right. He takes his tea black, always has. Yesterday he asked for milk, lemon and three sugars, all in the one cup."))
+        setflag(FLAG_UBE_SILPH_HEARD_PRESIDENT)
+    }
     release
 }
 
@@ -22,7 +33,54 @@ script UbeCity_SilphCo_2F_EventScript_Ledger {
 }
 
 script UbeCity_SilphCo_2F_EventScript_Employee {
-    msgbox(format("Head office in Saffron City rings every Monday, Outsider. We let it ring."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_LODGE_PRESIDENT_FREED)) {
+        msgbox(format("The President's back, and he's himself again. He asked after my mother. He's never once forgotten my mother."))
+    } elif (flag(FLAG_UBE_SILPH_IMPOSTOR_FLED)) {
+        msgbox(format("Out of the window? From the third floor? I knew it wasn't him, Outsider. I just didn't like to say."))
+    } else {
+        msgbox(format("Head office in Saffron City rings every Monday, Outsider. We let it ring.\pIt's the President. He came back from his holiday and he hasn't been himself. Last week he asked me what a Porygon was.\pSilph made Porygon! It's on his own business card!\pNow he's closed the top floor and he won't see anybody."))
+        setflag(FLAG_UBE_SILPH_HEARD_PRESIDENT)
+    }
+    release
+}
+
+// In front of the stairs up until somebody has told you about the President
+script UbeCity_SilphCo_2F_EventScript_StairClerk {
+    lock
+    faceplayer
+    if (flag(FLAG_LODGE_PRESIDENT_FREED)) {
+        msgbox(format("The real one's back. He knew my name!"))
+    } elif (flag(FLAG_UBE_SILPH_IMPOSTOR_FLED)) {
+        msgbox(format("He went out of the window? Then who's been signing my holidays?"))
+    } elif (flag(FLAG_UBE_SILPH_3F_OPEN)) {
+        msgbox(format("Go on up. Knock first. He's been touchy since the holiday."))
+    } elif (flag(FLAG_UBE_SILPH_HEARD_PRESIDENT)) {
+        msgbox(format("You've heard about the President, then.\pSomebody ought to go up and ask him what's wrong. Not me. I need this job.\pYou're an Outsider. He can't sack you. Go on."))
+        closemessage
+        getplayerxy(VAR_0x8004, VAR_0x8005)
+        if (var(VAR_0x8004) == 3) {
+            applymovement(LOCALID_UBE_SILPH_STAIR_CLERK, UbeCity_SilphCo_2F_Movement_StepLeft)
+        } else {
+            applymovement(LOCALID_UBE_SILPH_STAIR_CLERK, UbeCity_SilphCo_2F_Movement_StepRight)
+        }
+        waitmovement(0)
+        setflag(FLAG_UBE_SILPH_3F_OPEN)
+    } else {
+        msgbox(format("Sorry, Outsider. The top floor's closed, on the President's orders.\pHe's never closed anything in his life. He used to keep the shop open all night."))
+    }
+    release
+}
+
+movement UbeCity_SilphCo_2F_Movement_StepRight {
+    walk_right
+    face_left
+}
+
+movement UbeCity_SilphCo_2F_Movement_StepLeft {
+    walk_left
+    face_right
 }
 
 script UbeCity_SilphCo_2F_EventScript_Customer {

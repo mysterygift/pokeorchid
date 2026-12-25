@@ -266,6 +266,18 @@ be met later at the Temple, once you have all five giants with you.
 
 Beat 11, above.
 
+**As built in G9 (25 Dec 2026, `dev_scripts/g9_silph_office/`, proof `play.py`):**
+- **Beat 4:** the two grunts on Mt. Drake 1F say the Ube line.
+- **Beat 5, Silph Co. Ube:**
+  - The clerk in front of the new 2F stairs stands aside once the 2F employee (Porygon) or the Manager (the tea) has told you about the President.
+  - On 3F the false President ("Harlan", Executive, Lv 60-61: Ditto, Sharpedo, Crawdaunt) meets you below the stairs, battles you and goes out of the window.
+  - The orders are on the desk, and the cold tea is by it.
+- **Beat 11, the Lodge:** the impostor (Lv 66-67, now with Zoroark) and the real Harlan stand side by side; the keeper thinks they're twins. The impostor battles you again and runs into the snow. The real Harlan explains the signal set and goes home to 3F.
+- **Not built, left for G10:**
+  - the Torrent pass and the guards it gets you past. Today the 1F grunts move only after all four Regis, so a pass there would change Tiksi's order.
+  - Haru's call after Ube.
+- **Guesses to confirm:** the President's name, both teams, and the impostor staying in the suit for the second battle.
+
 ### Haru
 
 - **After losing to you:** he stays at Victory Village and runs the League while you travel. You can visit him.

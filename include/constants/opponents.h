@@ -90,8 +90,8 @@
 #define TRAINER_RICKY_1                      64
 #define TRAINER_SEVII_DYLAN                  65
 #define TRAINER_SEVII_MILO                   66
-#define TRAINER_RICKY_2                      67 // FREE
-#define TRAINER_RICKY_3                      68 // FREE
+#define TRAINER_SILPH_IMPOSTOR_UBE           67 // G9: the false President, Silph 3F (was TRAINER_RICKY_2)
+#define TRAINER_SILPH_IMPOSTOR_LODGE         68 // G9: the false President again, Snowbound Lodge (was TRAINER_RICKY_3)
 #define TRAINER_RICKY_4                      69 // FREE
 #define TRAINER_RICKY_5                      70 // FREE
 #define TRAINER_RANDALL                      71

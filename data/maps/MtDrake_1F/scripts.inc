@@ -126,7 +126,9 @@ MtDrake_1F_Text_Grunt1Post::
 # 59 "data/maps/MtDrake_1F/scripts.pory"
 	.string "Beat us all you like. The ladder's up, and\n"
 	.string "it stays up until the giants are all\l"
-	.string "awake. Boss's orders.$"
+	.string "awake. Boss's orders.\p"
+	.string "Wonder if the others are done at the\n"
+	.string "Silph office in Ube yet.$"
 
 MtDrake_1F_Text_Grunt2Intro::
 # 68 "data/maps/MtDrake_1F/scripts.pory"
@@ -139,5 +141,7 @@ MtDrake_1F_Text_Grunt2Defeat::
 
 MtDrake_1F_Text_Grunt2Post::
 # 76 "data/maps/MtDrake_1F/scripts.pory"
+	.string "Keep your voice down about Ube! Not\n"
+	.string "you. Him.\p"
 	.string "It's a big mountain. Go and bother\n"
 	.string "somebody else's island.$"
