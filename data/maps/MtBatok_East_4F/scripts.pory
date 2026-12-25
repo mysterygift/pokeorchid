@@ -1,0 +1,33 @@
+// Mt. Batok (G19, plan A): East_4F. Built by dev_scripts/g19_batok/plan_a (stage.py draws the map, install.py the events).
+mapscripts MtBatok_East_4F_MapScripts {}
+
+// --- G19: dev_scripts/g19_batok/plan_a/install.py (generated) ---
+
+script MtBatok_East_4F_EventScript_Suresh {
+    trainerbattle_single(TRAINER_SURESH_BATOK, MtBatok_East_4F_Text_SureshIntro, MtBatok_East_4F_Text_SureshDefeat)
+    msgbox(format("Almost back outside. Cold up there."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_4F_Text_SureshIntro {
+    format("Warm stone, warm heart, hot battle!")
+}
+
+text MtBatok_East_4F_Text_SureshDefeat {
+    format("Burnt out.")
+}
+
+script MtBatok_East_4F_EventScript_AhKow {
+    trainerbattle_single(TRAINER_AH_KOW, MtBatok_East_4F_Text_AhKowIntro, MtBatok_East_4F_Text_AhKowDefeat)
+    msgbox(format("Not far to the top now. Not far at all."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_4F_Text_AhKowIntro {
+    format("My Steelix dug half these tunnels. Ha!")
+}
+
+text MtBatok_East_4F_Text_AhKowDefeat {
+    format("The other half, you can have.")
+}
+// --- end G19 ---

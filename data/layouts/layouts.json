@@ -9891,6 +9891,72 @@
       "border_filepath": "data/layouts/UbeCity_SilphCo_3F/border.bin",
       "blockdata_filepath": "data/layouts/UbeCity_SilphCo_3F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_EAST_3F",
+      "name": "MtBatok_East_3F_Layout",
+      "width": 40,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_East_3F/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_East_3F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_LOWER_FACE",
+      "name": "MtBatok_LowerFace_Layout",
+      "width": 36,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_LowerFace/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_LowerFace/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_EAST_4F",
+      "name": "MtBatok_East_4F_Layout",
+      "width": 30,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_East_4F/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_East_4F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_UPPER_FACE",
+      "name": "MtBatok_UpperFace_Layout",
+      "width": 32,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_UpperFace/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_UpperFace/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_CREVICE",
+      "name": "MtBatok_Crevice_Layout",
+      "width": 28,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_Crevice/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_Crevice/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_SUMMIT",
+      "name": "MtBatok_Summit_Layout",
+      "width": 28,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_Summit/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_Summit/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

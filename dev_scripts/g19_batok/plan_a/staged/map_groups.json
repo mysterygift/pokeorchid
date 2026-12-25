@@ -1,0 +1,14 @@
+{
+  "note": "group 8 (gMapGroup_TosaRoutesAndInteriors) is full at 128 maps; a group of its own, as Kantu Peak has",
+  "group_order_append": "gMapGroup_MtBatok",
+  "groups": {
+    "gMapGroup_MtBatok": [
+      "MtBatok_East_3F",
+      "MtBatok_LowerFace",
+      "MtBatok_East_4F",
+      "MtBatok_UpperFace",
+      "MtBatok_Crevice",
+      "MtBatok_Summit"
+    ]
+  }
+}
