@@ -308,14 +308,7 @@ only a drain on the Power Spot. Mirage Forest gets far more than twisting paths:
 Flame, the Power Tree and the Giant Stump, the Cursed Shrine and the Strange Cave. Mew and the Fossil Pokémon live there,
 which ties in with Eight Island's Lab.
 
-**Mew (the owner, 25 December):** "there's also a mew encounter that should happen in [Holon] – in the Faraway Forest."
-The Faraway Forest is its own hidden place deep in Mirage Forest (confirmed by the owner, 25 December), named after
-Emerald's Faraway Island, where Mew is met. Its look and how it's reached are still to design, with mockups first.
-
-**The Mew encounter (the owner, 25 December).** When the player walks into the Faraway Forest, Mew is there among a group
-of the forest's own Pokémon. Mew looks at the player, transforms into one of them, and they all scatter across the map.
-The player has to find which one is really Mew. Choosing the wrong one makes the Pokémon change places again and sends
-the player back to the Faraway Forest's entrance. Finding the real one starts the battle with Mew.
+**Mew** lives in the Faraway Forest, a hidden place deep in Mirage Forest: see section 11 and phase G18.
 
 ### How you find it
 
@@ -394,6 +387,33 @@ back the same way.
 **Item ids:** the Wish Tag needs one, and there are none free, so it takes the place of an unused vanilla key item (like
 the Import License and the receipt in section 9).
 
+## 11. Mew in the Faraway Forest (G18, decided, 25 December)
+
+**The owner's words:** "there's also a mew encounter that should happen in [Holon] – in the Faraway Forest", and, asked
+whether it's a hidden place deep in Mirage Forest, "Yes, deep in it". It's named after Emerald's Faraway Island.
+
+**How it plays (the owner):**
+
+1. The player walks into the Faraway Forest. Mew is there among a group of the forest's own Pokémon.
+2. Mew looks at the player and transforms into one of them.
+3. They all scatter across the map.
+4. The player has to find which one is really Mew.
+5. A wrong pick makes the Pokémon change places again, and sends the player back to the Faraway Forest's entrance.
+6. Finding the real Mew starts the battle with it (an assumption, as the owner didn't say).
+
+**The place.** A new map, reached from Mirage Forest once G15 has fleshed it out. It's in the spirit of the cards' Mirage
+Forest: dense and Jurassic-looking, with rocky ground and clearings. Mockups first, reusing existing tiles where they fit.
+
+**To settle while building (suggestions, for the owner to change):**
+
+- **The group:** six to eight of the forest's own Pokémon, all as overworld sprites the game already has, with none from
+  inside `#if IS_FRLG` (those crash maps). Mew's disguise is one of the same species, so the player can't tell by looking.
+- **A tell:** one short nudge only, never a rule. For example, the real Mew's disguise sometimes hops or flickers when the
+  player is near, or a local says "Mew can copy anything, but it can't keep still".
+- **Never lost for good:** if Mew faints or runs, it comes back to the forest the next time the player enters, as the
+  other legends do. The player can never be trapped: the way out at the entrance always works.
+- **Room:** the game file was at 93.45% on 25 December. The forest should share Holon's or Mirage Forest's tileset if it can.
+
 ## Order of building
 
 | Phase | What | Waits for |
@@ -413,6 +433,7 @@ the Import License and the receipt in section 9).
 | **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
 | **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
 | **G17** | Jirachi: Mt. Batok's taller east side, the White Rock and the Wish Tag. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms | G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |
+| **G18** | Mew in the Faraway Forest: a new map deep in Mirage Forest, Mew transforming into one of the forest's Pokémon, the search for the real one (a wrong pick reshuffles them and sends you back to the entrance), and the battle | G15 (Mirage Forest fleshed out), and mockups of the Faraway Forest |
 
 ## To check while building
 
