@@ -1,0 +1,685 @@
+# Eight Island and the Abyssal Ruins (plan, nothing built)
+
+The owner, 25 Dec 2026:
+
+> add Eight Island, accessible after defeating the Sevii league, it's where players can explore a network of underground ruins for
+> treasure, the Abyssal Ruins. In this labyrinth players have a series of chambers to navigate within a limited amount of steps. They
+> can find a number of rare items and plates in this underwater dungeon. The player needs Braille hints they need to complete to
+> navigate the dungeon (sometimes instructions on how to navigate the dungeon and other times it can be using a HM or bringing a
+> particular pokémon etc). You can sell the ruins to Billy Billions, an item maniac fascinated with ancient items who lives on a house
+> by the shore of Sevii Island 8. This island is also home to the Pokémon Fossil Lab where players can revive fossilised Pokémon.
+> Mock these all up first. You can put some placeholder NPCs on the island as well.
+
+Later, while the mockups were being drawn: "the abyssal ruins could fit on the underwater tileset if there is room", "pull some
+inspiration from these tilesets" (FireRed's Tanoby chamber), "I really like the tanoby doors … in orchid", and then: "make an edited
+version of the cinnabar lab tiles that better fit within the orchid region (show me two options first) and have that on the island",
+"make the island run a bit further upwards", and "make sure … the player's view does not extend beyond where the border tiles show".
+
+**Assumption:** "sell the ruins to Billy" means selling him the ruins' treasures, the seven Relic items. Billy doesn't buy the ruins.
+
+Everything below is a draft. The dialogue is written out in full so the owner can edit it before anything is built. Line breaks get set
+at build time, to Gen 3's two lines of about 36 characters per box. Each `>` line below is one text box.
+
+## Mockups
+
+All are in `dev_scripts/eight_island/mockups/`. The scripts beside them redraw the mockups and write nothing else.
+
+| File | What it shows | Script |
+|---|---|---|
+| `island_0_the_picture.png` | The owner's picture, matched: FireRed's unused prototype map "Sevii Isle 8" (84 x 20), which Orchid deleted with the other FRLG maps in 8ee39561d7 | `island.py` |
+| `island_A.png` | Layout A, 84 x 28: the islet grows where it is, with the old L of rock kept as a crag | `island.py` |
+| `island_B.png` | Layout B, 84 x 38: a cove, with the ruins under the bay | `island.py` |
+| `island_C.png` | Layout C, 84 x 28: two islands, as in the picture. Billy lives alone on the second one | `island.py` |
+| `island_camera_check.png` | Every square the player can reach, and whether the screen would show past the island from it. All three layouts: 0 | `island.py` |
+| `lab_exterior_options.png` | The Fossil Lab outside: FireRed's Cinnabar Lab, then two Orchid options, each V1 beside V2 | `lab_exterior.py` |
+| `island_lab_options.png` | Both Lab options in place on layout A | `island.py` |
+| `inside_billys_house.png` | Billy's house: Pewter Museum's cases and shelves | `interiors.py` |
+| `inside_fossil_lab.png` | The Lab: Cinnabar Lab's front room and Experiment Room, with FireRed's fossil machine | `interiors.py` |
+| `ruins_kit.png` | The ruins' pieces: FireRed's Tanoby chamber, Orchid's Tanoby doors, V1 and V2 colours, against gTileset_Underwater | `ruins.py` |
+| `ruins_0_overview.png` | How the nine chambers join | `ruins.py` |
+| `ruins_1_gate_hall.png` … `ruins_9_altar.png` | Each chamber at 3x, with its Braille drawn in place and read beside it | `ruins.py` |
+
+Run them with `.venv/bin/python -B dev_scripts/eight_island/<script>.py`.
+
+Every island square is a metatile the Sevii maps already use, from General and gTileset_SeviiIslands. Three things are new art, and
+each has a V1 and a V2:
+- the ruins' colours (`ruins_kit.png`);
+- the Lab's two options (`lab_exterior_options.png`);
+- Billy's portholes or shutters, which are part of the Lab options.
+
+The rooms indoors are FireRed's own, as they are.
+
+## 1. How you get there
+
+**The gate is `FLAG_SEVII_BADGE08_GET`**: Lance beaten, the end of the Sevii League. Other choices are in the questions at the end.
+
+The old sailor's ferry gets an eighth stop. His harbour list is built in `data/scripts/sevii.inc` by `dev_scripts/voyages/sevii/build_sevii.py`,
+so the change goes in the generator:
+- a new `SeviiFerry_EventScript_CheckEight`, a copy of `CheckNine`;
+- a new flag, `FLAG_SEVII_EIGHT_FERRY`;
+- "EIGHT ISLAND" in each harbour's `dynmultichoice`, after SEVEN ISLAND, which warps to `MAP_EIGHT_ISLAND_HARBOR, 8, 4`.
+
+He tells you once: the first time you talk to him with the eighth Badge, he says the lines below and sets the flag. His Nine Island
+offer ends "And before you ask, there's no Eight. I've looked." Those words stay, so this is the payoff:
+
+> Well, look at you! The whole Sevii League, done and dusted.
+>
+> Listen, I owe you an apology. Remember when I told you there's no Eight? Turns out I was wrong.
+>
+> A fisherman on Seven Island showed me an old chart. There's an island out past the others so small that the printers put the big
+> "8" right on top of it.
+>
+> I've been sailing past it for years and never once looked under the number! Ha!
+>
+> It's on my list now. Eight Island, whenever you're ready.
+
+At the Eight Island harbour, before the menu, the first time only:
+
+> Here we are. Small, isn't it? It's got a Pokémon Center, a Lab full of old bones, and a fellow called Billy who'll talk your ear off.
+
+## 2. The island
+
+The owner's picture is FireRed's prototype "Sevii Isle 8": a long strip of sea with reefs round its edges, a small L of rock with some
+sand, and a rock in the bottom right corner. All three layouts keep that strip and its reef frame. As the owner asked, each runs
+**eight rows further north** than the picture: the island's back is a band of trees, and the old L becomes a tall crag.
+
+| | Layout A | Layout B | Layout C |
+|---|---|---|---|
+| Size | 84 x 28 | 84 x 38 | 84 x 28 |
+| Idea | The islet grows where it is | A cove: the island wraps round a bay | Two islands, as in the picture |
+| Billy | House at the head of the village, path down to his beach | On the cliff top over the bay | Alone on the corner rock, grown into an islet, over a plank walk |
+| Dive spot | Off Billy's beach, to the west | Inside the bay | Between the two islands |
+| Ferry | South side, through a gap in the reef | Long pier off the east arm | South side |
+| Fits the limit | (84+15)(28+14) = 4158 | 5148 | 4158 |
+
+The limit is (w+15)(h+14) ≤ 10240.
+
+**My pick is A:** Billy's house is "by the shore", and his beach and the dive spot are next to each other.
+
+### The view never runs past the island
+
+A map with no connections shows its 2 x 2 border tile beyond its edge, and the border here is open sea. That's right beside the sea,
+but where land runs into the edge, the screen would show the island cut off in a straight line with water past it. So:
+- **the back of the island is six rows of trees**, deeper than the camera reaches (4 rows up, plus one while scrolling), so from the
+  nearest square you can stand on, the top edge never comes into view;
+- **where the island's shoulders meet the top edge**, the water is packed with reefs, so a Surfer stays out of view of that corner;
+- **the corner rock** from the picture is now a whole islet a few squares in from the edge, not a rock cut off by it. Billy's islet in C
+  is the same.
+
+`island.py` checks this itself. From every square you can reach on foot or by Surf, it looks 5 squares up, 6 down and 8 to each side,
+which is the screen plus a square of scroll. It flags any square from which the border's sea would show beside land.
+`island_camera_check.png` paints those squares red. **All three layouts have none.** Every way off the map is blocked by the reef frame,
+the trees or cliffs, so you can't leave the map either.
+
+### What stands on it
+
+1. **Pokémon Center** (`MAP_EIGHT_ISLAND_POKEMON_CENTER_1F`), the same as every island's, with a new heal location and a fly spot.
+2. **Billy Billions' house** (`MAP_EIGHT_ISLAND_BILLYS_HOUSE`), a traditional Sevii house outside (the `hut` piece), nearest the beach.
+3. **The Pokémon Fossil Lab** (`MAP_EIGHT_ISLAND_FOSSIL_LAB`): FireRed's Cinnabar Lab, re-coloured. See below.
+4. **A house** (`MAP_EIGHT_ISLAND_HOUSE1`), a `dark` traditional house, for placeholder islanders.
+5. **The harbour** (`MAP_EIGHT_ISLAND_HARBOR`), the same ferry terminal as every island's.
+6. **The dive spot**: dark water over the ruins, which goes down to `MAP_UNDERWATER_EIGHT_ISLAND`.
+7. **A sign** by the stairs, in the invented script (`dev_scripts/gateways/sign_font.txt`). It reads "Eight Island" in their letters.
+
+No Mart. Billy is the only buyer, and the Center's counter sells nothing new.
+
+### The Fossil Lab outside (two options: `lab_exterior_options.png`)
+
+This is FireRed's Cinnabar Lab:
+- 7 x 4 metatiles, door 1 wide in the middle, plus its 2 x 1 sign;
+- metatiles 0x2A0-0x2BD of gTileset_CinnabarIsland_Frlg, which is still in the repo.
+
+Its shape, glass door and sign stay. The orange and red stripe goes, because the Sevii rules keep red and orange off new buildings.
+
+- **Option 1, Sea-glass**: white walls, a band of teal glazed tiles, two round portholes in place of the slot windows. A station by the sea.
+- **Option 2, Straits jade**: warm sandstone walls, jade glazed tiles like the temple roofs on the mainland, green louvred shutters.
+
+V2 adds the shading pass to each:
+- a shadow on the grass along the foot and up the right side, inside the Lab's own cells, as under Emerald's town buildings;
+- the wall a step darker under each rail and down the right of each pillar;
+- the far end of the capsule a step darker.
+
+The island sheets show Option 1. `island_lab_options.png` puts both on layout A.
+
+**Install:** copy the Lab's tiles and metatiles into gTileset_SeviiIslands, or a small Eight Island secondary, and recolour them onto
+one free palette. They need about 30 tiles. Pick an option first.
+
+### The two houses inside
+
+- **Billy's house** (`inside_billys_house.png`), 17 x 11: the west half of Pewter Museum 1F (BuildingFrlg + Museum_Frlg). It has:
+  - two glass display cases, which fill as you sell him relics (a metatile swap per case);
+  - shelves and a stand;
+  - stairs to a room upstairs (see the questions).
+- **The Fossil Lab** (`inside_fossil_lab.png`), 24 x 11: the left of Cinnabar Lab's entrance hall (BuildingFrlg + Lab_Frlg) with a
+  doorway into the Experiment Room. FireRed's fossil machine is in the corner, and the restorer's bench is in the middle.
+
+Both tileset pairs are FireRed's. Seven Island's houses already load BuildingFrlg on Sevii, so the pairing isn't new.
+
+## 3. The Abyssal Ruins
+
+### What exists
+
+- **Braille: all of it.**
+  - The `.braille` directive (A-Z, space, `, . ? ! :`) and the `braillemsgbox` and `braillemessage` macros.
+  - `FONT_BRAILLE` and `graphics/fonts/braille.png`.
+  - `data/text/braille.inc`, which has Emerald's texts.
+  - `src/braille_puzzles.c`: the Sealed Chamber dig, the Relicanth/Wailord check, the Regirock and Registeel HM spots, and Regice's
+    wait-for-two-minutes check. The new puzzles copy these.
+  - FireRed's Braille is in use on Sevii already (Mt. Ember's Ruby Path, Dotted Hole).
+  - **Gen 3 Braille has no number sign**: a digit is written as the letters A-J. The mockup draws "3" as C. At build, spell numbers
+    out ("UP THREE").
+- **Underwater maps**: six already (Corral City Gym, Sevii Sea Routes A to D, Soval Trench). The ruins are swum through, not walked.
+  Field moves work underwater: `fldeff_rocksmash.c` already skips the pose when `mapType == MAP_TYPE_UNDERWATER`.
+- **Room on gTileset_Underwater**, as the owner hoped:
+  - **Metatiles**: 236 of 512 are used, so 276 are free.
+  - **Palettes**: 0, 1, 3 and 6-11 are used, so **palette 12 is free** for the ruins.
+  - **Tiles**: only 12 are free today, but Orchid's six underwater maps use only 88 of its 500 tiles. Repacking out the Hoenn-only art
+    (the Sealed Chamber, Seafloor Cavern entrances and the rest) frees about 400.
+  - If the repack is too risky, the ruins get their own copy tileset (question 5).
+- **The art** (`ruins_kit.png`):
+  - the stonework is FireRed's Tanoby chamber, the owner's reference: teal slabs whose dotted fronts read as Braille, with a pillared
+    back wall;
+  - the doors are Orchid's Tanoby door (`gTileset_TanobyChamber`, the one in TanobyDelta_HeartChamber), shut and open;
+  - Emerald's own Braille plaque is metatile 0x270 of gTileset_Underwater;
+  - it is recoloured onto the Underwater palette. V1 is a straight swap; V2 makes the stone colder and greyer, the floor the sea floor's
+    blue, and the shadows deeper.
+
+### Air: the step limit
+
+- **The count is 300 steps of air** from the hatch, to be tuned. It works like the Safari Zone's step count: a hook beside
+  `SafariZoneTakeStep` in `field_control_avatar.c` counts down `VAR_SEVII_AIR`, only on ruin maps (mapsec `MAPSEC_ABYSSAL_RUINS`).
+  **Standing still and turning cost nothing**, which matters for the Still Room.
+- **Warnings** at 100 and at 30:
+  > Your Pokémon tugs at you. It wants to go up.
+- **At 0**, the screen fades and your Pokémon carries you up. You come to on Billy's beach, outside the ruins, with nothing lost: every
+  item stays in the Bag, every solved puzzle stays solved, and every door stays open. So you're sent out safely, never locked in, and
+  never lose items, and each dive gets you further.
+- **You can leave any time**: swim back up through the hatch and press B over the dive spot. On the sea floor your Pokémon can breathe,
+  so the count refills to 300 when you go back in.
+- **Whether you see the count** is question 2. My pick: the Start menu shows "AIR 214", the way the Safari Zone shows its balls.
+
+The first time you run out, Billy is waiting on the beach:
+
+> Goodness! Your Pokémon brought you all the way up. Are you all right?
+>
+> That happens to everyone who goes down there. You'll get further next time.
+
+### How the chambers join (`ruins_0_overview.png`)
+
+```
+                    Sea floor under Eight Island (dive here)
+                                 | the hatch
+   2. Rubble Hall --west-- 1. Gate Hall --east-- 3. Still Room
+                                 |                     | north
+                           the Deep Door          4. Dark Gallery
+                          (three lamps lit)
+                                 |
+                            5. The Walk
+                                 |
+     7. Echo Halls ------ 6. Guardians' Hall
+           |
+     8. The Oldest Door ---- 9. Altar and Treasury --(one-way current)--> 1. Gate Hall
+```
+
+The layout is original. B2W2's Abyssal Ruins is one square building of floors and rooms; this is a run of chambers with a hub, two
+side wings, and one deep line that ends in a current home. The B2W2 page couldn't be fetched (Bulbapedia returned 403), so I haven't
+checked anything about it; nothing here copies it.
+
+The three lamps are the first half: one in each side wing. When all three are lit, the Deep Door in the Gate Hall opens, and the
+second half is a single line down to the Altar. Once the Altar is done, a current by the treasury carries you back up to the Gate Hall
+in one go, so the climb back costs no air.
+
+### Each chamber, its Braille, and what it needs
+
+Each inscription is short, and some are plain instructions, as the owner asked. That fits "hints, not tutorials": the inscription is
+the puzzle, and nobody explains it. The diver on the beach gives the only nudge (section 5).
+
+| # | Chamber | Braille (as carved) | English | What it needs | Items |
+|---|---|---|---|---|---|
+| 1 | **Gate Hall** (21 x 15) | A: THE SEA LENDS / YOU BREATH. / IT WILL ASK / FOR IT BACK. | The sea lends you breath. It will ask for it back. | Nothing: the warning about air | Comet Shard (hidden), Relic Copper |
+| | | B: THREE LAMPS / WAKE THE / DEEP DOOR. | Three lamps wake the Deep Door. | Light the lamps in 2, 3 and 4 | |
+| | | C: WEST: STONE. / EAST: STILL. / BEYOND: DARK. | West: stone. East: still. Beyond: dark. | Nothing: where the lamps are | |
+| 2 | **Rubble Hall** (19 x 13) | BREAK THE / THIRD STONE / FROM THE / DOOR. | Break the third stone from the door. | **Rock Smash.** Six cracked stones in a row; the third from the door hides the lamp. The others break to nothing and come back when you re-enter, so a wrong one costs only air | Fist Plate, Fossilized Fish, Relic Copper |
+| 3 | **Still Room** (19 x 13) | BE STILL. / THE ROOM / IS LISTENING. | Be still. The room is listening. | **Wait.** Stand on the ring in the middle without moving for one minute, like Regice's room. Standing still uses no air | Spooky Plate, Pearl |
+| 4 | **Dark Gallery** (23 x 15) | NO SUN / REACHES HERE. / BRING A LIGHT / THAT SWIMS. | No sun reaches here. Bring a light that swims. | **Chinchou or Lanturn in the party.** Without one, the room has the engine's cave darkness and you can barely see. Flash is never given in Orchid, so this is its stand-in. Chinchou is in the Gate Hall's weed | Toxic Plate, Relic Statue, Relic Silver |
+| 5 | **The Walk** (19 x 15) | UP THREE. LEFT TWO. / UP FOUR. RIGHT FIVE. / UP TWO. LEFT THREE. / UP ONE. | The same. | **Follow it.** Step off the way and a current carries you back to the plaque (a same-map warp with `fadescreenswapbuffers`). It costs air, nothing else | Relic Vase, Star Piece |
+| 6 | **Guardians' Hall** (21 x 15) | THE GUARDIANS / SIT ON THEIR / STONES. THEN / WE OPEN. | The guardians sit on their stones. Then we open. | **Strength.** Two statues pushed onto two marked stones open the door. They reset when you leave unless both are on | Relic Band, Fossilized Dino, Big Pearl |
+| 7 | **Echo Halls** (17 x 13, one map) | LEFT. AHEAD. / RIGHT. AHEAD. | Left. Ahead. Right. Ahead. | **Follow it.** Four halls look the same. Facing in from the entrance, the way through is west, north, east, north. A wrong turn leads back to the first hall. One map; `VAR_SEVII_ECHO` counts the right turns | Relic Gold, Fossilized Drake, Relic Silver |
+| 8 | **The Oldest Door** (17 x 13) | ONLY THE ONE / WHO NEVER / CHANGED MAY / PASS. | Only the one who never changed may pass. | **Relicanth in the party.** It's in the weed of the Gate Hall and the Rubble Hall, rare | Big Nugget, Ability Capsule |
+| 9 | **Altar and Treasury** (23 x 17) | A: GIVE THE SEA / A PEARL. / THE SEA GIVES / BACK. | Give the sea a Pearl. The sea gives back. | **A Pearl**, which is used up. Billy gives you one when you meet him, and there's one in the Still Room. The treasury door opens | Pixie Plate, Relic Crown, Gold Bottle Cap, Rare Bone |
+| | | B: WE GAVE OUR / CITY TO THE / SEA, SO THE / SEA WOULD / KEEP IT. | We gave our city to the sea, so the sea would keep it. | Nothing: the builders' last words | |
+
+The diver sprite is drawn in each sheet for scale. The weed patches are the only wild grass:
+- Lv 60-66 Chinchou, Lanturn, Finneon, Lumineon, Dhelmise and Clauncher;
+- Relicanth at 5% in the Gate Hall and the Rubble Hall.
+
+**Silt patches**: six of them, one each in the Gate Hall, Rubble Hall, Walk, Guardians' Hall, Echo Halls and Altar.
+- Each can be searched once a day (question 6).
+- A random find: a Fossilized Bird, Fish, Drake or Dino half (common), Relic Copper, Relic Silver, a Rare Bone, or rarely a Relic Gold.
+- This is where repeat Galar fossils and repeat relics come from.
+
+Interacting with a plaque:
+
+> There's writing on the stone, in raised dots.
+
+Then the `braillemsgbox`.
+
+Re-reading a solved one gives the same.
+
+What happens when you meet each need (no hints, just what you see):
+- Lamp lit (2, 3 and 4):
+  > The old lamp flickers, then burns blue.
+- Deep Door, the moment the third lamp is lit:
+  > Somewhere far off, stone grinds on stone.
+
+  In the Gate Hall, the door is open.
+- Still Room, after the minute:
+  > The ring under your feet hums. A lamp in the wall wakes.
+- Dark Gallery, with Chinchou or Lanturn on arrival:
+  > Chinchou's light fills the gallery.
+
+  This uses the Pokémon's own name.
+- Guardians' Hall, both on:
+  > The guardians are home. The door opens.
+- Oldest Door, with Relicanth:
+  > Relicanth swims up to the door. The door knows it, and opens.
+
+  Without Relicanth:
+  > The door doesn't move.
+- Altar:
+  > Give the sea a Pearl?
+
+  YES:
+  > You placed the Pearl on the altar. The water stirs. The treasury door opens.
+
+  With no Pearl:
+  > You don't have anything to give.
+
+## 4. Billy Billions
+
+Billy is an item maniac in the `gentleman` sprite: rich, kind, and dizzy about anything old. He talks normally and loves visitors.
+
+**First meeting** (`FLAG_EIGHT_BILLY_MET`):
+
+> Oh! A visitor! Come in, come in. Mind the cases, they're older than both of us put together.
+>
+> I'm Billy Billions. Yes, really. My parents had high hopes.
+>
+> I collect relics. Coins, vases, crowns, anything the people of the old sea city left behind.
+>
+> Their city's right under us, you know. Under the water off my beach. The Abyssal Ruins!
+>
+> I'm far too old to dive, but you look like you could. Bring me anything you find and I'll pay you handsomely.
+>
+> Here, for luck. The old people loved Pearls. You never know.
+
+(He gives a PEARL.)
+
+> Oh, and the walls down there are covered in dots. That's Braille. There's a chart on my bookshelf, if you need it.
+
+**Selling** (talk to him again). With no relics:
+
+> Nothing for me today? The ruins aren't going anywhere. Well. They're not going up, anyway.
+
+With relics: a list of the relics in the Bag, then his line for that kind, his price, YES/NO.
+
+| Relic | His line | Billy pays | Mart pays |
+|---|---|---|---|
+| Relic Copper | A copper coin! They paid for their fish with these. | ¥2,000 | nothing |
+| Relic Silver | A silver coin! The fish must have been better. | ¥10,000 | nothing |
+| Relic Gold | A gold coin! The Mart would give you thirty thousand. I'll give you forty, for the history. | ¥40,000 | ¥30,000 (see question 7) |
+| Relic Vase | Not a chip on it. They kept water in these, of all things. Water! Under the sea! | ¥60,000 | nothing |
+| Relic Band | A bracelet. Someone wore this every day for years. | ¥100,000 | nothing |
+| Relic Statue | A little Pokémon in stone. Relicanth, I'd say. They knew it even then. | ¥150,000 | nothing |
+| Relic Crown | Oh my. Oh my, oh my. Their king's own crown. I need to sit down. | ¥300,000 | nothing |
+
+These prices are mine. I couldn't check B2W2's, so I haven't copied them. Copper to Crown come to ¥662,000 for a set.
+
+> I'll give you ¥60,000 for it. Deal?
+
+YES:
+
+> Wonderful! Into the case it goes.
+
+NO:
+
+> Fair enough. It's yours.
+
+Asked for a Plate:
+
+> A Plate! No, no, keep it. Those belong with a Trainer, not in a case.
+
+**A full set** (one of each sold, `VAR_SEVII_BILLY` bit 7):
+
+> One of everything! My cases are full. You've given me the whole city back.
+>
+> I insist you take this. I've no use for it, and you've a long way to go.
+
+(He gives an ABILITY PATCH, question 8.) Afterwards:
+
+> Come and see the cases whenever you like. I polish them every morning.
+
+**Around the house:**
+- Bookshelf (the Braille chart):
+  > A well-read book: "Reading the Dots". One page shows the Braille alphabet.
+
+  Then a full-screen page with A to Z and each letter's dots (question 3).
+- Second shelf:
+  > A book: "The City That Went Under". It says the people of the old city chose to give it to the sea.
+- Third shelf:
+  > A book of sea charts. Someone has written "8" in pencil next to a very small dot.
+- Glass case, empty:
+  > An empty case, polished and waiting.
+- Glass case, with relics:
+  > A Relic Vase, with a label in Billy's handwriting.
+
+  It names whichever relics are in it.
+- **Housekeeper** (placeholder, `woman_5`):
+  > Mr. Billions bought a vase last spring and kept it on the table for a week before he'd let me dust it.
+  >
+  > He's a dear. He just can't say no to anything old.
+
+## 5. The Pokémon Fossil Lab
+
+**What's shared with Silph Co.** Ube City's Silph Co. already wakes fossils, in `UbeCity_SilphCo_1F_EventScript_Fossils`:
+- Lv 60, the first fossil in the Bag, after `FLAG_TEAM_TORRENT_FINISHED`;
+- in its own Tiksi voice.
+
+Its list and the giving move into one shared script, `Common_EventScript_ReviveFossil` in a new `data/scripts/fossils.inc`.
+- **Both places call it**, and each keeps its own words.
+- **Silph stays where it is.** Nothing moves.
+- The shared script asks which fossil when you carry more than one; today Silph takes the first.
+
+| Fossil | Revives into |
+|---|---|
+| Helix Fossil | Omanyte |
+| Dome Fossil | Kabuto |
+| Old Amber | Aerodactyl |
+| Root Fossil | Lileep |
+| Claw Fossil | Anorith |
+| Skull Fossil | Cranidos |
+| Armor Fossil | Shieldon |
+| Cover Fossil | Tirtouga |
+| Plume Fossil | Archen |
+| Jaw Fossil | Tyrunt |
+| Sail Fossil | Amaura |
+
+**New, only here: the Galar halves.** The restorer joins a top half and a bottom half, one of each, both used up, Lv 60.
+The four items exist and nothing uses them yet: `ITEM_FOSSILIZED_BIRD`, `_FISH`, `_DRAKE` and `_DINO` (176-179).
+
+| Top | Bottom | Pokémon |
+|---|---|---|
+| Fossilized Bird | Fossilized Drake | Dracozolt |
+| Fossilized Bird | Fossilized Dino | Arctozolt |
+| Fossilized Fish | Fossilized Drake | Dracovish |
+| Fossilized Fish | Fossilized Dino | Arctovish |
+
+Where the halves come from:
+- Bird: from the Director, the first time you visit;
+- Fish: the Rubble Hall;
+- Dino: the Guardians' Hall;
+- Drake: the Echo Halls;
+- more of each from the silt, daily.
+
+**The Director** (`scientist`, by the machine). First visit (`FLAG_EIGHT_LAB_GIFT`):
+
+> Welcome to the Pokémon Fossil Lab! We wake up Pokémon that have been asleep in stone for a very, very long time.
+>
+> Silph Co. in Ube City built our machine's twin. Bring me any fossil and I'll do the rest.
+>
+> And since you came all this way, take this. It washed up on the beach.
+>
+> It's only the top half of something. We can't wake half a Pokémon, but maybe you'll find the rest.
+
+(He gives a FOSSILIZED BIRD.)
+
+With a fossil:
+
+> Have you brought a fossil?
+
+Then the list.
+
+> A Dome Fossil! Leave it with me.
+>
+> ...There! Take good care of it. It hasn't seen the sun in a long time.
+
+With none:
+
+> No fossils today? I hear the ruins under the sea are full of old things.
+
+**The restorer** (`scientist_1`, at the bench). First time:
+
+> I put fossils back together. Some come in halves, a top and a bottom, and they don't always match.
+>
+> Bring me a top and a bottom and I'll join them. What comes out is a surprise every time.
+
+With both kinds, a list of tops, then a list of bottoms:
+
+> Bird on top, Drake on the bottom. Here goes!
+>
+> ...It's alive! It's a bit odd, but it's alive!
+
+With only one kind:
+
+> I need a top half and a bottom half. You've only got one kind.
+
+With none:
+
+> No halves today? The sea floor here is full of them, if you dig.
+
+**The aide** (`scientist_2`, front desk):
+
+> Welcome! The Lab's open to everyone. The Director's in the back.
+
+After you've been to the ruins:
+
+> You've been down to the ruins? The Director says the people there kept Pokémon we only know from fossils.
+
+**A visitor** (placeholder, `woman_2`):
+
+> I came all the way from Four Island to see a Kabutops in person. It looked at me! I think it liked me.
+
+**Machines:**
+
+> A big machine. A fossil turns slowly on its screen.
+
+## 6. Islanders and Trainers (placeholders)
+
+Islanders:
+- **Woman by the Center** (`woman_2`):
+  > Welcome to Eight Island! We're small, but we're friendly. Are you here for the ruins or the Lab?
+- **Little girl** (`little_girl`):
+  > My big brother dives off Billy's beach every day. He says the ruins are spooky, but he goes anyway.
+- **Lab scientist outside** (`scientist`):
+  > Some days the sea washes fossils up on the beach. Most days it's just seaweed.
+- **The diver on Billy's beach** (`swimmer_m`, not a Trainer). This is the only nudge about the ruins:
+  > Down there, read the walls before you swim on.
+
+  After the Altar is done:
+  > You found the bottom? Wow. I've only ever seen the Gate Hall.
+- **In the house**, an old woman (`old_woman`):
+  > When I was a girl, we saw lights under the water on calm nights. My mother said it was the old city, still awake.
+- **In the house**, a boy (`boy_1`):
+  > Do you think there's treasure down there? Billy thinks there is.
+- **In the Center** (`gentleman`):
+  > I always heal up before I dive. You never know what's in the weed down there.
+
+**Trainers**, in slots from the middle of the free list, below 600 and so in Sevii's range. Their teams are placeholders at around
+Lv 70-72, level with Lance's 70-71.
+
+| Slot (today) | New name | Class, sprite | Where | Team |
+|---|---|---|---|---|
+| 379 TRAINER_ISAIAH_2 | TRAINER_EIGHT_SWIMMER_M | Swimmer M, `swimmer_m` | West of the island | Wailord 70, Lanturn 71 |
+| 380 TRAINER_ISAIAH_3 | TRAINER_EIGHT_SWIMMER_F | Swimmer F, `swimmer_f` | East of the island | Lumineon 70, Mantine 71 |
+| 381 TRAINER_ISAIAH_4 | TRAINER_EIGHT_RUIN_MANIAC | Ruin Maniac, `hiker` | By the crag | Claydol 71, Relicanth 71, Cofagrigus 72 |
+| 382 TRAINER_ISAIAH_5 | TRAINER_EIGHT_FISHERMAN | Fisherman, `fisherman` | Billy's beach | Gyarados 70, Kingdra 70, Dhelmise 71 |
+
+Their names are placeholders: Duncan, Coral, Hollis and Ned.
+
+- **Swimmer Duncan**
+  - Before:
+    > The water's lovely! Fancy a battle while we're both wet?
+  - Defeated:
+    > Glub!
+  - After:
+    > I swim out to the dark water and back every morning. I never go down, though.
+- **Swimmer Coral**
+  - Before:
+    > I'm training for a race to Seven Island! You can be my warm-up.
+  - Defeated:
+    > I'll never make it at this rate!
+  - After:
+    > The ferry man says I'm mad. He's probably right.
+- **Ruin Maniac Hollis**
+  - Before:
+    > Ruins! Under the sea! And I can't swim! Battle me so I feel better!
+  - Defeated:
+    > I don't feel better!
+  - After:
+    > If you find anything down there, show Billy. Then tell me all about it.
+- **Fisherman Ned**
+  - Before:
+    > Something big's been nibbling my line all morning. Was it you?
+  - Defeated:
+    > Not you, then.
+  - After:
+    > Billy says there's a king's crown down there. I'd settle for a decent fish.
+
+Rematches: none, because only Leaders and the League get them.
+
+## 7. Flags, vars, trainer slots and items
+
+I counted these from `// FREE` on **origin/dev** (fetched 25 Dec), not this branch, which is behind: origin/dev has 150 FREE story
+flags, 96 hide and 127 item-ball. Both checkers were run:
+- `dev_scripts/flag_slots/check_free.py`: 166 story, 88 hide, 120 item-ball on this branch;
+- `dev_scripts/trainer_slots/check_free.py`: 241 slots, and 379-382 are FREE on origin/dev too.
+
+Recheck both on dev and the live branches when building, then claim by renaming and deleting `// FREE`.
+
+**Story flags: 14**, taken in a run from the middle of dev's free list.
+
+| Now (FREE) | Becomes |
+|---|---|
+| 0xFA FLAG_RECEIVED_WATMEL_BERRY | FLAG_SEVII_EIGHT_FERRY |
+| 0xFB FLAG_RECEIVED_DURIN_BERRY | FLAG_EIGHT_BILLY_MET |
+| 0xFC FLAG_RECEIVED_BELUE_BERRY | FLAG_EIGHT_BILLY_SET (full set reward given) |
+| 0xFE FLAG_RECEIVED_CHARCOAL | FLAG_RUINS_LAMP_RUBBLE |
+| 0x100 FLAG_RECEIVED_REPEAT_BALL | FLAG_RUINS_LAMP_STILL |
+| 0x101 FLAG_RECEIVED_OLD_ROD | FLAG_RUINS_LAMP_DARK |
+| 0x103 FLAG_RETURNED_RED_OR_BLUE_ORB | FLAG_RUINS_GUARDIANS |
+| 0x104 FLAG_RECEIVED_TM_SNATCH | FLAG_RUINS_ECHO |
+| 0x105 FLAG_RECEIVED_TM_DIG | FLAG_RUINS_OLDEST_DOOR |
+| 0x106 FLAG_RECEIVED_TM_BULLET_SEED | FLAG_RUINS_ALTAR |
+| 0x108 FLAG_RECEIVED_TM_HIDDEN_POWER | FLAG_RUINS_OUT_OF_AIR_ONCE (Billy's line on the beach) |
+| 0x109 FLAG_RECEIVED_TM_TORMENT | FLAG_RUINS_ENTERED (the aide's second line) |
+| 0x10A FLAG_RECEIVED_LAVARIDGE_EGG | FLAG_EIGHT_RESTORER_MET |
+| 0x10B FLAG_RECEIVED_REVIVED_FOSSIL_MON | FLAG_EIGHT_LAB_GIFT (Emerald's own fossil flag, fittingly) |
+
+The Deep Door needs no flag: it's open when all three lamp flags are set.
+
+**Hide flags: none.** Billy's cases and the doors are metatile swaps on map load.
+
+**Item-ball flags: 29**, from dev's run 0x458 to 0x478 (FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL to FLAG_ITEM_ROUTE_115_HEAL_POWDER,
+skipping the ones in use). They work for hidden items too: a hidden item stores its flag as an offset from `FLAG_HIDDEN_ITEMS_START`
+(0x1F4) in 13 bits, so any flag above 0x1F4 will do. The hidden-item range itself has no FREE flags left on dev.
+
+| Where | Items |
+|---|---|
+| Island (3) | Big Pearl (hidden, Billy's beach), Pearl (beach), Star Piece (hidden, by the crag) |
+| Underwater_EightIsland (2) | Pearl, Stardust |
+| Gate Hall (2) | Comet Shard (hidden), Relic Copper |
+| Rubble Hall (3) | Fist Plate, Fossilized Fish, Relic Copper |
+| Still Room (2) | Spooky Plate, Pearl |
+| Dark Gallery (3) | Toxic Plate, Relic Statue, Relic Silver |
+| The Walk (2) | Relic Vase, Star Piece |
+| Guardians' Hall (3) | Relic Band, Fossilized Dino, Big Pearl |
+| Echo Halls (3) | Relic Gold, Fossilized Drake, Relic Silver |
+| Oldest Door (2) | Big Nugget, Ability Capsule |
+| Treasury (4) | Pixie Plate, Relic Crown, Gold Bottle Cap, Rare Bone |
+
+**The four Plates are the last four placed nowhere else in Orchid**: Fist, Toxic, Spooky and Pixie. The other thirteen are already on
+Tiksi and Sevii maps.
+
+**Items: no item id is replaced.** Every item here already exists:
+- relics 157-163;
+- Galar fossils 176-179;
+- Plates;
+- Pearl, Big Pearl, Star Piece, Stardust, Comet Shard, Big Nugget, Ability Capsule, Ability Patch, Gold Bottle Cap, Rare Bone.
+
+If the owner later wants a key item (say, a Braille chart to carry), these vanilla key items have no uses and could be renamed:
+Devon Scope, Basement Key, Scanner, Go-Goggles, Meteorite, Room 1 Key, Storage Key, Magma Emblem, Old Sea Map, Letter, Soot Sack,
+Dowsing Machine, Itemfinder.
+
+**Sevii vars: 3 of the 11 free** (0x0D-0x0F and 0x18-0x1F).
+
+| Var | Holds |
+|---|---|
+| 0x0D `VAR_SEVII_AIR` | Air left (0-300) |
+| 0x0E `VAR_SEVII_ECHO` | Right turns in the Echo Halls (0-4) |
+| 0x0F `VAR_SEVII_BILLY` | Bits 0-6: which relics he has (the cases); bit 7: the set reward |
+
+**Sevii daily flags: 6** of the 23 free in the DAILY block. `FLAG_SEVII_DAILY_SILT_1` to `_6` are `SEVII_FLAGS_DAILY + 0x09` to `+ 0x0E`.
+
+**Trainers: 4 slots**, 379-382, as in section 6.
+
+**Maps: 16**, all in `gMapGroup_SeviiLeague`, which has 83 on dev, so 99 of 128 afterwards:
+- EightIsland, EightIsland_Harbor, EightIsland_PokemonCenter_1F, EightIsland_BillysHouse, EightIsland_FossilLab, EightIsland_House1;
+- Underwater_EightIsland;
+- AbyssalRuins_GateHall, _RubbleHall, _StillRoom, _DarkGallery, _Walk, _GuardiansHall, _EchoHalls, _OldestDoor, _Altar.
+
+**Also needed:**
+- two new mapsecs, `MAPSEC_EIGHT_ISLAND` and `MAPSEC_ABYSSAL_RUINS`;
+- a region map spot;
+- a heal location;
+- map previews for both;
+- the island's story weather (it isn't in `sSunnyMapsecs` or `sRainyMapsecs` in `src/sevii_gyms.c`, so it would have none until added).
+
+## 8. Build phases
+
+Each phase ends on dev, tested headless.
+
+1. **E1, the island.**
+   - Maps: the chosen layout, the harbour, Center, the house, Billy's house shell, and the Lab shell.
+   - The Lab's tiles (the chosen option, V2).
+   - The ferry stop and the sailor's lines (`build_sevii.py`).
+   - Mapsec, heal location, region map, map preview.
+   - Islanders and the four Trainers.
+   - Rerun the camera check on the real map.
+2. **E2, Billy.** Selling (the relic list, prices, lines), the cases' metatile swaps, the bookshelf and Braille chart page, the
+   housekeeper, the set reward.
+3. **E3, the Lab.** Move Silph's fossil list into `Common_EventScript_ReviveFossil` and test that Silph still works the same. Then the
+   Director, the restorer's Galar halves, the aide and the visitor.
+4. **E4, the ruins' tiles.**
+   - Repack gTileset_Underwater, or make the copy (question 5).
+   - Add the Tanoby-chamber kit and doors, recoloured onto palette 12 (V2).
+   - Check Orchid's six underwater maps still look the same.
+5. **E5, air.** The step hook, `VAR_SEVII_AIR`, the warnings, the faint-and-wake on Billy's beach, the Start menu count, and the hatch.
+6. **E6, the first half.**
+   - Gate Hall, Rubble Hall, Still Room and Dark Gallery, with their Braille, lamps, items, weed and silt.
+   - Check that Strength, Rock Smash and darkness work underwater; Rock Smash already does.
+7. **E7, the second half.** The Walk, Guardians' Hall, Echo Halls, Oldest Door, and Altar and Treasury, plus the current home.
+8. **E8, the playtest.** Tune the air (300?) so a well-planned dive reaches the Altar with a little to spare, tune the prices, and
+   check everything is reachable from a fresh post-League save.
+
+## 9. Questions for the owner
+
+1. **Which flag opens the island?**
+   - My pick: Lance beaten, `FLAG_SEVII_BADGE08_GET`.
+   - Or the Navel Cup won (`FLAG_SEVII_CUP_WON`).
+   - Or the Sevii story finished (`FLAG_SEVII_ARC_FINISHED`).
+2. **Air: 300 steps?** And should the count show in the Start menu (my pick), or stay hidden with only the two warnings?
+3. **The Braille chart.**
+   - My pick: a page in Billy's book.
+   - Or a key item to carry.
+   - Or no chart, and players read Braille themselves as in Emerald.
+4. **Layout A, B or C?** My pick is A.
+5. **The ruins' tiles.** Repack gTileset_Underwater to make room (my pick, about 400 tiles freed), or a copy of it just for the ruins?
+6. **Silt once a day, or once ever?** Daily keeps Galar fossils and relics coming.
+7. **Prices.**
+   - Are Billy's right?
+   - Should Relic Gold's Mart price (¥30,000, from Gen 6 pricing) go to 0, so the Mart buys no relics at all and Billy is the only buyer?
+8. **The set reward.** An Ability Patch? Orchid already gives them on One Island (Pokémon Center), at Tanoby Delta and in
+   `sevii.inc`, so it isn't unique. A Gold Bottle Cap, or something only Billy has, would be.
+9. **Billy's upstairs.** Leave the stairs as decoration, or give him a bedroom?
+10. **The Fossil Lab outside.** Option 1 (Sea-glass) or Option 2 (Straits jade)?
+11. **Lv 60** for revived fossils, the same as Silph's, or higher for the post-League?
