@@ -145,7 +145,7 @@ No 8 x 8 tile has more than 15 colours, so there are no clashes, and every room 
 
 **Palettes are the risk.** The palette figures come from a quick greedy count, which is pessimistic: the bare rooms already count 2 to 18 that way, though they fit the game's 13. Even so, the dressing roughly doubles or triples every room. When a room is installed, every borrowed piece gets remapped onto the room's own colour ramps (the owner's rule for supplied art), and the real packer counts again. If a room still won't fit, its least useful pieces come out. The warehouses are furthest over, because their pieces come from the most places.
 
-Every room in the plan now has a mockup. **Approved 25 December 2026:** "rest of the layouts are approved" (sheets 23b, 24b, 29, 30, 31), with two notes: the ship stays 46 squares, and the lockers are the hidden base's own ("also reuse the lockers from the base beneath changu cargo terminal"; `dev_scripts/airport_ops_tileset/kit.json`, "base lockers", and the cargo set's "lockers"), not sheet 31's new ones. The park's shutter: being picked from sheets 32 and 33. Next, as approved: prove each puzzle by program (checking that the original's solution fails on the new layout), then build.
+Every room in the plan now has a mockup. **Approved 25 December 2026:** "rest of the layouts are approved" (sheets 23b, 24b, 29, 30, 31), with two notes: the ship stays 46 squares, and the lockers are the hidden base's own ("also reuse the lockers from the base beneath changu cargo terminal"; `dev_scripts/airport_ops_tileset/kit.json`, "base lockers", and the cargo set's "lockers"), not sheet 31's new ones. The park's shutter: C2, from sheet 33. Next, as approved: prove each puzzle by program (checking that the original's solution fails on the new layout), then build.
 
 ## Built: phase A, the warehouses (25 December 2026)
 
@@ -162,7 +162,7 @@ All four units and Unit 1's office are in the game, in their own map group (`gMa
 
 **Never locked in.** Every door the player came in by can be walked back through. Unit 1's crane remembers nothing once the player leaves, so once the office has been reached (`FLAG_MARLIN_OFFICE_REACHED`) the room loads with the container clear of the stairs.
 
-**The park's shutter** is still look A (from Tosa Port's own tiles) until the owner picks from sheets 32 and 33.
+**The park's shutter** is look C2 (sheet 33), as the owner picked it on 25 December 2026 ("actually C2 is better than C3"): the new water plant's shutter, two squares wide and two high, in both Unit 2's and Unit 1's openings. Raised, it goes up one square and its yellow and black striped bottom row stays in the opening's upper row (solid), with the dark doorway below. `dev_scripts/water_plant/w7_park.py --c2` installs it from the code that drew the sheet and checks the installed map against the sheet (0 pixels differ). Look A's block is no longer used.
 
 ## Built: phase B, below decks and the tower (25 December 2026)
 

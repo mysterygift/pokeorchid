@@ -116,6 +116,8 @@ try:
     assert not solid(4, 19), "the front open"
     mat(4, 19)
     assert W.here() == PARK, ("out onto the park", G.where())
+    raised = [W.cell(x, y) & 0x3FF for x, y in ((6, 8), (7, 8), (6, 9), (7, 9))]
+    assert raised == [0x3AD, 0x3AE, 0x2DB, 0x2DB], ("Unit 1's shutter raised, from the park", [hex(r) for r in raised])
     G.shot("park")
     _, x, y = G.where()
     for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x + 1, y + 1)):         # out of the follower's way, then back in
