@@ -89,7 +89,7 @@ AbyssalRuins_EventScript_OutOfAir::
 # 47 "data/maps/AbyssalRuins_GateHall/scripts.pory"
 	closemessage
 # 48 "data/maps/AbyssalRuins_GateHall/scripts.pory"
-	setvar VAR_SEVII_AIR, 0xFFFF
+	setvar VAR_SEVII_AIR, RUINS_OUT_OF_AIR
 # 49 "data/maps/AbyssalRuins_GateHall/scripts.pory"
 	warp MAP_EIGHT_ISLAND, 45, 27
 # 50 "data/maps/AbyssalRuins_GateHall/scripts.pory"

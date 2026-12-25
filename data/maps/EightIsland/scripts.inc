@@ -9,7 +9,7 @@ EightIsland_MapScripts_MAP_SCRIPT_ON_TRANSITION:
 # 3 "data/maps/EightIsland/scripts.pory"
 	setflag FLAG_VISITED_EIGHT_ISLAND
 # 4 "data/maps/EightIsland/scripts.pory"
-	compare VAR_SEVII_AIR, 0xFFFF
+	compare VAR_SEVII_AIR, RUINS_OUT_OF_AIR
 	goto_if_ne EightIsland_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 # 4 "data/maps/EightIsland/scripts.pory"
 	goto_if_set FLAG_RUINS_OUT_OF_AIR_ONCE, EightIsland_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
@@ -22,7 +22,7 @@ EightIsland_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 
 EightIsland_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 # 9 "data/maps/EightIsland/scripts.pory"
-	map_script_2 VAR_SEVII_AIR, 0xFFFF, EightIsland_EventScript_CameTo
+	map_script_2 VAR_SEVII_AIR, RUINS_OUT_OF_AIR, EightIsland_EventScript_CameTo
 	.2byte 0
 
 

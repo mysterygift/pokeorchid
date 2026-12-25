@@ -506,7 +506,7 @@ script {P}EventScript_OutOfAir {{
     lockall
     msgbox(format("You're out of breath! Your Pokémon carries you up to the surface."))
     closemessage
-    setvar(VAR_SEVII_AIR, 0xFFFF)
+    setvar(VAR_SEVII_AIR, RUINS_OUT_OF_AIR)
     warp(MAP_EIGHT_ISLAND, 45, 27)
     waitstate
     releaseall
@@ -895,12 +895,12 @@ ISLAND_SCRIPTS_OLD = """mapscripts EightIsland_MapScripts {
 ISLAND_SCRIPTS = """mapscripts EightIsland_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_EIGHT_ISLAND)
-        if (var(VAR_SEVII_AIR) != 0xFFFF || flag(FLAG_RUINS_OUT_OF_AIR_ONCE)) {
+        if (var(VAR_SEVII_AIR) != RUINS_OUT_OF_AIR || flag(FLAG_RUINS_OUT_OF_AIR_ONCE)) {
             setflag(FLAG_TEMP_1)
         }
     }
     MAP_SCRIPT_ON_FRAME_TABLE [
-        VAR_SEVII_AIR, 0xFFFF: EightIsland_EventScript_CameTo
+        VAR_SEVII_AIR, RUINS_OUT_OF_AIR: EightIsland_EventScript_CameTo
     ]
 }
 
@@ -940,8 +940,12 @@ def island():
     d['object_events'].append(K.obj('GENTLEMAN', 46, 27, script='EightIsland_EventScript_BeachBilly', move='FACE_LEFT', flag='FLAG_TEMP_1', id='LOCALID_EIGHT_BEACH_BILLY'))
     K.wr(f, json.dumps(d, indent=2, ensure_ascii=False) + '\n')
     p = 'data/maps/EightIsland/scripts.pory'; t = K.rd(p)
-    if ISLAND_SCRIPTS not in t:
-        assert ISLAND_SCRIPTS_OLD in t; K.wr(p, t.replace(ISLAND_SCRIPTS_OLD, ISLAND_SCRIPTS))
+    if 'EightIsland_EventScript_BeachBilly' in t:                     # written before: replace it whole
+        a = t.index('mapscripts EightIsland_MapScripts {'); b = t.index('}', t.index('script EightIsland_EventScript_BeachBilly')) + 1
+        t = t[:a] + ISLAND_SCRIPTS + t[b:]
+    else:
+        assert ISLAND_SCRIPTS_OLD in t; t = t.replace(ISLAND_SCRIPTS_OLD, ISLAND_SCRIPTS)
+    K.wr(p, t)
 
 
 HEADER_TOP = """#ifndef GUARD_CONSTANTS_ABYSSAL_RUINS_H

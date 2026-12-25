@@ -45,7 +45,7 @@ script AbyssalRuins_EventScript_OutOfAir {
     lockall
     msgbox(format("You're out of breath! Your Pokémon carries you up to the surface."))
     closemessage
-    setvar(VAR_SEVII_AIR, 0xFFFF)
+    setvar(VAR_SEVII_AIR, RUINS_OUT_OF_AIR)
     warp(MAP_EIGHT_ISLAND, 45, 27)
     waitstate
     releaseall

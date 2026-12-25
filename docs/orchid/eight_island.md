@@ -1,4 +1,4 @@
-# Eight Island and the Abyssal Ruins (plan, nothing built)
+# Eight Island and the Abyssal Ruins (built: E1 to E8)
 
 The owner, 25 Dec 2026:
 
@@ -19,6 +19,93 @@ version of the cinnabar lab tiles that better fit within the orchid region (show
 
 Everything below is a draft. The dialogue is written out in full so the owner can edit it before anything is built. Line breaks get set
 at build time, to Gen 3's two lines of about 36 characters per box. Each `>` line below is one text box.
+
+## Build status (25 Dec 2026)
+
+All eight phases are built on `claude/eight-island-9f30a0`, merged with dev's Sevii sea routes:
+
+- E1 to E3: the island, Billy, the Lab (cc5ec7a3e1);
+- E4 to E7: the ruins and the sea floor (f003035493);
+- the dev merge (17dd2d8c5a);
+- E8: the playtest and its two fixes (the commit after the merge).
+
+The owner hasn't played any of it.
+
+Where the build differs from the plan below:
+
+- **Rooms.** FireRed's interiors aren't compiled into Orchid, so the rooms are Emerald's:
+  - Billy's house is Slateport's Oceanic Museum hall, with no stairs;
+  - the Lab is the Weather Institute's lab floor.
+- **Map preview.** Not drawn yet, for the island or the ruins.
+- **Palettes.** The sea routes took gTileset_Underwater's palette 12. So:
+  - the Tanoby kit is on **palette 7**, squeezed to 15 colours;
+  - the sea-floor pieces are snapped onto **palette 6**'s own colours.
+
+  Still no new palette. The eight other underwater maps (Corral Gym, Routes A, B, C, C2, D and D2, Soval Trench) draw the same, pixel
+  for pixel.
+- **Kelp.** The chambers' weed is the owner's kelp over the kit's floor (`MB_SEAWEED_NO_SURFACING`). Emerald's weed tiles are opaque
+  and showed the sea floor's colour on the stone.
+- **The sea floor.** It is cut from Route C's floor as it was before the sea routes rebuilt it (read from git at cc5ec7a3e1), and laid
+  under the bay's deep water at (12, 13). Six of its cells were opened out of rock so the dive spot lands on floor.
+- **The Guardians.** They are the Trick House statue (`OBJ_EVENT_GFX_TRICK_HOUSE_STATUE`), pushed with Strength.
+- **Fishing.** The tables have fewer slots than the plan listed:
+  - Shellder and Horsea dropped off the Good Rod;
+  - Staryu dropped off the Super Rod.
+- **The Spooky Plate** lies at (9, 7), just above the ring.
+- **The Oldest Door** opens for any of 25 fossil species: the eleven, their evolutions, and the four Galar ones.
+
+Rerun order: `install_e1.py` rewrites the island's `map.json`, so rerun `install_ruins.py` after it. Both are idempotent.
+
+### E8: the playtest (headless)
+
+Scripts: `dev_scripts/eight_island/playtest/` (`e8.py`, `e8b.py`, `rm.py`; how to run them is at the top of `e8.py`). Everything
+below passes:
+
+- **Diving down.** Diving in the bay comes up at the hatch (32, 22). The hatch leads to the Gate Hall with 300 breaths.
+- **Air.**
+  - A step costs one breath; turning on the spot costs none.
+  - Running out takes you to the beach (45, 27), where Billy's line plays once.
+- **The Walk.** Off the path, the current sweeps you back to the start.
+- **The Still Room.** A minute on the ring lights the lamp.
+- **Light.**
+  - The Dark Gallery is dark without help.
+  - A Chinchou in the party gives Flash's light (flash level 1).
+- **The Echo Halls.** West first counts; a wrong way resets.
+- **The Guardians' Hall.** Both statues pushed onto the stones open the door.
+- **The Oldest Door.**
+  - It stays shut without a fossil Pokémon.
+  - A Kabuto opens it, and it leads on to the Altar.
+- **The Rubble Hall.** Smashing the third stone from the door lights the lamp.
+- **The Altar.** Once the Pearl is given:
+  - the door leads to the Treasury;
+  - the current there carries you back to the Gate Hall (9, 12).
+- **The region map.** The cursor lands right:
+  - Eight Island at (21, 5), the Ruins at (20, 5), Six Island at (17, 5);
+  - along the new routes, C runs into C2 and D2 into D with no gaps.
+
+Two bugs found and fixed:
+
+- **The beach wake-up never ran.** Map-script tables read a value of 0x4000 or more as a var id. So the "out of air" marker 0xFFFF
+  never matched. It is now `RUINS_OUT_OF_AIR` (1000).
+- **The Guardians reset.** The hall is wider than the screen. While you walked to the second statue, the first one was unloaded,
+  and it came back at its starting square. Each push now moves the statue's template too.
+
+**Air budget.** Counted from the shortest walks, with the three lamps already lit, the main line takes about 150 to 160 of the
+300 breaths:
+
+| Stage | Breaths |
+|---|---|
+| Gate Hall | 13 |
+| The Walk | 21 |
+| Guardians' Hall | about 50 |
+| Echo Halls | 35 to 46 |
+| Oldest Door | 9 |
+| Altar | 15 |
+| Treasury | 4 |
+
+The three lamps on the side rooms cost about 140 more, so a first visit takes two dives. The lamps stay lit between dives.
+
+Not checked: prices, the scatter's odds over many days, and a run from a fresh save with the Navel Cup won.
 
 ## Mockups
 
@@ -857,7 +944,7 @@ Each phase ends on dev, tested headless.
 4. **E4, the ruins' tiles.**
    - Repack gTileset_Underwater (the owner, question 5), and add the sea-floor pieces in the rock's own colours (option 2,
      question 14). No new palettes.
-   - Add the Tanoby-chamber kit and doors, recoloured onto palette 12 (V2).
+   - Add the Tanoby-chamber kit and doors, recoloured onto palette 12 (V2). Built on palette 7: the sea routes took 12.
    - Check Orchid's six underwater maps still look the same.
 5. **E5, air.** The step hook, `VAR_SEVII_AIR`, the two warnings, the faint-and-wake on Billy's beach, and the hatch.
 6. **E6, the first half.**

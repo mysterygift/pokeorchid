@@ -227,6 +227,8 @@ void AbyssalRuins_BoulderPushed(struct ObjectEvent *boulder)
 {
     if (!AbyssalRuins_IsGuardian(boulder))
         return;
+    // the hall is wider than the screen: a statue left behind is unloaded, and comes back from its template
+    SetObjEventTemplateCoords(boulder->localId, boulder->currentCoords.x - MAP_OFFSET, boulder->currentCoords.y - MAP_OFFSET);
     if (GuardianHome(LOCALID_RUINS_GUARDIAN_1) && GuardianHome(LOCALID_RUINS_GUARDIAN_2))
     {
         LockPlayerFieldControls();

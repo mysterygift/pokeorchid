@@ -177,6 +177,7 @@
 #define EIGHT_LIST_TOPS             2
 #define EIGHT_LIST_BOTTOMS          3
 #define RUINS_AIR                   300 // steps of air on each dive
+#define RUINS_OUT_OF_AIR            1000 // VAR_SEVII_AIR after running out, till you come to on the beach (under 0x4000: map script tables read values as var ids)
 
 #define SEVII_ONE_GYM_OPEN          1 // the book's signed, and Celio has gone to his Gym
 #define SEVII_ONE_SPA_ASKED         2 // Ember Spa is too hot: ask Celio for a relay
