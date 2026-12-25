@@ -222,8 +222,7 @@ for _ in range(3):
 g.wait(30)
 g.shot("05a_reserve_gap")
 p = g.pos()
-for d in ["LEFT"] * 10:
-    g.step(d)
+edge = ES.walk_to(g, "EastTosaReserve", (24, 77))
 g.wait(30)
 g.shot("05b_reserve_edge")
 w, h, ptr = struct.unpack("<iiI", e.read(e.sym("gBackupMapLayout"), 12))
@@ -231,14 +230,14 @@ live = struct.unpack("<%dH" % (w * h), e.read(ptr, w * h * 2))
 # Bura's (bx, by) is the Reserve's (bx + 16, 80 + by); the buffer has 7 cells of margin
 cells = {(bx, by): live[(80 + by + 7) * w + bx + 16 + 7] & 0x3FF for bx in range(2, 15) for by in range(1, 7)}
 trees = all(v == (0x1E4 if by & 1 else 0x1D4) + (bx & 1) for (bx, by), v in cells.items())
-log(ok and p[3] != ES.NUM["BuraCity"] and trees,
+log(ok and edge and p[3] != ES.NUM["BuraCity"] and trees,
     "from East Tosa Reserve the library's cells are the treeline: %s (shots 05a, 05b, at %s)" % (trees, g.pos()[:2]))
 # 7  into Bura through the north entrance; every map on either side draws its neighbours as the files say
 n, off, stood, names = buffer_vs_files("EastTosaReserve")
 log(not off and stood == 13 * 6, "East Tosa Reserve: %d cells against the files (%s), %d off, %d stand-ins %s" % (
     n, ", ".join(names), len(off), stood, off[:4]))
-for d in ["RIGHT"] * 10 + ["DOWN"] * 3:
-    g.step(d)
+ES.walk_to(g, "EastTosaReserve", (34, 79))
+g.step("DOWN")
 g.wait(60)
 g.shot("06_into_bura")
 p = g.pos()

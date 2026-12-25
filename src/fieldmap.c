@@ -2,6 +2,7 @@
 #include "battle_pyramid.h"
 #include "bg.h"
 #include "fieldmap.h"
+#include "field_camera.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
 #include "desalination_plant.h"
@@ -46,6 +47,7 @@ static void FillNorthConnection(struct MapHeader const *mapHeader, struct MapHea
 static void FillWestConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillEastConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader);
+static bool32 ApplyConnectionStandIns(void);
 static void LoadSavedMapView(void);
 static bool8 SkipCopyingMetatileFromSavedMap(u16 *mapBlock, u16 mapWidth, u8 yMode);
 static const struct MapConnection *GetIncomingConnection(enum Connection direction, s32 x, s32 y);
@@ -147,6 +149,7 @@ void InitMapFromSavedGame(void)
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
     LoadSavedMapView();
+    ApplyConnectionStandIns();
     RunOnLoadMapScript();
     UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);
 }
@@ -229,6 +232,7 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
             break;
         }
     }
+    ApplyConnectionStandIns();
 }
 
 // Orchid: a map draws its neighbours' cells with its own tileset, so a neighbour's secondary blocks near the seam come
@@ -238,7 +242,7 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
 struct ConnectionStandIn
 {
     u16 layoutId;
-    u8 x0, y0, x1, y1;          // the neighbour's cells, inclusive
+    u8 x0, y0, x1, y1;          // the listed map's own cells, inclusive
 };
 
 static const struct ConnectionStandIn sConnectionStandIns[] =
@@ -249,28 +253,85 @@ static const struct ConnectionStandIn sConnectionStandIns[] =
 #define METATILE_FOREST_CROWN_LEFT  0x1D4
 #define METATILE_FOREST_TRUNK_LEFT  0x1E4
 
-static void StandInConnection(s32 x, s32 y, const struct MapHeader *connectedMapHeader, s32 x2, s32 y2, s32 width, s32 height)
+static bool32 SetBackupCell(s32 x, s32 y, u16 value)
 {
-    u32 i;
-    s32 sx, sy;
+    u16 *cell;
 
-    if (connectedMapHeader->mapLayout->secondaryTileset == gMapHeader.mapLayout->secondaryTileset)
-        return;
+    if (x < 0 || y < 0 || x >= gBackupMapLayout.width || y >= gBackupMapLayout.height)
+        return FALSE;
+    cell = &gBackupMapLayout.map[gBackupMapLayout.width * y + x];
+    if (*cell == value)
+        return FALSE;
+    *cell = value;
+    return TRUE;
+}
+
+// Puts the stand-ins in the current map's buffer where its neighbours are drawn, and the real cells back where the
+// current map is itself listed (crossing a connection copies the old screen into the new buffer: see CameraMove).
+// TRUE if any cell changed.
+static bool32 ApplyConnectionStandIns(void)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    bool32 changed = FALSE;
+    u32 i, k;
+    s32 cx, cy, x, y;
+
     for (i = 0; i < ARRAY_COUNT(sConnectionStandIns); i++)
     {
         const struct ConnectionStandIn *s = &sConnectionStandIns[i];
-        if (s->layoutId != connectedMapHeader->mapLayoutId)
-            continue;
-        for (sy = max(y2, s->y0); sy <= min(y2 + height - 1, s->y1); sy++)
+        if (s->layoutId == gMapHeader.mapLayoutId)
         {
-            for (sx = max(x2, s->x0); sx <= min(x2 + width - 1, s->x1); sx++)
+            for (cy = s->y0; cy <= s->y1; cy++)
+                for (cx = s->x0; cx <= s->x1; cx++)
+                    changed |= SetBackupCell(cx + MAP_OFFSET, cy + MAP_OFFSET, layout->map[cx + layout->width * cy]);
+        }
+        if (!gMapHeader.connections)
+            continue;
+        for (k = 0; k < gMapHeader.connections->count; k++)
+        {
+            const struct MapConnection *c = &gMapHeader.connections->connections[k];
+            const struct MapHeader *cMap = GetMapHeaderFromConnection(c);
+            const struct MapLayout *cLayout;
+            if (!cMap || cMap->mapLayoutId != s->layoutId || cMap->mapLayout->secondaryTileset == layout->secondaryTileset)
+                continue;
+            cLayout = cMap->mapLayout;
+            for (cy = s->y0; cy <= s->y1; cy++)
             {
-                u16 *cell = &gBackupMapLayout.map[gBackupMapLayout.width * (y + sy - y2) + x + sx - x2];
-                u16 id = ((sy & 1) ? METATILE_FOREST_TRUNK_LEFT : METATILE_FOREST_CROWN_LEFT) + (sx & 1);
-                *cell = (*cell & ~MAPGRID_METATILE_ID_MASK) | id | MAPGRID_COLLISION_MASK;
+                for (cx = s->x0; cx <= s->x1; cx++)
+                {
+                    u16 id = ((cy & 1) ? METATILE_FOREST_TRUNK_LEFT : METATILE_FOREST_CROWN_LEFT) + (cx & 1);
+                    u16 v = (cLayout->map[cx + cLayout->width * cy] & ~MAPGRID_METATILE_ID_MASK) | id | MAPGRID_COLLISION_MASK;
+                    switch (c->direction)
+                    {
+                    case CONNECTION_SOUTH:
+                        if (cy >= MAP_OFFSET)
+                            continue;
+                        x = cx + MAP_OFFSET + c->offset, y = cy + layout->height + MAP_OFFSET;
+                        break;
+                    case CONNECTION_NORTH:
+                        if (cy < cLayout->height - MAP_OFFSET)
+                            continue;
+                        x = cx + MAP_OFFSET + c->offset, y = cy - (cLayout->height - MAP_OFFSET);
+                        break;
+                    case CONNECTION_WEST:
+                        if (cx < cLayout->width - MAP_OFFSET)
+                            continue;
+                        x = cx - (cLayout->width - MAP_OFFSET), y = cy + MAP_OFFSET + c->offset;
+                        break;
+                    case CONNECTION_EAST:
+                        if (cx > MAP_OFFSET)
+                            continue;
+                        x = cx + layout->width + MAP_OFFSET, y = cy + MAP_OFFSET + c->offset;
+                        break;
+                    default:
+                        continue;
+                    }
+                    changed |= SetBackupCell(x, y, v);
+                }
             }
         }
     }
+    return changed;
 }
 
 static void FillConnection(s32 x, s32 y, const struct MapHeader *connectedMapHeader, s32 x2, s32 y2, s32 width, s32 height)
@@ -290,7 +351,6 @@ static void FillConnection(s32 x, s32 y, const struct MapHeader *connectedMapHea
         dest += gBackupMapLayout.width;
         src += mapWidth;
     }
-    StandInConnection(x, y, connectedMapHeader, x2, y2, width, height);
 }
 
 static void FillSouthConnection(const struct MapHeader *mapHeader, const struct MapHeader *connectedMapHeader, s32 offset)
@@ -819,6 +879,8 @@ bool8 CameraMove(s32 x, s32 y)
         gSaveBlock1Ptr->pos.x += x;
         gSaveBlock1Ptr->pos.y += y;
         MoveMapViewToBackup(direction);
+        if (ApplyConnectionStandIns())     // the old screen came across with the old map's cells: draw it again
+            DrawWholeMapView();
     }
 
     return gCamera.active;
