@@ -120,7 +120,8 @@ slots: everything uses vanilla flags that mean the same thing (`FLAG_RECEIVED_HM
   which has the nearest (to ask the owner).
 - **Mt. Drake 3F:** the seven boulders roll without Strength (the map turns it on as you arrive), and the ledge gap
   at (19,22) that skipped them is closed. `dev_scripts/tiksi/upper.py`'s proof still passes.
-- **Uncle Raj still gives Dive** until the diver's house is built; his line now points at Marina's licence.
+- **Uncle Raj no longer gives Dive** (G2c): he sends you to the diver in the grey house by the beach, west of town, and
+  keeps his lines, including the one about Marina's licence.
 
 **Art (mockups in `dev_scripts/g2_moves/mockups/`).**
 
@@ -137,8 +138,13 @@ slots: everything uses vanilla flags that mean the same thing (`FLAG_RECEIVED_HM
   `stamp_anim_V2_stamper.png`). Proof: `dev_scripts/g2_moves/play.py stamp stampskip permit`, frames in
   `dev_scripts/g2_moves/mockups/stamp_ingame_strip.png` and `stamp_ingame.gif`. City Hall's desk isn't built yet. Savegames
   from before G2b already hold the Badges, so their stamps show as earned without the animation.
-- **The diver's house** (`diver_house.png`): Corral City's own red-roofed cottage (A, west end of the Pokétopia Coast
-  Road) or its grey-roofed house (B, east end by the beach), with a vanilla interior. Raj stops giving Dive once it's in.
+- **The diver's house: built** (G2c; the owner picked B, 25 December). It is Corral City's grey-roofed house at the east
+  end of the Pokétopia Coast Road, by the beach: house (29..34, 35..38), door (31, 38). The coast road's tileset was made
+  from Corral City's, so the blocks are copied across unchanged and no tiles are new. Inside is
+  `PoketopiaCoastRoad_DiverHouse`, on Corral City's own vanilla house layout (`LAYOUT_PACIFIDLOG_TOWN_HOUSE2`). The diver
+  asks "Do you love the sea?" and gives HM08 Dive whatever you answer, using the vanilla `FLAG_RECEIVED_HM_DIVE`. The
+  installer is `dev_scripts/g2_moves/install_diver_house.py` (run once). Proof: `play.py diver` covers Raj, the walk from
+  Corral City to the door, and both answers.
 
 **How climbing works now (the owner asked).** Rock Climb's code is in the engine but switched off, and an HM would need
 another item number. So in Tiksi, at Ferrum Shrine, the Guardian Bram lends you a climbing Pokémon for good, as Hisui's
