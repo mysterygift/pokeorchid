@@ -1,7 +1,19 @@
-mapscripts MtEmber_Exterior_MapScripts {}
+mapscripts MtEmber_Exterior_MapScripts {
+    // Ember Vents: a crack at the end of the east path, open once the Sevii arc is over
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_SEVII_ARC_FINISHED)) {
+            setmetatile(48, 18, 0x256, TRUE)
+            setmetatile(48, 19, 0x25E, FALSE)
+        }
+    }
+}
 
 script MtEmber_Exterior_EventScript_ExplosionTutor {
-    msgbox(format("The ground here rumbles sometimes. Mt. Ember isn't fully asleep."), MSGBOX_NPC)
+    if (flag(FLAG_SEVII_ARC_FINISHED)) {
+        msgbox(format("Since all that strange weather, a crack's opened up at the end of the east path. Steam's been pouring out of it day and night."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The ground here rumbles sometimes. Mt. Ember isn't fully asleep."), MSGBOX_NPC)
+    }
 }
 
 script MtEmber_Exterior_EventScript_Grunt1 {

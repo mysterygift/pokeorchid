@@ -81,7 +81,7 @@ def gfx(n, note, folder='people', w=16, h=32, still=False, pal=True, frames=None
 def trainer(name, note, body, last=False):
     """TRAINER_<NAME> in the lowest slot marked FREE (Sevii), or the highest with last (once those are gone, a plain FREE below 600), and its entry in trainers.party. body: everything after the === line"""
     f, q = 'include/constants/opponents.h', 'src/data/trainers.party'; t, p = rd(f), rd(q); body = body.strip('\n') + '\n\n'
-    was = re.search(r'#define TRAINER_%s\s.*' % name, t); assert not was or '// Sevii' in was[0], was and was[0]
+    was = re.search(r'#define TRAINER_%s\s.*' % name, t); assert not was or f'// {note}' in was[0], ('TRAINER_%s is already somebody else' % name, was and was[0])
     if not was:
         m = list(re.finditer(r'#define (TRAINER_\w+)(\s+)(\d+)\s+// FREE \(Sevii\)', t)) or [x for x in re.finditer(r'#define (TRAINER_\w+)(\s+)(\d+)\s+// FREE *$', t, re.M) if int(x[3]) < 600]   # then any plain FREE below 600 (600 and up are the water plant's)
         m = m and m[-1 if last else 0]; assert m, 'no FREE slot left below 600'

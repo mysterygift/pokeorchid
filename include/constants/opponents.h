@@ -63,17 +63,17 @@
 #define TRAINER_ROSE_1                       37
 #define TRAINER_SEVII_AMARA                  38
 #define TRAINER_SEVII_NIKKI                  39
-#define TRAINER_ROSE_2                       40 // FREE
-#define TRAINER_ROSE_3                       41 // FREE
-#define TRAINER_ROSE_4                       42 // FREE
-#define TRAINER_ROSE_5                       43 // FREE
+#define TRAINER_LEADER_CELIO_2              40  // Sevii: Celio's rematch and the Navel Cup (was TRAINER_ROSE_2)
+#define TRAINER_LEADER_LOSTELLE_2           41  // Sevii: Lostelle's rematch and the Navel Cup (was TRAINER_ROSE_3)
+#define TRAINER_LEADER_JANINE_2             42  // Sevii: Janine's rematch and the Navel Cup (was TRAINER_ROSE_4)
+#define TRAINER_LEADER_LORELEI_2            43  // Sevii: Lorelei's rematch and the Navel Cup (was TRAINER_ROSE_5)
 #define TRAINER_DUSTY_1                      44
 #define TRAINER_SEVII_AMIRA                  45
 #define TRAINER_SEVII_TISHA                  46
-#define TRAINER_DUSTY_2                      47 // FREE
-#define TRAINER_DUSTY_3                      48 // FREE
-#define TRAINER_DUSTY_4                      49 // FREE
-#define TRAINER_DUSTY_5                      50 // FREE
+#define TRAINER_LEADER_MORTY_2              47  // Sevii: Morty's rematch and the Navel Cup (was TRAINER_DUSTY_2)
+#define TRAINER_LEADER_LUCY_2               48  // Sevii: Lucy's rematch and the Navel Cup (was TRAINER_DUSTY_3)
+#define TRAINER_LEADER_CRAG_2               49  // Sevii: Crag's rematch and the Navel Cup (was TRAINER_DUSTY_4)
+#define TRAINER_LEADER_LANCE_2              50  // Sevii: Lance's rematch and the Navel Cup (was TRAINER_DUSTY_5)
 #define TRAINER_GABBY_AND_TY_1               51
 #define TRAINER_GABBY_AND_TY_2               52
 #define TRAINER_GABBY_AND_TY_3               53
@@ -583,12 +583,12 @@
 #define TRAINER_JACKSON_4                   557 // FREE
 #define TRAINER_JACKSON_5                   558 // FREE
 #define TRAINER_CATHERINE_1                 559
-#define TRAINER_JENNA                       560  // FREE (Sevii)
-#define TRAINER_SOPHIA                      561  // FREE (Sevii)
+#define TRAINER_BERTRAM                     560  // Sevii: Ember Vents (was TRAINER_JENNA)
+#define TRAINER_SORA                        561  // Sevii: Ember Vents (was TRAINER_SOPHIA)
 #define TRAINER_CATHERINE_2                 562 // FREE
 #define TRAINER_CATHERINE_3                 563 // FREE
 #define TRAINER_CATHERINE_4                 564 // FREE
-#define TRAINER_CATHERINE_5                 565 // FREE
+#define TRAINER_DUNSTAN                     565  // Sevii: Ember Vents (was TRAINER_CATHERINE_5)
 #define TRAINER_JORY                        566  // Route 407 (was TRAINER_JULIO)
 #define TRAINER_MORWENNA                    567  // Sevii: the sea between Six and Seven Island, in the lagoon (was TRAINER_GRUNT_SEAFLOOR_CAVERN_5)
 #define TRAINER_BRAN                        568  // Sevii: the sea between Four and Five Island, in the lagoon (was TRAINER_GRUNT_UNUSED)

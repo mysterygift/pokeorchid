@@ -713,5 +713,13 @@ const u16 gMetatileAttributes_KantuCaveIce[] = INCBIN_U16("data/tilesets/seconda
 const u16 gMetatiles_KantuCaveOpened[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_opened/metatiles.bin");
 const u16 gMetatileAttributes_KantuCaveOpened[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_opened/metatile_attributes.bin");
 
+// Sevii: the whirlpools round the Bronze Shrine, and the shrine (dev_scripts/sevii/whirlpool.py)
+const u16 gMetatiles_SeviiWhirl[] = INCBIN_U16("data/tilesets/secondary/sevii_whirl/metatiles.bin");
+const u16 gMetatileAttributes_SeviiWhirl[] = INCBIN_U16("data/tilesets/secondary/sevii_whirl/metatile_attributes.bin");
+
+// Sevii: Lavaridge's, for Ember Vents, the Tin Shrine and Magma Pass, with a tin shrine (dev_scripts/sevii/phase11.py)
+const u16 gMetatiles_SeviiEmber[] = INCBIN_U16("data/tilesets/secondary/sevii_ember/metatiles.bin");
+const u16 gMetatileAttributes_SeviiEmber[] = INCBIN_U16("data/tilesets/secondary/sevii_ember/metatile_attributes.bin");
+
 const u16 gMetatiles_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatiles.bin");
 const u16 gMetatileAttributes_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatile_attributes.bin");

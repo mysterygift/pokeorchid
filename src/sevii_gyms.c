@@ -1483,3 +1483,60 @@ void SeviiStory_StartWeather(void)
 {
     SetSavedWeather(SeviiStory_Weather(GetSavedWeather()));
 }
+
+// Orchid: Mt. Ember's steam is drawn with the fog weather, but it isn't fog in battle (S11, docs/orchid/sevii.md)
+bool32 SeviiSteam_IsHere(void)
+{
+    switch (gMapHeader.regionMapSectionId)
+    {
+    case MAPSEC_MT_EMBER:
+    case MAPSEC_TIN_SHRINE:
+    case MAPSEC_MAGMA_PASS:
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// ------------------------------------------------------------------ S12: the Navel Cup
+// Four of the first seven Leaders, in VAR_SEVII_CUP three bits each, never the same four as last time. Lance is always fifth
+static const u16 sSeviiCupGfx[7] = {
+    OBJ_EVENT_GFX_CELIO, OBJ_EVENT_GFX_LOSTELLE, OBJ_EVENT_GFX_JANINE, OBJ_EVENT_GFX_LORELEI,
+    OBJ_EVENT_GFX_MORTY, OBJ_EVENT_GFX_LUCY, OBJ_EVENT_GFX_CRAG,
+};
+
+static u32 SeviiCup_Set(u32 order)
+{
+    u32 i, set = 0;
+    for (i = 0; i < 4; i++)
+        set |= 1 << ((order >> (3 * i)) & 7);
+    return set;
+}
+
+void SeviiCup_Draw(void)
+{
+    u32 last = SeviiCup_Set(VarGet(VAR_SEVII_CUP)), order, tries;
+    for (tries = 0; tries < 50; tries++)
+    {
+        u32 used = 0, i, k;
+        order = 0;
+        for (i = 0; i < 4; i++)
+        {
+            do { k = Random() % 7; } while (used & (1 << k));
+            used |= 1 << k;
+            order |= k << (3 * i);
+        }
+        if (used != last)
+            break;
+    }
+    VarSet(VAR_SEVII_CUP, order);
+}
+
+// VAR_0x8004: which of the four. Gives the Leader in VAR_RESULT (0 Celio .. 6 Crag) and their sprite in VAR_OBJ_GFX_ID_0
+void SeviiCup_Get(void)
+{
+    u32 k = (VarGet(VAR_SEVII_CUP) >> (3 * (gSpecialVar_0x8004 & 3))) & 7;
+    if (k > 6)
+        k = 0;
+    gSpecialVar_Result = k;
+    VarSet(VAR_OBJ_GFX_ID_0, sSeviiCupGfx[k]);
+}

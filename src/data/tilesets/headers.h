@@ -2851,6 +2851,30 @@ const struct Tileset gTileset_KantuCaveOpened =
     .callback = NULL,
 };
 
+// Sevii: the whirlpools round the Bronze Shrine, and the shrine (dev_scripts/sevii/whirlpool.py)
+const struct Tileset gTileset_SeviiWhirl =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiWhirl,
+    .palettes = gTilesetPalettes_SeviiWhirl,
+    .metatiles = gMetatiles_SeviiWhirl,
+    .metatileAttributes = gMetatileAttributes_SeviiWhirl,
+    .callback = InitTilesetAnim_SeviiWhirl,
+};
+
+// Sevii: Lavaridge's, for Ember Vents, the Tin Shrine and Magma Pass, with a tin shrine (dev_scripts/sevii/phase11.py)
+const struct Tileset gTileset_SeviiEmber =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiEmber,
+    .palettes = gTilesetPalettes_SeviiEmber,
+    .metatiles = gMetatiles_SeviiEmber,
+    .metatileAttributes = gMetatileAttributes_SeviiEmber,
+    .callback = InitTilesetAnim_Lavaridge,
+};
+
 // The visitor centre's room at Kantu Falls (dev_scripts/water_plant/install_centre.py): sheet 14, with the right half of the back wall bare for Professor Palm's findings
 const struct Tileset gTileset_KantuFallsVisitorCentre =
 {

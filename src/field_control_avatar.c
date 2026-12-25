@@ -690,6 +690,8 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *position, u8 metat
         else
             return EventScript_CannotUseWaterfall;
     }
+    if (MetatileBehavior_IsWhirlpool(metatileBehavior) == TRUE) // Orchid: HM05
+        return TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) ? EventScript_UseWhirlpool : EventScript_CannotUseWhirlpool;
     return NULL;
 }
 

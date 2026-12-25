@@ -288,9 +288,9 @@ Each island has a short quest, and each gives the main story one thing.
 | A, `SeviiSeaRouteA` | One and Two | 40 by 17 | Holiday water, with a sandbar to land on. Two places to dive |
 | B, `SeviiSeaRouteB` | Two and Three | 36 by 22 | Cliffs, and a short cut under the rocks. Two places to dive |
 | C, `SeviiSeaRouteC` | Four and Five | 40 by 24 | Quiet, with a long curved sandbar. Three places to dive |
-| D, `SeviiSeaRouteD` | Six and Seven | 40 by 54 | Dark water, with **Soval Trench** underneath: a long chasm with a cave at its north end, and a small one to the east. **Whirl Sea** (40 by 46) will join its north side in S11, through the reefs along the top |
+| D, `SeviiSeaRouteD` | Six and Seven | 40 by 54 | Dark water, with **Soval Trench** underneath: a long chasm with a cave at its north end, and a small one to the east. **Whirl Sea** (40 by 46) joins its north side, through a gap in the reefs along the top at x 18 to 23 (S11) |
 
-**Diving (owner)** uses Dive as it already works. The player has it from Uncle Raj in Corral City. Each route has a sea floor, `Underwater_SeviiSeaRouteA` to `D`, the same size as the map above it. Down there: nine items, wild Pokémon in the weed, and the trench's cave. **A boulder stands in front of the cave,** and the water round it is warm and moves slowly in and out. `FLAG_SEVII_TRENCH_OPEN` takes it away in S11, and the cave mouth behind it at (4, 4) needs its warp then.
+**Diving (owner)** uses Dive as it already works. The player has it from Uncle Raj in Corral City. Each route has a sea floor, `Underwater_SeviiSeaRouteA` to `D`, the same size as the map above it. Down there: nine items, wild Pokémon in the weed, and the trench's cave. **A boulder stands in front of the cave,** and the water round it is warm and moves slowly in and out. `FLAG_SEVII_TRENCH_OPEN` takes it away once Lugia and Ho-Oh are both caught, and the cave mouth behind it at (4, 4) leads into Soval Trench's cave (S11).
 
 **People (built):** five new Trainers with Dylan, Rory and Lana (Lv. 58 to 65), and a quiet angler on route C's sandbar who hands over five Dive Balls.
 
@@ -312,7 +312,7 @@ Each island has a short quest, and each gives the main story one thing.
 | | Where | How to get there | Who's there |
 |---|---|---|---|
 | **Tin Shrine** | A crater near the top of Mt. Ember, open to the sky | On foot. The grassy path on Mt. Ember's east side was always a dead end. A cave opens there, into **Ember Vents**, a steamy climb with Trainers and wild Pokémon | **Ho-Oh**, Lv. 75 |
-| **Bronze Shrine** | A green hollow inside an island in **Whirl Sea**, a new sea map joined to the north of route D | By sea. One ring of whirlpools goes all the way round the island. The gap by the beach has a whirlpool in it too, until the arc is finished | **Lugia**, Lv. 75 |
+| **Bronze Shrine** | A green hollow inside an island in **Whirl Sea**, a new sea map joined to the north of route D through a gap in its reefs | By sea. A ring of reefs goes all the way round the island, with four channels through it, north, south, east and west, and a whirlpool turning in each. HM05 Whirlpool calms one until the player leaves the map. **Marina** gives it at Resort Gorgeous once the arc is finished | **Lugia**, Lv. 75 |
 
 Each shrine has a sage, who says, in the owner's words:
 
@@ -327,9 +327,9 @@ Then the player can battle it and catch it.
 
 **So each bird is above one of the two sleepers (suggestion).** Ho-Oh's crater is above Groudon's cave, and Lugia's island is just past the head of Kyogre's trench.
 
-**Steam (owner).** Ember Vents and Magma Pass use Fiery Path's rock and its drifting steam, under the game's own fog (`WEATHER_FOG_HORIZONTAL`). Magma Pass has a lake of Mt. Chimney's lava. The caves Mt. Ember already has get the same fog and keep their layouts. None of it needs new tiles. In this build overworld fog starts Fog in battle (`B_OVERWORLD_FOG` is `GEN_4`), which makes moves miss. Steam shouldn't do that, so these maps need an exception in `src/battle_main.c`.
+**Steam (owner).** Ember Vents and Magma Pass use Fiery Path's rock and its drifting steam, under the game's own fog (`WEATHER_FOG_HORIZONTAL`). Magma Pass has a lake of Mt. Chimney's lava. The caves Mt. Ember already has get the same fog and keep their layouts. None of it needs new tiles. In this build overworld fog starts Fog in battle (`B_OVERWORLD_FOG` is `GEN_4`), which makes moves miss. Steam doesn't: `SeviiSteam_IsHere()` (`src/sevii_gyms.c`) is checked in `src/battle_util.c`, for Mt. Ember, the Tin Shrine and Magma Pass.
 
-**The whirlpool is new art,** five squares across. It looks the same turned half way round, so it takes 50 tiles, too many for the Sevii set. Whirl Sea gets a small tileset of its own. The sea's edges use only General's squares, so it meets route D without a seam.
+**The whirlpool is new art,** after Heart Gold and Soul Silver's (the owner's picture): two arms of white foam lying on the sea, three squares across and two down, in General's sea colours over General's own moving water. Eight frames, 24 tiles that turn (`dev_scripts/sevii/whirlpool.py`). It and the bronze shrine are `gTileset_SeviiWhirl`. The sea's edges use only General's squares, so it meets route D without a seam. Ember Vents, the Tin Shrine and Magma Pass use `gTileset_SeviiEmber`, a copy of Lavaridge's whose palette 9 is tin, for the shrine.
 
 **None of the four can be lost.** The caves wait for the birds to be *caught*, so one that faints or gets away has to come back. Each has a "caught" flag, and unless it's set the Pokémon is there again the next time the map loads.
 
@@ -356,8 +356,8 @@ The eight Gyms count up by island. The first seven can be done in any order, as 
 
 **After the eighth Badge** there's no Elite Four. The finale is the arc's ending. Then:
 
-- **The Navel Cup,** on Nine Island. Four Leaders in a row with no healing, and Lance last. It can be repeated, with a different four each time.
-- **Rematches** with each Leader, once a day.
+- **The Navel Cup,** on Nine Island, run by Lance in his Gym. Four of the other seven Leaders in a row with no healing, and Lance last. Each Leader takes Lance's place on the carpet in turn. The four are drawn at random, never the same four as the time before (`SeviiCup_Draw` in `src/sevii_gyms.c`). It can be won once a day. The first win gives a Gold Bottle Cap, and every win after that a Bottle Cap.
+- **Rematches** with each Leader, once a day, once the arc is over: talk to them in their Gym. Their teams are a Pokémon bigger and Lv. 75 to 78, and Lance's Lv. 76 to 80 (`TRAINER_LEADER_<NAME>_2`, which the Cup uses too). Built by `dev_scripts/sevii/phase12.py`.
 
 ## The Badges
 
@@ -411,8 +411,8 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S8** | Nine Island (built) | M | The village, its rooms, the ferry, flying there and the region map | Done: with seven Badges you can sail there from every island and back, and with six it isn't offered. Every door, shop, guest house, person and item works, and you can fly there and save |
 | **S9** | Navel Rock (built) | L | The Rock, Lance, the Quiet Walk, the quake and the theft | Done: the ticket both ways, every ladder up and down, the measurers at the Top, the hall walked by the proof four times without being seen, being caught and sent back, both Tamers, Lance, the quake, the lift, and Celio with Holon done and without |
 | **S10** | The laboratory (built) | L | The weather, Lee's last battle, the Dotted Hole, the lab, Faba, Looker and Anabel | Done: played from Celio's call through the weather, Lee, both ways into the lab, the crew, Faba, the arrests and Celio's ending, and saved. Palkia's stone answers to the arc's flag |
-| **S11** | Shrines and caves | M | Whirl Sea, Ember Vents, the two shrines, Ho-Oh, Lugia, Kyogre's cave, Magma Pass, Maxie and Groudon | All four can be caught, and one that faints comes back |
-| **S12** | The Navel Cup | M | The Cup and the rematches | The Cup can be run twice |
+| **S11** | Shrines and caves (built) | M | Whirl Sea, Ember Vents, the two shrines, Ho-Oh, Lugia, Kyogre's cave, Magma Pass, Maxie and Groudon | Done: route D north to Whirl Sea, a whirlpool calmed, both sages, all four caught, the caves opening on the second bird, Maxie's scene, both cave doors and the dive into Soval Trench, and saved. No Fog in battle in the steam. Not judged: how hard the battles are |
+| **S12** | The Navel Cup (built) | M | The Cup and the rematches | Done: the Cup won twice with a different four, every Leader's rematch, and "tomorrow" after each, and saved. Not judged: how hard the battles are |
 | **S13** | The new Pike Brain | S | Their name, picture, sprite and lines, in Lucy's place | The Pike's silver and gold battles both work, and nothing there says Lucy |
 
 **What waits for what:** S1 came first. S2 to S8 can be built in any order. S9 needs S8. S10 needs all of those. S11 and S12 need S10, and S11's cave needs S7. S13 can go in at any time.

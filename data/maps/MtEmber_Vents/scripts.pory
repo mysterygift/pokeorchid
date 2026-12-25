@@ -1,0 +1,16 @@
+mapscripts MtEmber_Vents_MapScripts {}
+
+script MtEmber_Vents_EventScript_Dunstan {
+    trainerbattle_single(TRAINER_DUNSTAN, format("This crack only opened up the other week. I've been mapping it by the feel of my boots melting."), format("Hot work, that. Hot work all round."))
+    msgbox(format("Keep to the dark rock. Where it's pale, the steam's about to come through."), MSGBOX_AUTOCLOSE)
+}
+
+script MtEmber_Vents_EventScript_Sora {
+    trainerbattle_single(TRAINER_SORA, format("You walked right through my steam cloud! I was hiding in it!"), format("I was hidden. I was just hidden badly."))
+    msgbox(format("Next time I'll stand in a bigger cloud."), MSGBOX_AUTOCLOSE)
+}
+
+script MtEmber_Vents_EventScript_Bertram {
+    trainerbattle_single(TRAINER_BERTRAM, format("I train in the steam. Every breath is a fight. Now, so are you!"), format("Hah! Good! Again, next year!"))
+    msgbox(format("They say there's a shrine up at the top, and something sleeping in it. I've only ever got as far as this."), MSGBOX_AUTOCLOSE)
+}

@@ -28,6 +28,11 @@
       "map": "MAP_UNDERWATER_SEVII_SEA_ROUTE_D",
       "offset": 0,
       "direction": "dive"
+    },
+    {
+      "map": "MAP_SEVII_WHIRL_SEA",
+      "offset": 0,
+      "direction": "up"
     }
   ],
   "object_events": [

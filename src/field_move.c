@@ -197,4 +197,12 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .moveID = MOVE_HUMIDIFY,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
+
+    [FIELD_MOVE_WHIRLPOOL] = // Orchid: calms the whirlpools round the Bronze Shrine on Sevii
+    {
+        .fieldMoveFunc = SetUpFieldMove_Whirlpool,
+        .unlockType = ALWAYS_UNLOCKED,
+        .moveID = MOVE_WHIRLPOOL,
+        .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+    },
 };

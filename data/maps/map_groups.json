@@ -787,6 +787,15 @@
     "NavelRock_Bottom",
     "NineIsland_Gym",
     "SeviiLab",
-    "SeviiLab_Machine"
+    "SeviiLab_Machine",
+    "SeviiWhirlSea",
+    "SeviiBronzeShrine",
+    "MtEmber_Vents",
+    "MtEmber_TinShrine",
+    "MtEmber_MagmaPass",
+    "MtEmber_MagmaPassDepths",
+    "Underwater_SovalTrench",
+    "SovalTrench_Entrance",
+    "SovalTrench_End"
   ]
 }

@@ -1,0 +1,5 @@
+mapscripts Underwater_SovalTrench_MapScripts {
+    MAP_SCRIPT_ON_RESUME {
+        setdivewarp(MAP_SOVAL_TRENCH_ENTRANCE, 10, 17)
+    }
+}

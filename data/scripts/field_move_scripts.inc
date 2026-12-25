@@ -316,6 +316,50 @@ Text_WantToWaterfall:
 Text_MonUsedWaterfall:
 	.string "{STR_VAR_1} used WATERFALL.$"
 
+@ Orchid: HM05 Whirlpool. A whirlpool is three by two MB_WHIRLPOOL squares; calming it turns them to sea until the map loads again
+EventScript_UseWhirlpool::
+	lockall
+	checkfieldmove FIELD_MOVE_WHIRLPOOL, TRUE
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantWhirlpool
+	setfieldeffectargument 0, VAR_RESULT
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	msgbox Text_WantToWhirlpool, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_EndWhirlpool
+	msgbox Text_MonUsedWhirlpool, MSGBOX_DEFAULT
+	closemessage
+EventScript_UseWhirlpoolFromMenu::
+	lockall
+	dofieldeffect FLDEFF_USE_STRENGTH       @ only shows the Pokémon, then hands back
+	waitstate
+	callnative Whirlpool_Calm
+	playse SE_M_WHIRLPOOL
+	waitse
+	msgbox Text_WhirlpoolCalmed, MSGBOX_DEFAULT
+	goto EventScript_EndWhirlpool
+
+EventScript_CannotUseWhirlpool::
+	lockall
+EventScript_CantWhirlpool::
+	msgbox Text_CantWhirlpool, MSGBOX_DEFAULT
+EventScript_EndWhirlpool::
+	releaseall
+	end
+
+Text_CantWhirlpool:
+	.string "It's a vicious whirlpool!\n"
+	.string "A Pokémon may be able to calm it.$"
+
+Text_WantToWhirlpool:
+	.string "It's a vicious whirlpool!\n"
+	.string "Would you like to use Whirlpool?$"
+
+Text_MonUsedWhirlpool:
+	.string "{STR_VAR_1} used Whirlpool!$"
+
+Text_WhirlpoolCalmed:
+	.string "The whirlpool slowed, and the sea\n"
+	.string "lay still.$"
+
 EventScript_UseDive::
 	lockall
 	checkfieldmove FIELD_MOVE_DIVE

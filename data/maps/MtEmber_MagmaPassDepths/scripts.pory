@@ -1,0 +1,34 @@
+mapscripts MtEmber_MagmaPassDepths_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_SEVII_CAUGHT_GROUDON)) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+script MtEmber_MagmaPassDepths_EventScript_Groudon {
+    if (flag(FLAG_TEMP_11)) {
+        end
+    }
+    lockall
+    msgbox(format("Groudon is standing in the lava. Its eyes are open, and it is watching you."))
+    closemessage
+    playmoncry(SPECIES_GROUDON, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_GROUDON, 80)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_SEVII_CAUGHT_GROUDON)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_DEPTHS_GROUDON)
+    setflag(FLAG_TEMP_11)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (!flag(FLAG_SEVII_CAUGHT_GROUDON)) {
+        msgbox(format("Groudon has sunk back into the lava. The ground's still warm where it stood."))
+    }
+    releaseall
+}

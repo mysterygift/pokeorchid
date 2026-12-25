@@ -1,4 +1,12 @@
-mapscripts MtEmber_RubyPath_B5F_MapScripts {}
+mapscripts MtEmber_RubyPath_B5F_MapScripts {
+    // Magma Pass: the back wall cracks open once Lugia and Ho-Oh are both caught
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_SEVII_TRENCH_OPEN)) {
+            setmetatile(7, 1, 0x256, TRUE)
+            setmetatile(7, 2, 0x25E, FALSE)
+        }
+    }
+}
 
 script MtEmber_RubyPath_B5F_EventScript_BrailleMessage {
     msgbox(format("Rows of raised dots are carved into the rock.\n"

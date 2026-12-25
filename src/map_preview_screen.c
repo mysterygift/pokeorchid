@@ -157,6 +157,15 @@ static const u8 sPatternBushMapPreviewTilemap[] = INCBIN_U8("graphics/map_previe
 static const u8 sLostCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/lost_cave/tiles.png", ".gbapal");
 static const u8 sLostCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/lost_cave/tiles.png", ".4bpp.smol");
 static const u8 sLostCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/lost_cave/tilemap.bin.smolTM");
+static const u8 sMagmaPassMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/magma_pass/tiles.png", ".gbapal");
+static const u8 sMagmaPassMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/magma_pass/tiles.png", ".4bpp.smol");
+static const u8 sMagmaPassMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/magma_pass/tilemap.bin.smolTM");
+static const u8 sTinShrineMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/tin_shrine/tiles.png", ".gbapal");
+static const u8 sTinShrineMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/tin_shrine/tiles.png", ".4bpp.smol");
+static const u8 sTinShrineMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/tin_shrine/tilemap.bin.smolTM");
+static const u8 sBronzeShrineMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/bronze_shrine/tiles.png", ".gbapal");
+static const u8 sBronzeShrineMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/bronze_shrine/tiles.png", ".4bpp.smol");
+static const u8 sBronzeShrineMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/bronze_shrine/tilemap.bin.smolTM");
 static const u8 sNineIslandMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/nine_island/tiles.png", ".gbapal");
 static const u8 sNineIslandMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/nine_island/tiles.png", ".4bpp.smol");
 static const u8 sNineIslandMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/nine_island/tilemap.bin.smolTM");
@@ -437,6 +446,24 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .tilesptr = sLostCaveMapPreviewTiles,
         .tilemapptr = sLostCaveMapPreviewTilemap,
         .palptr = sLostCaveMapPreviewPalette
+    },
+    [MPS_MAGMA_PASS] = {
+        .mapsec = MAPSEC_MAGMA_PASS,
+        .tilesptr = sMagmaPassMapPreviewTiles,
+        .tilemapptr = sMagmaPassMapPreviewTilemap,
+        .palptr = sMagmaPassMapPreviewPalette
+    },
+    [MPS_TIN_SHRINE] = {
+        .mapsec = MAPSEC_TIN_SHRINE,
+        .tilesptr = sTinShrineMapPreviewTiles,
+        .tilemapptr = sTinShrineMapPreviewTilemap,
+        .palptr = sTinShrineMapPreviewPalette
+    },
+    [MPS_BRONZE_SHRINE] = {
+        .mapsec = MAPSEC_BRONZE_SHRINE,
+        .tilesptr = sBronzeShrineMapPreviewTiles,
+        .tilemapptr = sBronzeShrineMapPreviewTilemap,
+        .palptr = sBronzeShrineMapPreviewPalette
     },
     [MPS_NINE_ISLAND] = {
         .mapsec = MAPSEC_NINE_ISLAND,
