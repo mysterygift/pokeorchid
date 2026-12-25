@@ -26,4 +26,22 @@
 // (data/scripts/water_petition.pory). Anything later that needs the plant has to ask WaterPetition_GetResult first if this is ever TRUE
 #define WATER_PETITION_CAN_STOP_PLANT  FALSE
 
+// W7, Matt's ship. The pump room: where the water ends (MattShip_PumpTurn's VAR_RESULT). The valves start at MATT_SHIP_PUMP_START, and
+// each FLAG_MATT_SHIP_VALVE_n turns one from there (dev_scripts/water_plant/w7_ship.py, PUMP_START)
+#define MATT_SHIP_PUMP_START         1
+#define PUMP_TO_CAP                  0 // a capped end
+#define PUMP_TO_BILGE                1 // straight back out into the bilge
+#define PUMP_TO_INLET                2 // tank water at the engine's cooling inlet: the watertight door opens
+#define PUMP_TO_BALLAST_INLET        3 // the inlet, but through the ballast tanks first: no good to the engine
+
+// The engine room: three generators of 1 each, and what the switchboard's breakers take (MattShip_Power)
+#define MATT_SHIP_BREAKER_SHUTTER    0
+#define MATT_SHIP_BREAKER_DOOR       1
+#define MATT_SHIP_BREAKER_GATE       2
+#define MATT_SHIP_BREAKER_LIGHTS     3
+#define MATT_SHIP_COST_SHUTTER       3
+#define MATT_SHIP_COST_DOOR          1
+#define MATT_SHIP_COST_GATE          1
+#define MATT_SHIP_COST_LIGHTS        2 // the lights and the galley's cookers, on one breaker
+
 #endif // GUARD_CONSTANTS_WATER_PLANT_H

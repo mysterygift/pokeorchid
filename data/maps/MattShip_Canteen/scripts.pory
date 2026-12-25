@@ -1,0 +1,53 @@
+// Orchid W7: Matt's ship, the canteen. Its lights and the galley's cookers are on one switch in the engine room
+// (FLAG_MATT_SHIP_POWER_LIGHTS). In the dark the room is as dark as a cave before Flash, the cook can't cook, and the doorway behind
+// the galley can't be found. That doorway leads up to the bridge, and the first mate's key card opens it.
+
+const DARK = 7          // as dark as a cave before Flash, as Unit 3
+
+mapscripts MattShip_Canteen_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MATT_SHIP_POWER_LIGHTS)) {
+            setflashlevel(0)
+        } else {
+            setflashlevel(DARK)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MATT_SHIP_POWER_LIGHTS) && flag(FLAG_MATT_SHIP_KEY_CARD)) {
+            setvar(VAR_0x8004, 10)
+            setvar(VAR_0x8005, 4)
+            callnative(MarlinCo_OpenSquare)
+        }
+    }
+}
+
+script MattShip_Canteen_EventScript_Cook {
+    lock
+    if (!flag(FLAG_MATT_SHIP_POWER_LIGHTS)) {
+        msgbox(format("Cook: The cookers went off with the lights. I can't even boil the rice."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    msgbox(format("Cook: Eat something. You look like you've been in the bilge."), MSGBOX_DEFAULT)
+    call(Common_EventScript_OutOfCenterPartyHeal)
+    msgbox(format("Cook: I only cook for this lot. I'm not one of them."), MSGBOX_DEFAULT)
+    release
+}
+
+script MattShip_Canteen_EventScript_BackDoor {
+    if (!flag(FLAG_MATT_SHIP_POWER_LIGHTS)) {
+        msgbox(format("It's pitch dark back here. You can't find a way through."), MSGBOX_SIGN)
+    } elif (!flag(FLAG_MATT_SHIP_KEY_CARD)) {
+        msgbox(format("It's a locked steel door. Its card reader blinks red."), MSGBOX_SIGN)
+    }
+}
+
+script MattShip_Canteen_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_GRUNT_MATT_SHIP_6, format("I'm on my break! Can't you see I'm eating?"), format("Now my noodles have gone cold."))
+    msgbox(format("Only the first mate's card opens the door behind the galley."), MSGBOX_AUTOCLOSE)
+}
+
+script MattShip_Canteen_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_GRUNT_MATT_SHIP_7, format("You're not crew! Nobody else eats in here."), format("Fine. You can have my seat."))
+    msgbox(format("When the lights go, the cookers go too. Then nobody gets any lunch."), MSGBOX_AUTOCLOSE)
+}

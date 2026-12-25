@@ -9,12 +9,31 @@ from collections import deque
 ROOT = os.getcwd()
 sys.path[:0] = [ROOT + "/dev_scripts/water_plant"]
 import w7_proofs  # noqa: E402,F401   drawn before inka_gym's art and kit are on the path
-import w7_belts, warehouses2, fill  # noqa: E402,F401,E401   the rooms' lazy imports, loaded now with our own kit
+import w7_belts, warehouses2, fill, w7_ship  # noqa: E402,F401,E401   the rooms' lazy imports, loaded now with our own kit
+w7_ship.valves()                                                     # the valve hall's model too
 for _k in [k for k in sys.modules if k in ("art_depth", "art", "kit", "paint")]:
     del sys.modules[_k]
 sys.path[:0] = [ROOT + "/dev_scripts/inka_gym", ROOT + "/dev_scripts/mgba_headless", ROOT + "/dev_scripts/voyages/polish_content/headless"]
 os.environ.setdefault("YARD", "/bin/false")
 import play  # noqa: E402
+if os.environ.get("W7_PORT"):
+    # a private emulator, when somebody else's holds 2345: W7_RUNNER is a copy of the runner patched to listen on W7_PORT
+    # (the mgba-headless-testing memory: lipo -thin arm64, the mov before _bind at 0xcedfc, codesign -f -s -)
+    import gba  # noqa: E402
+    import types
+    _port, _runner = int(os.environ["W7_PORT"]), os.environ["W7_RUNNER"]
+    gba.RUNNER = _runner
+    play.Emu = lambda rom, mapfile, **k: gba.Emu(rom, mapfile, port=_port, **k)
+
+    def _run(args, **k):                                              # play.Game waits for these two to come back empty
+        import subprocess
+        if args[:2] == ["lsof", "-nP"]:
+            args = ["lsof", "-nP", "-iTCP:%d" % _port]
+        elif args[:2] == ["pgrep", "-x"]:
+            args = ["pgrep", "-f", _runner]
+        return subprocess.run(args, **k)
+    play.subprocess = types.SimpleNamespace(run=_run, Popen=__import__("subprocess").Popen, PIPE=-1, DEVNULL=-3,
+                                            check_output=__import__("subprocess").check_output)
 import boot  # noqa: E402
 from emu_lib import decode  # noqa: E402
 

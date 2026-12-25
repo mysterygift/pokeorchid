@@ -1,0 +1,93 @@
+// Orchid W7: Matt's ship, the pump room. The Desalination Plant valve hall's six valves and channels, in the ship's colours: water in a
+// channel can't be crossed, a dry one can. Here the engine's cooling inlet, by the watertight door, wants water straight from the tanks;
+// through the ballast tanks first (the valve hall's own answer, through its filters) it's no good. src/marlin_co.c paints the water;
+// dev_scripts/water_plant/w7_proofs.py (pump) proves it: 3 turns from where Torrent left the valves, one of them back again.
+
+mapscripts MattShip_PumpRoom_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        callnative(MattShip_PumpPaint)
+    }
+}
+
+script MattShip_PumpRoom_EventScript_Wheel {
+    lockall
+    callnative(MattShip_PumpEnd)
+    if (var(VAR_RESULT) == PUMP_TO_INLET) {
+        msgbox(format("The engine's getting tank water now. Better leave this alone."), MSGBOX_DEFAULT)
+        releaseall
+        end
+    }
+    msgbox(format("It's a red handwheel.\nTurn it?"), MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_RESULT) == NO) {
+        releaseall
+        end
+    }
+    playse(SE_TRUCK_DOOR)
+    delay(14)
+    playse(SE_M_WHIRLPOOL)
+    callnative(MattShip_PumpTurn)
+    delay(24)
+    switch (var(VAR_RESULT)) {
+        case PUMP_TO_INLET:
+            playse(SE_SLIDING_DOOR)
+            delay(40)
+            playse(SE_SUCCESS)
+            msgbox(format("Tank water is running into the engine's cooling inlet.\pThe watertight door clanks open!"), MSGBOX_DEFAULT)
+        case PUMP_TO_BALLAST_INLET:
+            playse(SE_FAILURE)
+            msgbox(format("Water reaches the cooling inlet, but it's been through the ballast tanks.\pAn alarm buzzes."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script MattShip_PumpRoom_EventScript_Wheel0 {
+    setvar(VAR_0x8004, 0)
+    goto(MattShip_PumpRoom_EventScript_Wheel)
+}
+
+script MattShip_PumpRoom_EventScript_Wheel1 {
+    setvar(VAR_0x8004, 1)
+    goto(MattShip_PumpRoom_EventScript_Wheel)
+}
+
+script MattShip_PumpRoom_EventScript_Wheel2 {
+    setvar(VAR_0x8004, 2)
+    goto(MattShip_PumpRoom_EventScript_Wheel)
+}
+
+script MattShip_PumpRoom_EventScript_Wheel3 {
+    setvar(VAR_0x8004, 3)
+    goto(MattShip_PumpRoom_EventScript_Wheel)
+}
+
+script MattShip_PumpRoom_EventScript_Wheel4 {
+    setvar(VAR_0x8004, 4)
+    goto(MattShip_PumpRoom_EventScript_Wheel)
+}
+
+script MattShip_PumpRoom_EventScript_Wheel5 {
+    setvar(VAR_0x8004, 5)
+    goto(MattShip_PumpRoom_EventScript_Wheel)
+}
+
+script MattShip_PumpRoom_EventScript_Door {
+    callnative(MattShip_PumpEnd)
+    if (var(VAR_RESULT) != PUMP_TO_INLET) {
+        msgbox(format("The watertight door won't open until the engine has cooling water."), MSGBOX_SIGN)
+    }
+}
+
+script MattShip_PumpRoom_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_GRUNT_MATT_SHIP_1, format("Matt's orders. Nobody touches the pumps!"), format("Fine. Touch the pumps, then."))
+    msgbox(format("The water's been going round and round the bilge for days."), MSGBOX_AUTOCLOSE)
+}
+
+script MattShip_PumpRoom_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_GRUNT_MATT_SHIP_2, format("You came down through the hold? Then you're not going back up!"), format("Okay, okay, go back up."))
+    msgbox(format("That door only opens once the engine's cooled."), MSGBOX_AUTOCLOSE)
+}
+
+script MattShip_PumpRoom_EventScript_Crewman {
+    msgbox(format("Water you can see is water you can't walk through.\pAnd the engine wants it straight from the tanks."), MSGBOX_NPC)
+}
