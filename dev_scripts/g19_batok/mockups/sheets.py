@@ -159,8 +159,8 @@ NEW = [
                            ' G17 adds the Wish Tag scene there. The west stream is climbable by Waterfall, which skips both tunnels.'),
     ('crevice', 'cave', 'One small map holding both short tunnels, as Mt. Ember\'s summit path does. Each goes in from the south and comes out to the '
                        'south again, a shelf higher. Kept short on purpose: the outside stretches between them are short too.'),
-    ('summit', 'face', 'The top: a last short cliff and stairs up to a crown with a ring of stones and the view. A Trainer worth the climb at the top '
-                      '(an Expert here, to settle) and a hiker resting below it.'),
+    ('summit', 'face', 'The top: a last short cliff and stairs up to a crown with a ring of stones and the view. Meru, Faber\'s Leader, training at the top '
+                      '(the owner\'s pick: a one-off sparring battle) and a hiker resting below it.'),
 ]
 
 OLD = [

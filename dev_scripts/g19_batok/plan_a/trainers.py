@@ -10,7 +10,7 @@ WOMAN_5 instead, as vanilla Route 111).
 
 Levels: west side Lv 12-16 (between Hana, Lv 12-14, and Meru's Fighting Gym, Lv 18-20, so its Black Belts warm the player up);
 east side Lv 32-35 (open after Mo, Lv 33-35); the climb Lv 34 at East 3F rising to 39 on the Upper Face (Marina is Lv 38-40).
-The Summit's Trainer is reserved: who stands there is still the owner's to pick.
+At the summit, Meru (the owner's pick), Lv 40-42: see MERU below.
 Ordinary Trainers: no rematches. Default moves, as Orchid's other route Trainers.
 
 usage: .venv/bin/python -B dev_scripts/g19_batok/plan_a/trainers.py
@@ -52,7 +52,7 @@ ROSTER = [
      "Okay, okay, you win. Want a curry puff?",
      "The lake's so pretty. Shame I can't swim it."),
     ('MtBatok_2F', (26, 12), 'kindler', 'm', 'Ravi', 6, [('Slugma', 14), ('Numel', 14)],
-     "It's warm in here. My Pokemon like it warm!",
+     "It's warm in here. My Pokémon like it warm!",
      "Fizzled out...",
      "Deep inside, the rock is warmer still."),
     ('MtBatok_2F', (34, 18), 'ruin_maniac', 'm', 'Hock Seng', 6, [('Baltoy', 14), ('Diglett', 14)],
@@ -69,7 +69,7 @@ ROSTER = [
      "There's a little room above the falls. No way up for me."),
     ('MtBatok_3F', (30, 6), 'hiker', 'm', 'Gopal', 6, [('Machop', 15), ('Geodude', 15), ('Onix', 16)],
      "Nearly out! One more battle for the road.",
-     "Ha! Strong legs, strong Pokemon.",
+     "Ha! Strong legs, strong Pokémon.",
      "Faber Town's just down the slope."),
     ('MtBatok_3F', (6, 20), 'camper', 'm', 'Jun Hao', 6, [('Sandshrew', 15), ('Rockruff', 16)],
      "Found a quiet corner, now you found me!",
@@ -78,11 +78,11 @@ ROSTER = [
     ('MtBatok_3F', (24, 23), 'black_belt', 'm', 'Faizal', 6, [('Timburr', 15), ('Meditite', 16)],
      "Meru climbs past here every morning. Every morning!",
      "Hmph. Meru would have won.",
-     "Meru's Pokemon hit hard. Bring something that flies."),
+     "Meru's Pokémon hit hard. Bring something that flies."),
     # ---- east side, after Mo: Lv 32-35, IVs 12-16
     ('MtBatok_East_1F', (21, 4), 'black_belt', 'm', 'Arif', 14, [('Machoke', 33), ('Hariyama', 34)],
      "You moved those boulders? Then you're worth a fight!",
-     "Strong arms AND strong Pokemon.",
+     "Strong arms AND strong Pokémon.",
      "The hiker by the river taught me to push rocks."),
     ('MtBatok_East_1F', (6, 15), 'expert', 'm', 'Lim', 16, [('Lucario', 34), ('Pangoro', 34)],
      "I've walked this mountain fifty years. Show me your stride.",
@@ -93,7 +93,7 @@ ROSTER = [
      "Well fought. The river agrees.",
      "Surf the river and you'll find more of the cave."),
     ('MtBatok_East_1F', (36, 24), 'hiker', 'm', 'Muthu', 12, [('Graveler', 32), ('Boldore', 33)],
-     "Rock Pokemon sleep by the door. Did you wake them?",
+     "Rock Pokémon sleep by the door. Did you wake them?",
      "You're tougher than a Gigalith!",
      "Past here the mountain only goes up."),
     ('MtBatok_East_2F', (33, 12), 'ruin_maniac', 'm', 'Teo', 14, [('Bronzong', 35), ('Sandslash', 34)],
@@ -105,7 +105,7 @@ ROSTER = [
      "Back to Meru for more lessons...",
      "Meru says the summit has the best air in Tosa."),
     ('MtBatok_East_2F', (12, 22), 'kindler', 'm', 'Vijay', 14, [('Camerupt', 34), ('Torkoal', 35)],
-     "Hot rocks, hot Pokemon! You'll feel the heat!",
+     "Hot rocks, hot Pokémon! You'll feel the heat!",
      "Cooled right down.",
      "Ever seen a Torkoal sneeze? Smoke everywhere."),
     # ---- the climb: Lv 34-39, IVs 14-20
@@ -140,7 +140,7 @@ ROSTER = [
     ('MtBatok_LowerFace', (16, 19), 'ranger', 'f', 'Joanne', 16, [('Altaria', 36), ('Swellow', 36)],
      "Rangers keep an eye on this slope. And on you!",
      "You can look after yourself.",
-     "Don't feed the wild Pokemon, they get bold."),
+     "Don't feed the wild Pokémon, they get bold."),
     ('MtBatok_LowerFace', (24, 9), 'cooltrainer', 'm', 'Daniel', 18, [('Lycanroc', 37), ('Vibrava', 37), ('Magneton', 37)],
      "The cave above is the next stop. Through me first!",
      "Through you go.",
@@ -174,7 +174,27 @@ ROSTER = [
      "You've earned the view.",
      "Go on, the summit's just ahead."),
 ]
-SUMMIT = ('MtBatok_Summit', (14, 6))   # reserved: the owner picks who stands at the top
+SUMMIT = ('MtBatok_Summit', (14, 6))
+# The owner picked Meru for the summit (25 Dec). Meru "trains in those mountains" (docs/orchid/water_plant.md), and 3F's hiker
+# already says Meru climbs Batok every morning. A one-off sparring battle with a mountain team: no species from Meru's Gym teams
+# (Meditite/Medicham, the three Hitmons, Sawk, Croagunk/Toxicroak), so the Gym and its G6 rematch stay Meru's own.
+# Suggestions from the coordinating session, for the owner to change: Meru speaks before the battle; after winning, gives a
+# Black Belt once; after that, talks about Faber's pools.
+MERU = dict(
+    define='TRAINER_MERU_SUMMIT', name='Meru', trainer_class='Leader', pic='Meru', gender='Male', music='Male',
+    graphics_id='OBJ_EVENT_GFX_MERU', iv=24, ai='Basic Trainer / Ace Pokemon',
+    party=[('Hawlucha', 40), ('Passimian', 40), ('Gallade', 41), ('Hariyama', 41), ('Hakamo-o', 42)],
+    before=["{PLAYER}? You climbed all of Batok? Every step?",
+            "This is where I train. Rock Pokémon to spar with, and all of Tosa below.",
+            "Up here I use my mountain team. They don't go easy. Neither should you!"],
+    defeat="Ha! The wind was on your side today.",
+    gift=["That was a real climb, and a real battle.",
+          "Take this Black Belt. My first teacher gave it to me on this very spot."],
+    gift_item='ITEM_BLACK_BELT', gift_flag='a free flag (dev_scripts/flag_slots/check_free.py): FLAG_RECEIVED_BLACK_BELT_BATOK',
+    after=["See those pools down there? Faber's, all in a row.",
+           "I count them from up here every morning. Then I run back down for a soak."],
+    note='Gender: Male is the game\'s own data for Meru (src/data/trainers.party); the prose never gives a pronoun.',
+)
 
 
 def define(name):
@@ -245,16 +265,78 @@ def main():
                         intro=intro, defeat=defeat, after=after, rematch=False))
         rows.append('| %s | (%d, %d) | %s %s | %s | %s | %s |' % (m.replace('MtBatok_', ''), sq[0], sq[1], C, name,
                     ', '.join('%s %d' % (sp, lv) for sp, lv in mons), gfx[sex][14:].lower(), free[i][8:].lower()))
-    out.append(dict(map=SUMMIT[0], x=SUMMIT[1][0], y=SUMMIT[1][1], define='TRAINER_BATOK_SUMMIT', proposed_slot=free[len(ROSTER)],
-                    note='reserved: who stands at the summit is the owner\'s pick; about Lv 40-42, the strongest on the mountain'))
-    rows.append('| Summit | (14, 6) | (the owner picks) | about Lv 40-42 | | %s |' % free[len(ROSTER)][8:].lower())
+    # Meru, at the summit
+    M = MERU
+    assert M['trainer_class'] in used_classes and M['pic'] in used_pics and M['music'] in used_music
+    assert M['graphics_id'] not in frlg_only and re.search(r'\b%s\b' % M['graphics_id'], open(os.path.join(ROOT, 'include', 'constants', 'event_objects.h')).read())
+    assert M['define'] not in defines and M['gift_item'] in open(os.path.join(ROOT, 'include', 'constants', 'items.h')).read()
+    gym = {'Meditite', 'Medicham', 'Hitmonlee', 'Hitmonchan', 'Hitmontop', 'Sawk', 'Croagunk', 'Toxicroak'}
+    for sp, lv in M['party']:
+        c = species_const(sp)
+        assert lv >= evo_at.get(c, 0), ('Meru', sp, lv)
+        assert sp not in gym, ('Meru', sp, 'is in the Gym team')
+    for line in M['before'] + [M['defeat']] + M['gift'] + M['after']:
+        assert len(line) <= 80, line
+    climb_top = max(lv for m, sq, *rest in ROSTER for _, lv in rest[4])
+    assert min(lv for _, lv in M['party']) >= climb_top, 'Meru should sit above the climb'
+    blk = ['=== %s ===' % M['define'], 'Name: Meru', 'Class: Leader', 'Pic: Meru', 'Gender: Male', 'Music: Male', 'Double Battle: No',
+           'AI: %s' % M['ai'], '']
+    for sp, lv in M['party']:
+        blk += [sp, 'Level: %d' % lv, 'IVs: %d HP / %d Atk / %d Def / %d SpA / %d SpD / %d Spe' % ((M['iv'],) * 6), '']
+    blocks.append('\n'.join(blk))
+    out.append(dict(map=SUMMIT[0], x=SUMMIT[1][0], y=SUMMIT[1][1], define=M['define'], proposed_slot=free[len(ROSTER)], name='Meru',
+                    trainer_class='Leader', pic='Meru', graphics_id=M['graphics_id'],
+                    party=[dict(species=species_const(sp), level=lv) for sp, lv in M['party']],
+                    before=M['before'], defeat=M['defeat'], gift=M['gift'], gift_item=M['gift_item'], gift_flag=M['gift_flag'],
+                    after=M['after'], rematch=False, suggested_by='the coordinating session: the lines, the Black Belt and the pools talk are '
+                    'suggestions for the owner to change', note=M['note']))
+    rows.append('| Summit | (14, 6) | Leader Meru (one-off sparring) | %s | meru | %s |' % (
+        ', '.join('%s %d' % (sp, lv) for sp, lv in M['party']), free[len(ROSTER)][8:].lower()))
+
+    # Meru's summit script, a sketch for install: Meru talks first, battles once, gives a Black Belt once, then talks of the pools.
+    # FLAG_MERU_SUMMIT and FLAG_RECEIVED_BLACK_BELT_BATOK are names to claim from the FREE flags at install.
+    j = lambda lines: '\\p'.join(lines)
+    pory = '''// G19 sketch, not installed: Meru at Mt. Batok's summit (14, 6). Written by plan_a/trainers.py.
+// Lines, the Black Belt and the pools talk are suggestions for the owner to change.
+script MtBatok_Summit_EventScript_Meru {
+    lock
+    faceplayer
+    if (flag(FLAG_RECEIVED_BLACK_BELT_BATOK)) {
+        msgbox(format("%s"))
+        release
+        end
+    }
+    if (!defeated(%s)) {
+        msgbox(format("%s"))
+        trainerbattle_no_intro(%s, MtBatok_Summit_Text_MeruDefeat)
+    }
+    msgbox(format("%s"))
+    giveitem(%s)
+    if (var(VAR_RESULT) == FALSE) {
+        call(Common_EventScript_ShowBagIsFull)
+        release
+        end
+    }
+    setflag(FLAG_RECEIVED_BLACK_BELT_BATOK)
+    msgbox(format("%s"))
+    release
+    end
+}
+
+text MtBatok_Summit_Text_MeruDefeat {
+    format("%s")
+}
+''' % (j(M['after']), M['define'], j(M['before']), M['define'], j(M['gift']), M['gift_item'], j(M['after']), M['defeat'])
+    os.makedirs(os.path.join(OUT, 'MtBatok_Summit'), exist_ok=True)
+    with open(os.path.join(OUT, 'MtBatok_Summit', 'meru.pory'), 'w') as fh:
+        fh.write(pory)
 
     with open(os.path.join(OUT, 'trainers.party'), 'w') as fh:
         fh.write('\n'.join(blocks) + '\n')
     with open(os.path.join(OUT, 'trainers.json'), 'w') as fh:
         fh.write(json.dumps(out, indent=2) + '\n')
     lv_by = {}
-    for t in out[:-1]:
+    for t in out:
         lv_by.setdefault(t['map'], []).extend(p['level'] for p in t['party'])
     md = ['# Mt. Batok\'s 34 Trainers (G19, staged, not installed)', '',
           'One on every spot the mockups drew, as the owner asked ("All 34"). Written by `trainers.py`; the slots are the lowest plain',
@@ -262,6 +344,14 @@ def main():
           'Overworld sprites are Emerald\'s only: Cooltrainers use MAN_3 and WOMAN_5, as vanilla Route 111, because the Cooltrainer',
           'sprites are FRLG-only and crash a map.', '',
           'Levels by map: ' + '; '.join('%s Lv %d-%d' % (k.replace('MtBatok_', ''), min(v), max(v)) for k, v in lv_by.items()) + '.', '',
+          '**At the summit: Meru** (the owner\'s pick). A one-off sparring battle with a mountain team, none of the Gym\'s species, '
+          'Lv 40-42, just above the Upper Face. Meru\'s Gym and daily rematch (G6) stay in Faber. Suggested, for the owner to change: '
+          'Meru speaks first; after the win, a Black Belt once; after that, talk of Faber\'s pools:', '',
+          *['> Meru: ' + l for l in MERU['before']], '', '> (after the battle) Meru: ' + MERU['defeat'], '',
+          *['> Meru: ' + l for l in MERU['gift']], '> {PLAYER} received a Black Belt.', '',
+          *['> (later) Meru: ' + l for l in MERU['after']], '',
+          'A thought for the owner: 3F\'s hiker says Meru climbs Batok every morning, so the summit Meru could appear only in the '
+          'mornings. As staged, Meru is always there.', '',
           '| Map | Square | Trainer | Team | Sprite | Slot |', '|---|---|---|---|---|---|'] + rows
     with open(os.path.join(OUT, 'TRAINERS.md'), 'w') as fh:
         fh.write('\n'.join(md) + '\n')

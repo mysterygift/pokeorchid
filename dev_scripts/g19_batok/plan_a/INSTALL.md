@@ -12,7 +12,8 @@ mockup change:
 - The White Rock: Mossdeep's small white rock, recoloured (V2), in a nook at the east end of the Upper Face's top shelf, (30, 10).
   No map of its own.
 - The five caves there today (1F, 2F, 3F, East 1F, East 2F) re-laid as drawn: "Yes, as drawn".
-- Every Trainer spot filled: "All 34". Mountain classes, no rematches (`trainers.py`).
+- Every Trainer spot filled: "All 34".
+- Meru at the summit: "Meru". Mountain classes, no rematches (`trainers.py`).
 
 ## The six maps
 
@@ -56,7 +57,12 @@ on the same squares.
    Install: take a plain `// FREE` slot from `opponents.h` per Trainer (the proposed ones are today's lowest; pick again with
    `dev_scripts/trainer_slots/check_free.py`, 172 free on 25 Dec), rename its define with a "(was TRAINER_OLD)" note, delete the
    `// FREE` mark, replace that slot's entry in `trainers.party` with the staged one, and give each map a `trainerbattle_single`
-   object with the staged sprite. No rematches. The Summit's Trainer is reserved until the owner picks who stands there.
+   object with the staged sprite. No rematches.
+   **The Summit is Meru's** (the owner's pick): `TRAINER_MERU_SUMMIT`, a one-off sparring battle with a mountain team (Lv 40-42,
+   none of the Gym's species), Meru's own sprite (`OBJ_EVENT_GFX_MERU`) at (14, 6), not a sighting Trainer. Meru's Gym and its
+   daily rematch (G6, `TRAINER_LEADER_MERU_2`) stay in Faber. `staged/MtBatok_Summit/meru.pory` sketches the script: Meru
+   talks, battles, gives a Black Belt once (claim a free flag for `FLAG_RECEIVED_BLACK_BELT_BATOK`), then talks of Faber's
+   pools. Those lines and the gift are the coordinating session's suggestions, for the owner to change.
    Ace Trainers use `OBJ_EVENT_GFX_MAN_3` and `WOMAN_5`, never `COOLTRAINER_M` or `_F`, which are FRLG-only and crash a map. The White Rock gets a bg event (for G17's Wish Tag scene; a plain "It's a white rock." until then). Boulders
    use `OBJ_EVENT_GFX_PUSHABLE_BOULDER` with Strength. Only Emerald sprites (FRLG-only ones crash maps).
 7. **Wild Pokémon.** Land tables for the three new caves and grass tables for the three outside maps, plus Surf tables where there
@@ -67,5 +73,5 @@ on the same squares.
 
 ## Still open with the owner
 
-Who stands at the summit, the wild levels and water species, and
+The wild levels and water species, and
 weather and music on the outside maps.

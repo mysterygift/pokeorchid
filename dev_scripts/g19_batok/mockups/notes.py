@@ -45,7 +45,7 @@ def main():
     x, y = 40, 150
     y = section(x, y, 'At the summit', [
         'A last short cliff and stairs up from the Upper Face to a grassy crown, with a ring of four standing stones and the whole '
-        'region in view. Drawn: one strong Trainer at the top (an Expert, as a stand-in), a hiker resting by the tall grass below the '
+        'region in view. Meru, Faber\'s Leader, trains at the top (the owner\'s pick) and offers a one-off sparring battle with a mountain team, Lv 40-42; a hiker resting by the tall grass below the '
         'stairs who talks about the view, and one item in the west corner.',
         'The summit has no legendary of its own: Jirachi waits at the White Rock in its nook on the Upper Face (G17). The view could be a short '
         'scene, the camera panning out over Tosa, or just a line from the hiker.'])
@@ -55,7 +55,7 @@ def main():
         '- West side (1F to 3F, before Meru\'s Gym): 10. Hikers, Campers, Picnickers, a Kindler, a Ruin Maniac, Black Belts, Lv 12-16.',
         '- East side (East 1F and 2F, open after the fifth Badge): 7. Lv 32-35.',
         '- The new climb: 17 (East 3F 5, Lower Face 4, East 4F 2, Upper Face 5, Summit 1). Lv 35 at the foot to 39 on the Upper Face. '
-        'Experts, Rangers and Ace Trainers higher up; the Summit\'s Trainer waits for the owner.',
+        'Experts, Rangers and Ace Trainers higher up; Meru at the Summit.',
         'All Emerald sprites (no FRLG-only ones: Ace Trainers use MAN_3 and WOMAN_5). No rematches. Slots come from the FREE marks in opponents.h. Today\'s talking NPCs stay on new squares, '
         'with the lines they have now. The placeholder signs go.'])
     y = section(x, y, 'Wild Pokemon', [
@@ -100,11 +100,11 @@ def main():
         '- The White Rock is small, like the white rock in Mossdeep City: that one metatile, recoloured (V2).',
         '- It stands in a nook at the east end of the Upper Face\'s top shelf: no map of its own.',
         '- The five caves there today re-laid as drawn.',
-        '- All 34 Trainer spots filled.'])
+        '- All 34 Trainer spots filled.',
+        '- Meru at the summit. Suggested, for the owner to change: Meru talks first, gives a Black Belt once after the win, then talks of Faber\'s pools.'])
     y = section(x, y, 'Still for the owner to pick', [
-        '1. Who is at the summit: an Expert as drawn, or someone from the story.',
-        '2. The east side\'s wild levels (suggested Lv 32-42) and which species live in the water.',
-        '3. Weather and music outside: as Batok today (no weather, the Mt. Pyre tune), or wind and a route tune on the faces.'])
+        '1. The east side\'s wild levels (suggested Lv 32-42) and which species live in the water.',
+        '2. Weather and music outside: as Batok today (no weather, the Mt. Pyre tune), or wind and a route tune on the faces.'])
     im = im.crop((0, 0, W, max(y, 1800) + 20))
     im.save(os.path.join(HERE, 'g19_4_notes.png'))
 

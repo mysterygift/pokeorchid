@@ -94,7 +94,7 @@
         "level": 14
       }
     ],
-    "intro": "It's warm in here. My Pokemon like it warm!",
+    "intro": "It's warm in here. My Pok\u00e9mon like it warm!",
     "defeat": "Fizzled out...",
     "after": "Deep inside, the rock is warmer still.",
     "rematch": false
@@ -199,7 +199,7 @@
       }
     ],
     "intro": "Nearly out! One more battle for the road.",
-    "defeat": "Ha! Strong legs, strong Pokemon.",
+    "defeat": "Ha! Strong legs, strong Pok\u00e9mon.",
     "after": "Faber Town's just down the slope.",
     "rematch": false
   },
@@ -250,7 +250,7 @@
     ],
     "intro": "Meru climbs past here every morning. Every morning!",
     "defeat": "Hmph. Meru would have won.",
-    "after": "Meru's Pokemon hit hard. Bring something that flies.",
+    "after": "Meru's Pok\u00e9mon hit hard. Bring something that flies.",
     "rematch": false
   },
   {
@@ -274,7 +274,7 @@
       }
     ],
     "intro": "You moved those boulders? Then you're worth a fight!",
-    "defeat": "Strong arms AND strong Pokemon.",
+    "defeat": "Strong arms AND strong Pok\u00e9mon.",
     "after": "The hiker by the river taught me to push rocks.",
     "rematch": false
   },
@@ -352,7 +352,7 @@
         "level": 33
       }
     ],
-    "intro": "Rock Pokemon sleep by the door. Did you wake them?",
+    "intro": "Rock Pok\u00e9mon sleep by the door. Did you wake them?",
     "defeat": "You're tougher than a Gigalith!",
     "after": "Past here the mountain only goes up.",
     "rematch": false
@@ -427,7 +427,7 @@
         "level": 35
       }
     ],
-    "intro": "Hot rocks, hot Pokemon! You'll feel the heat!",
+    "intro": "Hot rocks, hot Pok\u00e9mon! You'll feel the heat!",
     "defeat": "Cooled right down.",
     "after": "Ever seen a Torkoal sneeze? Smoke everywhere.",
     "rematch": false
@@ -641,7 +641,7 @@
     ],
     "intro": "Rangers keep an eye on this slope. And on you!",
     "defeat": "You can look after yourself.",
-    "after": "Don't feed the wild Pokemon, they get bold.",
+    "after": "Don't feed the wild Pok\u00e9mon, they get bold.",
     "rematch": false
   },
   {
@@ -860,8 +860,52 @@
     "map": "MtBatok_Summit",
     "x": 14,
     "y": 6,
-    "define": "TRAINER_BATOK_SUMMIT",
+    "define": "TRAINER_MERU_SUMMIT",
     "proposed_slot": "TRAINER_TONY_3",
-    "note": "reserved: who stands at the summit is the owner's pick; about Lv 40-42, the strongest on the mountain"
+    "name": "Meru",
+    "trainer_class": "Leader",
+    "pic": "Meru",
+    "graphics_id": "OBJ_EVENT_GFX_MERU",
+    "party": [
+      {
+        "species": "SPECIES_HAWLUCHA",
+        "level": 40
+      },
+      {
+        "species": "SPECIES_PASSIMIAN",
+        "level": 40
+      },
+      {
+        "species": "SPECIES_GALLADE",
+        "level": 41
+      },
+      {
+        "species": "SPECIES_HARIYAMA",
+        "level": 41
+      },
+      {
+        "species": "SPECIES_HAKAMO_O",
+        "level": 42
+      }
+    ],
+    "before": [
+      "{PLAYER}? You climbed all of Batok? Every step?",
+      "This is where I train. Rock Pok\u00e9mon to spar with, and all of Tosa below.",
+      "Up here I use my mountain team. They don't go easy. Neither should you!"
+    ],
+    "defeat": "Ha! The wind was on your side today.",
+    "gift": [
+      "That was a real climb, and a real battle.",
+      "Take this Black Belt. My first teacher gave it to me on this very spot."
+    ],
+    "gift_item": "ITEM_BLACK_BELT",
+    "gift_flag": "a free flag (dev_scripts/flag_slots/check_free.py): FLAG_RECEIVED_BLACK_BELT_BATOK",
+    "after": [
+      "See those pools down there? Faber's, all in a row.",
+      "I count them from up here every morning. Then I run back down for a soak."
+    ],
+    "rematch": false,
+    "suggested_by": "the coordinating session: the lines, the Black Belt and the pools talk are suggestions for the owner to change",
+    "note": "Gender: Male is the game's own data for Meru (src/data/trainers.party); the prose never gives a pronoun."
   }
 ]

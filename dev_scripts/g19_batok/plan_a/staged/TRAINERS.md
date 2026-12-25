@@ -5,7 +5,24 @@ One on every spot the mockups drew, as the owner asked ("All 34"). Written by `t
 Overworld sprites are Emerald's only: Cooltrainers use MAN_3 and WOMAN_5, as vanilla Route 111, because the Cooltrainer
 sprites are FRLG-only and crash a map.
 
-Levels by map: 1F Lv 12-13; 2F Lv 14-15; 3F Lv 15-16; East_1F Lv 32-34; East_2F Lv 34-35; East_3F Lv 35-36; LowerFace Lv 35-37; East_4F Lv 37-38; UpperFace Lv 37-39.
+Levels by map: 1F Lv 12-13; 2F Lv 14-15; 3F Lv 15-16; East_1F Lv 32-34; East_2F Lv 34-35; East_3F Lv 35-36; LowerFace Lv 35-37; East_4F Lv 37-38; UpperFace Lv 37-39; Summit Lv 40-42.
+
+**At the summit: Meru** (the owner's pick). A one-off sparring battle with a mountain team, none of the Gym's species, Lv 40-42, just above the Upper Face. Meru's Gym and daily rematch (G6) stay in Faber. Suggested, for the owner to change: Meru speaks first; after the win, a Black Belt once; after that, talk of Faber's pools:
+
+> Meru: {PLAYER}? You climbed all of Batok? Every step?
+> Meru: This is where I train. Rock Pokémon to spar with, and all of Tosa below.
+> Meru: Up here I use my mountain team. They don't go easy. Neither should you!
+
+> (after the battle) Meru: Ha! The wind was on your side today.
+
+> Meru: That was a real climb, and a real battle.
+> Meru: Take this Black Belt. My first teacher gave it to me on this very spot.
+> {PLAYER} received a Black Belt.
+
+> (later) Meru: See those pools down there? Faber's, all in a row.
+> (later) Meru: I count them from up here every morning. Then I run back down for a soak.
+
+A thought for the owner: 3F's hiker says Meru climbs Batok every morning, so the summit Meru could appear only in the mornings. As staged, Meru is always there.
 
 | Map | Square | Trainer | Team | Sprite | Slot |
 |---|---|---|---|---|---|
@@ -42,4 +59,4 @@ Levels by map: 1F Lv 12-13; 2F Lv 14-15; 3F Lv 15-16; East_1F Lv 32-34; East_2F 
 | UpperFace | (19, 17) | Expert Goh | Gurdurr 38, Hariyama 39 | expert_m | steve_4 |
 | UpperFace | (15, 9) | Cooltrainer Shanti | Shelgon 38, Gardevoir 39, Aerodactyl 39 | woman_5 | steve_5 |
 | UpperFace | (20, 3) | Expert Faridah | Medicham 39, Probopass 39, Bastiodon 39 | expert_f | tony_2 |
-| Summit | (14, 6) | (the owner picks) | about Lv 40-42 | | tony_3 |
+| Summit | (14, 6) | Leader Meru (one-off sparring) | Hawlucha 40, Passimian 40, Gallade 41, Hariyama 41, Hakamo-o 42 | meru | tony_3 |

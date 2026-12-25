@@ -271,7 +271,7 @@ def summit():
     f.tall(4, 15, 10, 17); f.tall(18, 15, 23, 17)
     f.stones((12, 9), (17, 9), (12, 6), (17, 6), (7, 14), (21, 14))
     f.build()
-    for c, (x, y), rel in (('t', (14, 6), 'people/expert_m'), ('o', (5, 9), None), ('n', (20, 17), 'people/hiker'), ('P', (14, 17), None)):
+    for c, (x, y), rel in (('t', (14, 6), 'people/meru'), ('o', (5, 9), None), ('n', (20, 17), 'people/hiker'), ('P', (14, 17), None)):
         f.mark(c, x, y, rel)
     return f
 
