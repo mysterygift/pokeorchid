@@ -421,7 +421,7 @@ Forest: dense and Jurassic-looking, with rocky ground and clearings. Mockups fir
 | **G2** | Moves and stamps: Palm's aides in gatehouses with Surf, Mo's temporary licence, sea routes in the south, the diver's house near Corral, Strength on Mt. Batok, with its east side blocked by rock Pokémon at both ends until the fifth Badge, Cut only at the casino, the Permit's stamp page with Waterfall's stamp, the Mt. Drake repairs. Whirlpool (HM05, from Marina at Resort Gorgeous) is on dev from the Sevii session (S11) | Nothing |
 | **G3** | City Hall, mostly for world building, the evening with the key card, and the Import License for the Champion | Mockups |
 | **G4** | Bura's library: flavour text and a trade | Mockups |
-| **G6** | Rematches: the eight Leaders, the Elite Four and Haru | Nothing |
+| **G6** | Rematches: the eight Leaders, the Elite Four and Haru. **Built 25 December** (`dev_scripts/g6_rematches/`): once you are Champion, each Leader offers a battle, YES or NO, once a day, as in Sevii (S12). Their teams are Lv. 67 to 70, in the old Hoenn Leaders' second slots. After the first Hall of Fame the Elite Four (Lv. 69 to 73) and Haru (72 to 75) greet you differently and use stronger teams. Proven to start in the emulator, and not before the title. Not judged: how hard the battles are | Nothing |
 | **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings | W7 for the findings wall |
 | **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |

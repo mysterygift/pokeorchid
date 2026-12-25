@@ -9,6 +9,9 @@ mapscripts TimahCity_Gym_MapScripts {
 }
 
 script TimahCity_Gym_EventScript_Leader {
+    if (flag(FLAG_IS_CHAMPION) && flag(FLAG_BADGE01_GET)) {
+        goto(TimahCity_Gym_EventScript_Rematch)
+    }
     trainerbattle_single(TRAINER_LEADER_HANA, TimahCity_Gym_Text_Intro, TimahCity_Gym_Text_Defeat, TimahCity_Gym_EventScript_Defeated, NO_MUSIC)
     msgbox(TimahCity_Gym_Text_Post, MSGBOX_AUTOCLOSE)
 }
@@ -483,3 +486,32 @@ text TimahCity_Gym_Text_KamalaDefeat {
 text TimahCity_Gym_Text_KamalaPost {
     format("Hana is just up ahead. Her Iyepure is her pride and joy.")
 }
+
+// ------------------------------------------------------------------ G6: rematch
+// Once the player is Champion, once a day, with TRAINER_LEADER_HANA_2 (dev_scripts/g6_rematches/install.py)
+script TimahCity_Gym_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_REMATCH_HANA)) {
+        msgbox(format("We've battled once today. Let the soil rest, and come back tomorrow."))
+        release
+        end
+    }
+    msgbox(format("Back in my garden? Everything has grown since you were here, my Pokémon most of all.\pShall I show you?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then stop and smell the orchids on your way out."))
+        release
+        end
+    }
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_HANA_2, TimahCity_Gym_Text_RematchDefeat)
+    setflag(FLAG_DAILY_REMATCH_HANA)
+    msgbox(format("Come again tomorrow. A garden needs a day to recover."))
+    release
+    end
+}
+
+text TimahCity_Gym_Text_RematchDefeat {
+    format("Pruned right back again! They'll grow thicker for it.")
+}
+// ------------------------------------------------------------------ end of G6

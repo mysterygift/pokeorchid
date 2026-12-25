@@ -198,95 +198,147 @@ FaberTown_Gym_EventScript_Defeated::
 
 FaberTown_Gym_EventScript_Meru::
 # 115 "data/maps/FaberTown_Gym/scripts.pory"
-	lock
-# 116 "data/maps/FaberTown_Gym/scripts.pory"
-	faceplayer
-# 117 "data/maps/FaberTown_Gym/scripts.pory"
-	goto_if_set FLAG_BADGE02_GET, FaberTown_Gym_EventScript_Meru_2
-# 120 "data/maps/FaberTown_Gym/scripts.pory"
-	msgbox FaberTown_Gym_EventScript_Meru_Text_0
+	goto_if_set FLAG_IS_CHAMPION, FaberTown_Gym_EventScript_Meru_3
 FaberTown_Gym_EventScript_Meru_1:
-# 122 "data/maps/FaberTown_Gym/scripts.pory"
+# 118 "data/maps/FaberTown_Gym/scripts.pory"
+	lock
+# 119 "data/maps/FaberTown_Gym/scripts.pory"
+	faceplayer
+# 120 "data/maps/FaberTown_Gym/scripts.pory"
+	goto_if_set FLAG_BADGE02_GET, FaberTown_Gym_EventScript_Meru_7
+# 123 "data/maps/FaberTown_Gym/scripts.pory"
+	msgbox FaberTown_Gym_EventScript_Meru_Text_0
+FaberTown_Gym_EventScript_Meru_6:
+# 125 "data/maps/FaberTown_Gym/scripts.pory"
 	release
 	return
 
 FaberTown_Gym_EventScript_Meru_2:
-# 118 "data/maps/FaberTown_Gym/scripts.pory"
-	msgbox FaberTown_Gym_Text_MeruPost
+# 116 "data/maps/FaberTown_Gym/scripts.pory"
+	goto FaberTown_Gym_EventScript_Rematch
 	goto FaberTown_Gym_EventScript_Meru_1
+
+FaberTown_Gym_EventScript_Meru_3:
+# 115 "data/maps/FaberTown_Gym/scripts.pory"
+	goto_if_set FLAG_BADGE02_GET, FaberTown_Gym_EventScript_Meru_2
+	goto FaberTown_Gym_EventScript_Meru_1
+
+FaberTown_Gym_EventScript_Meru_7:
+# 121 "data/maps/FaberTown_Gym/scripts.pory"
+	msgbox FaberTown_Gym_Text_MeruPost
+	goto FaberTown_Gym_EventScript_Meru_6
 
 
 FaberTown_Gym_EventScript_AhSeng::
-# 126 "data/maps/FaberTown_Gym/scripts.pory"
+# 129 "data/maps/FaberTown_Gym/scripts.pory"
 	lock
-# 127 "data/maps/FaberTown_Gym/scripts.pory"
+# 130 "data/maps/FaberTown_Gym/scripts.pory"
 	faceplayer
-# 128 "data/maps/FaberTown_Gym/scripts.pory"
-	goto_if_set FLAG_BADGE02_GET, FaberTown_Gym_EventScript_AhSeng_2
 # 131 "data/maps/FaberTown_Gym/scripts.pory"
+	goto_if_set FLAG_BADGE02_GET, FaberTown_Gym_EventScript_AhSeng_2
+# 134 "data/maps/FaberTown_Gym/scripts.pory"
 	msgbox FaberTown_Gym_EventScript_AhSeng_Text_1
 FaberTown_Gym_EventScript_AhSeng_1:
-# 133 "data/maps/FaberTown_Gym/scripts.pory"
+# 136 "data/maps/FaberTown_Gym/scripts.pory"
 	release
 	return
 
 FaberTown_Gym_EventScript_AhSeng_2:
-# 129 "data/maps/FaberTown_Gym/scripts.pory"
+# 132 "data/maps/FaberTown_Gym/scripts.pory"
 	msgbox FaberTown_Gym_EventScript_AhSeng_Text_0
 	goto FaberTown_Gym_EventScript_AhSeng_1
 
 
 FaberTown_Gym_EventScript_Nurul::
-# 137 "data/maps/FaberTown_Gym/scripts.pory"
+# 140 "data/maps/FaberTown_Gym/scripts.pory"
 	lock
-# 138 "data/maps/FaberTown_Gym/scripts.pory"
+# 141 "data/maps/FaberTown_Gym/scripts.pory"
 	faceplayer
-# 139 "data/maps/FaberTown_Gym/scripts.pory"
-	goto_if_set FLAG_BADGE02_GET, FaberTown_Gym_EventScript_Nurul_2
 # 142 "data/maps/FaberTown_Gym/scripts.pory"
+	goto_if_set FLAG_BADGE02_GET, FaberTown_Gym_EventScript_Nurul_2
+# 145 "data/maps/FaberTown_Gym/scripts.pory"
 	msgbox FaberTown_Gym_EventScript_Nurul_Text_1
 FaberTown_Gym_EventScript_Nurul_1:
-# 144 "data/maps/FaberTown_Gym/scripts.pory"
+# 147 "data/maps/FaberTown_Gym/scripts.pory"
 	release
 	return
 
 FaberTown_Gym_EventScript_Nurul_2:
-# 140 "data/maps/FaberTown_Gym/scripts.pory"
+# 143 "data/maps/FaberTown_Gym/scripts.pory"
 	msgbox FaberTown_Gym_EventScript_Nurul_Text_0
 	goto FaberTown_Gym_EventScript_Nurul_1
 
 
 FaberTown_Gym_EventScript_Kittisak::
-# 148 "data/maps/FaberTown_Gym/scripts.pory"
+# 151 "data/maps/FaberTown_Gym/scripts.pory"
 	lock
-# 149 "data/maps/FaberTown_Gym/scripts.pory"
+# 152 "data/maps/FaberTown_Gym/scripts.pory"
 	faceplayer
-# 150 "data/maps/FaberTown_Gym/scripts.pory"
-	goto_if_set FLAG_BADGE02_GET, FaberTown_Gym_EventScript_Kittisak_2
 # 153 "data/maps/FaberTown_Gym/scripts.pory"
+	goto_if_set FLAG_BADGE02_GET, FaberTown_Gym_EventScript_Kittisak_2
+# 156 "data/maps/FaberTown_Gym/scripts.pory"
 	msgbox FaberTown_Gym_EventScript_Kittisak_Text_1
 FaberTown_Gym_EventScript_Kittisak_1:
-# 155 "data/maps/FaberTown_Gym/scripts.pory"
+# 158 "data/maps/FaberTown_Gym/scripts.pory"
 	release
 	return
 
 FaberTown_Gym_EventScript_Kittisak_2:
-# 151 "data/maps/FaberTown_Gym/scripts.pory"
+# 154 "data/maps/FaberTown_Gym/scripts.pory"
 	msgbox FaberTown_Gym_EventScript_Kittisak_Text_0
 	goto FaberTown_Gym_EventScript_Kittisak_1
 
 
 FaberTown_Gym_EventScript_Plaque::
-# 159 "data/maps/FaberTown_Gym/scripts.pory"
-	goto_if_set FLAG_BADGE02_GET, FaberTown_Gym_EventScript_Plaque_1
 # 162 "data/maps/FaberTown_Gym/scripts.pory"
+	goto_if_set FLAG_BADGE02_GET, FaberTown_Gym_EventScript_Plaque_1
+# 165 "data/maps/FaberTown_Gym/scripts.pory"
 	msgbox FaberTown_Gym_EventScript_Plaque_Text_1, MSGBOX_SIGN
 	return
 
 FaberTown_Gym_EventScript_Plaque_1:
-# 160 "data/maps/FaberTown_Gym/scripts.pory"
+# 163 "data/maps/FaberTown_Gym/scripts.pory"
 	msgbox FaberTown_Gym_EventScript_Plaque_Text_0, MSGBOX_SIGN
 	return
+
+
+FaberTown_Gym_EventScript_Rematch::
+# 196 "data/maps/FaberTown_Gym/scripts.pory"
+	lock
+# 197 "data/maps/FaberTown_Gym/scripts.pory"
+	faceplayer
+# 198 "data/maps/FaberTown_Gym/scripts.pory"
+	goto_if_set FLAG_DAILY_REMATCH_MERU, FaberTown_Gym_EventScript_Rematch_2
+# 203 "data/maps/FaberTown_Gym/scripts.pory"
+	msgbox FaberTown_Gym_EventScript_Rematch_Text_1, MSGBOX_YESNO
+# 204 "data/maps/FaberTown_Gym/scripts.pory"
+	compare VAR_RESULT, NO
+	goto_if_eq FaberTown_Gym_EventScript_Rematch_5
+# 209 "data/maps/FaberTown_Gym/scripts.pory"
+	closemessage
+# 210 "data/maps/FaberTown_Gym/scripts.pory"
+	trainerbattle_no_intro TRAINER_LEADER_MERU_2, FaberTown_Gym_Text_RematchDefeat
+# 211 "data/maps/FaberTown_Gym/scripts.pory"
+	setflag FLAG_DAILY_REMATCH_MERU
+# 212 "data/maps/FaberTown_Gym/scripts.pory"
+	msgbox FaberTown_Gym_EventScript_Rematch_Text_3
+# 213 "data/maps/FaberTown_Gym/scripts.pory"
+	release
+	end
+
+FaberTown_Gym_EventScript_Rematch_2:
+# 199 "data/maps/FaberTown_Gym/scripts.pory"
+	msgbox FaberTown_Gym_EventScript_Rematch_Text_0
+# 200 "data/maps/FaberTown_Gym/scripts.pory"
+	release
+	end
+
+FaberTown_Gym_EventScript_Rematch_5:
+# 205 "data/maps/FaberTown_Gym/scripts.pory"
+	msgbox FaberTown_Gym_EventScript_Rematch_Text_2
+# 206 "data/maps/FaberTown_Gym/scripts.pory"
+	release
+	end
 
 
 FaberTown_Gym_EventScript_Guide_Text_0:
@@ -342,68 +394,87 @@ FaberTown_Gym_EventScript_Defeated_Text_0:
 	.string "{PLAYER} received the Triumph Badge!$"
 
 FaberTown_Gym_EventScript_Meru_Text_0:
-# 120 "data/maps/FaberTown_Gym/scripts.pory"
+# 123 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Meru: You want the Title Fight? Then\n"
 	.string "earn it.\p"
 	.string "Three rounds in my ring. Talk to the\n"
 	.string "Guide when you're ready.$"
 
 FaberTown_Gym_EventScript_AhSeng_Text_0:
-# 129 "data/maps/FaberTown_Gym/scripts.pory"
+# 132 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Ah Seng: Forty years of kicks, and you\n"
 	.string "walked through them. Not bad.$"
 
 FaberTown_Gym_EventScript_AhSeng_Text_1:
-# 131 "data/maps/FaberTown_Gym/scripts.pory"
+# 134 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Ah Seng: I'm Round 1. Don't waste all\n"
 	.string "your best moves on an old man, eh?$"
 
 FaberTown_Gym_EventScript_Nurul_Text_0:
-# 140 "data/maps/FaberTown_Gym/scripts.pory"
+# 143 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Nurul: You took every punch I threw and\n"
 	.string "kept coming. That's heart.$"
 
 FaberTown_Gym_EventScript_Nurul_Text_1:
-# 142 "data/maps/FaberTown_Gym/scripts.pory"
+# 145 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Nurul: Round 2's mine. By then you'll be\n"
 	.string "tired, and I'll be fresh.$"
 
 FaberTown_Gym_EventScript_Kittisak_Text_0:
-# 151 "data/maps/FaberTown_Gym/scripts.pory"
+# 154 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Kittisak: Three hits, three rounds, one\n"
 	.string "champion. Come back and spar any time.$"
 
 FaberTown_Gym_EventScript_Kittisak_Text_1:
-# 153 "data/maps/FaberTown_Gym/scripts.pory"
+# 156 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Kittisak: I'm the last one before Meru.\n"
 	.string "Most challengers don't make it past me.$"
 
 FaberTown_Gym_EventScript_Plaque_Text_0:
-# 160 "data/maps/FaberTown_Gym/scripts.pory"
+# 163 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Faber Town Pokémon Gym\p"
 	.string "Meru's certified Trainers:\n"
 	.string "{PLAYER}$"
 
 FaberTown_Gym_EventScript_Plaque_Text_1:
-# 162 "data/maps/FaberTown_Gym/scripts.pory"
+# 165 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Faber Town Pokémon Gym\p"
 	.string "Meru's certified Trainers:\n"
 	.string "None yet.$"
 
+FaberTown_Gym_EventScript_Rematch_Text_0:
+# 199 "data/maps/FaberTown_Gym/scripts.pory"
+	.string "One fight a day. Even I have to ice my\n"
+	.string "shins. Tomorrow!$"
+
+FaberTown_Gym_EventScript_Rematch_Text_1:
+# 203 "data/maps/FaberTown_Gym/scripts.pory"
+	.string "Meru: No rounds this time, Champion.\n"
+	.string "Straight to the Title Fight. Gloves on?$"
+
+FaberTown_Gym_EventScript_Rematch_Text_2:
+# 205 "data/maps/FaberTown_Gym/scripts.pory"
+	.string "Then go and skip some rope. I'll be here.$"
+
+FaberTown_Gym_EventScript_Rematch_Text_3:
+# 212 "data/maps/FaberTown_Gym/scripts.pory"
+	.string "Same time tomorrow. I'll be fitter. You'd\n"
+	.string "better be too.$"
+
 FaberTown_Gym_Text_AhSengDefeat::
-# 166 "data/maps/FaberTown_Gym/scripts.pory"
+# 169 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Aiyah! My knees aren't what they were.$"
 
 FaberTown_Gym_Text_NurulDefeat::
-# 170 "data/maps/FaberTown_Gym/scripts.pory"
+# 173 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Hah… you've got a chin on you!$"
 
 FaberTown_Gym_Text_KittisakDefeat::
-# 174 "data/maps/FaberTown_Gym/scripts.pory"
+# 177 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Three hits… and you're still standing?$"
 
 FaberTown_Gym_Text_TitleFight::
-# 178 "data/maps/FaberTown_Gym/scripts.pory"
+# 181 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "The Title Fight!\p"
 	.string "Meru: Three rounds and still on your\n"
 	.string "feet. Good.\p"
@@ -411,11 +482,15 @@ FaberTown_Gym_Text_TitleFight::
 	.string "me everything you've got left!$"
 
 FaberTown_Gym_Text_MeruDefeat::
-# 182 "data/maps/FaberTown_Gym/scripts.pory"
+# 185 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Hah! That's a knockout! The belt is\n"
 	.string "yours!$"
 
 FaberTown_Gym_Text_MeruPost::
-# 186 "data/maps/FaberTown_Gym/scripts.pory"
+# 189 "data/maps/FaberTown_Gym/scripts.pory"
 	.string "Meru: Strength isn't one big hit. It's\n"
 	.string "getting back up, round after round.$"
+
+FaberTown_Gym_Text_RematchDefeat::
+# 217 "data/maps/FaberTown_Gym/scripts.pory"
+	.string "Down again! And I got up slower.$"

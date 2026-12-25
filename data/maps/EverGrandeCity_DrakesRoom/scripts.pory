@@ -43,6 +43,7 @@ EverGrandeCity_DrakesRoom_EventScript_Drake::
 	faceplayer
 	goto_if_set FLAG_DEFEATED_ELITE_4_DRAKE, EverGrandeCity_DrakesRoom_EventScript_PostBattleSpeech
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
+	goto_if_set FLAG_IS_CHAMPION, EverGrandeCity_DrakesRoom_EventScript_Rematch
 	msgbox EverGrandeCity_DrakesRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_MAWRAY, EverGrandeCity_DrakesRoom_Text_Defeat
 	goto EverGrandeCity_DrakesRoom_EventScript_Defeated
@@ -74,3 +75,18 @@ text EverGrandeCity_DrakesRoom_Text_Defeat {
 text EverGrandeCity_DrakesRoom_Text_PostBattleSpeech {
     format("I have nothing left to teach you, and I am glad of it.\pThe Champion is through that door. Walk in as though you had always meant to.")
 }
+
+// ------------------------------------------------------------------ G6: rematch
+// Once the player is Champion: a shorter welcome and the second team (dev_scripts/g6_rematches/install.py)
+raw `
+EverGrandeCity_DrakesRoom_EventScript_Rematch::
+	msgbox EverGrandeCity_DrakesRoom_Text_RematchIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_MAWRAY_2, EverGrandeCity_DrakesRoom_Text_Defeat
+	goto EverGrandeCity_DrakesRoom_EventScript_Defeated
+	end
+`
+
+text EverGrandeCity_DrakesRoom_Text_RematchIntro {
+    format("You came down again. Good.\pSince your last visit, mine have been diving even deeper.")
+}
+// ------------------------------------------------------------------ end of G6
