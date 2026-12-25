@@ -51732,17 +51732,17 @@
               {
                 "min_level": 56,
                 "max_level": 59,
-                "species": "SPECIES_CORSOLA"
+                "species": "SPECIES_LUVDISC"
               },
               {
                 "min_level": 56,
                 "max_level": 59,
-                "species": "SPECIES_CLAMPERL"
+                "species": "SPECIES_CORSOLA"
               },
               {
                 "min_level": 56,
                 "max_level": 60,
-                "species": "SPECIES_LUVDISC"
+                "species": "SPECIES_QWILFISH"
               },
               {
                 "min_level": 56,
@@ -51752,7 +51752,7 @@
               {
                 "min_level": 58,
                 "max_level": 61,
-                "species": "SPECIES_LANTURN"
+                "species": "SPECIES_MANTINE"
               }
             ]
           }
@@ -51800,27 +51800,27 @@
               {
                 "min_level": 57,
                 "max_level": 60,
-                "species": "SPECIES_LANTURN"
+                "species": "SPECIES_CLAMPERL"
               },
               {
                 "min_level": 57,
                 "max_level": 60,
-                "species": "SPECIES_CLAMPERL"
+                "species": "SPECIES_SHELLDER"
               },
               {
                 "min_level": 58,
                 "max_level": 61,
-                "species": "SPECIES_SEADRA"
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_OCTILLERY"
               },
               {
                 "min_level": 59,
                 "max_level": 61,
                 "species": "SPECIES_HUNTAIL"
-              },
-              {
-                "min_level": 59,
-                "max_level": 61,
-                "species": "SPECIES_GOREBYSS"
               }
             ]
           }
@@ -51923,7 +51923,7 @@
               {
                 "min_level": 59,
                 "max_level": 62,
-                "species": "SPECIES_CORSOLA"
+                "species": "SPECIES_STARYU"
               },
               {
                 "min_level": 59,
@@ -51933,12 +51933,12 @@
               {
                 "min_level": 58,
                 "max_level": 60,
-                "species": "SPECIES_STARYU"
+                "species": "SPECIES_STARMIE"
               },
               {
                 "min_level": 60,
                 "max_level": 63,
-                "species": "SPECIES_STARMIE"
+                "species": "SPECIES_CLOYSTER"
               },
               {
                 "min_level": 60,
@@ -52046,12 +52046,12 @@
               {
                 "min_level": 61,
                 "max_level": 64,
-                "species": "SPECIES_LANTURN"
+                "species": "SPECIES_TENTACRUEL"
               },
               {
                 "min_level": 61,
                 "max_level": 64,
-                "species": "SPECIES_HUNTAIL"
+                "species": "SPECIES_DEWGONG"
               },
               {
                 "min_level": 62,
@@ -52061,7 +52061,7 @@
               {
                 "min_level": 62,
                 "max_level": 65,
-                "species": "SPECIES_GOREBYSS"
+                "species": "SPECIES_OMASTAR"
               },
               {
                 "min_level": 64,
