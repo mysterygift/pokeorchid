@@ -91,11 +91,11 @@ def read(d):
     G.face(d)
     e.press("A", after=40)
     said = []
-    for _ in range(60):
+    for _ in range(300):                                             # a new save's text is slow: about six presses a page
         t = text()
         if t and t not in said:
             said.append(t)
-        if G.overworld() and not G.locked():
+        if G.overworld() and not G.locked() and e.r8("sGlobalScriptContextStatus") == 2:      # CONTEXT_SHUTDOWN: `lock` alone doesn't lock the controls
             break
         e.press("A", after=30)
     return said
@@ -145,7 +145,7 @@ try:
     walk_to(11, 10)
     t = read("LEFT")
     for k in ("You are early", "spoke up for me", "model Lotad", "Shelly", "Matt has gone", "Thank you for being in the way"):
-        assert any(k in s for s in t), ("never said", k, t)
+        assert any(k in " ".join(s.split()) for s in t), ("never said", k, t)
     for s in t:
         print("   ", repr(s))
     G.wait()
@@ -159,8 +159,11 @@ try:
     print("after: she's gone, the gauge on the rail:", t, flush=True)
 
     walk_to(10, 14)
-    e.press("DOWN", hold=8, after=20)
-    G.wait()
+    for _ in range(4):                                               # onto the mat, then down again from it
+        e.press("DOWN", hold=8, after=20)
+        G.wait()
+        if here() != MM["MAP_KANTU_FALLS_VISITOR_CENTRE"]:
+            break
     assert here() == MM["MAP_KANTU_FALLS"] and G.where()[1:] == (44, 51), ("out", G.where())
     e.press("UP", hold=8, after=20)
     G.wait()

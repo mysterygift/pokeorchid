@@ -18,12 +18,12 @@ script KantuFalls_VisitorCentre_EventScript_Clerk {
 }
 
 script KantuFalls_VisitorCentre_EventScript_RangerFalls {
-    msgbox(format("Lotad carry smaller Pokémon across the pond. If the pond shrinks, nobody crosses.\p"
+    msgbox(format("Lotad carry smaller Pokémon across the pond.\pIf the pond shrinks, nobody crosses.\p"
                   "You don't have to keep away. You only have to notice them."), MSGBOX_NPC)
 }
 
 script KantuFalls_VisitorCentre_EventScript_RangerMarsh {
-    msgbox(format("A marsh holds on to the rain, so Moongrove doesn't flood. It asks for nothing."), MSGBOX_NPC)
+    msgbox(format("A marsh holds on to the rain, so Moongrove doesn't flood.\pIt asks for nothing."), MSGBOX_NPC)
 }
 
 script KantuFalls_VisitorCentre_EventScript_RangerPlain {
@@ -72,7 +72,7 @@ script KantuFalls_VisitorCentre_EventScript_Names {
     if (var(VAR_WATER_PETITION) == WATER_PETITION_FOR) {
         msgbox(format("Your name is on page nine, under “for”. There's still a blot beside it."), MSGBOX_SIGN)
     } elif (var(VAR_WATER_PETITION) == WATER_PETITION_AGAINST) {
-        msgbox(format("Your name is on page nine, under “against”. Somebody has drawn a Lotad beside it."), MSGBOX_SIGN)
+        msgbox(format("Your name is on page nine, under “against”.\pSomebody has drawn a Lotad beside it."), MSGBOX_SIGN)
     } else {
         msgbox(format("There's an empty line on page nine. It's about the right length for your name."), MSGBOX_SIGN)
     }

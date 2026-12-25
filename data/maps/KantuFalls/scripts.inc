@@ -837,7 +837,7 @@ KantuFalls_EventScript_OldWoman_Text_2:
 KantuFalls_EventScript_OldWoman_Text_3:
 # 40 "data/maps/KantuFalls/scripts.pory"
 	.string "Once or twice a year, the people of\n"
-	.string "Faber Town come to bathe in the falls.\l"
+	.string "Faber Town come to bathe in the falls.\p"
 	.string "The water's full of minerals.$"
 
 KantuFalls_EventScript_Boy_Text_0:

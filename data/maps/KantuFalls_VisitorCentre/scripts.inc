@@ -250,16 +250,16 @@ KantuFalls_VisitorCentre_EventScript_Clerk_Text_0:
 KantuFalls_VisitorCentre_EventScript_RangerFalls_Text_0:
 # 21 "data/maps/KantuFalls_VisitorCentre/scripts.pory"
 	.string "Lotad carry smaller Pokémon across the\n"
-	.string "pond. If the pond shrinks, nobody\l"
-	.string "crosses.\p"
+	.string "pond.\p"
+	.string "If the pond shrinks, nobody crosses.\p"
 	.string "You don't have to keep away. You only\n"
 	.string "have to notice them.$"
 
 KantuFalls_VisitorCentre_EventScript_RangerMarsh_Text_0:
 # 26 "data/maps/KantuFalls_VisitorCentre/scripts.pory"
 	.string "A marsh holds on to the rain, so\n"
-	.string "Moongrove doesn't flood. It asks for\l"
-	.string "nothing.$"
+	.string "Moongrove doesn't flood.\p"
+	.string "It asks for nothing.$"
 
 KantuFalls_VisitorCentre_EventScript_RangerPlain_Text_0:
 # 30 "data/maps/KantuFalls_VisitorCentre/scripts.pory"
@@ -324,8 +324,8 @@ KantuFalls_VisitorCentre_EventScript_Names_Text_1:
 KantuFalls_VisitorCentre_EventScript_Names_Text_2:
 # 75 "data/maps/KantuFalls_VisitorCentre/scripts.pory"
 	.string "Your name is on page nine, under\n"
-	.string "“against”. Somebody has drawn a Lotad\l"
-	.string "beside it.$"
+	.string "“against”.\p"
+	.string "Somebody has drawn a Lotad beside it.$"
 
 KantuFalls_VisitorCentre_EventScript_Names_Text_3:
 # 77 "data/maps/KantuFalls_VisitorCentre/scripts.pory"

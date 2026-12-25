@@ -37,7 +37,7 @@ script KantuFalls_EventScript_OldWoman {
         case WATER_PLANT_OPEN:
             msgbox(format("It's cold again! That's how you know it's the right water."))
         default:
-            msgbox(format("Once or twice a year, the people of Faber Town come to bathe in the falls. The water's full of minerals."))
+            msgbox(format("Once or twice a year, the people of Faber Town come to bathe in the falls.\pThe water's full of minerals."))
     }
     release
 }

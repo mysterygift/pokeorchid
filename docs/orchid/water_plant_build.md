@@ -331,7 +331,7 @@ In the emulator, with `play_courtney.py`, at stage 5 with the five heaters befor
 ### What's built
 
 - **The room,** 21 x 16, is sheet 14 as the owner passed it, with one change: only the left window, so **the right half of the back wall is bare for Professor Palm's findings** (the story plan keeps that wall for them). Installed by `install_centre.py` as `gTileset_KantuFallsVisitorCentre` (417 of 496 tiles, 125 blocks) and `LAYOUT_KANTU_FALLS_VISITOR_CENTRE`, on General; the map is `MAP_KANTU_FALLS_VISITOR_CENTRE` in Kantu Peak's group, with the Lilycove Museum's music.
-- **Its colours.** The drawing has about 150 colours, most of them on the eleven little Pokémon, and a tileset has seven palettes. So palette 6 has what the models stand on (tables, floor), 7 the rest of the room, and 8 to 12 one model each. 63 colours are merged into the nearest one in the same place, the least noticed first, and the ones that still fit are put back. What changed, side by side: `mockups/14b_centre_colours.png`. The differences that show: Marill's red ear tips have gone, the names board's red lines are maroon (still clearly apart from the green), and the pink flowers are peach.
+- **Its colours.** The drawing has about 150 colours, most of them on the eleven little Pokémon, and a tileset has seven palettes. So palette 6 has what the models stand on (tables, floor), 7 the rest of the room, and 8 to 12 one model each. 64 colours are merged into the nearest one in the same place (one of them to keep a black for outside the room, as the game's own rooms have; General has none), the least noticed first, and the ones that still fit are put back. What changed, side by side: `mockups/14b_centre_colours.png`. The differences that show: Marill's red ear tips have gone, the names board's red lines are maroon (still clearly apart from the green), and the pink flowers are peach.
 - **The door at Kantu Falls opens** at stage 7: look C's green doors swing in, frames drawn from the shut door (`graphics/door_anims/kantu_falls_centre.png`, in `field_door.c`), and the square is walkable. Warp 0 at (44, 50) is the falls' first warp. The mat inside goes back out. `install_centre.py` makes the door's changes to stage 7's files, so run it again after `install_site.py falls`.
 - **The crowd: 13 people,** not the plan's 18. The game shows 16 people at once, the player and a following Pokémon included, and the whole room is on screen: so five Rangers (one at each model: the grassland's is new, the sheet had four), the clerk, two Trainers, three children and two parents. Courtney makes 14.
 - **Their lines** are the plan's. The Rangers each say their model's line, and the falls' Ranger adds "You don't have to keep away". New: a small boy at the marsh (Wooper's pond against his bath on Sundays), a mother ("now none of them want to go home"), and the second Trainer, reading the names.
@@ -343,4 +343,18 @@ In the emulator, with `play_courtney.py`, at stage 5 with the five heaters befor
 
 - **Professor Palm's findings** on the bare half of the wall: the research thread's to place.
 - Stage 7 needs Matt beaten (W7), so in an ordinary game nobody can reach the room yet.
+
+### Also in this phase
+
+- **The Water Board's sign at stage 6,** in the owner's words: "Works stopped permanently." then "- Tosa Water Board".
+- **Text boxes over two lines,** found by a better check over the compiled scripts: the falls' old woman, two grunts in the Galleries and two lines in the Reserve (all from W3 and W5) are now split into two boxes. The placeholder signs at Kantu Falls and the Reserve were there before the water plant and are left as they are.
+
+### Tested
+
+In the emulator, on the build with dev merged in:
+
+- `play_centre.py`: at stage 7, out of the centre's door at Kantu Falls to (44, 51); in through it, the door's frames opening, onto the mat at (10, 15). The room is the installed one square for square, black outside, and the people loaded are where the map puts them, Courtney among them. The clerk; the names board for each of the three ways of signing; the marsh's Ranger. Courtney's goodbye from beside her: every line, the gauge put on the rail, and she walks out down the rug. Her flag is set and the rail says the gauge's line. Out through the mat to Kantu Falls and in again: no Courtney, the gauge still there.
+- `play_site.py falls 67`: stages 6 and 7 as before, with the new sign.
+
+**Not tested:** talking to Courtney from below her (she walks round the player then), and the other people's lines beyond those above, which are plain text.
 

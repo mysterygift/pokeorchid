@@ -23,6 +23,10 @@ MATS = ((9, 15), (10, 15), (11, 15))                                # the way ou
 MODELS = {"falls": (7, 6, 7, 4), "marsh": (1, 4, 4, 3), "plain": (16, 4, 4, 3), "cave": (1, 8, 4, 3), "reef": (16, 9, 4, 3)}      # as centre.room() lays the tables
 
 
+BLACK = (0, 0, 0)                                                   # General has no black, so the room's own palette keeps a place for it, for outside the room
+ROOM_FOR = {g: 14 if g == 7 else 15 for g in range(6, 13)}
+
+
 def palettes(m):
     """Seven palettes for a drawing with about 150 colours, most of them on the eleven little Pokémon on the models. The packer lets each 8 x 8
     quarter of a square use two palettes, one per layer, so: slot 6 holds what the models stand on and the room has as well (tables, floor),
@@ -48,7 +52,7 @@ def palettes(m):
         under = {c for c, ks in at.items() if None in ks and len(ks) > 1}
         groups = {6: under, 7: {c for c, ks in at.items() if ks == {None}}}
         groups.update({8 + i: {c for c, ks in at.items() if k in ks} - under for i, k in enumerate(MODELS)})
-        over = [g for g, cs in groups.items() if len(cs) > 15]
+        over = [g for g, cs in groups.items() if len(cs) > ROOM_FOR[g]]
         if not over:
             break
         best = None
@@ -71,7 +75,7 @@ def palettes(m):
     for c in sorted(to, key=lambda c: -first[c] * dist(c, to[c])):
         mine = [q for q, (_, cs) in where.items() if c in cs]
         for g in sorted(groups, key=lambda g: len(groups[g])):
-            if len(groups[g]) >= 15:
+            if len(groups[g]) >= ROOM_FOR[g]:
                 continue
             groups[g].add(c)
             pals = general + list(groups.values())
@@ -86,6 +90,7 @@ def palettes(m):
             if px[x, y][3] and pack.c5(px[x, y]) in to:
                 px[x, y] = tuple(v << 3 | v >> 2 for v in to[pack.c5(px[x, y])]) + (255,)
     full = lambda cs: [(0, 0, 0)] + [tuple(v << 3 | v >> 2 for v in c) for c in sorted(cs)]
+    groups[7] = set(groups[7]) | {BLACK}
     return {g: full(cs) for g, cs in groups.items()}, len(to)
 
 
@@ -175,6 +180,9 @@ def main():
     if pk.why:
         return 1
     left = pack.pack(pk, gauge(m), "With the gauge")
+    e = pk.quad(tuple([BLACK] * 64))[0]
+    dark = pk.add((e,) * 4 + (0,) * 4, pack.COVERED)
+    print("black outside the room: block %#x" % dark)
     x, y = GAUGE_AT
     want = open(kit.ROOT + "/data/maps/KantuFalls_VisitorCentre/scripts.pory").read()
     has = int(__import__("re").search(r"const CENTRE_GAUGE = (0x[0-9A-Fa-f]+)", want).group(1), 16)
@@ -190,7 +198,7 @@ def main():
     d = kit.ROOT + "/data/layouts/" + LAYOUT
     os.makedirs(d, exist_ok=True)
     open(d + "/map.bin", "wb").write(struct.pack("<%dH" % len(cells), *cells))
-    open(d + "/border.bin", "wb").write(struct.pack("<4H", *[0x3FF | SOLID] * 4))        # an empty block, so black outside, as the sea plant's halls
+    open(d + "/border.bin", "wb").write(struct.pack("<4H", *[dark | SOLID] * 4))          # black outside the room, as the game's own rooms
     bad = pack.same(m, g, SET)[1]
     print("differs from the drawing at", bad)
     return 1 if bad else 0
