@@ -1,0 +1,91 @@
+// Orchid W7: Marlin Co.'s Unit 1, "Deliveries round the back", the last of the four units (docs/orchid/water_plant_w7.md, part 1).
+// In from Unit 3's fire door. One overhead crane, Inka Gym's rule: it carries one container for good and steps round three yellow bays,
+// one step a press of A at either of its two controls. The bays are round the stairs to the office: the first fills the corridor in front
+// of them, the second stands on their landing, the third closes the passage from Unit 3's door. dev_scripts/water_plant/w7_proofs.py
+// (unit1) proves that it takes both controls and the walk between them, and that nothing traps the player.
+// The crane's bay is VAR_TEMP_1 (0, 1, 2): kept through battles, put back when the player leaves. Once the player has been up to the
+// office (FLAG_MARLIN_OFFICE_REACHED) the room loads with the container in the third bay, so nobody comes down the stairs to find them
+// blocked. src/marlin_co.c paints the bays (states 0 and 1 are the second and third). The front shutter is raised from the office.
+
+mapscripts IndustrialPark_Unit1_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MARLIN_OFFICE_REACHED)) {
+            setvar(VAR_TEMP_1, 2)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        call(IndustrialPark_Unit1_EventScript_PaintCrane)
+        if (flag(FLAG_MARLIN_FRONT_OPEN)) {
+            setvar(VAR_0x8004, 4)
+            setvar(VAR_0x8005, 19)
+            callnative(MarlinCo_OpenSquare)
+            setvar(VAR_0x8004, 5)
+            callnative(MarlinCo_OpenSquare)
+        }
+    }
+}
+
+// paints the bay in VAR_TEMP_1 over the map (which has the container in the first)
+script IndustrialPark_Unit1_EventScript_PaintCrane {
+    if (var(VAR_TEMP_1) != 0) {
+        copyvar(VAR_0x8004, VAR_TEMP_1)
+        subvar(VAR_0x8004, 1)
+        setvar(VAR_0x8005, TRUE)
+        callnative(MarlinCo_PaintState)
+    }
+}
+
+script IndustrialPark_Unit1_EventScript_ClearCrane {
+    if (var(VAR_TEMP_1) != 0) {
+        copyvar(VAR_0x8004, VAR_TEMP_1)
+        subvar(VAR_0x8004, 1)
+        setvar(VAR_0x8005, FALSE)
+        callnative(MarlinCo_PaintState)
+    }
+}
+
+script IndustrialPark_Unit1_EventScript_Crane {
+    lockall
+    msgbox(format("It's the crane's controls. Move the container to the next yellow bay?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        closemessage
+        playse(SE_SWITCH)
+        waitse
+        call(IndustrialPark_Unit1_EventScript_ClearCrane)
+        addvar(VAR_TEMP_1, 1)
+        if (var(VAR_TEMP_1) >= 3) {
+            setvar(VAR_TEMP_1, 0)
+        }
+        call(IndustrialPark_Unit1_EventScript_PaintCrane)
+        special(DrawWholeMapView)
+        playse(SE_BANG)
+        waitse
+        msgbox(format("The crane runs along its rail and sets the container down."), MSGBOX_DEFAULT)
+    }
+    closemessage
+    releaseall
+}
+
+script IndustrialPark_Unit1_EventScript_Crane1 {
+    call(IndustrialPark_Unit1_EventScript_Crane)
+}
+
+script IndustrialPark_Unit1_EventScript_Crane2 {
+    call(IndustrialPark_Unit1_EventScript_Crane)
+}
+
+script IndustrialPark_Unit1_EventScript_Front {
+    if (!flag(FLAG_MARLIN_FRONT_OPEN)) {
+        msgbox(format("The front shutter is down. It's worked from somewhere up in the office."), MSGBOX_SIGN)
+    }
+}
+
+script IndustrialPark_Unit1_EventScript_GruntFloor {
+    trainerbattle_single(TRAINER_GRUNT_MARLIN_7, format("Nobody gets up to the office! The foreman's orders!"), format("The foreman won't like this one bit."))
+    msgbox(format("The crane drops a box wherever there's a yellow mark."), MSGBOX_AUTOCLOSE)
+}
+
+script IndustrialPark_Unit1_EventScript_GruntWay {
+    trainerbattle_single(TRAINER_GRUNT_MARLIN_8, format("You came through all three units? On your own?"), format("I should have stayed in Unit 3."))
+    msgbox(format("Those are the last papers we've got. The foreman's packing them up as we speak."), MSGBOX_AUTOCLOSE)
+}

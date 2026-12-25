@@ -648,7 +648,7 @@
 #define TRAINER_GRUNT_KANTU_CAVE_3          622 // Orchid: Kantu Cave, W5 (was TRAINER_JAMES_2)
 #define TRAINER_GRUNT_KANTU_CAVE_4          623 // Orchid: Kantu Cave, W5 (was TRAINER_JAMES_3)
 #define TRAINER_COURTNEY_KANTU             624 // Orchid: Courtney in Kantu Cave's Spring, W6 (was TRAINER_JAMES_4)
-#define TRAINER_JAMES_5                     625 // FREE
+#define TRAINER_GRUNT_MARLIN_1             625 // Orchid: Unit 2, by the bay, W7 (was TRAINER_JAMES_5)
 #define TRAINER_NERYS                       626  // Sevii: Outcast Island (was TRAINER_BRICE)
 #define TRAINER_TRENT_1                     627
 #define TRAINER_CASPIAN                     628  // Sevii: Outcast Island (was TRAINER_LENNY)
@@ -659,17 +659,17 @@
 #define TRAINER_TANSY                       633  // Sevii: Pattern Bush (was TRAINER_LUCAS_2)
 #define TRAINER_WILF                        634  // Sevii: Pattern Bush (was TRAINER_MIKE_1)
 #define TRAINER_MERLE                       635  // Sevii: Pattern Bush (was TRAINER_MIKE_2)
-#define TRAINER_TRENT_2                     636 // FREE
-#define TRAINER_TRENT_3                     637 // FREE
-#define TRAINER_TRENT_4                     638 // FREE
-#define TRAINER_TRENT_5                     639 // FREE
+#define TRAINER_GRUNT_MARLIN_2             636 // Orchid: Unit 2, the dispatch office, W7 (was TRAINER_TRENT_2)
+#define TRAINER_GRUNT_MARLIN_3             637 // Orchid: Unit 4, by the belts, W7 (was TRAINER_TRENT_3)
+#define TRAINER_GRUNT_MARLIN_4             638 // Orchid: Unit 4, the sorting floor, W7 (was TRAINER_TRENT_4)
+#define TRAINER_GRUNT_MARLIN_5             639 // Orchid: Unit 3, in the dark, W7 (was TRAINER_TRENT_5)
 #define TRAINER_UNA_AND_KIT                 640  // Sevii: Six Island Gym (was TRAINER_DEZ_AND_LUKE)
 #define TRAINER_LEA_AND_JED                 641
 #define TRAINER_KIRA_AND_DAN_1              642
-#define TRAINER_KIRA_AND_DAN_2              643 // FREE
-#define TRAINER_KIRA_AND_DAN_3              644 // FREE
-#define TRAINER_KIRA_AND_DAN_4              645 // FREE
-#define TRAINER_KIRA_AND_DAN_5              646 // FREE
+#define TRAINER_GRUNT_MARLIN_6             643 // Orchid: Unit 3, the mezzanine, W7 (was TRAINER_KIRA_AND_DAN_2)
+#define TRAINER_GRUNT_MARLIN_7             644 // Orchid: Unit 1, by the crane, W7 (was TRAINER_KIRA_AND_DAN_3)
+#define TRAINER_GRUNT_MARLIN_8             645 // Orchid: Unit 1, the loading dock, W7 (was TRAINER_KIRA_AND_DAN_4)
+#define TRAINER_MARLIN_FOREMAN             646 // Orchid: Unit 1, the office: the last Trainer in the warehouses, W7 (was TRAINER_KIRA_AND_DAN_5)
 #define TRAINER_THADDEUS                    647  // Sevii: Six Island Gym (was TRAINER_JOHANNA)
 #define TRAINER_JUN_HAO                     648
 #define TRAINER_VIVIAN                      649

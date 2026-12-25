@@ -9398,6 +9398,61 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_INDUSTRIAL_PARK_UNIT2",
+      "name": "IndustrialPark_Unit2_Layout",
+      "width": 30,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_IndustrialParkUnit2",
+      "border_filepath": "data/layouts/IndustrialPark_Unit2/border.bin",
+      "blockdata_filepath": "data/layouts/IndustrialPark_Unit2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INDUSTRIAL_PARK_UNIT4",
+      "name": "IndustrialPark_Unit4_Layout",
+      "width": 28,
+      "height": 18,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_IndustrialParkUnit4",
+      "border_filepath": "data/layouts/IndustrialPark_Unit4/border.bin",
+      "blockdata_filepath": "data/layouts/IndustrialPark_Unit4/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INDUSTRIAL_PARK_UNIT3",
+      "name": "IndustrialPark_Unit3_Layout",
+      "width": 26,
+      "height": 18,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_IndustrialParkUnit3",
+      "border_filepath": "data/layouts/IndustrialPark_Unit3/border.bin",
+      "blockdata_filepath": "data/layouts/IndustrialPark_Unit3/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INDUSTRIAL_PARK_UNIT1_OFFICE",
+      "name": "IndustrialPark_Unit1Office_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_IndustrialParkUnit1Office",
+      "border_filepath": "data/layouts/IndustrialPark_Unit1Office/border.bin",
+      "blockdata_filepath": "data/layouts/IndustrialPark_Unit1Office/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INDUSTRIAL_PARK_UNIT1",
+      "name": "IndustrialPark_Unit1_Layout",
+      "width": 30,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_IndustrialParkUnit1",
+      "border_filepath": "data/layouts/IndustrialPark_Unit1/border.bin",
+      "blockdata_filepath": "data/layouts/IndustrialPark_Unit1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_BATTLE_GARDEN_LOTUS_POND",
       "name": "BattleGarden_LotusPond_Layout",
       "width": 26,

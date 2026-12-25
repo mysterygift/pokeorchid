@@ -5453,6 +5453,116 @@ const u16 gTilesetPalettes_KantuFallsVisitorCentre[][16] =
     INCGFX_U16("data/tilesets/secondary/kantu_falls_visitor_centre/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_IndustrialParkUnit2[] = INCGFX_U32("data/tilesets/secondary/industrial_park_unit2/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_IndustrialParkUnit2[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit2/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_IndustrialParkUnit4[] = INCGFX_U32("data/tilesets/secondary/industrial_park_unit4/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_IndustrialParkUnit4[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit4/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_IndustrialParkUnit3[] = INCGFX_U32("data/tilesets/secondary/industrial_park_unit3/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_IndustrialParkUnit3[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit3/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_IndustrialParkUnit1Office[] = INCGFX_U32("data/tilesets/secondary/industrial_park_unit1office/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_IndustrialParkUnit1Office[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1office/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_IndustrialParkUnit1[] = INCGFX_U32("data/tilesets/secondary/industrial_park_unit1/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_IndustrialParkUnit1[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/industrial_park_unit1/palettes/15.pal", ".gbapal"),
+};
+
 // Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
 const u32 gTilesetTiles_BattleGarden[] = INCGFX_U32("data/tilesets/secondary/battle_garden/tiles.png", ".4bpp.fastSmol");
 
