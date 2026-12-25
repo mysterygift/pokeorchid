@@ -367,12 +367,13 @@ def install():
                                                        dict(ins["stats"])))
     if "--dry" in sys.argv:
         return ext, ins
+    grids = {fl: (ins["maps"][fl][0], ins["maps"][fl][1], finish_cells(fl, *ins["maps"][fl], ins["pack"])) for fl in FLOORS}
+    T.cover_people(ins["pack"].metas, ins["pack"].attrs, grids.values())    # nothing drawn over the people
     T.write_tileset(OUT_EXT, ext["pack"].tiles, ext["pack"].metas, ext["pack"].attrs, ext["pals"], ext["pla"])
     T.write_tileset(OUT_INT, ins["pack"].tiles, ins["pack"].metas, ins["pack"].attrs, ins["pals"])
     T.write_layout_bin("ChanguCity", ext["w"], ext["h"], ext["grid"], ext["border"])
     for fl in FLOORS:
-        w, h, cells = ins["maps"][fl]
-        T.write_layout_bin(NAMES[fl], w, h, finish_cells(fl, w, h, cells, ins["pack"]), [0x001] * 4)
+        T.write_layout_bin(NAMES[fl], *grids[fl], [0x001] * 4)
     print("wrote", OUT_EXT, OUT_INT, "and four layouts")
     return ext, ins
 
