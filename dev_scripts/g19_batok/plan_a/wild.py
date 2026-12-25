@@ -2,7 +2,8 @@
 
 The owner approved the east side's levels, "Yes, 32 to 42", rising with the climb (25 Dec). The land tables keep the families
 each cave has today, evolved where the levels have passed them. The water species, the west side's water levels, and the
-weather and music are this session's suggestions, put to the owner on one sheet (mockups/g19_5_water_weather.png).
+weather and music were put to the owner on one sheet (mockups/g19_5_water_weather.png) and approved as drawn: "yep those
+are fine" (25 Dec). stage.py writes OUTSIDE's weather and music into the outside maps' headers.
 
 Writes, under staged/:
   wild_encounters.json   one entry per table (day and night), in src/data/wild_encounters.json's own shape; replace the
@@ -102,7 +103,7 @@ def main():
 
     entries, md = [], ['# Mt. Batok wild Pokemon (G19, staged, not installed)', '',
                        'Written by `wild.py`. East side Lv 32-42 rising with the climb (the owner: "Yes, 32 to 42"). Water, the west '
-                       'side\'s water levels, weather and music are suggestions (sheet `mockups/g19_5_water_weather.png`).', '']
+                       'side\'s water levels, weather and music approved as on `mockups/g19_5_water_weather.png` ("yep those are fine").', '']
     for m in ['MtBatok_1F', 'MtBatok_2F', 'MtBatok_3F', 'MtBatok_East_1F', 'MtBatok_East_2F', 'MtBatok_East_3F', 'MtBatok_LowerFace',
               'MtBatok_East_4F', 'MtBatok_UpperFace', 'MtBatok_Crevice', 'MtBatok_Summit']:
         mj = os.path.join(OUT, m, 'map.json')

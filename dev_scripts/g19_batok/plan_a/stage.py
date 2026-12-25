@@ -60,7 +60,8 @@ CONNECT = {'upper_face': [('up', 'summit', 0)], 'summit': [('down', 'upper_face'
 MAIN = {'east_3f': [(0, 1)], 'lower_face': [(0, 1)], 'east_4f': [(0, 1)], 'upper_face': [(0, 1), (2, 3), (4, 'N')],
         'crevice': [(0, 1), (2, 3)], 'summit': [('S', 'top')]}
 
-# header fields: caves as Batok's caves today, outside as a mountain route (weather and music wait for the owner)
+# header fields: caves as Batok's caves today, outside as a mountain route; outside weather and music as the owner picked
+# (25 Dec, "yep those are fine" to wild.py's OUTSIDE)
 CAVE_HEAD = dict(music='MUS_MT_PYRE', region='REGION_HOENN', region_map_section='MAPSEC_MT_BATOK', requires_flash=False,
                  weather='WEATHER_NONE', map_type='MAP_TYPE_UNDERGROUND', allow_cycling=True, allow_escaping=True, allow_running=True,
                  show_map_name=True, battle_scene='MAP_BATTLE_SCENE_NORMAL')
@@ -384,6 +385,9 @@ def main():
         report += check_map(key, m, ids2, col2)
         report.append('')
         head = dict(id=mid, name=name, layout=lid, **(CAVE_HEAD if kind == 'cave' else FACE_HEAD))
+        if kind != 'cave':
+            import wild
+            head['weather'], head['music'] = wild.OUTSIDE[name][:2]
         head['connections'] = [dict(map=ID[t], offset=o, direction=dr) for dr, t, o in CONNECT.get(key, [])] or None
         head['object_events'] = []
         head['warp_events'] = [dict(x=x, y=y, elevation=col2[y][x][1] or 3, dest_map=ID[t], dest_warp_id=str(i))

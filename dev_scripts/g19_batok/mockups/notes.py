@@ -63,7 +63,7 @@ def main():
         'the east.',
         'The east side opens after Mo\'s Badge, so it runs Lv 32-42, rising from East 1F to the Summit (approved). Today\'s families are '
         'kept and evolved where the levels have passed them. The west side\'s Lv 12-19 stays.',
-        'Water (Surf and the rods), weather and music: suggested on g19_5_water_weather.png.'])
+        'Water (Surf and the rods), weather and music: as on g19_5_water_weather.png (approved).'])
 
     x, y = 40 + col_w + 40, 150
     d.text((x, y), 'Every map', font=fh, fill=COLOURS['main'])
@@ -100,10 +100,10 @@ def main():
         '- The five caves there today re-laid as drawn.',
         '- All 34 Trainer spots filled.',
         '- East side wild levels Lv 32-42, rising with the climb.',
+        '- The water species, weather and music as on g19_5_water_weather.png.',
         '- Meru at the summit. Suggested, for the owner to change: Meru talks first, gives a Black Belt once after the win, then talks of Faber\'s pools.'])
     y = section(x, y, 'Still for the owner to pick', [
-        '1. The water species, Surf and the rods (suggested on g19_5_water_weather.png).',
-        '2. Weather and music outside (suggested on the same sheet).'])
+        'Nothing: every choice is made. G19 is ready to build when the owner says go.'])
     im = im.crop((0, 0, W, max(y, 1800) + 20))
     im.save(os.path.join(HERE, 'g19_4_notes.png'))
 

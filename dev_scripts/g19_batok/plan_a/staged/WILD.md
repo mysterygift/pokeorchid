@@ -1,6 +1,6 @@
 # Mt. Batok wild Pokemon (G19, staged, not installed)
 
-Written by `wild.py`. East side Lv 32-42 rising with the climb (the owner: "Yes, 32 to 42"). Water, the west side's water levels, weather and music are suggestions (sheet `mockups/g19_5_water_weather.png`).
+Written by `wild.py`. East side Lv 32-42 rising with the climb (the owner: "Yes, 32 to 42"). Water, the west side's water levels, weather and music approved as on `mockups/g19_5_water_weather.png` ("yep those are fine").
 
 ## 1F
 - day Surf: Golbat, Wooper, Marill, Quagsire, Azumarill Lv 30-34; rods: old Magikarp, Goldeen, good Barboach, Goldeen, Poliwag, super Whiscash, Goldeen, Poliwhirl, Basculin, Gyarados Lv 30-34

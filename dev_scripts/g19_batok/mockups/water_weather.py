@@ -1,4 +1,4 @@
-"""G19 sheet for the owner: the water Pokémon (Surf and the rods), and weather and music on the outside maps, as suggested.
+"""G19 sheet for the owner: the water Pokémon (Surf and the rods), and weather and music on the outside maps, as approved.
 Reads its lists from plan_a/wild.py, so the sheet and the staged tables can't drift apart. Writes g19_5_water_weather.png.
 
 usage: .venv/bin/python -B dev_scripts/g19_batok/mockups/water_weather.py
@@ -28,7 +28,7 @@ def main():
     f1, fh, f2, fb, fs = font(40, True), font(28, True), font(22), font(22, True), font(17)
     grey, white = (210, 214, 224), (255, 255, 255)
     d.text((40, 30), 'Mt. Batok (G19): water, weather and music', font=f1, fill=white)
-    y = paragraph(d, 40, 88, 'Suggested by this session, for the owner to say yes to or change line by line. Nothing is installed. The land '
+    y = paragraph(d, 40, 88, 'Approved by the owner as drawn (25 Dec): "yep those are fine". Nothing is installed yet. The land '
                   'tables are staged too, at the approved Lv 32-42 rising with the climb (plan_a/staged/WILD.md).', f2, W - 80, (180, 186, 200)) + 30
 
     def row(y, label, names, rates, levels):

@@ -14,7 +14,8 @@ mockup change:
 - The five caves there today (1F, 2F, 3F, East 1F, East 2F) re-laid as drawn: "Yes, as drawn".
 - Every Trainer spot filled: "All 34".
 - Meru at the summit: "Meru".
-- The east side's wild levels: "Yes, 32 to 42". Mountain classes, no rematches (`trainers.py`).
+- The east side's wild levels: "Yes, 32 to 42".
+- The water species, and weather and music outside, as on `mockups/g19_5_water_weather.png`: "yep those are fine". Mountain classes, no rematches (`trainers.py`).
 
 ## The six maps
 
@@ -37,8 +38,8 @@ on the same squares.
    `staged/layouts.json` to `data/layouts/layouts.json`.
 2. **Maps.** Copy `staged/<Map>/map.json` to `data/maps/<Map>/`, and add a `scripts.pory` per map (step 6). The headers use
    Batok's caves' settings today (Mt. Pyre's music, no weather). For the three outside maps, take the weather and music in
-   `staged/outside_headers.json` once the owner says yes (suggested: Lower Face sunny, Upper Face and Summit sunny with
-   clouds, all three Mt. Chimney's tune).
+   `staged/outside_headers.json`, already in their staged map.json (approved: Lower Face sunny, Upper Face and Summit sunny
+   with clouds, all three Mt. Chimney's tune).
 3. **Map group.** Group 8 (`gMapGroup_TosaRoutesAndInteriors`) is full at 128 maps. Add `gMapGroup_MtBatok` with the six
    maps (`staged/map_groups.json`), as Kantu Peak has a group of its own. The five maps there today stay in group 8.
 4. **The five caves there today.** Copy `staged/<Map>/map.bin` over each one's `data/layouts/<Map>/map.bin` (same sizes; the
@@ -73,12 +74,12 @@ on the same squares.
    with the climb, as the owner approved ("Yes, 32 to 42"); the land tables keep today's families, evolved where the levels
    have passed them, and the west side's land tables are unchanged. Surf and fishing tables cover every map with water (1F,
    2F, 3F, East 1F to 4F, both Faces). The water species and the west side's water levels (Lv 30-34, with Kantu Falls) are
-   suggestions on `mockups/g19_5_water_weather.png`; wait for the owner's yes. `staged/WILD.md` lists it all as text.
+   approved as on `mockups/g19_5_water_weather.png` ("yep those are fine"). `staged/WILD.md` lists it all as text.
 8. **Build and walk it** headless (mGBA): Route 302 to Faber Town through 1F to 3F; Route 307 through East 1F (the hiker
    reached before any boulder) and East 2F, the new floors and the Faces to the Summit, with Strength and without Surf; and the
    White Rock's nook.
 
 ## Still open with the owner
 
-The water species (Surf and the rods) and the weather and music outside: both suggested on
-`mockups/g19_5_water_weather.png`, waiting for the owner's yes.
+Nothing. Every choice is made; build when the owner says go. Meru's summit lines, the Black Belt and the pools talk
+are as suggested and can still change at install.
