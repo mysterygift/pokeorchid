@@ -42,8 +42,13 @@ FLAG = [(180, 156, 123), (139, 123, 123), (90, 82, 123), (49, 49, 131)]     # th
 SHADE.update({FLAG[i]: FLAG[i + 1] for i in range(3)})
 LAVA = (205, 49, 0)
 GLOW = {c: R[max(i - 1, 0)] for i, c in enumerate(R)}
+ROUND = "v2"                                  # v1: the first pass; v2: the perspective, shading and colour pass
+WALL6 = {(148, 106, 90): (172, 139, 106), (172, 139, 106): R[0], (115, 74, 57): (148, 106, 90), (82, 41, 49): (115, 74, 57)}
 # the outside's grey stone (the arch) and flame colours, from look B of dungeon.py
-STONE = {k: dg.LOOKS["B"]["pal6"][v[1]] for k, v in dg.LOOKS["B"]["roles"].items()}
+STONE_V1 = {k: dg.LOOKS["B"]["pal6"][v[1]] for k, v in dg.LOOKS["B"]["roles"].items()}
+# v2: the arch and the iron in the cave's own rock, so the walls, sconces and arch share one palette
+STONE_V2 = dict(STONE_V1, a3=R[0], a2=R[1], a1=R[2], a0=R[3], jt=R[4], k=R[5], ib=R[5], ir=R[4])
+STONE = dict(STONE_V1)
 
 # B: the Pyramid's sandstone into the cave's stone, by tone; the grey flagstones and flames keep their colours (the owner's call)
 SAND_TO_CAVE = {(255, 230, 172): R[0], (230, 197, 123): R[0], (180, 156, 123): R[1], (156, 115, 57): R[3],
@@ -92,8 +97,11 @@ class Room:
         self.w, self.h, self.look = w, h, look
         self.im = Image.new("RGBA", (w * 16, h * 16), (0, 0, 0, 255))
         self.solid = set()
+        self.reuse = {}                                # cells that are a Pyramid metatile as it stands: no new tiles
+        self.bottoms = {}                              # cells keeping a Pyramid object's top layer: their new bottom layer
 
     def c(self, x, y, n, layers=(0, 1)):
+        self.reuse.pop((x, y), None)
         if n == FILL:                                  # the dark above the walls: black (pal 10 has spare black slots)
             self.im.paste((0, 0, 0, 255), (x * 16, y * 16, x * 16 + 16, y * 16 + 16))
             return
@@ -101,13 +109,20 @@ class Room:
         self.im.paste(t, (x * 16, y * 16), t)
 
     def p(self, x, y, n, layers=(0, 1)):
+        if layers == (1,):                             # an object's top layer over our ground: the ground is the cost
+            self.bottoms[x, y] = self.im.crop((x * 16, y * 16, x * 16 + 16, y * 16 + 16)).convert("RGB")
         t = meta(PYR, n, layers)
+        if layers == (0, 1) and self.look == "A":
+            self.reuse[x, y] = n
+        else:
+            self.reuse.pop((x, y), None)
         if self.look == "B" and n not in FIRE:
             t = recolour(t, SAND_TO_CAVE)
         self.im.paste(t, (x * 16, y * 16), t)
 
     def put(self, x, y, c):
         if 0 <= x < self.im.width and 0 <= y < self.im.height:
+            self.reuse.pop((x // 16, y // 16), None)
             self.im.putpixel((x, y), tuple(c) + (255,))
 
     def get(self, x, y):
@@ -134,8 +149,9 @@ def sconce(rm, cx, cy):
             d = math.hypot(x - ox, (y - (oy + 2)) * 1.2)
             if d < 9 and 0 <= y < rm.im.height:
                 c = rm.get(x, y)
-                if c in GLOW:
-                    rm.put(x, y, GLOW[c] if d > 4 else GLOW[GLOW[c]])
+                g = {**GLOW, **WALL6} if ROUND == "v2" else GLOW
+                if c in g:
+                    rm.put(x, y, g[c] if d > 4 or g[c] not in g else g[g[c]])
     for y in range(oy + 9, oy + 15):                  # the wall plate and its shadow
         rm.put(ox, y, STONE["ib"]); rm.put(ox - 1, y, STONE["ib"]); rm.put(ox + 1, y + 1, R[5])
     for x in range(ox - 2, ox + 3):
@@ -160,8 +176,9 @@ def side_sconce(rm, cx, cy, east):
             r = math.hypot(x - fx, (y - (oy + 2)) * 1.2)
             if r < 9 and 0 <= y < rm.im.height:
                 c = rm.get(x, y)
-                if c in GLOW:
-                    rm.put(x, y, GLOW[c] if r > 4 else GLOW[GLOW[c]])
+                g = {**GLOW, **WALL6} if ROUND == "v2" else GLOW
+                if c in g:
+                    rm.put(x, y, g[c] if r > 4 or g[c] not in g else g[g[c]])
     for y in range(oy + 8, oy + 14):                  # the plate on the wall's edge
         rm.put(edge, y, STONE["ib"])
     for i in range(0, 6):                             # the arm out to the bowl
@@ -195,7 +212,7 @@ def arch(rm, cx, foot_y):
             r = cv.px[y][x]
             if r == "k":                                  # steps going down: lighter at the lip, then black
                 d = foot_y - y
-                rm.put(x, y, R[3] if d in (1, 2) else R[4] if d in (5, 6) else R[5] if d in (9, 10) else (16, 12, 24))
+                rm.put(x, y, R[3] if d in (1, 2) else R[4] if d in (5, 6) else R[5] if d in (9, 10) else (0, 0, 0))
             elif r:
                 rm.put(x, y, STONE[r])
 
@@ -219,7 +236,11 @@ def ridge_mask(conn):
 
 
 def ridge_piece(conn, floor, seed):
-    """a 16 x 16 RGBA piece: the ridge's rough top seen from above, its face below, outlined, shadow on the floor"""
+    """a 16 x 16 RGBA piece: the ridge's rough top seen from above, its face below, outlined, shadow on the floor.
+    v2: the cave wall's own darker rock (no longer sandy on the grey flagstones), and a taller face"""
+    global T1, FH
+    T1, FH = (9, 5) if ROUND == "v1" else (8, 6)
+    k = 0 if ROUND == "v1" else 1                          # v2 shifts the whole ramp a step darker
     rnd = random.Random(seed)
     t = floor.copy()
     top = ridge_mask(conn)
@@ -242,17 +263,17 @@ def ridge_piece(conn, floor, seed):
                 c = px[sx, sy][:3]
                 px[sx, sy] = SHADE.get(c, c) + (255,)
     for (x, y) in top:
-        c = R[1]
+        c = R[1 + k]
         if (x - 1, y) not in top and x > 0 or (x, y - 1) not in top and y > 0:
-            c = R[0]                                       # lit rim, top and left
+            c = R[0 + k]                                   # lit rim, top and left
         if (x + 1, y) not in top and x < 15:
-            c = R[3]
+            c = R[3 + k]
         px[x, y] = c + (255,)
     for _ in range(3):                                     # a few cracks on the top
         x, y = rnd.randint(X0 + 2, X1 - 2), rnd.randint(T0 + 2, T1 - 1)
         for _ in range(rnd.randint(2, 4)):
-            if (x, y) in top and px[x, y][:3] == R[1]:
-                px[x, y] = R[2] + (255,)
+            if (x, y) in top and px[x, y][:3] == R[1 + k]:
+                px[x, y] = R[2 + k] + (255,)
             x += rnd.choice((-1, 0, 1)); y += rnd.choice((0, 1))
     for (x, y) in face:
         lit = (x - 1, y) not in face and (x - 1, y) not in top
@@ -409,6 +430,20 @@ def dark(im, cx, cy, r=32):
 LAVA_IDS = (0x2BD, 0x21C, 0x333)   # gTileset_Lavaridge: still lava, and two bubbling
 
 
+def lava_light(rm, lava):
+    """v2: the lava lights the rock walls round it, warm and strongest at their foot"""
+    g = {**GLOW, **WALL6}
+    hot = {(x * 16 + i, y * 16 + j) for x, y in lava for i in range(16) for j in range(16)}
+    for y in range(rm.im.height):
+        for x in range(rm.im.width):
+            if (x, y) in hot:
+                continue
+            d = min((abs(x - hx) + abs(y - hy) for hx, hy in ((x, y + 1), (x, y + 3), (x, y + 6), (x + 1, y), (x + 3, y), (x - 1, y), (x - 3, y), (x + 6, y), (x - 6, y)) if (hx, hy) in hot), default=99)
+            c = rm.get(x, y)
+            if d <= 6 and c in g:
+                rm.put(x, y, g[c] if d > 2 or g[c] not in g else g[g[c]])
+
+
 def lava_lips(rm, stone, lava):
     """the flagstones' edge seen over the lava: a 3 px face on the south, a dark rim at the sides, the lava glowing at the foot"""
     for x, y in stone:
@@ -464,6 +499,8 @@ def deepest(look):
         rm.p(14, y, 0x216); rm.p(20, y, 0x216)
     rm.p(13, 5, 0x216); rm.p(21, 5, 0x216)
     lava_lips(rm, stone, set(lava_cells) - stone)
+    if ROUND == "v2":
+        lava_light(rm, set(lava_cells) - stone)
     # sconces along the back wall, the outside's arch behind the Master, and sconces down both sides' faces
     for x in (7, 10, 13, 21, 24, 27):
         sconce(rm, x, 3)
@@ -513,49 +550,101 @@ def side_by_side(*ims, gap=12):
     return out
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
-    # lobby
+def budget(rooms, pieces):
+    """what installing it costs gTileset_BattlePyramid: new 8x8 tiles (flips merged), new metatiles, and the palettes the
+    new tiles need (each tile in one palette of 15 colours: a tile that can't be is a clash)"""
+    pyr_pals = [[tuple(c) for c in PYR.pal(i)] for i in (6, 7, 8)]
+    cells, tiles = {}, {}
+    def add(img):
+        key = img.tobytes()
+        if key in cells:
+            return
+        cells[key] = img
+        for ty in (0, 8):
+            for tx in (0, 8):
+                t = img.crop((tx, ty, tx + 8, ty + 8))
+                vs = [t, t.transpose(Image.FLIP_LEFT_RIGHT), t.transpose(Image.FLIP_TOP_BOTTOM), t.transpose(Image.ROTATE_180)]
+                k = min(v.tobytes() for v in vs)
+                tiles[k] = set(t.get_flattened_data())
+    for rm in rooms:
+        im = rm.im.convert("RGB")
+        for y in range(rm.h):
+            for x in range(rm.w):
+                if (x, y) in rm.bottoms:
+                    add(rm.bottoms[x, y])
+                elif (x, y) not in rm.reuse:
+                    add(im.crop((x * 16, y * 16, x * 16 + 16, y * 16 + 16)))
+    for t in pieces:
+        add(t.convert("RGB"))
+    pals, clash, old = [], 0, 0
+    for cols in sorted(tiles.values(), key=len, reverse=True):
+        if any(cols <= set(pp) for pp in pyr_pals):
+            old += 1
+            continue
+        if len(cols) > 15:
+            clash += 1
+            continue
+        best = min((p for p in pals if len(p | cols) <= 15), key=lambda p: len(p | cols), default=None)
+        if best is None:
+            pals.append(set(cols))
+        else:
+            best |= cols
+    from collections import Counter
+    use = Counter(c for cols in tiles.values() for c in cols)
+    return {"metatiles": len(cells), "tiles": len(tiles), "in old palettes": old, "new palettes": len(pals),
+            "palette sizes": [len(p) for p in pals], "clashes": clash, "colours": len(use), "by use": use.most_common()}
+
+
+def sheets(rnd):
+    """every picture of one round; returns the rooms and pieces for the budget"""
+    global ROUND
+    ROUND = rnd
+    STONE.clear(); STONE.update(STONE_V2 if rnd == "v2" else STONE_V1)
+    v = rnd + "_"
     w, h, g = layout("LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY")
-    before = render(w, h, g, PYR).convert("RGBA")
-    shots = [label(stand(stand(before, HIKER, 7, 12), BRENDAN_N, 7, 14).convert("RGB"), "BEFORE: the Pyramid's lobby")]
-    for look, name in (("A", "A: Pyramid stone kept"), ("B", "B: all cave stone")):
-        im = lobby(look).im
-        shots.append(label(stand(stand(im, HIKER, 7, 12), BRENDAN_N, 7, 14).convert("RGB"), name))
-    side_by_side(*shots).save(OUT + "v1_lobby.png")
-    # a floor
+    lob = lobby("A")
     shapes = ridge_shapes()
     cells, start = floor_cells()
-    b = floor_before(cells)
     a, pieces = floor_after(cells, shapes)
-    sx, sy = start
-    a_dark = dark(stand(a.convert("RGBA"), BRENDAN_N, sx, sy).convert("RGB"), sx * 16 + 8, sy * 16 + 4)
-    crop = lambda im: im.crop((max(0, sx * 16 - 112), max(0, sy * 16 - 72), max(0, sx * 16 - 112) + 240, max(0, sy * 16 - 72) + 160))
-    side_by_side(label(b, "BEFORE: a deep floor (16 random squares)", 1), label(a, "AFTER: grey flagstones, rock ridges, a ladder down", 1),
-                 label(crop(a_dark), "AFTER, as the player sees it at first", 2)).save(OUT + "v1_floor.png")
-    # the 16 squares, after
+    deep = deepest("A")
+    return lob, a, start, pieces, deep, shapes
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    ppl = lambda im, a, b: stand(stand(im.copy(), HIKER, *a), BRENDAN_N, *b).convert("RGB")
+    r1 = sheets("v1")
+    r2 = sheets("v2")
+    # lobby: before, V1, V2
+    w, h, g = layout("LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY")
+    before = render(w, h, g, PYR).convert("RGBA")
+    side_by_side(label(ppl(before, (7, 12), (7, 14)), "BEFORE"), label(ppl(r1[0].im, (7, 12), (7, 14)), "V1 (look A)"),
+                 label(ppl(r2[0].im, (7, 12), (7, 14)), "V2: second pass")).save(OUT + "v2_lobby.png")
+    # floor: V1 and V2 of the same floor, and the squares in V2
+    sx, sy = r2[2]
+    cx0, cy0 = min(max(0, sx * 16 - 112), 512 - 240), min(max(0, sy * 16 - 72), 512 - 160)
+    crop = lambda im: im.crop((cx0, cy0, cx0 + 240, cy0 + 160))
+    f1 = stand(r1[1].convert("RGBA"), BRENDAN_N, sx, sy).convert("RGB")
+    f2 = stand(r2[1].convert("RGBA"), BRENDAN_N, sx, sy).convert("RGB")
+    side_by_side(label(crop(f1), "V1, lit (a screen's worth)", 3), label(crop(f2), "V2: darker rock ridges, taller faces", 3)).save(OUT + "v2_floor.png")
     sq = Image.new("RGB", (4 * 136, 4 * 136), (24, 22, 34))
     flr = meta(PYR, FLOOR)
+    shapes, pieces = r2[5], r2[3]
     for s in range(16):
         w, h, g = layout("LAYOUT_BATTLE_PYRAMID_SQUARE%02d" % (s + 1))
         t = Image.new("RGBA", (128, 128))
         for i, v in enumerate(g):
             n = v & 1023
-            p = pieces.get(n) or (ridge_piece(shapes[n], flr, n) if n in shapes else exit_down() if n == 0x28E else flr)
+            p = pieces.get(n) or (exit_down() if n == 0x28E else flr)
             t.paste(p, (i % 8 * 16, i // 8 * 16), p)
         sq.paste(t.convert("RGB"), (s % 4 * 136, s // 4 * 136))
-    label(sq, "AFTER: the 16 squares every floor is built from", 2).save(OUT + "v1_squares.png")
+    label(sq, "V2: the 16 squares every floor is built from").save(OUT + "v2_squares.png")
     # floor 30
     w, h, g = layout("LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP")
-    tb = render(w, h, g, PYR).convert("RGBA")
-    before = label(stand(stand(tb, HIKER, 17, 7), BRENDAN_N, 17, 9).convert("RGB"), "BEFORE: floor 30, the Pyramid's top")
-    looks = {}
-    for look, name in (("A", "A: Pyramid stone kept"), ("B", "B: all cave stone")):
-        im = deepest(look).im
-        looks[look] = label(stand(stand(im, HIKER, 17, 7), BRENDAN_N, 17, 9).convert("RGB"), "AFTER " + name + ": the chamber at the bottom")
-    side_by_side(before, looks["A"]).save(OUT + "v1_deepest.png")
-    side_by_side(looks["A"], looks["B"]).save(OUT + "v1_deepest_ab.png")
-    print("ridge pieces:", {"%x" % k: v for k, v in sorted(shapes.items())})
+    side_by_side(label(ppl(r1[4].im, (17, 7), (17, 9)), "V1 (look A)"), label(ppl(r2[4].im, (17, 7), (17, 9)), "V2: second pass")).save(OUT + "v2_deepest.png")
+    b = budget([r2[0], r2[4]], list(r2[3].values()) + [exit_down()])
+    print("V2 budget:", b)
+    return b
 
 
 if __name__ == "__main__":
