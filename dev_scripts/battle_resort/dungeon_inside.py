@@ -99,6 +99,9 @@ class Room:
         self.solid = set()
         self.reuse = {}                                # cells that are a Pyramid metatile as it stands: no new tiles
         self.bottoms = {}                              # cells keeping a Pyramid object's top layer: their new bottom layer
+        self.layered = {}                              # ... and which Pyramid metatile's top layer
+        self.dirty = set()                             # cells painted on after their metatile went down
+        self.lava = {}                                 # lava cells: which Lavaridge metatile
 
     def c(self, x, y, n, layers=(0, 1)):
         self.reuse.pop((x, y), None)
@@ -111,6 +114,7 @@ class Room:
     def p(self, x, y, n, layers=(0, 1)):
         if layers == (1,):                             # an object's top layer over our ground: the ground is the cost
             self.bottoms[x, y] = self.im.crop((x * 16, y * 16, x * 16 + 16, y * 16 + 16)).convert("RGB")
+            self.layered[x, y] = n
         t = meta(PYR, n, layers)
         if layers == (0, 1) and self.look == "A":
             self.reuse[x, y] = n
@@ -123,6 +127,7 @@ class Room:
     def put(self, x, y, c):
         if 0 <= x < self.im.width and 0 <= y < self.im.height:
             self.reuse.pop((x // 16, y // 16), None)
+            self.dirty.add((x // 16, y // 16))
             self.im.putpixel((x, y), tuple(c) + (255,))
 
     def get(self, x, y):
@@ -255,6 +260,7 @@ def ridge_piece(conn, floor, seed):
             for d in range(1, FH + 1):
                 if y + d < 16:
                     face.add((x, y + d))
+    RIDGE_ROCK[seed] = top | face                          # the installer puts these in the top layer, the floor below
     px = t.load()
     # floor shadow along the foot and up the right side, inside the cell
     for (x, y) in face | top:
@@ -285,6 +291,7 @@ def ridge_piece(conn, floor, seed):
 
 
 FILL = -1             # the dark above the walls, drawn black
+RIDGE_ROCK = {}
 RIDGE_IDS = range(0x260, 0x275)
 
 
@@ -398,12 +405,17 @@ def exit_down():
     hole = meta(CAVE, EXIT_DOWN)
     t = flr.copy()
     ground = {(148, 106, 90), (115, 74, 57), (172, 139, 106)}
+    HOLE.clear()
     for y in range(1, 15):
         for x in range(1, 15):
             c = hole.getpixel((x, y))
             if c[:3] not in ground:
                 t.putpixel((x, y), c)
+                HOLE.add((x, y))
     return t
+
+
+HOLE = set()
 
 
 def floor_after(cells, shapes):
@@ -469,8 +481,10 @@ def deepest(look):
     lava_cells = [(x, y) for y in range(TOP, BOT + 1) for x in range(L, Rt + 1)]
     rnd = random.Random(30)
     for x, y in lava_cells:                 # Lavaridge's lava: mostly still, some cells bubbling (both animated in the game)
-        t = meta(LAVARIDGE, rnd.choices(LAVA_IDS, (14, 3, 3))[0])
+        n = rnd.choices(LAVA_IDS, (14, 3, 3))[0]
+        t = meta(LAVARIDGE, n)
         rm.im.paste(t, (x * 16, y * 16), t)
+        rm.lava[x, y] = n
     for x in range(L, Rt + 1):
         rm.c(x, 2, 0x2F9); rm.c(x, 3, 0x2F9)
     rm.c(L - 1, 1, 0x2EB); rm.c(Rt + 1, 1, 0x2EC)
