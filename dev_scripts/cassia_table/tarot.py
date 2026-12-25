@@ -11,7 +11,7 @@ the old one's place (the owner's rules, 25 December 2026).
 
 Writes mockups/tarot_deck.png (every card and the back) and mockups/tarot_screens.png (the deal, the pick, the battle, the redraw).
 
-    .venv/bin/python -B dev_scripts/cassia_table/tarot.py
+    .venv/bin/python -B dev_scripts/cassia_table/tarot.py [install]      install: graphics/tarot, for src/tarot.c
 """
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -305,5 +305,45 @@ def deck_sheet():
     out = os.path.join(HERE, 'mockups', 'tarot_deck.png'); o.save(out); print(out)
 
 
+# ---------------------------------------------------------------- for the game: graphics/tarot (src/tarot.c)
+def indexed(im, path):
+    """RGBA to a 16-colour PNG, index 0 see-through"""
+    im = im.convert('RGBA'); cols = []
+    for p in im.getdata():
+        if p[3] and p[:3] not in cols: cols.append(p[:3])
+    assert len(cols) <= 15, (path, len(cols))
+    out = Image.new('P', im.size); out.putpalette([255, 0, 255] + [v for c in cols for v in c] + [0] * 3 * (15 - len(cols)))
+    out.putdata([cols.index(p[:3]) + 1 if p[3] else 0 for p in im.getdata()]); out.save(path)
+
+
+def mon_layer(entry):
+    """the Pokémon as it sits on the card, cut to the panel: 64x64, drawn over the card at (0, 13)"""
+    full = card(entry); bare = frame(*entry[3]); layer = Image.new('RGBA', (64, 64))
+    fp, bp, lp = full.load(), bare.load(), layer.load()
+    for y in range(64):
+        for x in range(7, 57):
+            if fp[x, y + 13] != bp[x, y + 13] and not (entry[1] in ('The Moon', 'The Star', 'Death', 'The High Priestess') and fp[x, y + 13][:3] == CREAM):
+                lp[x, y] = fp[x, y + 13]
+    return layer
+
+
+def face_frame(entry):
+    """the card without its Pokémon: what the Pokémon layer goes over"""
+    full = card(entry); layer = mon_layer(entry); c = full.copy(); cp, lp = c.load(), layer.load(); bare = frame(*entry[3]).load()
+    for y in range(64):
+        for x in range(64):
+            if lp[x, y][3]: cp[x, y + 13] = bare[x, y + 13]
+    return c
+
+
+def export():
+    d = os.path.join(ROOT, 'graphics', 'tarot'); os.makedirs(d, exist_ok=True)
+    indexed(back(), os.path.join(d, 'back.png'))
+    for k, e in enumerate(DECK):
+        indexed(face_frame(e), os.path.join(d, 'card_%02d.png' % k)); indexed(mon_layer(e), os.path.join(d, 'mon_%02d.png' % k))
+    print(d)
+
+
 if __name__ == '__main__':
     deck_sheet(); screens()
+    if 'install' in sys.argv[1:]: export()

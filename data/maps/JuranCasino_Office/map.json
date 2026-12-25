@@ -44,7 +44,7 @@
       "flag": "FLAG_TEMP_2"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "graphics_id": "OBJ_EVENT_GFX_CASSIA",
       "x": 7,
       "y": 3,
       "elevation": 3,
@@ -54,6 +54,49 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "JuranCasino_Office_EventScript_Desk",
+      "flag": "FLAG_TEMP_3",
+      "local_id": "LOCALID_JURAN_CASINO_CASSIA"
+    },
+    {
+      "local_id": "LOCALID_JURAN_CASINO_VINCE",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JuranCasino_Office_EventScript_Croupier",
+      "flag": "FLAG_TEMP_3"
+    },
+    {
+      "local_id": "LOCALID_JURAN_CASINO_MAE",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 10,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JuranCasino_Office_EventScript_Croupier",
+      "flag": "FLAG_TEMP_3"
+    },
+    {
+      "local_id": "LOCALID_JURAN_CASINO_IRIS",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 12,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JuranCasino_Office_EventScript_Croupier",
       "flag": "FLAG_TEMP_3"
     }
   ],

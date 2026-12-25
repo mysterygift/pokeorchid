@@ -5762,6 +5762,29 @@ BattleScript_OrchidAnnounce::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+@ Cassia's table (include/tarot.h, src/tarot.c): the cards turned before the battle, or dealt now, then every three turns
+BattleScript_TarotFirstDraw::
+	callnative BS_TarotDraw
+BattleScript_TarotStart::
+	callnative BS_TarotNextRule
+	.4byte BattleScript_TarotStartDone
+	printfromtable gTarotRuleStringIds
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_TarotStart
+BattleScript_TarotStartDone:
+	end3
+
+BattleScript_TarotDraw::
+	callnative BS_TarotDraw
+BattleScript_TarotDrawRule:
+	callnative BS_TarotNextRule
+	.4byte BattleScript_TarotDrawDone
+	printfromtable gTarotRuleStringIds
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_TarotDrawRule
+BattleScript_TarotDrawDone:
+	return
+
 BattleScript_OrchidHeal::
 	printfromtable gOrchidHealStringIds
 	goto BattleScript_TurnHeal

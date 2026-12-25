@@ -674,3 +674,9 @@ gSpecials::
 	def_special FrigoCave_SetIce
 	def_special Tanoby_CheckWord
 	def_special Tanoby_CountLetters
+	@ Orchid: Cassia's table at the Juran City casino (src/tarot.c)
+	def_special Tarot_StartRun
+	def_special Tarot_EndRun
+	def_special Tarot_FieldDeal, waitstate=1
+	def_special Tarot_FieldTurnOthers
+	def_special Tarot_FieldEndDeal
