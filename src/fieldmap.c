@@ -231,6 +231,48 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
     }
 }
 
+// Orchid: a map draws its neighbours' cells with its own tileset, so a neighbour's secondary blocks near the seam come
+// out as garbage. Where that would show, the neighbour is drawn with a stand-in instead: General's forest, crowns on
+// even rows and trunks on odd ones, as the treelines along the seams are. Only when the two maps' secondary tilesets
+// differ; the real cells come back as soon as you cross. (G4: the Bura library's roof, seen from East Tosa Reserve.)
+struct ConnectionStandIn
+{
+    u16 layoutId;
+    u8 x0, y0, x1, y1;          // the neighbour's cells, inclusive
+};
+
+static const struct ConnectionStandIn sConnectionStandIns[] =
+{
+    {LAYOUT_BURA_CITY, 2, 1, 14, 6},
+};
+
+#define METATILE_FOREST_CROWN_LEFT  0x1D4
+#define METATILE_FOREST_TRUNK_LEFT  0x1E4
+
+static void StandInConnection(s32 x, s32 y, const struct MapHeader *connectedMapHeader, s32 x2, s32 y2, s32 width, s32 height)
+{
+    u32 i;
+    s32 sx, sy;
+
+    if (connectedMapHeader->mapLayout->secondaryTileset == gMapHeader.mapLayout->secondaryTileset)
+        return;
+    for (i = 0; i < ARRAY_COUNT(sConnectionStandIns); i++)
+    {
+        const struct ConnectionStandIn *s = &sConnectionStandIns[i];
+        if (s->layoutId != connectedMapHeader->mapLayoutId)
+            continue;
+        for (sy = max(y2, s->y0); sy <= min(y2 + height - 1, s->y1); sy++)
+        {
+            for (sx = max(x2, s->x0); sx <= min(x2 + width - 1, s->x1); sx++)
+            {
+                u16 *cell = &gBackupMapLayout.map[gBackupMapLayout.width * (y + sy - y2) + x + sx - x2];
+                u16 id = ((sy & 1) ? METATILE_FOREST_TRUNK_LEFT : METATILE_FOREST_CROWN_LEFT) + (sx & 1);
+                *cell = (*cell & ~MAPGRID_METATILE_ID_MASK) | id | MAPGRID_COLLISION_MASK;
+            }
+        }
+    }
+}
+
 static void FillConnection(s32 x, s32 y, const struct MapHeader *connectedMapHeader, s32 x2, s32 y2, s32 width, s32 height)
 {
     s32 i;
@@ -248,6 +290,7 @@ static void FillConnection(s32 x, s32 y, const struct MapHeader *connectedMapHea
         dest += gBackupMapLayout.width;
         src += mapWidth;
     }
+    StandInConnection(x, y, connectedMapHeader, x2, y2, width, height);
 }
 
 static void FillSouthConnection(const struct MapHeader *mapHeader, const struct MapHeader *connectedMapHeader, s32 offset)

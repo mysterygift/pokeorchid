@@ -9,7 +9,7 @@ G3_RUNNER / G3_PORT as in dev_scripts/g3_city_hall/play.py, for a private port. 
   3  today's paper: the hawkers at first, then the newest story news as its flags are set
   4  the reader's trade: she asks for a Psyduck, and "No" leaves her be
   5  the room's collision against the layout: shelves and desks block, the rugs don't
-  6  outside: Bura's warp 10 at the library door, in and out again; then the view from East Tosa Reserve's south edge
+  6  outside: Bura's warp 10 at the library door, in and out again; then from East Tosa Reserve's south edge the library's cells are the forest
 """
 import json
 import os
@@ -159,10 +159,17 @@ for _ in range(3):
 g.wait(30)
 g.shot("05a_reserve_gap")
 p = g.pos()
-for d in ["UP"] * 2 + ["LEFT"] * 10:
+for d in ["LEFT"] * 10:
     g.step(d)
 g.wait(30)
 g.shot("05b_reserve_edge")
-log(ok and p[3] != ES.NUM["BuraCity"], "the view from East Tosa Reserve's south edge: from %s to %s (shots 05a, 05b)" % (p, g.pos()))
-
+w, h, ptr = struct.unpack("<iiI", e.read(e.sym("gBackupMapLayout"), 12))
+live = struct.unpack("<%dH" % (w * h), e.read(ptr, w * h * 2))
+# Bura's (bx, by) is the Reserve's (bx + 16, 80 + by); the buffer has 7 cells of margin
+cells = {(bx, by): live[(80 + by + 7) * w + bx + 16 + 7] & 0x3FF for bx in range(2, 15) for by in range(1, 7)}
+trees = all(v == (0x1E4 if by & 1 else 0x1D4) + (bx & 1) for (bx, by), v in cells.items())
+outside = live[(80 + 7 + 7) * w + 8 + 16 + 7] & 0x3FF                 # Bura (8, 7), the path: drawn as it is
+log(ok and p[3] != ES.NUM["BuraCity"] and trees and outside == 0x208,
+    "from East Tosa Reserve the library's cells are the treeline: %s, path below 0x%X (shots 05a, 05b, at %s)" % (
+        trees, outside, g.pos()[:2]))
 print("\n%d of %d passed" % (sum(ok for ok, _ in ES.RESULTS), len(ES.RESULTS)))
