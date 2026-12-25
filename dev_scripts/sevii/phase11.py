@@ -113,9 +113,9 @@ M = lambda n: 'MAP_' + K.const(n)                                     # noqa: E7
 def lugia():
     s = A.whirl_sea(); K.layout(WS, sea_cells(s), s.w, 'gTileset_General', 'gTileset_SeviiWhirl', border=[0x1170] * 4)
     K.new_map(WS, 'SIX_SEVEN_STRAIT', music='MUS_RG_SEVII_67', kind='OCEAN_ROUTE', show=True, run=True, bike=True, group=GROUP,
-              connections=[dict(map='MAP_SEVII_SEA_ROUTE_D', offset=0, direction='down')], warps=[warp(20, 17, M(BS), 0)],
+              connections=[dict(map='MAP_SEVII_SEA_ROUTE_D', offset=-80, direction='down')], warps=[warp(20, 17, M(BS), 0)],
               objects=[ball(17, 26, 'PEARL_STRING', 'WHIRL_SEA')])
-    join('SeviiSeaRouteD', WS, 'up', 0)
+    join('SeviiSeaRouteD', WS, 'up', 80)                              # D grew 80 squares west (dev_scripts/sevii_sea_routes)
     g, _, _, _ = A.bronze_hollow(); walk = {1, 2, 4, A.EXIT}
     K.layout(BS, [v | 3 << 12 if v in walk else v | 1 << 10 for r in g for v in r], len(g[0]), 'gTileset_General', 'gTileset_SeviiWhirl', border=[ROCK | 1 << 10] * 4)
     K.new_map(BS, 'BRONZE_SHRINE', music='MUS_RG_SEVII_DUNGEON', kind='ROUTE', show=True, group=GROUP,
@@ -174,8 +174,8 @@ def kyogre():
               objects=[obj('KYOGRE_FRONT', 9, 22, 'SovalTrench_End_EventScript_Kyogre', 'FACE_DOWN', 'FLAG_TEMP_11', 'LOCALID_TRENCH_KYOGRE', z=1)],
               steps=[step(x, 26, 'VAR_TEMP_1', 0, 'SovalTrench_End_EventScript_Kyogre') for x in range(5, 15)])
     for m in (UT, TE, TD): scripts(m)
-    add_warp('Underwater_SeviiSeaRouteD', warp(4, 4, M(UT), 0), 0)
-    f = 'data/layouts/Underwater_SeviiSeaRouteD/map.bin'; b = bytearray(open(K.P(f), 'rb').read()); i = (4 * 40 + 4) * 2
+    add_warp('Underwater_SeviiSeaRouteD', warp(84, 4, M(UT), 0), 0)   # S7's floor sits 80 squares east since the sea routes grew
+    f = 'data/layouts/Underwater_SeviiSeaRouteD/map.bin'; b = bytearray(open(K.P(f), 'rb').read()); i = (4 * 120 + 84) * 2
     assert struct.unpack_from('<H', b, i)[0] & 1023 == 0x22E; struct.pack_into('<H', b, i, 0x22E); open(K.P(f), 'wb').write(b)     # the cave mouth: open now
 
 

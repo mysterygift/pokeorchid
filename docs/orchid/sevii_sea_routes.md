@@ -133,20 +133,22 @@ S7's Trainers and items keep their places (moved 80 squares east on D).
 |---|---|---|
 | A | Picnicker on Driftwood Key, Bug Catcher in Gull Isle's grass, Swimmer on the tide flats, Tuber on the Two Island sandbar, Swimmer in the reef garden, Fisherman on Gull Isle's beach | Big Pearl, Miracle Seed; on the floor, a Star Piece |
 | B | Hiker and Picnicker on Kin Isle, Swimmers in the channel and at the turn, Swimmer by the islets, Fisherman on the port flats | Hard Stone, Max Revive; on the floor, a Big Pearl |
-| C | Picnicker and Hiker on Hoppip Isle, Fisherman on the sand spit, Swimmers in the reach and on the flats, Tuber on the flats | Sun Stone, Big Pearl; on the floor, a Heart Scale |
+| C | Picnicker and Hiker on Hoppip Isle, Fisherman on the sand spit, Swimmers in the reach and on the flats, Tuber on the flats | Sun Stone, Leaf Stone; on the floor, a Heart Scale |
 | C2 | Tuber on the wades, Picnicker and Bug Catcher on the Twin Isles, Fisherman on a beach, Swimmers in the kelp reach and by Five's rocks | King's Rock, Silver Powder; on the floor, Mystic Water |
 | D2 | Swimmer and Tuber in Seven's lee, Picnicker and Hiker on Tern Isle, Swimmer in the sound, Fisherman on the driftwood flats | Sharp Beak, Nugget; on the floor, a Dragon Scale |
 | D | Black Belt and Hiker on Raven Isle, Swimmers at Rookery Rocks, on the slack water and by Raven Isle, Fisherman on Raven Isle's beach | Dusk Stone, Black Glasses; on the floor, a PP Up |
 
-They're Lv. 58 to 64, as S7's are. The Trainers speak in Sevii's voice: happy, welcoming and plain, with nobody saying "Outsider".
+B's Max Revive and D's Black Glasses each stand on a small sandbar of their own, so they can be picked up on foot.
 
-**What that needs, counted with the checkers on 25 December 2026:**
+They're Lv. 58 to 64, as S7's are, and their teams are Kanto and Johto Pokémon only. Three names were already taken by other Trainers, so the new ones are Hamish, Bonnie and Brennan. The Trainers speak in Sevii's voice: happy, welcoming and plain, with nobody saying "Outsider".
 
-| What | Needed | Free | Checker |
-|---|---|---|---|
-| Trainer slots | 36 | 237 marked `// FREE` (Sevii stays below 600) | `dev_scripts/trainer_slots/check_free.py` |
-| Item-ball flags | 18 | 120 | `dev_scripts/flag_slots/check_free.py` |
-| Story or hide flags | 0 | 165 story, 88 hide | the same |
+**What they took, counted with the checkers on 25 December 2026:**
+
+| What | Taken | Free before | Free after | Checker |
+|---|---|---|---|---|
+| Trainer slots | 36, from the middle of Sevii's list (below 600) | 237 marked `// FREE` | 201 | `dev_scripts/trainer_slots/check_free.py` |
+| Item-ball flags | 18, each renamed with `// Sevii (was ...)` | 120 | 102 | `dev_scripts/flag_slots/check_free.py` |
+| Story or hide flags | 0 | 165 story, 88 hide | the same | the same |
 
 ### Wild Pokémon
 
@@ -186,7 +188,7 @@ The owner's three sheets are in `dev_scripts/supplied_art/sevii_tilesets_2026-12
 |---|---|
 | A | `parasol_blue`, `parasol_red` and `palm` on Driftwood Key; `palm_sand` on the tide flats and Gull Isle |
 | B | `tree_pair` and `tree_small` on the shelf and the channel beach; `boulders` on Kin Isle |
-| C | `palm`, `palm_sand` and `tree_pair` on Hoppip Isle; `parasol_green` on the sand spit |
+| C | `palm`, `palm_sand` and `tree_pair` on Hoppip Isle; `parasol_green` on the beach past Four Island |
 | C2 | `palm_sand`, `tree_pair`, `boulders` and `parasol_red` on the Twin Isles |
 | D2 | `tree_small`, `boulders` and `palm_sand` on Tern Isle |
 | D | `boulders` on Raven Isle's east beach |
@@ -202,7 +204,13 @@ The owner's three sheets are in `dev_scripts/supplied_art/sevii_tilesets_2026-12
 - the cliff mounds, which are drawn from above;
 - the town pieces.
 
-**Installing them:** the sea routes use no Sevii Islands secondary tiles at all, only General's. So the pieces go into a small secondary tileset of their own, `gTileset_SeviiSea`, which the six maps switch to. It has four palettes (palms, parasols, round trees and boulders), and each piece's cells are drawn over the plain grass or sand it stands on. The kelp and rocks go at the end of the Underwater set, in its unused palette 12. Nothing that other sessions use changes.
+**Installing them:** the sea routes use no Sevii Islands secondary tiles of their own, only General's. So the pieces go into a small secondary tileset of their own, `gTileset_SeviiSea`, which the six maps switch to. It has four palettes in slots 6 to 9 (palms, parasols, round trees and boulders), and each piece's cells are drawn over the plain grass or sand it stands on (`install.lay_pieces`; a ground with two layers is merged into one first).
+
+**The islands' edges:** the game draws the strip of a joined map you can see across a join with the *current* map's tilesets. Two, Four and Seven Island have 17 Sevii Islands squares within 8 squares of their joins to the routes, so those squares go into `gTileset_SeviiSea` at the same numbers, with their tiles and Sevii Islands' palette 10, and the pieces are numbered round them (`install.keep_island_edges`). That makes the set 506 metatiles long (most of them blank) with 91 tiles. Without it, the islands' edges would show the pieces' art seen from the route.
+
+**The sea floor's kelp and rocks** go in the Underwater set's blank, unused slots: 5 metatiles and 20 tiles, with palette 12. The slots 496 to 499 are never used, because the seaweed animation writes there. `data/tilesets/secondary/underwater/sevii_sea_routes.json` records the set's old length and the slots taken, so a rerun undoes them first.
+
+Nothing that other sessions use changes.
 
 ## When it's built
 
