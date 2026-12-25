@@ -785,3 +785,6 @@ const u16 gMetatileAttributes_ChanguCity[] = INCBIN_U16("data/tilesets/secondary
 
 const u16 gMetatiles_ChanguCityHall[] = INCBIN_U16("data/tilesets/secondary/changu_city_hall/metatiles.bin");
 const u16 gMetatileAttributes_ChanguCityHall[] = INCBIN_U16("data/tilesets/secondary/changu_city_hall/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipDeck[] = INCBIN_U16("data/tilesets/secondary/matt_ship_deck/metatiles.bin");
+const u16 gMetatileAttributes_MattShipDeck[] = INCBIN_U16("data/tilesets/secondary/matt_ship_deck/metatile_attributes.bin");

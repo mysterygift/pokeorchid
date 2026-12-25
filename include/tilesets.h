@@ -181,5 +181,6 @@ extern const struct Tileset gTileset_MattShipPassage;
 extern const struct Tileset gTileset_MattShipCabins;
 extern const struct Tileset gTileset_MattShipCanteen;
 extern const struct Tileset gTileset_MattShipBridge;
+extern const struct Tileset gTileset_MattShipDeck;
 
 #endif //GUARD_tilesets_H

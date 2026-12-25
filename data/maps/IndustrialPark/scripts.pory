@@ -1,19 +1,21 @@
 // W7: Unit 2's shutter is raised while the story is at stage 6 (Courtney has named it), and Unit 1's once it has been opened from inside.
-// From stage 7 the police have shut them both. Each opening is two squares wide and two high (dev_scripts/water_plant/w7_park.py): the
-// upper row, gTileset_TosaPort's 0x2D6, is the shutter's lip over the dark and stays solid; the lower row, 0x2DB, is a door.
-const METATILE_SHUTTER_RAISED_TOP = 0x2D6
+// From stage 7 the police have shut them both. Each is the new water plant's shutter, two squares wide and two high, shut on the map
+// (look C2, sheet 33; dev_scripts/water_plant/w7_park.py --c2). Raised one square, its striped bottom row (0x3AD, 0x3AE) fills the
+// opening's upper row and stays solid; the dark doorway below, 0x2DB, is a door.
+const METATILE_SHUTTER_RAISED_LEFT = 0x3AD
+const METATILE_SHUTTER_RAISED_RIGHT = 0x3AE
 const METATILE_SHUTTER_RAISED_DOOR = 0x2DB
 
 mapscripts IndustrialPark_MapScripts {
     MAP_SCRIPT_ON_LOAD {
         if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
-            setmetatile(8, 16, METATILE_SHUTTER_RAISED_TOP, TRUE)
-            setmetatile(9, 16, METATILE_SHUTTER_RAISED_TOP, TRUE)
+            setmetatile(8, 16, METATILE_SHUTTER_RAISED_LEFT, TRUE)
+            setmetatile(9, 16, METATILE_SHUTTER_RAISED_RIGHT, TRUE)
             setmetatile(8, 17, METATILE_SHUTTER_RAISED_DOOR, FALSE)
             setmetatile(9, 17, METATILE_SHUTTER_RAISED_DOOR, FALSE)
             if (flag(FLAG_MARLIN_FRONT_OPEN)) {
-                setmetatile(6, 8, METATILE_SHUTTER_RAISED_TOP, TRUE)
-                setmetatile(7, 8, METATILE_SHUTTER_RAISED_TOP, TRUE)
+                setmetatile(6, 8, METATILE_SHUTTER_RAISED_LEFT, TRUE)
+                setmetatile(7, 8, METATILE_SHUTTER_RAISED_RIGHT, TRUE)
                 setmetatile(6, 9, METATILE_SHUTTER_RAISED_DOOR, FALSE)
                 setmetatile(7, 9, METATILE_SHUTTER_RAISED_DOOR, FALSE)
             }

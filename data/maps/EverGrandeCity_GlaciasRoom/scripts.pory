@@ -42,6 +42,7 @@ EverGrandeCity_GlaciasRoom_EventScript_Glacia::
 	faceplayer
 	goto_if_set FLAG_DEFEATED_ELITE_4_GLACIA, EverGrandeCity_GlaciasRoom_EventScript_PostBattleSpeech
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
+	goto_if_set FLAG_IS_CHAMPION, EverGrandeCity_GlaciasRoom_EventScript_Rematch
 	msgbox EverGrandeCity_GlaciasRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_STERN, EverGrandeCity_GlaciasRoom_Text_Defeat
 	goto EverGrandeCity_GlaciasRoom_EventScript_Defeated
@@ -71,3 +72,18 @@ text EverGrandeCity_GlaciasRoom_Text_Defeat {
 text EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech {
     format("I have met typhoons with worse manners and less force.\pThere is one more of us ahead of you. Mawray trains in deeper water than I ever sailed, so take a good breath first.")
 }
+
+// ------------------------------------------------------------------ G6: rematch
+// Once the player is Champion: a shorter welcome and the second team (dev_scripts/g6_rematches/install.py)
+raw `
+EverGrandeCity_GlaciasRoom_EventScript_Rematch::
+	msgbox EverGrandeCity_GlaciasRoom_Text_RematchIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_STERN_2, EverGrandeCity_GlaciasRoom_Text_Defeat
+	goto EverGrandeCity_GlaciasRoom_EventScript_Defeated
+	end
+`
+
+text EverGrandeCity_GlaciasRoom_Text_RematchIntro {
+    format("Welcome back aboard, Champion. I have taken on more crew since you last sailed with us.\pBrace yourself.")
+}
+// ------------------------------------------------------------------ end of G6

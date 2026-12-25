@@ -9847,6 +9847,39 @@
       "border_filepath": "data/layouts/ChanguCity_CityHall_3F/border.bin",
       "blockdata_filepath": "data/layouts/ChanguCity_CityHall_3F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DRAKE_BASE_CAMP_PRACTICE_WALL",
+      "name": "DrakeBaseCamp_PracticeWall_Layout",
+      "width": 24,
+      "height": 30,
+      "primary_tileset": "gTileset_General_Tiksi",
+      "secondary_tileset": "gTileset_DrakeCamp",
+      "border_filepath": "data/layouts/DrakeBaseCamp_PracticeWall/border.bin",
+      "blockdata_filepath": "data/layouts/DrakeBaseCamp_PracticeWall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MATT_SHIP_DECK",
+      "name": "MattShip_Deck_Layout",
+      "width": 50,
+      "height": 21,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MattShipDeck",
+      "border_filepath": "data/layouts/MattShip_Deck/border.bin",
+      "blockdata_filepath": "data/layouts/MattShip_Deck/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE312_ANCHORAGE",
+      "name": "Route312_Anchorage_Layout",
+      "width": 61,
+      "height": 33,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MattShipDeck",
+      "border_filepath": "data/layouts/Route312_Anchorage/border.bin",
+      "blockdata_filepath": "data/layouts/Route312_Anchorage/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

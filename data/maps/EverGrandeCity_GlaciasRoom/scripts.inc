@@ -87,58 +87,84 @@ EverGrandeCity_GlaciasRoom_EventScript_Glacia::
 # 44 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 # 45 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	msgbox EverGrandeCity_GlaciasRoom_Text_IntroSpeech, MSGBOX_DEFAULT
+	goto_if_set FLAG_IS_CHAMPION, EverGrandeCity_GlaciasRoom_EventScript_Rematch
 # 46 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	trainerbattle_no_intro TRAINER_STERN, EverGrandeCity_GlaciasRoom_Text_Defeat
+	msgbox EverGrandeCity_GlaciasRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 # 47 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	goto EverGrandeCity_GlaciasRoom_EventScript_Defeated
+	trainerbattle_no_intro TRAINER_STERN, EverGrandeCity_GlaciasRoom_Text_Defeat
 # 48 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	end
+	goto EverGrandeCity_GlaciasRoom_EventScript_Defeated
 # 49 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-
-# 50 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-EverGrandeCity_GlaciasRoom_EventScript_PostBattleSpeech::
-# 51 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	msgbox EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
-# 52 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	release
-# 53 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 	end
-# 54 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+# 50 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 
-# 55 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-EverGrandeCity_GlaciasRoom_EventScript_Defeated::
-# 56 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	setflag FLAG_DEFEATED_ELITE_4_GLACIA
-# 57 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	call PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles
-# 58 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+# 51 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+EverGrandeCity_GlaciasRoom_EventScript_PostBattleSpeech::
+# 52 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 	msgbox EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
-# 59 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+# 53 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 	release
+# 54 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+	end
+# 55 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+
+# 56 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+EverGrandeCity_GlaciasRoom_EventScript_Defeated::
+# 57 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+	setflag FLAG_DEFEATED_ELITE_4_GLACIA
+# 58 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+	call PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles
+# 59 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+	msgbox EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
 # 60 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+	release
+# 61 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+	end
+
+# 78 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+
+# 79 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+EverGrandeCity_GlaciasRoom_EventScript_Rematch::
+# 80 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+	msgbox EverGrandeCity_GlaciasRoom_Text_RematchIntro, MSGBOX_DEFAULT
+# 81 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+	trainerbattle_no_intro TRAINER_STERN_2, EverGrandeCity_GlaciasRoom_Text_Defeat
+# 82 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+	goto EverGrandeCity_GlaciasRoom_EventScript_Defeated
+# 83 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 	end
 
 EverGrandeCity_GlaciasRoom_Text_IntroSpeech::
-# 63 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+# 64 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 	.string "Welcome aboard. I am Captain Stern of\n"
 	.string "the Elite Four.\p"
 	.string "I sailed the seas for thirty years, and\n"
 	.string "I learned that a crew is only as good as\l"
 	.string "its ship. So I train Steel-type Pokémon.\p"
+	.string "Some of this crew came aboard at Holon,\n"
+	.string "where the sea does strange things to\l"
+	.string "Pokémon. You won't have met anything\l"
+	.string "like them in other waters.\p"
 	.string "Storms have broken on us before now.\n"
 	.string "Show me what sort of weather you are!$"
 
 EverGrandeCity_GlaciasRoom_Text_Defeat::
-# 67 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+# 68 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 	.string "We have run aground. That was finely\n"
 	.string "done.$"
 
 EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech::
-# 71 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+# 72 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 	.string "I have met typhoons with worse manners\n"
 	.string "and less force.\p"
 	.string "There is one more of us ahead of you.\n"
 	.string "Mawray trains in deeper water than I\l"
 	.string "ever sailed, so take a good breath\l"
 	.string "first.$"
+
+EverGrandeCity_GlaciasRoom_Text_RematchIntro::
+# 86 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
+	.string "Welcome back aboard, Champion. I have\n"
+	.string "taken on more crew since you last\l"
+	.string "sailed with us.\p"
+	.string "Brace yourself.$"

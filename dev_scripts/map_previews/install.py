@@ -98,7 +98,7 @@ if __name__ == "__main__":
                 screen(os.path.join(OLD, n)).save(os.path.join(OLD, n, "preview.png"))
         sys.exit()
     jobs = [(k, os.path.join(HERE, "mockups", v, k + ".png")) for k, v in PICKS.items()]
-    for new in (os.path.join(HERE, "mockups", v) for v in ("new", "sevii", "sevii_old", "plants")):
+    for new in (os.path.join(HERE, "mockups", v) for v in ("new", "sevii", "sevii_old", "plants", "special")):
         jobs += [(f[:-4], os.path.join(new, f)) for f in sorted(os.listdir(new)) if f.endswith(".png") and not f.startswith(("sheet", "v1_"))]
     for k, f in dict(jobs).items():                               # plants last: its Desalination Plant replaces the one in new
         convert(k, f)

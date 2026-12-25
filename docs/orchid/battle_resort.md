@@ -84,7 +84,7 @@ The gateway's back wall goes at the bottom, and you come in under an arch, walk 
 |---|---|---|
 | **Battle Spire** | The tower, as now | At the end of the main street |
 | **Battle Club** | The old Battle Dome, as a concert hall | Top left |
-| **Battle Dungeon** | The old Battle Pike: you walk into a giant Seviper's mouth | Top right |
+| **Battle Dungeon** | A cave in a rocky knoll deep in the woods, under a stone arch with a torch either side (it was a giant Seviper's mouth till 2026-12-25) | Top right, up a trail through the trees |
 | **Battle Factory** | The old golden Battle Factory | Left |
 | **Battle Garden** | The Japanese hall, with hedges and flowers round it | Right |
 | **Battle Market** | A big top with food stalls and parasol tables | Bottom right |
@@ -98,6 +98,11 @@ The gateway's back wall goes at the bottom, and you come in under an arch, walk 
   - `install_wheel.py` put it in. It takes the squares at columns 40-47, rows 8-17, where a hedge, some flowers and three trees stood. Only the platform is solid; you can walk behind the wheel.
   - It turns 4 degrees every 8 frames. 18 pictures bring it round to the same colours. They're in `data/tilesets/secondary/battle_park/anim/wheel`, and `TilesetAnim_BattlePark` copies 197 tiles at a time.
   - Those 197 tiles have to sit together, so they took the end of the park's secondary tileset, and the tiles that were there moved to the primary. 29 tiles and 17 blocks are left.
+- **The Battle Dungeon** (2026-12-25, V2 picked by the owner) matches its map preview: a cave in a grey-stone knoll, a stone arch with a keystone over the door and a torch on a post either side.
+  - It's in the north-east corner, door at (55, 7). From the plaza a trail goes in at (56, 21), north to a ride, west along it, up a lane beside the Ferris wheel into a glade, and east to the cave: about 30 steps. Column 47 is left to the wheel.
+  - Art: `dungeon.py` (the knoll drawn as solids, the arch, torches, trail and woods). Mockups in `mockups/dungeon/`: `v1_pieces.png` (two colourings), `v2_map.png` (the one built). `install_dungeon.py` put it in.
+  - 140 tiles (15 of them in the primary) in the Seviper's old slots and the free ones, 43 blocks in the Seviper's. Palette 6 is the stone's; the flames are in `06.pla`, so they stay lit at night. 17 tiles and 31 blocks are left.
+  - The door is still warp 2, so the Pyramid lobby's exit still lands there. Don't rerun `install_park.py` now: it would bring the Seviper back.
 
 ### The Night Safari
 
@@ -298,7 +303,7 @@ Assumptions, made without asking the owner:
 
 - The park has a pair of its own: `gTileset_BattlePark` and `gTileset_BattleParkPrimary`. The second is `gTileset_General` with the pieces the park doesn't use taken out. It works because the park only meets other maps through doors.
 - That makes room for everything on the mockup, so **all seven stall designs stay**. General's pieces keep their numbers and their moving flowers.
-- **Room left after the Ferris wheel:** 29 tile slots, all in the primary, and palette 6 is empty.
+- **Room left after the Ferris wheel and the Dungeon:** 17 tile slots and 31 blocks. Palette 6 is the Dungeon's stone.
 - Every piece keeps the tiles and colours of the map it came from. Only eight small tiles on the arches, and two by the Garden, are matched to near colours.
 - If `gTileset_General` is redrawn one day, the park's copy won't follow by itself.
 

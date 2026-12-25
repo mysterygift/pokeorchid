@@ -347,145 +347,197 @@ InkaCity_Gym_EventScript_LiftToEntrance::
 
 InkaCity_Gym_EventScript_Leader::
 # 201 "data/maps/InkaCity_Gym/scripts.pory"
-	trainerbattle_single TRAINER_LEADER_FREA, InkaCity_Gym_Text_Intro, InkaCity_Gym_Text_Defeat, InkaCity_Gym_EventScript_Defeated, NO_MUSIC
-# 202 "data/maps/InkaCity_Gym/scripts.pory"
-	lock
-# 203 "data/maps/InkaCity_Gym/scripts.pory"
-	faceplayer
+	goto_if_set FLAG_IS_CHAMPION, InkaCity_Gym_EventScript_Leader_3
+InkaCity_Gym_EventScript_Leader_1:
 # 204 "data/maps/InkaCity_Gym/scripts.pory"
-	msgbox InkaCity_Gym_Text_Post
+	trainerbattle_single TRAINER_LEADER_FREA, InkaCity_Gym_Text_Intro, InkaCity_Gym_Text_Defeat, InkaCity_Gym_EventScript_Defeated, NO_MUSIC
 # 205 "data/maps/InkaCity_Gym/scripts.pory"
+	lock
+# 206 "data/maps/InkaCity_Gym/scripts.pory"
+	faceplayer
+# 207 "data/maps/InkaCity_Gym/scripts.pory"
+	msgbox InkaCity_Gym_Text_Post
+# 208 "data/maps/InkaCity_Gym/scripts.pory"
 	goto InkaCity_Gym_EventScript_WayDown
 	return
 
+InkaCity_Gym_EventScript_Leader_2:
+# 202 "data/maps/InkaCity_Gym/scripts.pory"
+	goto InkaCity_Gym_EventScript_Rematch
+	goto InkaCity_Gym_EventScript_Leader_1
+
+InkaCity_Gym_EventScript_Leader_3:
+# 201 "data/maps/InkaCity_Gym/scripts.pory"
+	goto_if_set FLAG_BADGE08_GET, InkaCity_Gym_EventScript_Leader_2
+	goto InkaCity_Gym_EventScript_Leader_1
+
 
 InkaCity_Gym_EventScript_Defeated::
-# 209 "data/maps/InkaCity_Gym/scripts.pory"
-	setflag FLAG_BADGE08_GET
-# 210 "data/maps/InkaCity_Gym/scripts.pory"
-	settrainerflag TRAINER_KOK_LEONG
-# 211 "data/maps/InkaCity_Gym/scripts.pory"
-	settrainerflag TRAINER_ANAND
 # 212 "data/maps/InkaCity_Gym/scripts.pory"
-	settrainerflag TRAINER_TERENCE
+	setflag FLAG_BADGE08_GET
 # 213 "data/maps/InkaCity_Gym/scripts.pory"
-	settrainerflag TRAINER_ISKANDAR
+	settrainerflag TRAINER_KOK_LEONG
 # 214 "data/maps/InkaCity_Gym/scripts.pory"
-	settrainerflag TRAINER_MUTHU
+	settrainerflag TRAINER_ANAND
 # 215 "data/maps/InkaCity_Gym/scripts.pory"
-	settrainerflag TRAINER_YONG_SHENG
+	settrainerflag TRAINER_TERENCE
 # 216 "data/maps/InkaCity_Gym/scripts.pory"
-	settrainerflag TRAINER_FARID
+	settrainerflag TRAINER_ISKANDAR
 # 217 "data/maps/InkaCity_Gym/scripts.pory"
-	playfanfare MUS_OBTAIN_BADGE
+	settrainerflag TRAINER_MUTHU
 # 218 "data/maps/InkaCity_Gym/scripts.pory"
-	message InkaCity_Gym_EventScript_Defeated_Text_0
+	settrainerflag TRAINER_YONG_SHENG
 # 219 "data/maps/InkaCity_Gym/scripts.pory"
-	waitfanfare
+	settrainerflag TRAINER_FARID
 # 220 "data/maps/InkaCity_Gym/scripts.pory"
-	waitmessage
+	playfanfare MUS_OBTAIN_BADGE
 # 221 "data/maps/InkaCity_Gym/scripts.pory"
-	msgbox InkaCity_Gym_Text_Post
+	message InkaCity_Gym_EventScript_Defeated_Text_0
 # 222 "data/maps/InkaCity_Gym/scripts.pory"
+	waitfanfare
+# 223 "data/maps/InkaCity_Gym/scripts.pory"
+	waitmessage
+# 224 "data/maps/InkaCity_Gym/scripts.pory"
+	msgbox InkaCity_Gym_Text_Post
+# 225 "data/maps/InkaCity_Gym/scripts.pory"
 	goto InkaCity_Gym_EventScript_WayDown
 	return
 
 
 InkaCity_Gym_EventScript_WayDown::
-# 226 "data/maps/InkaCity_Gym/scripts.pory"
+# 229 "data/maps/InkaCity_Gym/scripts.pory"
 	msgbox InkaCity_Gym_EventScript_WayDown_Text_0, MSGBOX_YESNO
-# 227 "data/maps/InkaCity_Gym/scripts.pory"
+# 230 "data/maps/InkaCity_Gym/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq InkaCity_Gym_EventScript_WayDown_2
 InkaCity_Gym_EventScript_WayDown_1:
-# 232 "data/maps/InkaCity_Gym/scripts.pory"
+# 235 "data/maps/InkaCity_Gym/scripts.pory"
 	release
 	end
 
 InkaCity_Gym_EventScript_WayDown_2:
-# 228 "data/maps/InkaCity_Gym/scripts.pory"
+# 231 "data/maps/InkaCity_Gym/scripts.pory"
 	closemessage
-# 229 "data/maps/InkaCity_Gym/scripts.pory"
+# 232 "data/maps/InkaCity_Gym/scripts.pory"
 	playse SE_ELEVATOR
-# 230 "data/maps/InkaCity_Gym/scripts.pory"
+# 233 "data/maps/InkaCity_Gym/scripts.pory"
 	goto InkaCity_Gym_EventScript_LiftToEntrance
 	goto InkaCity_Gym_EventScript_WayDown_1
 
 
 InkaCity_Gym_EventScript_Guide::
-# 251 "data/maps/InkaCity_Gym/scripts.pory"
+# 254 "data/maps/InkaCity_Gym/scripts.pory"
 	lock
-# 252 "data/maps/InkaCity_Gym/scripts.pory"
+# 255 "data/maps/InkaCity_Gym/scripts.pory"
 	faceplayer
-# 253 "data/maps/InkaCity_Gym/scripts.pory"
+# 256 "data/maps/InkaCity_Gym/scripts.pory"
 	goto_if_set FLAG_BADGE08_GET, InkaCity_Gym_EventScript_Guide_2
-# 258 "data/maps/InkaCity_Gym/scripts.pory"
+# 261 "data/maps/InkaCity_Gym/scripts.pory"
 	msgbox InkaCity_Gym_EventScript_Guide_Text_1
-# 259 "data/maps/InkaCity_Gym/scripts.pory"
+# 262 "data/maps/InkaCity_Gym/scripts.pory"
 	release
 	end
 
 InkaCity_Gym_EventScript_Guide_2:
-# 254 "data/maps/InkaCity_Gym/scripts.pory"
+# 257 "data/maps/InkaCity_Gym/scripts.pory"
 	msgbox InkaCity_Gym_EventScript_Guide_Text_0
-# 255 "data/maps/InkaCity_Gym/scripts.pory"
+# 258 "data/maps/InkaCity_Gym/scripts.pory"
 	release
 	end
 
 
 InkaCity_Gym_EventScript_KokLeong::
-# 266 "data/maps/InkaCity_Gym/scripts.pory"
+# 269 "data/maps/InkaCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_KOK_LEONG, InkaCity_Gym_Text_KokLeongIntro, InkaCity_Gym_Text_KokLeongDefeat
-# 267 "data/maps/InkaCity_Gym/scripts.pory"
+# 270 "data/maps/InkaCity_Gym/scripts.pory"
 	msgbox InkaCity_Gym_EventScript_KokLeong_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 InkaCity_Gym_EventScript_Anand::
-# 280 "data/maps/InkaCity_Gym/scripts.pory"
+# 283 "data/maps/InkaCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_ANAND, InkaCity_Gym_Text_AnandIntro, InkaCity_Gym_Text_AnandDefeat
-# 281 "data/maps/InkaCity_Gym/scripts.pory"
+# 284 "data/maps/InkaCity_Gym/scripts.pory"
 	msgbox InkaCity_Gym_EventScript_Anand_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 InkaCity_Gym_EventScript_Terence::
-# 294 "data/maps/InkaCity_Gym/scripts.pory"
+# 297 "data/maps/InkaCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_TERENCE, InkaCity_Gym_Text_TerenceIntro, InkaCity_Gym_Text_TerenceDefeat
-# 295 "data/maps/InkaCity_Gym/scripts.pory"
+# 298 "data/maps/InkaCity_Gym/scripts.pory"
 	msgbox InkaCity_Gym_EventScript_Terence_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 InkaCity_Gym_EventScript_Iskandar::
-# 308 "data/maps/InkaCity_Gym/scripts.pory"
+# 311 "data/maps/InkaCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_ISKANDAR, InkaCity_Gym_Text_IskandarIntro, InkaCity_Gym_Text_IskandarDefeat
-# 309 "data/maps/InkaCity_Gym/scripts.pory"
+# 312 "data/maps/InkaCity_Gym/scripts.pory"
 	msgbox InkaCity_Gym_EventScript_Iskandar_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 InkaCity_Gym_EventScript_Muthu::
-# 322 "data/maps/InkaCity_Gym/scripts.pory"
+# 325 "data/maps/InkaCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_MUTHU, InkaCity_Gym_Text_MuthuIntro, InkaCity_Gym_Text_MuthuDefeat
-# 323 "data/maps/InkaCity_Gym/scripts.pory"
+# 326 "data/maps/InkaCity_Gym/scripts.pory"
 	msgbox InkaCity_Gym_EventScript_Muthu_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 InkaCity_Gym_EventScript_YongSheng::
-# 336 "data/maps/InkaCity_Gym/scripts.pory"
+# 339 "data/maps/InkaCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_YONG_SHENG, InkaCity_Gym_Text_YongShengIntro, InkaCity_Gym_Text_YongShengDefeat
-# 337 "data/maps/InkaCity_Gym/scripts.pory"
+# 340 "data/maps/InkaCity_Gym/scripts.pory"
 	msgbox InkaCity_Gym_EventScript_YongSheng_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 InkaCity_Gym_EventScript_Farid::
-# 350 "data/maps/InkaCity_Gym/scripts.pory"
+# 353 "data/maps/InkaCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_FARID, InkaCity_Gym_Text_FaridIntro, InkaCity_Gym_Text_FaridDefeat
-# 351 "data/maps/InkaCity_Gym/scripts.pory"
+# 354 "data/maps/InkaCity_Gym/scripts.pory"
 	msgbox InkaCity_Gym_EventScript_Farid_Text_0, MSGBOX_AUTOCLOSE
+	end
+
+
+InkaCity_Gym_EventScript_Rematch::
+# 369 "data/maps/InkaCity_Gym/scripts.pory"
+	lock
+# 370 "data/maps/InkaCity_Gym/scripts.pory"
+	faceplayer
+# 371 "data/maps/InkaCity_Gym/scripts.pory"
+	goto_if_set FLAG_DAILY_REMATCH_FREA, InkaCity_Gym_EventScript_Rematch_2
+# 376 "data/maps/InkaCity_Gym/scripts.pory"
+	msgbox InkaCity_Gym_EventScript_Rematch_Text_1, MSGBOX_YESNO
+# 377 "data/maps/InkaCity_Gym/scripts.pory"
+	compare VAR_RESULT, NO
+	goto_if_eq InkaCity_Gym_EventScript_Rematch_5
+# 382 "data/maps/InkaCity_Gym/scripts.pory"
+	closemessage
+# 383 "data/maps/InkaCity_Gym/scripts.pory"
+	trainerbattle_no_intro TRAINER_LEADER_FREA_2, InkaCity_Gym_Text_RematchDefeat
+# 384 "data/maps/InkaCity_Gym/scripts.pory"
+	setflag FLAG_DAILY_REMATCH_FREA
+# 385 "data/maps/InkaCity_Gym/scripts.pory"
+	msgbox InkaCity_Gym_EventScript_Rematch_Text_3
+# 386 "data/maps/InkaCity_Gym/scripts.pory"
+	release
+	end
+
+InkaCity_Gym_EventScript_Rematch_2:
+# 372 "data/maps/InkaCity_Gym/scripts.pory"
+	msgbox InkaCity_Gym_EventScript_Rematch_Text_0
+# 373 "data/maps/InkaCity_Gym/scripts.pory"
+	release
+	end
+
+InkaCity_Gym_EventScript_Rematch_5:
+# 378 "data/maps/InkaCity_Gym/scripts.pory"
+	msgbox InkaCity_Gym_EventScript_Rematch_Text_2
+# 379 "data/maps/InkaCity_Gym/scripts.pory"
+	release
 	end
 
 
@@ -511,22 +563,22 @@ InkaCity_Gym_EventScript_TerminalMenu_Text_4:
 	.string "Lift: entrance$"
 
 InkaCity_Gym_EventScript_Defeated_Text_0:
-# 218 "data/maps/InkaCity_Gym/scripts.pory"
+# 221 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "{PLAYER} received the Frost Badge!$"
 
 InkaCity_Gym_EventScript_WayDown_Text_0:
-# 226 "data/maps/InkaCity_Gym/scripts.pory"
+# 229 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "The lift behind me goes straight down\n"
 	.string "to the entrance. Shall I send you down?$"
 
 InkaCity_Gym_EventScript_Guide_Text_0:
-# 254 "data/maps/InkaCity_Gym/scripts.pory"
+# 257 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "That's the eighth Badge! And you did it\n"
 	.string "without dropping a single container. I\l"
 	.string "was counting.$"
 
 InkaCity_Gym_EventScript_Guide_Text_1:
-# 258 "data/maps/InkaCity_Gym/scripts.pory"
+# 261 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "Hey, Challenger! Frea, who uses\n"
 	.string "Ice-type Pokémon, runs this yard. She's\l"
 	.string "at the top of the fourth hall.\p"
@@ -549,126 +601,151 @@ InkaCity_Gym_EventScript_Guide_Text_1:
 	.string "hit Ice types hard. Wrap up warm!$"
 
 InkaCity_Gym_EventScript_KokLeong_Text_0:
-# 267 "data/maps/InkaCity_Gym/scripts.pory"
+# 270 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "One crane, a few positions, round and\n"
 	.string "round. Watch where the load goes and\l"
 	.string "half the job's done.$"
 
 InkaCity_Gym_EventScript_Anand_Text_0:
-# 281 "data/maps/InkaCity_Gym/scripts.pory"
+# 284 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "The blue containers are refrigerated.\n"
 	.string "Set one down beside a coolant pool and\l"
 	.string "the whole pool freezes over.$"
 
 InkaCity_Gym_EventScript_Terence_Text_0:
-# 295 "data/maps/InkaCity_Gym/scripts.pory"
+# 298 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "A platform leaves the moment you step\n"
 	.string "on, and it goes the way its arrow points.\l"
 	.string "Check the arrow first.$"
 
 InkaCity_Gym_EventScript_Iskandar_Text_0:
-# 309 "data/maps/InkaCity_Gym/scripts.pory"
+# 312 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "Going round in circles? Those\n"
 	.string "containers stack, you know. I've seen\l"
 	.string "one make a decent bridge.$"
 
 InkaCity_Gym_EventScript_Muthu_Text_0:
-# 323 "data/maps/InkaCity_Gym/scripts.pory"
+# 326 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "Frea checks every hall herself at the\n"
 	.string "end of the day. She's never once got\l"
 	.string "stuck. It's a bit scary.$"
 
 InkaCity_Gym_EventScript_YongSheng_Text_0:
-# 337 "data/maps/InkaCity_Gym/scripts.pory"
+# 340 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "Stuck? Work backwards. Look at where\n"
 	.string "Frea's standing, and ask what would\l"
 	.string "have to be beneath your feet.$"
 
 InkaCity_Gym_EventScript_Farid_Text_0:
-# 351 "data/maps/InkaCity_Gym/scripts.pory"
+# 354 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "She's at the top on the far left. She's\n"
 	.string "already seen you. She sees everything\l"
 	.string "from up there.$"
 
+InkaCity_Gym_EventScript_Rematch_Text_0:
+# 372 "data/maps/InkaCity_Gym/scripts.pory"
+	.string "Today's slot is taken. Come back\n"
+	.string "tomorrow. On time.$"
+
+InkaCity_Gym_EventScript_Rematch_Text_1:
+# 376 "data/maps/InkaCity_Gym/scripts.pory"
+	.string "You're back on my list, Champion. I have\n"
+	.string "one slot free today. Shall I book you\l"
+	.string "in?$"
+
+InkaCity_Gym_EventScript_Rematch_Text_2:
+# 378 "data/maps/InkaCity_Gym/scripts.pory"
+	.string "Noted. I'll pencil you in for another\n"
+	.string "day.$"
+
+InkaCity_Gym_EventScript_Rematch_Text_3:
+# 385 "data/maps/InkaCity_Gym/scripts.pory"
+	.string "Same slot tomorrow, then. Don't be late.$"
+
 InkaCity_Gym_Text_Intro::
-# 236 "data/maps/InkaCity_Gym/scripts.pory"
+# 239 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "Every crate in Tosa goes through my\n"
 	.string "cold store, on time and at the right\l"
 	.string "temperature. You're next on my list.$"
 
 InkaCity_Gym_Text_Defeat::
-# 240 "data/maps/InkaCity_Gym/scripts.pory"
+# 243 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "Hm. I'll have to note that down.$"
 
 InkaCity_Gym_Text_Post::
-# 244 "data/maps/InkaCity_Gym/scripts.pory"
+# 247 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "Keep cool and stay organised. That's all\n"
 	.string "there is to it.$"
 
 InkaCity_Gym_Text_KokLeongIntro::
-# 271 "data/maps/InkaCity_Gym/scripts.pory"
+# 274 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "Those cranes do what I tell them, and I\n"
 	.string "don't tell them twice. You, though, you\l"
 	.string "need telling!$"
 
 InkaCity_Gym_Text_KokLeongDefeat::
-# 275 "data/maps/InkaCity_Gym/scripts.pory"
+# 278 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "All right, all right. I'll sign for that.$"
 
 InkaCity_Gym_Text_AnandIntro::
-# 285 "data/maps/InkaCity_Gym/scripts.pory"
+# 288 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "Minus twenty-five in here, and you came\n"
 	.string "in short sleeves? Let's see how your\l"
 	.string "Pokémon handle it!$"
 
 InkaCity_Gym_Text_AnandDefeat::
-# 289 "data/maps/InkaCity_Gym/scripts.pory"
+# 292 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "A most unexpected result. I'll have to\n"
 	.string "run that again.$"
 
 InkaCity_Gym_Text_TerenceIntro::
-# 299 "data/maps/InkaCity_Gym/scripts.pory"
+# 302 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "I'm only here to audit the platforms.\n"
 	.string "But I never say no to a battle!$"
 
 InkaCity_Gym_Text_TerenceDefeat::
-# 303 "data/maps/InkaCity_Gym/scripts.pory"
+# 306 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "I'll put that down as a loss, then.$"
 
 InkaCity_Gym_Text_IskandarIntro::
-# 313 "data/maps/InkaCity_Gym/scripts.pory"
+# 316 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "I used to load ships. The sea moves\n"
 	.string "about less than this place does!$"
 
 InkaCity_Gym_Text_IskandarDefeat::
-# 317 "data/maps/InkaCity_Gym/scripts.pory"
+# 320 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "That went overboard fast.$"
 
 InkaCity_Gym_Text_MuthuIntro::
-# 327 "data/maps/InkaCity_Gym/scripts.pory"
+# 330 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "You got all the way up here? Then you've\n"
 	.string "earned a break. I mean a battle!$"
 
 InkaCity_Gym_Text_MuthuDefeat::
-# 331 "data/maps/InkaCity_Gym/scripts.pory"
+# 334 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "And I was meant to be on my tea break.$"
 
 InkaCity_Gym_Text_YongShengIntro::
-# 341 "data/maps/InkaCity_Gym/scripts.pory"
+# 344 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "Four cranes, one belt, one platform. And\n"
 	.string "now, one extra battle!$"
 
 InkaCity_Gym_Text_YongShengDefeat::
-# 345 "data/maps/InkaCity_Gym/scripts.pory"
+# 348 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "I hadn't planned for that.$"
 
 InkaCity_Gym_Text_FaridIntro::
-# 355 "data/maps/InkaCity_Gym/scripts.pory"
+# 358 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "Frea's schedule says nobody reaches\n"
 	.string "her today. I'd hate to make her change\l"
 	.string "it!$"
 
 InkaCity_Gym_Text_FaridDefeat::
-# 359 "data/maps/InkaCity_Gym/scripts.pory"
+# 362 "data/maps/InkaCity_Gym/scripts.pory"
 	.string "Then I suppose I'll change the\n"
 	.string "schedule.$"
+
+InkaCity_Gym_Text_RematchDefeat::
+# 390 "data/maps/InkaCity_Gym/scripts.pory"
+	.string "Hm. That's two entries in the losses\n"
+	.string "column.$"

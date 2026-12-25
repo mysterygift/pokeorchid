@@ -180,12 +180,10 @@ script(local) PinestampAllotments_EventScript_Lessons {
                 completequest(QUEST_FARM_MAKE)
             default:
                 msgbox(format("Sown, grown and sold! That's all there is to it. The rest is weather."))
-                if (!checkitem(ITEM_HM01)) {
-                    msgbox(format("You'd better have this, then. I'm too old to use it."))
-                    giveitem(ITEM_HM01)
-                }
+                msgbox(format("You'd better have this, then. My wife always said it brought her luck at the market."))
+                giveitem(ITEM_LUCKY_EGG)
                 completequest(QUEST_FARM_SELL)
-                msgbox(format("Teach Cut to one of your Pokémon, then walk down the road to where the brush starts.\pThere's a lot more farm under there. If you clear it, it's yours."))
+                msgbox(format("Take a Scyther, or anything that knows Cut, down the road to where the brush starts.\pThere's a lot more farm under there. If you clear it, it's yours."))
         }
         call(PinestampAllotments_EventScript_NextLesson)
         callnative(Allotment_GetLesson)
@@ -399,7 +397,7 @@ script(local) PinestampAllotments_EventScript_LandHint {
     callnative(Allotment_GetNextLand)
     switch (var(VAR_RESULT)) {
         case ALLOTMENT_LAND_BRUSH:
-            msgbox(format("The brush at the end of the road isn't too bad. A Pokémon that knows Cut would go right through it.\pI'm fairly sure there's another bed under there."))
+            msgbox(format("The brush at the end of the road isn't too bad. A Scyther, or a Pokémon that knows Cut, would go right through it.\pI'm fairly sure there's another bed under there."))
         case ALLOTMENT_LAND_YARD:
             msgbox(format("Up past the hedge there's a yard, with a tool shed. But Cut won't get through that. It's taller than I am!\pA Scyther, now. That'd do it."))
         case ALLOTMENT_LAND_ROCKS:
@@ -1618,7 +1616,7 @@ script(local) PinestampAllotments_EventScript_ClearLand {
     }
     waitmoncry
     switch (var(VAR_0x8004)) {
-        case ALLOTMENT_LAND_BRUSH: msgbox(format("{STR_VAR_1} used Cut!"))
+        case ALLOTMENT_LAND_BRUSH: msgbox(format("{STR_VAR_1} cut through the brush!"))
         case ALLOTMENT_LAND_YARD: msgbox(format("{STR_VAR_1} whirled into the brush, blades first!"))
         case ALLOTMENT_LAND_ROCKS: msgbox(format("{STR_VAR_1} crushed the rocks between its pincers!"))
         default: msgbox(format("{STR_VAR_1} took hold of the biggest tree and pulled!"))

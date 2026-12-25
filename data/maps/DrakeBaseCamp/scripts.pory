@@ -5,6 +5,7 @@ DrakeBaseCamp_MapScripts::
 
 DrakeBaseCamp_OnTransition:
 	setflag FLAG_VISITED_DRAKE_BASE_CAMP
+	special ClimbRace_Cancel
 	call DrakeBaseCamp_EventScript_SetGuardian
 	end
 
@@ -83,6 +84,13 @@ script DrakeBaseCamp_EventScript_Board {
         bufferstring(STR_VAR_2, DrakeBaseCamp_Text_Beaten)
     }
     msgbox(format("Signe, Frigo Cave:\n{STR_VAR_1}\pAlric, Mt. Drake:\n{STR_VAR_2}"))
+    if (flag(FLAG_TIKSI_RACE_RECORD)) {
+        msgbox(format("Practice wall, fastest:\nthe Outsider, twice over"))
+    } elif (flag(FLAG_TIKSI_RACE_WON)) {
+        msgbox(format("Practice wall, fastest:\nthe Outsider"))
+    } elif (flag(FLAG_TIKSI_LENT_SNEASLER)) {
+        msgbox(format("Practice wall, fastest:\nBram's old Sneasler"))
+    }
     if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
         msgbox(format("Underneath, in new chalk:\pWho has the fire. Monday, Ines. Tuesday, Bram. Wednesday, Tomas. Thursday, Signe. Friday, Alric.\pOutsider welcome."))
     }

@@ -292,7 +292,7 @@ Each island has a short quest, and each gives the main story one thing.
 | C, `SeviiSeaRouteC` | Four and Five | 40 by 24 | Quiet, with a long curved sandbar. Three places to dive |
 | D, `SeviiSeaRouteD` | Six and Seven | 40 by 54 | Dark water, with **Soval Trench** underneath: a long chasm with a cave at its north end, and a small one to the east. **Whirl Sea** (40 by 46) joins its north side, through a gap in the reefs along the top at x 18 to 23 (S11) |
 
-**Diving (owner)** uses Dive as it already works. The player has it from Uncle Raj in Corral City. Each route has a sea floor, `Underwater_SeviiSeaRouteA` to `D`, the same size as the map above it. Down there: nine items, wild Pokémon in the weed, and the trench's cave. **A boulder stands in front of the cave,** and the water round it is warm and moves slowly in and out. `FLAG_SEVII_TRENCH_OPEN` takes it away once Lugia and Ho-Oh are both caught, and the cave mouth behind it at (4, 4) leads into Soval Trench's cave (S11).
+**Diving (owner)** uses Dive as it already works. The player has it from the diver in the grey house on the Pokétopia Coast Road, by Corral City (G2c). Each route has a sea floor, `Underwater_SeviiSeaRouteA` to `D`, the same size as the map above it. Down there: nine items, wild Pokémon in the weed, and the trench's cave. **A boulder stands in front of the cave,** and the water round it is warm and moves slowly in and out. `FLAG_SEVII_TRENCH_OPEN` takes it away once Lugia and Ho-Oh are both caught, and the cave mouth behind it at (4, 4) leads into Soval Trench's cave (S11).
 
 **People (built):** five new Trainers with Dylan, Rory and Lana (Lv. 58 to 65), and a quiet angler on route C's sandbar who hands over five Dive Balls.
 

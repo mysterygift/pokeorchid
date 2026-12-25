@@ -101,6 +101,9 @@ script SenokoCity_Gym_EventScript_Turbine {
 // ------------------------------------------------------------------ Mo
 
 script SenokoCity_Gym_EventScript_Leader {
+    if (flag(FLAG_IS_CHAMPION) && flag(FLAG_BADGE05_GET)) {
+        goto(SenokoCity_Gym_EventScript_Rematch)
+    }
     trainerbattle_single(TRAINER_LEADER_MO, SenokoCity_Gym_Text_Intro, SenokoCity_Gym_Text_Defeat, SenokoCity_Gym_EventScript_Defeated, NO_MUSIC)
     lock
     faceplayer
@@ -134,6 +137,8 @@ script SenokoCity_Gym_EventScript_Defeated {
     waitmessage
     msgbox(format("With that Badge, your Pokémon can use Surf outside of battle.\pAnd nobody walks home in the dark from my Gym. All generators online!"))
     closemessage
+    setvar(VAR_0x8004, 2)
+    call(Common_EventScript_StampPermit)          // the Permit's stamp page (G2)
     call(SenokoCity_Gym_EventScript_LightAll)
     msgbox(SenokoCity_Gym_Text_Post)
     release
@@ -273,3 +278,32 @@ text SenokoCity_Gym_Text_KokWaiIntro {
 text SenokoCity_Gym_Text_KokWaiDefeat {
     format("Paid in full.")
 }
+
+// ------------------------------------------------------------------ G6: rematch
+// Once the player is Champion, once a day, with TRAINER_LEADER_MO_2 (dev_scripts/g6_rematches/install.py)
+script SenokoCity_Gym_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_REMATCH_MO)) {
+        msgbox(format("My team's recharging. The overnight rate's cheaper. Tomorrow!"))
+        release
+        end
+    }
+    msgbox(format("Wahahah! The Champion! The turbines are flat out today. Want the full voltage again?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Fine, fine. I'll keep it on standby."))
+        release
+        end
+    }
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_MO_2, SenokoCity_Gym_Text_RematchDefeat)
+    setflag(FLAG_DAILY_REMATCH_MO)
+    msgbox(format("Come back tomorrow. I'll have the grid charged up again."))
+    release
+    end
+}
+
+text SenokoCity_Gym_Text_RematchDefeat {
+    format("Wahahah! Short-circuited twice!")
+}
+// ------------------------------------------------------------------ end of G6

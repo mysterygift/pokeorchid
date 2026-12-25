@@ -3126,3 +3126,15 @@ const struct Tileset gTileset_ChanguCityHall =
     .metatileAttributes = gMetatileAttributes_ChanguCityHall,
     .callback = NULL,
 };
+
+// Marlin Co.'s Deck on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipDeck =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipDeck,
+    .palettes = gTilesetPalettes_MattShipDeck,
+    .metatiles = gMetatiles_MattShipDeck,
+    .metatileAttributes = gMetatileAttributes_MattShipDeck,
+    .callback = NULL,
+};

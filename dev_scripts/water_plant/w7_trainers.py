@@ -30,6 +30,8 @@ TRAINERS = {
     "TRAINER_GRUNT_MATT_SHIP_5": ("Matt's ship, the passage, by the cabins", M, [("Muk", 46), ("Sharpedo", 47)], "Grunt"),
     "TRAINER_GRUNT_MATT_SHIP_6": ("Matt's ship, the canteen", M, [("Mightyena", 46), ("Swalot", 47)], "Grunt"),
     "TRAINER_GRUNT_MATT_SHIP_7": ("Matt's ship, the canteen", F, [("Golbat", 46), ("Walrein", 47)], "Grunt"),
+    "TRAINER_GRUNT_MATT_SHIP_8": ("Matt's ship, the deck, on watch by the ship's ladder", M, [("Wailord", 46), ("Golbat", 46)], "Grunt"),
+    "TRAINER_GRUNT_MATT_SHIP_9": ("Matt's ship, the deck, up on the containers", F, [("Mightyena", 46), ("Pelipper", 47)], "Grunt"),
     "TRAINER_MATT_SHIP_FIRST_MATE": ("Matt's ship, the bridge: the first mate, the last Trainer before Matt", M,
                                      [("Lanturn", 46), ("Crawdaunt", 46), ("Sharpedo", 47)], "First Mate"),
     "TRAINER_MATT_SHIP": ("Matt's ship, the bridge: Matt, the last Tosa battle with him (water_plant.md)", ("Aqua Admin M", "Male"), [], "Matt"),

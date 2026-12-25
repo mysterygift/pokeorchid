@@ -10020,73 +10020,265 @@ Mightyena
 Level: 35
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
-=== TRAINER_CYNDY_2 ===
-Name: Cyndy
-Class: Battle Girl
-Pic: Battle Girl
-Gender: Female
-Music: Intense
+=== TRAINER_SIYA_2 ===
+Name: Siya
+Class: Elite Four
+Pic: Sage Leader
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Smart Switching / Ace Pokemon
+Mugshot: Purple
 
-Meditite
-Level: 26
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+Sableye
+Level: 69
+Ability: Prankster
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Will-O-Wisp
+- Foul Play
+- Recover
+- Knock Off
 
-Makuhita
-Level: 26
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+Trevenant
+Level: 69
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Horn Leech
+- Poltergeist
+- Leech Seed
+- Will-O-Wisp
 
-=== TRAINER_CYNDY_3 ===
-Name: Cyndy
-Class: Battle Girl
-Pic: Battle Girl
+Golurk
+Level: 70
+Ability: Iron Fist
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Shadow Punch
+- Ice Punch
+- Drain Punch
+
+Chandelure
+Level: 70
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Shadow Ball
+- Energy Ball
+- Confuse Ray
+
+Mismagius
+Level: 70
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dazzling Gleam
+- Thunderbolt
+- Nasty Plot
+
+Dusknoir @ Leftovers
+Level: 73
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Poltergeist
+- Ice Punch
+- Earthquake
+- Pain Split
+
+=== TRAINER_FUE_2 ===
+Name: Fue
+Class: Elite Four
+Pic: Leader Flannery
 Gender: Female
-Music: Intense
+Music: Elite Four
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Smart Switching / Ace Pokemon
+Mugshot: Pink
 
-Meditite
-Level: 29
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Torkoal
+Level: 69
+Ability: Drought
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Eruption
+- Solar Beam
+- Body Press
+- Yawn
 
-Makuhita
-Level: 29
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Talonflame @ Sitrus Berry
+Level: 69
+Ability: Gale Wings
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Flare Blitz
+- U-turn
+- Roost
 
-=== TRAINER_CYNDY_4 ===
-Name: Cyndy
-Class: Battle Girl
-Pic: Battle Girl
+Arcanine
+Level: 70
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Play Rough
+
+Ninetales
+Level: 70
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Nasty Plot
+- Fire Blast
+- Solar Beam
+- Extrasensory
+
+Houndoom
+Level: 70
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+Volcarona @ Charcoal
+Level: 73
+Ability: Flame Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Quiver Dance
+- Fiery Dance
+- Bug Buzz
+- Giga Drain
+
+=== TRAINER_STERN_2 ===
+Name: Stern
+Class: Elite Four
+Pic: Elite Four Drake
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Smart Switching / Ace Pokemon
+Mugshot: Blue
+
+Skarmory
+Level: 69
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spikes
+- Steel Wing
+- Drill Peck
+- Roost
+
+Dhelmise
+Level: 70
+Ability: Steelworker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Anchor Shot
+- Phantom Force
+- Power Whip
+- Earthquake
+
+Empoleon
+Level: 69
+Ability: Torrent
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Flash Cannon
+- Ice Beam
+- Knock Off
+
+SPECIES_KINGLER_DELTA
+Level: 70
+Ability: Shell Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crabhammer
+- Flare Blitz
+- Iron Head
+- Swords Dance
+
+SPECIES_GYARADOS_DELTA
+Level: 70
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Iron Head
+- Wild Charge
+- Crunch
+
+SPECIES_MAWLUSC @ Leftovers
+Level: 73
+Ability: Strong Jaw
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crunch
+- Iron Head
+- Liquidation
+- Ice Fang
+
+=== TRAINER_MAWRAY_2 ===
+Name: Mawray
+Class: Elite Four
+Pic: Elite Four Glacia
 Gender: Female
-Music: Intense
+Music: Elite Four
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Smart Switching / Ace Pokemon
+Mugshot: Green
 
-Medicham
-Level: 32
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Altaria
+Level: 69
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Roost
 
-Hariyama
-Level: 32
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Dragalge
+Level: 69
+Ability: Poison Touch
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Dragon Pulse
+- Scald
+- Toxic Spikes
 
-=== TRAINER_CYNDY_5 ===
-Name: Cyndy
-Class: Battle Girl
-Pic: Battle Girl
-Gender: Female
-Music: Intense
-Double Battle: No
-AI: Check Bad Move
+Dracovish
+Level: 70
+Ability: Strong Jaw
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fishious Rend
+- Dragon Rush
+- Crunch
+- Psychic Fangs
 
-Medicham
-Level: 35
-IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+Kingdra @ Scope Lens
+Level: 70
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Pulse
+- Hydro Pump
+- Ice Beam
+- Focus Energy
 
-Hariyama
-Level: 35
-IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+Goodra
+Level: 70
+Ability: Sap Sipper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Pulse
+- Muddy Water
+- Flamethrower
+- Thunderbolt
+
+Dragapult @ Sitrus Berry
+Level: 73
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Darts
+- Phantom Force
+- U-turn
+- Flamethrower
 
 === TRAINER_MADELINE_1 ===
 Name: Madeline
@@ -10139,22 +10331,70 @@ Crawdaunt
 Level: 37
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
-=== TRAINER_MADELINE_2 ===
-Name: Madeline
-Class: Parasol Lady
-Pic: Parasol Lady
-Gender: Female
-Music: Female
+=== TRAINER_HARU_CHAMPION_2 ===
+Name: Haru
+Class: Champion
+Pic: Wally
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Smart Switching / Ace Pokemon
+Mugshot: Yellow
 
-Numel
-Level: 29
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-- Ember
-- Tackle
-- Magnitude
-- Sunny Day
+Torpesquid
+Level: 72
+Ability: Reckless
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Liquidation
+- Close Combat
+- Aqua Jet
+- Bulk Up
+
+Gengar
+Level: 72
+Ability: Cursed Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Bomb
+- Thunderbolt
+- Hypnosis
+
+Typhlosion
+Level: 72
+Ability: Blaze
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Eruption
+- Flamethrower
+- Focus Blast
+- Extrasensory
+
+Togekiss
+Level: 73
+Ability: Serene Grace
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Dazzling Gleam
+- Aura Sphere
+- Roost
+
+Metagross
+Level: 73
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch
+
+Haxorus (M) @ Sitrus Berry
+Level: 75
+Ability: Mold Breaker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Crunch
 
 === TRAINER_MADELINE_3 ===
 Name: Madeline
@@ -19655,47 +19895,69 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - X-Scissor
 - Swords Dance
 
-=== TRAINER_ROXANNE_2 ===
-Name: Roxanne
+=== TRAINER_LEADER_HANA_2 ===
+Name: Hana
 Class: Leader
-Pic: Leader Roxanne
+Pic: Hana
 Gender: Female
 Music: Female
-Items: Full Restore / Full Restore / Full Restore
-Double Battle: Yes
-AI: Basic Trainer
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Golem
-Level: 32
+Ludicolo
+Level: 67
+Ability: Swift Swim
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Protect
-- Rollout
-- Magnitude
-- Explosion
-
-Kabuto @ Sitrus Berry
-Level: 35
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Swords Dance
-- Ice Beam
+- Giga Drain
 - Surf
-- Rock Slide
+- Ice Beam
+- Fake Out
 
-Onix
-Level: 35
+Vileplume
+Level: 67
+Ability: Chlorophyll
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Iron Tail
-- Explosion
-- Roar
-- Rock Slide
+- Giga Drain
+- Sludge Bomb
+- Moonblast
+- Sleep Powder
 
-Nosepass @ Sitrus Berry
-Level: 37
+Breloom
+Level: 68
+Ability: Technician
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
-- Explosion
-- Protect
-- Rock Slide
+- Mach Punch
+- Bullet Seed
+- Spore
+- Rock Tomb
+
+Sawsbuck
+Level: 67
+Ability: Sap Sipper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Horn Leech
+- Double-Edge
+- Jump Kick
+- Swords Dance
+
+Roserade
+Level: 68
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Storm
+- Sludge Bomb
+- Shadow Ball
+- Spikes
+
+Iyepure @ Miracle Seed
+Level: 70
+Ability: Leaf Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Blade
+- Extreme Speed
+- Double-Edge
+- Synthesis
 
 === TRAINER_ROXANNE_3 ===
 Name: Roxanne
@@ -19855,47 +20117,69 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Protect
 - Rock Slide
 
-=== TRAINER_BRAWLY_2 ===
-Name: Brawly
+=== TRAINER_LEADER_MERU_2 ===
+Name: Meru
 Class: Leader
-Pic: Leader Brawly
+Pic: Meru
 Gender: Male
 Music: Male
-Items: Full Restore / Full Restore / Full Restore
-Double Battle: Yes
-AI: Basic Trainer
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Machamp @ Sitrus Berry
-Level: 33
+Medicham
+Level: 67
+Ability: Pure Power
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Karate Chop
-- Rock Slide
-- Focus Punch
-- Bulk Up
+- High Jump Kick
+- Zen Headbutt
+- Ice Punch
+- Bullet Punch
 
-Meditite
-Level: 33
+Hitmonlee
+Level: 67
+Ability: Reckless
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Light Screen
-- Reflect
-- Focus Punch
+- High Jump Kick
+- Knock Off
+- Blaze Kick
+- Fake Out
+
+Hitmonchan
+Level: 67
+Ability: Iron Fist
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Drain Punch
+- Ice Punch
+- Thunder Punch
+- Mach Punch
 
 Hitmontop
-Level: 35
+Level: 68
+Ability: Intimidate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Pursuit
-- Counter
-- Protect
-- Triple Kick
+- Triple Axel
+- Close Combat
+- Sucker Punch
+- Rapid Spin
 
-Hariyama @ Sitrus Berry
-Level: 37
+Sawk
+Level: 68
+Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Fake Out
-- Focus Punch
-- Belly Drum
-- Earthquake
+- Close Combat
+- Stone Edge
+- Knock Off
+- Bulk Up
+
+Toxicroak @ Black Belt
+Level: 70
+Ability: Poison Touch
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Drain Punch
+- Gunk Shot
+- Sucker Punch
+- Swords Dance
 
 === TRAINER_BRAWLY_3 ===
 Name: Brawly
@@ -20047,47 +20331,69 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Belly Drum
 - Earthquake
 
-=== TRAINER_WATTSON_2 ===
-Name: Wattson
+=== TRAINER_LEADER_MO_2 ===
+Name: Mo
 Class: Leader
-Pic: Leader Wattson
+Pic: Mo
 Gender: Male
 Music: Male
-Items: Full Restore / Full Restore / Full Restore
-Double Battle: Yes
-AI: Basic Trainer
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Mareep
-Level: 36
+Manectric
+Level: 67
+Ability: Lightning Rod
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder
-- Protect
+- Thunderbolt
+- Flamethrower
+- Volt Switch
+- Snarl
+
+Electivire
+Level: 67
+Ability: Motor Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Ice Punch
+- Cross Chop
+- Earthquake
+
+Raichu
+Level: 68
+Ability: Lightning Rod
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Focus Blast
+- Grass Knot
+- Nasty Plot
+
+Rotom-Fan
+Level: 67
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Thunderbolt
+- Will-O-Wisp
+- Volt Switch
+
+Rotom-Frost
+Level: 68
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Thunderbolt
+- Shadow Ball
 - Thunder Wave
-- Light Screen
 
-Electrode
-Level: 36
+Magnezone @ Magnet
+Level: 70
+Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rollout
-- Thunder
-- Explosion
-- Rain Dance
-
-Magneton @ Sitrus Berry
-Level: 38
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Supersonic
-- Protect
-- Thunder
-- Rain Dance
-
-Manectric @ Sitrus Berry
-Level: 40
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Bite
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
 - Thunder Wave
-- Thunder
-- Protect
 
 === TRAINER_WATTSON_3 ===
 Name: Wattson
@@ -20247,47 +20553,70 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder
 - Protect
 
-=== TRAINER_FLANNERY_2 ===
-Name: Flannery
+=== TRAINER_LEADER_MARIA_2 ===
+Name: Maria
 Class: Leader
-Pic: Leader Flannery
+Pic: Maria
 Gender: Female
 Music: Female
-Items: Full Restore / Full Restore / Full Restore
-Double Battle: Yes
-AI: Basic Trainer
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Magcargo @ White Herb
-Level: 38
+Delcatty
+Level: 67
+Ability: Wonder Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Attract
-- Light Screen
-- Rock Slide
+- Fake Out
+- Double-Edge
+- Sucker Punch
+- Sing
 
-Ponyta
-Level: 36
+Persian
+Level: 67
+Ability: Technician
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Flamethrower
-- Attract
-- Solar Beam
-- Bounce
+- Fake Out
+- Bite
+- Aerial Ace
+- Hypnosis
 
-Camerupt @ White Herb
-Level: 38
+Espeon
+Level: 68
+Ability: Magic Bounce
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Sunny Day
-- Earthquake
-- Attract
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
 
-Torkoal @ White Herb
-Level: 40
+Meowstic-F
+Level: 67
+Ability: Competitive
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Sunny Day
-- Explosion
-- Attract
+- Psychic
+- Shadow Ball
+- Thunderbolt
+- Calm Mind
+
+Laomeow @ Throat Spray
+Shiny: Yes
+Level: 68
+Ability: Punk Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Psychic
+- Shadow Ball
+- Sing
+
+Purrchi @ Mystic Water
+Level: 70
+Ability: Water Veil
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Liquidation
+- Crunch
+- Aqua Jet
+- Hone Claws
 
 === TRAINER_FLANNERY_3 ===
 Name: Flannery
@@ -20455,47 +20784,69 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Explosion
 - Attract
 
-=== TRAINER_NORMAN_2 ===
-Name: Norman
+=== TRAINER_LEADER_LARRY_2 ===
+Name: Larry
 Class: Leader
-Pic: Leader Norman
+Pic: Larry
 Gender: Male
 Music: Male
-Items: Full Restore / Full Restore / Full Restore
-Double Battle: Yes
-AI: Basic Trainer
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Chansey
-Level: 42
+Linoone
+Level: 67
+Ability: Gluttony
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Light Screen
-- Sing
-- Skill Swap
-- Focus Punch
+- Belly Drum
+- Extreme Speed
+- Shadow Claw
+- Stomping Tantrum
 
-Slaking @ Sitrus Berry
-Level: 42
+Slaking
+Level: 68
+Ability: Truant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Blizzard
-- Shadow Ball
-- Double Edge
-- Fire Blast
+- Double-Edge
+- Earthquake
+- Knock Off
+- Slack Off
 
-Spinda
-Level: 43
+Oinkologne
+Level: 67
+Ability: Thick Fat
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Teeter Dance
-- Skill Swap
+- Body Slam
+- High Horsepower
+- Yawn
+- Play Rough
+
+Dudunsparce
+Level: 68
+Ability: Serene Grace
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Drill
+- Glare
+- Roost
+- Earthquake
+
+Komala @ Sitrus Berry
+Level: 68
+Ability: Comatose
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wood Hammer
+- Yawn
+- Sucker Punch
+- Body Slam
+
+Swellow @ Silk Scarf
+Level: 70
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Facade
-- Hypnosis
-
-Slaking @ Sitrus Berry
-Level: 45
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
-- Flamethrower
-- Thunderbolt
-- Shadow Ball
+- Brave Bird
+- Quick Attack
+- U-turn
 
 === TRAINER_NORMAN_3 ===
 Name: Norman
@@ -20655,54 +21006,68 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Shadow Ball
 
-=== TRAINER_WINONA_2 ===
-Name: Winona
+=== TRAINER_LEADER_MARINA_2 ===
+Name: Marina
 Class: Leader
-Pic: Leader Winona
+Pic: Marina
 Gender: Female
 Music: Female
-Items: Full Restore / Full Restore / Full Restore
-Double Battle: Yes
-AI: Basic Trainer / Risky
-
-Dratini @ Sitrus Berry
-Level: 40
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder Wave
-- Thunderbolt
-- Protect
-- Ice Beam
-
-Tropius
-Level: 38
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sunny Day
-- Aerial Ace
-- Solar Beam
-- Earthquake
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
 Pelipper
-Level: 41
+Level: 67
+Ability: Drizzle
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hurricane
 - Surf
-- Supersonic
-- Protect
-- Aerial Ace
+- Ice Beam
+- Tailwind
 
-Skarmory
-Level: 43
+Azumarill
+Level: 67
+Ability: Huge Power
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Whirlwind
-- Spikes
-- Steel Wing
-- Aerial Ace
+- Aqua Jet
+- Play Rough
+- Liquidation
+- Belly Drum
 
-Altaria @ Chesto Berry
-Level: 45
+Tentacruel
+Level: 67
+Ability: Clear Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Aerial Ace
-- Rest
-- Dragon Dance
+- Sludge Bomb
+- Surf
+- Toxic Spikes
+- Rapid Spin
+
+Palafin
+Level: 68
+Ability: Zero to Hero
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Jet Punch
+- Liquidation
+- Close Combat
+- Bulk Up
+
+Torpesquid
+Level: 68
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Liquidation
+- Close Combat
+- Aqua Jet
+- Bulk Up
+
+Wishiwashi @ Mystic Water
+Level: 70
+Ability: Schooling
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Liquidation
+- Ice Beam
 - Earthquake
 
 === TRAINER_WINONA_3 ===
@@ -20879,55 +21244,69 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Dance
 - Earthquake
 
-=== TRAINER_TATE_AND_LIZA_2 ===
-Name: Tate&Liza
+=== TRAINER_LEADER_TORK_2 ===
+Name: Tork
 Class: Leader
-Pic: Leader Tate And Liza
+Pic: Tork
 Gender: Male
-Music: Female
-Items: Full Restore / Full Restore / Full Restore
+Music: Male
+Items: Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Slowpoke
-Level: 48
+Gliscor
+Level: 67
+Ability: Hyper Cutter
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Yawn
-- Psychic
-- Calm Mind
+- High Horsepower
+- Knock Off
+- Acrobatics
 - Protect
 
-Claydol
-Level: 49
+Quagsire
+Level: 67
+Ability: Water Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Muddy Water
+- Yawn
+- Recover
+- Protect
+
+Stunfisk
+Level: 67
+Ability: Static
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Discharge
+- Earth Power
+- Foul Play
+- Protect
+
+Krookodile
+Level: 68
+Ability: Moxie
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crunch
+- High Horsepower
+- Rock Slide
+- Protect
+
+Gastrodon
+Level: 68
+Ability: Storm Drain
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Muddy Water
+- Earth Power
+- Ice Beam
+- Recover
+
+Whiscash @ Soft Sand
+Level: 70
+Ability: Oblivious
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
-- Ancient Power
-- Psychic
-- Light Screen
-
-Xatu @ Chesto Berry
-Level: 49
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Rest
-- Confuse Ray
-- Calm Mind
-
-Lunatone @ Chesto Berry
-Level: 50
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Psychic
-- Rest
-- Calm Mind
-
-Solrock @ Sitrus Berry
-Level: 50
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sunny Day
-- Solar Beam
-- Psychic
-- Flamethrower
+- Waterfall
+- Zen Headbutt
+- Dragon Dance
 
 === TRAINER_TATE_AND_LIZA_3 ===
 Name: Tate&Liza
@@ -21103,55 +21482,69 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 - Flamethrower
 
-=== TRAINER_JUAN_2 ===
-Name: Juan
+=== TRAINER_LEADER_FREA_2 ===
+Name: Frea
 Class: Leader
-Pic: Leader Juan
-Gender: Male
-Music: Male
-Items: Full Restore / Full Restore / Full Restore
-Double Battle: Yes
-AI: Basic Trainer
+Pic: Frea
+Gender: Female
+Music: Female
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Poliwag
-Level: 46
+Froslass
+Level: 67
+Ability: Snow Cloak
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hypnosis
-- Rain Dance
-- Protect
-- Hydro Pump
+- Ice Beam
+- Shadow Ball
+- Spikes
+- Thunderbolt
 
-Whiscash
-Level: 46
+Weavile
+Level: 68
+Ability: Pressure
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rain Dance
-- Water Pulse
-- Double Team
-- Fissure
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Low Kick
+
+Vanilluxe
+Level: 67
+Ability: Snow Warning
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Freeze-Dry
+- Flash Cannon
+- Aurora Veil
+
+Pinguin
+Level: 67
+Ability: Snow Cloak
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Icicle Crash
+- Brave Bird
+- Ice Shard
+- Roost
 
 Walrein
-Level: 48
+Level: 68
+Ability: Thick Fat
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Water Pulse
-- Body Slam
-- Protect
 - Ice Beam
+- Surf
+- Earthquake
+- Yawn
 
-Crawdaunt @ Chesto Berry
-Level: 48
+Avalugg @ Never-Melt Ice
+Level: 70
+Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rest
-- Crabhammer
-- Taunt
-- Double Team
-
-Kingdra @ Chesto Berry
-Level: 51
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Water Pulse
-- Double Team
-- Ice Beam
-- Rest
+- Avalanche
+- Body Press
+- Iron Defense
+- Recover
 
 === TRAINER_JUAN_3 ===
 Name: Juan
@@ -21545,47 +21938,39 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Rock Slide
 - Protect
 
-=== TRAINER_ANDRES_3 ===
-Name: Andres
-Class: Ruin Maniac
-Pic: Ruin Maniac
+=== TRAINER_GRUNT_MATT_SHIP_8 ===
+Name: Grunt
+Class: Team Aqua
+Pic: Aqua Grunt M
 Gender: Male
-Music: Hiker
+Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Nosepass
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Wailord
+Level: 46
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
-Sandshrew
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Golbat
+Level: 46
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
-Sandshrew
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-=== TRAINER_ANDRES_4 ===
-Name: Andres
-Class: Ruin Maniac
-Pic: Ruin Maniac
-Gender: Male
-Music: Hiker
+=== TRAINER_GRUNT_MATT_SHIP_9 ===
+Name: Grunt
+Class: Team Aqua
+Pic: Aqua Grunt F
+Gender: Female
+Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Nosepass
-Level: 35
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Mightyena
+Level: 46
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
-Sandshrew
-Level: 35
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-Sandshrew
-Level: 35
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Pelipper
+Level: 47
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
 === TRAINER_ANDRES_5 ===
 Name: Andres

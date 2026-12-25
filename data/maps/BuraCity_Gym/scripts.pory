@@ -8,6 +8,9 @@ mapscripts BuraCity_Gym_MapScripts {}
 // ------------------------------------------------------------------ Maria
 
 script BuraCity_Gym_EventScript_Maria {
+    if (flag(FLAG_IS_CHAMPION) && flag(FLAG_BADGE03_GET)) {
+        goto(BuraCity_Gym_EventScript_Rematch)
+    }
     lock
     faceplayer
     if (flag(FLAG_BADGE03_GET)) {
@@ -309,3 +312,32 @@ text BuraCity_Gym_Text_MeenaIntro {
 text BuraCity_Gym_Text_MeenaDefeat {
     format("Oh, they let you past. Traitors.")
 }
+
+// ------------------------------------------------------------------ G6: rematch
+// Once the player is Champion, once a day, with TRAINER_LEADER_MARIA_2 (dev_scripts/g6_rematches/install.py)
+script BuraCity_Gym_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_REMATCH_MARIA)) {
+        msgbox(format("The cats are having their nap, dear. Come back tomorrow."))
+        release
+        end
+    }
+    msgbox(format("Maria: Hello again, dear! No gachapon today. My kitties want to meet your own Pokémon. Shall we?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Take your time, dear. The cats do."))
+        release
+        end
+    }
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_MARIA_2, BuraCity_Gym_Text_RematchDefeat)
+    setflag(FLAG_DAILY_REMATCH_MARIA)
+    msgbox(format("Come back tomorrow, dear. I'm feeling lucky. I always am."))
+    release
+    end
+}
+
+text BuraCity_Gym_Text_RematchDefeat {
+    format("My poor kitties! Noodles are on me again, then.")
+}
+// ------------------------------------------------------------------ end of G6

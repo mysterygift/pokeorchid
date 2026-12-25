@@ -2000,6 +2000,10 @@ extern const u8 gSeviiBadgeIcons_Gfx[];
 extern const u16 gSeviiBadgeIcons_Pal[];
 extern const u8 gOrchidCardSocket_Gfx[];
 extern const u16 gOrchidCard_Pal[];
+extern const u8 gOrchidCardStamps_Gfx[];
+extern const u32 gOrchidCardStampInk_Gfx[];
+extern const u32 gOrchidCardStamper_Gfx[];
+extern const u16 gOrchidCardStamper_Pal[];
 
 // item menu icons graphics
 extern const u32 gBagMaleTiles[];
