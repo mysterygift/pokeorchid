@@ -29,7 +29,7 @@ import caves, outside, whiterock         # noqa: E402
 BUILD = os.path.dirname(os.path.abspath(__file__))   # common's HERE is the mockups folder
 OUT = os.path.join(BUILD, 'staged')
 TILESET = Tiles('cave')                  # General + Cave, the pair every Batok map uses
-ROCK_ID = 0x200 + len(TILESET.p.s.metatiles)  # the next free metatile in gTileset_Cave: the White Rock
+ROCK_ID = 0x39E   # the White Rock: gTileset_Cave's next free metatile on 25 Dec, installed there (install.py)
 GROUP = 'gMapGroup_MtBatok'
 
 # map key -> (folder / map name, MAP_ id, LAYOUT_ id, kind)
@@ -71,6 +71,16 @@ FACE_HEAD = dict(CAVE_HEAD, map_type='MAP_TYPE_ROUTE', allow_escaping=False)
 SURFABLE = {0x10, 0x11, 0x12, 0x13, 0x15}
 WATERFALL, LADDER, SOUTH_WARP = 0x13, 0x61, 0x65
 JUMP = {0x38: (1, 0), 0x39: (-1, 0), 0x3A: (0, -1), 0x3B: (0, 1)}
+# one-way walls, as the game's IsMetatileDirectionallyImpassable (src/event_object_movement.c): a move is refused if the square it
+# leaves blocks that side, or the square it enters blocks the side it comes in by (src/metatile_behavior.c's Is*Blocked)
+BLOCKS = {'N': {0x32, 0x34, 0x35, 0xC0, 0xD7, 0xD8}, 'S': {0x33, 0x36, 0x37, 0xC0, 0xD7, 0xD8},
+          'E': {0x30, 0x34, 0x36, 0xC1, 0xD9, 0xBE}, 'W': {0x31, 0x35, 0x37, 0xC1, 0xD9, 0xBE}}
+SIDE = {(0, 1): ('S', 'N'), (0, -1): ('N', 'S'), (1, 0): ('E', 'W'), (-1, 0): ('W', 'E')}
+
+
+def edge_blocked(b_from, b_to, d):
+    out, into = SIDE[d]
+    return b_from in BLOCKS[out] or b_to in BLOCKS[into]
 
 
 def behaviour(m):
@@ -124,6 +134,8 @@ def walk(ids, col, solid, starts, surf=False, waterfall=False, boulders=(), stre
                 continue
             c, e = col[b][a]
             beh = behaviour(ids[b][a] & 1023)
+            if edge_blocked(behaviour(ids[y][x] & 1023), beh, (dx, dy)):
+                continue
             if beh in JUMP:                               # a ledge: only jumped, in its direction, landing one square on
                 if JUMP[beh] != (dx, dy) or swim:
                     continue
@@ -279,10 +291,20 @@ WARP_MARKS = 'UHX'
 PERSON_SPOT = {('MtBatok_1F', 'MtBatok_1F_EventScript_Route1'): (9, 25)}
 
 
+def pre_install(rel):
+    """a file as it was before G19 was installed (the parent of the commit that added East 3F), or as it is if not installed yet"""
+    import subprocess
+    run = lambda *a: subprocess.run(['git', '-C', ROOT] + list(a), capture_output=True, text=True).stdout.strip()
+    added = run('log', '--diff-filter=A', '--format=%H', '--', 'data/maps/MtBatok_East_3F/map.json').split('\n')[-1]
+    if not added:
+        return open(os.path.join(ROOT, rel)).read()
+    return run('show', '%s~1:%s' % (added, rel)) + '\n'
+
+
 def stage_existing(key, name):
     m = caves.MAPS[key]()
     ids, col = [r[:] for r in m.ids], [r[:] for r in m.col]
-    mj = json.load(open(os.path.join(ROOT, 'data', 'maps', name, 'map.json')))
+    mj = json.loads(pre_install(os.path.join('data', 'maps', name, 'map.json')))
     lay = next(l for l in json.load(open(os.path.join(ROOT, 'data', 'layouts', 'layouts.json')))['layouts'] if l and l.get('id') == mj['layout'])
     w, h = len(ids[0]), len(ids)
     assert (w, h) == (lay['width'], lay['height']), (name, 'size changed')

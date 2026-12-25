@@ -155,6 +155,13 @@ class Cave:
             if (x, y + 1) not in falls and self.at(x, y + 1) == '~':
                 l, rr = (x - 1, y) not in falls, (x + 1, y) not in falls
                 S(x, y + 1, FOAM[0] if l else FOAM[2] if rr else FOAM[1], (0, 1))
+        # A corridor that runs into a shelf from the north: the shelf's back rim (0x209) is a one-way wall in the game
+        # (MB_IMPASSABLE_NORTH), so where the floor above it is open the shelf's own floor is drawn instead (G19 install, 25 Dec).
+        for y in range(1, self.h):
+            for x in range(self.w):
+                if (self.ids[y][x] & 1023) == 0x209 and self.col[y][x][0] == 0 and self.col[y - 1][x][0] == 0 \
+                        and self.at(x, y - 1) not in '~F':
+                    self.ids[y][x] = (self.ids[y][x] & ~1023) | 0x211
 
     def water(self):
         """Victory Road B2F's pieces: the water carries its own rim; a floor square with water to its north gets the lip"""

@@ -197,13 +197,23 @@ MERU = dict(
 )
 
 
+def pre_install(rel):
+    """a file as it was before G19 was installed (the parent of the commit that added East 3F), or as it is if not installed yet"""
+    import subprocess
+    run = lambda *a: subprocess.run(['git', '-C', ROOT] + list(a), capture_output=True, text=True).stdout.strip()
+    added = run('log', '--diff-filter=A', '--format=%H', '--', 'data/maps/MtBatok_East_3F/map.json').split('\n')[-1]
+    if not added:
+        return open(os.path.join(ROOT, rel)).read()
+    return run('show', '%s~1:%s' % (added, rel)) + '\n'
+
+
 def define(name):
     return 'TRAINER_' + re.sub(r'[^A-Z0-9]+', '_', name.upper()).strip('_')
 
 
 def main():
     party = open(os.path.join(ROOT, 'src', 'data', 'trainers.party')).read()
-    opp = open(os.path.join(ROOT, 'include', 'constants', 'opponents.h')).read()
+    opp = pre_install(os.path.join('include', 'constants', 'opponents.h'))   # the slots as they were, once G19 is in
     species_h = open(os.path.join(ROOT, 'include', 'constants', 'species.h')).read()
     pointers = open(os.path.join(ROOT, 'src', 'data', 'object_events', 'object_event_graphics_info_pointers.h')).read()
     a, b = pointers.index('#if IS_FRLG'), pointers.index('#endif // IS_FRLG')

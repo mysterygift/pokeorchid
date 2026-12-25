@@ -81,16 +81,42 @@ MtBatok_East_1F_EventScript_StrengthHiker_5:
 	end
 
 
-MtBatok_East_1F_EventScript_PlaceholderSign::
-# 47 "data/maps/MtBatok_East_1F/scripts.pory"
-	msgbox MtBatok_East_1F_EventScript_PlaceholderSign_Text_0, MSGBOX_SIGN
-	return
-
-
 MtBatok_East_1F_EventScript_Route1::
-# 53 "data/maps/MtBatok_East_1F/scripts.pory"
+# 50 "data/maps/MtBatok_East_1F/scripts.pory"
 	msgbox MtBatok_East_1F_EventScript_Route1_Text_0, MSGBOX_NPC
 	return
+
+
+MtBatok_East_1F_EventScript_Arif::
+# 57 "data/maps/MtBatok_East_1F/scripts.pory"
+	trainerbattle_single TRAINER_ARIF, MtBatok_East_1F_Text_ArifIntro, MtBatok_East_1F_Text_ArifDefeat
+# 58 "data/maps/MtBatok_East_1F/scripts.pory"
+	msgbox MtBatok_East_1F_EventScript_Arif_Text_0, MSGBOX_AUTOCLOSE
+	end
+
+
+MtBatok_East_1F_EventScript_Lim::
+# 71 "data/maps/MtBatok_East_1F/scripts.pory"
+	trainerbattle_single TRAINER_LIM_BATOK, MtBatok_East_1F_Text_LimIntro, MtBatok_East_1F_Text_LimDefeat
+# 72 "data/maps/MtBatok_East_1F/scripts.pory"
+	msgbox MtBatok_East_1F_EventScript_Lim_Text_0, MSGBOX_AUTOCLOSE
+	end
+
+
+MtBatok_East_1F_EventScript_Siti::
+# 85 "data/maps/MtBatok_East_1F/scripts.pory"
+	trainerbattle_single TRAINER_SITI_BATOK, MtBatok_East_1F_Text_SitiIntro, MtBatok_East_1F_Text_SitiDefeat
+# 86 "data/maps/MtBatok_East_1F/scripts.pory"
+	msgbox MtBatok_East_1F_EventScript_Siti_Text_0, MSGBOX_AUTOCLOSE
+	end
+
+
+MtBatok_East_1F_EventScript_Muthu::
+# 99 "data/maps/MtBatok_East_1F/scripts.pory"
+	trainerbattle_single TRAINER_MUTHU_BATOK, MtBatok_East_1F_Text_MuthuIntro, MtBatok_East_1F_Text_MuthuDefeat
+# 100 "data/maps/MtBatok_East_1F/scripts.pory"
+	msgbox MtBatok_East_1F_EventScript_Muthu_Text_0, MSGBOX_AUTOCLOSE
+	end
 
 
 MtBatok_East_EventScript_RockPokemon_Text_0:
@@ -116,12 +142,62 @@ MtBatok_East_1F_EventScript_StrengthHiker_Text_2:
 	.string "Strength shifts boulders out of the\n"
 	.string "way. Out on the islands, you'll want it.$"
 
-MtBatok_East_1F_EventScript_PlaceholderSign_Text_0:
-# 47 "data/maps/MtBatok_East_1F/scripts.pory"
-	.string "Mt. Batok east 1F (to Route 307).\n"
-	.string "Placeholder map.$"
-
 MtBatok_East_1F_EventScript_Route1_Text_0:
-# 53 "data/maps/MtBatok_East_1F/scripts.pory"
+# 50 "data/maps/MtBatok_East_1F/scripts.pory"
 	.string "This side of Mt. Batok comes out on\n"
 	.string "Route 307.$"
+
+MtBatok_East_1F_EventScript_Arif_Text_0:
+# 58 "data/maps/MtBatok_East_1F/scripts.pory"
+	.string "The hiker by the river taught me to\n"
+	.string "push rocks.$"
+
+MtBatok_East_1F_EventScript_Lim_Text_0:
+# 72 "data/maps/MtBatok_East_1F/scripts.pory"
+	.string "The way up is long. Rest when you need\n"
+	.string "to.$"
+
+MtBatok_East_1F_EventScript_Siti_Text_0:
+# 86 "data/maps/MtBatok_East_1F/scripts.pory"
+	.string "Surf the river and you'll find more of\n"
+	.string "the cave.$"
+
+MtBatok_East_1F_EventScript_Muthu_Text_0:
+# 100 "data/maps/MtBatok_East_1F/scripts.pory"
+	.string "Past here the mountain only goes up.$"
+
+MtBatok_East_1F_Text_ArifIntro::
+# 62 "data/maps/MtBatok_East_1F/scripts.pory"
+	.string "You moved those boulders? Then you're\n"
+	.string "worth a fight!$"
+
+MtBatok_East_1F_Text_ArifDefeat::
+# 66 "data/maps/MtBatok_East_1F/scripts.pory"
+	.string "Strong arms AND strong Pokémon.$"
+
+MtBatok_East_1F_Text_LimIntro::
+# 76 "data/maps/MtBatok_East_1F/scripts.pory"
+	.string "I've walked this mountain fifty years.\n"
+	.string "Show me your stride.$"
+
+MtBatok_East_1F_Text_LimDefeat::
+# 80 "data/maps/MtBatok_East_1F/scripts.pory"
+	.string "Your stride is longer than mine now.$"
+
+MtBatok_East_1F_Text_SitiIntro::
+# 90 "data/maps/MtBatok_East_1F/scripts.pory"
+	.string "The river down here is my favourite\n"
+	.string "spot. Battle?$"
+
+MtBatok_East_1F_Text_SitiDefeat::
+# 94 "data/maps/MtBatok_East_1F/scripts.pory"
+	.string "Well fought. The river agrees.$"
+
+MtBatok_East_1F_Text_MuthuIntro::
+# 104 "data/maps/MtBatok_East_1F/scripts.pory"
+	.string "Rock Pokémon sleep by the door. Did you\n"
+	.string "wake them?$"
+
+MtBatok_East_1F_Text_MuthuDefeat::
+# 108 "data/maps/MtBatok_East_1F/scripts.pory"
+	.string "You're tougher than a Gigalith!$"

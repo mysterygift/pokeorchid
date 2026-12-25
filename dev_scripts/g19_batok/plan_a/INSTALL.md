@@ -1,10 +1,14 @@
 # G19 plan A: installing the six new Mt. Batok maps and the five re-laid caves
 
-Nothing here is installed yet. `stage.py` builds every file the install needs into `staged/`, straight from the mockups the
-owner saw (`../mockups/caves.py` and `outside.py`), and checks each map by the game's own movement rules. Rerun it after any
-mockup change:
+**Installed on 25 Dec**, on the owner's "Build it now", by `install.py --write` (the steps below, all at once), and walked
+headless by `play.py` (step 8). `stage.py` builds every file the install needs into `staged/`, straight from the mockups the
+owner saw (`../mockups/caves.py` and `outside.py`), and checks each map by the game's own movement rules, one-way rims included.
 
     .venv/bin/python -B dev_scripts/g19_batok/plan_a/stage.py
+    .venv/bin/python -B dev_scripts/g19_batok/plan_a/install.py            # dry run; --write installs, and refuses if G19 is in
+
+**Don't rerun `install.py --write`** now that it's in, and don't copy `staged/` over the maps after a Porymap edit: edit the
+maps in Porymap from here on. After a mockup change, copy just the changed `map.bin` by hand.
 
 ## Picked by the owner (25 Dec)
 
@@ -75,11 +79,19 @@ on the same squares.
    have passed them, and the west side's land tables are unchanged. Surf and fishing tables cover every map with water (1F,
    2F, 3F, East 1F to 4F, both Faces). The water species and the west side's water levels (Lv 30-34, with Kantu Falls) are
    approved as on `mockups/g19_5_water_weather.png` ("yep those are fine"). `staged/WILD.md` lists it all as text.
-8. **Build and walk it** headless (mGBA): Route 302 to Faber Town through 1F to 3F; Route 307 through East 1F (the hiker
-   reached before any boulder) and East 2F, the new floors and the Faces to the Summit, with Strength and without Surf; and the
-   White Rock's nook.
+   `data/event_scripts.s` includes the six new maps' `scripts.inc` (after East 1F's); the generated `scripts.inc` of all
+   eleven maps are committed with their `.pory`.
+8. **Build and walk it** headless (mGBA): `play.py`, on a harness ROM (see its docstring). 25 Dec, every check passed:
+   - west: 1F to 2F to 3F to Faber Town, warp to warp;
+   - east: East 1F to East 2F, both boulders pushed with Strength to the new ladder, East 3F, the Lower Face, East 4F, the
+     Upper Face, in and out of both Crevice tunnels, and over the top edge onto the Summit, all on foot, no Surf;
+   - the White Rock's text; Meru's talk and battle (`TRAINER_MERU_SUMMIT`); after it, the Black Belt once, then only the
+     pools; Bala (East 3F) spots the player and battles; Lower Face grass starts a wild battle.
+   Found on the way and fixed: the cave shelf's back rim (metatile 0x209) is a one-way wall (`MB_IMPASSABLE_NORTH`), so 24
+   squares where a corridor ran onto a shelf from the north became shelf floor (0x211) in 1F, 2F, 3F, East 1F, East 3F and
+   East 4F (`../mockups/common.py`; sheets redrawn). `stage.py` and `play.py` now check one-way edges as the game does.
 
 ## Still open with the owner
 
-Nothing. Every choice is made; build when the owner says go. Meru's summit lines, the Black Belt and the pools talk
-are as suggested and can still change at install.
+Nothing to pick. The owner hasn't played it: battle difficulty and the feel of the climb are untested by hand. Meru's
+summit lines, the Black Belt and the pools talk are as suggested; change them in `data/maps/MtBatok_Summit/scripts.pory`.

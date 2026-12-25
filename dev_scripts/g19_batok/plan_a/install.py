@@ -2,7 +2,8 @@
 
 Reads staged/ (stage.py, trainers.py, wild.py) and writes the game files:
   data/layouts/   the six new layouts, the five re-laid caves' map.bin, layouts.json
-  data/maps/      the six new maps (map.json, scripts.pory), the five caves' map.json and scripts.pory, map_groups.json
+  data/maps/      the six new maps (map.json, scripts.pory), the five caves' map.json and scripts.pory, map_groups.json;
+                  data/event_scripts.s includes the new maps' scripts
   data/tilesets/secondary/cave/   the White Rock: 4 tiles, palette 12, metatile 0x39E
   include/constants/opponents.h, src/data/trainers.party   34 FREE slots claimed
   include/constants/flags.h       41 FREE flags claimed (32 item balls, 8 hidden items, Meru's Black Belt)
@@ -353,6 +354,13 @@ def main():
             enc.insert(last, e)
             labels.insert(last, e['base_label'])
     wr('src/data/wild_encounters.json', jdump(wj))
+
+    # ---- the new maps' scripts go into data/event_scripts.s, after Batok's own
+    ev = rd('data/event_scripts.s')
+    anchor = '\t.include "data/maps/MtBatok_East_1F/scripts.inc"\n'
+    assert ev.count(anchor) == 1
+    ev = ev.replace(anchor, anchor + ''.join('\t.include "data/maps/%s/scripts.inc"\n' % m for m in NEW))
+    wr('data/event_scripts.s', ev)
 
     wr('include/constants/flags.h', flags_h)
     wr('include/constants/opponents.h', opp_h)

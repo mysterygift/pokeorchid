@@ -97,11 +97,21 @@ GFX = {'OBJ_EVENT_GFX_HIKER': 'people/hiker', 'OBJ_EVENT_GFX_CAMPER': 'people/ca
 TODAY = dict(west_1f='MtBatok_1F', west_2f='MtBatok_2F', west_3f='MtBatok_3F', east_1f='MtBatok_East_1F', east_2f='MtBatok_East_2F')
 
 
+def before_g19(rel):
+    """a file's bytes as they were before G19 was installed (the parent of the commit that added East 3F), or as they are now"""
+    import subprocess
+    run = lambda *a: subprocess.run(['git', '-C', ROOT] + list(a), capture_output=True).stdout
+    added = run('log', '--diff-filter=A', '--format=%H', '--', 'data/maps/MtBatok_East_3F/map.json').decode().split()
+    if not added:
+        return open(os.path.join(ROOT, rel), 'rb').read()
+    return run('show', '%s~1:%s' % (added[-1], rel))
+
+
 def today_pic(name):
     m = TODAY[name]
-    mj = json.load(open(os.path.join(ROOT, 'data', 'maps', m, 'map.json')))
+    mj = json.loads(before_g19('data/maps/%s/map.json' % m))
     lay = next(l for l in json.load(open(os.path.join(ROOT, 'data', 'layouts', 'layouts.json')))['layouts'] if l and l.get('id') == mj['layout'])
-    raw = open(os.path.join(ROOT, lay['blockdata_filepath']), 'rb').read()
+    raw = before_g19(lay['blockdata_filepath'])
     w, h = lay['width'], lay['height']
     v = struct.unpack('<%dH' % (w * h), raw[:2 * w * h])
     ids = [[v[y * w + x] for x in range(w)] for y in range(h)]
