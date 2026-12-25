@@ -3,6 +3,10 @@ mapscripts SixIsland_RuinValley_MapScripts {
         if (flag(FLAG_SEVII_DOTTED_HOLE_OPEN)) {
             setmetatile(24, 24, METATILE_SeviiIslands_DottedDoor_Open, FALSE)
         }
+        // G17: the meteorite split the rock at the end of the south-east notch; the warp at (42, 30) is the crater's
+        if (flag(FLAG_METEORITE_FELL)) {
+            call(SixIsland_RuinValley_EventScript_OpenCrack)
+        }
     }
     MAP_SCRIPT_ON_TRANSITION {
         if (flag(FLAG_SEVII_DOTTED_HOLE_OPEN)) {
@@ -18,6 +22,9 @@ mapscripts SixIsland_RuinValley_MapScripts {
             clearflag(FLAG_TEMP_12)
             setvar(VAR_TEMP_1, 1)
         }
+        if (flag(FLAG_SEVII_ARC_FINISHED) && !flag(FLAG_METEORITE_FELL)) {
+            setvar(VAR_TEMP_2, 1)
+        }
     }
     MAP_SCRIPT_ON_RESUME {
         if (flag(FLAG_SEVII_DOTTED_WATCH)) {
@@ -26,6 +33,7 @@ mapscripts SixIsland_RuinValley_MapScripts {
     }
     MAP_SCRIPT_ON_FRAME_TABLE [
         VAR_TEMP_1, 1: SixIsland_RuinValley_EventScript_Watch
+        VAR_TEMP_2, 1: SixIsland_RuinValley_EventScript_MeteoriteHere
     ]
 }
 
@@ -167,4 +175,39 @@ script SixIsland_RuinValley_EventScript_Sealed {
     }
     msgbox(format("The door is sealed with a dotted stone slab.\n"
         "It won't budge. Maybe it will open some day."), MSGBOX_SIGN)
+}
+
+// G17: what makes it fall is the end of the Sevii arc (Faba's machine switched off). It comes down the first time you are on Six Island
+// or in Ruin Valley afterwards: seen from town it lands "over Ruin Valley"; seen from here, the rock at the south-east notch splits.
+script SixIsland_EventScript_MeteoriteFalls {
+    lockall
+    setflag(FLAG_METEORITE_FELL)
+    delay(30)
+    playse(SE_FALL)
+    delay(50)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    playse(SE_M_EXPLOSION)
+    delay(10)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    setvar(VAR_0x8004, 2)
+    setvar(VAR_0x8005, 3)
+    setvar(VAR_0x8006, 16)
+    setvar(VAR_0x8007, 4)
+    special(ShakeCamera)
+    waitstate
+    return
+}
+
+script SixIsland_RuinValley_EventScript_OpenCrack {
+    setmetatile(42, 29, METATILE_General_CaveEntrance_Top, TRUE)
+    setmetatile(42, 30, METATILE_General_CaveEntrance_Bottom, FALSE)
+}
+
+script SixIsland_RuinValley_EventScript_MeteoriteHere {
+    setvar(VAR_TEMP_2, 2)
+    call(SixIsland_EventScript_MeteoriteFalls)
+    call(SixIsland_RuinValley_EventScript_OpenCrack)
+    special(DrawWholeMapView)
+    msgbox(format("Something fell out of the sky and hit the rocks to the south-east!"))
+    releaseall
 }

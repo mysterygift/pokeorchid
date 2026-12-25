@@ -10,9 +10,14 @@ mapscripts SixIsland_MapScripts {
         } else {
             setflag(FLAG_TEMP_12)
         }
+        // G17: the meteorite comes down once the Sevii arc is over (SixIsland_RuinValley/scripts.pory)
+        if (flag(FLAG_SEVII_ARC_FINISHED) && !flag(FLAG_METEORITE_FELL)) {
+            setvar(VAR_TEMP_2, 1)
+        }
     }
     MAP_SCRIPT_ON_FRAME_TABLE [
         VAR_TEMP_1, 1: SixIsland_EventScript_LucyOpensUp
+        VAR_TEMP_2, 1: SixIsland_EventScript_MeteoriteSeen
     ]
 }
 
@@ -93,4 +98,12 @@ script SixIsland_EventScript_LucyOpensUp {
 
 script SixIsland_EventScript_Lucy {
     end
+}
+
+// G17: seen from town, the meteorite comes down over Ruin Valley. One nudge, no more
+script SixIsland_EventScript_MeteoriteSeen {
+    setvar(VAR_TEMP_2, 2)
+    call(SixIsland_EventScript_MeteoriteFalls)
+    msgbox(format("A streak of light came down somewhere over Ruin Valley!"))
+    releaseall
 }

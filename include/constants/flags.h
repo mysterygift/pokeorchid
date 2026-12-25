@@ -353,12 +353,12 @@
 #define FLAG_REGISTERED_STEVEN_POKENAV       0x131
 #define FLAG_ENABLE_NORMAN_MATCH_CALL        0x132
 #define FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN 0x133 // FREE - vanilla: Set after you follow Steven to the entrance of the Cave of Origin.
-#define FLAG_MET_ARCHIE_SOOTOPOLIS           0x134 // FREE
-#define FLAG_MET_MAXIE_SOOTOPOLIS            0x135 // FREE
-#define FLAG_MET_SCOTT_RUSTBORO              0x136 // FREE
-#define FLAG_WALLACE_GOES_TO_SKY_PILLAR      0x137 // FREE - vanilla: Set after speaking to Wallace within the Cave of Origin.
+#define FLAG_CAUGHT_DEOXYS 0x134 // Orchid G17: Normal Form caught. Until then it comes back to the crater (was FLAG_MET_ARCHIE_SOOTOPOLIS)
+#define FLAG_DEOXYS_BEAT_SPEED 0x135 // Orchid G17: Speed Form beaten: Normal Form next, which can be caught (was FLAG_MET_MAXIE_SOOTOPOLIS)
+#define FLAG_DEOXYS_BEAT_DEFENSE 0x136 // Orchid G17: Defense Form beaten: Speed next (was FLAG_MET_SCOTT_RUSTBORO)
+#define FLAG_DEOXYS_BEAT_ATTACK 0x137 // Orchid G17: Deoxys's Attack Form beaten in the crater: it comes back as Defense (was FLAG_WALLACE_GOES_TO_SKY_PILLAR)
 #define FLAG_RECEIVED_HM_WATERFALL           0x138
-#define FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS    0x139 // FREE
+#define FLAG_METEORITE_FELL 0x139 // Orchid G17: the meteorite has come down off Ruin Valley (after the Sevii arc): opens the crater (was FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS)
 #define FLAG_RECEIVED_AURORA_TICKET          0x13A
 #define FLAG_RECEIVED_MYSTIC_TICKET          0x13B
 #define FLAG_RECEIVED_OLD_SEA_MAP            0x13C
@@ -382,9 +382,9 @@
 #define NUM_WONDER_CARD_FLAGS                (1 + FLAG_WONDER_CARD_UNUSED_17 - FLAG_RECEIVED_AURORA_TICKET)
 
 #define FLAG_MIRAGE_TOWER_VISIBLE            0x14E
-#define FLAG_CHOSE_ROOT_FOSSIL               0x14F // FREE
-#define FLAG_CHOSE_CLAW_FOSSIL               0x150 // FREE
-#define FLAG_RECEIVED_POWDER_JAR             0x151 // FREE
+#define FLAG_RECEIVED_WISH_TAG 0x14F // Orchid G17: the old woman on the Boardwalk has given the Wish Tag (was FLAG_CHOSE_ROOT_FOSSIL)
+#define FLAG_CAUGHT_JIRACHI 0x150 // Orchid G17: caught at the White Rock. Until then it comes back whenever the Tag is shown (was FLAG_CHOSE_CLAW_FOSSIL)
+#define FLAG_WILD_NO_CATCHING 0x151 // Orchid G17: WE_FLAG_NO_CATCHING: Poke Balls refused, for Deoxys's first three Forms. Cleared after a whiteout too (was FLAG_RECEIVED_POWDER_JAR)
 
 #define FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER 0x152
 

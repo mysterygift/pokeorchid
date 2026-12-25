@@ -351,8 +351,21 @@ script ResortBoardwalk_EventScript_Reporter {
     msgbox(format("I'm writing about the resort. Every time I ask who built it, somebody changes the subject."), MSGBOX_NPC)
 }
 
+// G17: once all three Tycoons are beaten (Lee at Resort Gorgeous, Choi in the sea cave, Pak in the villa), she gives the Wish Tag
 script ResortBoardwalk_EventScript_Expert {
-    msgbox(format("I rake this gravel every morning. By noon the children have drawn a Wooper in it."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_RECEIVED_WISH_TAG)) {
+        msgbox(format("There's a white rock high up on Mt. Batok, near the top. That's where wishes go."))
+    } elif (defeated(TRAINER_TYCOON_LEE) && flag(FLAG_TYCOON_CHOI_FINISHED) && defeated(TRAINER_PAK_LAST)) {
+        msgbox(format("Lee, Choi and Pak, all three, gone in a year. The yachts are leaving.\pI've kept this since I was a girl. It's for a wish, and I've nothing left to wish for. Take it."))
+        giveitem(ITEM_WISH_TAG)
+        setflag(FLAG_RECEIVED_WISH_TAG)
+        msgbox(format("There's a white rock high up on Mt. Batok, near the top. That's where wishes go."))
+    } else {
+        msgbox(format("I rake this gravel every morning. By noon the children have drawn a Wooper in it."))
+    }
+    release
 }
 
 script ResortBoardwalk_EventScript_Tuber {

@@ -1,0 +1,157 @@
+// G17: the meteorite's crater off Ruin Valley (docs/orchid/story_plan.md, section 10). Built by dev_scripts/g17_legends.
+// Birth Island's triangle is here: DoDeoxysRockInteraction moves it (src/field_specials.c). Once it breaks, Deoxys comes down in its
+// Attack Form. Each Form beaten turns into the next and waits; Poke Balls are refused for the first three (FLAG_WILD_NO_CATCHING).
+// A Form you run from or lose to stays as it is. The Normal Form can be caught, and comes back on every visit until it is.
+// Objects: the triangle (FLAG_TEMP_11) and the four Forms (FLAG_TEMP_12 to 15), all hidden or shown here on every entry.
+
+mapscripts SixIsland_MeteorCrater_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        clearflag(FLAG_WILD_NO_CATCHING)
+        setvar(VAR_DEOXYS_ROCK_STEP_COUNT, 0)
+        setvar(VAR_DEOXYS_ROCK_LEVEL, 0)
+        setflag(FLAG_TEMP_12)
+        setflag(FLAG_TEMP_13)
+        setflag(FLAG_TEMP_14)
+        setflag(FLAG_TEMP_15)
+        if (flag(FLAG_DEOXYS_ROCK_COMPLETE)) {
+            setflag(FLAG_TEMP_11)
+            call(SixIsland_MeteorCrater_EventScript_ShowForm)
+        }
+    }
+    MAP_SCRIPT_ON_RETURN_TO_FIELD {
+        special(SetDeoxysRockPalette)
+    }
+}
+
+// shows the Form that's waiting, if any
+script SixIsland_MeteorCrater_EventScript_ShowForm {
+    if (flag(FLAG_CAUGHT_DEOXYS)) {
+        return
+    } elif (flag(FLAG_DEOXYS_BEAT_SPEED)) {
+        clearflag(FLAG_TEMP_15)
+    } elif (flag(FLAG_DEOXYS_BEAT_DEFENSE)) {
+        clearflag(FLAG_TEMP_14)
+    } elif (flag(FLAG_DEOXYS_BEAT_ATTACK)) {
+        clearflag(FLAG_TEMP_13)
+    } else {
+        clearflag(FLAG_TEMP_12)
+    }
+}
+
+script SixIsland_MeteorCrater_EventScript_Triangle {
+    lock
+    faceplayer
+    special(DoDeoxysRockInteraction)
+    waitstate
+    switch (var(VAR_RESULT)) {
+        case DEOXYS_ROCK_SOLVED:
+            goto(SixIsland_MeteorCrater_EventScript_Breaks)
+    }
+    release
+}
+
+// the eleventh touch: the triangle breaks and the Attack Form comes down
+script SixIsland_MeteorCrater_EventScript_Breaks {
+    waitse
+    setfieldeffectargument(0, LOCALID_CRATER_TRIANGLE)
+    setfieldeffectargument(1, MAP_NUM(MAP_SIX_ISLAND_METEOR_CRATER))
+    setfieldeffectargument(2, MAP_GROUP(MAP_SIX_ISLAND_METEOR_CRATER))
+    dofieldeffect(FLDEFF_DESTROY_DEOXYS_ROCK)
+    playbgm(MUS_RG_ENCOUNTER_DEOXYS, FALSE)
+    waitfieldeffect(FLDEFF_DESTROY_DEOXYS_ROCK)
+    setflag(FLAG_TEMP_11)
+    setobjectxyperm(LOCALID_CRATER_DEOXYS_ATTACK, 13, 5)
+    addobject(LOCALID_CRATER_DEOXYS_ATTACK)
+    applymovement(LOCALID_CRATER_DEOXYS_ATTACK, SixIsland_MeteorCrater_Movement_ComeDown)
+    waitmovement(0)
+    setobjectxyperm(LOCALID_CRATER_DEOXYS_ATTACK, 13, 10)
+    clearflag(FLAG_TEMP_12)
+    goto(SixIsland_MeteorCrater_EventScript_Battle)
+}
+
+movement SixIsland_MeteorCrater_Movement_ComeDown {
+    walk_slow_down * 5
+}
+
+script SixIsland_MeteorCrater_EventScript_Deoxys {
+    lock
+    faceplayer
+    goto(SixIsland_MeteorCrater_EventScript_Battle)
+}
+
+// one battle with whichever Form is waiting. Levels: 72 for the three Forms, 75 for the Normal Form
+script SixIsland_MeteorCrater_EventScript_Battle {
+    if (flag(FLAG_DEOXYS_BEAT_SPEED)) {
+        setvar(VAR_0x8004, SPECIES_DEOXYS_NORMAL)
+    } elif (flag(FLAG_DEOXYS_BEAT_DEFENSE)) {
+        setvar(VAR_0x8004, SPECIES_DEOXYS_SPEED)
+    } elif (flag(FLAG_DEOXYS_BEAT_ATTACK)) {
+        setvar(VAR_0x8004, SPECIES_DEOXYS_DEFENSE)
+    } else {
+        setvar(VAR_0x8004, SPECIES_DEOXYS_ATTACK)
+    }
+    playmoncry(VAR_0x8004, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    if (var(VAR_0x8004) == SPECIES_DEOXYS_NORMAL) {
+        setwildbattle(SPECIES_DEOXYS_NORMAL, 75)
+    } elif (var(VAR_0x8004) == SPECIES_DEOXYS_SPEED) {
+        setwildbattle(SPECIES_DEOXYS_SPEED, 72)
+        setflag(FLAG_WILD_NO_CATCHING)
+    } elif (var(VAR_0x8004) == SPECIES_DEOXYS_DEFENSE) {
+        setwildbattle(SPECIES_DEOXYS_DEFENSE, 72)
+        setflag(FLAG_WILD_NO_CATCHING)
+    } else {
+        setwildbattle(SPECIES_DEOXYS_ATTACK, 72)
+        setflag(FLAG_WILD_NO_CATCHING)
+    }
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    clearflag(FLAG_WILD_NO_CATCHING)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (flag(FLAG_DEOXYS_BEAT_SPEED)) {
+        goto(SixIsland_MeteorCrater_EventScript_AfterNormal)
+    }
+    if (var(VAR_RESULT) != B_OUTCOME_WON) {
+        // ran, or got away some other way: the same Form waits
+        msgbox(format("Deoxys is still floating over the crater, watching you."))
+        release
+        end
+    }
+    // beaten: it turns into its next Form, and waits for you
+    delay(20)
+    playse(SE_RG_DEOXYS_MOVE)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    if (flag(FLAG_DEOXYS_BEAT_DEFENSE)) {
+        setflag(FLAG_DEOXYS_BEAT_SPEED)
+        removeobject(LOCALID_CRATER_DEOXYS_SPEED)
+        addobject(LOCALID_CRATER_DEOXYS_NORMAL)
+        clearflag(FLAG_TEMP_15)
+    } elif (flag(FLAG_DEOXYS_BEAT_ATTACK)) {
+        setflag(FLAG_DEOXYS_BEAT_DEFENSE)
+        removeobject(LOCALID_CRATER_DEOXYS_DEFENSE)
+        addobject(LOCALID_CRATER_DEOXYS_SPEED)
+        clearflag(FLAG_TEMP_14)
+    } else {
+        setflag(FLAG_DEOXYS_BEAT_ATTACK)
+        removeobject(LOCALID_CRATER_DEOXYS_ATTACK)
+        addobject(LOCALID_CRATER_DEOXYS_DEFENSE)
+        clearflag(FLAG_TEMP_13)
+    }
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    msgbox(format("Deoxys changed its shape!"))
+    release
+}
+
+script SixIsland_MeteorCrater_EventScript_AfterNormal {
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_DEOXYS)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_CRATER_DEOXYS_NORMAL)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (!flag(FLAG_CAUGHT_DEOXYS)) {
+        msgbox(format("Deoxys shot up out of the crater. The meteorite is still humming. It'll be back."))
+    }
+    release
+}

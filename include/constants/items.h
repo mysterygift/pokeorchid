@@ -896,7 +896,7 @@ enum __attribute__((packed)) Item
     ITEM_GO_GOGGLES = 734,
     ITEM_DEVON_SCOPE = 735,
     ITEM_BASEMENT_KEY = 736,
-    ITEM_SCANNER = 737,
+    ITEM_WISH_TAG = 737, // Orchid G17: was Scanner, which nobody gives. The Boardwalk's old woman gives it once the three Tycoons are beaten; Jirachi comes to it at the White Rock
     ITEM_STORAGE_KEY = 738,
     ITEM_KEY_TO_ROOM_1 = 739,
     ITEM_RM_1_KEY = ITEM_KEY_TO_ROOM_1, // Pre-Gen VI name
