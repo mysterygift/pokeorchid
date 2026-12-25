@@ -24,7 +24,10 @@ _SEC = range(6, 13)
 _TOWNS = ['pacifidlog', 'dewford', 'slateport', 'lilycove', 'mossdeep', 'sootopolis', 'petalburg', 'fortree', 'ever_grande', 'battle_frontier_outside_west', 'battle_frontier_outside_east']
 VANILLA = {
     'island': [('primary', 'general', range(6))] + [('secondary', s, _SEC) for s in _TOWNS],
-    'sea': [('secondary', s, _SEC) for s in ('underwater', 'sootopolis', 'pacifidlog', 'cave', 'mossdeep', 'ever_grande', 'fortree', 'meteor_falls', 'dewford')] + [('primary', 'general', range(6))],
+    'sea': [('secondary', s, _SEC) for s in ('underwater', 'sootopolis', 'pacifidlog', 'cave', 'mossdeep', 'ever_grande', 'fortree', 'meteor_falls', 'dewford',
+                                              'lilycove', 'slateport', 'petalburg', 'rustboro', 'mauville', 'lavaridge', 'fallarbor', 'navel_rock',
+                                              'mirage_tower', 'battle_frontier_outside_west', 'battle_frontier_outside_east', 'inside_ship', 'facility',
+                                              'oceanic_museum', 'contest')] + [('primary', 'general', range(6)), ('primary', 'building', range(6))],
     'ruin': [('secondary', s, _SEC) for s in ('underwater', 'sootopolis', 'cave', 'mossdeep', 'mirage_tower', 'navel_rock', 'battle_frontier', 'meteor_falls', 'pacifidlog', 'ever_grande', 'fortree')] + [('primary', 'general', range(6))],
 }
 
@@ -154,6 +157,39 @@ UNDERWATER = {
     'purple': [(213, 213, 255), (197, 164, 255), (180, 148, 255), (148, 115, 222), (115, 74, 205), (98, 57, 189), (90, 49, 180), (74, 32, 156), (57, 16, 164), (41, 8, 139), (16, 0, 123)],
 }
 UNDERWATER_RAMP = {'mound': 'grey', 'boulders': 'grey', 'trench': 'grey', 'hatch': 'grey', 'monolith': 'grey', 'floor': 'lilac', 'kelp': 'purple', 'tuft': 'purple', 'fossil': 'lilac'}
+
+
+def rank_map(src, ramp):
+    """colours -> ramp colours, one to one, keeping every colour's rank from light to dark; each takes the ramp colour nearest its
+    own lightness that the order allows (a small dynamic programme)"""
+    src = sorted(set(src), key=lambda c: lab(c)[0]); ramp = sorted(set(ramp), key=lambda c: lab(c)[0]); n, m = len(src), len(ramp)
+    assert n <= m, (n, m)
+    INF = 1e9; best = [[INF] * (m + 1) for _ in range(n + 1)]; take = [[False] * (m + 1) for _ in range(n + 1)]
+    for j in range(m + 1): best[0][j] = 0
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            skip = best[i][j - 1]; use = best[i - 1][j - 1] + abs(lab(src[i - 1])[0] - lab(ramp[j - 1])[0])
+            best[i][j], take[i][j] = (use, True) if use <= skip else (skip, False)
+    out, i, j = {}, n, m
+    while i:
+        if take[i][j]: out[src[i - 1]] = ramp[j - 1]; i -= 1
+        j -= 1
+    return out
+
+
+def recolour_with(im, table):
+    im = im.copy(); px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            c = px[x, y]
+            if c[3] and c[:3] in table: px[x, y] = table[c[:3]] + (255,)
+    return im
+
+
+def onto_ramp(name, ramp):
+    """the piece onto a given ramp (the existing rock's own colours, say), rank kept"""
+    im, _ = raw(name)
+    return recolour_with(im, rank_map([c[:3] for c in im.getdata() if c[3]], ramp))
 
 
 def onto_underwater(name):

@@ -85,11 +85,41 @@ def prop(g, name, x, y):
     PROPS.append((name, x, y))
 
 
+DOORS = []
+
+
+def door(g, n, x, y):
+    """stamp a building and note its door, in the middle column of its lowest row of wall (the houses carry a row of their own
+    grass in front, the Center doesn't)"""
+    p = n if isinstance(n, list) else piece(n); stamp(g, x, y, p)
+    low = len(p) - (2 if all(v == GRASS for v in p[-1]) else 1)
+    DOORS.append((n if isinstance(n, str) else 'house', x + len(p[0]) // 2, y + low))
+
+
+def walk(g, people):
+    """the squares the player can walk to, on foot only, from where they stand in the mockup (off the ferry)"""
+    h, w = len(g), len(g[0]); wet = {WATER, 0x14E, 0x14F}
+    start = [(x, y) for s, x, y, _ in people if s.startswith('brendan')][0]
+    ok = lambda x, y: g[y][x] in GROUND and g[y][x] not in wet and (x, y) not in BLOCK  # noqa: E731
+    seen, q = {start}, [start]
+    while q:
+        x, y = q.pop()
+        for a, c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= a < w and 0 <= c < h and (a, c) not in seen and ok(a, c): seen.add((a, c)); q.append((a, c))
+    return seen
+
+
+def doors_ok(g, people):
+    """every door's front square must be one the player can walk to (no Surf) from the ferry"""
+    seen = walk(g, people)
+    return [(n, x, y) for n, x, y in DOORS if (x, y + 1) not in seen]
+
+
 def lab(g, x, y):
     """the Fossil Lab: FireRed's Cinnabar Lab made to fit (lab_exterior.py), 7 x 4, the door at the bottom of the middle column"""
     for j in range(4):
         for i in range(7): g[y + j][x + i] = GRASS; BLOCK.add((x + i, y + j))
-    LABS.append((x, y))
+    LABS.append((x, y)); DOORS.append(('lab', x + 3, y + 3))
 
 
 def grow_north(g, m, people, notes):
@@ -129,10 +159,30 @@ def grow_north(g, m, people, notes):
             for x0 in (x, x - 1):
                 if 0 <= x0 < w - 1 and all(new[BAND + j][x0 + i] == GRASS for i in (0, 1) for j in (0, 1)): stamp(new, x0, BAND, TREE); break
     global BLOCK, LABS
-    BLOCK = {(x, y + E) for x, y in BLOCK}; LABS[:] = [(x, y + E) for x, y in LABS]; PROPS[:] = [(n, x, y + E) for n, x, y in PROPS]
+    BLOCK = {(x, y + E) for x, y in BLOCK}; LABS[:] = [(x, y + E) for x, y in LABS]; DOORS[:] = [(n, x, y + E) for n, x, y in DOORS]; PROPS[:] = [(n, x, y + E) for n, x, y in PROPS]
     people = tuple((p[0], p[1], p[2] + E) + tuple(p[3:]) for p in people)
     notes = tuple((n, a, b, (x, y + E)) for n, a, b, (x, y) in notes)
     return new, people, notes
+
+
+def finish(g, people, notes):
+    return palms(g), people, notes
+
+
+# ---------------------------------------------------------------------------------------------------------- palms
+def palms(g):
+    """the owner: every tree on Eight Island is a palm. Billy brought them from Alola. Each 2 x 2 tree becomes grass with the owner's
+    palm (supplied.py) standing on it, solid as the tree was, so the camera check doesn't change"""
+    h, w = len(g), len(g[0]); n = 0
+    for y in range(h - 1):
+        for x in range(w - 1):
+            if all(g[y + j][x + i] == TREE[j][i] for i in (0, 1) for j in (0, 1)):
+                for i in (0, 1):
+                    for j in (0, 1): g[y + j][x + i] = GRASS
+                prop(g, 'palm', x, y); n += 1
+    left = sum(1 for r in g for v in r if v in (0x1D4, 0x1D5, 0x1DC, 0x1DD))
+    assert not left, 'tree squares left over: %d' % left
+    return g
 
 
 # ---------------------------------------------------------------------------------------------------------- a staggered border
@@ -211,7 +261,7 @@ def land(H, base, lv, stairs=(), raise_=()):
 def layout_a():
     """A: the islet grows where it is. One raised island in the middle of the strip, the old L of rock kept as a crag on top.
     The ferry docks on the south side; the dive spot is the dark water west of the island, off Billy's beach"""
-    H = 20; s = Sea(W, H); frame(s, gaps=[(32, 70, 0, 1), (42, 54, 18, 19)]); LABS.clear(); BLOCK.clear(); PROPS.clear()
+    H = 20; s = Sea(W, H); frame(s, gaps=[(32, 70, 0, 1), (42, 54, 18, 19)]); LABS.clear(); BLOCK.clear(); PROPS.clear(); DOORS.clear()
     s.sandbar(blob((27, 9, 6), (26, 10, 8), (26, 11, 9), (26, 12, 10), (28, 13, 14), (33, 14, 9)))   # Billy's beach
     s.dive(blob((15, 7, 5), (14, 8, 7), (14, 9, 7), (14, 10, 7), (15, 11, 5)))          # over the ruins
     s.reef((8, 6), (22, 13), (11, 13), (62, 16), (66, 13), (76, 4), (79, 8))
@@ -222,7 +272,7 @@ def layout_a():
     corner(g)
     harbour(g, 47, 15)
     stamp(g, 47, 13, [[0x3E0, 0x3E1, 0x3E2]])
-    put = lambda n, x, y: stamp(g, x, y, n if isinstance(n, list) else piece(n))  # noqa: E731
+    put = lambda n, x, y: door(g, n, x, y)  # noqa: E731
     put('hut', 34, 4)                                                                    # Billy's house, nearest the beach
     put('centre', 41, 4)
     lab(g, 51, 6)                                                                        # the Fossil Lab, under the crag
@@ -242,14 +292,14 @@ def layout_a():
              (5, 'The ferry terminal', 'The same one as on every island. The reef along the bottom opens for it.', (48, 14.6)),
              (6, 'The dive spot', 'Dark water over the Abyssal Ruins. Dive here.', (17, 6.2)),
              (7, "Billy's beach", 'Steps down from the village. Swimmers practise off it.', (30, 8.4)))
-    return grow_north(g, m, people, notes)
+    return finish(*grow_north(g, m, people, notes))
 
 
 # ---------------------------------------------------------------------------------------------------------- layout B
 def layout_b():
     """B: a cove. The strip grows ten rows south and the island wraps round a bay; the dive spot is inside it, so the ruins lie
     under the island's own harbour water. Billy's house stands on the bay's sand. The ferry docks outside the bay, on the east"""
-    H = 30; s = Sea(W, H); LABS.clear(); BLOCK.clear(); PROPS.clear()
+    H = 30; s = Sea(W, H); LABS.clear(); BLOCK.clear(); PROPS.clear(); DOORS.clear()
     pts = [(x, 0) for x in range(0, 83, 2) if not 30 <= x <= 70] + [(0, y) for y in range(2, 27, 2)] + [(x, 28) for x in range(2, 83, 2) if not 56 <= x <= 66]
     for p in pts: s.reef(p)
     s.sandbar(blob((40, 18, 9), (38, 19, 13), (39, 20, 11)))                            # the bay's beach
@@ -261,20 +311,20 @@ def layout_b():
     m, g = land(H, s.g, lv, stairs=[(44, 46, 16, 16)])
     harbour(g, 61, 23)
     stamp(g, 61, 17, [[0x3DD, 0x3DE, 0x3DF], [0x3E0, 0x3E1, 0x3E2], [0x3DD, 0x3DE, 0x3DF], [0x3E0, 0x3E1, 0x3E2], [0x3DD, 0x3DE, 0x3DF]])
-    put = lambda n, x, y: stamp(g, x, y, n if isinstance(n, list) else piece(n))  # noqa: E731
+    put = lambda n, x, y: door(g, n, x, y)  # noqa: E731
     put('hut', 38, 8)                                                                    # the Fossil Lab's neighbours
     put('centre', 58, 8)
     lab(g, 47, 8)                                                                        # the Fossil Lab, under the crag
-    put('dark', 32, 12)
+    put('dark', 32, 11)                                                                  # Billy's: one row up, so the row in front of his door joins the village
     road(g, lane((34, 13, 66, 14), (49, 12, 49, 13), (40, 12, 40, 13), (60, 12, 60, 13), (44, 14, 46, 15), (61, 14, 63, 16), (34, 15, 35, 21)))
     tree(g, (36, 4), (40, 2), (60, 3), (64, 6), (66, 9), (31, 9), (55, 16), (57, 18), (52, 19))
     for x, y in ((44, 12), (56, 12), (66, 12), (38, 15), (57, 15)): g[y][x] = FLOWER if g[y][x] == GRASS else g[y][x]
     g[15][47] = SIGN
     for n, x, y in (('parasol_blue', 39, 18), ('parasol_green', 49, 18), ('palm_sand', 41, 18), ('palm', 56, 12), ('bench', 52, 12)): prop(g, n, x, y)
     people = (('old_man', 43, 20, 'Billy, on the bay'), ('scientist', 50, 13, 'a Lab scientist'), ('fisherman', 47, 21, 'an angler'),
-              ('little_girl', 36, 14, 'islander'), ('woman_2', 64, 14, 'islander'), ('swimmer_m', 26, 20, 'Swimmer'), ('swimmer_f', 70, 22, 'Swimmer'),
+              ('little_girl', 38, 14, 'islander'), ('woman_2', 64, 14, 'islander'), ('swimmer_m', 26, 20, 'Swimmer'), ('swimmer_f', 70, 22, 'Swimmer'),
               ('sailor', 62, 24, 'the old sailor'), ('brendan/walking', 45, 17, 'the player'))
-    notes = ((1, "Billy Billions' house", 'On the cliff top at the head of the bay, with a path down to the sand.', (34, 11.4)),
+    notes = ((1, "Billy Billions' house", 'At the west end of the village, over the bay, with a path along the west arm.', (34, 10.4)),
              (2, 'The Fossil Lab', 'Cinnabar\'s Lab, made to fit (option 1 shown), under the crag.', (50.5, 7.4)),
              (3, 'The Pokémon Center', 'By the road to the pier.', (60, 7.4)),
              (4, 'A house', 'Placeholder islanders.', (40, 7.4)),
@@ -282,14 +332,14 @@ def layout_b():
              (6, 'The bay', 'Dark water inside the arms of the island: the ruins are under it.', (44, 22.2)),
              (7, 'The beach', 'Steps down from the village to the bay.', (45, 17.4)))
     g, people, notes = grow_north(g, m, people, notes)
-    return stagger(g, people, keep=[(54, 70, 28, 38)]), people, notes
+    return finish(stagger(g, people, keep=[(54, 70, 28, 38)]), people, notes)
 
 
 # ---------------------------------------------------------------------------------------------------------- layout C
 def layout_c():
     """C: two islands, as in the picture. The village grows from the islet; Billy lives alone on the rock in the bottom right
     corner, grown into a small island of its own, over a wooden bridge. The dive spot is between the two"""
-    H = 20; s = Sea(W, H); frame(s, gaps=[(36, 62, 0, 1), (44, 52, 18, 19), (70, 80, 14, 19)]); LABS.clear(); BLOCK.clear(); PROPS.clear()
+    H = 20; s = Sea(W, H); frame(s, gaps=[(36, 62, 0, 1), (44, 52, 18, 19), (70, 80, 14, 19)]); LABS.clear(); BLOCK.clear(); PROPS.clear(); DOORS.clear()
     s.sandbar(blob((66, 13, 6), (65, 14, 7), (65, 15, 6)))
     s.dive(blob((61, 3, 5), (60, 4, 7), (60, 5, 7), (61, 6, 5)))                        # between the village and Billy's island
     s.reef((10, 6), (20, 12), (28, 4), (30, 14), (74, 5), (78, 9))
@@ -305,7 +355,7 @@ def layout_c():
         if x < W and g[y][x] == ROCK and 8 <= y <= 14 and 73 <= x <= 80: g[y][x] = GRASS
     harbour(g, 47, 15)
     for x in range(58, 72): g[11][x] = 0x3DE if g[11][x] in (WATER,) or True else g[11][x]   # a plank walk over to Billy's
-    put = lambda n, x, y: stamp(g, x, y, n if isinstance(n, list) else piece(n))  # noqa: E731
+    put = lambda n, x, y: door(g, n, x, y)  # noqa: E731
     put('centre', 39, 5); lab(g, 46, 7)
     put('hut', 75, 8)                                                                    # Billy's
     road(g, lane((40, 10, 57, 11), (48, 11, 48, 12), (41, 9, 41, 10), (49, 11, 49, 11)))
@@ -321,7 +371,7 @@ def layout_c():
              (4, "Billy Billions' island", 'The rock in the corner of the picture, grown into an islet, with one house and a beach.', (77, 7.4)),
              (5, 'The ferry terminal', 'South of the village.', (48, 14.6)),
              (6, 'The dive spot', 'Between the two islands, north of the plank walk.', (63, 2.2)))
-    return grow_north(g, m, people, notes)
+    return finish(*grow_north(g, m, people, notes))
 
 
 # ---------------------------------------------------------------------------------------------------------- drawing
@@ -373,6 +423,7 @@ def main():
                                      (layout_c, 'Layout C: two islands, as in the picture (84 x 28)', 'The village on the islet, and Billy alone on the corner rock, over a plank walk. The dive spot is between them.'))):
         print(f.__name__); g, people, notes = f()
         seen, bad = camera(g, people); print('  camera: %d squares reachable, %d see past the edge' % (len(seen), len(bad)))
+        shut = doors_ok(g, people); print('  doors you can walk to: %d of %d' % (len(DOORS) - len(shut), len(DOORS)), shut)
         sheet('island_%s.png' % 'ABC'[k], t, sub + ' Camera check: %d of %d reachable squares see past the edge.' % (len(bad), len(seen)), g, people, notes)
         checks.append(('ABC'[k], g, seen, bad, list(LABS)))
         if k == 0: lab_pair(g, people)

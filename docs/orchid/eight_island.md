@@ -63,18 +63,18 @@ Sheet1 is used as it came, with no clean-up. Each piece is cut on the grid as it
 
 | Piece | Sheet, box (1x) | Goes on | Colours |
 |---|---|---|---|
-| Palm | sheet1 48,112 (2 x 2) | Eight Island: by the Center (layout C) | the town palettes (Dewford, Pacifidlog, Slateport, ...) |
+| Palm | sheet1 48,112 (2 x 2) | Eight Island: every tree on the island (the owner: Billy brought them from Alola) | the town palettes (Dewford, Pacifidlog, Slateport, ...) |
 | Palm on sand | sheet1 80,112 (2 x 2) | Eight Island: Billy's beach, all three layouts | as above |
 | Blue parasol | sheet1 80,544 (2 x 3) | Eight Island: Billy's beach, all three layouts | as above |
 | Green parasol | sheet1 80,640 (2 x 3) | Eight Island: Billy's beach (A and B) | as above |
 | Sailing boat | sheet1 0,560 (3 x 3) | Eight Island: pulled up on Billy's beach (A) | as above |
 | Bench | sheet1 48,96 (2 x 1) | Eight Island: outside the Fossil Lab, all three layouts | as above |
-| Big rock | sheet2 0,0 (3 x 3) | Underwater_EightIsland | gTileset_Underwater's blue-grey |
-| Pale patch | sheet2 0,48 (3 x 3) | Underwater_EightIsland: a pale patch of sea floor you swim over | gTileset_Underwater's lilac |
-| Boulder row | sheet2 48,48 (4 x 1) | Underwater_EightIsland | blue-grey |
-| Kelp | sheet2 48,96 (1 x 2) | Underwater_EightIsland, and the weed in the chambers | gTileset_Underwater's purple |
-| Trench | sheet2 64,96 (4 x 2) | Underwater_EightIsland | blue-grey |
-| Hatch | sheet3 48,352 (3 x 3) | Underwater_EightIsland: the way into the ruins, its opening the ruins' dark | blue-grey |
+| Big rock | sheet2 0,0 (3 x 3) | Underwater_EightIsland | the rock's own purples (option 2) |
+| Pale patch | sheet2 0,48 (3 x 3) | Underwater_EightIsland: a pale patch of sea floor you swim over | the rock's purples |
+| Boulder row | sheet2 48,48 (4 x 1) | Underwater_EightIsland | as the pale patch |
+| Kelp | sheet2 48,96 (1 x 2) | Underwater_EightIsland, and the weed in the chambers | the seaweed's own blue-greys |
+| Trench | sheet2 64,96 (4 x 2) | Underwater_EightIsland | as the big rock |
+| Hatch | sheet3 48,352 (3 x 3) | Underwater_EightIsland: the way into the ruins, its opening the ruins' dark | as the big rock |
 | Carved stone (the teal ruin block with a glyph) | sheet3 0,352 (3 x 4) | The ruins: either side of the Deep Door and at the Altar | the Tanoby stone, like the rest of the ruins |
 | Fossil in the wall | sheet3 96,480 (2 x 2) | The Rubble Hall, where the Helix Fossil lies | the Tanoby stone |
 
@@ -82,9 +82,21 @@ Not used: the houses, plaza, fountain, Centre and Mart (Eight keeps the Sevii bu
 floors (General's and Tanoby's already fit), the tuft (it comes with its own square of ground), the cacti and the desert. The
 sea-routes session uses no sheet pieces round Six Island either, so nothing has to match yet.
 
-**The sea floor takes a different remap from the island** (`ruins_seafloor.png`). Emerald's sea floor is purple and blue-grey, and no
-vanilla palette has the sheet's teal. So under water each piece goes onto one of gTileset_Underwater's own ramps, one to one, every
-colour keeping its rank from light to dark (A). Kept in the sheet's own teal (B), the pieces clash with the purple. My pick is A.
+**The sea floor: option 2, the pieces in the rock's colours** (question 14, `ruins_seafloor.png`). The owner wanted the new pieces to
+blend into the rock and asked to see both ways round, side by side on the same stretch of sea floor, then picked option 2:
+- **Option 1, the rock turns teal.** gTileset_Underwater's rock and open floor (its nine purples) go one to one onto vanilla teals in
+  the new pieces' own band, lightest to lightest; the seaweed clumps' blue-grey goes onto the teal's darker end. The pieces keep the
+  teal they wear in `supplied_pieces.png`; the boulders and the pale patch, which came out pink and beige there, go onto the same teal.
+- **Option 2, the pieces take the rock's colours (picked).** Each rock piece (big rock, boulders, trench, hatch, pale patch) goes one to one
+  onto the rock's own purples, and the kelp onto the seaweed's own blue-greys. Nothing on the floor uses a colour the floor didn't have.
+
+Both keep every colour's place from light to dark, so the shading is untouched. The sheet shows close-ups of the two seams (the big
+rock against the wall, and the trench's edge): in both, the piece's outline is the floor's own darkest colour, so the joins don't show.
+
+**Why option 2 is also the simpler build.** Option 1 would have needed its own copy of the tileset's palettes: gTileset_Underwater is shared by six maps: Underwater_CorralCity_Gym,
+Underwater_SeviiSeaRouteA, B, C and D, and Underwater_SovalTrench. Recolouring its rock would turn all six teal. So for option 1,
+Eight's sea floor gets a new tileset struct, `gTileset_UnderwaterEight`: the same tiles and metatiles as gTileset_Underwater, pointing
+at its own palettes. Option 2 changes nothing the other maps use, so Eight's sea floor stays on gTileset_Underwater.
 
 **The carved stone stays in the Tanoby colours.** Remapped to the nearest vanilla colours, its teal comes out as grey stone, which is
 what the Tanoby chambers are made of, so it sits with the ruins as it is.
@@ -120,7 +132,8 @@ The owner's picture of the region map is FireRed's **Sevii 4-5 map** (`map_sevii
 - the green island in the middle is FireRed's own art that no map section uses: cell (10, 8), one square east of the Four-Five Strait
   (Sevii Sea Route C).
 
-So the words ("to the right of 6 island") and the picture point to two places. Both are drawn:
+So the words ("to the right of 6 island") and the picture point to two places. Both were drawn, and **the owner picked spot A, east
+of Six Island** (question 13). Spot B is kept below only for the record.
 
 | | Spot A: east of Six Island | Spot B: the island in the picture |
 |---|---|---|
@@ -160,14 +173,14 @@ sand, and a rock in the bottom right corner. All three layouts keep that strip a
 |---|---|---|---|
 | Size | 84 x 28 | 84 x 38 | 84 x 28 |
 | Idea | The islet grows where it is | A cove: the island wraps round a bay | Two islands, as in the picture |
-| Billy | House at the head of the village, path down to his beach | On the cliff top over the bay | Alone on the corner rock, grown into an islet, over a plank walk |
+| Billy | House at the head of the village, path down to his beach | At the west end of the village, over the bay | Alone on the corner rock, grown into an islet, over a plank walk |
 | Dive spot | Off Billy's beach, to the west | Inside the bay | Between the two islands |
 | Ferry | South side, through a gap in the reef | Long pier off the east arm | South side |
 | Fits the limit | (84+15)(28+14) = 4158 | 5148 | 4158 |
 
 The limit is (w+15)(h+14) ≤ 10240.
 
-**My pick is A:** Billy's house is "by the shore", and his beach and the dive spot are next to each other.
+**The owner picked B** (question 4), with a staggered border.
 
 ### The view never runs past the island
 
@@ -184,11 +197,21 @@ which is the screen plus a square of scroll. It flags any square from which the 
 `island_camera_check.png` paints those squares red. **All three layouts have none.** Every way off the map is blocked by the reef frame,
 the trees or cliffs, so you can't leave the map either.
 
+**Every door can be walked to.** `island.py` also walks the island on foot (no Surf) from where you step off the ferry, and checks
+the square in front of every door. In B, Billy's house used to stand right on the neck of the little west arm, so its own front row
+was cut off from the village (the owner found this). It is now one row further up, and the row in front of its door joins the
+village road: B has all four doors open. Layout C, which wasn't picked, still has two doors you can't walk to (the Center faces a
+cliff, and the plank walk to Billy's islet doesn't touch land); it's left as it is.
+
 ### What stands on it
 
 The owner's pieces dress the beach: palms, two parasols, the sailing boat and a bench by the Lab. They are solid, and the camera
 check counts them: it still finds no square that sees past the island, and none of them closes a path (layout C's one lost square
 is a pocket behind the Lab's bench).
+
+**Every tree is a palm** (the owner, 25 Dec). Billy brought them over from Alola when he moved here (section 4). Each 2 x 2 tree
+on the island, the woods behind the village included, becomes grass with the owner's palm on it, solid as the tree was. No tree
+metatiles are left, so the island needs no tree tiles at all, only the palm's four metatiles (the palm piece in the tileset).
 
 
 1. **Pokémon Center** (`MAP_EIGHT_ISLAND_POKEMON_CENTER_1F`), the same as every island's, with a new heal location and a fly spot.
@@ -372,7 +395,7 @@ Each spot draws from this table (out of 1,000):
 | | Big Pearl | 60 |
 | | Star Piece | 40 |
 | | Rare Bone | 30 |
-| Rare | a fossil (Helix, Dome or Old Amber; and the Galar halves, if kept: question 12) | 60 |
+| Rare | a fossil (Helix, Dome or Old Amber, or one of the Fish, Drake and Dino halves) | 60 |
 | | Relic Vase | 20 |
 | Very rare | Relic Band | 10 |
 | | Relic Gold | 6 |
@@ -427,40 +450,42 @@ What happens when you meet each need (no hints, just what you see):
 ## 4. Billy Billions
 
 Billy is an item maniac in the `gentleman` sprite: rich, kind, and dizzy about anything old. He talks normally and loves visitors.
+He moved to Eight Island from Alola, and he brought the island's palms with him: every tree on Eight Island is one of his (the
+owner, 25 Dec). He misses home, but he's happy here.
 
 **First meeting** (`FLAG_EIGHT_BILLY_MET`):
 
-> Oh! A visitor! Come in, come in. Mind the cases, they're older than both of us put together.
+> Oh, a visitor! Please, come in. Mind the cases, because they're older than both of us put together.
 >
-> I'm Billy Billions. Yes, really. My parents had high hopes.
+> I'm Billy Billions. Yes, that's my real name. My parents had high hopes for me.
 >
-> I collect relics. Coins, vases, crowns, anything the people of the old sea city left behind.
+> I collect relics: coins, vases, crowns and anything else the people of the old sea city left behind.
 >
-> Their city's right under us, you know. Under the water off my beach. The Abyssal Ruins!
+> Their city is right under us, you know. It lies under the water off my beach, and it's called the Abyssal Ruins!
 >
-> I'm far too old to dive, but you look like you could. Bring me anything you find and I'll pay you handsomely.
+> I'm far too old to dive, but you look as if you could. Bring me anything you find, and I'll pay you handsomely.
 >
-> Here, for luck. The old people loved Pearls. You never know.
+> Here, take this for luck. The old people loved Pearls, and you never know what one might bring you.
 
 (He gives a PEARL.)
 
-> Oh, and the walls down there are covered in dots. That's Braille. There's a chart on my bookshelf, if you need it.
+> One more thing. The walls down there are covered in little raised dots. That's Braille, and the old people wrote everything in it.
 
 **Selling** (talk to him again). With no relics:
 
-> Nothing for me today? The ruins aren't going anywhere. Well. They're not going up, anyway.
+> Have you nothing for me today? Never mind. The ruins aren't going anywhere, or at least they aren't going up.
 
 With relics: a list of the relics in the Bag, then his line for that kind, his price, YES/NO.
 
 | Relic | His line | Billy pays | Anyone else |
 |---|---|---|---|
-| Relic Copper | A copper coin! They paid for their fish with these. | ¥2,000 | nothing |
-| Relic Silver | A silver coin! The fish must have been better. | ¥10,000 | nothing |
-| Relic Gold | A gold coin! Nobody else on the islands would even make you an offer. I'll give you forty thousand, for the history. | ¥40,000 | nothing |
-| Relic Vase | Not a chip on it. They kept water in these, of all things. Water! Under the sea! | ¥60,000 | nothing |
-| Relic Band | A bracelet. Someone wore this every day for years. | ¥100,000 | nothing |
-| Relic Statue | A little Pokémon in stone. A Kabuto, I'd say. They knew it even then. | ¥150,000 | nothing |
-| Relic Crown | Oh my. Oh my, oh my. Their king's own crown. I need to sit down. | ¥300,000 | nothing |
+| Relic Copper | It's a copper coin! They paid for their fish with these. | ¥2,000 | nothing |
+| Relic Silver | It's a silver coin! The fish must have been better that day. | ¥10,000 | nothing |
+| Relic Gold | It's a gold coin! Nobody else on the islands would make you an offer for it. I'll give you forty thousand, for the history. | ¥40,000 | nothing |
+| Relic Vase | There isn't a single chip on it. They kept water in these, of all things, and now they're under the sea! | ¥60,000 | nothing |
+| Relic Band | It's a bracelet. Someone wore this every day for years. | ¥100,000 | nothing |
+| Relic Statue | It's a little Pokémon carved in stone. I'd say it's a Kabuto, so they knew it even then. | ¥150,000 | nothing |
+| Relic Crown | Oh my goodness. This is their king's own crown. I think I need to sit down. | ¥300,000 | nothing |
 
 These prices are mine. I couldn't check B2W2's, so I haven't copied them. Copper to Crown come to ¥662,000 for a set.
 
@@ -472,56 +497,70 @@ These prices are mine. I couldn't check B2W2's, so I haven't copied them. Copper
   shop a new service, "Sell relics", once it's built. He pays half of Billy's prices: Billy pays more, "for the history". This is
   a guess, so it's in the list at the end.
 
-> I'll give you ¥60,000 for it. Deal?
+> I'll give you ¥60,000 for it. Do we have a deal?
 
 YES:
 
-> Wonderful! Into the case it goes.
+> Wonderful! It's going straight into the case.
 
 NO:
 
-> Fair enough. It's yours.
+> That's fair enough. It's yours to keep.
 
 Asked for a Plate:
 
-> A Plate! No, no, keep it. Those belong with a Trainer, not in a case.
+> That's a Plate! No, please keep it. Plates belong with a Trainer, not in a glass case.
 
 **A full set** (one of each sold, `VAR_SEVII_BILLY` bit 7):
 
-> One of everything! My cases are full. You've given me the whole city back.
+> You've brought me one of everything! My cases are full, and you've given me the whole city back.
 >
-> I insist you take this. I've no use for it, and you've a long way to go.
+> I insist that you take these. I have no use for them, and you still have a long way to go.
 
 (He gives three GOLD BOTTLE CAPS: the owner, question 8. Billy is the only place in Orchid to get them.)
 
 Each set after that, since the daily scatter brings relics back:
 
-> Another whole set! You'll make a museum of me yet. Here, for your trouble.
+> That's another whole set! You'll turn me into a museum yet. Please take this for your trouble.
 
 (He gives one GOLD BOTTLE CAP.) Bits 0-6 of `VAR_SEVII_BILLY` count the relics sold since the last set and clear when he pays out;
 `FLAG_EIGHT_BILLY_SET` keeps his cases full after the first. Afterwards:
 
 > Come and see the cases whenever you like. I polish them every morning.
 
+**The palms** (what he says after the "nothing for me today" line, the first time you visit him with no relics):
+
+> Did you see my palm trees on the way in? I brought every one of them with me from Alola.
+>
+> I had them dug up, wrapped in wet sacks and shipped across the sea. The captain thought I'd lost my mind.
+>
+> I missed home terribly in my first winter here. Now I walk under them every morning, and the island feels a little like Alola.
+>
+> I still miss the warm rain and the music, though. One day I'll take you there, and you can see where they came from.
+
 **Around the house:**
 - Bookshelf:
-  > A well-read book: "Reading the Dots". Billy has underlined a lot of it and understood very little.
+  > It's a well-read book called "Reading the Dots". Billy has underlined a lot of it, but he's understood very little.
 
   There's no Braille chart in the game (the owner, question 3): players read the plaques themselves, as in Emerald.
 - Second shelf:
-  > A book: "The City That Went Under". It says the people of the old city chose to give it to the sea.
+  > It's a book called "The City That Went Under". It says the people of the old city chose to give their city to the sea.
 - Third shelf:
-  > A book of sea charts. Someone has written "8" in pencil next to a very small dot.
+  > It's a book of sea charts. Someone has written "8" in pencil next to a very small dot.
 - Glass case, empty:
-  > An empty case, polished and waiting.
+  > It's an empty glass case. It has been polished, and it's waiting for something.
 - Glass case, with relics:
-  > A Relic Vase, with a label in Billy's handwriting.
+  > There's a Relic Vase inside, with a label in Billy's handwriting.
 
   It names whichever relics are in it.
 - **Housekeeper** (placeholder, `woman_5`):
-  > Mr. Billions bought a vase last spring and kept it on the table for a week before he'd let me dust it.
+  > Mr. Billions bought a vase last spring. He kept it on the table for a week before he'd let me dust it.
   >
   > He's a dear. He just can't say no to anything old.
+  >
+  > Have you noticed the palm trees outside? He brought every one of them over from Alola when he moved here.
+  >
+  > He says they remind him of home. Some evenings he sits under them and watches the sun go down over the sea.
 
 ## 5. The Pokémon Fossil Lab
 
@@ -536,8 +575,8 @@ Each set after that, since the daily scatter brings relics back:
   > If you've got old stones in your Bag, that's where they'll wake. Not here.
 - Fossils from Tiksi's old tunnels and Orchard Avenue's antique boxes now wake only at Eight, after the Navel Cup.
 
-These are gifts, not wild Pokémon, so the Kanto and Johto rule doesn't decide them: the owner does (question 12). Only the first
-three are from Kanto or Johto.
+These are gifts, not wild Pokémon, so the Kanto and Johto rule doesn't decide them. **The owner: "All fossils can be revived at
+Eight's Lab"** (question 12). Only the first three are from Kanto or Johto; the Lab wakes the other eight too.
 
 | Fossil | Revives into | From |
 |---|---|---|
@@ -553,11 +592,11 @@ three are from Kanto or Johto.
 | Jaw Fossil | Tyrunt | outside: Kalos (Gen 6) |
 | Sail Fossil | Amaura | outside: Kalos (Gen 6) |
 
-With Silph stopping, **Eight's Lab wakes all eleven**: otherwise the eight from outside Kanto and Johto, which Tiksi's tunnels and
-Orchard Avenue's boxes already give out, could never be woken. That's my reading; question 12 is still the owner's to change.
+So **Eight's Lab wakes all eleven**, and the eight from outside Kanto and Johto, which Tiksi's tunnels and Orchard Avenue's boxes
+already give out, can still be woken now Silph has stopped.
 
-**New, only here, if the owner wants them: the Galar halves** (all four outside Kanto and Johto, Gen 8). The restorer joins a top
-half and a bottom half, one of each, both used up, Lv 60. Without them the restorer goes, and so does the Director's gift.
+**New, only here: the Galar halves** (all four outside Kanto and Johto, Gen 8). I've read "all fossils" as keeping them too, with
+the restorer. The restorer joins a top half and a bottom half, one of each, both used up, Lv 60.
 The four items exist and nothing uses them yet: `ITEM_FOSSILIZED_BIRD`, `_FISH`, `_DRAKE` and `_DINO` (176-179).
 
 | Top | Bottom | Pokémon |
@@ -794,7 +833,7 @@ Dowsing Machine, Itemfinder.
 
 **Also needed:**
 - two new mapsecs, `MAPSEC_EIGHT_ISLAND` and `MAPSEC_ABYSSAL_RUINS`;
-- a region map spot (section 1, question 13), and `FLAG_VISITED_EIGHT_ISLAND`;
+- a region map spot (spot A, east of Six: section 1), and `FLAG_VISITED_EIGHT_ISLAND`;
 - a heal location;
 - map previews for both;
 - the island's story weather (it isn't in `sSunnyMapsecs` or `sRainyMapsecs` in `src/sevii_gyms.c`, so it would have none until added).
@@ -809,13 +848,15 @@ Each phase ends on dev, tested headless.
    - The ferry stop and the sailor's lines (`build_sevii.py`).
    - Mapsec, heal location, region map, map preview.
    - Islanders and the four Trainers.
+   - Every tree a palm: the palm's four metatiles in Eight's tileset, and no tree tiles.
    - Rerun the camera check on the real map.
 2. **E2, Billy.** Selling (the relic list, prices, lines), the cases' metatile swaps, the bookshelves, the housekeeper, the
    Gold Bottle Caps. Relic Gold's price to 0. Take out the other Gold Bottle Caps (section 7).
 3. **E3, the Lab.** Move Silph's fossil script to the Lab (with a choice when you carry more than one), give Silph's clerk the new
-   words, then the Director, the restorer's Galar halves (if kept), the aide and the visitor.
+   words, then the Director, the restorer's Galar halves, the aide and the visitor.
 4. **E4, the ruins' tiles.**
-   - Repack gTileset_Underwater (the owner, question 5).
+   - Repack gTileset_Underwater (the owner, question 5), and add the sea-floor pieces in the rock's own colours (option 2,
+     question 14). No new palettes.
    - Add the Tanoby-chamber kit and doors, recoloured onto palette 12 (V2).
    - Check Orchid's six underwater maps still look the same.
 5. **E5, air.** The step hook, `VAR_SEVII_AIR`, the two warnings, the faint-and-wake on Billy's beach, and the hatch.
@@ -844,14 +885,13 @@ Each phase ends on dev, tested headless.
 | 9 | Billy's upstairs | None: the stairs are gone (`inside_billys_house.png`) |
 | 10 | The Lab outside | Option 1, Sea-glass |
 | 11 | Revived fossils | Lv 60. Silph in Tiksi stops waking fossils; the Lab does them all (section 5) |
+| 12 | Fossils from outside Kanto and Johto | "All fossils can be revived at Eight's Lab": all eleven, and the Galar halves with the restorer |
+| 13 | Where on the region map | Spot A, east of Six Island, cell (21, 5), with the ruins at (20, 5) and FireRed's island art copied over |
+| 14 | The sea floor's colours | Option 2: the new pieces in the rock's own purples and blue-greys (`ruins_seafloor.png`) |
 
 ### Still open
 
-12. **Fossils from outside Kanto and Johto.** With Silph stopping, the Lab wakes all eleven (my reading). Keep that, or only the three
-    Kanto fossils here? And the Galar halves (Dracozolt, Arctozolt, Dracovish, Arctovish): keep them with the restorer, or drop them?
-13. **Where on the region map?** Spot A, east of Six Island as the owner said (my pick, with FireRed's island art copied over), or
-    spot B, the unused island in the owner's picture, beside the Four-Five Strait?
-14. **The sea floor's colours.** The owner's pieces on gTileset_Underwater's purple (A, my pick), or in the sheet's own teal (B)?
+Nothing. Every question has an answer.
 
 ### What I've guessed (to check with the owner)
 
@@ -865,3 +905,5 @@ Each phase ends on dev, tested headless.
   Bottle Cap, and Two Island's stall stops selling them.
 - **All eleven fossils at Eight**, since Silph stops.
 - **Silph's clerk's new lines.**
+- **The Galar halves stay**, with the restorer: I've read "all fossils" to include them.
+- **Billy's palms lines**, and the housekeeper's: he brought the palms from Alola and misses home (section 4).
