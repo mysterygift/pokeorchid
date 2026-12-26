@@ -1,0 +1,104 @@
+{
+ "gTileset_ChanguAirport": {
+  "ChanguAirport": {
+   "barrier": 1,
+   "cone": 3
+  }
+ },
+ "gTileset_ColdStorage": {
+  "ColdStorageTest": {
+   "cone": 3
+  }
+ },
+ "gTileset_DesalinationPlant": {
+  "Route315": {
+   "barrier": 1,
+   "cone": 1
+  }
+ },
+ "gTileset_DesalinationSite": {
+  "DesalinationPlant_Site": {
+   "cone": 2,
+   "barrier": 5
+  }
+ },
+ "gTileset_InkaGym": {},
+ "gTileset_KantuFallsBuilding": {
+  "KantuFalls_Building": {
+   "cone": 3
+  }
+ },
+ "gTileset_KantuFallsDigging": {
+  "KantuFalls_Pegs": {
+   "cone": 3,
+   "barrier": 8
+  },
+  "KantuFalls_Digging": {
+   "cone": 3
+  }
+ },
+ "gTileset_KantuFallsRiver": {
+  "KantuFalls_WarmRiver": {
+   "barrier": 3
+  },
+  "KantuFalls_Stopped": {
+   "barrier": 5
+  }
+ },
+ "gTileset_PowerPlantTurbines": {},
+ "gTileset_TosaReserveWells": {
+  "NorthTosaReserve_Pegs": {
+   "barrier": 18,
+   "cone": 6
+  }
+ },
+ "gTileset_TosaPort": {
+  "TosaPort": {
+   "lamp head": 2
+  },
+  "InkaCity": {
+   "cone": 2,
+   "barrier": 2
+  }
+ },
+ "gTileset_JuranCity": {
+  "JuranCity": {
+   "lamp head": 10
+  }
+ },
+ "gTileset_Lilycove": {
+  "TimahCity": {
+   "lamp head": 8
+  }
+ },
+ "gTileset_Lilycove_Tiksi": {},
+ "gTileset_NightSafari": {
+  "NightSafari_Plaza": {
+   "lamp head": 8
+  },
+  "NightSafari_RiverbankTrail": {
+   "lamp head": 7
+  },
+  "NightSafari_RainforestTrail": {
+   "lamp head": 7
+  },
+  "NightSafari_GrasslandTrail": {
+   "lamp head": 9
+  },
+  "NightSafari_RidgeTrail": {
+   "lamp head": 4
+  }
+ },
+ "gTileset_Rustboro": {},
+ "gTileset_UbeCity": {},
+ "gTileset_UbeCity_Tiksi": {
+  "UbeCity": {
+   "lamp head": 4
+  }
+ },
+ "gTileset_HolonVillage": {
+  "HolonVillage": {
+   "lamp head": 5
+  }
+ }
+}
