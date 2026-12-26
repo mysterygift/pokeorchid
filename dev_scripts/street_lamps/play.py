@@ -37,6 +37,7 @@ PLACES = [
     ("NightSafari_Plaza", (18, 6), None),
     ("UbeCity", (12, 13), None),
     ("JuranCity", (38, 12), None),
+    ("TimahCity", (19, 33), None),
     ("HolonVillage", (12, 38), None),
     ("ChanguAirport", (3, 27), None),
 ]
@@ -154,7 +155,7 @@ def check_live(e, mp, area):
 
 
 FEET = {"TosaPort": [(25, 32), (22, 34)],
-        "TimahCity": [(19, 10), (34, 16), (13, 29), (18, 35), (23, 10), (15, 19), (22, 28), (30, 30)]}
+        "TimahCity": [(19, 10), (34, 16), (13, 29), (19, 34), (23, 10), (15, 19), (22, 28), (30, 30)]}
 
 
 def check_feet(e, folder):
