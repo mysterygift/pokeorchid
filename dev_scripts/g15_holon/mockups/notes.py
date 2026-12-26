@@ -24,7 +24,8 @@ def page():
          'Each is gTileset_General + its own copy of gTileset_Cave in new colours (the Tiksi cavern toolkit): gTileset_HolonCrystal, gTileset_HolonHollow, '
          'gTileset_HolonStrange. ' + '; '.join('%s %d x %d: %d tiles (%d free), %d metatiles (%d free), %d new' % (
              k, *sz, b['tiles'], b['tiles_free'], b['metas'], b['metas_free'], b['new_metas']) for (k, b), sz in zip(cave.items(), ((32, 26), (32, 28), (30, 14)))) + '.'),
-        ('Maps and joins', 'Mirage Forest grows from 44 x 48 to 90 x 60 ((90+15) x (60+14) = 7770, under 10240). The village (72 x 72) and the lake (72 x 52) keep '
+        ('Maps and joins', 'Mirage Forest becomes four maps of 80 x 56 ((80+15) x (56+14) = 6650 each, under 10240), joined at their edges: today\'s map '
+         '(the landing, SW) and three new ones; about 35 KiB in all, no new tiles. The village (72 x 72) and the lake (72 x 52) keep '
          'their size. Their two connections go: the forest reaches the village through HolonVillage_HolonMirageForest_Gateway and the village the lake through '
          'HolonVillage_HolonLake_Gateway. Both exist already, and nothing warped to them before. The gatehouses outside are Timah City\'s, Route 302\'s and South '
          'Tosa Reserve\'s, cut from those maps.'),
@@ -47,6 +48,14 @@ def page():
          'and nobody can be stuck on the ice (forest.py check). The rocks are Holon\'s small rock over the ice sheet: no new tiles, the same square in every weather.'),
         ('3. The volcano', 'A path up to a dungeon: three flights of steps to a cave mouth under the summit (g15_7_volcano.png). Nothing named a dungeon there, '
          'so Ashfall Cave, its lava-and-boulder puzzle and its fossil dig are G15\'s suggestion.'),
+    ], 15))
+    out.append(('head', 'The owner\'s round 3 changes (26 December), as drawn in round 4'))
+    out.append(('cols', [
+        ('The lava rocks', '"The rocks in the lava should look like the strength boulders submerged in lava": the game\'s own Strength boulder, its top above '
+         'the lava line, V1 and V2 (g15_7_volcano.png). Its colours go in palette 06\'s free slots, so it costs no palette.'),
+        ('Mirage Forest', '"More sprawling and windy ... split it up into more maps": four maps, two long winding trails (a loop), glades, six dead ends. '
+         'Every landmark, puzzle and weather path is round 3\'s, moved whole (g15_1_forest.png).'),
+        ('Moved squares', 'Stern\'s landing SW (5,28), Stern (3,28), ship (1,28); the gatehouse NE (76,26); the way north NE (22,0); the volcano cave NE (77,8).'),
     ], 15))
     out.append(('head', 'Still open'))
     out.append(('cols', [

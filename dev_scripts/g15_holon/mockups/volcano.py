@@ -51,27 +51,48 @@ D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 LAVA_FLAT, LAVA_BOTTOM = 0x35F, 0x360
 
 
+# palette 06's free slots (8-14 are used by no cave tile) take the Strength boulder's own colours (npc_1's 11-13) and the glow
+BOULDER_PALS = {6: {12: (180, 164, 98), 13: (123, 115, 65), 14: (57, 57, 24), 9: (246, 148, 0), 8: (248, 216, 96)}}
+_B = {11: 12, 12: 13, 13: 14}                                              # the sprite's light, mid and dark (its 15, the shadow, is left out)
+
+
+def boulder_rows():
+    """graphics/object_events/pics/misc/pushable_boulder.png, as it is in the game: 16 x 16 indices of npc_1"""
+    b = Image.open(K.D('graphics', 'object_events', 'pics', 'misc', 'pushable_boulder.png')).load()
+    return [[b[x, y] for x in range(16)] for y in range(16)]
+
+
 def sunk(v, rim=None):
-    """a boulder sunk in the lava, its top showing, crusted; in gTileset_Cave's palette 06 (2-5 tan to brown, 6-7 dark, 10 red).
-    rim: the river's bank (its top layer, 16 x 16 slots of 06) drawn behind it, so the bank runs on unbroken"""
-    p = Pix(16, 16)
+    """the game's own Strength boulder, sunk in the lava with its top showing (palette 06: 12-14 the boulder, 7 and 11 the crust, 9 the
+    glow, 8 hot). rim: the river's bank (its top layer, 16 x 16 slots of 06) drawn behind it, so the bank runs on unbroken"""
+    p = Pix(16, 16); br = boulder_rows()
     if rim:
         for y in range(16):
             for x in range(16):
                 if rim[y][x]: p.px(x, y, rim[y][x])
-    if v == 1:
-        p.d.ellipse((2, 4, 13, 14), fill=4); return p
+    dy = 3                                                                 # it sits three pixels lower than on the floor
+    if v == 1:                                                             # V1: cut straight across at the lava line
+        for y in range(16):
+            for x in range(16):
+                c = br[y][x]
+                if c in _B and y + dy < 12: p.px(x, y + dy, _B[c])
+        return p
+    import math
+    line = lambda x: 10.2 + 2.4 * math.sqrt(max(0, 1 - ((x + .5 - 8) / 7.2) ** 2))     # noqa: E731  the front of the lava line, an arc (3/4 view)
+    top = {}
     for y in range(16):
         for x in range(16):
-            e = ell(8, 10, 6.5, 5, x + .5, y + .5)
-            if e <= 1:
-                lx, ly = (x - 8) / 6.5, (y - 10) / 5
-                s_ = lx * .5 + ly * .8
-                p.px(x, y, 3 if s_ < -.55 else 4 if s_ < 0 else 5 if s_ < .5 else 6)
-            elif e <= 1.3: p.px(x, y, 7)                                  # where it meets the lava: a dark crust
-    for x, y in ((6, 9), (7, 10), (8, 10), (9, 11), (10, 11), (8, 11), (5, 12), (6, 13)): p.px(x, y, 11)     # a crack, the lava's glow in it
-    for x, y in ((7, 10), (9, 11)): p.px(x, y, 10)
-    p.px(6, 7, 2); p.px(7, 6, 2); p.px(8, 6, 2)
+            c = br[y][x]
+            if c not in _B or y + dy >= line(x): continue
+            k = _B[c]
+            if line(x) - (y + dy) < 2.2 and k == 12: k = 13                 # the heat darkens it just above the lava
+            p.px(x, y + dy, k); top[x] = y + dy
+    for x, y in top.items():
+        if y + 1 < 16 and br[min(15, y - dy)][x] in _B:
+            p.px(x, y, 14 if (x % 3) else 7)                               # a dark crust where it meets the lava
+            p.px(x, y + 1, 9)                                              # the glow along the line
+            if 4 <= x <= 11 and x % 2 == 0 and y + 2 < 16: p.px(x, y + 2, 8)
+    for x, y in ((2, 14), (3, 14), (12, 15), (13, 14)): p.px(x, y, 11)     # bits of crust drifting off it
     return p
 
 
@@ -104,7 +125,7 @@ def lava_skin(d):
 
 
 def build(v=2, state='start', filled=()):
-    d = C.Derived(pals={6: {}})
+    d = C.Derived(pals=BOULDER_PALS)
     sk = lava_skin(d)
     rows = ROWS
     # the lava lies level with the floor, as in Magma Hideout (sunk to the floor's height, so no bank stands between it and you)
@@ -217,7 +238,7 @@ def stone_icon(v):
 
 def deep(v=2, state='bare'):
     """state: bare (the footprints, cold), risen (the stone held: Heatran stands on them)"""
-    d = C.Derived(pals={6: {}})
+    d = C.Derived(pals=BOULDER_PALS)
     sk = lava_skin(d)
     room = C.Room('\n'.join(DEEP), sk, seed=9); room.scatter = 1; room.deadly = 1
     ids, col = room.cells()

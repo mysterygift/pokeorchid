@@ -33,7 +33,7 @@ def crop(im, x0, y0, x1, y1, s):
 
 # ---------------------------------------------------------------- 0. the route map
 def route():
-    fo = F.picture('clear', s=1)[0]; vi = V.picture(s=1)[0]; la = L.picture('tuned', s=1)
+    fo = F.picture('clear', s=1, maps=True)[0]; vi = V.picture(s=1)[0]; la = L.picture('tuned', s=1)
     th = lambda im, k: im.resize((im.width // k, im.height // k), Image.BILINEAR)        # noqa: E731
     fo, vi, la = th(fo, 3), th(vi, 3), th(la, 3)
     cw, ch = W - 80, 1260
@@ -43,7 +43,8 @@ def route():
     def lab(x, y, t, sub='', wd=520):
         d.text((x, y), t, font=f, fill=K.INK)
         if sub: K.paragraph(d, x, y + 26, sub, fs, wd, K.MUTED, 1.3)
-    lab(fx, fy + fo.height + 16, 'Mirage Forest  90 x 60 (today 44 x 48)', "Stern's boat lands on the west jetty (L). The road east to the village's gatehouse (V) is open in every weather. "
+    lab(fx, fy + fo.height + 16, 'Mirage Forest  four maps of 80 x 56, joined at their edges (today one, 44 x 48)', "Stern's boat lands on the west jetty (L). "
+        'Two long trails wind to the village\'s gatehouse (V), north past the lagoon or south along the coral coast; both are open in every weather. '
         'The volcano (6) stands in the north-east corner.', fo.width)
     lab(vx + vi.width + 30, vy + 20, 'Holon Village  72 x 72, its own tileset', 'Stone-brick town round the Research Tower. A gatehouse on its west edge to the forest; the path off its south edge to the lake\'s gatehouse.')
     lab(lx + la.width + 30, ly + 20, 'Holon Lake  72 x 52', "Three pillars, the sphere, two domes. West dome: the crystal cave. East dome: the dragons' hollow.")
@@ -83,31 +84,45 @@ def sheet_route():
 
 def sheet_forest():
     FW = 2960
-    s = K.Sheet('G15  Mirage Forest', '90 x 60, gTileset_General_Holon + gTileset_Holon. Game scale x2 (the player is the boy on the trail). The paths shift with the weather. '
-                'Dead trees and the Power Tree in their detail pass (V3)', FW)
-    pics = {w: F.picture(w, s=2)[0] for w in ('clear', 'sun', 'rain', 'hail')}
+    s = K.Sheet('G15  Mirage Forest, sprawling (round 4)', 'the owner: "more sprawling and windy ... split it up into more maps". One forest of 160 x 112 cut into four '
+                'maps of 80 x 56, all gTileset_General_Holon + gTileset_Holon. Whole at game scale, then crops at x2. Every landmark is round 3\'s, moved whole', FW)
+    pics = {w: F.picture(w, s=2, maps=False)[0] for w in ('clear', 'sun', 'rain', 'hail')}
     hail_way = pics['hail'].copy(); K.arrow(hail_way, F.ICE_WAY, 2)
-    s.pic(pics['clear'], '2 Power Tree  3 Giant Stump  4 Cursed Shrine  5 Power Spot  6 the volcano\'s crater  7 Strange Cave way out  '
-          'A the Adventurer\'s camp (he and his Castform teach you the weather)  L the landing  V the gatehouse to the village  S R H where sun, rain and hail open a way  '
-          'F the hidden way into the Faraway Forest (dashed)  D the way into the volcano\'s dungeon (a suggestion). The Lasting Flame is gone; its clearing stays.')
-    s.head('What each weather opens, the volcano and the hidden way (crops of the same map)')
-    s.row([K.frame(crop(pics['sun'], 52, 8, 71, 27, 2), 'sun: the mirage band thins to grass'), K.frame(crop(pics['rain'], 34, 0, 52, 31, 2), 'rain: the gully floods, the way north'),
-           K.frame(crop(hail_way, 4, 0, 23, 21, 2), 'hail: slide past the rocks to the shrine')],
-          ['The trees at S are a mirage: in sun they are grass and the NE corner opens, with the Giant Stump and the dead trees.',
+    s.pic(F.picture('clear', s=1)[0], 'Dashed white: the four maps\' edges. 2 Power Tree  3 Giant Stump  4 Cursed Shrine  5 Power Spot  6 the volcano\'s crater  '
+          '7 Strange Cave way out  A the Adventurer\'s camp  L the landing  V the gatehouse to the village  S R H where sun, rain and hail open a way  '
+          'F the hidden way into the Faraway Forest  D the way into the volcano\'s dungeon. "Windy" is read as winding: two trails, each about four times as long '
+          'as round 3\'s, every other stretch between grassy verges, with glades off them and six dead-end clearings (an item, a pond, a Bug Catcher, a meadow).')
+    sizes, joins, corner, _ = F.seams(); bl, ot = F.cost()
+    J = {('SW', 'NW'): 'the north trail', ('SW', 'SE'): 'the south trail, a glade, and the sea by Surf', ('NW', 'NE'): 'the north trail and a glade',
+         ('SE', 'NE'): 'the south trail and a glade'}
+    s.cols([('The four maps', '; '.join('%s: %s, %d x %d, (w+15) x (h+14) = %d' % (k, F.MAP_NAMES[k], *sizes[k][0], sizes[k][1]) for k in ('SW', 'NW', 'NE', 'SE')) +
+             '. Each fits under 10240. SW keeps today\'s map, so Stern still lands on it; the other three are new, in gMapGroup_Holon (15 maps today).'),
+            ('The joins', 'Four connections, each drawn from one forest, so both sides of a join match square for square (the game loads 7 squares past an edge): '
+             + '; '.join('%s to %s: %s' % (a, b, J[a, b]) for a, side, b, ax, v in joins) + '. The corner where all four meet is trees for 8 squares round (checked), '
+             'as Gen 3 draws no map across a corner.'),
+            ('What moves (for G14 and G18)', 'Stern lands at SW (5,28) (round 3: (5,44), today (5,36)); Stern stands at (3,28) and his ship at (1,28), the jetty on '
+             'rows 28-29. The gatehouse door is NE (76,26); the hidden way to the Faraway Forest NE (22,0); the volcano\'s cave mouth NE (77,8). The Strange Cave '
+             'joins NW (16,10) to NW (52,18).'),
+            ('Cost', 'No new tiles or metatiles: every piece is round 3\'s, in gTileset_Holon. Block data %d bytes more than today\'s map, and about %d for three '
+             'map headers, borders, events, scripts and the connections: about %.0f KiB in all, under 3%% of the 1.2 MiB left. The four maps share one map section, '
+             'and Holon has no map preview, so no preview slot is needed. The weather var is read on all four; only NW (the lagoon) and NE (the gully, the mirage '
+             'band) swap squares.' % (bl, ot, (bl + ot) / 1024))], 15)
+    s.head('What each weather opens, the volcano and the hidden way (crops of the same forest)')
+    s.row([K.frame(crop(pics['sun'], 122, 8, 141, 27, 2), 'sun: the mirage band thins to grass'), K.frame(crop(pics['rain'], 90, 0, 108, 31, 2), 'rain: the gully floods, the way north'),
+           K.frame(crop(hail_way, 8, 6, 27, 27, 2), 'hail: slide past the rocks to the shrine')],
+          ['The trees at S are a mirage: in sun they are grass and the hills open, with the Giant Stump and the dead trees.',
            'Dry, the gully is three ledges you can only jump down. In rain it fills and you Surf up it to the Power Tree. Behind the tree, '
            'one gap in the north edge\'s trees (dashed) is the way into the Faraway Forest: their tops are drawn over it, so it looks like the rest.',
            'In hail the lagoon freezes, with six rocks frozen into it. You slide until a rock, the trees or a shore stops you, and the north shore is trees '
-           'but for one square under the shrine. The run straight up to it is blocked; the way (yellow) is seven slides: up, left, down, right, down, left, up. '
-           'Nobody can be stuck on the ice: from every place you stop you can slide back to the south shore. The nudge (the Adventurer, when you ask for hail): '
-           '"Out on the ice, start from the shrine and work back."'], gap=30)
-    s.row([K.frame(crop(pics['clear'], 56, 0, 89, 29, 2), 'the volcano, after Mt. Chimney, and the way up')],
-          ['General\'s mountain rock in terraces (free: primary tiles), climbing to the north-east corner, with Mt. Chimney\'s own crater of lava copied from vanilla '
-           'Lavaridge on the summit. It runs off the map to the north and east, so it reads as one big mountain. No smoke. '
-           'The way up (the owner, 26 Dec): a gap in the trees at its foot, then three flights of General\'s stone steps, one up each face, to a cave mouth '
-           '(General\'s own, D) in the two-row face just under the summit: the way into the dungeon (g15_7_volcano.png). The summit and its crater stay out of reach. '
+           'but for one square under the shrine. The way (yellow) is seven slides: up, left, down, right, down, left, up. Nobody can be stuck on the ice. '
+           'The nudge (the Adventurer, when you ask for hail): "Out on the ice, start from the shrine and work back."'], gap=30)
+    s.row([K.frame(crop(pics['clear'], 126, 0, 159, 29, 2), 'the volcano, after Mt. Chimney, and the way up')],
+          ['General\'s mountain rock in terraces climbing to the north-east corner, with Mt. Chimney\'s own crater on the summit. The way up: a gap in the trees '
+           'at its foot, three flights of steps, and a cave mouth (D) under the summit, the way into Ashfall Cave (g15_7_volcano.png). '
            'The gatehouse to the village is Timah City\'s, its door in its west end on the road.'])
-    s.text('Checked by forest.py check: in every weather the gatehouse is reached from the landing and nobody can be shut in anywhere (ice slid as the game slides it); '
-           'each gate opens only in its own weather. Ledges are jumped south only. The Strange Cave joins the Cursed Shrine\'s door to the Power Spot\'s mound.', 16, col=K.MUTED)
+    s.text('Checked by forest.py check: in every weather the gatehouse is reached from the landing by both trails and nobody can be shut in anywhere (ice slid as '
+           'the game slides it); each gate opens only in its own weather; every dead end is reached. Ledges are jumped south only. The Strange Cave joins the '
+           'Cursed Shrine\'s door to the Power Spot\'s mound.', 16, col=K.MUTED)
     s.save(OUT('g15_1_forest.png'))
 
 
@@ -211,8 +226,8 @@ def sheet_volcano():
     import volcano as VO
     s = K.Sheet('G15  The volcano\'s dungeon: a SUGGESTION, with Heatran at its heart', 'the owner asked for a path up the volcano to a dungeon, and Heatran in its '
                 'depths (26 Dec); neither the plan nor the cards name a dungeon, so its name, story, puzzle and reward are G15\'s proposal. Game scale x3', W)
-    fo = F.picture('clear', s=2)[0]
-    s.row([K.frame(crop(fo, 66, 0, 89, 25, 2), 'the way up, from the road to the cave mouth (D)')],
+    fo = F.picture('clear', s=2, maps=False)[0]
+    s.row([K.frame(crop(fo, 136, 0, 159, 25, 2), 'the way up, from the road to the cave mouth (D)')],
           ['From the road below the volcano: through a gap in the trees, up three flights of steps, along the top terrace to the cave mouth. Checked by '
            'forest.py check: reached in every weather, and nobody is shut in.'])
     r = VO.solve(VO.ROWS, VO.BOULDERS, VO.ENTRANCE, VO.GOAL_ROW); dead = VO.solve.dead
@@ -232,8 +247,13 @@ def sheet_volcano():
     s1 = VO.build(1, filled=filled); s2 = VO.build(2, filled=filled); fx, fy = filled[0]
     pair = Image.new('RGB', (16 * 6 * 2 + 24, 16 * 6), K.BG)
     for i, (ids_, d_) in enumerate(((s1[0], s1[2]), (s2[0], s2[2]))): pair.paste(K.scale(VO.pic([[ids_[fy][fx]]], d_), 6), (i * (16 * 6 + 24), 0))
-    s.row([K.frame(pair, 'the sunk boulder, V1 and V2')], ['The one new piece: a boulder sunk in the lava, crusted dark where it meets it, a crack glowing. '
-                                                       'Drawn in gTileset_Cave\'s own palette 06, over the cave\'s lava, with the river\'s bank behind it.'])
+    trio = Image.new('RGBA', (16 * 6 * 3 + 48, 16 * 6), K.BG); bs = K.scale(K.sprite('boulder'), 6); trio.paste(bs, (0, 0), bs)
+    trio.paste(pair, (16 * 6 + 24, 0))
+    s.row([K.frame(trio, 'boulder; sunk: V1, V2')], [''])
+    s.text('The sunk boulder. The owner (26 Dec): the stepping stones look like the Strength boulders sunk in the lava. Left: the game\'s own boulder (misc/pushable_boulder), '
+           'pixel for pixel. Its top shows above the lava line in its own colours (npc_1\'s, put in palette 06\'s free slots 12-14, so it costs no palette). '
+           'V1 cuts it straight across. V2: it sits lower, the lava line curves round its front (3/4 view), it darkens with the heat just above the line, a dark '
+           'crust where they meet, the lava glowing along it, and bits of crust drifting off.', 16, col=K.MUTED)
     # the deep chamber: Heatran, woken by the Magma Stone (the owner, 26 Dec)
     reach_h, _ = VO.deep_walk(); hx, hy = VO.HEATRAN_AT
     bare = VO.deep(2); bp = K.scale(VO.pic(bare[0], bare[2], [(hx, hy + 2, 'player')]), 3)
