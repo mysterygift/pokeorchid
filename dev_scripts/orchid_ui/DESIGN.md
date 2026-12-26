@@ -417,7 +417,11 @@ word-wide fills. The multi-move layer borrows BG0 at the 24 x 23 spot pitch; the
 after it. Markings and the count pill are drawn in C. Checked headless: box, hover, menu, pick up and place,
 SHIFT, the party panel and CANCEL, title menu, jump (and the message clearing after it), colour picker with live
 preview, multi-move (icons line up with the box sprites), MOVE ITEMS (give from the Bag, INFO, TAKE, carry,
-give), deposit, and Continue BOX operations. Still vanilla: the Mark popup and the box naming screen. Removed with
+give), deposit, and Continue BOX operations. MARK moved into the dock afterwards (owner picked "A", 2026-12-26):
+the four marks as buttons, 7 x 7 glyphs centred on the face, white when set, over OK / CANCEL; A toggles, OK keeps,
+CANCEL or B leaves them as they were. The PC no longer uses the vanilla markings popup (the Rotom Phone's
+conditions page still does, so `mon_markings.c` stays). Still vanilla: the box naming screen (the shared naming
+screen). Removed with
 it: round 3's `export_pc.py`, `mock_pc.py`, `anim_pc.py`, `graphics/pokemon_storage/orchid/`,
 `pokemon_storage_orchid.h`, the chevron and chooser sprites, every vanilla PC graphic (scrolling background,
 hand cursor, display frame, party menu, close box button, chooser popup, item info frame, waveform, text window

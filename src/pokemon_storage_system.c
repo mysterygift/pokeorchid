@@ -19,7 +19,6 @@
 #include "mail.h"
 #include "main.h"
 #include "menu.h"
-#include "mon_markings.h"
 #include "naming_screen.h"
 #include "overworld.h"
 #include "palette.h"
@@ -256,8 +255,6 @@ enum {
     PALTAG_ITEM_ICON_0,
     PALTAG_ITEM_ICON_1, // Used implicitly in CreateItemIconSprites
     PALTAG_ITEM_ICON_2, // Used implicitly in CreateItemIconSprites
-    PALTAG_MARKING_MENU,
-    PALTAG_MARKING_MENU_2, // Used implicitly by the markings menu (basePaletteTag + 1)
     PALTAG_DISC_ITEM,      // Orchid: held item icon in the info panel's disc
     PALTAG_TYPE_0,         // Orchid: type icon palettes (gMoveTypes_Pal rows)
     PALTAG_TYPE_1,
@@ -278,7 +275,6 @@ enum {
     GFXTAG_CHOOSE_BOX_MENU,
     GFXTAG_CHOOSE_BOX_MENU_SIDES, // Used implicitly in LoadChooseBoxMenuGfx
     GFXTAG_12, // Unused
-    GFXTAG_MARKING_MENU,
     GFXTAG_14, // Unused
     GFXTAG_15, // Unused
     GFXTAG_MARKING_COMBO,
@@ -389,6 +385,17 @@ enum {
     OPC_DOCK_YESNO,    // the message, YES (green) over NO (red)
     OPC_DOCK_JUMP,     // the message, the box chooser strip
     OPC_DOCK_COLOUR,   // the message, a spot in each box colour (the ring marks the picked one)
+    OPC_DOCK_MARK,     // the message, the four marks as buttons (white when set) over OK / CANCEL
+};
+
+// MARK: the four marks (circle, square, triangle, heart) as 7 x 7 glyphs, centred on a button's face
+enum { OPC_MARK_OK = 4, OPC_MARK_CANCEL, OPC_MARK_BUTTONS };
+#define OPC_MARK_GLYPH 7
+static const u8 sOPcMarkGlyphs[4][OPC_MARK_GLYPH] = {
+    {0x1C, 0x3E, 0x7F, 0x7F, 0x7F, 0x3E, 0x1C},
+    {0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F},
+    {0x08, 0x1C, 0x1C, 0x3E, 0x3E, 0x7F, 0x7F},
+    {0x36, 0x7F, 0x7F, 0x7F, 0x3E, 0x1C, 0x08},
 };
 
 struct Wallpaper
@@ -531,7 +538,6 @@ struct PokemonStorageSystemData
     u8 shiftBoxId;
     struct Sprite *markingComboSprite;
     u16 *markingComboTilesPtr;
-    struct MonMarkingsMenu markMenu;
     struct ChooseBoxMenu chooseBoxMenu;
     struct Pokemon movingMon;
     struct Pokemon tempMon;
@@ -583,6 +589,7 @@ struct PokemonStorageSystemData
     bool8 opcTagsDirty;
     bool8 opcRingHidden; // forced off (box slide, popups)
     u8 opcColourSel;
+    u8 opcMarks;         // MARK: the markings being chosen
     u8 opcTypeSprites[2];
     u8 opcHoldSprite;    // the held-item marker in the info column
     u8 opcDockMode;      // OPC_DOCK_*
@@ -1906,14 +1913,7 @@ static void Task_InitPokeStorage(u8 taskId)
         if (IsInitBoxActive())
             return;
 
-        if (sStorage->boxOption != OPTION_MOVE_ITEMS)
-        {
-            sStorage->markMenu.baseTileTag = GFXTAG_MARKING_MENU;
-            sStorage->markMenu.basePaletteTag = PALTAG_MARKING_MENU;
-            InitMonMarkingsMenu(&sStorage->markMenu);
-            BufferMonMarkingsMenuTiles();
-        }
-        else
+        if (sStorage->boxOption == OPTION_MOVE_ITEMS)
         {
             CreateItemIconSprites();
             InitCursorItemIcon();
@@ -2807,24 +2807,41 @@ static void Task_ReleaseMon(u8 taskId)
     }
 }
 
+// MARK in the dock: A toggles a mark, OK keeps them, CANCEL or B leaves them as they were
 static void Task_ShowMarkMenu(u8 taskId)
 {
     switch (sStorage->state)
     {
     case 0:
         PrintMessage(MSG_MARK_POKE);
-        sStorage->markMenu.markings = sStorage->displayMonMarkings;
-        OpenMonMarkingsMenu(sStorage->displayMonMarkings, 0xb0, 0x10);
+        sStorage->opcMarks = sStorage->displayMonMarkings;
+        OrchidPC_ShowDock(OPC_DOCK_MARK, 0);
         sStorage->state++;
         break;
     case 1:
-        if (!HandleMonMarkingsMenuInput())
+        if (JOY_NEW(A_BUTTON) && sStorage->opcDockSel < OPC_MARK_OK)
         {
-            FreeMonMarkingsMenu();
+            PlaySE(SE_SELECT);
+            sStorage->opcMarks ^= 1 << sStorage->opcDockSel;
+            OrchidPC_DrawDock();
+        }
+        else if (JOY_NEW(A_BUTTON) && sStorage->opcDockSel == OPC_MARK_OK)
+        {
+            PlaySE(SE_SELECT);
             ClearBottomWindow();
-            SetMonMarkings(sStorage->markMenu.markings);
+            SetMonMarkings(sStorage->opcMarks);
             RefreshDisplayMonData();
             SetPokeStorageTask(Task_PokeStorageMain);
+        }
+        else if (JOY_NEW(A_BUTTON | B_BUTTON))
+        {
+            PlaySE(SE_SELECT);
+            ClearBottomWindow();
+            SetPokeStorageTask(Task_PokeStorageMain);
+        }
+        else
+        {
+            OrchidPC_DockMoveCursor();
         }
         break;
     }
@@ -4196,6 +4213,20 @@ static void OPc_DockButton(struct OPcCanvas *cv, s32 bx, s32 by, const u8 *label
               selected ? OPC_D_WHITE : (red ? OPC_D_RED_LIGHT : OPC_D_BTN_LIGHT), OPC_NO_COLOUR, OPC_D_INK);
 }
 
+// A mark as a button: the glyph centred on the face (rows 4-12 of the 17-row piece), white when set
+static void OPc_DockMarkButton(struct OPcCanvas *cv, s32 bx, s32 by, u32 mark, bool32 set, bool32 selected)
+{
+    u32 r, c, color = set ? OPC_D_WHITE : (selected ? OPC_D_BTN_LIGHT : OPC_D_NAVY_LIGHT);
+    s32 x0 = bx + (OPC_BTN_W + 1 - OPC_MARK_GLYPH) / 2, y0 = by + (OPC_BTN_H + 1 - OPC_MARK_GLYPH) / 2;
+
+    OPc_DrawStretched(cv, selected ? OPC_DP_BTN_BLUE_1_Y : OPC_DP_BTN_BLUE_0_Y, 2 * OPC_DP_BTN_END + 1, OPC_BTN_H + 1,
+                      OPC_DP_BTN_END, bx, bx + OPC_BTN_W, by);
+    for (r = 0; r < OPC_MARK_GLYPH; r++)
+        for (c = 0; c < OPC_MARK_GLYPH; c++)
+            if (sOPcMarkGlyphs[mark][r] & (0x40 >> c))
+                OPc_Plot(cv, x0 + c, y0 + r, color);
+}
+
 // The white message box x0..x1 over the dock's rows, its lines centred as a group (mock msg_box).
 static void OPc_DockMessage(struct OPcCanvas *cv, s32 x0, s32 x1, const u8 *text)
 {
@@ -4278,6 +4309,22 @@ static void OrchidPC_DrawDockNow(void)
                       OPC_D_INK, OPC_D_NAVY_LIGHT, OPC_D_NAVY_DARK, OPC_D_WHITE);
         break;
     }
+    case OPC_DOCK_MARK:
+        n = OPC_MARK_BUTTONS;
+        top = OPC_DOCK_IN_Y0 + (OPC_DOCK_IN_Y1 - OPC_DOCK_IN_Y0 + 1 - (((n + 1) / 2) * OPC_BTN_DY - (OPC_BTN_DY - OPC_BTN_H - 1))) / 2;
+        for (i = 0; i < n; i++)
+        {
+            s32 bx = OPC_BTN_X_MENU + (i % 2) * OPC_BTN_DX, by = top + (i / 2) * OPC_BTN_DY;
+            bool32 selected = (i == sStorage->opcDockSel);
+
+            if (i == OPC_MARK_OK)
+                OPc_DockButton(&cv, bx, by, COMPOUND_STRING("OK"), FALSE, selected);
+            else if (i == OPC_MARK_CANCEL)
+                OPc_DockButton(&cv, bx, by, gText_Cancel, FALSE, selected);
+            else
+                OPc_DockMarkButton(&cv, bx, by, i, (sStorage->opcMarks >> i) & 1, selected);
+        }
+        break;
     case OPC_DOCK_COLOUR:
         pal = OPC_PAL_DOCK_COLOUR;
         for (i = 0; i < OPC_BOX_COLOURS; i++)
@@ -4347,6 +4394,8 @@ static bool32 OrchidPC_DockMoveCursor(void)
 
     if (sStorage->opcDockMode == OPC_DOCK_MENU)
         n = sStorage->menuItemsCount, cols = 2;
+    else if (sStorage->opcDockMode == OPC_DOCK_MARK)
+        n = OPC_MARK_BUTTONS, cols = 2;
     else if (sStorage->opcDockMode == OPC_DOCK_YESNO)
         n = 2, cols = 1;
     else
