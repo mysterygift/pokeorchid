@@ -1914,13 +1914,12 @@ extern const u32 gOrchidSummaryShinyStar_Gfx[];
 extern const u16 gOrchidSummaryShinyStar_Pal[];
 
 // Orchid UI: PC storage
-extern const u8 gOrchidPcBg1_Gfx[];
-extern const u8 gOrchidPcBox_Gfx[];
-extern const u8 gOrchidPcSwatch_Gfx[];
-extern const u16 gOrchidPc_Pal[];
-extern const u16 gOrchidPcBoxColours_Pal[];
-extern const u8 gOrchidPcObj_Gfx[];
-extern const u16 gOrchidPcObj_Pal[];
+extern const u8 gOrchidPcBw2Bg1_Gfx[];
+extern const u8 gOrchidPcBw2Box_Gfx[];
+extern const u8 gOrchidPcBw2Dock_Gfx[];
+extern const u16 gOrchidPcBw2_Pal[];
+extern const u8 gOrchidPcBw2Obj_Gfx[];
+extern const u16 gOrchidPcBw2Obj_Pal[];
 
 // Orchid UI: Poké Mart
 extern const u32 gOrchidShopBg_Gfx[];
@@ -3416,20 +3415,6 @@ extern const u32 gBattleAnimBgTilemap_Swamp[];
 // Pokédex Area Screen
 extern const u32 gPokedexAreaScreenAreaUnknown_Gfx[];
 extern const u16 gPokedexAreaScreenAreaUnknown_Pal[];
-
-// Pokémon Storage System
-extern const u32 gStorageSystemMenu_Gfx[];
-extern const u16 gStorageSystemPartyMenu_Pal[];
-extern const u32 gStorageSystemPartyMenu_Tilemap[];
-extern const u32 gWallpaperIcon_Plusle[];
-extern const u32 gWallpaperIcon_Cross[];
-extern const u32 gWallpaperIcon_Bolt[];
-extern const u32 gWallpaperTiles_Ribbon[];
-extern const u32 gWallpaperTilemap_Ribbon[];
-extern const u16 gWallpaperPalettes_Ribbon[][16];
-extern const u32 gWallpaperTiles_Horizontal[];
-extern const u32 gWallpaperTilemap_Horizontal[];
-extern const u16 gWallpaperPalettes_Horizontal[][16];
 
 // Cable Car
 extern const u32 gCableCarBg_Gfx[];

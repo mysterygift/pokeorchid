@@ -146,18 +146,24 @@ def ball7(lay, x, y, colour=True):
 
 
 # ================================================================== PC
-GRID_X, GRID_Y, PITCH_X, PITCH_Y = 88, 40, 25, 24
+# Spots 21 x 21 on a 24 x 23 pitch: the grid clears the panel's slanted edges and bevel (it used to touch them
+# at the right and the bottom).
+GRID_X, GRID_Y, PITCH_X, PITCH_Y, SPOT = 89, 41, 24, 23, 21
 BOX_PANEL = (82, 237, 37, 158)
 
 
 def slot_xy(i):
-    return GRID_X + (i % 6) * PITCH_X, GRID_Y + (i // 6) * PITCH_Y     # cell top-left (22 x 22)
+    return GRID_X + (i % 6) * PITCH_X, GRID_Y + (i // 6) * PITCH_Y     # cell top-left (SPOT x SPOT)
 
 
-def spot(lay, x, y, cursor=False):
-    """The floor spot a box icon stands on: a recessed 18 x 6 ellipse; the cursor rings it in gold."""
-    m = poly_mask(x, x + 21, y, y + 21, left=3, right=3, left_dir="<", right_dir=">")
-    fill(lay, m, RECESS_DARK, INK, NAVY_DARK, NAVY_LIGHT)          # recess: dark top lip, light bottom lip
+# Box colours (the COLOUR menu): the spots' recess. 0 = the default navy; the order keeps round 3's saved ids.
+BOX_RECESS = [RECESS_DARK, c(24, 40, 96), c(88, 24, 48), c(24, 64, 32), c(16, 64, 72), c(88, 56, 16)]
+
+
+def spot(lay, x, y, cursor=False, recess=RECESS_DARK):
+    """The floor spot a box icon stands on: a recessed octagon; the cursor rings it in gold."""
+    m = poly_mask(x, x + SPOT - 1, y, y + SPOT - 1, left=3, right=3, left_dir="<", right_dir=">")
+    fill(lay, m, recess, INK, NAVY_DARK, NAVY_LIGHT)          # recess: dark top lip, light bottom lip
     if cursor:
         e = edge_of(m)
         for p in e:
@@ -171,31 +177,44 @@ def icon_for(m, frame=0):
     return K.mon_icon(m["folder"], frame, m["pal"])
 
 
+def title_strip(ui, x0, x1, y0, box, count, selected=False, who="pc"):
+    """Navy strip: gold chevrons at both ends, BOX n centred, the n/30 pill at the right. The cursor
+    turns it gold (ink label and chevrons)."""
+    h = 14
+    m = poly_mask(x0, x1, y0, y0 + h - 1, left=4, right=4, left_dir="<", right_dir=">")
+    if selected:
+        fill(ui, m, GOLD, GOLD_DARK, GOLD_LIGHT, GOLD_DARK)
+    else:
+        fill(ui, m, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
+    lab = "BOX %d" % box
+    ty = caps_y(y0 + 1, y0 + h - 2)
+    with grab() as pt:
+        text(ui, centred_x(lab, m, ty), ty, lab, INK if selected else WHITE, SHADE if selected else INK)
+    chk(who + ": box name", m, pt, caps_rows(ty))
+    hchk(who + ": box name", m, pt)
+    cy = centre_y(y0 + 1, y0 + h - 2, 0, len(B.CHEVRON) - 1)
+    chev = INK if selected else GOLD
+    with grab() as pl:
+        stamp(ui, x0 + 10, cy, B.CHEVRON, chev)
+    with grab() as pr:
+        stamp(ui, x1 - 13, cy, [r[::-1] for r in B.CHEVRON], chev)
+    s = "%d/30" % count
+    with grab() as pc_:
+        SB.pill(ui, x1 - 19 - SB.pill_w(s), PILL_DY + y0, s, NAVY_LIGHT, NAVY_DARK)
+    for nm, pts in (("left chevron", pl), ("right chevron", pr), ("count", pc_)):
+        chk(who + ": " + nm, m, pts)
+    apart(who + ": title", pt, pl, pr, pc_)
+    return m
+
+
+PILL_DY = 3          # the count pill's top row below the strip's top (rows y0+3 .. y0+11: centred, tile-aligned)
+
+
 def pc_header(ui, cursor_on=None, box=1, count=18, who="pc"):
     # top buttons (menu A style): PARTY POKéMON green, CLOSE BOX blue
     B.button(ui, 82, 1, 168, 19, "green", "PARTY POKéMON", cursor_on == "party", chamfer=4, font="small", who=who + " PARTY")
     B.button(ui, 171, 1, 237, 19, "blue", "CLOSE BOX", cursor_on == "close", chamfer=4, font="small", who=who + " CLOSE")
-    # box title strip: chevrons, BOX n centred, count pill at the right
-    y0, h = 21, 14
-    m = poly_mask(82, 237, y0, y0 + h - 1, left=4, right=4, left_dir="<", right_dir=">")
-    fill(ui, m, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
-    lab = "BOX %d" % box
-    ty = caps_y(y0 + 1, y0 + h - 2)
-    with grab() as pt:
-        text(ui, centred_x(lab, m, ty), ty, lab, WHITE, INK)
-    chk(who + ": box name", m, pt, caps_rows(ty))
-    hchk(who + ": box name", m, pt)
-    cy = centre_y(y0 + 1, y0 + h - 2, 0, len(B.CHEVRON) - 1)
-    with grab() as pl:
-        stamp(ui, 92, cy, B.CHEVRON, GOLD)
-    with grab() as pr:
-        stamp(ui, 224, cy, [r[::-1] for r in B.CHEVRON], GOLD)
-    s = "%d/30" % count
-    with grab() as pc_:
-        SB.pill(ui, 218 - SB.pill_w(s), centre_y(y0 + 1, y0 + h - 2, 0, 8), s, NAVY_LIGHT, NAVY_DARK)
-    for nm, pts in (("left chevron", pl), ("right chevron", pr), ("count", pc_)):
-        chk(who + ": " + nm, m, pts)
-    apart(who + ": title", pt, pl, pr, pc_)
+    title_strip(ui, 82, 237, 21, box, count, cursor_on == "title", who)
 
 
 def pc_left(ui, out_icons, m, who="pc left"):
@@ -257,16 +276,23 @@ def pc_left(ui, out_icons, m, who="pc left"):
         face_text(ui, face, 19, iy0, 16, "No item", who + ": item", fg=B.INK_SOFT, sh=None)
 
 
-def pc_box(ui, out_icons, box, cursor, held=None, who="pc box"):
+def pc_box(ui, out_icons, box, cursor, held=None, who="pc box", recess=RECESS_DARK):
     x0, x1, y0, y1 = BOX_PANEL
     panel = poly_mask(x0, x1, y0, y1, left=4, right=4, left_dir="<", right_dir=">")
     fill(ui, panel, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
+    inner = panel - edge_of(panel)
+    inner = inner - edge_of(inner)          # inside the bevel
+    spots = []
     for i in range(30):
         sx, sy = slot_xy(i)
-        spot(ui, sx, sy, cursor == i)
+        with grab() as ps:
+            spot(ui, sx, sy, cursor == i, recess)
+        spots.append(ps)
         m = box.get(i)
         if m and not (held is not None and held[0] == i):
             out_icons.append((icon_for(m), (sx - 5, sy - 7)))
+    chk(who + ": spots", inner, set().union(*spots))
+    apart(who + ": spots", *spots)
     if held is not None:
         i, m = held
         sx, sy = slot_xy(cursor)
@@ -277,7 +303,7 @@ def pc_box(ui, out_icons, box, cursor, held=None, who="pc box"):
         out_icons.append((icon_for(m, 1), (sx - 5, sy - 7 - 14)))
 
 
-def pc_frame(cursor=7, held_from=None, panel=False, menu=None):
+def pc_frame(cursor=7, held_from=None, panel=False, menu=None, header=None, colour=0, dock_fn=None):
     out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     ui = L()
     B.weave(ui)
@@ -287,50 +313,70 @@ def pc_frame(cursor=7, held_from=None, panel=False, menu=None):
     if panel:
         shown = P.PARTY[panel - 1] if isinstance(panel, int) else None
     pc_left(ui, icons, shown, "pc left %s" % (shown["name"] if shown else "empty"))
-    pc_header(ui, who="pc")
+    pc_header(ui, header, who="pc")
     held = (held_from, box[held_from]) if held_from is not None else None
-    pc_box(ui, icons, box, None if panel else cursor, held)
+    pc_box(ui, icons, box, None if (panel or header) else cursor, held, recess=BOX_RECESS[colour])
     top_icons = []
     if panel:
         party_panel(ui, top_icons, panel)
     if menu:
         context_menu(ui, menu, "pc menu")
+    if dock_fn:
+        dock_fn(ui, "pc dock")
     out.alpha_composite(ui.im)
     for im, xy in icons:
         out.alpha_composite(im, xy)
-    if panel or menu:
+    if panel or menu or dock_fn:
         ov = L()
         if panel:
             party_panel(ov, top_icons, panel)
         if menu:
             context_menu(ov, menu, "pc menu")
+        if dock_fn:
+            dock_fn(ov, "pc dock")
         out.alpha_composite(ov.im)
         for im, xy in top_icons:
             out.alpha_composite(im, xy)
     return out.convert("RGB")
 
 
+PARTY_PANEL = (85, 234, 40, 155)          # inside the box panel's bevel, 1 px clear of it
+SLOT_W, SLOT_H, SLOT_GX, SLOT_GY, SLOT_CAP = 72, 27, 4, 5, 34      # rows 32 apart: their tiles repeat
+
+
+def party_slot_xy(k):
+    x0, x1, y0, y1 = PARTY_PANEL
+    sx0 = (x0 + x1 + 1) // 2 - (2 * SLOT_W + SLOT_GX) // 2
+    return sx0 + (k % 2) * (SLOT_W + SLOT_GX), y0 + 3 + (k // 2) * (SLOT_H + SLOT_GY)
+
+
 def party_panel(ui, icons, cursor, who="pc party"):
-    """Over the box: 2 x 3 party slots (icon on a navy cap, Lv over a 32 px HP bar), then CANCEL."""
-    x0, x1, y0, y1 = 84, 235, 39, 156
+    """Over the box: 2 x 3 party slots (icon on a navy cap, Lv over a 24 px HP bar), then CANCEL.
+    An empty slot is a recess; the cursor rings it in gold like a box spot."""
+    x0, x1, y0, y1 = PARTY_PANEL
     m = poly_mask(x0, x1, y0, y1, left=4, right=4, left_dir="<", right_dir=">")
     fill(ui, m, NAVY_DARK, INK, NAVY, NAVY_DARK)
-    sw, sh, gx, gy = 72, 30, 4, 4
-    sx0 = (x0 + x1 + 1) // 2 - (2 * sw + gx) // 2
-    sy0 = y0 + 3
+    bp = poly_mask(*BOX_PANEL, left=4, right=4, left_dir="<", right_dir=">")
+    bp_in = bp - edge_of(bp)
+    chk(who + ": panel", bp_in, m)
+    sw, sh = SLOT_W, SLOT_H
     for k in range(6):
-        sx = sx0 + (k % 2) * (sw + gx)
-        sy = sy0 + (k // 2) * (sh + gy)
+        sx, sy = party_slot_xy(k)
         mon = P.PARTY[k]
         if not mon:
             em = poly_mask(sx, sx + sw - 1, sy, sy + sh - 1, left=4, right=4, left_dir="<", right_dir=">")
             fill(ui, em, RECESS_DARK, INK, NAVY_DARK, NAVY)
+            if cursor == k + 1:
+                e = edge_of(em)
+                for p in e:
+                    ui.set(*p, GOLD_DARK)
+                for p in edge_of(em - e):
+                    ui.set(*p, GOLD)
             continue
-        whole, cap, face = strip(ui, sx, sx + sw - 1, sy, sh, cap_w=34, selected=cursor == k + 1)
+        whole, cap, face = strip(ui, sx, sx + sw - 1, sy, sh, cap_w=SLOT_CAP, selected=cursor == k + 1)
         ic = K.mon_icon(mon["folder"], 0, mon["pal"])
         bx0, by0, bx1, by1 = ic.getbbox()
-        inner = cap - edge_of(cap)
-        ix = (sx + 3 + sx + 34) // 2 - (bx1 - bx0) // 2 - bx0
+        ix = (sx + 3 + sx + SLOT_CAP) // 2 - (bx1 - bx0) // 2 - bx0
         iy = centre_y(sy + 1, sy + sh - 2, by0, by1 - 1)
         a = ic.split()[3].load()
         chk(who + ": icon %d" % k, cap, {(ix + i, iy + j) for i in range(32) for j in range(32) if a[i, j]})
@@ -344,24 +390,101 @@ def party_panel(ui, icons, cursor, who="pc party"):
             hp_bar(ui, sx + 39, g0 + (d - t + 1) + 2, type("M", (), {"hp": mon["hp"], "maxhp": mon["maxhp"]}), w=24)
         chk(who + ": Lv + bar %d" % k, face, pl | pb, (g0, g0 + gh - 1))
         apart(who + ": Lv / bar %d" % k, pl, pb)
-    B.button(ui, 128, y1 - 19, 191, y1 - 3, "blue", "CANCEL", cursor == 7, chamfer=4, font="small", who=who + " CANCEL")
+    with grab() as pcan:
+        B.button(ui, 128, y1 - 19, 191, y1 - 3, "blue", "CANCEL", cursor == 7, chamfer=4, font="small", who=who + " CANCEL")
+    sx, sy = party_slot_xy(4)
+    last = poly_mask(sx, sx + 2 * sw + SLOT_GX - 1, sy, sy + sh - 1)
+    apart(who + ": slots / CANCEL", last, pcan)
+
+
+DOCK_Y, DOCK_IN = 99, (104, 156)          # dock top line; the rows its boxes use
+BTN_W, BTN_H, BTN_DX, BTN_DY = 64, 16, 68, 18     # button x1 - x0, y1 - y0, column and row pitch
+MSG_X0, MSG_X1_MENU, MSG_X1_YESNO, MSG_X1_FULL = 3, 99, 167, 236
+BTN_X_MENU, BTN_X_YESNO = 104, 172
+
+
+def dock(ui):
+    m = poly_mask(0, W - 1, DOCK_Y, H - 1)
+    fill(ui, m, NAVY_DARK, INK, NAVY, NAVY_DARK, open_edges="lrb")
+    ui.hline(0, W - 1, DOCK_Y, GOLD_DARK)
+    ui.hline(0, W - 1, DOCK_Y + 1, INK)
+
+
+def dock_buttons(ui, items, cur, x0, cols, who, colours=None):
+    """Menu A buttons in `cols` columns, the rows centred in the dock."""
+    rows = (len(items) + cols - 1) // cols
+    span = rows * (BTN_H + 1) + (rows - 1) * (BTN_DY - BTN_H - 1)
+    top = DOCK_IN[0] + (DOCK_IN[1] - DOCK_IN[0] + 1 - span) // 2
+    for i, lab in enumerate(items):
+        col, row = i % cols, i // cols
+        bx, by = x0 + col * BTN_DX, top + row * BTN_DY
+        colour = colours[i] if colours else ("red" if lab == "RELEASE" else "blue")
+        B.button(ui, bx, by, bx + BTN_W, by + BTN_H, colour, lab, cur == i, chamfer=4, font="small", who=who + " " + lab)
 
 
 def context_menu(ui, menu, who):
-    """Context menu: menu A buttons stacked at the right; the message in the tray-style box."""
+    """Context menu: the message in the tray-style box, menu A buttons 2 x 3 at the right."""
     items, cur, msg = menu
-    # a dock along the bottom like the battle tray: message left, 2 x 3 buttons right
-    dock = poly_mask(0, W - 1, 99, H - 1)
-    fill(ui, dock, NAVY_DARK, INK, NAVY, NAVY_DARK, open_edges="lrb")
-    ui.hline(0, W - 1, 99, GOLD_DARK)
-    ui.hline(0, W - 1, 100, INK)
-    B.msg_box(ui, 3, 99, 104, 156, msg, who + " message")
-    for i, lab in enumerate(items):
-        col, row = i % 2, i // 2
-        x0 = 104 + col * 68
-        y0 = 104 + row * 18
-        B.button(ui, x0, y0, x0 + 64, y0 + 16, "red" if lab == "RELEASE" else "blue", lab, cur == i,
-                 chamfer=4, font="small", who=who + " " + lab)
+    dock(ui)
+    B.msg_box(ui, MSG_X0, MSG_X1_MENU, DOCK_IN[0], DOCK_IN[1], msg, who + " message")
+    dock_buttons(ui, items, cur, BTN_X_MENU, 2, who)
+
+
+def dock_message(lines):
+    def f(ui, who):
+        dock(ui)
+        B.msg_box(ui, MSG_X0, MSG_X1_FULL, DOCK_IN[0], DOCK_IN[1], lines, who + " message")
+    return f
+
+
+def dock_yesno(lines, cur):
+    def f(ui, who):
+        dock(ui)
+        B.msg_box(ui, MSG_X0, MSG_X1_YESNO, DOCK_IN[0], DOCK_IN[1], lines, who + " question")
+        dock_buttons(ui, ["YES", "NO"], cur, BTN_X_YESNO, 1, who, ["green", "red"])
+    return f
+
+
+JUMP_X0, JUMP_X1 = 104, 236
+
+
+def dock_jump(box, count):
+    """Jump to which BOX?: the box title strip in the dock, chevrons and the count as on the screen."""
+    def f(ui, who):
+        dock(ui)
+        B.msg_box(ui, MSG_X0, MSG_X1_MENU, DOCK_IN[0], DOCK_IN[1], ["Jump to", "which BOX?"], who + " message")
+        y0 = DOCK_IN[0] + (DOCK_IN[1] - DOCK_IN[0] + 1 - 14) // 2
+        title_strip(ui, JUMP_X0, JUMP_X1, y0, box, count, False, who + " jump")
+    return f
+
+
+SWATCH_COLS = 3
+
+
+def swatch_xy(k):
+    w = (SWATCH_COLS - 1) * PITCH_X + SPOT
+    rows = (len(BOX_RECESS) + SWATCH_COLS - 1) // SWATCH_COLS
+    h = (rows - 1) * PITCH_Y + SPOT
+    x0 = BTN_X_MENU + (JUMP_X1 - BTN_X_MENU + 1 - w) // 2
+    y0 = DOCK_IN[0] + (DOCK_IN[1] - DOCK_IN[0] + 1 - h) // 2
+    return x0 + (k % SWATCH_COLS) * PITCH_X, y0 + (k // SWATCH_COLS) * PITCH_Y
+
+
+def dock_colours(sel):
+    """Pick the box colour: a spot in each colour, the gold ring on the one picked."""
+    def f(ui, who):
+        dock(ui)
+        B.msg_box(ui, MSG_X0, MSG_X1_MENU, DOCK_IN[0], DOCK_IN[1], ["Pick the", "box colour."], who + " message")
+        area = poly_mask(BTN_X_MENU, JUMP_X1, DOCK_IN[0], DOCK_IN[1])
+        sets = []
+        for k, rec in enumerate(BOX_RECESS):
+            x, y = swatch_xy(k)
+            with grab() as ps:
+                spot(ui, x, y, k == sel, rec)
+            sets.append(ps)
+        chk(who + ": swatches", area, set().union(*sets))
+        apart(who + ": swatches", *sets)
+    return f
 
 
 # ================================================================== Pokédex
@@ -603,6 +726,11 @@ def main(out):
     up(pc_frame(7, panel=3)).save(os.path.join(out, "pc_party.png"))
     up(pc_frame(7, menu=(["MOVE", "SUMMARY", "WITHDRAW", "MARK", "RELEASE", "CANCEL"], 0,
                           ["Mudkip is", "selected."]))).save(os.path.join(out, "pc_menu.png"))
+    up(pc_frame(7, header="title")).save(os.path.join(out, "pc_title.png"))
+    up(pc_frame(7, dock_fn=dock_message(["The BOX is full."]))).save(os.path.join(out, "pc_message.png"))
+    up(pc_frame(7, dock_fn=dock_yesno(["Release this", "POKéMON?"], 1))).save(os.path.join(out, "pc_yesno.png"))
+    up(pc_frame(7, header="title", dock_fn=dock_jump(2, 7))).save(os.path.join(out, "pc_jump.png"))
+    up(pc_frame(7, header="title", colour=3, dock_fn=dock_colours(3))).save(os.path.join(out, "pc_colour.png"))
     up(dex_list(16, 20)).save(os.path.join(out, "dex_list.png"))
     up(dex_entry(0)).save(os.path.join(out, "dex_info.png"))
     up(dex_entry(20, known=False)).save(os.path.join(out, "dex_seen.png"))

@@ -1,7 +1,7 @@
 # Batch 5: Delta Species (δ) design review
 
 Review material only. No game files were changed. Scripts are in `dev_scripts/voyages/delta/` and run with the scratchpad venv Python:
-`glyph.py`, `delta_table.py`, `wild_tables.py`, `palettes.py`, `ui_mocks.py` (run `glyph.py` first).
+`glyph.py`, `delta_table.py`, `wild_tables.py`, `palettes.py` (run `glyph.py` first; `ui_mocks.py` was removed with the old UI mocks in U1e).
 
 ## Headline numbers
 

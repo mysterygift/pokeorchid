@@ -215,27 +215,6 @@ def shadow(w=16, h=6):
     return KX.sheet_rgba(im, palette("orchid")[:1] + [(16, 16, 24)] + palette("orchid")[2:])
 
 
-def hand(frame=0):
-    """Vanilla hand cursor (alternative B): 0 point, 1 open, 2 fist (graphics/pokemon_storage/hand_cursor.png)."""
-    return KX.sprite_rgba(G("pokemon_storage", "hand_cursor.png"), frame, 32)
-
-
-def hand_shadow():
-    return KX.sprite_rgba(G("pokemon_storage", "hand_cursor_shadow.png"))
-
-
-# ------------------------------------------------------------------ BG1: header tab + buttons
-CLOSE_ICON = [          # box with its lid coming down
-    "XXXXXXXXX",
-    "XXXXXXXXX",
-    ".........",
-    ".XXXXXXX.",
-    ".XXX.XXX.",
-    ".XXXXXXX.",
-    ".XXXXXXX.",
-]
-
-
 def header_tab(cv, x=TAB[0], y=TAB[1], w=TAB[2], h=TAB[3], cap=TAB_CAP):
     """Box name tab: accent name cap (left) + panel inset holding the mon count (right)."""
     D.label_pill(cv, x, y, w, cap, h)
@@ -477,54 +456,6 @@ def player_sprite(folder="brendan", frame=1):
             break
     fr = im.crop((frame * 16, 0, frame * 16 + 16, 32))
     return KX.sheet_rgba(fr, pal)
-
-
-def wallpaper(name="forest"):
-    """Vanilla 20x18-tile wallpaper (tiles.4bpp + tilemap.bin, pals from frame.png / bg.png) -> RGBA 160x144."""
-    import struct
-    d = G("pokemon_storage", "wallpapers", name)
-    raw = open(d + "/tiles.4bpp", "rb").read()
-    tm = open(d + "/tilemap.bin", "rb").read()
-    pals = []
-    for f in ("frame.png", "bg.png"):
-        p = Image.open(d + "/" + f).getpalette()[:48]
-        pals.append([tuple(p[i:i + 3]) for i in range(0, 48, 3)])
-    out = Image.new("RGBA", (160, 144), (0, 0, 0, 0))
-    px = out.load()
-    for cy in range(18):
-        for cx in range(20):
-            e = struct.unpack_from("<H", tm, 2 * (cy * 20 + cx))[0]
-            ti, hf, vf, pn = e & 0x3FF, (e >> 10) & 1, (e >> 11) & 1, e >> 12
-            pal = pals[1 if pn >= 2 else 0]
-            for y in range(8):
-                for x in range(8):
-                    b = raw[ti * 32 + y * 4 + x // 2] if ti * 32 + 32 <= len(raw) else 0
-                    v = (b >> 4) if x % 2 else (b & 15)
-                    if v:
-                        sx, sy = (7 - x if hf else x), (7 - y if vf else y)
-                        px[cx * 8 + sx, cy * 8 + sy] = snap(pal[v]) + (255,)
-    return out
-
-
-def grid_frame_tint(scroll=0, major=(120, 104, 56), minor=(56, 48, 40)):
-    """BG3 grid with a palette swap (MOVE ITEMS mode, like vanilla's scrolling_bg_move_items.pal)."""
-    from backdrop import GRID_PAL, grid_index
-    pal = [GRID_PAL[0], GRID_PAL[1], snap(minor), snap(major)]
-    out = Image.new("RGBA", (W, H))
-    p = out.load()
-    for y in range(H):
-        for x in range(W):
-            p[x, y] = pal[grid_index(x - scroll, y - scroll)] + (255,)
-    return out
-
-
-BOX_COLOURS = {
-    "orchid": THEMES["orchid"], "male": THEMES["male"], "female": THEMES["female"], "leaf": THEMES["leaf"],
-    "teal": [(24, 96, 104), (56, 144, 152), (128, 200, 200), (208, 240, 232)],
-    "amber": [(144, 80, 24), (208, 136, 48), (240, 192, 112), (248, 232, 192)],
-}
-for _k, _v in BOX_COLOURS.items():
-    THEMES.setdefault("box_" + _k, _v)      # runtime only (kit.py untouched), like dex_ext's device theme
 
 
 def box_pal_colour(colour="orchid"):

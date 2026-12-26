@@ -48,7 +48,8 @@
 #include "constants/orchid_ui.h"
 #include "chooseboxmon.h"
 #include "party_menu.h"
-#include "data/pokemon_storage_orchid.h"
+#include "line_break.h"
+#include "data/pokemon_storage_bw2.h"
 #include "battle_main.h"
 
 /*
@@ -366,28 +367,28 @@ enum {
 
 // Window IDs for sWindowTemplates
 enum {
-    WIN_DISPLAY_INFO,
-    WIN_MESSAGE,
-    WIN_ITEM_DESC,
-    WIN_TITLE,     // Orchid: box name + count on the title tab (BG1)
-    WIN_PSLOT_0,   // Orchid: Lv + HP bar of each party slot (BG1), 6 windows
+    WIN_DISPLAY_INFO, // Orchid: the info column under the picture (BG1, a copy of the art)
+    WIN_MESSAGE,      // Orchid: the dock along the bottom (BG0): messages, menus, YES/NO, box chooser, colours
+    WIN_TITLE,        // Orchid: box name + count pill on the title strip (BG1, a copy of the art)
+    WIN_PSLOT_0,      // Orchid: Lv + HP fill of each party slot (BG0, transparent), 6 windows
 };
 
-// Orchid BG palette slots (see dev_scripts/orchid_ui/export_pc.py)
-#define OPC_BG_UI         0
-#define OPC_BG_UI_GOLD    1
-#define OPC_BG_SLOT       2   // 2..7: party slot G / Y / R, then their gold copies; the colour picker and
-                              // the multi-move icon layer borrow them while the party panel is hidden
-#define OPC_BG_BOX        8   // 8, 9: current / incoming box colour
-#define OPC_BG_GRID       10
-#define OPC_BG_TITLE      11
-#define OPC_BG_TITLE_GOLD 12
-#define OPC_BG_WINDOW     14  // Orchid window palette (frames, messages, menus, YES/NO)
-#define OPC_BG_TEXTWIN    15  // vanilla text window palette (MOVE ITEMS item info)
-#define OPC_FRAME_TILE    2   // BG0 tiles 2-10: Orchid std frame (tiles 0-1 stay blank: they are 8bpp tile 0 of the multi-move layer)
-#define OPC_SWATCH_TILE   11  // BG0 tiles 11-19: colour picker swatches (below the multi-move window's tiles from 20)
-#define OPC_BG1_WIN_BASE  OPC_BG1_ART_TILES
-#define OPC_ICON_CLIP_X   92  // sliding box icons hide once they would cross x 80 (the BG2 clip)
+// Orchid BG0 tiles (BG palette slots, the art and BG1 / BG2 tiles: data/pokemon_storage_bw2.h). Tiles 0-1 stay
+// blank: they are 8bpp tile 0 of the multi-move layer, which overlaps the rest (both redraw when shown).
+#define OPC_BG0_DOCK_BASE  2
+#define OPC_DOCK_ROW0      12
+#define OPC_DOCK_ROWS      8
+#define OPC_BG0_SLOT_BASE  (OPC_BG0_DOCK_BASE + DISPLAY_TILE_WIDTH * OPC_DOCK_ROWS)
+
+// What the dock shows (OrchidPC_ShowDock)
+enum {
+    OPC_DOCK_OFF,
+    OPC_DOCK_MESSAGE,  // the message across the dock
+    OPC_DOCK_MENU,     // the message at the left, the menu as 2 columns of buttons
+    OPC_DOCK_YESNO,    // the message, YES (green) over NO (red)
+    OPC_DOCK_JUMP,     // the message, the box chooser strip
+    OPC_DOCK_COLOUR,   // the message, a spot in each box colour (the ring marks the picked one)
+};
 
 struct Wallpaper
 {
@@ -528,7 +529,6 @@ struct PokemonStorageSystemData
     u8 monPlaceChangeState;
     u8 shiftBoxId;
     struct Sprite *markingComboSprite;
-    struct Sprite *waveformSprites[2];
     u16 *markingComboTilesPtr;
     struct MonMarkingsMenu markMenu;
     struct ChooseBoxMenu chooseBoxMenu;
@@ -577,16 +577,18 @@ struct PokemonStorageSystemData
     u8 opcPartySel;      // party slot drawn gold (6 = CANCEL, 0xFF = none)
     u8 opcPartySlide;    // party panel offset in tiles (OPC_PANEL_SLIDE = hidden)
     u8 opcFilled;        // party slots holding a Pokémon (bit k)
-    u8 opcSlotHp[PARTY_SIZE];
     u8 opcTitleBox;
     bool8 opcTitleDirty;
     bool8 opcTagsDirty;
     bool8 opcRingHidden; // forced off (box slide, popups)
     u8 opcColourSel;
-    u8 opcColourWindow;
     u8 opcTypeSprites[2];
-    u8 opcItemSprite;
-    enum Item opcItemShown;
+    u8 opcHoldSprite;    // the held-item marker in the info column
+    u8 opcDockMode;      // OPC_DOCK_*
+    bool8 opcDockDirty;  // redraw the dock at the end of the frame (OrchidPC_FlushDock)
+    u8 opcDockSel;       // the button under the cursor; the box shown in the chooser
+    u8 opcDockSource[160]; // the dock's message (PrintMessage, item descriptions)
+    u8 opcDockText[160];   // ... wrapped to the dock's message box
     u8 opcTagSprites[IN_BOX_COUNT + PARTY_SIZE];
     u8 *opcTypeSheet;
 };
@@ -771,10 +773,6 @@ static bool8 IsMovingItem(void);
 static const u8 *GetMovingItemName(void);
 static enum Item GetMovingItemId(void);
 static void PrintItemDescription(void);
-static void InitItemInfoWindow(void);
-static bool8 UpdateItemInfoWindowSlideIn(void);
-static bool8 UpdateItemInfoWindowSlideOut(void);
-static void DrawItemInfoWindow(u32);
 static void SetItemIconCallback(u8, u8, u8, u8);
 static void SpriteCB_ItemIcon_SetPosToCursor(struct Sprite *);
 static void SpriteCB_ItemIcon_WaitAnim(struct Sprite *);
@@ -819,8 +817,6 @@ static void CreateBoxScrollArrows(void);
 static void StartBoxScrollArrowsSlide(s8);
 static void StopBoxScrollArrowsSlide(void);
 static void AnimateBoxScrollArrows(bool8);
-static void SpriteCB_Arrow(struct Sprite *);
-static struct Sprite *CreateChooseBoxArrows(u16, u16, u8, u8, u8);
 
 // Box title
 static void InitBoxTitle(u8);
@@ -852,7 +848,7 @@ static void UpdateCloseBoxButtonFlash(void);
 static void GiveChosenBagItem(void);
 static void SetUpHidePartyMenu(void);
 static void LoadPokeStorageMenuGfx(void);
-static void LoadWaveformSpritePalette(void);
+static void LoadUiObjPalette(void);
 static void InitPokeStorageBg0(void);
 static void SetScrollingBackground(void);
 static void UpdateBoxToSendMons(void);
@@ -861,11 +857,9 @@ static void InitPalettesAndSprites(void);
 static void RefreshDisplayMonData(void);
 static void CreateDisplayMonSprite(void);
 static void CreateMarkingComboSprite(void);
-static void CreateWaveformSprites(void);
 static void ClearBottomWindow(void);
 static void InitSupplementalTilemaps(void);
 static void PrintDisplayMonInfo(void);
-static void UpdateWaveformAnimation(void);
 static void SetPartySlotTilemaps(void);
 static void StopFlashingCloseBoxButton(void);
 static void FreePokeStorageData(void);
@@ -890,17 +884,22 @@ void SetMonFormPSS_ItemHold(struct BoxPokemon *boxMon);
 void UpdateSpeciesSpritePSS(struct BoxPokemon *boxmon);
 
 // Orchid UI (SECTION: Misc)
-static void OrchidPC_SetBoxClip(bool32 on);
 static void OrchidPC_UpdateRing(void);
 static void OrchidPC_ContentsChanged(void);
 static void OrchidPC_ColourPickerOpen(void);
 static void OrchidPC_ColourPickerMove(s8 delta);
 static void OrchidPC_ColourPickerClose(void);
 static void OrchidPC_DestroyHoldTags(void);
-static void OrchidPC_LoadSlotPalettes(void);
 static void OrchidPC_LoadBoxColour(u8 colour, u8 bgPal);
 static u8 OrchidPC_GetBoxColour(u8 boxId);
-static void OrchidPC_ClearBoxSlotsExcept(s32 keepCol0, bool32 keep);
+static void OrchidPC_ClearBoxSlotsExcept(s32 keepCol0, bool32 keep, u8 bgPal);
+static void OrchidPC_PlacePic(struct Sprite *sprite, const u8 *pic);
+static void OrchidPC_ShowDock(u8 mode, u8 sel);
+static void OrchidPC_SetDockText(const u8 *text);
+static void OrchidPC_DrawDock(void);
+static void OrchidPC_FlushDock(void);
+static bool32 OrchidPC_DockMoveCursor(void);
+static s8 OrchidPC_DockYesNoInput(void);
 static void OrchidPC_DrawBoxSlots(u32 col0, u8 bgPal);
 static void OrchidPC_PartyIconPos(u8 partyId, s16 *x, s16 *y);
 static bool32 OrchidPC_IsRingArea(u8 area, u8 pos);
@@ -934,105 +933,28 @@ static const struct WindowTemplate sWindowTemplate_MainMenu =
     .baseBlock = 0x1,
 };
 
-static const union AnimCmd sAnim_ChooseBoxMenu_TopLeft[] =
-{
-    ANIMCMD_FRAME(0, 5),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ChooseBoxMenu_BottomLeft[] =
-{
-    ANIMCMD_FRAME(4, 5),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ChooseBoxMenu_TopRight[] =
-{
-    ANIMCMD_FRAME(6, 5),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ChooseBoxMenu_BottomRight[] =
-{
-    ANIMCMD_FRAME(10, 5),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_ChooseBoxMenu[] =
-{
-    sAnim_ChooseBoxMenu_TopLeft,
-    sAnim_ChooseBoxMenu_BottomLeft,
-    sAnim_ChooseBoxMenu_TopRight,
-    sAnim_ChooseBoxMenu_BottomRight
-};
-
-static const union AffineAnimCmd sAffineAnim_ChooseBoxMenu[] =
-{
-    AFFINEANIMCMD_FRAME(0xE0, 0xE0, 0, 0),
-    AFFINEANIMCMD_END
-};
-
-// Unused
-static const union AffineAnimCmd *const sAffineAnims_ChooseBoxMenu[] =
-{
-    sAffineAnim_ChooseBoxMenu
-};
-
-static const u8 sChooseBoxMenu_TextColors[] = {TEXT_COLOR_RED, TEXT_DYNAMIC_COLOR_6, TEXT_DYNAMIC_COLOR_5};
-static const u8 sText_OutOf30[] = _("/30");
-
-static const u16 sChooseBoxMenu_Pal[]        = INCGFX_U16("graphics/pokemon_storage/box_selection_popup.pal", ".gbapal");
-static const u8 sChooseBoxMenuCenter_Gfx[]   = INCGFX_U8("graphics/pokemon_storage/box_selection_popup_center.png", ".4bpp");
-static const u8 sChooseBoxMenuSides_Gfx[]    = INCGFX_U8("graphics/pokemon_storage/box_selection_popup_sides.png", ".4bpp");
-static const u32 sScrollingBg_Gfx[]          = INCGFX_U32("graphics/pokemon_storage/scrolling_bg.png", ".4bpp.smol");
-static const u32 sScrollingBg_Tilemap[]      = INCGFX_U32("graphics/pokemon_storage/scrolling_bg.bin", ".smolTM");
-static const u16 sDisplayMenu_Pal[]          = INCGFX_U16("graphics/pokemon_storage/display_menu.pal", ".gbapal"); // Unused
-static const u32 sDisplayMenu_Tilemap[]      = INCGFX_U32("graphics/pokemon_storage/display_menu.bin", ".smolTM");
-static const u16 sPkmnData_Tilemap[]         = INCBIN_U16("graphics/pokemon_storage/pkmn_data.bin");
-// sInterface_Pal - parts of the display frame, "PkmnData"'s normal color, Close Box
-static const u16 sInterface_Pal[]            = INCGFX_U16("graphics/pokemon_storage/interface.pal", ".gbapal");
-static const u16 sPkmnDataGray_Pal[]         = INCGFX_U16("graphics/pokemon_storage/pkmn_data_gray.pal", ".gbapal");
-static const u16 sScrollingBg_Pal[]          = INCGFX_U16("graphics/pokemon_storage/scrolling_bg.pal", ".gbapal");
-static const u16 sScrollingBgMoveItems_Pal[] = INCGFX_U16("graphics/pokemon_storage/scrolling_bg_move_items.pal", ".gbapal");
-static const u16 sCloseBoxButton_Tilemap[]   = INCBIN_U16("graphics/pokemon_storage/close_box_button.bin");
-static const u16 sPartySlotFilled_Tilemap[]  = INCBIN_U16("graphics/pokemon_storage/party_slot_filled.bin");
-static const u16 sPartySlotEmpty_Tilemap[]   = INCBIN_U16("graphics/pokemon_storage/party_slot_empty.bin");
-static const u16 sWaveform_Pal[]             = INCGFX_U16("graphics/pokemon_storage/waveform.png", ".gbapal");
-static const u32 sWaveform_Gfx[]             = INCGFX_U32("graphics/pokemon_storage/waveform.png", ".4bpp");
-static const u16 sUnused_Pal[]               = INCGFX_U16("graphics/pokemon_storage/unused.pal", ".gbapal");
-static const u16 sTextWindows_Pal[]          = INCGFX_U16("graphics/pokemon_storage/text_windows.pal", ".gbapal");
 
 // Orchid: the info / title / party slot windows are on BG1 over the screen art; their tiles start as a
 // copy of the art under them (OrchidPC_FillWindowFromArt), so text and art share tiles.
 static const struct WindowTemplate sWindowTemplates[] =
 {
-    // The info panel below the currently displayed Pokémon (name, Lv, markings, item)
     [WIN_DISPLAY_INFO] = {
         .bg = 1,
         .tilemapLeft = OPC_INFO_WIN_LEFT,
         .tilemapTop = OPC_INFO_WIN_TOP,
         .width = OPC_INFO_WIN_W,
         .height = OPC_INFO_WIN_H,
-        .paletteNum = OPC_BG_UI,
-        .baseBlock = OPC_BG1_WIN_BASE,
+        .paletteNum = OPC_BG_LEFT,
+        .baseBlock = OPC_BG1_ART_TILES,
     },
     [WIN_MESSAGE] = {
         .bg = 0,
-        .tilemapLeft = 11,
-        .tilemapTop = 17,
-        .width = 18,
-        .height = 2,
-        .paletteNum = OPC_BG_WINDOW,
-        .baseBlock = 0x14,
-    },
-    [WIN_ITEM_DESC] = {
-        .bg = 0,
         .tilemapLeft = 0,
-        .tilemapTop = 13,
-        .width = 21,
-        .height = 7,
-        .paletteNum = OPC_BG_TEXTWIN,
-        .baseBlock = 0x14,
+        .tilemapTop = OPC_DOCK_ROW0,
+        .width = DISPLAY_TILE_WIDTH,
+        .height = OPC_DOCK_ROWS,
+        .paletteNum = OPC_BG_DOCK,
+        .baseBlock = OPC_BG0_DOCK_BASE,
     },
     [WIN_TITLE] = {
         .bg = 1,
@@ -1040,62 +962,62 @@ static const struct WindowTemplate sWindowTemplates[] =
         .tilemapTop = OPC_TITLE_WIN_TOP,
         .width = OPC_TITLE_WIN_W,
         .height = OPC_TITLE_WIN_H,
-        .paletteNum = OPC_BG_TITLE,
-        .baseBlock = OPC_BG1_WIN_BASE + OPC_INFO_WIN_W * OPC_INFO_WIN_H,
+        .paletteNum = OPC_BG_LEFT,
+        .baseBlock = OPC_BG1_ART_TILES + OPC_INFO_WIN_W * OPC_INFO_WIN_H,
     },
     [WIN_PSLOT_0 + 0] = {
-        .bg = 1,
-        .tilemapLeft = 13,
-        .tilemapTop = 5,
+        .bg = 0,
+        .tilemapLeft = OPC_SLOT_WIN_COL0,
+        .tilemapTop = OPC_SLOT_WIN_ROW0 + 0 * OPC_SLOT_WIN_DROW,
         .width = OPC_SLOT_WIN_W,
         .height = OPC_SLOT_WIN_H,
-        .paletteNum = OPC_BG_SLOT,
-        .baseBlock = OPC_BG1_WIN_BASE + OPC_INFO_WIN_W * OPC_INFO_WIN_H + OPC_TITLE_WIN_W * OPC_TITLE_WIN_H + 0 * OPC_SLOT_WIN_W * OPC_SLOT_WIN_H,
+        .paletteNum = OPC_BG_TEXT,
+        .baseBlock = OPC_BG0_SLOT_BASE + 0 * OPC_SLOT_WIN_W * OPC_SLOT_WIN_H,
     },
     [WIN_PSLOT_0 + 1] = {
-        .bg = 1,
-        .tilemapLeft = 19,
-        .tilemapTop = 5,
+        .bg = 0,
+        .tilemapLeft = OPC_SLOT_WIN_COL1,
+        .tilemapTop = OPC_SLOT_WIN_ROW0 + 0 * OPC_SLOT_WIN_DROW,
         .width = OPC_SLOT_WIN_W,
         .height = OPC_SLOT_WIN_H,
-        .paletteNum = OPC_BG_SLOT,
-        .baseBlock = OPC_BG1_WIN_BASE + OPC_INFO_WIN_W * OPC_INFO_WIN_H + OPC_TITLE_WIN_W * OPC_TITLE_WIN_H + 1 * OPC_SLOT_WIN_W * OPC_SLOT_WIN_H,
+        .paletteNum = OPC_BG_TEXT,
+        .baseBlock = OPC_BG0_SLOT_BASE + 1 * OPC_SLOT_WIN_W * OPC_SLOT_WIN_H,
     },
     [WIN_PSLOT_0 + 2] = {
-        .bg = 1,
-        .tilemapLeft = 13,
-        .tilemapTop = 9,
+        .bg = 0,
+        .tilemapLeft = OPC_SLOT_WIN_COL0,
+        .tilemapTop = OPC_SLOT_WIN_ROW0 + 1 * OPC_SLOT_WIN_DROW,
         .width = OPC_SLOT_WIN_W,
         .height = OPC_SLOT_WIN_H,
-        .paletteNum = OPC_BG_SLOT,
-        .baseBlock = OPC_BG1_WIN_BASE + OPC_INFO_WIN_W * OPC_INFO_WIN_H + OPC_TITLE_WIN_W * OPC_TITLE_WIN_H + 2 * OPC_SLOT_WIN_W * OPC_SLOT_WIN_H,
+        .paletteNum = OPC_BG_TEXT,
+        .baseBlock = OPC_BG0_SLOT_BASE + 2 * OPC_SLOT_WIN_W * OPC_SLOT_WIN_H,
     },
     [WIN_PSLOT_0 + 3] = {
-        .bg = 1,
-        .tilemapLeft = 19,
-        .tilemapTop = 9,
+        .bg = 0,
+        .tilemapLeft = OPC_SLOT_WIN_COL1,
+        .tilemapTop = OPC_SLOT_WIN_ROW0 + 1 * OPC_SLOT_WIN_DROW,
         .width = OPC_SLOT_WIN_W,
         .height = OPC_SLOT_WIN_H,
-        .paletteNum = OPC_BG_SLOT,
-        .baseBlock = OPC_BG1_WIN_BASE + OPC_INFO_WIN_W * OPC_INFO_WIN_H + OPC_TITLE_WIN_W * OPC_TITLE_WIN_H + 3 * OPC_SLOT_WIN_W * OPC_SLOT_WIN_H,
+        .paletteNum = OPC_BG_TEXT,
+        .baseBlock = OPC_BG0_SLOT_BASE + 3 * OPC_SLOT_WIN_W * OPC_SLOT_WIN_H,
     },
     [WIN_PSLOT_0 + 4] = {
-        .bg = 1,
-        .tilemapLeft = 13,
-        .tilemapTop = 13,
+        .bg = 0,
+        .tilemapLeft = OPC_SLOT_WIN_COL0,
+        .tilemapTop = OPC_SLOT_WIN_ROW0 + 2 * OPC_SLOT_WIN_DROW,
         .width = OPC_SLOT_WIN_W,
         .height = OPC_SLOT_WIN_H,
-        .paletteNum = OPC_BG_SLOT,
-        .baseBlock = OPC_BG1_WIN_BASE + OPC_INFO_WIN_W * OPC_INFO_WIN_H + OPC_TITLE_WIN_W * OPC_TITLE_WIN_H + 4 * OPC_SLOT_WIN_W * OPC_SLOT_WIN_H,
+        .paletteNum = OPC_BG_TEXT,
+        .baseBlock = OPC_BG0_SLOT_BASE + 4 * OPC_SLOT_WIN_W * OPC_SLOT_WIN_H,
     },
     [WIN_PSLOT_0 + 5] = {
-        .bg = 1,
-        .tilemapLeft = 19,
-        .tilemapTop = 13,
+        .bg = 0,
+        .tilemapLeft = OPC_SLOT_WIN_COL1,
+        .tilemapTop = OPC_SLOT_WIN_ROW0 + 2 * OPC_SLOT_WIN_DROW,
         .width = OPC_SLOT_WIN_W,
         .height = OPC_SLOT_WIN_H,
-        .paletteNum = OPC_BG_SLOT,
-        .baseBlock = OPC_BG1_WIN_BASE + OPC_INFO_WIN_W * OPC_INFO_WIN_H + OPC_TITLE_WIN_W * OPC_TITLE_WIN_H + 5 * OPC_SLOT_WIN_W * OPC_SLOT_WIN_H,
+        .paletteNum = OPC_BG_TEXT,
+        .baseBlock = OPC_BG0_SLOT_BASE + 5 * OPC_SLOT_WIN_W * OPC_SLOT_WIN_H,
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -1122,7 +1044,7 @@ static const struct BgTemplate sBgTemplates[] =
     },
     {
         .bg = 2,
-        .charBaseIndex = 3, // Orchid: shares charblock 3 with BG3 (slot cell + grid, 14 tiles)
+        .charBaseIndex = 2, // Orchid: its tiles follow BG1's (OPC_BOX_TILE_BASE)
         .mapBaseIndex = 27,
         .screenSize = 1,
         .paletteMode = 0,
@@ -1140,15 +1062,10 @@ static const struct BgTemplate sBgTemplates[] =
     },
 };
 
-// Orchid: PALTAG_MISC_2 is the UI OBJ palette (ring, shadow, chevrons, hold tags)
-static const struct SpritePalette sWaveformSpritePalette =
+// Orchid: PALTAG_MISC_2 is the UI OBJ palette (ring, shadow, hold markers)
+static const struct SpritePalette sUiObjSpritePalette =
 {
-    gOrchidPcObj_Pal, PALTAG_MISC_2
-};
-
-static const struct SpriteSheet sSpriteSheet_Waveform =
-{
-    sWaveform_Gfx, sizeof(sWaveform_Gfx), GFXTAG_WAVEFORM
+    gOrchidPcBw2Obj_Pal, PALTAG_MISC_2
 };
 
 static const struct OamData sOamData_DisplayMon;
@@ -1196,17 +1113,6 @@ static const struct StorageMessage sMessages[] =
     [MSG_CANT_STORE_MAIL]      = {COMPOUND_STRING("MAIL can't be stored!"),      MSG_VAR_NONE},
 };
 
-static const struct WindowTemplate sYesNoWindowTemplate =
-{
-    .bg = 0,
-    .tilemapLeft = 24,
-    .tilemapTop = 11,
-    .width = 5,
-    .height = 4,
-    .paletteNum = OPC_BG_WINDOW,
-    .baseBlock = 0x5C,
-};
-
 static const struct OamData sOamData_DisplayMon =
 {
     .y = 0,
@@ -1222,67 +1128,6 @@ static const struct OamData sOamData_DisplayMon =
     .priority = 1, // Orchid: under the BG0 popups
     .paletteNum = 0,
     .affineParam = 0
-};
-
-static const struct OamData sOamData_Waveform =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(16x8),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(16x8),
-    .tileNum = 0,
-    .priority = 0,
-    .paletteNum = 0,
-    .affineParam = 0
-};
-
-static const union AnimCmd sAnim_Waveform_LeftOff[] =
-{
-    ANIMCMD_FRAME(0, 5),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_Waveform_LeftOn[] =
-{
-    ANIMCMD_FRAME(2, 8),
-    ANIMCMD_FRAME(4, 8),
-    ANIMCMD_FRAME(6, 8),
-    ANIMCMD_JUMP(0)
-};
-
-static const union AnimCmd sAnim_Waveform_RightOff[] =
-{
-    ANIMCMD_FRAME(8, 5),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_Waveform_RightOn[] =
-{
-    ANIMCMD_FRAME(10, 8),
-    ANIMCMD_FRAME(4, 8),
-    ANIMCMD_FRAME(12, 8),
-    ANIMCMD_JUMP(0)
-};
-
-static const union AnimCmd *const sAnims_Waveform[] =
-{
-    sAnim_Waveform_LeftOff,
-    sAnim_Waveform_LeftOn,
-    sAnim_Waveform_RightOff,
-    sAnim_Waveform_RightOn
-};
-
-static const struct SpriteTemplate sSpriteTemplate_Waveform =
-{
-    .tileTag = GFXTAG_WAVEFORM,
-    .paletteTag = PALTAG_MISC_2,
-    .oam = &sOamData_Waveform,
-    .anims = sAnims_Waveform,
 };
 
 static const struct OamData sOamData_MonIcon;
@@ -1330,97 +1175,6 @@ static const union AffineAnimCmd *const sAffineAnims_ReleaseMon[] =
 };
 
 #include "data/wallpapers.h"
-
-static const u16 sUnusedColor = RGB(26, 29, 8);
-
-// Orchid: small red Gen 3 chevrons (8x16: normal, lit), from ui_obj.png
-static const struct SpriteSheet sSpriteSheet_Arrow = {gOrchidPcObj_Gfx + OPC_OBJ_CHEVRON * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP, GFXTAG_ARROW};
-
-static const struct OamData sOamData_BoxTitle =
-{
-    .shape = SPRITE_SHAPE(32x16),
-    .size = SPRITE_SIZE(32x16),
-    .priority = 2
-};
-
-static const union AnimCmd sAnim_BoxTitle_Left[] =
-{
-    ANIMCMD_FRAME(0, 5),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_BoxTitle_Right[] =
-{
-    ANIMCMD_FRAME(8, 5),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_BoxTitle[] =
-{
-    sAnim_BoxTitle_Left,
-    sAnim_BoxTitle_Right
-};
-
-static const struct SpriteTemplate sSpriteTemplate_BoxTitle =
-{
-    .tileTag = GFXTAG_BOX_TITLE,
-    .paletteTag = PALTAG_BOX_TITLE,
-    .oam = &sOamData_BoxTitle,
-    .anims = sAnims_BoxTitle,
-};
-
-static const struct OamData sOamData_Arrow =
-{
-    .shape = SPRITE_SHAPE(8x16),
-    .size = SPRITE_SIZE(8x16),
-    .priority = 2
-};
-
-static const union AnimCmd sAnim_Arrow_Left[] =
-{
-    ANIMCMD_FRAME(0, 5),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_Arrow_Right[] =
-{
-    ANIMCMD_FRAME(0, 5, .hFlip = TRUE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_Arrow_LeftLit[] =
-{
-    ANIMCMD_FRAME(2, 5),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_Arrow_RightLit[] =
-{
-    ANIMCMD_FRAME(2, 5, .hFlip = TRUE),
-    ANIMCMD_END
-};
-
-// 0 left, 1 right, 2 left lit, 3 right lit
-static const union AnimCmd *const sAnims_Arrow[] =
-{
-    sAnim_Arrow_Left,
-    sAnim_Arrow_Right,
-    sAnim_Arrow_LeftLit,
-    sAnim_Arrow_RightLit,
-};
-
-static const struct SpriteTemplate sSpriteTemplate_Arrow =
-{
-    .tileTag = GFXTAG_ARROW,
-    .paletteTag = PALTAG_MISC_2,
-    .oam = &sOamData_Arrow,
-    .anims = sAnims_Arrow,
-    .callback = SpriteCB_Arrow
-};
-
-static const u16 sHandCursor_Pal[] = INCGFX_U16("graphics/pokemon_storage/hand_cursor.png", ".gbapal");
-static const u8 sHandCursor_Gfx[] = INCGFX_U8("graphics/pokemon_storage/hand_cursor.png", ".4bpp");
-static const u8 sHandCursorShadow_Gfx[] = INCGFX_U8("graphics/pokemon_storage/hand_cursor_shadow.png", ".4bpp");
 
 
 //------------------------------------------------------------------------------
@@ -1868,10 +1622,8 @@ void ResetPokemonStorageSystem(void)
 //------------------------------------------------------------------------------
 
 
-// Orchid: the jump / deposit popup is a BG0 window over the box (mock_pc.jump_popup): the box name on an
-// accent pill between red chevrons, a 6x5 occupancy map of the box and its count.
-static void LightChevron(struct Sprite *sprite);
-
+// Orchid: the jump / deposit chooser is the dock's box strip (mock dock_jump): the box name between the
+// chevrons and its count pill, beside the message.
 static void LoadChooseBoxMenuGfx(struct ChooseBoxMenu *menu, u16 tileTag, u16 palTag, u8 subpriority, bool32 loadPal)
 {
     sChooseBoxMenu = menu;
@@ -1911,13 +1663,11 @@ static u8 HandleChooseBoxMenuInput(void)
     if (JOY_NEW(DPAD_LEFT))
     {
         PlaySE(SE_SELECT);
-        LightChevron(sChooseBoxMenu->arrowSprites[0]);
         ChooseBoxMenu_MoveLeft();
     }
     else if (JOY_NEW(DPAD_RIGHT))
     {
         PlaySE(SE_SELECT);
-        LightChevron(sChooseBoxMenu->arrowSprites[1]);
         ChooseBoxMenu_MoveRight();
     }
     return BOXID_NONE_CHOSEN;
@@ -1925,44 +1675,15 @@ static u8 HandleChooseBoxMenuInput(void)
 
 static void ChooseBoxMenu_CreateSprites(u8 curBox)
 {
-    static const struct WindowTemplate sTemplate = {
-        .bg = 0,
-        .tilemapLeft = OPC_JUMP_WIN_LEFT,
-        .tilemapTop = OPC_JUMP_WIN_TOP,
-        .width = OPC_JUMP_WIN_W,
-        .height = OPC_JUMP_WIN_H,
-        .paletteNum = OPC_BG_UI,
-        .baseBlock = 0xD0,
-    };
-    u16 i;
-
     sChooseBoxMenu->curBox = curBox;
-    sChooseBoxMenu->menuSprite = NULL;
-    for (i = 0; i < ARRAY_COUNT(sChooseBoxMenu->menuSideSprites); i++)
-        sChooseBoxMenu->menuSideSprites[i] = NULL;
-    sChooseBoxMenu->windowId = AddWindow(&sTemplate);
-    DrawStdFrameWithCustomTileAndPalette(sChooseBoxMenu->windowId, FALSE, OPC_FRAME_TILE, OPC_BG_WINDOW);
-    PutWindowTilemap(sChooseBoxMenu->windowId);
-    for (i = 0; i < ARRAY_COUNT(sChooseBoxMenu->arrowSprites); i++)
-        sChooseBoxMenu->arrowSprites[i] = CreateChooseBoxArrows(i == 0 ? OPC_JUMP_CHEV_L_X : OPC_JUMP_CHEV_R_X, OPC_JUMP_CHEV_Y, i, 0, sChooseBoxMenu->subpriority);
-    ChooseBoxMenu_PrintInfo();
+    OrchidPC_ShowDock(OPC_DOCK_JUMP, curBox);
 }
 
+// The strip goes and the message stays, unless the dock was already cleared (ClearBottomWindow)
 static void ChooseBoxMenu_DestroySprites(void)
 {
-    u16 i;
-
-    ClearStdWindowAndFrameToTransparent(sChooseBoxMenu->windowId, FALSE);
-    RemoveWindow(sChooseBoxMenu->windowId);
-    ScheduleBgCopyTilemapToVram(0);
-    for (i = 0; i < ARRAY_COUNT(sChooseBoxMenu->arrowSprites); i++)
-    {
-        if (sChooseBoxMenu->arrowSprites[i])
-        {
-            DestroySprite(sChooseBoxMenu->arrowSprites[i]);
-            sChooseBoxMenu->arrowSprites[i] = NULL;
-        }
-    }
+    if (sStorage->opcDockMode == OPC_DOCK_JUMP)
+        OrchidPC_ShowDock(OPC_DOCK_MESSAGE, 0);
 }
 
 static void ChooseBoxMenu_MoveRight(void)
@@ -1980,39 +1701,8 @@ static void ChooseBoxMenu_MoveLeft(void)
 
 static void ChooseBoxMenu_PrintInfo(void)
 {
-    static const u8 sNameColors[3] = {TEXT_COLOR_TRANSPARENT, OPC_ROLE_WHITE, OPC_ROLE_ACCENT_DARK};
-    static const u8 sCountColors[3] = {TEXT_COLOR_TRANSPARENT, OPC_ROLE_INK, OPC_ROLE_PANEL_SHADE};
-    u8 windowId = sChooseBoxMenu->windowId;
-    u8 boxId = sChooseBoxMenu->curBox;
-    const u8 *boxName = GetBoxNamePtr(boxId);
-    u8 text[16], *ptr;
-    s32 width = OPC_JUMP_WIN_W * 8;
-    s32 countX = 6 + 42 + 6;
-    s32 w;
-    u32 i;
-
-    FillWindowPixelBuffer(windowId, PIXEL_FILL(OPC_ROLE_WHITE));
-    OrchidDrawRoundedBox(windowId, 16, 1, width - 32, 14, 4, OPC_ROLE_ACCENT, OPC_ROLE_INK, OPC_ROLE_ACCENT_LIGHT, OPC_ROLE_ACCENT_DARK);
-    w = GetStringWidth(FONT_NORMAL, boxName, 0);
-    AddTextPrinterParameterized4(windowId, FONT_NORMAL, width / 2 - w / 2, 0, 0, 0, sNameColors, TEXT_SKIP_DRAW, boxName);
-
-    // 6x5 occupancy map (pc_ext.box_minimap): accent dot = occupied, recess = empty
-    for (i = 0; i < IN_BOX_COUNT; i++)
-    {
-        s32 x = 6 + 7 * (i % IN_BOX_COLUMNS), y = 22 + 7 * (i / IN_BOX_COLUMNS);
-        if (GetBoxMonDataAt(boxId, i, MON_DATA_SPECIES) != SPECIES_NONE)
-            OrchidDrawRoundedBox(windowId, x, y, 6, 6, 1, OPC_ROLE_ACCENT, OPC_ROLE_INK, OPC_ROLE_ACCENT_LIGHT, OPC_ROLE_ACCENT_DARK);
-        else
-            OrchidDrawRoundedBox(windowId, x, y, 6, 6, 1, OPC_ROLE_PANEL_DARK, OPC_ROLE_PANEL_SHADE, OPC_ROLE_PANEL_DARK, OPC_ROLE_PANEL_DARK);
-    }
-
-    OrchidDrawRoundedBox(windowId, countX, 31, width - countX - 2, 14, 4, OPC_ROLE_PANEL, OPC_ROLE_INK, OPC_ROLE_WHITE, OPC_ROLE_PANEL_SHADE);
-    ptr = ConvertIntToDecimalStringN(text, CountMonsInBox(boxId), STR_CONV_MODE_LEFT_ALIGN, 2);
-    StringCopy(ptr, sText_OutOf30);
-    w = GetStringWidth(FONT_SMALL, text, 0);
-    AddTextPrinterParameterized4(windowId, FONT_SMALL, countX + (width - countX - 2 - w) / 2 + 1, 32, 0, 0, sCountColors, TEXT_SKIP_DRAW, text);
-    CopyWindowToVram(windowId, COPYWIN_FULL);
-    ScheduleBgCopyTilemapToVram(0);
+    sStorage->opcDockSel = sChooseBoxMenu->curBox;
+    OrchidPC_DrawDock();
 }
 
 
@@ -2040,6 +1730,7 @@ static void VBlankCB_PokeStorage(void)
 static void CB2_PokeStorage(void)
 {
     RunTasks();
+    OrchidPC_FlushDock();
     DoScheduledBgTilemapCopiesToVram();
     ScrollBackground();
     UpdateCloseBoxButtonFlash();
@@ -2164,7 +1855,7 @@ static void Task_InitPokeStorage(u8 taskId)
             }
         }
         LoadPokeStorageMenuGfx();
-        LoadWaveformSpritePalette();
+        LoadUiObjPalette();
         break;
     case 1:
         if (!InitPokeStorageWindows())
@@ -2259,10 +1950,7 @@ static void Task_ShowPokeStorage(u8 taskId)
         break;
     case 1:
         if (!IsComputerScreenOpenEffectActive())
-        {
-            OrchidPC_SetBoxClip(TRUE);
             SetPokeStorageTask(Task_PokeStorageMain);
-        }
         break;
     }
 }
@@ -2272,7 +1960,6 @@ static void Task_ReshowPokeStorage(u8 taskId)
     switch (sStorage->state)
     {
     case 0:
-        OrchidPC_SetBoxClip(TRUE);
         BeginNormalPaletteFade(PALETTES_ALL, -1, 0x10, 0, RGB_BLACK);
         sStorage->state++;
         break;
@@ -2998,7 +2685,7 @@ static void Task_ReleaseMon(u8 taskId)
         sStorage->state++;
         // fallthrough
     case 1:
-        switch (Menu_ProcessInputNoWrapClearOnChoose())
+        switch (OrchidPC_DockYesNoInput())
         {
         case MENU_B_PRESSED:
         case  1: // No
@@ -3322,13 +3009,11 @@ static void Task_ShowItemInfo(u8 taskId)
         {
             PlaySE(SE_WIN_OPEN);
             PrintItemDescription();
-            InitItemInfoWindow();
             sStorage->state++;
         }
         break;
     case 2:
-        if (!UpdateItemInfoWindowSlideIn())
-            sStorage->state++;
+        sStorage->state++;
         break;
     case 3:
         if (!IsDma3ManagerBusyWithBgCopy())
@@ -3342,8 +3027,8 @@ static void Task_ShowItemInfo(u8 taskId)
         }
         break;
     case 5:
-        if (!UpdateItemInfoWindowSlideOut())
-            sStorage->state++;
+        ClearBottomWindow();
+        sStorage->state++;
         break;
     case 6:
         if (!IsDma3ManagerBusyWithBgCopy())
@@ -3363,7 +3048,7 @@ static void Task_CloseBoxWhileHoldingItem(u8 taskId)
         sStorage->state = 1;
         break;
     case 1:
-        switch (Menu_ProcessInputNoWrapClearOnChoose())
+        switch (OrchidPC_DockYesNoInput())
         {
         case MENU_B_PRESSED:
         case 1: // No
@@ -3532,6 +3217,12 @@ static void Task_HandleWallpapers(u8 taskId)
             PlaySE(SE_SELECT);
             OrchidPC_ColourPickerMove(1);
         }
+        else if (JOY_REPEAT(DPAD_UP | DPAD_DOWN) && OPC_BOX_COLOURS > OPC_SWATCH_COLS)
+        {
+            // the swatches are rows of OPC_SWATCH_COLS: up / down change row
+            PlaySE(SE_SELECT);
+            OrchidPC_ColourPickerMove(OPC_SWATCH_COLS);
+        }
         break;
     }
 }
@@ -3676,7 +3367,7 @@ static void Task_OnCloseBoxPressed(u8 taskId)
         }
         break;
     case 2:
-        switch (Menu_ProcessInputNoWrapClearOnChoose())
+        switch (OrchidPC_DockYesNoInput())
         {
         case MENU_B_PRESSED:
         case 1:
@@ -3691,7 +3382,6 @@ static void Task_OnCloseBoxPressed(u8 taskId)
         }
         break;
     case 3:
-        OrchidPC_SetBoxClip(FALSE);
         ComputerScreenCloseEffect(20, 0, 1);
         sStorage->state++;
         break;
@@ -3755,7 +3445,7 @@ static void Task_OnBPressed(u8 taskId)
         }
         break;
     case 2:
-        switch (Menu_ProcessInputNoWrapClearOnChoose())
+        switch (OrchidPC_DockYesNoInput())
         {
         case 0:
             ClearBottomWindow();
@@ -3770,7 +3460,6 @@ static void Task_OnBPressed(u8 taskId)
         }
         break;
     case 3:
-        OrchidPC_SetBoxClip(FALSE);
         ComputerScreenCloseEffect(20, 0, 0);
         sStorage->state++;
         break;
@@ -3866,18 +3555,24 @@ static void FreePokeStorageData(void)
 
 
 //------------------------------------------------------------------------------
-//  Orchid UI helpers (dev_scripts/orchid_ui/mock_pc.py, export_pc.py)
+//  U1e: the PC in the BW2 look (dev_scripts/orchid_ui/mock_pcdex_bw2.py, art and layout from
+//  export_pc_bw2.py -> data/pokemon_storage_bw2.h)
 //
-//  BG1 holds the screen art (sOPcStaticMap) plus the party panel (sOPcPanel*), both
-//  rebuilt into the BG1 buffer by OrchidPC_RedrawBg1. A gold cursor is a palette swap
-//  of the cells its element owns. The info / title / party slot text windows sit on
-//  BG1 too: their tiles start as a copy of the art under them, then get text.
+//  BG1  the art: weave, info column, header buttons, title strip, box frame. Opaque except the box's
+//       hole. The info and title windows start as copies of the art and are printed over; the party
+//       panel slides in over the box by whole tile rows. Gold cursor art is tile variants.
+//  BG2  the box's floor and spots (one palette per box colour), seen only through BG1's hole; 512 px
+//       wide for the box slide.
+//  BG0  the party slots' Lv and HP fill (transparent windows that slide with the panel) and the dock
+//       along the bottom (message, menu, YES/NO, box chooser, box colours). The multi-move layer
+//       borrows BG0 and its tiles, so both are redrawn whenever they are shown.
+//  OBJ  the ring (box only), the lift shadow, the hold markers, the type icons, the Pokémon.
 //------------------------------------------------------------------------------
 
-static const u8 sText_OrchidLv[] = _("{LV}");
-static const u8 sText_OrchidNone[] = _("None");
+static const u8 sText_OrchidNoItem[] = _("No item");
 
 static void OrchidPC_RedrawBg1(void);
+static void OrchidPC_RedrawBg0(void);
 static void OrchidPC_PrintTitle(u8 boxId);
 
 static u16 *OrchidPC_Bg1Map(void)
@@ -3887,13 +3582,198 @@ static u16 *OrchidPC_Bg1Map(void)
 
 static bool32 OrchidPC_IsRingArea(u8 area, u8 pos)
 {
-    return area == CURSOR_AREA_IN_BOX || (area == CURSOR_AREA_IN_PARTY && pos < PARTY_SIZE);
+    return area == CURSOR_AREA_IN_BOX;
 }
 
-// Copies one art tile (with its tilemap flips) into a 4bpp tile buffer.
+// ---- drawing into a window's pixels, in screen coordinates
+struct OPcCanvas
+{
+    u8 *tiles;
+    s16 tilesW;   // the window's width in tiles
+    s16 x0, y0;   // its top-left on the screen
+    s16 w, h;     // its size in px
+};
+
+static void OPc_Canvas(struct OPcCanvas *cv, u8 windowId)
+{
+    cv->tiles = (u8 *)GetWindowAttribute(windowId, WINDOW_TILE_DATA);
+    cv->tilesW = GetWindowAttribute(windowId, WINDOW_WIDTH);
+    cv->x0 = GetWindowAttribute(windowId, WINDOW_TILEMAP_LEFT) * 8;
+    cv->y0 = GetWindowAttribute(windowId, WINDOW_TILEMAP_TOP) * 8;
+    cv->w = cv->tilesW * 8;
+    cv->h = GetWindowAttribute(windowId, WINDOW_HEIGHT) * 8;
+}
+
+static inline void OPc_Plot(struct OPcCanvas *cv, s32 x, s32 y, u32 color)
+{
+    u32 ux = x - cv->x0, uy = y - cv->y0;
+    u8 *b;
+
+    if (ux >= (u32)cv->w || uy >= (u32)cv->h)
+        return;
+    b = &cv->tiles[(((uy >> 3) * cv->tilesW + (ux >> 3)) << 5) + ((uy & 7) << 2) + ((ux & 7) >> 1)];
+    if (ux & 1)
+        *b = (*b & 0x0F) | (color << 4);
+    else
+        *b = (*b & 0xF0) | color;
+}
+
+// A filled rectangle, inclusive, written a tile row (8 px, one word) at a time
+static void OPc_Rect(struct OPcCanvas *cv, s32 x0, s32 y0, s32 x1, s32 y1, u32 color)
+{
+    u32 fill = color * 0x11111111;
+    s32 y, tx;
+
+    x0 -= cv->x0, x1 -= cv->x0, y0 -= cv->y0, y1 -= cv->y0;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= cv->w)
+        x1 = cv->w - 1;
+    if (y1 >= cv->h)
+        y1 = cv->h - 1;
+    if (x0 > x1 || y0 > y1)
+        return;
+    for (y = y0; y <= y1; y++)
+    {
+        u32 *row = (u32 *)(cv->tiles + (((y >> 3) * cv->tilesW) << 5) + ((y & 7) << 2));
+        for (tx = x0 >> 3; tx <= (x1 >> 3); tx++)
+        {
+            s32 a = (x0 > tx * 8) ? x0 - tx * 8 : 0;
+            s32 b = (x1 < tx * 8 + 7) ? x1 - tx * 8 : 7;
+            u32 mask = (b - a == 7) ? 0xFFFFFFFF : (((1u << ((b - a + 1) * 4)) - 1) << (a * 4));
+            u32 *p = row + tx * (TILE_SIZE_4BPP / 4);
+            *p = (*p & ~mask) | (fill & mask);
+        }
+    }
+}
+
+#define OPC_NO_COLOUR 0xFF
+
+// The ROM font's glyphs, cell top-left at (x, y); a new line is 16 px down. shadow OPC_NO_COLOUR = none;
+// outline != OPC_NO_COLOUR rings the glyphs' fg pixels in that colour (and drops the shadow), like the
+// mock's text(..., outline=INK). Returns the x after the last glyph of the last line.
+static s32 OPc_Print(struct OPcCanvas *cv, s32 x, s32 y, const u8 *str, u32 fontId, u32 fg, u32 shadow, u32 outline)
+{
+    union TextColor saved = SaveTextColors();
+    union TextColor color = {.background = 0, .foreground = 1, .shadow = 2, .accent = 3};
+    s32 pass, cx = x;
+
+    GenerateFontHalfRowLookupTable(color);
+    for (pass = (outline == OPC_NO_COLOUR) ? 1 : 0; pass < 2; pass++)
+    {
+        const u8 *s = str;
+        s32 cy = y;
+
+        cx = x;
+        for (; *s != EOS; s++)
+        {
+            u32 gx, gy;
+
+            if (*s == CHAR_NEWLINE || *s == CHAR_PROMPT_SCROLL || *s == CHAR_PROMPT_CLEAR)
+            {
+                cx = x;
+                cy += 16;
+                continue;
+            }
+            if (*s == EXT_CTRL_CODE_BEGIN)
+            {
+                s++;
+                continue;
+            }
+            DecodeGlyphForFont(fontId, *s);
+            for (gy = 0; gy < gCurGlyph.height && gy < 16; gy++)
+            {
+                const u32 *buf = (gy < 8) ? gCurGlyph.gfxBufferTop : gCurGlyph.gfxBufferBottom;
+                for (gx = 0; gx < gCurGlyph.width && gx < 16; gx++)
+                {
+                    u32 v = (buf[(gx < 8 ? 0 : 8) + (gy % 8)] >> ((gx % 8) * 4)) & 0xF;
+                    if (pass == 0)
+                    {
+                        if (v == 1)
+                        {
+                            s32 dx, dy;
+                            for (dy = -1; dy <= 1; dy++)
+                                for (dx = -1; dx <= 1; dx++)
+                                    OPc_Plot(cv, cx + gx + dx, cy + gy + dy, outline);
+                        }
+                    }
+                    else if (v == 1)
+                    {
+                        OPc_Plot(cv, cx + gx, cy + gy, fg);
+                    }
+                    else if (v == 2 && shadow != OPC_NO_COLOUR && outline == OPC_NO_COLOUR)
+                    {
+                        OPc_Plot(cv, cx + gx, cy + gy, shadow);
+                    }
+                }
+            }
+            cx += gCurGlyph.width;
+        }
+    }
+    RestoreTextColors(saved);
+    return cx;
+}
+
+// x that centres str's pixels on the column pair (a, b) (mock centred_x on a symmetric container)
+static s32 OPc_CentreX(const u8 *str, u32 fontId, s32 a, s32 b)
+{
+    return (a + b + 1) / 2 - GetStringWidth(fontId, str, 0) / 2;
+}
+
+// ---- the pill font (3x5 digits, '/'), the count pill (mock_start_bw2.pill)
+static s32 OPc_Mini(struct OPcCanvas *cv, s32 x, s32 y, const u8 *digits, u32 n, u32 color)
+{
+    u32 i, r, k;
+
+    for (i = 0; i < n; i++)
+    {
+        for (r = 0; r < 5; r++)
+            for (k = 0; k < 3; k++)
+                if (sOPcMini[digits[i]][r] & (4 >> k))
+                    OPc_Plot(cv, x + k, y + r, color);
+        x += 4;
+    }
+    return x;
+}
+
+// "n/30" as pill digits (10 = '/'); returns the count
+static u32 OPc_CountDigits(u8 *digits, u32 count)
+{
+    u32 n = 0;
+
+    if (count >= 10)
+        digits[n++] = count / 10;
+    digits[n++] = count % 10;
+    digits[n++] = 10;
+    digits[n++] = IN_BOX_COUNT / 10;
+    digits[n++] = IN_BOX_COUNT % 10;
+    return n;
+}
+
+static void OPc_CountPill(struct OPcCanvas *cv, s32 right, s32 y, u32 count, u32 ink, u32 face, u32 dark, u32 white)
+{
+    u8 digits[6];
+    u32 n = OPc_CountDigits(digits, count);
+    s32 w = 4 * n - 1 + 6;
+    s32 x = right - w, yy;
+
+    OPc_Rect(cv, x + 1, y, x + w - 2, y, ink);
+    OPc_Rect(cv, x + 1, y + 8, x + w - 2, y + 8, ink);
+    for (yy = 1; yy < 8; yy++)
+    {
+        OPc_Plot(cv, x, y + yy, ink);
+        OPc_Plot(cv, x + w - 1, y + yy, ink);
+        OPc_Rect(cv, x + 1, y + yy, x + w - 2, y + yy, yy == 7 ? dark : face);
+    }
+    OPc_Mini(cv, x + 3, y + 2, digits, n, white);
+}
+
+// ---- BG1 art
 static void OrchidPC_CopyArtTile(u8 *dst, u16 entry)
 {
-    const u8 *src = &gOrchidPcBg1_Gfx[(entry & 0x3FF) * TILE_SIZE_4BPP];
+    const u8 *src = &gOrchidPcBw2Bg1_Gfx[(entry & 0x3FF) * TILE_SIZE_4BPP];
     bool32 hFlip = (entry & 0x400) != 0;
     bool32 vFlip = (entry & 0x800) != 0;
     u32 x, y;
@@ -3916,24 +3796,47 @@ static void OrchidPC_CopyArtTile(u8 *dst, u16 entry)
     }
 }
 
-static u16 OrchidPC_PanelEntry(u32 row, u32 col)
+// The static art at a cell, gold if the cell belongs to the button / title under the cursor.
+static u16 OrchidPC_ArtEntry(u32 row, u32 col)
 {
-    u32 slots = sOPcPanelSlots[row][col];
-    u32 combo = 0, bit = 0, k;
+    u32 i;
 
-    for (k = 0; k < PARTY_SIZE; k++)
+    if (sStorage->opcGoldOwner != OPC_OWN_NONE)
     {
-        if (slots & (1 << k))
+        for (i = 0; i < OPC_GOLD_CELLS; i++)
         {
-            if (sStorage->opcFilled & (1 << k))
-                combo |= 1 << bit;
-            bit++;
+            if (sOPcGoldCells[i].row == row && sOPcGoldCells[i].col == col && sOPcGoldCells[i].owner == sStorage->opcGoldOwner)
+                return sOPcGoldCells[i].entry;
         }
     }
-    return sOPcPanelVariants[sOPcPanelBase[row][col] + combo];
+    return sOPcStaticMap[row][col];
 }
 
-// The art under a window (static art, or the open party panel for the slot windows).
+// A party panel cell (row, col inside the panel) for the slots' contents and the cursor; open = the
+// panel stands over the box (its own cells there include the frame under it).
+static u16 OrchidPC_PanelEntry(u32 row, u32 col, bool32 open)
+{
+    u32 info = sOPcPanelInfo[row][col];
+    u32 owner = info & 7;
+    u32 base = sOPcPanelBase[row][col];
+    u32 state = 0, states = 1;
+
+    if (owner >= 1 && owner <= PARTY_SIZE)
+    {
+        states = 4;
+        state = ((sStorage->opcFilled & (1 << (owner - 1))) ? 2 : 0) + (sStorage->opcPartySel == owner - 1 ? 1 : 0);
+    }
+    else if (owner == PARTY_SIZE + 1)
+    {
+        states = 2;
+        state = (sStorage->opcPartySel == PARTY_SIZE) ? 1 : 0;
+    }
+    if (open && (info & 8))
+        base += states;
+    return sOPcPanelVariants[base + state];
+}
+
+// The art under a BG1 window, into its tiles.
 static void OrchidPC_FillWindowFromArt(u8 windowId)
 {
     u8 *tiles = (u8 *)GetWindowAttribute(windowId, WINDOW_TILE_DATA);
@@ -3941,119 +3844,64 @@ static void OrchidPC_FillWindowFromArt(u8 windowId)
     u32 top = GetWindowAttribute(windowId, WINDOW_TILEMAP_TOP);
     u32 width = GetWindowAttribute(windowId, WINDOW_WIDTH);
     u32 height = GetWindowAttribute(windowId, WINDOW_HEIGHT);
-    bool32 panel = (windowId >= WIN_PSLOT_0);
     u32 x, y;
 
     for (y = 0; y < height; y++)
-    {
         for (x = 0; x < width; x++)
-        {
-            u16 entry;
-            if (panel)
-                entry = OrchidPC_PanelEntry(top + y - OPC_PANEL_ROW0, left + x - OPC_PANEL_COL0);
-            else
-                entry = sOPcStaticMap[top + y][left + x];
-            OrchidPC_CopyArtTile(&tiles[(y * width + x) * TILE_SIZE_4BPP], entry);
-        }
-    }
+            OrchidPC_CopyArtTile(&tiles[(y * width + x) * TILE_SIZE_4BPP], OrchidPC_ArtEntry(top + y, left + x));
 }
 
-static void OrchidPC_SetWindowPixel(u8 windowId, u32 x, u32 y, u8 color)
-{
-    u8 *tiles = (u8 *)GetWindowAttribute(windowId, WINDOW_TILE_DATA);
-    u32 width = GetWindowAttribute(windowId, WINDOW_WIDTH);
-    u8 *b = &tiles[((y / 8) * width + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2];
-
-    if (x & 1)
-        *b = (*b & 0x0F) | (color << 4);
-    else
-        *b = (*b & 0xF0) | color;
-}
-
-// Writes a window's tiles into the BG1 buffer at (left, top) (rows from 20 down are skipped).
-static void OrchidPC_PutBg1Window(u8 windowId, s32 left, s32 top, u8 palette)
+static void OrchidPC_PutBg1Window(u8 windowId)
 {
     u16 *map = OrchidPC_Bg1Map();
     u32 base = GetWindowAttribute(windowId, WINDOW_BASE_BLOCK);
+    u32 left = GetWindowAttribute(windowId, WINDOW_TILEMAP_LEFT);
+    u32 top = GetWindowAttribute(windowId, WINDOW_TILEMAP_TOP);
     u32 width = GetWindowAttribute(windowId, WINDOW_WIDTH);
     u32 height = GetWindowAttribute(windowId, WINDOW_HEIGHT);
     u32 x, y;
 
     for (y = 0; y < height; y++)
-    {
-        if (top + y >= DISPLAY_TILE_HEIGHT)
-            break;
         for (x = 0; x < width; x++)
-            map[(top + y) * 32 + left + x] = (base + y * width + x) | (palette << 12);
-    }
+            map[(top + y) * 32 + left + x] = (base + y * width + x) | (OPC_BG_LEFT << 12);
 }
 
-static u8 OrchidPC_SlotHpPal(u8 slot, bool32 gold)
-{
-    return OPC_BG_SLOT + sStorage->opcSlotHp[slot] + (gold ? 3 : 0);
-}
-
-// ---- BG1: static art + windows + party panel
 static void OrchidPC_RedrawBg1(void)
 {
     u16 *map = OrchidPC_Bg1Map();
-    u32 r, c, k;
+    u32 r, c, i;
     s32 slide = sStorage->opcPartySlide;
 
     for (r = 0; r < DISPLAY_TILE_HEIGHT; r++)
-    {
         for (c = 0; c < DISPLAY_TILE_WIDTH; c++)
+            map[r * 32 + c] = sOPcStaticMap[r][c];
+    if (sStorage->opcGoldOwner != OPC_OWN_NONE)
+    {
+        for (i = 0; i < OPC_GOLD_CELLS; i++)
         {
-            u8 own = sOPcStaticOwner[r][c];
-            u8 pal = (own != OPC_OWN_NONE && own == sStorage->opcGoldOwner) ? OPC_BG_UI_GOLD : OPC_BG_UI;
-            map[r * 32 + c] = sOPcStaticMap[r][c] | (pal << 12);
+            if (sOPcGoldCells[i].owner == sStorage->opcGoldOwner)
+                map[sOPcGoldCells[i].row * 32 + sOPcGoldCells[i].col] = sOPcGoldCells[i].entry;
         }
     }
-    OrchidPC_PutBg1Window(WIN_DISPLAY_INFO, OPC_INFO_WIN_LEFT, OPC_INFO_WIN_TOP, OPC_BG_UI);
-    OrchidPC_PutBg1Window(WIN_TITLE, OPC_TITLE_WIN_LEFT, OPC_TITLE_WIN_TOP,
-                          sStorage->opcGoldOwner == OPC_OWN_TITLE ? OPC_BG_TITLE_GOLD : OPC_BG_TITLE);
+    OrchidPC_PutBg1Window(WIN_DISPLAY_INFO);
+    OrchidPC_PutBg1Window(WIN_TITLE);
 
-    if (slide < OPC_PANEL_SLIDE)
+    for (r = 0; r < OPC_PANEL_ROWS && slide < OPC_PANEL_SLIDE; r++)
     {
-        for (r = 0; r < OPC_PANEL_ROWS; r++)
-        {
-            s32 row = OPC_PANEL_ROW0 + r + slide;
-            if (row >= DISPLAY_TILE_HEIGHT)
-                break;
-            for (c = 0; c < OPC_PANEL_COLS; c++)
-            {
-                u16 entry;
-                if (r == 0 && slide == 0)
-                {
-                    // the tab's bottom edge and the panel's top edge share these cells
-                    entry = sOPcPanelRow4Open[c] | (OPC_BG_UI << 12);
-                }
-                else
-                {
-                    u8 own = sOPcPanelOwner[r][c];
-                    bool32 gold = (own != 0xFF && own == sStorage->opcPartySel);
-                    entry = OrchidPC_PanelEntry(r, c) | ((gold ? OPC_BG_SLOT + 3 : OPC_BG_SLOT) << 12);
-                }
-                map[row * 32 + OPC_PANEL_COL0 + c] = entry;
-            }
-        }
-        for (k = 0; k < PARTY_SIZE; k++)
-        {
-            u8 win = WIN_PSLOT_0 + k;
-            if (!(sStorage->opcFilled & (1 << k)))
-                continue;
-            OrchidPC_PutBg1Window(win, GetWindowAttribute(win, WINDOW_TILEMAP_LEFT),
-                                  GetWindowAttribute(win, WINDOW_TILEMAP_TOP) + slide,
-                                  OrchidPC_SlotHpPal(k, sStorage->opcPartySel == k));
-        }
+        s32 row = OPC_PANEL_ROW0 + r + slide;
+        if (row >= DISPLAY_TILE_HEIGHT)
+            break;
+        for (c = 0; c < OPC_PANEL_COLS; c++)
+            map[row * 32 + OPC_PANEL_COL0 + c] = OrchidPC_PanelEntry(r, c, slide == 0);
     }
     ScheduleBgCopyTilemapToVram(1);
 }
 
-// Gold cursor art: buttons / title tab / party slot or CANCEL under the cursor.
+// Gold cursor art: the header buttons, the title strip, a party slot or CANCEL.
 static void OrchidPC_SetSelection(u8 area, u8 pos)
 {
     u8 gold = OPC_OWN_NONE, partySel = 0xFF;
+    bool32 titleWasGold = (sStorage->opcGoldOwner == OPC_OWN_TITLE);
 
     switch (area)
     {
@@ -4071,14 +3919,15 @@ static void OrchidPC_SetSelection(u8 area, u8 pos)
     {
         sStorage->opcGoldOwner = gold;
         sStorage->opcPartySel = partySel;
+        if (titleWasGold != (gold == OPC_OWN_TITLE))
+            OrchidPC_PrintTitle(sStorage->opcTitleBox);
         OrchidPC_RedrawBg1();
     }
 }
 
-// ---- party slot windows: Lv + mini HP bar (pc_ext.party_slot / party_slot_text)
+// ---- BG0: the party slots' Lv and HP fill (transparent windows over the panel art)
 static void OrchidPC_RefreshPartySlots(void)
 {
-    static const u8 sColors[3] = {TEXT_COLOR_TRANSPARENT, OPC_ROLE_INK, OPC_ROLE_PANEL_SHADE};
     u32 k;
 
     sStorage->opcFilled = 0;
@@ -4092,49 +3941,75 @@ static void OrchidPC_RefreshPartySlots(void)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][k];
         u8 win = WIN_PSLOT_0 + k;
-        s32 slotX = OPC_PSLOT_X0 + OPC_PSLOT_DX * (k % 2);
-        s32 slotY = OPC_PSLOT_Y0 + OPC_PSLOT_DY * (k / 2);
-        s32 winX = GetWindowAttribute(win, WINDOW_TILEMAP_LEFT) * 8;
-        s32 winY = GetWindowAttribute(win, WINDOW_TILEMAP_TOP) * 8;
-        u32 hp, maxHp, fill, x;
-        u8 text[16];
+        struct OPcCanvas cv;
+        s32 sx = OPC_PSLOT_X0 + OPC_PSLOT_DX * (k % 2);
+        s32 sy = OPC_PSLOT_Y0 + OPC_PSLOT_DY * (k / 2);
 
-        sStorage->opcSlotHp[k] = 0;
-        if (!(sStorage->opcFilled & (1 << k)))
-            continue;
-        OrchidPC_FillWindowFromArt(win);
-        if (!GetMonData(mon, MON_DATA_IS_EGG))
+        FillWindowPixelBuffer(win, PIXEL_FILL(0));
+        OPc_Canvas(&cv, win);
+        if ((sStorage->opcFilled & (1 << k)) && !GetMonData(mon, MON_DATA_IS_EGG))
         {
-            u8 *ptr = StringCopy(text, sText_OrchidLv);
-            ConvertIntToDecimalStringN(ptr, GetMonData(mon, MON_DATA_LEVEL), STR_CONV_MODE_LEFT_ALIGN, 3);
-            AddTextPrinterParameterized4(win, FONT_SMALL, slotX + OPC_PLV_DX - winX, slotY + OPC_PLV_DY - winY, 0, 0, sColors, TEXT_SKIP_DRAW, text);
+            static const u8 sLv[] = _("{LV}");
+            u8 text[8];
+            u32 hp = GetMonData(mon, MON_DATA_HP);
+            u32 maxHp = GetMonData(mon, MON_DATA_MAX_HP);
+            u32 fill, px48, light, dark;
+            s32 x;
 
-            // KX.bar(x + 25, y + 16, 15, frac, h=2): outline + trough are in the art; fill rows y+17 (light), y+18 (dark)
-            hp = GetMonData(mon, MON_DATA_HP);
-            maxHp = GetMonData(mon, MON_DATA_MAX_HP);
+            x = OPc_Print(&cv, sx + OPC_PLV_DX, sy + OPC_PLV_DY, sLv, FONT_SMALL, OPC_T_INK, OPC_T_SHADE, OPC_NO_COLOUR);
+            ConvertIntToDecimalStringN(text, GetMonData(mon, MON_DATA_LEVEL), STR_CONV_MODE_LEFT_ALIGN, 3);
+            OPc_Print(&cv, x, sy + OPC_PLV_DY, text, FONT_SMALL, OPC_T_INK, OPC_T_SHADE, OPC_NO_COLOUR);
+
+            // the trough is in the art; the fill's colour comes from the 48 px scale (GetHPBarLevel's
+            // 50% / 20% on its pixels)
             if (maxHp == 0)
                 maxHp = 1;
-            if (hp * 2 > maxHp)
-                sStorage->opcSlotHp[k] = 0;
-            else if (hp * 5 > maxHp)
-                sStorage->opcSlotHp[k] = 1;
+            px48 = (hp == 0) ? 0 : max(1, hp * 48 / maxHp);
+            fill = (hp == 0) ? 0 : max(1, hp * OPC_PBAR_W / maxHp);
+            if (px48 > 24)
+                light = OPC_T_HP_G_LIGHT, dark = OPC_T_HP_G_DARK;
+            else if (px48 > 9)
+                light = OPC_T_HP_Y_LIGHT, dark = OPC_T_HP_Y_DARK;
             else
-                sStorage->opcSlotHp[k] = 2;
-            fill = (OPC_PBAR_W * hp * 2 + maxHp) / (maxHp * 2);
-            if (hp > 0 && fill == 0)
-                fill = 1;
-            for (x = 0; x < fill; x++)
+                light = OPC_T_HP_R_LIGHT, dark = OPC_T_HP_R_DARK;
+            if (fill != 0)
             {
-                s32 px = slotX + OPC_PBAR_DX + 1 + x - winX;
-                OrchidPC_SetWindowPixel(win, px, slotY + OPC_PBAR_DY + 1 - winY, OPC_ROLE_ACCENT_PALE);
-                OrchidPC_SetWindowPixel(win, px, slotY + OPC_PBAR_DY + 2 - winY, OPC_ROLE_SPARE_B);
+                s32 bx = sx + OPC_PBAR_DX, by = sy + OPC_PBAR_DY;
+                OPc_Rect(&cv, bx + 1, by + 2, bx + fill, by + 3, dark);
+                OPc_Rect(&cv, bx + 1, by + 1, bx + fill, by + 1, light);
             }
         }
         CopyWindowToVram(win, COPYWIN_GFX);
     }
 }
 
-// ---- info panel: name (gender colour), Lv, markings, item (pc_ext.info_text)
+// BG0's map: the slot windows where the panel is, then the dock over them. (Not while BG0 is the
+// multi-move layer.)
+static void OrchidPC_RedrawBg0(void)
+{
+    s32 slide = sStorage->opcPartySlide;
+    u32 k, x, y;
+
+    if (GetBgAttribute(0, BG_ATTR_PALETTEMODE) == 1)
+        return;
+    FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 32, 32);
+    for (k = 0; k < PARTY_SIZE && slide < OPC_PANEL_SLIDE; k++)
+    {
+        u8 win = WIN_PSLOT_0 + k;
+        u32 base = GetWindowAttribute(win, WINDOW_BASE_BLOCK);
+        u32 left = GetWindowAttribute(win, WINDOW_TILEMAP_LEFT);
+        u32 top = GetWindowAttribute(win, WINDOW_TILEMAP_TOP) + slide;
+
+        for (y = 0; y < OPC_SLOT_WIN_H && top + y < DISPLAY_TILE_HEIGHT; y++)
+            for (x = 0; x < OPC_SLOT_WIN_W; x++)
+                FillBgTilemapBufferRect(0, base + y * OPC_SLOT_WIN_W + x, left + x, top + y, 1, 1, OPC_BG_TEXT);
+    }
+    if (sStorage->opcDockMode != OPC_DOCK_OFF)
+        PutWindowTilemap(WIN_MESSAGE);
+    ScheduleBgCopyTilemapToVram(0);
+}
+
+// ---- BG1 info column: name (gender colour), Lv, markings, type icons, held item (mock pc_left)
 static void OrchidPC_SetNameColors(u8 gender)
 {
     u16 colors[2];
@@ -4151,10 +4026,10 @@ static void OrchidPC_SetNameColors(u8 gender)
     }
     else
     {
-        colors[0] = gOrchidPc_Pal[OPC_PAL_UI * 16 + OPC_ROLE_INK];
-        colors[1] = gOrchidPc_Pal[OPC_PAL_UI * 16 + OPC_ROLE_PANEL_SHADE];
+        colors[0] = gOrchidPcBw2_Pal[OPC_PAL_LEFT * 16 + OPC_C_INK];
+        colors[1] = gOrchidPcBw2_Pal[OPC_PAL_LEFT * 16 + OPC_C_SHADE];
     }
-    LoadPalette(colors, BG_PLTT_ID(OPC_BG_UI) + OPC_ROLE_SPARE_A, PLTT_SIZEOF(2));
+    LoadPalette(colors, BG_PLTT_ID(OPC_BG_LEFT) + OPC_C_NAME_FG, PLTT_SIZEOF(2));
 }
 
 static void OrchidPC_UpdateTypeIcons(enum Species species, bool32 show)
@@ -4193,120 +4068,88 @@ static void OrchidPC_UpdateTypeIcons(enum Species species, bool32 show)
     }
 }
 
-static void OrchidPC_UpdateItemIcon(enum Item item)
-{
-    if (item == sStorage->opcItemShown && (item == ITEM_NONE || sStorage->opcItemSprite != SPRITE_NONE))
-        return;
-    if (sStorage->opcItemSprite != SPRITE_NONE)
-    {
-        DestroySprite(&gSprites[sStorage->opcItemSprite]);
-        FreeSpriteTilesByTag(GFXTAG_DISC_ITEM);
-        FreeSpritePaletteByTag(PALTAG_DISC_ITEM);
-        sStorage->opcItemSprite = SPRITE_NONE;
-    }
-    sStorage->opcItemShown = item;
-    if (item != ITEM_NONE)
-    {
-        u8 spriteId = AddItemIconSprite(GFXTAG_DISC_ITEM, PALTAG_DISC_ITEM, item);
-        if (spriteId != MAX_SPRITES)
-        {
-            gSprites[spriteId].x = OPC_ITEM_ICON_X;
-            gSprites[spriteId].y = OPC_ITEM_ICON_Y;
-            gSprites[spriteId].oam.priority = 1;
-            sStorage->opcItemSprite = spriteId;
-        }
-    }
-}
-
 static void OrchidPC_PrintInfo(void)
 {
-    static const u8 sNameColors[3] = {TEXT_COLOR_TRANSPARENT, OPC_ROLE_SPARE_A, OPC_ROLE_SPARE_B};
-    static const u8 sLvColors[3] = {TEXT_COLOR_TRANSPARENT, OPC_ROLE_WHITE, OPC_ROLE_ACCENT_DARK};
-    static const u8 sInkColors[3] = {TEXT_COLOR_TRANSPARENT, OPC_ROLE_INK, OPC_ROLE_PANEL_SHADE};
-    static const u8 sNoneColors[3] = {TEXT_COLOR_TRANSPARENT, OPC_ROLE_INK_SOFT, OPC_ROLE_PANEL_SHADE};
-    u8 win = WIN_DISPLAY_INFO;
-    s32 winX = OPC_INFO_WIN_LEFT * 8, winY = OPC_INFO_WIN_TOP * 8;
+    struct OPcCanvas cv;
     bool32 hasMon = (sStorage->displayMonSpecies != SPECIES_NONE);
+    bool32 isEgg = sStorage->displayMonIsEgg;
     u8 text[24];
-    u32 fontId, w, k, x, y;
 
-    OrchidPC_FillWindowFromArt(win);
+    OrchidPC_FillWindowFromArt(WIN_DISPLAY_INFO);
+    OPc_Canvas(&cv, WIN_DISPLAY_INFO);
     if (hasMon)
     {
-        const u8 *name = sStorage->displayMonIsEgg ? sStorage->displayMonNameText : sStorage->displayMonName;
+        const u8 *name = isEgg ? sStorage->displayMonNameText : sStorage->displayMonName;
         u8 *end;
+        u32 fontId, k;
+        s32 x = OPC_LV_X;
 
-        // name: the ROM's nickname, trailing spaces trimmed
+        // name: trailing spaces trimmed, the narrower fonts when it would reach the point
         end = StringCopy(text, name);
         while (end > text && end[-1] == CHAR_SPACE)
             end--;
         *end = EOS;
-        OrchidPC_SetNameColors(sStorage->displayMonIsEgg ? MON_GENDERLESS : sStorage->displayMonGender);
-        fontId = (GetStringWidth(FONT_NORMAL, text, 0) <= OPC_NAME_W - 10) ? FONT_NORMAL : FONT_NARROW;
-        w = GetStringWidth(fontId, text, 0);
-        AddTextPrinterParameterized4(win, fontId, OPC_NAME_X + (s32)(OPC_NAME_W - w) / 2 - winX, OPC_NAME_Y - 1 - winY, 0, 0, sNameColors, TEXT_SKIP_DRAW, text);
+        OrchidPC_SetNameColors(isEgg ? MON_GENDERLESS : sStorage->displayMonGender);
+        fontId = GetFontIdToFit(text, FONT_SMALL, 0, OPC_NAME_W);
+        OPc_Print(&cv, OPC_NAME_X, OPC_NAME_Y, text, fontId, OPC_C_NAME_FG, OPC_C_NAME_SH, OPC_NO_COLOUR);
 
-        if (!sStorage->displayMonIsEgg)
+        // the rail: Lv in gold, then the four markings (white when set)
+        if (!isEgg)
         {
-            AddTextPrinterParameterized4(win, FONT_SMALL, OPC_LV_X + 4 - winX, OPC_LV_Y + 1 - winY, 0, 0, sLvColors, TEXT_SKIP_DRAW, sText_OrchidLv);
+            static const u8 sLv[] = _("{LV}");
+            x = OPc_Print(&cv, OPC_LV_X, OPC_LV_Y, sLv, FONT_SMALL, OPC_C_GOLD, OPC_C_INK, OPC_NO_COLOUR);
             ConvertIntToDecimalStringN(text, sStorage->displayMonLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
-            w = GetStringWidth(FONT_SMALL, text, 0);
-            AddTextPrinterParameterized4(win, FONT_SMALL, OPC_LV_X + OPC_LV_W - 5 - w - winX, OPC_LV_Y + 1 - winY, 0, 0, sInkColors, TEXT_SKIP_DRAW, text);
+            x = OPc_Print(&cv, x, OPC_LV_Y, text, FONT_SMALL, OPC_C_GOLD, OPC_C_INK, OPC_NO_COLOUR) + OPC_MARK_GAP;
         }
-
-        // markings: the ROM's four shapes, ACCENT_DARK when set, PANEL_SHADE when not
         for (k = 0; k < 4; k++)
         {
-            u8 color = (sStorage->displayMonMarkings & (1 << k)) ? OPC_ROLE_ACCENT_DARK : OPC_ROLE_PANEL_SHADE;
-            for (y = 0; y < 8; y++)
+            u32 color = (sStorage->displayMonMarkings & (1 << k)) ? OPC_C_WHITE : OPC_C_NAVY_LIGHT;
+            u32 r, i;
+            for (r = 0; r < 5; r++)
+                for (i = 0; i < 5; i++)
+                    if (sOPcMarks[k][r] & (0x10 >> i))
+                        OPc_Plot(&cv, x + OPC_MARK_PITCH * k + i, OPC_MARK_Y + r, color);
+        }
+
+        // the held item strip
+        if (!isEgg)
+        {
+            if (sStorage->displayMonItemId != ITEM_NONE)
             {
-                for (x = 0; x < 8; x++)
-                {
-                    if (sOPcMarks[k][y] & (0x80 >> x))
-                        OrchidPC_SetWindowPixel(win, OPC_MARK_X + 9 * k + x - winX, OPC_MARK_Y + y - winY, color);
-                }
+                const u8 *itemName = GetItemName(sStorage->displayMonItemId);
+                fontId = GetFontIdToFit(itemName, FONT_SMALL, 0, OPC_ITEM_X1 - OPC_ITEM_X);
+                OPc_Print(&cv, OPC_ITEM_X, OPC_ITEM_Y, itemName, fontId, OPC_C_INK, OPC_C_SHADE, OPC_NO_COLOUR);
+            }
+            else
+            {
+                OPc_Print(&cv, OPC_ITEM_X, OPC_ITEM_Y, sText_OrchidNoItem, FONT_SMALL, OPC_C_INK_SOFT, OPC_NO_COLOUR, OPC_NO_COLOUR);
             }
         }
-
-        if (!sStorage->displayMonIsEgg)
-        {
-            const u8 *itemName = (sStorage->displayMonItemId != ITEM_NONE) ? GetItemName(sStorage->displayMonItemId) : sText_OrchidNone;
-            s32 width = OPC_ITEM_TEXT_X1 - OPC_ITEM_TEXT_X0;
-
-            fontId = GetFontIdToFit(itemName, FONT_NORMAL, 0, width);
-            w = GetStringWidth(fontId, itemName, 0);
-            AddTextPrinterParameterized4(win, fontId, OPC_ITEM_TEXT_X0 + (width - (s32)w) / 2 + 1 - winX, OPC_ITEM_Y - winY, 0, 0,
-                                         (sStorage->displayMonItemId != ITEM_NONE) ? sInkColors : sNoneColors, TEXT_SKIP_DRAW, itemName);
-        }
     }
-    CopyWindowToVram(win, COPYWIN_GFX);
-    OrchidPC_UpdateTypeIcons(sStorage->displayMonSpecies, hasMon && !sStorage->displayMonIsEgg);
-    OrchidPC_UpdateItemIcon(hasMon && !sStorage->displayMonIsEgg ? sStorage->displayMonItemId : ITEM_NONE);
+    CopyWindowToVram(WIN_DISPLAY_INFO, COPYWIN_GFX);
+    OrchidPC_UpdateTypeIcons(sStorage->displayMonSpecies, hasMon && !isEgg);
+    if (sStorage->opcHoldSprite != SPRITE_NONE)
+        gSprites[sStorage->opcHoldSprite].invisible = !(hasMon && !isEgg && sStorage->displayMonItemId != ITEM_NONE);
 }
 
-// ---- title tab: box name on the accent cap, "n/30" in the inset (mock_pc.render)
+// ---- BG1 title strip: the box name, its count pill (gold strip: ink label)
 static void OrchidPC_PrintTitle(u8 boxId)
 {
-    static const u8 sNameColors[3] = {TEXT_COLOR_TRANSPARENT, OPC_ROLE_SPARE_A, OPC_ROLE_ACCENT_DARK};
-    static const u8 sCountColors[3] = {TEXT_COLOR_TRANSPARENT, OPC_ROLE_INK, OPC_ROLE_PANEL_SHADE};
-    s32 winX = OPC_TITLE_WIN_LEFT * 8, winY = OPC_TITLE_WIN_TOP * 8;
+    struct OPcCanvas cv;
     const u8 *name = GetBoxNamePtr(boxId);
-    u8 text[16], *ptr;
-    s32 w;
+    bool32 gold = (sStorage->opcGoldOwner == OPC_OWN_TITLE);
 
     sStorage->opcTitleBox = boxId;
     sStorage->opcTitleDirty = FALSE;
     OrchidPC_FillWindowFromArt(WIN_TITLE);
-    w = GetStringWidth(FONT_NORMAL, name, 0);
-    AddTextPrinterParameterized4(WIN_TITLE, FONT_NORMAL, OPC_TAB_X + (OPC_TAB_CAP - w) / 2 + 1 - winX, OPC_TAB_Y - 1 - winY, 0, 0, sNameColors, TEXT_SKIP_DRAW, name);
-    ptr = ConvertIntToDecimalStringN(text, CountMonsInBox(boxId), STR_CONV_MODE_LEFT_ALIGN, 2);
-    StringCopy(ptr, sText_OutOf30);
-    w = GetStringWidth(FONT_SMALL, text, 0);
-    AddTextPrinterParameterized4(WIN_TITLE, FONT_SMALL, OPC_TAB_X + OPC_TAB_CAP + (OPC_TAB_W - OPC_TAB_CAP - w) / 2 + 1 - winX, OPC_TAB_Y + 1 - winY, 0, 0, sCountColors, TEXT_SKIP_DRAW, text);
+    OPc_Canvas(&cv, WIN_TITLE);
+    OPc_Print(&cv, OPc_CentreX(name, FONT_SMALL, OPC_TITLE_X0, OPC_TITLE_X1), OPC_TITLE_TEXT_Y, name, FONT_SMALL,
+              gold ? OPC_C_INK : OPC_C_WHITE, gold ? OPC_C_SHADE : OPC_C_INK, OPC_NO_COLOUR);
+    OPc_CountPill(&cv, OPC_PILL_RIGHT, OPC_PILL_Y, CountMonsInBox(boxId), OPC_C_INK, OPC_C_NAVY_LIGHT, OPC_C_NAVY_DARK, OPC_C_WHITE);
     CopyWindowToVram(WIN_TITLE, COPYWIN_GFX);
 }
 
-// ---- BG2: slot recesses (one 3x3-tile cell per slot), 512 px wide for the box slide
+// ---- BG2: the box's floor and spots, 512 px wide for the box slide
 static u8 OrchidPC_GetBoxColour(u8 boxId)
 {
     u8 colour = GetBoxWallpaper(boxId);
@@ -4315,7 +4158,7 @@ static u8 OrchidPC_GetBoxColour(u8 boxId)
 
 static void OrchidPC_LoadBoxColour(u8 colour, u8 bgPal)
 {
-    LoadPalette(&gOrchidPcBoxColours_Pal[colour * 16], BG_PLTT_ID(bgPal), PLTT_SIZE_4BPP);
+    LoadPalette(&gOrchidPcBw2_Pal[(OPC_PAL_BOX_0 + colour) * 16], BG_PLTT_ID(bgPal), PLTT_SIZE_4BPP);
 }
 
 static void OrchidPC_SetBg2Entry(u32 x, u32 y, u16 entry)
@@ -4327,69 +4170,39 @@ static void OrchidPC_SetBg2Entry(u32 x, u32 y, u16 entry)
 
 static void OrchidPC_DrawBoxSlots(u32 col0, u8 bgPal)
 {
-    u32 i, x, y;
+    u32 x, y;
 
-    for (i = 0; i < IN_BOX_COUNT; i++)
-    {
-        u32 cx = col0 + 3 * (i % IN_BOX_COLUMNS);
-        u32 cy = OPC_SLOT_ROW0 + 3 * (i / IN_BOX_COLUMNS);
-        for (y = 0; y < 3; y++)
-            for (x = 0; x < 3; x++)
-                OrchidPC_SetBg2Entry(cx + x, cy + y, sOPcSlotCell[y][x] | (bgPal << 12));
-    }
+    for (y = 0; y < OPC_BOX_ROWS; y++)
+        for (x = 0; x < OPC_BOX_COLS; x++)
+            OrchidPC_SetBg2Entry(col0 + x, OPC_BOX_ROW0 + y, sOPcBoxMap[y][x] | (bgPal << 12));
 }
 
-static void OrchidPC_ClearBoxSlotsExcept(s32 keepCol0, bool32 keep)
+// Navy floor everywhere but the box at keepCol0 (when keep)
+static void OrchidPC_ClearBoxSlotsExcept(s32 keepCol0, bool32 keep, u8 bgPal)
 {
     u32 x, y;
 
     for (x = 0; x < 64; x++)
     {
-        if (keep && ((x - keepCol0) & 63) < IN_BOX_COLUMNS * 3)
+        if (keep && ((x - keepCol0) & 63) < OPC_BOX_COLS)
             continue;
         for (y = 0; y < 32; y++)
-            OrchidPC_SetBg2Entry(x, y, 0);
+            OrchidPC_SetBg2Entry(x, y, OPC_BOX_NAVY_TILE | (bgPal << 12));
     }
 }
 
-// ---- BG1 window on/off for the box slide: BG2 only inside x 80..239 (WIN1; WIN0 is the PC open / close effect)
-static void OrchidPC_SetBoxClip(bool32 on)
-{
-    if (on)
-    {
-        SetGpuReg(REG_OFFSET_WIN1H, WIN_RANGE(80, DISPLAY_WIDTH));
-        SetGpuReg(REG_OFFSET_WIN1V, WIN_RANGE(0, DISPLAY_HEIGHT));
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN1_ALL);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
-        SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN1_ON);
-    }
-    else
-    {
-        ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN1_ON);
-    }
-}
-
-// ---- cursor ring visibility
+// ---- the ring: box spots only (the party slots and buttons turn gold in the art)
 static void OrchidPC_UpdateRing(void)
 {
     if (sStorage->cursorSprite == NULL)
         return;
     sStorage->cursorSprite->invisible = sStorage->opcRingHidden || !OrchidPC_IsRingArea(sCursorArea, sCursorPosition);
-    if (sCursorArea == CURSOR_AREA_IN_PARTY)
-    {
-        // above the party icons (mock_pc.render draws it after the panel layer)
-        sStorage->cursorSprite->oam.priority = 1;
-        sStorage->cursorSprite->subpriority = 10;
-    }
-    else if (sCursorArea == CURSOR_AREA_IN_BOX)
-    {
-        // under the box icons; over the multi-move layer while selecting several
-        sStorage->cursorSprite->oam.priority = (sStorage->inBoxMovingMode != MOVE_MODE_NORMAL) ? 0 : 2;
-        sStorage->cursorSprite->subpriority = 21;
-    }
+    // under the box icons; over the multi-move layer while selecting several
+    sStorage->cursorSprite->oam.priority = (sStorage->inBoxMovingMode != MOVE_MODE_NORMAL) ? 0 : 2;
+    sStorage->cursorSprite->subpriority = 21;
 }
 
-// ---- MOVE ITEMS: hold tags on the Pokémon that hold something (mock state 8)
+// ---- hold markers: the held-item marker in the info column; MOVE ITEMS marks every Pokémon holding one
 static void OrchidPC_DestroyHoldTags(void)
 {
     u32 i;
@@ -4435,8 +4248,8 @@ static void OrchidPC_RefreshHoldTags(void)
         if (GetCurrentBoxMonData(i, MON_DATA_SPECIES) != SPECIES_NONE && GetCurrentBoxMonData(i, MON_DATA_HELD_ITEM) != ITEM_NONE)
         {
             u8 spriteId = CreateSprite(&sSpriteTemplate_OrchidHoldTag,
-                                       OPC_SLOT_X0 + OPC_SLOT_PITCH * (i % IN_BOX_COLUMNS) + OPC_HOLD_TAG_DX,
-                                       OPC_SLOT_Y0 + OPC_SLOT_PITCH * (i / IN_BOX_COLUMNS) + OPC_HOLD_TAG_DY, 13);
+                                       OPC_SLOT_X0 + OPC_PITCH_X * (i % IN_BOX_COLUMNS) + OPC_HOLD_TAG_DX,
+                                       OPC_SLOT_Y0 + OPC_PITCH_Y * (i / IN_BOX_COLUMNS) + OPC_HOLD_TAG_DY, 13);
             sStorage->opcTagSprites[i] = (spriteId == MAX_SPRITES) ? SPRITE_NONE : spriteId;
         }
     }
@@ -4460,7 +4273,7 @@ static void OrchidPC_RefreshHoldTags(void)
     }
 }
 
-// Per-frame Orchid upkeep (CB2): title count after box contents change, hold tags.
+// Per-frame upkeep (CB2): the title count after box contents change, hold tags.
 static void OrchidPC_Update(void)
 {
     if (sStorage == NULL)
@@ -4477,15 +4290,311 @@ static void OrchidPC_ContentsChanged(void)
     sStorage->opcTagsDirty = TRUE;
 }
 
-static void OrchidPC_LoadSlotPalettes(void)
-{
-    LoadPalette(&gOrchidPc_Pal[OPC_PAL_SLOT_G * 16], BG_PLTT_ID(OPC_BG_SLOT), 6 * PLTT_SIZE_4BPP);
-}
-
 static void OrchidPC_PartyIconPos(u8 partyId, s16 *x, s16 *y)
 {
     *x = OPC_PSLOT_X0 + OPC_PSLOT_DX * (partyId % 2) + OPC_PICON_DX;
     *y = OPC_PSLOT_Y0 + OPC_PSLOT_DY * (partyId / 2) + OPC_PICON_DY + OPC_ICON_DY;
+}
+
+// ---- the dock (mock dock / context_menu / dock_message / dock_yesno / dock_jump / dock_colours)
+// A pixel of dock.png (4bpp tiles, OPC_DOCK_SHEET_W px wide)
+static u32 OPc_DockPiece(u32 x, u32 y)
+{
+    u32 b = gOrchidPcBw2Dock_Gfx[((y / 8) * (OPC_DOCK_SHEET_W / 8) + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2];
+    return (x & 1) ? (b >> 4) : (b & 0xF);
+}
+
+// A piece of width w whose end columns are kept and whose column `end` repeats to fill x0..x1.
+static void OPc_DrawStretched(struct OPcCanvas *cv, u32 pieceY, u32 pieceW, u32 pieceH, u32 end, s32 x0, s32 x1, s32 y0)
+{
+    s32 x;
+    u32 y;
+
+    for (y = 0; y < pieceH; y++)
+    {
+        u32 mid = OPc_DockPiece(end, pieceY + y);
+
+        for (x = 0; x < (s32)end; x++)
+        {
+            u32 l = OPc_DockPiece(x, pieceY + y), r = OPc_DockPiece(pieceW - end + x, pieceY + y);
+            if (l != 0)
+                OPc_Plot(cv, x0 + x, y0 + y, l);
+            if (r != 0)
+                OPc_Plot(cv, x1 - end + 1 + x, y0 + y, r);
+        }
+        if (mid != 0)
+            OPc_Rect(cv, x0 + end, y0 + y, x1 - end, y0 + y, mid);
+    }
+}
+
+static void OPc_DockButton(struct OPcCanvas *cv, s32 bx, s32 by, const u8 *label, bool32 red, bool32 selected)
+{
+    u32 pieceY = red ? (selected ? OPC_DP_BTN_RED_1_Y : OPC_DP_BTN_RED_0_Y) : (selected ? OPC_DP_BTN_BLUE_1_Y : OPC_DP_BTN_BLUE_0_Y);
+    s32 tw = GetStringWidth(FONT_SMALL, label, 0) + 2;
+
+    OPc_DrawStretched(cv, pieceY, 2 * OPC_DP_BTN_END + 1, OPC_BTN_H + 1, OPC_DP_BTN_END, bx, bx + OPC_BTN_W, by);
+    OPc_Print(cv, (bx + bx + OPC_BTN_W + 1) / 2 - tw / 2 + 1, by, label, FONT_SMALL,
+              selected ? OPC_D_WHITE : (red ? OPC_D_RED_LIGHT : OPC_D_BTN_LIGHT), OPC_NO_COLOUR, OPC_D_INK);
+}
+
+// The white message box x0..x1 over the dock's rows, its lines centred as a group (mock msg_box).
+static void OPc_DockMessage(struct OPcCanvas *cv, s32 x0, s32 x1, const u8 *text)
+{
+    s32 y0 = OPC_DOCK_IN_Y0, y1 = OPC_DOCK_IN_Y1;
+    u32 lines = 1;
+    const u8 *s;
+    s32 h;
+
+    OPc_Rect(cv, x0, y0, x1, y1, OPC_D_INK);
+    OPc_Rect(cv, x0 + 1, y0 + 1, x1 - 1, y1 - 1, OPC_D_WHITE);
+    OPc_Rect(cv, x0 + 2, y1 - 1, x1 - 1, y1 - 1, OPC_D_PANEL);
+    OPc_Rect(cv, x1 - 1, y0 + 2, x1 - 1, y1 - 1, OPC_D_PANEL);
+    for (s = text; *s != EOS; s++)
+        if (*s == CHAR_NEWLINE || *s == CHAR_PROMPT_SCROLL || *s == CHAR_PROMPT_CLEAR)
+            lines++;
+    h = (lines - 1) * 16 + OPC_DESC_NORMAL - OPC_CAPS_NORMAL + 1;
+    OPc_Print(cv, x0 + 8, y0 + 1 + ((y1 - 1) - (y0 + 1) + 1 - h) / 2 - OPC_CAPS_NORMAL, text, FONT_NORMAL,
+              OPC_D_INK, OPC_D_SHADE, OPC_NO_COLOUR);
+}
+
+static s32 OPc_SwatchX(u32 k)
+{
+    return OPC_SWATCH_X0 + (k % OPC_SWATCH_COLS) * OPC_PITCH_X;
+}
+
+static s32 OPc_SwatchY(u32 k)
+{
+    return OPC_SWATCH_Y0 + (k / OPC_SWATCH_COLS) * OPC_PITCH_Y;
+}
+
+// The dock is drawn once a frame at most, after the tasks (CB2_PokeStorage)
+static void OrchidPC_DrawDock(void)
+{
+    sStorage->opcDockDirty = TRUE;
+}
+
+static void OrchidPC_DrawDockNow(void)
+{
+    struct OPcCanvas cv;
+    u32 mode = sStorage->opcDockMode;
+    u32 pal = OPC_PAL_DOCK, i, n;
+    s32 msgX1, top;
+    u8 *text = sStorage->opcDockText;
+
+    FillWindowPixelBuffer(WIN_MESSAGE, PIXEL_FILL(0));
+    OPc_Canvas(&cv, WIN_MESSAGE);
+    OPc_Rect(&cv, 0, OPC_DOCK_Y, DISPLAY_WIDTH - 1, OPC_DOCK_Y, OPC_D_GOLD_DARK);
+    OPc_Rect(&cv, 0, OPC_DOCK_Y + 1, DISPLAY_WIDTH - 1, OPC_DOCK_Y + 1, OPC_D_INK);
+    OPc_Rect(&cv, 0, OPC_DOCK_Y + 2, DISPLAY_WIDTH - 1, DISPLAY_HEIGHT - 2, OPC_D_NAVY_DARK);
+    OPc_Rect(&cv, 0, DISPLAY_HEIGHT - 1, DISPLAY_WIDTH - 1, DISPLAY_HEIGHT - 1, OPC_D_INK);
+
+    msgX1 = (mode == OPC_DOCK_MESSAGE) ? OPC_MSG_X1_FULL : (mode == OPC_DOCK_YESNO) ? OPC_MSG_X1_YESNO : OPC_MSG_X1_MENU;
+    OPc_DockMessage(&cv, OPC_MSG_X0, msgX1, text);
+
+    switch (mode)
+    {
+    case OPC_DOCK_MENU:
+        n = sStorage->menuItemsCount;
+        top = OPC_DOCK_IN_Y0 + (OPC_DOCK_IN_Y1 - OPC_DOCK_IN_Y0 + 1 - (((n + 1) / 2) * OPC_BTN_DY - (OPC_BTN_DY - OPC_BTN_H - 1))) / 2;
+        for (i = 0; i < n; i++)
+            OPc_DockButton(&cv, OPC_BTN_X_MENU + (i % 2) * OPC_BTN_DX, top + (i / 2) * OPC_BTN_DY, sStorage->menuItems[i].text,
+                           sStorage->menuItems[i].textId == MENU_RELEASE, i == sStorage->opcDockSel);
+        break;
+    case OPC_DOCK_YESNO:
+        pal = OPC_PAL_DOCK_YESNO;
+        top = OPC_DOCK_IN_Y0 + (OPC_DOCK_IN_Y1 - OPC_DOCK_IN_Y0 + 1 - (2 * OPC_BTN_DY - (OPC_BTN_DY - OPC_BTN_H - 1))) / 2;
+        OPc_DockButton(&cv, OPC_BTN_X_YESNO, top, gText_Yes, FALSE, sStorage->opcDockSel == 0);
+        OPc_DockButton(&cv, OPC_BTN_X_YESNO, top + OPC_BTN_DY, gText_No, TRUE, sStorage->opcDockSel == 1);
+        break;
+    case OPC_DOCK_JUMP:
+    {
+        u8 boxId = sStorage->opcDockSel;
+        const u8 *name = GetBoxNamePtr(boxId);
+        s32 y0 = OPC_DOCK_IN_Y0 + (OPC_DOCK_IN_Y1 - OPC_DOCK_IN_Y0 + 1 - 14) / 2;
+
+        OPc_DrawStretched(&cv, OPC_DP_STRIP_Y, 2 * OPC_DP_STRIP_END + 1, 14, OPC_DP_STRIP_END, OPC_JUMP_X0, OPC_JUMP_X1, y0);
+        OPc_Print(&cv, OPc_CentreX(name, FONT_SMALL, OPC_JUMP_X0, OPC_JUMP_X1), y0 + OPC_TITLE_TEXT_Y - OPC_TITLE_Y0, name,
+                  FONT_SMALL, OPC_D_WHITE, OPC_D_INK, OPC_NO_COLOUR);
+        OPc_CountPill(&cv, OPC_JUMP_X1 - (OPC_TITLE_X1 - OPC_PILL_RIGHT), y0 + OPC_PILL_Y - OPC_TITLE_Y0, CountMonsInBox(boxId),
+                      OPC_D_INK, OPC_D_NAVY_LIGHT, OPC_D_NAVY_DARK, OPC_D_WHITE);
+        break;
+    }
+    case OPC_DOCK_COLOUR:
+        pal = OPC_PAL_DOCK_COLOUR;
+        for (i = 0; i < OPC_BOX_COLOURS; i++)
+        {
+            u32 x, y;
+            for (y = 0; y < OPC_SPOT; y++)
+            {
+                for (x = 0; x < OPC_SPOT; x++)
+                {
+                    u32 px = OPc_DockPiece(x, OPC_DP_SPOT_Y + y);
+                    if (px == OPC_D_RECESS_KEY)
+                        px = OPC_D_SWATCH + i;
+                    if (px != 0)
+                        OPc_Plot(&cv, OPc_SwatchX(i) + x, OPc_SwatchY(i) + y, px);
+                }
+            }
+        }
+        break;
+    }
+    LoadPalette(&gOrchidPcBw2_Pal[pal * 16], BG_PLTT_ID(OPC_BG_DOCK), PLTT_SIZE_4BPP);
+    CopyWindowToVram(WIN_MESSAGE, COPYWIN_GFX);
+}
+
+static void OrchidPC_FlushDock(void)
+{
+    // the dock's tiles are the multi-move layer's while BG0 is 8bpp: wait for MultiMove_ResetBg
+    if (sStorage == NULL || !sStorage->opcDockDirty || GetBgAttribute(0, BG_ATTR_PALETTEMODE) == 1)
+        return;
+    sStorage->opcDockDirty = FALSE;
+    if (sStorage->opcDockMode != OPC_DOCK_OFF)
+        OrchidPC_DrawDockNow();
+}
+
+// Shows the dock in a mode with the last message (PrintMessage), wrapped to its box.
+static void OrchidPC_ShowDock(u8 mode, u8 sel)
+{
+    u32 width;
+    const u8 *s;
+
+    sStorage->opcDockMode = mode;
+    sStorage->opcDockSel = sel;
+    if (mode != OPC_DOCK_OFF)
+    {
+        width = ((mode == OPC_DOCK_MESSAGE) ? OPC_MSG_X1_FULL : (mode == OPC_DOCK_YESNO) ? OPC_MSG_X1_YESNO : OPC_MSG_X1_MENU)
+              - OPC_MSG_X0 - 16;
+        StringCopy(sStorage->opcDockText, sStorage->opcDockSource);
+        for (s = sStorage->opcDockText; *s != EOS && *s != CHAR_NEWLINE; s++)
+            ;
+        if (*s == EOS)
+            BreakStringAutomatic(sStorage->opcDockText, width, 3, FONT_NORMAL, HIDE_SCROLL_PROMPT);
+        OrchidPC_DrawDock();
+    }
+    OrchidPC_RedrawBg0();
+}
+
+static void OrchidPC_SetDockText(const u8 *text)
+{
+    StringCopyN(sStorage->opcDockSource, text, sizeof(sStorage->opcDockSource) - 1);
+    sStorage->opcDockSource[sizeof(sStorage->opcDockSource) - 1] = EOS;
+}
+
+// The cursor in the dock's buttons: the menu is 2 columns (up / down a row, left / right a column), YES / NO
+// one. Returns TRUE if it moved.
+static bool32 OrchidPC_DockMoveCursor(void)
+{
+    s32 sel = sStorage->opcDockSel, n, cols;
+
+    if (sStorage->opcDockMode == OPC_DOCK_MENU)
+        n = sStorage->menuItemsCount, cols = 2;
+    else if (sStorage->opcDockMode == OPC_DOCK_YESNO)
+        n = 2, cols = 1;
+    else
+        return FALSE;
+
+    if (JOY_NEW(DPAD_UP) && sel - cols >= 0)
+        sel -= cols;
+    else if (JOY_NEW(DPAD_DOWN) && sel + cols < n)
+        sel += cols;
+    else if (JOY_NEW(DPAD_LEFT) && cols == 2 && (sel % 2) == 1)
+        sel -= 1;
+    else if (JOY_NEW(DPAD_RIGHT) && cols == 2 && (sel % 2) == 0 && sel + 1 < n)
+        sel += 1;
+    if (sel == sStorage->opcDockSel)
+        return FALSE;
+    PlaySE(SE_SELECT);
+    sStorage->opcDockSel = sel;
+    OrchidPC_DrawDock();
+    return TRUE;
+}
+
+// YES / NO in the dock, like Menu_ProcessInputNoWrapClearOnChoose: 0 YES, 1 NO, MENU_B_PRESSED, else
+// MENU_NOTHING_CHOSEN; choosing leaves the message.
+static s8 OrchidPC_DockYesNoInput(void)
+{
+    s8 input = MENU_NOTHING_CHOSEN;
+
+    if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        input = sStorage->opcDockSel;
+    }
+    else if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        input = MENU_B_PRESSED;
+    }
+    else
+    {
+        OrchidPC_DockMoveCursor();
+    }
+    if (input != MENU_NOTHING_CHOSEN)
+        OrchidPC_ShowDock(OPC_DOCK_MESSAGE, 0);
+    return input;
+}
+
+// ---- the box colour picker in the dock: the ring sits on the picked spot, the box previews it
+static void OrchidPC_ColourPickerRing(void)
+{
+    // the ring's centre is a spot's top-left + (11, 11), as on a box spot
+    sStorage->cursorSprite->x = OPc_SwatchX(sStorage->opcColourSel) + (OPC_SLOT_X0 - OPC_GRID_X);
+    sStorage->cursorSprite->y = OPc_SwatchY(sStorage->opcColourSel) + (OPC_SLOT_Y0 - OPC_GRID_Y);
+    sStorage->cursorSprite->oam.priority = 0;
+    sStorage->cursorSprite->subpriority = 0;
+    sStorage->cursorSprite->invisible = FALSE;
+}
+
+static void OrchidPC_ColourPickerOpen(void)
+{
+    sStorage->opcColourSel = OrchidPC_GetBoxColour(StorageGetCurrentBox());
+    OrchidPC_ShowDock(OPC_DOCK_COLOUR, 0);
+    OrchidPC_ColourPickerRing();
+}
+
+static void OrchidPC_ColourPickerMove(s8 delta)
+{
+    sStorage->opcColourSel = (sStorage->opcColourSel + OPC_BOX_COLOURS + delta) % OPC_BOX_COLOURS;
+    OrchidPC_ColourPickerRing();
+    OrchidPC_LoadBoxColour(sStorage->opcColourSel, OPC_BG_BOX + sStorage->wallpaperOffset); // live preview
+}
+
+static void OrchidPC_ColourPickerClose(void)
+{
+    u16 x, y;
+
+    OrchidPC_ShowDock(OPC_DOCK_OFF, 0);
+    OrchidPC_LoadBoxColour(OrchidPC_GetBoxColour(StorageGetCurrentBox()), OPC_BG_BOX + sStorage->wallpaperOffset);
+    GetCursorCoordsByPos(sCursorArea, sCursorPosition, &x, &y);
+    sStorage->cursorSprite->x = x;
+    sStorage->cursorSprite->y = y;
+    OrchidPC_UpdateRing();
+}
+
+// ---- the picture on the dais: its pixels' box centred like the mock's place_pic
+static void OrchidPC_PlacePic(struct Sprite *sprite, const u8 *pic)
+{
+    s32 x, y, bx0 = 64, bx1 = -1, by0 = 64, by1 = -1;
+
+    for (y = 0; y < 64; y++)
+    {
+        for (x = 0; x < 64; x++)
+        {
+            u8 b = pic[((y / 8) * 8 + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2];
+            if (((x & 1) ? (b >> 4) : (b & 0xF)) != 0)
+            {
+                if (x < bx0) bx0 = x;
+                if (x > bx1) bx1 = x;
+                if (y < by0) by0 = y;
+                if (y > by1) by1 = y;
+            }
+        }
+    }
+    if (bx1 < 0)
+        bx0 = by0 = 0, bx1 = by1 = 63;
+    // px = (x0 + x1 + 1) / 2 - (bx1 - bx0 + 1) / 2 - bx0; py = centre_y(y0 + 1, y1 - 1, by0, by1)
+    sprite->x = (OPC_DAIS_X0 + OPC_DAIS_X1 + 1) / 2 - (bx1 - bx0 + 1) / 2 - bx0 + 32;
+    sprite->y = OPC_DAIS_Y0 + 1 + ((OPC_DAIS_Y1 - 1) - (OPC_DAIS_Y0 + 1) + 1 - (by1 - by0 + 1)) / 2 - by0 + 32;
 }
 
 
@@ -4493,33 +4602,21 @@ static void OrchidPC_PartyIconPos(u8 partyId, s16 *x, s16 *y)
 //  SECTION: Misc
 //------------------------------------------------------------------------------
 
+// Orchid: no scrolling background (BG3 is off)
 static void SetScrollingBackground(void)
 {
-    u16 *map = (u16 *)BG_SCREEN_ADDR(31);
-    u32 x, y;
-
-    // BW grid, 2x2 tiles repeated (backdrop.grid_tile_image)
-    SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(3) | BGCNT_16COLOR | BGCNT_SCREENBASE(31));
-    for (y = 0; y < 32; y++)
-        for (x = 0; x < 32; x++)
-            map[y * 32 + x] = (OPC_GRID_TILE_BASE + (y & 1) * 2 + (x & 1)) | (OPC_BG_GRID << 12);
+    HideBg(3);
 }
 
-// The grid scrolls diagonally down-right, 1 px every 4 frames.
 static void ScrollBackground(void)
 {
-    if (sStorage != NULL && (++sStorage->opcFrame % OPC_GRID_SCROLL_FRAMES) == 0)
-    {
-        ChangeBgX(3, 256, BG_COORD_SUB);
-        ChangeBgY(3, 256, BG_COORD_SUB);
-    }
 }
 
 static void LoadPokeStorageMenuGfx(void)
 {
     InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
-    LoadBgTiles(1, gOrchidPcBg1_Gfx, OPC_BG1_ART_TILES * TILE_SIZE_4BPP, 0);
-    LoadBgTiles(2, gOrchidPcBox_Gfx, OPC_BOX_TILES * TILE_SIZE_4BPP, 0); // BG2 + BG3 (charblock 3)
+    LoadBgTiles(1, gOrchidPcBw2Bg1_Gfx, OPC_BG1_ART_TILES * TILE_SIZE_4BPP, 0);
+    LoadBgTiles(2, gOrchidPcBw2Box_Gfx, OPC_BOX_TILES * TILE_SIZE_4BPP, OPC_BOX_TILE_BASE); // after BG1's
     sStorage->opcGoldOwner = OPC_OWN_NONE;
     sStorage->opcPartySel = 0xFF;
     sStorage->opcPartySlide = OPC_PANEL_SLIDE;
@@ -4527,8 +4624,10 @@ static void LoadPokeStorageMenuGfx(void)
     sStorage->opcRingHidden = FALSE;
     sStorage->opcTitleDirty = FALSE;
     sStorage->opcTagsDirty = FALSE;
-    sStorage->opcItemSprite = SPRITE_NONE;
-    sStorage->opcItemShown = ITEM_NONE;
+    sStorage->opcDockMode = OPC_DOCK_OFF;
+    sStorage->opcDockSource[0] = EOS;
+    sStorage->opcDockText[0] = EOS;
+    sStorage->opcHoldSprite = SPRITE_NONE;
     sStorage->opcTypeSprites[0] = sStorage->opcTypeSprites[1] = SPRITE_NONE;
     sStorage->opcLift = OPC_LIFT;
     sStorage->opcTypeSheet = NULL;
@@ -4551,9 +4650,9 @@ static bool8 InitPokeStorageWindows(void)
     }
 }
 
-static void LoadWaveformSpritePalette(void)
+static void LoadUiObjPalette(void)
 {
-    LoadSpritePalette(&sWaveformSpritePalette);
+    LoadSpritePalette(&sUiObjSpritePalette);
 }
 
 static const struct OamData sOamData_OrchidTypeIcon =
@@ -4567,15 +4666,11 @@ static void InitPalettesAndSprites(void)
 {
     u32 i;
 
-    LoadPalette(&gOrchidPc_Pal[OPC_PAL_UI * 16], BG_PLTT_ID(OPC_BG_UI), 2 * PLTT_SIZE_4BPP);
-    OrchidPC_LoadSlotPalettes();
-    LoadPalette(&gOrchidPc_Pal[OPC_PAL_TITLE * 16], BG_PLTT_ID(OPC_BG_TITLE), 2 * PLTT_SIZE_4BPP);
-    LoadPalette(GetFrameTintedWindowPalette(gOrchidYesNoFrame_Pal), BG_PLTT_ID(OPC_BG_WINDOW), PLTT_SIZE_4BPP);
-    LoadPalette(sTextWindows_Pal, BG_PLTT_ID(OPC_BG_TEXTWIN), sizeof(sTextWindows_Pal));
-    if (sStorage->boxOption != OPTION_MOVE_ITEMS)
-        LoadPalette(&gOrchidPc_Pal[OPC_PAL_GRID * 16], BG_PLTT_ID(OPC_BG_GRID), PLTT_SIZE_4BPP);
-    else
-        LoadPalette(&gOrchidPc_Pal[OPC_PAL_GRID_ITEMS * 16], BG_PLTT_ID(OPC_BG_GRID), PLTT_SIZE_4BPP);
+    LoadPalette(&gOrchidPcBw2_Pal[OPC_PAL_UI * 16], BG_PLTT_ID(OPC_BG_UI), PLTT_SIZE_4BPP);
+    LoadPalette(&gOrchidPcBw2_Pal[OPC_PAL_BTN * 16], BG_PLTT_ID(OPC_BG_BTN), PLTT_SIZE_4BPP);
+    LoadPalette(&gOrchidPcBw2_Pal[OPC_PAL_LEFT * 16], BG_PLTT_ID(OPC_BG_LEFT), PLTT_SIZE_4BPP);
+    LoadPalette(&gOrchidPcBw2_Pal[OPC_PAL_TEXT * 16], BG_PLTT_ID(OPC_BG_TEXT), PLTT_SIZE_4BPP);
+    LoadPalette(&gOrchidPcBw2_Pal[OPC_PAL_DOCK * 16], BG_PLTT_ID(OPC_BG_DOCK), PLTT_SIZE_4BPP);
 
     SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_16COLOR | BGCNT_SCREENBASE(30));
 
@@ -4597,7 +4692,7 @@ static void InitPalettesAndSprites(void)
         {
             for (i = 0; i < 2; i++)
             {
-                u8 spriteId = CreateSprite(&template, OPC_TYPES_X + OPC_TYPES_PITCH * i + 16, OPC_TYPES_Y + 8, 1);
+                u8 spriteId = CreateSprite(&template, OPC_TYPE_X + OPC_TYPE_PITCH * i + 16, OPC_TYPE_Y + 8, 1);
                 if (spriteId != MAX_SPRITES)
                 {
                     gSprites[spriteId].oam.tileNum += i * 8;
@@ -4608,9 +4703,19 @@ static void InitPalettesAndSprites(void)
         }
     }
 
+    // the held-item marker in the info column's item strip
+    {
+        u8 spriteId = CreateSprite(&sSpriteTemplate_OrchidHoldTag, OPC_HOLD_X + 4, OPC_HOLD_Y + 4, 1);
+        if (spriteId != MAX_SPRITES)
+        {
+            gSprites[spriteId].oam.priority = 1;
+            gSprites[spriteId].invisible = TRUE;
+            sStorage->opcHoldSprite = spriteId;
+        }
+    }
+
     CreateDisplayMonSprite();
     CreateMarkingComboSprite();
-    CreateWaveformSprites();
     RefreshDisplayMonData();
 }
 
@@ -4619,16 +4724,10 @@ static void CreateMarkingComboSprite(void)
 {
 }
 
-// Orchid: no "Pkmn Data" waveform
-static void CreateWaveformSprites(void)
-{
-}
-
 static void RefreshDisplayMonData(void)
 {
     LoadDisplayMonGfx(sStorage->displayMonSpecies, sStorage->displayMonPersonality, sStorage->displayMonIsEgg);
     PrintDisplayMonInfo();
-    UpdateWaveformAnimation();
     ScheduleBgCopyTilemapToVram(0);
 }
 
@@ -4688,7 +4787,7 @@ static void CreateDisplayMonSprite(void)
         if (palSlot == 0xFF)
             break;
 
-        spriteId = CreateSpriteUnchecked(&template, OPC_DAIS_X, OPC_STAGE_Y - 32, 0);
+        spriteId = CreateSpriteUnchecked(&template, (OPC_DAIS_X0 + OPC_DAIS_X1 + 1) / 2, (OPC_DAIS_Y0 + OPC_DAIS_Y1 + 1) / 2, 0);
         if (spriteId == MAX_SPRITES)
             break;
 
@@ -4711,12 +4810,11 @@ static void LoadDisplayMonGfx(enum Species species, u32 pid, bool32 isEgg)
 
     if (species != SPECIES_NONE)
     {
-        // Orchid: the front pic stands on the dais stage (mock_pc: bottom row on OPC_STAGE_Y)
-        enum Species picSpecies = isEgg ? SPECIES_EGG : SanitizeSpeciesId(species);
+        // Orchid: the front pic's pixels centred on the dais (mock place_pic)
         LoadSpecialPokePicIsEgg(sStorage->tileBuffer, species, pid, TRUE, isEgg);
         CpuCopy32(sStorage->tileBuffer, sStorage->displayMonTilePtr, MON_PIC_SIZE);
         LoadPalette(sStorage->displayMonPalette, sStorage->displayMonPalOffset, PLTT_SIZE_4BPP);
-        sStorage->displayMonSprite->y = OPC_STAGE_Y - 32 + gSpeciesInfo[picSpecies].frontPicYOffset;
+        OrchidPC_PlacePic(sStorage->displayMonSprite, sStorage->tileBuffer);
         sStorage->displayMonSprite->invisible = FALSE;
     }
     else
@@ -4728,11 +4826,6 @@ static void LoadDisplayMonGfx(enum Species species, u32 pid, bool32 isEgg)
 static void PrintDisplayMonInfo(void)
 {
     OrchidPC_PrintInfo();
-}
-
-// Orchid: no waveform / "Pkmn Data" header
-static void UpdateWaveformAnimation(void)
-{
 }
 
 static void InitSupplementalTilemaps(void)
@@ -4750,6 +4843,7 @@ static void InitSupplementalTilemaps(void)
     OrchidPC_PrintTitle(StorageGetCurrentBox());
     OrchidPC_SetSelection(sCursorArea, sCursorPosition);
     OrchidPC_RedrawBg1();
+    OrchidPC_RedrawBg0();
     sStorage->opcTagsDirty = TRUE;
 }
 
@@ -4758,7 +4852,6 @@ static void SetUpShowPartyMenu(void)
     sStorage->partyMenuY = 2;
     sStorage->partyMenuMoveTimer = 0;
     sStorage->opcPartySlide = OPC_PANEL_SLIDE;
-    OrchidPC_LoadSlotPalettes();
     OrchidPC_RefreshPartySlots();
     CreatePartyMonsSprites(FALSE);
 }
@@ -4771,6 +4864,7 @@ static bool8 ShowPartyMenu(void)
 
     sStorage->opcPartySlide--;
     OrchidPC_RedrawBg1();
+    OrchidPC_RedrawBg0();
     MovePartySprites(-8);
     if (++sStorage->partyMenuMoveTimer == OPC_PANEL_SLIDE)
     {
@@ -4801,6 +4895,7 @@ static bool8 HidePartyMenu(void)
     {
         sStorage->opcPartySlide++;
         OrchidPC_RedrawBg1();
+        OrchidPC_RedrawBg0();
         MovePartySprites(8);
         if (++sStorage->partyMenuMoveTimer != OPC_PANEL_SLIDE)
             return TRUE;
@@ -4884,9 +4979,7 @@ static void UpdateBoxToSendMons(void)
 static void InitPokeStorageBg0(void)
 {
     SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(29));
-    LoadOrchidYesNoFrame(0, OPC_FRAME_TILE);
-    LoadBgTiles(0, gOrchidPcSwatch_Gfx, OPC_SWATCH_TILES * TILE_SIZE_4BPP, OPC_SWATCH_TILE);
-    FillBgTilemapBufferRect(0, 0, 0, 0, 32, 20, 17);
+    FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 32, 20);
     CopyBgTilemapBufferToVram(0);
 }
 
@@ -4924,78 +5017,19 @@ static void PrintMessage(u8 id)
     }
 
     DynamicPlaceholderTextUtil_ExpandPlaceholders(sStorage->messageText, sMessages[id].text);
-    FillWindowPixelBuffer(WIN_MESSAGE, PIXEL_FILL(1));
-    AddTextPrinterParameterized(WIN_MESSAGE, FONT_NORMAL, sStorage->messageText, 0, 1, TEXT_SKIP_DRAW, NULL);
-    DrawTextBorderOuter(WIN_MESSAGE, OPC_FRAME_TILE, OPC_BG_WINDOW);
-    PutWindowTilemap(WIN_MESSAGE);
-    CopyWindowToVram(WIN_MESSAGE, COPYWIN_GFX);
-    ScheduleBgCopyTilemapToVram(0);
+    OrchidPC_SetDockText(sStorage->messageText);
+    OrchidPC_ShowDock(OPC_DOCK_MESSAGE, 0);
 }
 
+// Orchid: YES over NO beside the message (read with OrchidPC_DockYesNoInput)
 static void ShowYesNoWindow(s8 cursorPos)
 {
-    CreateOrchidYesNoMenu(&sYesNoWindowTemplate, OPC_FRAME_TILE, OPC_BG_WINDOW, 0);
-    Menu_MoveCursorNoWrapAround(cursorPos);
+    OrchidPC_ShowDock(OPC_DOCK_YESNO, cursorPos);
 }
 
 static void ClearBottomWindow(void)
 {
-    ClearStdWindowAndFrameToTransparent(WIN_MESSAGE, FALSE);
-    ScheduleBgCopyTilemapToVram(0);
-}
-
-// ---- Orchid box colour picker (replaces the wallpaper menus): six swatches over the box, gold ring
-static void OrchidPC_ColourPickerOpen(void)
-{
-    static const struct WindowTemplate sTemplate = {
-        .bg = 0,
-        .tilemapLeft = OPC_SWATCH_WIN_LEFT,
-        .tilemapTop = OPC_SWATCH_WIN_TOP,
-        .width = OPC_BOX_COLOURS * 3,
-        .height = 3,
-        .paletteNum = OPC_BG_WINDOW,
-        .baseBlock = 0xD0,
-    };
-    u32 k, x, y;
-
-    sStorage->opcColourSel = OrchidPC_GetBoxColour(StorageGetCurrentBox());
-    sStorage->opcColourWindow = AddWindow(&sTemplate);
-    DrawStdFrameWithCustomTileAndPalette(sStorage->opcColourWindow, FALSE, OPC_FRAME_TILE, OPC_BG_WINDOW);
-    for (k = 0; k < OPC_BOX_COLOURS; k++)
-    {
-        OrchidPC_LoadBoxColour(k, OPC_BG_SLOT + k);
-        for (y = 0; y < 3; y++)
-            for (x = 0; x < 3; x++)
-                FillBgTilemapBufferRect(0, OPC_SWATCH_TILE + sOPcSwatchCell[y][x], OPC_SWATCH_WIN_LEFT + 3 * k + x, OPC_SWATCH_WIN_TOP + y, 1, 1, OPC_BG_SLOT + k);
-    }
-    ScheduleBgCopyTilemapToVram(0);
-    sStorage->cursorSprite->x = OPC_SWATCH_X0 + OPC_SLOT_PITCH * sStorage->opcColourSel;
-    sStorage->cursorSprite->y = OPC_SWATCH_Y;
-    sStorage->cursorSprite->oam.priority = 0;
-    sStorage->cursorSprite->subpriority = 0;
-    sStorage->cursorSprite->invisible = FALSE;
-}
-
-static void OrchidPC_ColourPickerMove(s8 delta)
-{
-    sStorage->opcColourSel = (sStorage->opcColourSel + OPC_BOX_COLOURS + delta) % OPC_BOX_COLOURS;
-    sStorage->cursorSprite->x = OPC_SWATCH_X0 + OPC_SLOT_PITCH * sStorage->opcColourSel;
-    OrchidPC_LoadBoxColour(sStorage->opcColourSel, OPC_BG_BOX + sStorage->wallpaperOffset); // live preview
-}
-
-static void OrchidPC_ColourPickerClose(void)
-{
-    u16 x, y;
-
-    ClearStdWindowAndFrameToTransparent(sStorage->opcColourWindow, FALSE);
-    RemoveWindow(sStorage->opcColourWindow);
-    OrchidPC_LoadSlotPalettes();
-    OrchidPC_LoadBoxColour(OrchidPC_GetBoxColour(StorageGetCurrentBox()), OPC_BG_BOX + sStorage->wallpaperOffset);
-    GetCursorCoordsByPos(sCursorArea, sCursorPosition, &x, &y);
-    sStorage->cursorSprite->x = x;
-    sStorage->cursorSprite->y = y;
-    OrchidPC_UpdateRing();
-    ScheduleBgCopyTilemapToVram(0);
+    OrchidPC_ShowDock(OPC_DOCK_OFF, 0);
 }
 
 static u8 GetCurrentBoxOption(void)
@@ -5096,7 +5130,7 @@ static void InitBoxMonSprites(u8 boxId)
             if (species != SPECIES_NONE)
             {
                 personality = GetBoxMonDataAt(boxId, boxPosition, MON_DATA_PERSONALITY);
-                sStorage->boxMonsSprites[count] = CreateMonIconSprite(species, personality, 8 * (3 * j) + OPC_SLOT_X0, 8 * (3 * i) + OPC_SLOT_Y0 + OPC_ICON_DY, 2, 19 - j, isEgg);
+                sStorage->boxMonsSprites[count] = CreateMonIconSprite(species, personality, OPC_PITCH_X * j + OPC_SLOT_X0, OPC_PITCH_Y * i + OPC_SLOT_Y0 + OPC_ICON_DY, 2, 19 - j, isEgg);
 
                 if (ShouldBoxmonSpriteBeTransparent(boxId, boxPosition))
                     sStorage->boxMonsSprites[boxPosition]->oam.objMode = ST_OAM_OBJ_BLEND;
@@ -5118,8 +5152,8 @@ static void CreateBoxMonIconAtPos(u8 boxPosition)
 
     if (species != SPECIES_NONE)
     {
-        s16 x = 8 * (3 * (boxPosition % IN_BOX_COLUMNS)) + OPC_SLOT_X0;
-        s16 y = 8 * (3 * (boxPosition / IN_BOX_COLUMNS)) + OPC_SLOT_Y0 + OPC_ICON_DY;
+        s16 x = OPC_PITCH_X * (boxPosition % IN_BOX_COLUMNS) + OPC_SLOT_X0;
+        s16 y = OPC_PITCH_Y * (boxPosition / IN_BOX_COLUMNS) + OPC_SLOT_Y0 + OPC_ICON_DY;
         u32 personality = GetCurrentBoxMonData(boxPosition, MON_DATA_PERSONALITY);
 
         sStorage->boxMonsSprites[boxPosition] = CreateMonIconSprite(species, personality, x, y, 2, 19 - (boxPosition % IN_BOX_COLUMNS), isEgg);
@@ -5156,7 +5190,6 @@ static void SpriteCB_BoxMonIconScrollIn(struct Sprite *sprite)
         // Icon moving
         sprite->sDistance--;
         sprite->x += sprite->sSpeed;
-        sprite->invisible = (sprite->x < OPC_ICON_CLIP_X); // Orchid: not over the info panel
     }
     else
     {
@@ -5179,7 +5212,6 @@ static void SpriteCB_BoxMonIconScrollOut(struct Sprite *sprite)
         // Icon moving
         sprite->x += sprite->sSpeed;
         sprite->sScrollOutX = sprite->x + sprite->x2;
-        sprite->invisible = (sprite->sScrollOutX < OPC_ICON_CLIP_X); // Orchid: not over the info panel
 
         // Check if icon offscreen
         if (sprite->sScrollOutX <= 68 || sprite->sScrollOutX >= 252)
@@ -5210,7 +5242,7 @@ static u8 CreateBoxMonIconsInColumn(u8 column, u16 distance, s16 speed)
 {
     s32 i;
     u16 y = OPC_SLOT_Y0 + OPC_ICON_DY;
-    s16 xDest = 8 * (3 * column) + OPC_SLOT_X0;
+    s16 xDest = OPC_PITCH_X * column + OPC_SLOT_X0;
     u16 x = xDest - ((distance + 1) * speed);
     u8 subpriority = 19 - column;
     u8 iconsCreated = 0;
@@ -5236,7 +5268,7 @@ static u8 CreateBoxMonIconsInColumn(u8 column, u16 distance, s16 speed)
             }
         }
         boxPosition += IN_BOX_COLUMNS;
-        y += 24;
+        y += OPC_PITCH_Y;
     }
 
     return iconsCreated;
@@ -5911,7 +5943,7 @@ static void Task_InitBox(u8 taskId)
         InitBoxTitle(task->tBoxId);
         CreateBoxScrollArrows();
         InitBoxMonSprites(task->tBoxId);
-        SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(27) | BGCNT_TXT512x256);
+        SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(27) | BGCNT_TXT512x256);
         break;
     case 4:
         DestroyTask(taskId);
@@ -6002,11 +6034,12 @@ static s8 DetermineBoxScrollDirection(u8 boxId)
 //------------------------------------------------------------------------------
 
 
-// Orchid: a box is 30 slot recesses on BG2 in its box colour (BG palette 8 / 9, alternating per slide
-// like vanilla's wallpaperOffset). The incoming box is drawn 24 tiles along the 512 px map.
+// Orchid: a box is its floor and 30 spots on BG2 in its box colour (BG palette OPC_BG_BOX + 0 / 1,
+// alternating per slide like vanilla's wallpaperOffset). The incoming box is drawn 24 tiles along the
+// 512 px map, navy floor between.
 static void LoadWallpaperGfx(u8 boxId, s8 direction)
 {
-    s32 curCol0 = ((sStorage->bg2_X / 8) + OPC_SLOT_COL0) & 63;
+    s32 curCol0 = ((sStorage->bg2_X / 8) + OPC_BOX_COL0) & 63;
     s32 col0 = (curCol0 + direction * OPC_BOX_SLIDE_TILES) & 63;
     u8 bgPal;
 
@@ -6017,7 +6050,7 @@ static void LoadWallpaperGfx(u8 boxId, s8 direction)
     bgPal = OPC_BG_BOX + sStorage->wallpaperOffset;
 
     OrchidPC_LoadBoxColour(OrchidPC_GetBoxColour(boxId), bgPal);
-    OrchidPC_ClearBoxSlotsExcept(curCol0, direction != 0);
+    OrchidPC_ClearBoxSlotsExcept(curCol0, direction != 0, bgPal);
     OrchidPC_DrawBoxSlots(col0, bgPal);
     CopyBgTilemapBufferToVram(2);
 }
@@ -6036,7 +6069,7 @@ static bool32 WaitForWallpaperGfxLoad(void)
 //------------------------------------------------------------------------------
 
 
-// Orchid: the title is BG1 text on the title tab (OrchidPC_PrintTitle); during a box slide it switches to
+// Orchid: the title is BG1 text on the title strip (OrchidPC_PrintTitle); during a box slide it switches to
 // the incoming box at the halfway point (ScrollToBox) instead of sliding.
 static void InitBoxTitle(u8 boxId)
 {
@@ -6057,44 +6090,13 @@ static void CycleBoxTitleSprites(void)
 //------------------------------------------------------------------------------
 
 
-// Orchid: two small red chevrons either side of the title tab. A box switch lights the one in the
-// direction of travel for 8 frames, nudged 2 px outward (anim_pc.box_switch_gif).
-#define sLitTimer data[0]
-#define sSide     data[1]
-
+// Orchid: the chevrons are part of the title strip's art; nothing moves.
 static void CreateBoxScrollArrows(void)
 {
-    u16 i;
-
-    LoadSpriteSheet(&sSpriteSheet_Arrow);
-    for (i = 0; i < 2; i++)
-    {
-        u8 spriteId = CreateSpriteUnchecked(&sSpriteTemplate_Arrow, i == 0 ? OPC_CHEV_L_X : OPC_CHEV_R_X, OPC_CHEV_Y, 22);
-        sStorage->arrowSprites[i] = NULL;
-        if (spriteId != MAX_SPRITES)
-        {
-            struct Sprite *sprite = &gSprites[spriteId];
-            StartSpriteAnim(sprite, i);
-            sprite->oam.priority = 1;
-            sprite->sSide = i;
-            sprite->sLitTimer = 0;
-            sStorage->arrowSprites[i] = sprite;
-        }
-    }
-}
-
-static void LightChevron(struct Sprite *sprite)
-{
-    if (sprite == NULL)
-        return;
-    sprite->sLitTimer = OPC_CHEV_LIT_FRAMES;
-    StartSpriteAnim(sprite, 2 + sprite->sSide);
-    sprite->x2 = sprite->sSide == 0 ? -OPC_CHEV_LIT_DX : OPC_CHEV_LIT_DX;
 }
 
 static void StartBoxScrollArrowsSlide(s8 direction)
 {
-    LightChevron(sStorage->arrowSprites[direction > 0 ? 1 : 0]);
 }
 
 static void StopBoxScrollArrowsSlide(void)
@@ -6104,33 +6106,6 @@ static void StopBoxScrollArrowsSlide(void)
 static void AnimateBoxScrollArrows(bool8 animate)
 {
 }
-
-static void SpriteCB_Arrow(struct Sprite *sprite)
-{
-    if (sprite->sLitTimer != 0 && --sprite->sLitTimer == 0)
-    {
-        StartSpriteAnim(sprite, sprite->sSide);
-        sprite->x2 = 0;
-    }
-}
-
-// Chevrons either side of the jump / deposit popup's box name
-static struct Sprite *CreateChooseBoxArrows(u16 x, u16 y, u8 animId, u8 priority, u8 subpriority)
-{
-    u8 spriteId = CreateSpriteUnchecked(&sSpriteTemplate_Arrow, x, y, subpriority);
-    if (spriteId == MAX_SPRITES)
-        return NULL;
-
-    animId %= 2;
-    StartSpriteAnim(&gSprites[spriteId], animId);
-    gSprites[spriteId].oam.priority = priority;
-    gSprites[spriteId].sSide = animId;
-    gSprites[spriteId].sLitTimer = 0;
-    return &gSprites[spriteId];
-}
-
-#undef sLitTimer
-#undef sSide
 
 
 //------------------------------------------------------------------------------
@@ -6180,8 +6155,8 @@ static void GetCursorCoordsByPos(u8 cursorArea, u8 cursorPosition, u16 *x, u16 *
     switch (cursorArea)
     {
     case CURSOR_AREA_IN_BOX:
-        *x = (cursorPosition % IN_BOX_COLUMNS) * OPC_SLOT_PITCH + OPC_SLOT_X0;
-        *y = (cursorPosition / IN_BOX_COLUMNS) * OPC_SLOT_PITCH + OPC_SLOT_Y0;
+        *x = (cursorPosition % IN_BOX_COLUMNS) * OPC_PITCH_X + OPC_SLOT_X0;
+        *y = (cursorPosition / IN_BOX_COLUMNS) * OPC_PITCH_Y + OPC_SLOT_Y0;
         break;
     case CURSOR_AREA_IN_PARTY:
         if (cursorPosition >= PARTY_SIZE)
@@ -6196,12 +6171,12 @@ static void GetCursorCoordsByPos(u8 cursorArea, u8 cursorPosition, u16 *x, u16 *
         }
         break;
     case CURSOR_AREA_BOX_TITLE:
-        *x = OPC_TAB_X + OPC_TAB_W / 2;
-        *y = 16 - OPC_ICON_DY + OPC_LIFT;
+        *x = (OPC_TITLE_X0 + OPC_TITLE_X1 + 1) / 2;
+        *y = OPC_TITLE_Y0 + 7 - OPC_ICON_DY + OPC_LIFT;
         break;
     case CURSOR_AREA_BUTTONS:
-        *y = 12 - OPC_ICON_DY + OPC_LIFT;
-        *x = cursorPosition * 80 + 124;
+        *y = 10 - OPC_ICON_DY + OPC_LIFT;
+        *x = (cursorPosition == 0) ? (82 + 168 + 1) / 2 : (171 + 237 + 1) / 2;
         break;
     case 4:
         *x = 160;
@@ -8178,9 +8153,9 @@ static void CreateCursorSprites(void)
     u8 spriteId;
     struct SpriteSheet spriteSheets[] =
     {
-        {gOrchidPcObj_Gfx + OPC_OBJ_RING * TILE_SIZE_4BPP, 32 * TILE_SIZE_4BPP, GFXTAG_CURSOR},
-        {gOrchidPcObj_Gfx + OPC_OBJ_SHADOW * TILE_SIZE_4BPP, 2 * TILE_SIZE_4BPP, GFXTAG_CURSOR_SHADOW},
-        {gOrchidPcObj_Gfx + OPC_OBJ_HOLD_TAG * TILE_SIZE_4BPP, TILE_SIZE_4BPP, GFXTAG_HOLD_TAG},
+        {gOrchidPcBw2Obj_Gfx + OPC_OBJ_RING * TILE_SIZE_4BPP, 32 * TILE_SIZE_4BPP, GFXTAG_CURSOR},
+        {gOrchidPcBw2Obj_Gfx + OPC_OBJ_SHADOW * TILE_SIZE_4BPP, 2 * TILE_SIZE_4BPP, GFXTAG_CURSOR_SHADOW},
+        {gOrchidPcBw2Obj_Gfx + OPC_OBJ_HOLD_TAG * TILE_SIZE_4BPP, TILE_SIZE_4BPP, GFXTAG_HOLD_TAG},
         {}
     };
 
@@ -8328,9 +8303,6 @@ static void InitMenu(void)
 {
     sStorage->menuItemsCount = 0;
     sStorage->menuWidth = 0;
-    sStorage->menuWindow.bg = 0;
-    sStorage->menuWindow.paletteNum = OPC_BG_WINDOW;
-    sStorage->menuWindow.baseBlock = 92;
 }
 
 static const u8 gPCText_Give[] = _("GIVE");
@@ -8404,20 +8376,10 @@ static s8 GetMenuItemTextId(u8 menuIdx)
         return sStorage->menuItems[menuIdx].textId;
 }
 
-// Orchid (mock_pc.menu): std Orchid frame anchored like vanilla (right edge tile 29, bottom tile 15), sized
-// to the widest text in pixels; the gold pill marks the row, no ▶.
+// Orchid (mock context_menu): the menu is the dock's buttons, 2 columns beside the message; RELEASE is red.
 static void AddMenu(void)
 {
-    sStorage->menuWindow.width = GetOrchidPillMenuWidth((void *)sStorage->menuItems, sStorage->menuItemsCount);
-    sStorage->menuWindow.height = 2 * sStorage->menuItemsCount;
-    sStorage->menuWindow.tilemapLeft = 29 - sStorage->menuWindow.width;
-    sStorage->menuWindow.tilemapTop = 15 - sStorage->menuWindow.height;
-    sStorage->menuWindowId = AddWindow(&sStorage->menuWindow);
-    ClearWindowTilemap(sStorage->menuWindowId);
-    DrawStdFrameWithCustomTileAndPalette(sStorage->menuWindowId, FALSE, OPC_FRAME_TILE, OPC_BG_WINDOW);
-    InitOrchidPillMenu(sStorage->menuWindowId, sStorage->menuItemsCount, (void *)sStorage->menuItems, 0);
-    PutWindowTilemap(sStorage->menuWindowId);
-    ScheduleBgCopyTilemapToVram(0);
+    OrchidPC_ShowDock(OPC_DOCK_MENU, 0);
 }
 
 // Called after AddMenu to determine whether or not the handler callback should
@@ -8432,30 +8394,15 @@ static s16 HandleMenuInput(void)
 {
     s32 input = MENU_NOTHING_CHOSEN;
 
-    do
+    if (JOY_NEW(A_BUTTON))
+        input = sStorage->opcDockSel;
+    else if (JOY_NEW(B_BUTTON))
     {
-        if (JOY_NEW(A_BUTTON))
-        {
-            input = Menu_GetCursorPos();
-            break;
-        }
-        else if (JOY_NEW(B_BUTTON))
-        {
-            PlaySE(SE_SELECT);
-            input = MENU_B_PRESSED;
-        }
-
-        if (JOY_NEW(DPAD_UP))
-        {
-            PlaySE(SE_SELECT);
-            Menu_MoveCursor(-1);
-        }
-        else if (JOY_NEW(DPAD_DOWN))
-        {
-            PlaySE(SE_SELECT);
-            Menu_MoveCursor(1);
-        }
-    } while (0);
+        PlaySE(SE_SELECT);
+        input = MENU_B_PRESSED;
+    }
+    else
+        OrchidPC_DockMoveCursor();
 
     if (input != MENU_NOTHING_CHOSEN)
         RemoveMenu();
@@ -8466,10 +8413,10 @@ static s16 HandleMenuInput(void)
     return input;
 }
 
+// The buttons go; the message stays until the next message or ClearBottomWindow
 static void RemoveMenu(void)
 {
-    ClearStdWindowAndFrameToTransparent(sStorage->menuWindowId, TRUE);
-    RemoveWindow(sStorage->menuWindowId);
+    OrchidPC_ShowDock(OPC_DOCK_MESSAGE, 0);
 }
 
 
@@ -8568,8 +8515,8 @@ static bool8 MultiMove_Start(void)
     {
     case 0:
         HideBg(0);
-        // Orchid: the icon palettes borrow the party slot palettes (the panel is hidden in the box)
-        TryLoadAllMonIconPalettesAtOffset(BG_PLTT_ID(OPC_BG_SLOT));
+        // Orchid: the icon palettes in BG slots OPC_BG_ICONS..+5
+        TryLoadAllMonIconPalettesAtOffset(BG_PLTT_ID(OPC_BG_ICONS));
         sMultiMove->state++;
         break;
     case 1:
@@ -8577,14 +8524,14 @@ static bool8 MultiMove_Start(void)
         sMultiMove->toColumn = sMultiMove->fromColumn;
         sMultiMove->toRow = sMultiMove->fromRow;
         ChangeBgX(0, -1024, BG_COORD_SET);
-        ChangeBgY(0, -2048, BG_COORD_SET); // Orchid: box icons sit 4 px lower than vanilla (y 48)
+        ChangeBgY(0, Q_8_8(-10), BG_COORD_SET); // Orchid: the layer's top-left is box icon (0, 0)'s, y 34
         FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 0x20, 0x20);
         FillWindowPixelBuffer8Bit(sStorage->multiMoveWindowId, PIXEL_FILL(0));
         MultiMove_SetIconToBg(sMultiMove->fromColumn, sMultiMove->fromRow);
         SetBgAttribute(0, BG_ATTR_PALETTEMODE, 1);
         PutWindowTilemap(sStorage->multiMoveWindowId);
         CopyWindowToVram8Bit(sStorage->multiMoveWindowId, COPYWIN_FULL);
-        BlendPalettes(0x3F << OPC_BG_SLOT, 8, RGB_WHITE);
+        BlendPalettes(0x3F << OPC_BG_ICONS, 8, RGB_WHITE);
         StartCursorAnim(CURSOR_ANIM_OPEN);
         SetGpuRegBits(REG_OFFSET_BG0CNT, BGCNT_256COLOR);
         sMultiMove->state++;
@@ -8745,25 +8692,25 @@ static bool8 MultiMove_TryMoveGroup(u8 dir)
         if (sMultiMove->minRow == 0)
             return FALSE;
         sMultiMove->minRow--;
-        MultiMove_InitMove(0, Q_8_8(4), 6);
+        MultiMove_InitMove(0, Q_8_8(OPC_PITCH_Y) / 6, 6);
         break;
     case 1: // Down
         if (sMultiMove->minRow + sMultiMove->rowsTotal >= IN_BOX_ROWS)
             return FALSE;
         sMultiMove->minRow++;
-        MultiMove_InitMove(0, Q_8_8(-4), 6);
+        MultiMove_InitMove(0, -(Q_8_8(OPC_PITCH_Y) / 6), 6);
         break;
     case 2: // Left
         if (sMultiMove->minColumn == 0)
             return FALSE;
         sMultiMove->minColumn--;
-        MultiMove_InitMove(Q_8_8(4), 0, 6);
+        MultiMove_InitMove(Q_8_8(OPC_PITCH_X) / 6, 0, 6);
         break;
     case 3: // Right
         if (sMultiMove->minColumn + sMultiMove->columnsTotal >= IN_BOX_COLUMNS)
             return FALSE;
         sMultiMove->minColumn++;
-        MultiMove_InitMove(Q_8_8(-4), 0, 6);
+        MultiMove_InitMove(-(Q_8_8(OPC_PITCH_X) / 6), 0, 6);
         break;
     }
     return TRUE;
@@ -8851,7 +8798,7 @@ static void MultiMove_SetIconToBg(u8 x, u8 y)
     if (species != SPECIES_NONE)
     {
         const u8 *iconGfx = GetMonIconPtrIsEgg(species, personality, isEgg);
-        u8 index = GetValidMonIconPalIndex(species) + OPC_BG_SLOT;
+        u8 index = GetValidMonIconPalIndex(species) + OPC_BG_ICONS;
 
         BlitBitmapRectToWindow4BitTo8Bit(sStorage->multiMoveWindowId,
                                          iconGfx,
@@ -8859,8 +8806,8 @@ static void MultiMove_SetIconToBg(u8 x, u8 y)
                                          0,
                                          32,
                                          32,
-                                         24 * x,
-                                         24 * y,
+                                         OPC_PITCH_X * x,
+                                         OPC_PITCH_Y * y,
                                          32,
                                          32,
                                          index);
@@ -8876,8 +8823,8 @@ static void MultiMove_ClearIconFromBg(u8 x, u8 y)
     {
         FillWindowPixelRect8Bit(sStorage->multiMoveWindowId,
                                 PIXEL_FILL(0),
-                                24 * x,
-                                24 * y,
+                                OPC_PITCH_X * x,
+                                OPC_PITCH_Y * y,
                                 32,
                                 32);
     }
@@ -8896,7 +8843,12 @@ static u8 MultiMove_UpdateMove(void)
     {
         ChangeBgX(0, sMultiMove->bgX, BG_COORD_ADD);
         ChangeBgY(0, sMultiMove->bgY, BG_COORD_ADD);
-        sMultiMove->bgMoveSteps--;
+        // Orchid: a 23 px row is not a whole number of 1/256 steps: land on the pixel
+        if (--sMultiMove->bgMoveSteps == 0)
+        {
+            ChangeBgX(0, ((s32)GetBgX(0) + 0x80) & ~0xFF, BG_COORD_SET);
+            ChangeBgY(0, ((s32)GetBgY(0) + 0x80) & ~0xFF, BG_COORD_SET);
+        }
     }
 
     return sMultiMove->bgMoveSteps;
@@ -9008,7 +8960,10 @@ static void MultiMove_ResetBg(void)
     ClearGpuRegBits(REG_OFFSET_BG0CNT, BGCNT_256COLOR);
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 32, 32);
     CopyBgTilemapBufferToVram(0);
-    OrchidPC_LoadSlotPalettes();
+    // the multi-move layer drew over the dock's and the slots' tiles
+    OrchidPC_RefreshPartySlots();
+    OrchidPC_DrawDock();
+    OrchidPC_RedrawBg0();
     OrchidPC_ContentsChanged();
 }
 
@@ -9048,7 +9003,6 @@ static bool8 MultiMove_CanPlaceSelection(void)
 //------------------------------------------------------------------------------
 
 
-static const u32 sItemInfoFrame_Gfx[] = INCGFX_U32("graphics/pokemon_storage/item_info_frame.png", ".4bpp");
 
 static const struct OamData sOamData_ItemIcon =
 {
@@ -9495,8 +9449,8 @@ static void SetItemIconPosition(u8 id, u8 cursorArea, u8 cursorPos)
     case CURSOR_AREA_IN_BOX:
         x = cursorPos % IN_BOX_COLUMNS;
         y = cursorPos / IN_BOX_COLUMNS;
-        sStorage->itemIcons[id].sprite->x = (OPC_SLOT_PITCH * x) + OPC_SLOT_X0 + 12;
-        sStorage->itemIcons[id].sprite->y = (OPC_SLOT_PITCH * y) + OPC_SLOT_Y0 + 6;
+        sStorage->itemIcons[id].sprite->x = (OPC_PITCH_X * x) + OPC_SLOT_X0 + 12;
+        sStorage->itemIcons[id].sprite->y = (OPC_PITCH_Y * y) + OPC_SLOT_Y0 + 6;
         sStorage->itemIcons[id].sprite->oam.priority = 2;
         sStorage->itemIcons[id].sprite->invisible = TRUE;
         break;
@@ -9592,78 +9546,14 @@ static void SetItemIconActive(u8 id, bool8 active)
     sStorage->itemIcons[id].sprite->invisible = (active == FALSE);
 }
 
+// Orchid: the item's description across the dock
 static void PrintItemDescription(void)
 {
-    const u8 *description;
-
     if (IsMovingItem())
-        description = GetItemDescription(sStorage->movingItemId);
+        OrchidPC_SetDockText(GetItemDescription(sStorage->movingItemId));
     else
-        description = GetItemDescription(sStorage->displayMonItemId);
-
-    FillWindowPixelBuffer(WIN_ITEM_DESC, PIXEL_FILL(1));
-    AddTextPrinterParameterized5(WIN_ITEM_DESC, FONT_NORMAL, description, 4, 0, 0, NULL, 0, 1);
-}
-
-static void InitItemInfoWindow(void)
-{
-    sStorage->itemInfoWindowOffset = 21;
-    LoadBgTiles(0, sItemInfoFrame_Gfx, 0x80, 0x13A);
-    DrawItemInfoWindow(0);
-}
-
-static bool8 UpdateItemInfoWindowSlideIn(void)
-{
-    s32 i, pos;
-
-    if (sStorage->itemInfoWindowOffset == 0)
-        return FALSE;
-
-    sStorage->itemInfoWindowOffset--;
-    pos = 21 - sStorage->itemInfoWindowOffset;
-    for (i = 0; i < pos; i++)
-        WriteSequenceToBgTilemapBuffer(0, GetBgAttribute(0, BG_ATTR_BASETILE) + 0x14 + sStorage->itemInfoWindowOffset + i, i, 13, 1, 7, 15, 21);
-
-    DrawItemInfoWindow(pos);
-    return (sStorage->itemInfoWindowOffset != 0);
-}
-
-static bool8 UpdateItemInfoWindowSlideOut(void)
-{
-    s32 i, pos;
-
-    if (sStorage->itemInfoWindowOffset == 22)
-        return FALSE;
-
-    if (sStorage->itemInfoWindowOffset == 0)
-        FillBgTilemapBufferRect(0, 0, 21, 12, 1, 9, 17);
-
-    sStorage->itemInfoWindowOffset++;
-    pos = 21 - sStorage->itemInfoWindowOffset;
-    for (i = 0; i < pos; i++)
-    {
-        WriteSequenceToBgTilemapBuffer(0, GetBgAttribute(0, BG_ATTR_BASETILE) + 0x14 + sStorage->itemInfoWindowOffset + i, i, 13, 1, 7, 15, 21);
-    }
-
-    if (pos >= 0)
-        DrawItemInfoWindow(pos);
-
-    FillBgTilemapBufferRect(0, 0, pos + 1, 12, 1, 9, 17);
-    ScheduleBgCopyTilemapToVram(0);
-    return TRUE;
-}
-
-static void DrawItemInfoWindow(u32 x)
-{
-    if (x != 0)
-    {
-        FillBgTilemapBufferRect(0, 0x13A, 0, 0xC, x, 1, 15);
-        FillBgTilemapBufferRect(0, 0x93A, 0, 0x14, x, 1, 15);
-    }
-    FillBgTilemapBufferRect(0, 0x13B, x, 0xD, 1, 7, 15);
-    FillBgTilemapBufferRect(0, 0x13C, x, 0xC, 1, 1, 15);
-    FillBgTilemapBufferRect(0, 0x13D, x, 0x14, 1, 1, 15);
-    ScheduleBgCopyTilemapToVram(0);
+        OrchidPC_SetDockText(GetItemDescription(sStorage->displayMonItemId));
+    OrchidPC_ShowDock(OPC_DOCK_MESSAGE, 0);
 }
 
 static void SpriteCB_ItemIcon_WaitAnim(struct Sprite *sprite)
@@ -10040,7 +9930,7 @@ u32 GetWaldaWallpaperPatternId(void)
 
 void SetWaldaWallpaperPatternId(u8 id)
 {
-    if (id < ARRAY_COUNT(sWaldaWallpapers))
+    if (id < WALDA_WALLPAPER_COUNT)
         gSaveBlock1Ptr->waldaPhrase.patternId = id;
 }
 
@@ -10051,7 +9941,7 @@ u32 GetWaldaWallpaperIconId(void)
 
 void SetWaldaWallpaperIconId(u8 id)
 {
-    if (id < ARRAY_COUNT(sWaldaWallpaperIcons))
+    if (id < WALDA_ICON_COUNT)
         gSaveBlock1Ptr->waldaPhrase.iconId = id;
 }
 
