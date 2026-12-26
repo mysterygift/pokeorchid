@@ -385,7 +385,7 @@ def casino():
            ("g1" if min(s_, sx1 - sx0 - s_, t, sy1 - sy0 - t) < .16 else "pu0"))
     X0, Y0, _ = c.to((sx0, sy1, WZ))
     X1, Y1, _ = c.to((sx1, sy0, WZ))
-    txt = "aoia ie"
+    txt = "kRsn dL"
     write(a, int((X0 + X1) / 2 - text_w(txt) / 2), int((Y0 + Y1) / 2 - 3), txt, "g3")
 
     def plaque(x, sym):
@@ -734,7 +734,7 @@ SAT = dict(in_ship_deck=.26, in_ship=.18, in_casino=.52, in_units=.20, in_punk_d
 # in Route 312's area, but its map entry is checked first, and its planks are MB_NORMAL (PLAIN), so the water early
 # return doesn't take it.
 WHERE = dict(
-    in_ship_deck=["MAP_MATT_SHIP_DECK"],
+    # in_ship_deck: not installed. The deck already has tx_matt_ship_deck (scenes_tosa_extra), drawn in the map's rain.
     in_ship=["MAP_MATT_SHIP_PASSAGE", "MAP_MATT_SHIP_CANTEEN", "MAP_MATT_SHIP_ENGINE_ROOM", "MAP_MATT_SHIP_PUMP_ROOM",
              "MAP_MATT_SHIP_BRIDGE", "MAP_MATT_SHIP_CABINS", "MAP_MATT_SHIP_HOLD"],
     in_casino=["MAP_JURAN_CASINO", "MAP_JURAN_CASINO_MACHINES", "MAP_JURAN_CASINO_STORES",
