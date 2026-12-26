@@ -233,6 +233,9 @@ static const u8 sHolonLakeMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/
 static const u8 sAshfallCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/ashfall_cave/tiles.png", ".gbapal");
 static const u8 sAshfallCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/ashfall_cave/tiles.png", ".4bpp.smol");
 static const u8 sAshfallCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/ashfall_cave/tilemap.bin.smolTM");
+static const u8 sFarawayForestMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/faraway_forest/tiles.png", ".gbapal");
+static const u8 sFarawayForestMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/faraway_forest/tiles.png", ".4bpp.smol");
+static const u8 sFarawayForestMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/faraway_forest/tilemap.bin.smolTM");
 
 // Orchid's own previews. The pictures come from dev_scripts/map_previews (install.py). The FRLG ones are kept, out of
 // the ROM, in graphics/map_preview/frlg_originals.
@@ -666,6 +669,12 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .tilesptr = sAshfallCaveMapPreviewTiles,
         .tilemapptr = sAshfallCaveMapPreviewTilemap,
         .palptr = sAshfallCaveMapPreviewPalette
+    },
+    [MPS_FARAWAY_FOREST] = {    // G18's hidden forest behind the Power Tree (vanilla's Faraway Island section, renamed)
+        .mapsec = MAPSEC_FARAWAY_ISLAND,
+        .tilesptr = sFarawayForestMapPreviewTiles,
+        .tilemapptr = sFarawayForestMapPreviewTilemap,
+        .palptr = sFarawayForestMapPreviewPalette
     },
 };
 
