@@ -8,6 +8,8 @@
 #include "holon_places.h"
 #include "overworld.h"
 #include "script.h"
+#include "constants/event_object_movement.h"
+#include "constants/event_objects.h"
 #include "constants/flags.h"
 #include "constants/holon_places.h"
 #include "constants/map_groups.h"
@@ -276,30 +278,68 @@ void HolonCrystal_Turn(void)
 }
 
 // ---------------------------------------------------------------- the dragons' hollow
-// Iron bands pull you the way their grain runs (forced walking). Touch a lodestone and the field flips: every band pulls the other way.
+// Iron bands pull you the way their grain runs (forced walking). Turn a stone Nosepass round and the field flips: they all turn, and every band pulls the other way.
 // The hollow starts in field A each time you come in.
-void HolonHollow_Flip(void)
+// VAR_TEMP_1 is the field: 0 as the map is drawn (every Nosepass's nose north), 1 turned round (noses south, every band the other
+// way). It's laid from the map's own cells, so it holds after a battle (ON_RESUME) and resets with the temp vars on the way in.
+static u32 HollowBandFlipped(u32 m)
 {
+    switch (m)
+    {
+    case HOLON_MAG_N: return HOLON_MAG_S;
+    case HOLON_MAG_S: return HOLON_MAG_N;
+    case HOLON_MAG_E: return HOLON_MAG_W;
+    case HOLON_MAG_W: return HOLON_MAG_E;
+    }
+    return m;
+}
+
+static void LayHollow(void)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    bool32 turned = VarGet(VAR_TEMP_1) & 1;
     s32 x, y;
 
-    for (y = 0; y < gMapHeader.mapLayout->height; y++)
+    for (y = 0; y < layout->height; y++)
     {
-        for (x = 0; x < gMapHeader.mapLayout->width; x++)
+        for (x = 0; x < layout->width; x++)
         {
-            u32 m = MapGridGetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET), to;
-            switch (m)
-            {
-            case HOLON_MAG_N: to = HOLON_MAG_S; break;
-            case HOLON_MAG_S: to = HOLON_MAG_N; break;
-            case HOLON_MAG_E: to = HOLON_MAG_W; break;
-            case HOLON_MAG_W: to = HOLON_MAG_E; break;
-            case HOLON_LODE_A: to = HOLON_LODE_B; break;
-            case HOLON_LODE_B: to = HOLON_LODE_A; break;
-            default: continue;
-            }
-            SetDrawn(x, y, to);
+            u32 drawn = layout->map[x + y * layout->width] & MAPGRID_METATILE_ID_MASK;
+            u32 to = turned ? HollowBandFlipped(drawn) : drawn;
+            if (to != drawn || MapGridGetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET) != drawn)
+                SetDrawn(x, y, to);
         }
     }
+}
+
+void HolonHollow_Lay(void)
+{
+    LayHollow();
+}
+
+// The statue the player talked to has already spun round (its script). Every other Nosepass turns with it, and so do the ones not
+// on screen yet: their templates, for when they appear.
+void HolonHollow_Flip(void)
+{
+    u32 i, type;
+
+    VarSet(VAR_TEMP_1, !(VarGet(VAR_TEMP_1) & 1));
+    type = (VarGet(VAR_TEMP_1) & 1) ? MOVEMENT_TYPE_FACE_DOWN : MOVEMENT_TYPE_FACE_UP;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *obj = &gObjectEvents[i];
+        if (obj->active && obj->graphicsId == OBJ_EVENT_GFX_NOSEPASS_STATUE)
+        {
+            SetTrainerMovementType(obj, type);
+            ObjectEventTurn(obj, type == MOVEMENT_TYPE_FACE_DOWN ? DIR_SOUTH : DIR_NORTH);
+        }
+    }
+    for (i = 0; i < gMapHeader.events->objectEventCount; i++)
+    {
+        if (gSaveBlock1Ptr->objectEventTemplates[i].graphicsId == OBJ_EVENT_GFX_NOSEPASS_STATUE)
+            gSaveBlock1Ptr->objectEventTemplates[i].movementType = type;
+    }
+    LayHollow();
     DrawWholeMapView();
 }
 

@@ -11,6 +11,7 @@ void HolonLake_OpenWestDome(void);
 void HolonLake_OpenEastDome(void);
 void HolonCrystal_Lay(void);
 void HolonCrystal_Turn(void);
+void HolonHollow_Lay(void);
 void HolonHollow_Flip(void);
 void Ashfall_Arrive(void);
 void Ashfall_LayStones(void);

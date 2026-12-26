@@ -1,23 +1,50 @@
-// Orchid G15: the dragons' hollow under Holon Lake's east dome. Iron bands pull you along; a lodestone flips the field (src/holon_places.c)
-mapscripts HolonDragonsHollow_MapScripts {}
+// Orchid G15: the dragons' hollow under Holon Lake's east dome. Iron bands pull you along; a stone Nosepass turns them all round (src/holon_places.c)
+mapscripts HolonDragonsHollow_MapScripts {
+    // VAR_TEMP_1: whether the Nosepass have been turned round. The bands are laid from it, after a battle too
+    MAP_SCRIPT_ON_LOAD {
+        callnative(HolonHollow_Lay)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        callnative(HolonHollow_Lay)
+    }
+}
 
-script HolonDragonsHollow_EventScript_Lodestone {
+// A stone Nosepass (dev_scripts/g15_holon/inst_nosepass.py). It spins a half turn, and every other one in the hollow turns with it
+script HolonDragonsHollow_EventScript_Nosepass {
     lock
     if (!flag(FLAG_TEMP_1)) {
         setflag(FLAG_TEMP_1)
-        msgbox(format("A lodestone, set into the rock. One side is red, the other blue.\pThe stones decide which way the iron pulls."), MSGBOX_DEFAULT)
+        msgbox(format("A Nosepass carved from the iron rock. It looks as if it would turn.\pThe iron seems to follow its nose."), MSGBOX_DEFAULT)
     }
-    msgbox(format("Turn the lodestone over?"), MSGBOX_YESNO)
+    msgbox(format("Turn the statue round?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == NO) {
         release
         end
     }
     closemessage
     playse(SE_M_STRENGTH)
+    if (var(VAR_TEMP_1) == 0) {
+        applymovement(VAR_LAST_TALKED, HolonDragonsHollow_Movement_TurnSouth)
+    } else {
+        applymovement(VAR_LAST_TALKED, HolonDragonsHollow_Movement_TurnNorth)
+    }
+    waitmovement(0)
     callnative(HolonHollow_Flip)
     waitse
-    msgbox(format("Clunk! The iron in the floor shifted all at once."), MSGBOX_DEFAULT)
+    msgbox(format("Clunk! Every Nosepass in the hollow turned with it, and the iron in the floor shifted all at once."), MSGBOX_DEFAULT)
     release
+}
+
+movement HolonDragonsHollow_Movement_TurnSouth {
+    face_right
+    delay_8
+    face_down
+}
+
+movement HolonDragonsHollow_Movement_TurnNorth {
+    face_left
+    delay_8
+    face_up
 }
 
 script HolonDragonsHollow_EventScript_Carving {

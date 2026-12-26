@@ -158,3 +158,21 @@ def sub(rel, old, new, count=1):
     if new in s and old not in s: return
     assert old in s, (rel, old[:80])
     open(P(rel), 'w').write(s.replace(old, new, count))
+
+
+def black_void(folder):
+    """Metatile 0x200 is the caves' fill and border. Its tiles are all tile 0, and a normal metatile leaves the bottom layer to the
+    game's own filler (General's tile 0x14, palette 3), so it showed white static in the game while the mockups drew it black.
+    Give its bottom layer a solid black tile of the tileset's own (palette 6), its top layer nothing."""
+    base = P('data', 'tilesets', 'secondary', folder)
+    im = Image.open(os.path.join(base, 'tiles.png'))
+    pal = [tuple(int(v) for v in l.split()) for l in open(os.path.join(base, 'palettes', '06.pal')).read().split('\n')[3:19]]
+    black = next(i for i in range(1, 16) if pal[i] == (0, 0, 0))
+    cols, px = im.width // 8, im.load()
+    tile = next(t for t in range(cols * (im.height // 8))
+                if all(px[t % cols * 8 + x, t // cols * 8 + y] == black for x in range(8) for y in range(8)))
+    raw = bytearray(open(os.path.join(base, 'metatiles.bin'), 'rb').read())
+    struct.pack_into('<8H', raw, 0, *([(512 + tile) | 6 << 12] * 4 + [0] * 4))
+    open(os.path.join(base, 'metatiles.bin'), 'wb').write(raw)
+    return tile
+

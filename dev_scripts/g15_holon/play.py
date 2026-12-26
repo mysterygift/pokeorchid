@@ -3,7 +3,7 @@
     G15_RUNNER=<runner on a free port> G15_PORT=<port> <venv python> -B dev_scripts/g15_holon/play.py <dir>/h [tests]
 
 Quickstart drops a new game in Tosa Port; flags, vars and key items are written into the save block. Screenshots go to shots/ beside
-this file (ignored by git). Tests: forest gates lake crystal hollow ashfall drake (default all).
+this file (ignored by git). Tests: forest gates lake crystal hollow ashfall drake village previews (default all).
 """
 import json
 import os
@@ -54,11 +54,13 @@ def ev(defs, n, depth=0):
     return eval(v)
 
 
+SB3_SIZE = int(next(l.split()[1] for l in __import__("subprocess").run(["arm-none-eabi-nm", "-S", sys.argv[1] + ".elf"], capture_output=True,
+                                                                        text=True).stdout.split("\n") if l.endswith(" gSaveblock3")), 16)
 ITEMS = {m.group(1): int(m.group(2)) for m in re.finditer(r"(ITEM_\w+) = (\d+),", open(os.path.join(WT, "include/constants/items.h")).read())}
 log = ES.log
 g = ES.Game(sys.argv[1])
 e = g.e
-TESTS = sys.argv[2:] or ["forest", "gates", "lake", "crystal", "hollow", "ashfall", "drake"]
+TESTS = sys.argv[2:] or ["forest", "gates", "lake", "crystal", "hollow", "drake", "village", "previews", "ashfall"]   # ashfall last: it ends in Heatran's battle
 
 
 def setflag(name, on=True):
@@ -83,6 +85,13 @@ def getvar(name):
 def give_key_item(name, slot):
     key = e.r32(e.r32("gSaveBlock2Ptr") + ENCRYPTION_KEY_OFFSET) & 0xFFFF
     e.write(g.sb1() + KEY_ITEMS_OFFSET + 4 * slot, struct.pack("<HH", ITEMS[name], 1 ^ key))
+
+
+def take_key_item(name):
+    for slot in range(30):
+        a = g.sb1() + KEY_ITEMS_OFFSET + 4 * slot
+        if struct.unpack("<H", e.read(a, 2))[0] == ITEMS[name]:
+            e.write(a, struct.pack("<HH", 0, 0))
 
 
 def cell(x, y):
@@ -344,15 +353,76 @@ def t_hollow():
     g.step("UP"); g.wait(90)
     p = g.pos()[:2]
     log(ok and p[1] < 14, "rode the left band north: from (6,20) to %s" % (p,))
-    sx, sy = 4, 10
+    sx, sy = 4, 10                                    # the west island's Nosepass
+    statue = lambda: next((o for o in objects() if (o[1], o[2]) == (sx, sy)), None)
+    face_of = lambda lid: e.r8(e.sym("gObjectEvents") + 0x24 * next(i for i in range(16) if e.r8(e.sym("gObjectEvents") + 0x24 * i) & 1
+                                                                      and e.r8(e.sym("gObjectEvents") + 0x24 * i + 8) == lid) + 0x18) & 0xF
+    st = statue()
+    log(st and face_of(st[0]) == DIRS["UP"], "a stone Nosepass at (4,10), nose north: %s" % (st,))
     side = next(((sx + dx, sy + dy), d) for (dx, dy), d in (((1, 0), "LEFT"), ((0, 1), "UP"), ((-1, 0), "RIGHT"), ((0, -1), "DOWN"))
                 if walk("HolonDragonsHollow", (sx + dx, sy + dy)))
     face(side[1])
     clear_text()
     g.press("A", after=40)
-    answer_yes("Turn the lodestone")
-    log(cell(6, 16)[0] == C("HOLON_MAG_S") and cell(sx, sy)[0] == C("HOLON_LODE_B"), "lodestone turned: left band now %s" % (cell(6, 16),))
-    g.shot("hollow_flipped")
+    t = answer_yes("Turn the statue")
+    others = [o for o in objects() if o[0] != 255 and o != st]
+    log(cell(6, 16)[0] == C("HOLON_MAG_S") and face_of(st[0]) == DIRS["DOWN"] and all(face_of(o[0]) == DIRS["DOWN"] for o in others),
+        "turned round: left band now %s, this Nosepass faces %d, the others on screen %s; %r" % (cell(6, 16), face_of(st[0]),
+                                                                                            [face_of(o[0]) for o in others], t[-60:]))
+    g.shot("hollow_turned")
+    # a battle or the Bag reloads the map from the save's view (ON_RESUME): the field must hold
+    back = reload_via_bag()
+    log(back and here("HolonDragonsHollow") and cell(6, 16)[0] == C("HOLON_MAG_S") and getvar("VAR_TEMP_1") == 1 and face_of(st[0]) == DIRS["DOWN"],
+        "after the Bag (the field reloads as after a battle) it holds: %s, nose %d, at %s" % (cell(6, 16), face_of(st[0]), g.pos()))
+    # and a second turn puts them back
+    face(side[1]); clear_text(); g.press("A", after=40); answer_yes("Turn the statue")
+    log(cell(6, 16)[0] == C("HOLON_MAG_N") and face_of(st[0]) == DIRS["UP"], "turned back: left band %s, nose north again" % (cell(6, 16),))
+    g.shot("hollow_back")
+
+
+def reload_via_bag():
+    """START, the Bag (second on this game's menu), and out again: the field comes back through CB2_ReturnToField, as after a battle"""
+    ow = e.sym("CB2_Overworld") & ~1
+    e.press("START", after=60); e.press("DOWN", after=20); e.press("A", after=150)
+    left = (e.r32(e.sym("gMain") + 4) & ~1) != ow
+    e.press("B", after=150)
+    for _ in range(10):
+        if (e.r32(e.sym("gMain") + 4) & ~1) == ow and not g.busy():
+            break
+        e.press("B", after=40)
+    g.wait(30)
+    return left and (e.r32(e.sym("gMain") + 4) & ~1) == ow
+
+
+def in_battle():
+    return (e.r32(e.sym("gMain") + 4) & ~1) == (e.sym("BattleMainCB2") & ~1)
+
+
+def wild_battle_and_flee(a, b, steps=120):
+    """walk between two squares until a wild Pokémon appears, then run from it (RUN: right, down, A) until the field is back"""
+    e.w8(e.sym("sWildEncountersDisabled"), 0)
+    folder = next(f for f in ES.NUM if ES.NUM[f] == g.pos()[3])
+    walk(folder, a, live=True)
+    for i in range(steps):
+        walk(folder, b if i % 2 == 0 else a, live=True)
+        g.wait(10)
+        if in_battle() or g.busy():
+            break
+    e.w8(e.sym("sWildEncountersDisabled"), 1)
+    for _ in range(200):
+        if in_battle():
+            break
+        g.wait(10)
+    else:
+        return False
+    ow = e.sym("CB2_Overworld") & ~1
+    for _ in range(80):
+        if (e.r32(e.sym("gMain") + 4) & ~1) == ow and not g.busy():
+            break
+        e.press("RIGHT", after=8); e.press("DOWN", after=8); e.press("A", after=40); e.press("B", after=30)
+    g.wait(60)
+    e.w8(e.sym("sWildEncountersDisabled"), 1)
+    return (e.r32(e.sym("gMain") + 4) & ~1) == ow
 
 
 def push_way(rows, boulders, start, goal_row):
@@ -403,8 +473,9 @@ def t_ashfall():
     # B4F: no stone, only the footprints; with the stone, Heatran
     go("AshfallCave_B4F", 0)
     walk("AshfallCave_B4F", (V.HEATRAN_AT[0], V.HEATRAN_AT[1] + 1))
+    take_key_item("ITEM_MAGMA_STONE")                 # Mt. Drake's test may have given it
     t = talk("UP")
-    log("footprints" in t.lower(), "B4F footprints without the stone: %r" % (t[:90],))
+    log("cold" in t and "Magma Stone" not in t, "B4F footprints without the stone: %r" % (t[:90],))
     give_key_item("ITEM_MAGMA_STONE", 1)
     face("UP")
     g.press("A", after=40)
@@ -416,6 +487,59 @@ def t_ashfall():
         g.press("A", after=40)
     g.shot("ashfall_heatran")
     log(inbattle, "B4F with the Magma Stone: Heatran's battle starts")
+
+
+def gfx_ids():
+    src = open(os.path.join(WT, "include/constants/event_objects.h")).read()
+    body = src[src.index("enum\n{"):src.index("NUM_OBJ_EVENT_GFX")]
+    return {n: i for i, n in enumerate(re.findall(r"^\s+(OBJ_EVENT_GFX_\w+),", body, re.M))}
+
+
+def t_village():
+    """the farmers wear Holon's own people (the Farmer, the Fieldworker for the woman)"""
+    ids = gfx_ids()
+    go("HolonVillage", 0)
+    walk("HolonVillage", (25, 16), live=True)          # near the north-west farmer (25, 14)
+    base, names, seen = e.sym("gObjectEvents"), {v: k for k, v in ids.items()}, {}
+    for i in range(16):
+        b = e.read(base + i * 0x24, 0x24)
+        n = names.get(struct.unpack("<H", b[4:6])[0], "")
+        if b[0] & 1 and "FARMER" in n or b[0] & 1 and "FIELDWORKER" in n:
+            seen[b[8]] = n
+    log(seen and all(n.startswith("OBJ_EVENT_GFX_HOLON_") for n in seen.values()), "village farmers on screen: %s" % (seen,))
+    g.shot("village_farmers")
+
+
+def seen2():
+    sb3 = e.r32("gSaveBlock3Ptr")
+    return e.r8(sb3 + SB3_SIZE - 4)
+
+
+def t_previews():
+    """the three pictures: each shows once the place is entered from somewhere else, and the save marks it seen (mapPreviewsSeen2)"""
+    for bit, (folder, warp) in enumerate((("HolonMirageForest", 0), ("HolonLake", 0), ("AshfallCave_1F", 0))):
+        go("HolonVillage", 0)                         # somewhere else first
+        e.w8(e.r32("gSaveBlock3Ptr") + SB3_SIZE - 4, seen2() & ~(1 << bit))   # as if never seen (an earlier test may have been there)
+        before = seen2() >> bit & 1
+        use_group("gMapGroup_Holon")
+        e.press("R", "START", after=60); e.press("A", after=30); e.press("DOWN"); e.press("A", after=30)
+        for _ in range(ES.GROUP):
+            e.press("UP", after=4)
+        e.press("A", after=20)
+        for _ in range(ES.NUM[folder]):
+            e.press("UP", after=4)
+        e.press("A", after=20)
+        for _ in range(warp):
+            e.press("UP", after=4)
+        e.press("A", after=10)
+        shot = None
+        for k in range(12):
+            g.wait(30)
+            if seen2() >> bit & 1 and shot is None:
+                g.wait(20); g.shot("preview_" + folder); shot = k
+        g.idle()
+        go(folder, warp)
+        log(not before and seen2() >> bit & 1, "%s: preview shown and marked seen (bit %d of mapPreviewsSeen2, shot at %s)" % (folder, bit, shot))
 
 
 def t_drake():

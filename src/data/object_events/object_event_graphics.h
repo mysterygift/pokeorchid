@@ -583,6 +583,8 @@ const u32 gObjectEventPic_SignalMachine[] = INCGFX_U32("graphics/object_events/p
 const u16 gObjectEventPal_SignalMachine[] = INCGFX_U16("graphics/object_events/palettes/signal_machine.pal", ".gbapal");
 const u32 gObjectEventPic_MagmaStone[] = INCGFX_U32("graphics/object_events/pics/misc/magma_stone.png", ".4bpp");
 const u16 gObjectEventPal_MagmaStone[] = INCGFX_U16("graphics/object_events/palettes/magma_stone.pal", ".gbapal");
+extern const u32 gObjectEventPic_Nosepass[];   // Orchid G15: the follower's own pixels (src/data/graphics/pokemon.h), for the stone Nosepass
+const u16 gObjectEventPal_NosepassStatue[] = INCGFX_U16("graphics/object_events/palettes/nosepass_statue.pal", ".gbapal");
 const u32 gObjectEventPic_PurpleMochi[] = INCGFX_U32("graphics/object_events/pics/misc/purple_mochi.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_PurpleMochi[] = INCGFX_U16("graphics/object_events/palettes/purple_mochi.pal", ".gbapal");
 const u32 gObjectEventPic_SageLeader[] = INCGFX_U32("graphics/object_events/pics/people/sage_leader.png", ".4bpp", "-mwidth 2 -mheight 4");

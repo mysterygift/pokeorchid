@@ -25,7 +25,7 @@ def header(name, sec, music):
 
 def install(key, ids, col, d, objects, warps, bgs):
     name, (sym, folder), sec, music = CAVES[key]
-    t, m = C.save_derived(d, folder); print(sym, t, 'tiles', m, 'metatiles')
+    t, m = C.save_derived(d, folder); print(sym, t, 'tiles', m, 'metatiles'); C.black_void(folder)
     C.register_secondary(sym, folder, 'InitTilesetAnim_Cave', 'Orchid G15: %s, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_caves.py)' % name)
     w, h = C.write_layout(name, ids, col, (0x200, 0x200, 0x200, 0x200))      # rock round the edge: the cave's own black
     C.set_layout('LAYOUT_' + mapid(name)[4:], name, w, h, 'gTileset_General', 'gTileset_' + sym)
@@ -72,6 +72,7 @@ def hollow():
         d.at[m - 512] = d.at[m - 512] & 0xff00 | mb; k['HOLON_MAG_' + dd.upper()] = m
     k['HOLON_LODE_A'] = d.names['lodeA']; k['HOLON_LODE_B'] = d.names['lodeB']
     C.save_derived(d, CAVES['hollow'][1][1])                       # again, with the bands' pull in their behaviours
+    C.black_void(CAVES['hollow'][1][1])
     return k, bands, stones
 
 

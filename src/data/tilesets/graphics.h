@@ -6077,6 +6077,7 @@ const u16 gTilesetPalettes_Ashfall[][16] =
     INCGFX_U16("data/tilesets/secondary/ashfall/palettes/13.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/ashfall/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/ashfall/palettes/15.pal", ".gbapal"),
+};
 
 const u32 gTilesetTiles_MeteorCrater[] = INCGFX_U32("data/tilesets/secondary/meteor_crater/tiles.png", ".4bpp.fastSmol");
 const u16 gTilesetPalettes_MeteorCrater[][16] =

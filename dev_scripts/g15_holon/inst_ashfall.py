@@ -43,7 +43,7 @@ def links():
 
 def run():
     T = V.tileset(2)
-    t, m = C.save_derived(T, 'ashfall'); print('gTileset_Ashfall', t, 'tiles', m, 'metatiles')
+    t, m = C.save_derived(T, 'ashfall'); print('gTileset_Ashfall', t, 'tiles', m, 'metatiles'); C.black_void('ashfall')
     C.register_secondary('Ashfall', 'ashfall', 'InitTilesetAnim_Cave', "Orchid G15: Ashfall Cave, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_ashfall.py)")
     W = links()
     for f in FLOORS:
