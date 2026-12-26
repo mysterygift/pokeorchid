@@ -111,8 +111,20 @@ busy detail away from behind the Pokémon, and put the landmark where the health
   today (red roofs). The G15 look (grey stone houses, tuned pillars, the volcano) is kept beside them: when Holon is
   rebuilt, set `HOLON_LOOK = "g15"` in that file, rebuild the module and run `install.py --game`.
 
+## The League's rooms
+
+`scenes_league.py` draws the four Elite Four rooms and the Champion's room. They are indoor maps, so they're in the
+per-map table. Each room's court is a platform with an eight-sided hole either side showing the layer beneath (the
+map's hexagons are holes, not pillars); the uplighters along the back wall each throw a cone of light up it.
+Rooms 1-3 were rethemed for Tosa's Elite Four (owner, 26 December 2026): Siya's Ghost (`lg_room1_ghost`), Fue's Fire
+(`lg_room2_fire`), Stern's Steel (`lg_room3_steel`); the rooms themselves were recoloured to match by
+`dev_scripts/league_town/retheme_rooms.py` (palettes 07-09 and each room's own pit tiles). `lg_room1`-`lg_room3` are
+the rooms as Hoenn left them, kept as mockups. Mawray's room 4 (Dragon) kept its spikes. The rooms have no night.
+If a room's colours change, change both `ROOMS` here and `THEMES` there: the ring's far half and the rims' middle band
+are one palette slot in the rooms.
+
 ## What falls back on purpose
 
-Indoor maps keep their battle scene (Gyms, buildings); underwater maps and battles on the water keep the water;
+Indoor maps keep their battle scene (Gyms, buildings) unless they're in the per-map table (the League's rooms); underwater maps and battles on the water keep the water;
 Routes 312-314 are open sea; the lake caves, the Cliffs and the snow test map are in `KEEP`. Groudon, Kyogre and
 Rayquaza keep theirs. On a map whose battle scene is the lake (the rice terraces) only surfing keeps the lake.
