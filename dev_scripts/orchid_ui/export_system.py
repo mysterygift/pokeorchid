@@ -11,18 +11,12 @@ palette in BG palette 13 (export_yesno.py), with four field extras patched in at
     8/9 (unused here)  10-12 gold pill  13-15 Orchid accent (dark / face / light)
 
 Writes (under the repo root):
-  graphics/start_menu/menu_icons_muted.pal  resting start-menu icons (system_ext.menu_icon muted=0.35)
   graphics/start_menu/saving_ball.png       OBJ 16x16 x5: the saving Poké Ball tilted -30, -15, 0, 15, 30 degrees
   graphics/start_menu/sparkles.png          OBJ 8x8 x2: big, small capture sparkle (menu-icon palette)
   graphics/start_menu/save_card.png         save card rows (14x2 tiles each): location band, PLAYER, BADGES, POKéDEX, TIME
   graphics/start_menu/chips.png             location chip pill (10x2), Safari well (11x4), Pyramid chip (12x4), pips
-  graphics/start_menu/banner.png            start menu v2 (mock_start_v2.py, variant B): the banner body for
-                                            1..9 entries, 32 px wide, each padded to whole 32x64 OBJs, stacked
-  graphics/start_menu/weather_caps.png      location pill caps (24x16 each, mock_weather_pill.STYLES order): the
-                                            weather symbol on the accent cap, recoloured by the pill palette's
-                                            ACCENT ramp; the last one is the indoor pin
-  graphics/start_menu/start_obj.pal         OBJ palette for banner / tab / pill (kit 'orchid'; SPARE_A/B = name colour at runtime)
-  src/data/start_menu_orchid.h              layout constants, slide tables + the wobble frame table
+  src/data/start_menu_orchid.h              save card / chip layout + the wobble frame table
+The start menu banner, its tab, the place / clock boxes and the radio toast are export_start_bw2.py's (U1d).
 
 usage: export_system.py
 """
@@ -93,14 +87,6 @@ def quantize(rgba, pal, size, at=(0, 0)):
                 assert (r, g, b) in look, "colour %s not in the palette" % ((r, g, b),)
                 op[at[0] + x, at[1] + y] = look[(r, g, b)]
     return out
-
-
-# ---------------------------------------------------------------- start menu icons (muted palette)
-def export_icons():
-    pal = list(MI.PALETTE)
-    muted = [snap(tuple(int(v + (g - v) * 0.35) for v, g in zip(c, (184, 184, 200)))) for c in pal]
-    muted[1] = MI.PALETTE[1]
-    write_jasc(os.path.join(OUT, "menu_icons_muted.pal"), muted)
 
 
 # ---------------------------------------------------------------- saving ball + sparkles
@@ -200,67 +186,8 @@ def export_chips():
         assert mine.tobytes() == mock.crop((8, 8, 104, 40)).tobytes(), "pip layout differs (floor %d)" % floor
 
 
-# ---------------------------------------------------------------- start menu v2 (banner)
-MAX_ENTRIES = 9
-
-
-def banner_heights():
-    import mock_start_v2 as V
-    return [n * V.pitch_for(n) + 6 for n in range(1, MAX_ENTRIES + 1)]
-
-
-def export_banner():
-    import mock_start_v2 as V
-    blocks, offsets = [], []
-    y = 0
-    for n, h in zip(range(1, MAX_ENTRIES + 1), banner_heights()):
-        k = (h + 63) // 64
-        sheet = new_sheet(40, 64 * k)
-        old = V.PITCH
-        V.PITCH = V.pitch_for(n)
-        V.draw_banner_body(Canvas(sheet), 0, 0, h, n)
-        V.PITCH = old
-        blocks.append(sheet.crop((0, 0, 32, 64 * k)))
-        offsets.append((y // 8 * 4, k))           # tile offset in the strip (32 px = 4 tiles per row), OBJ count
-        y += 64 * k
-    strip = new_sheet(32, y)
-    yy = 0
-    for b in blocks:
-        strip.paste(b, (0, yy))
-        yy += b.size[1]
-    save_indexed(strip, os.path.join(OUT, "banner.png"), palette("orchid"))
-    write_jasc(os.path.join(OUT, "start_obj.pal"), palette("orchid"))
-    return offsets
-
-
-# ---------------------------------------------------------------- weather caps (mock_weather_pill.py)
-def export_weather_caps():
-    import mock_weather_pill as WP
-    caps = new_sheet(24, 16 * len(WP.ORDER))
-    for k, key in enumerate(WP.ORDER):
-        _, ramp, rows, _ = WP.STYLES[key]
-        sil = "pin"
-        if rows:
-            X.SIL["wx_" + key] = rows
-            sil = "wx_" + key
-        cap = new_sheet(24, 16)
-        cv = Canvas(cap)
-        # mock_weather_pill.weather_pill: pill, recoloured cap, centred white symbol (cap = left 17 px)
-        rounded_box(cv, 0, 1, 40, 14, 4, PANEL, INK, WHITE, PANEL_SHADE)
-        X.recolour_cap(cv, 0, 1, X.CAP_W - 1, 14, ACCENT, ACCENT_LIGHT, ACCENT_DARK)
-        X.centred_sil(cv, 1, 2, X.CAP_W - 1, 12, sil, WHITE, ACCENT_DARK)
-        px = cap.load()
-        for yy in range(16):
-            for xx in range(17, 24):
-                px[xx, yy] = 0                         # only the cap (+ divider) is blitted over the runtime pill
-        caps.paste(cap, (0, 16 * k))
-    save_indexed(caps, os.path.join(OUT, "weather_caps.png"), palette("orchid"))
-    return WP
-
-
 # ---------------------------------------------------------------- header
-def write_header(banner_offsets, WP):
-    import mock_start_v2 as V
+def write_header():
     L = []
     A = L.append
     A("// GENERATED by dev_scripts/orchid_ui/export_system.py - do not edit by hand.")
@@ -321,63 +248,16 @@ def write_header(banner_offsets, WP):
     A("// sparkles around the ball (mock_system.render_save): dx, dy, small")
     A("static const s8 sOrchidSaveSparkles[3][3] = {{-5, -2, 0}, {17, -1, 1}, {16, 9, 0}};")
     A("")
-    A("// start menu v2 (mock_start_v2.py, variant B): icon banner flush right, gold tab with the option name")
-    A("#define OSM2_PITCH        %d" % V.PITCH)
-    A("#define OSM2_PITCH_TIGHT  %d  // with OSM2_TIGHT_FROM rows or more" % V.PITCH_TIGHT)
-    A("#define OSM2_TIGHT_FROM   %d" % V.TIGHT_FROM)
-    A("#define OSM2_BAND         %d" % V.BAND)
-    A("#define OSM2_BW           %d  // banner width on screen" % V.BW)
-    A("#define OSM2_X0           %d  // banner left edge when docked" % (240 - V.BW))
-    A("#define OSM2_MAX_ENTRIES  %d" % MAX_ENTRIES)
-    A("#define OSM2_ICON_DX      %d  // icon x = banner x + this; the selected one 4 px further left, 1 px up" % (V.BAND + 3))
-    A("#define OSM2_ICON_DY      4   // icon y = banner y + this + row * pitch")
-    A("#define OSM2_TAB_H        %d  // OSM2_PITCH - 1 (the tab is one row shorter at the tight pitch)" % (V.PITCH - 1))
-    A("#define OSM2_TAB_TEXT_DX  6")
-    A("#define OSM2_TAB_PAD      14  // tab left edge = banner x - (label width + 10) - 4")
-    A("#define OSM2_TAB_TAIL     %d  // tab right edge = banner x + this (off-screen)" % (V.BW + 8))
-    A("#define OSM2_PILL_X       8")
-    A("#define OSM2_PILL_Y       9   // pill box top; text at y 8")
-    A("#define OSM2_PILL_PAD     %d  // pill width = text width + this" % (X.CAP_W + 4 + 7))
-    A("#define OSM2_PILL_TEXT_DX %d" % (X.CAP_W + 4))
-    A("// palette roles of start_obj.pal (kit 'orchid')")
-    for name in ("INK", "WHITE", "PANEL", "PANEL_SHADE", "SELECT_DARK", "SELECT", "SELECT_LIGHT", "SPARE_A", "SPARE_B"):
-        A("#define OSM2_%-13s %d" % (name, globals()[name]))
-    A("// banner.png: [entries - 1] = {tile offset, number of 32x64 OBJs}")
-    A("static const u16 sOrchidBannerLayout[OSM2_MAX_ENTRIES][2] = {%s};" % ", ".join("{%d, %d}" % o for o in banner_offsets))
-    op, cl = V.slide_open(), V.slide_close()
-    A("// slide: banner pushed right / pill pushed left, per frame (open ease-out 12 frames, close ease-in 8)")
-    A("#define OSM2_OPEN_FRAMES  %d" % (len(op) - 1))
-    A("#define OSM2_CLOSE_FRAMES %d" % (len(cl) - 1))
-    A("static const u8 sOrchidSlideOpen[%d][2] = {%s};" % (len(op), ", ".join("{%d, %d}" % t for t in op)))
-    A("static const u8 sOrchidSlideClose[%d][2] = {%s};" % (len(cl), ", ".join("{%d, %d}" % t for t in cl)))
-    A("// location pill weather caps (mock_weather_pill.STYLES): weather_caps.png frame + ACCENT ramp")
-    A("enum OrchidWeatherCap")
-    A("{")
-    for key in WP.ORDER:
-        A("    ORCHID_WXCAP_%s," % key.upper())
-    A("    ORCHID_WXCAP_COUNT,")
-    A("};")
-    A("#define OSM2_ACCENT_DARK  %d  // the pill palette's cap ramp: dark, face, light" % ACCENT_DARK)
-    rgb = lambda c: "RGB(%d, %d, %d)" % (c[0] // 8, c[1] // 8, c[2] // 8)
-    A("static const u16 sOrchidWeatherCapRamps[ORCHID_WXCAP_COUNT][3] = {")
-    for key in WP.ORDER:
-        ramp = WP.STYLES[key][1]
-        cols = [snap(c) for c in ramp] if ramp else [palette("orchid")[i] for i in (ACCENT_DARK, ACCENT, ACCENT_LIGHT)]
-        A("    [ORCHID_WXCAP_%s] = {%s}," % (key.upper(), ", ".join(rgb(c) for c in cols)))
-    A("};")
-    A("")
     A("#endif // GUARD_DATA_START_MENU_ORCHID_H")
     with open(HEADER, "w") as f:
         f.write("\n".join(L) + "\n")
 
 
 def main():
-    export_icons()
     export_ball()
     export_card()
     export_chips()
-    banner = export_banner()
-    write_header(banner, export_weather_caps())
+    write_header()
     print("wrote start menu / save assets")
 
 
