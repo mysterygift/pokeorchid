@@ -3221,4 +3221,15 @@ const struct Tileset gTileset_Ashfall =
     .metatiles = gMetatiles_Ashfall,
     .metatileAttributes = gMetatileAttributes_Ashfall,
     .callback = InitTilesetAnim_Cave,
+
+// The meteorite's crater off Ruin Valley (G17): scorched sand, the pit, the pieces. Written by dev_scripts/g17_legends/install_crater2.py
+const struct Tileset gTileset_MeteorCrater =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MeteorCrater,
+    .palettes = gTilesetPalettes_MeteorCrater,
+    .metatiles = gMetatiles_MeteorCrater,
+    .metatileAttributes = gMetatileAttributes_MeteorCrater,
+    .callback = NULL,
 };

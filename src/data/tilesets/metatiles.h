@@ -816,3 +816,6 @@ const u16 gMetatileAttributes_HolonStrange[] = INCBIN_U16("data/tilesets/seconda
 // Orchid G15: Ashfall Cave, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_ashfall.py)
 const u16 gMetatiles_Ashfall[] = INCBIN_U16("data/tilesets/secondary/ashfall/metatiles.bin");
 const u16 gMetatileAttributes_Ashfall[] = INCBIN_U16("data/tilesets/secondary/ashfall/metatile_attributes.bin");
+
+const u16 gMetatiles_MeteorCrater[] = INCBIN_U16("data/tilesets/secondary/meteor_crater/metatiles.bin");
+const u16 gMetatileAttributes_MeteorCrater[] = INCBIN_U16("data/tilesets/secondary/meteor_crater/metatile_attributes.bin");

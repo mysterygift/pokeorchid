@@ -145,7 +145,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_FARMER_M",
+      "graphics_id": "OBJ_EVENT_GFX_HOLON_FARMER",
       "x": 25,
       "y": 14,
       "elevation": 3,
@@ -158,7 +158,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_FARMER_F",
+      "graphics_id": "OBJ_EVENT_GFX_HOLON_FIELDWORKER",
       "x": 62,
       "y": 44,
       "elevation": 3,
@@ -197,7 +197,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_FARMER_M",
+      "graphics_id": "OBJ_EVENT_GFX_HOLON_FARMER",
       "x": 46,
       "y": 7,
       "elevation": 3,

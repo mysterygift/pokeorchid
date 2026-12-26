@@ -6077,4 +6077,24 @@ const u16 gTilesetPalettes_Ashfall[][16] =
     INCGFX_U16("data/tilesets/secondary/ashfall/palettes/13.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/ashfall/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/ashfall/palettes/15.pal", ".gbapal"),
+
+const u32 gTilesetTiles_MeteorCrater[] = INCGFX_U32("data/tilesets/secondary/meteor_crater/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_MeteorCrater[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meteor_crater/palettes/15.pal", ".gbapal"),
 };

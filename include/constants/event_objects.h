@@ -495,6 +495,10 @@ enum
     OBJ_EVENT_GFX_SIGNAL_MACHINE, // Orchid G10: Silph's signal set at the Tiksi Temple pool, running (dev_scripts/g10_tiksi/machine.py, V1)
     OBJ_EVENT_GFX_SIGNAL_MACHINE_DEAD, // Orchid G10: and with its cable pulled
     OBJ_EVENT_GFX_MAGMA_STONE,    // Orchid G15: the Magma Stone on Mt. Drake B1F (dev_scripts/g15_holon/inst_drake.py, V2)
+    OBJ_EVENT_GFX_HOLON_FARMER,   // Orchid: Holon people after the TCG cards, one palette between the four (dev_scripts/trainer_classes/holon)
+    OBJ_EVENT_GFX_HOLON_MENTOR,
+    OBJ_EVENT_GFX_HOLON_FIELDWORKER,
+    OBJ_EVENT_GFX_HOLON_ADVENTURER,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -740,6 +744,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_LINDEN                  0x1179 // Orchid: Linden, the Head Gardener (dev_scripts/battle_garden/linden.py)
 #define OBJ_EVENT_PAL_TAG_SIGNAL_MACHINE          0x117B // Orchid G10: Silph's signal set at the Tiksi Temple (dev_scripts/g10_tiksi/machine.py)
 #define OBJ_EVENT_PAL_TAG_MAGMA_STONE             0x117C // Orchid G15: the Magma Stone (dev_scripts/g15_holon/inst_drake.py)
+#define OBJ_EVENT_PAL_TAG_NPC_HOLON               0x1180 // Orchid: the four Holon people (dev_scripts/trainer_classes/holon); 0x1180 leaves G15's next tags free
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

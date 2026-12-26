@@ -522,6 +522,8 @@ struct Sevii
     u16 vars[SEVII_VARS_COUNT];
 };
 
+#define TOWN_MAP_VISITED_BYTES (32 + 4) // Orchid: 256 map section bits, then the mark that says they have been cleared
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -537,7 +539,8 @@ struct SaveBlock3
     u8 dexNavSearchLevels[NUM_SPECIES];
 #endif
     u8 dexNavChain;
-    u8 unusedDexCatalogued[NUM_DEX_FLAG_BYTES]; // Orchid: was "caught twice". Free to reuse, but clear it first: old saves have bits set in it
+    u8 townMapVisited[TOWN_MAP_VISITED_BYTES];  // Orchid: a bit per map section the player has been in (town_map_preview.c), then a 4-byte mark: old saves have "caught twice" bits here
+    u8 unusedDexCatalogued[NUM_DEX_FLAG_BYTES - TOWN_MAP_VISITED_BYTES]; // Orchid: was "caught twice". Free to reuse, but clear it first: old saves have bits set in it
     u32 researchClaimed;                  // Orchid: Palm's research tasks whose reward was claimed (bit per task)
     u32 researchNotified;                 // ... whose completion Rotom already announced
     struct OrchidFacilityRun facilityRun; // Orchid: battle facility run in progress

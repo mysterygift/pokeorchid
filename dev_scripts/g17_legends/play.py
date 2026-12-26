@@ -24,7 +24,8 @@ from collections import deque
 HERE = os.path.dirname(os.path.abspath(__file__))
 WT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
-import crater_map as C                # noqa: E402
+import crater_map as C                # noqa: E402  (the triangle's squares and the mouth)
+import crater2 as K                   # noqa: E402  (the crater as built: its collision)
 import importlib.util                 # noqa: E402
 _spec = importlib.util.spec_from_file_location('play19', os.path.join(WT, 'dev_scripts', 'g19_batok', 'plan_a', 'play.py'))
 P19 = importlib.util.module_from_spec(_spec)
@@ -378,7 +379,7 @@ def t_fall_rv(g):
 # ------------------------------------------------------------------ the puzzle
 def route(start, goal, rock):
     """shortest walk on the crater's floor round the triangle"""
-    solid = C.solid() | {rock}
+    solid = K.solid() | {rock}
     q, seen = deque([(start, [])]), {start}
     while q:
         (x, y), p = q.popleft()
@@ -519,7 +520,34 @@ def t_crater(g):
     g.shot('g17_crater_after')
 
 
-TESTS = dict(tag=t_tag, jirachi=t_jirachi, fall=t_fall, fall_rv=t_fall_rv, crater=t_crater)
+def t_look(g):
+    """the second pass (crater2.py): walk down to the pit's lip, look, and find the pit and a piece solid"""
+    P19_LIVE_ON[0] = True
+    g.setflag(SYS + 0x9C)
+    g.setflag(DEF('FLAG_METEORITE_FELL'))
+    to_ruin_valley(g)
+    g.take_warp('SixIsland_RuinValley', (42, 30), 'SixIsland_MeteorCrater')
+    g.idle()
+    for d in route(g.where()[:2], (13, 16), C.SPOTS[0]):
+        g.e.press(d, hold=16, after=8)
+        g.wait(4)
+    g.idle()
+    log(g.where()[:2] == (13, 16), 'walked to the pit\'s lip, at %s' % (g.where()[:2],))
+    g.shot('g17_crater_pit')
+    g.e.press('DOWN', hold=16, after=8)
+    g.wait(20)
+    log(g.where()[:2] == (13, 16), 'the pit is solid: still at %s' % (g.where()[:2],))
+    for d in route(g.where()[:2], (6, 13), C.SPOTS[0]):
+        g.e.press(d, hold=16, after=8)
+        g.wait(4)
+    g.idle()
+    g.e.press('UP', hold=16, after=8)
+    g.wait(20)
+    log(g.where()[:2] == (6, 13), 'the piece at (6, 12) is solid: still at %s' % (g.where()[:2],))
+    g.shot('g17_crater_piece')
+
+
+TESTS = dict(tag=t_tag, jirachi=t_jirachi, fall=t_fall, fall_rv=t_fall_rv, crater=t_crater, look=t_look)
 
 
 def main():

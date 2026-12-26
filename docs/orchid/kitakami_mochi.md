@@ -210,6 +210,7 @@ installed by `dev_scripts/league_town/install.py`. **Don't run it again after ed
 - **The rules:** the guards ask for all eight badges, a beaten challenger wakes at the village's Centre, and the lobby's doors lead back to the summit.
 
 **Tosa's Elite Four** took over the old four's places, so nothing in the save moved. The flags and map names still say Sidney, Phoebe, Glacia and Drake.
+The first three rooms were rethemed to their new types on 26 December 2026 (`dev_scripts/league_town/retheme_rooms.py`): Siya's is dusk violet over stone slabs and will-o'-wisps, Fue's warm basalt over lava, Stern's riveted steel over steel plates. Mawray's keeps Drake's spikes. All five rooms have battle backgrounds of their own.
 
 | Room | Name | Type | Levels | Team | Placeholder sprites |
 |---|---|---|---|---|---|

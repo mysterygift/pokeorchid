@@ -44,8 +44,9 @@ def run():
     d['connections'] = []
     d['warp_events'] += [C.warp(GATE_DOOR[0], GATE_DOOR[1], 'MAP_HOLON_VILLAGE_HOLON_MIRAGE_FOREST_GATEWAY', 0)]
     d['warp_events'] += [C.warp(x, y, 'MAP_HOLON_VILLAGE_HOLON_LAKE_GATEWAY', 0) for x, y in SOUTH]
-    gfx = {'HolonVillage_EventScript_FarmerNw': 'OBJ_EVENT_GFX_FARMER_M', 'HolonVillage_EventScript_FarmerN': 'OBJ_EVENT_GFX_FARMER_M',
-           'HolonVillage_EventScript_FarmerSe': 'OBJ_EVENT_GFX_FARMER_F', 'HolonVillage_EventScript_Lass': 'OBJ_EVENT_GFX_LASS'}
+    # Holon's own people (the owner, 26 Dec): no female Holon Farmer, so the Fieldworker stands in for her (the sprites session's pick)
+    gfx = {'HolonVillage_EventScript_FarmerNw': 'OBJ_EVENT_GFX_HOLON_FARMER', 'HolonVillage_EventScript_FarmerN': 'OBJ_EVENT_GFX_HOLON_FARMER',
+           'HolonVillage_EventScript_FarmerSe': 'OBJ_EVENT_GFX_HOLON_FIELDWORKER', 'HolonVillage_EventScript_Lass': 'OBJ_EVENT_GFX_LASS'}
     for o in d['object_events']:
         o['graphics_id'] = gfx.get(o['script'], o['graphics_id'])
     for b in d['bg_events']:

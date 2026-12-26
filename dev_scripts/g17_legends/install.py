@@ -1,4 +1,8 @@
-"""G17 install: the crater off Ruin Valley (map, layout, meteorite tiles), Ruin Valley's warp, the Wish Tag's item slot, the claimed flags
+"""SUPERSEDED 26 December: the crater is now drawn by crater2.py and installed by install_crater2.py on its own tileset
+(gTileset_MeteorCrater, 26 x 26). This script still holds the flags and the Wish Tag edits, which are done; never rerun it with
+--write (it refuses once installed.json says the meteorite moved).
+
+G17 install: the crater off Ruin Valley (map, layout, meteorite tiles), Ruin Valley's warp, the Wish Tag's item slot, the claimed flags
 and the no-catching switch. The scripts (.pory) are written by hand; this writes only data and headers.
 
     .venv/bin/python -B dev_scripts/g17_legends/install.py [--meteor v1|v2] [--write]
@@ -236,6 +240,8 @@ def headers():
 
 
 if __name__ == '__main__':
+    if WRITE and state().get('meteor') == 'moved':
+        sys.exit('the crater moved to gTileset_MeteorCrater (install_crater2.py): not rewriting it')
     headers()
     ids = pack_meteor()
     crater(ids)

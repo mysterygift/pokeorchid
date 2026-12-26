@@ -121,5 +121,7 @@ void RunMapPreviewScreenFadeIn(mapsec_u8_t mapsec);
 void Task_MapPreviewScreen_NonFade(u8 taskId);
 void MapPreview_SetFlag(u16 flagId);
 bool32 MapPreview_HasSeenMapSec(u32 mapsec);
+u32 MapPreview_GetIdForMapSec(u32 mapsec);
+bool32 MapPreview_GetPicture(u32 id, const void **tiles, const void **tilemap, const void **pal);
 
 #endif //GUARD_MAP_PREVIEW_SCREEN_H

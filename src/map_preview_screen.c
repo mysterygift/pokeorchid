@@ -802,6 +802,44 @@ bool32 MapPreview_HasSeenMapSec(u32 mapsec)
     return FALSE;
 }
 
+// For the Town Map's panel: the place's own picture. One found by its map (a building inside the place) isn't the place's.
+u32 MapPreview_GetIdForMapSec(u32 mapsec)
+{
+    u32 i;
+
+    for (i = 0; i < MPS_COUNT; i++)
+    {
+        if (!sMapPreviewScreenData[i].byMap && sMapPreviewScreenData[i].mapsec == mapsec)
+            return i;
+    }
+    return MPS_COUNT;
+}
+
+// The picture as the place shows it now: the evening and night one from evening to dawn, if it has one.
+// Only pictures on the usual three palettes (13 to 15) can be shown on the Town Map.
+bool32 MapPreview_GetPicture(u32 id, const void **tiles, const void **tilemap, const void **pal)
+{
+    const struct MapPreviewScreen *preview;
+    enum TimeOfDay time;
+
+    if (id >= MPS_COUNT)
+        return FALSE;
+    preview = &sMapPreviewScreenData[id];
+    if (preview->usesAllPalettes || preview->tilesptr == NULL)
+        return FALSE;
+    *tiles = preview->tilesptr;
+    *tilemap = preview->tilemapptr;
+    *pal = preview->palptr;
+    time = GetTimeOfDay();
+    if (preview->nightTilesptr != NULL && (time == TIME_EVENING || time == TIME_NIGHT))
+    {
+        *tiles = preview->nightTilesptr;
+        *tilemap = preview->nightTilemapptr;
+        *pal = preview->nightPalptr;
+    }
+    return TRUE;
+}
+
 // In a house or a gatehouse the player hasn't left the area yet
 static bool32 IsMapPartOfAnyPreviewArea(u32 mapGroup, u32 mapNum)
 {
