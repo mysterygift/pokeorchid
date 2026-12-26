@@ -14,6 +14,7 @@
 #include "constants/field_effects.h"
 #include "constants/flags.h"
 #include "constants/holon.h"
+#include "constants/layouts.h"
 
 // Orchid Holon (Wavebreak Voyages).
 //
@@ -83,13 +84,19 @@ void Holon_SetSphereGlow(struct ScriptContext *ctx)
 // exactly like the cells next to them. 0 tiles, 0 metatiles; the rest of Holon keeps its desaturated look.
 extern const u16 gTilesetPalettes_GeneralHolon[][16];
 extern const struct Tileset gTileset_Holon;
+extern const struct Tileset gTileset_HolonVillage;
+extern const struct MapLayout *const gMapLayouts[];
 
 #define HOLON_DRAINED_FOLIAGE_PAL 7
 #define HOLON_HEALTHY_FOLIAGE_PAL 2
 
 void Holon_LoadHealedRingsPalette(const struct MapLayout *mapLayout, bool8 skipFaded)
 {
-    if (mapLayout == NULL || mapLayout->secondaryTileset != &gTileset_Holon || !FlagGet(FLAG_HOLON_POWER_SPOTS_HEALED))
+    // Orchid G15: the rings are round the tower (Holon Village, its own tileset now) and the lake's pillars. Mirage Forest's dead trees,
+    // stump and Power Tree use slot 7 too, so it stays drained there.
+    if (mapLayout == NULL || !FlagGet(FLAG_HOLON_POWER_SPOTS_HEALED))
+        return;
+    if (mapLayout->secondaryTileset != &gTileset_HolonVillage && mapLayout != gMapLayouts[LAYOUT_HOLON_LAKE - 1])
         return;
     if (skipFaded)
         CpuCopy16(gTilesetPalettes_GeneralHolon[HOLON_HEALTHY_FOLIAGE_PAL], &gPlttBufferUnfaded[BG_PLTT_ID(HOLON_DRAINED_FOLIAGE_PAL)], PLTT_SIZE_4BPP);

@@ -95,7 +95,7 @@ script SternHolon_EventScript_WhereTo {
             playse(SE_SHIP)
             fadescreen(FADE_TO_BLACK)
             delay(90)
-            warpsilent(MAP_HOLON_MIRAGE_FOREST, 5, 36)
+            warpsilent(MAP_HOLON_MIRAGE_FOREST, 5, 28)
             waitstate
         default:
             msgbox(format("Take your time. I'll see to her engine."))

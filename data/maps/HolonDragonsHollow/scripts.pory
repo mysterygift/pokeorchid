@@ -1,0 +1,32 @@
+// Orchid G15: the dragons' hollow under Holon Lake's east dome. Iron bands pull you along; a lodestone flips the field (src/holon_places.c)
+mapscripts HolonDragonsHollow_MapScripts {}
+
+script HolonDragonsHollow_EventScript_Lodestone {
+    lock
+    if (!flag(FLAG_TEMP_1)) {
+        setflag(FLAG_TEMP_1)
+        msgbox(format("A lodestone, set into the rock. One side is red, the other blue.\pThe stones decide which way the iron pulls."), MSGBOX_DEFAULT)
+    }
+    msgbox(format("Turn the lodestone over?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        release
+        end
+    }
+    closemessage
+    playse(SE_M_STRENGTH)
+    callnative(HolonHollow_Flip)
+    waitse
+    msgbox(format("Clunk! The iron in the floor shifted all at once."), MSGBOX_DEFAULT)
+    release
+}
+
+script HolonDragonsHollow_EventScript_Carving {
+    msgbox(format("Dragons are carved into the rock, and above them a tower, with a bolt of light coming down from its top."), MSGBOX_SIGN)
+}
+
+script HolonDragonsHollow_EventScript_Cable {
+    lock
+    msgbox(format("A thick cable runs up out of the rock, towards the tower. It's warm, and it buzzes faintly."), MSGBOX_DEFAULT)
+    setflag(FLAG_HOLON_HOLLOW_CABLE_FOUND)
+    release
+}

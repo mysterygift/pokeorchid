@@ -3162,3 +3162,63 @@ const struct Tileset gTileset_NightSafari =
     .metatileAttributes = gMetatileAttributes_NightSafari,
     .callback = NULL,
 };
+
+// Orchid G15: Holon Village's stone-brick town, a copy of gTileset_Holon (dev_scripts/g15_holon/inst_village.py)
+const struct Tileset gTileset_HolonVillage =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HolonVillage,
+    .palettes = gTilesetPalettes_HolonVillage,
+    .metatiles = gMetatiles_HolonVillage,
+    .metatileAttributes = gMetatileAttributes_HolonVillage,
+    .callback = InitTilesetAnim_Fortree,
+};
+
+// Orchid G15: HolonCrystalCave, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_caves.py)
+const struct Tileset gTileset_HolonCrystal =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HolonCrystal,
+    .palettes = gTilesetPalettes_HolonCrystal,
+    .metatiles = gMetatiles_HolonCrystal,
+    .metatileAttributes = gMetatileAttributes_HolonCrystal,
+    .callback = InitTilesetAnim_Cave,
+};
+
+// Orchid G15: HolonDragonsHollow, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_caves.py)
+const struct Tileset gTileset_HolonHollow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HolonHollow,
+    .palettes = gTilesetPalettes_HolonHollow,
+    .metatiles = gMetatiles_HolonHollow,
+    .metatileAttributes = gMetatileAttributes_HolonHollow,
+    .callback = InitTilesetAnim_Cave,
+};
+
+// Orchid G15: HolonStrangeCave, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_caves.py)
+const struct Tileset gTileset_HolonStrange =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HolonStrange,
+    .palettes = gTilesetPalettes_HolonStrange,
+    .metatiles = gMetatiles_HolonStrange,
+    .metatileAttributes = gMetatileAttributes_HolonStrange,
+    .callback = InitTilesetAnim_Cave,
+};
+
+// Orchid G15: Ashfall Cave, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_ashfall.py)
+const struct Tileset gTileset_Ashfall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Ashfall,
+    .palettes = gTilesetPalettes_Ashfall,
+    .metatiles = gMetatiles_Ashfall,
+    .metatileAttributes = gMetatileAttributes_Ashfall,
+    .callback = InitTilesetAnim_Cave,
+};

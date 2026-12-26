@@ -242,9 +242,9 @@
 #define VAR_NIGHT_SAFARI_BUST                            0x40DB // Orchid: Night Safari smuggling bust (0 none, 1 lookouts beaten, 2 Shelly beaten, 3 thanked at the lodge)
 #define VAR_PAK_STORY                                    0x40DC // Orchid: Tycoon Pak, part one. PAK_STORY_* in constants/tycoon_pak.h (was VAR_UNUSED_0x40DC)
 #define VAR_GIFT_PICHU_SLOT                              0x40DD
-#define VAR_GIFT_UNUSED_1                                0x40DE // Var is written to, but never read
-#define VAR_GIFT_UNUSED_2                                0x40DF // Var is written to, but never read
-#define VAR_GIFT_UNUSED_3                                0x40E0 // Var is written to, but never read
+#define VAR_HOLON_FOREST_WEATHER                         0x40DE // Orchid G15: Mirage Forest's weather, the Adventurer's: 0 clear, 1 sun, 2 rain, 3 hail (was VAR_GIFT_UNUSED_1)
+#define VAR_HOLON_LAKE_PILLARS                           0x40DF // Orchid G15: Holon Lake's pillars tuned in order so far: 0-3 (was VAR_GIFT_UNUSED_2)
+#define VAR_HOLON_CRYSTAL_POSES                          0x40E0 // Orchid G15: the crystal cave's four crystals, one bit each (set: turned from where they started) (was VAR_GIFT_UNUSED_3)
 #define VAR_GIFT_UNUSED_4                                0x40E1 // Var is written to, but never read
 #define VAR_GIFT_UNUSED_5                                0x40E2 // Var is written to, but never read
 #define VAR_GIFT_UNUSED_6                                0x40E3 // Var is written to, but never read

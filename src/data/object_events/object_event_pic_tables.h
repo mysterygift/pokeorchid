@@ -1618,6 +1618,10 @@ static const struct SpriteFrameImage sPicTable_SignalMachine[] = {
     overworld_frame(gObjectEventPic_SignalMachine, 4, 4, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_MagmaStone[] = {
+    overworld_frame(gObjectEventPic_MagmaStone, 2, 2, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_SignalMachineDead[] = {
     overworld_frame(gObjectEventPic_SignalMachine, 4, 4, 1),
 };

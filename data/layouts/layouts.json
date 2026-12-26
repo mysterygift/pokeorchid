@@ -7318,8 +7318,8 @@
     {
       "id": "LAYOUT_HOLON_MIRAGE_FOREST",
       "name": "HolonMirageForest_Layout",
-      "width": 44,
-      "height": 48,
+      "width": 80,
+      "height": 56,
       "primary_tileset": "gTileset_General_Holon",
       "secondary_tileset": "gTileset_Holon",
       "border_filepath": "data/layouts/HolonMirageForest/border.bin",
@@ -7332,7 +7332,7 @@
       "width": 72,
       "height": 72,
       "primary_tileset": "gTileset_General_Holon",
-      "secondary_tileset": "gTileset_Holon",
+      "secondary_tileset": "gTileset_HolonVillage",
       "border_filepath": "data/layouts/HolonVillage/border.bin",
       "blockdata_filepath": "data/layouts/HolonVillage/map.bin",
       "layout_version": "emerald"
@@ -9989,6 +9989,127 @@
       "secondary_tileset": "gTileset_SeviiIslands",
       "border_filepath": "data/layouts/SixIsland_MeteorCrater/border.bin",
       "blockdata_filepath": "data/layouts/SixIsland_MeteorCrater/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HOLON_MIRAGE_FOREST_NORTH",
+      "name": "HolonMirageForest_North_Layout",
+      "width": 80,
+      "height": 56,
+      "primary_tileset": "gTileset_General_Holon",
+      "secondary_tileset": "gTileset_Holon",
+      "border_filepath": "data/layouts/HolonMirageForest_North/border.bin",
+      "blockdata_filepath": "data/layouts/HolonMirageForest_North/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HOLON_MIRAGE_FOREST_EAST",
+      "name": "HolonMirageForest_East_Layout",
+      "width": 80,
+      "height": 56,
+      "primary_tileset": "gTileset_General_Holon",
+      "secondary_tileset": "gTileset_Holon",
+      "border_filepath": "data/layouts/HolonMirageForest_East/border.bin",
+      "blockdata_filepath": "data/layouts/HolonMirageForest_East/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HOLON_MIRAGE_FOREST_SOUTH",
+      "name": "HolonMirageForest_South_Layout",
+      "width": 80,
+      "height": 56,
+      "primary_tileset": "gTileset_General_Holon",
+      "secondary_tileset": "gTileset_Holon",
+      "border_filepath": "data/layouts/HolonMirageForest_South/border.bin",
+      "blockdata_filepath": "data/layouts/HolonMirageForest_South/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HOLON_CRYSTAL_CAVE",
+      "name": "HolonCrystalCave_Layout",
+      "width": 32,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_HolonCrystal",
+      "border_filepath": "data/layouts/HolonCrystalCave/border.bin",
+      "blockdata_filepath": "data/layouts/HolonCrystalCave/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HOLON_DRAGONS_HOLLOW",
+      "name": "HolonDragonsHollow_Layout",
+      "width": 32,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_HolonHollow",
+      "border_filepath": "data/layouts/HolonDragonsHollow/border.bin",
+      "blockdata_filepath": "data/layouts/HolonDragonsHollow/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HOLON_STRANGE_CAVE",
+      "name": "HolonStrangeCave_Layout",
+      "width": 30,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_HolonStrange",
+      "border_filepath": "data/layouts/HolonStrangeCave/border.bin",
+      "blockdata_filepath": "data/layouts/HolonStrangeCave/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHFALL_CAVE_1F",
+      "name": "AshfallCave_1F_Layout",
+      "width": 40,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Ashfall",
+      "border_filepath": "data/layouts/AshfallCave_1F/border.bin",
+      "blockdata_filepath": "data/layouts/AshfallCave_1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHFALL_CAVE_B1F",
+      "name": "AshfallCave_B1F_Layout",
+      "width": 20,
+      "height": 18,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Ashfall",
+      "border_filepath": "data/layouts/AshfallCave_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/AshfallCave_B1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHFALL_CAVE_B2F",
+      "name": "AshfallCave_B2F_Layout",
+      "width": 44,
+      "height": 32,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Ashfall",
+      "border_filepath": "data/layouts/AshfallCave_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/AshfallCave_B2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHFALL_CAVE_B3F",
+      "name": "AshfallCave_B3F_Layout",
+      "width": 16,
+      "height": 16,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Ashfall",
+      "border_filepath": "data/layouts/AshfallCave_B3F/border.bin",
+      "blockdata_filepath": "data/layouts/AshfallCave_B3F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHFALL_CAVE_B4F",
+      "name": "AshfallCave_B4F_Layout",
+      "width": 20,
+      "height": 17,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Ashfall",
+      "border_filepath": "data/layouts/AshfallCave_B4F/border.bin",
+      "blockdata_filepath": "data/layouts/AshfallCave_B4F/map.bin",
       "layout_version": "emerald"
     }
   ]

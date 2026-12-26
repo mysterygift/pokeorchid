@@ -161,13 +161,13 @@
 #define FLAG_CAUGHT_REGIDRAGO                0x79 // Orchid: Regidrago caught, so it never comes back; beaten or run from, it's back next visit (was FLAG_RECEIVED_TM_BRICK_BREAK)
 #define FLAG_RECEIVED_HM_SURF                0x7A
 #define FLAG_RECEIVED_HM_DIVE                0x7B
-#define FLAG_REGISTER_RIVAL_POKENAV          0x7C // FREE
-#define FLAG_DEFEATED_RIVAL_ROUTE_104        0x7D // FREE
+#define FLAG_HOLON_PILLARS_TUNED             0x7C // Orchid G15: Holon Lake's three pillars tuned: the sphere glows, the west dome opens (was FLAG_REGISTER_RIVAL_POKENAV)
+#define FLAG_HOLON_CRYSTAL_LIT               0x7D // Orchid G15: the crystal cave's light reached the big crystal: the east dome opens (was FLAG_DEFEATED_RIVAL_ROUTE_104)
 #define FLAG_DEFEATED_WALLY_VICTORY_ROAD     0x7E
-#define FLAG_MET_PRETTY_PETAL_SHOP_OWNER     0x7F // FREE
+#define FLAG_HOLON_HOLLOW_CABLE_FOUND        0x7F // Orchid G15: the cable at the top of the dragons' hollow seen (G16 picks it up) (was FLAG_MET_PRETTY_PETAL_SHOP_OWNER)
 #define FLAG_ENABLE_ROXANNE_FIRST_CALL       0x80 // Set after defeating Brawly. This will activate a call with Roxanne in order to register her.
 #define FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN  0x81
-#define FLAG_DEFEATED_RIVAL_ROUTE103         0x82 // FREE
+#define FLAG_HOLON_GOT_TRANSCEIVER           0x82 // Orchid G15: the Researcher by the west dome gave the Holon Transceiver (was FLAG_DEFEATED_RIVAL_ROUTE103)
 #define FLAG_RECEIVED_DOLL_LANETTE           0x83 // FREE
 #define FLAG_RECEIVED_POTION_OLDALE          0x84 // FREE - vanilla: UNUSED
 #define FLAG_RECEIVED_AMULET_COIN            0x85 // FREE
@@ -1088,19 +1088,19 @@
 #define FLAG_ITEM_SEVII_SEA_ROUTE_A_PEARL                           0x3FD // Sevii (was FLAG_ITEM_ROUTE_116_HP_UP)
 #define FLAG_ITEM_SEVII_SEA_ROUTE_B_STAR_PIECE                      0x3FE // Sevii (was FLAG_ITEM_ROUTE_117_GREAT_BALL)
 #define FLAG_ITEM_SOUTH_TOSA_RESERVE_REVIVE                         0x3FF // South Tosa Reserve item ball (east bank, needs Surf)
-#define FLAG_ITEM_ROUTE_119_SUPER_REPEL                             0x400 // FREE
-#define FLAG_ITEM_ROUTE_119_ZINC                                    0x401 // FREE
-#define FLAG_ITEM_ROUTE_119_ELIXIR_1                                0x402 // FREE
-#define FLAG_ITEM_ROUTE_119_LEAF_STONE                              0x403 // FREE
-#define FLAG_ITEM_ROUTE_119_RARE_CANDY                              0x404 // FREE
-#define FLAG_ITEM_ROUTE_119_HYPER_POTION_1                          0x405 // FREE
-#define FLAG_ITEM_ROUTE_120_NUGGET                                  0x406 // FREE
-#define FLAG_ITEM_ROUTE_120_FULL_HEAL                               0x407 // FREE
-#define FLAG_ITEM_ROUTE_123_CALCIUM                                 0x408 // FREE
+#define FLAG_ITEM_HOLON_FOREST_RARE_CANDY                           0x400 // Orchid G15: item ball (was FLAG_ITEM_ROUTE_119_SUPER_REPEL)
+#define FLAG_ITEM_HOLON_FOREST_LEAF_STONE                           0x401 // Orchid G15: item ball (was FLAG_ITEM_ROUTE_119_ZINC)
+#define FLAG_ITEM_HOLON_FOREST_PP_MAX                               0x402 // Orchid G15: item ball (was FLAG_ITEM_ROUTE_119_ELIXIR_1)
+#define FLAG_ITEM_HOLON_FOREST_NEVER_MELT_ICE                       0x403 // Orchid G15: item ball (was FLAG_ITEM_ROUTE_119_LEAF_STONE)
+#define FLAG_ITEM_HOLON_FOREST_FULL_RESTORE                         0x404 // Orchid G15: item ball (was FLAG_ITEM_ROUTE_119_RARE_CANDY)
+#define FLAG_ITEM_HOLON_FOREST_BIG_ROOT                             0x405 // Orchid G15: item ball (was FLAG_ITEM_ROUTE_119_HYPER_POTION_1)
+#define FLAG_ITEM_HOLON_FOREST_MYSTIC_WATER                         0x406 // Orchid G15: item ball (was FLAG_ITEM_ROUTE_120_NUGGET)
+#define FLAG_ITEM_HOLON_FOREST_STAR_PIECE                           0x407 // Orchid G15: item ball (was FLAG_ITEM_ROUTE_120_FULL_HEAL)
+#define FLAG_ITEM_ASHFALL_CAVE_FIRE_STONE                           0x408 // Orchid G15: item ball (was FLAG_ITEM_ROUTE_123_CALCIUM)
 #define FLAG_ITEM_SEVII_SEA_ROUTE_C_BIG_PEARL                       0x409 // Sevii (was FLAG_ITEM_ROUTE_123_RARE_CANDY)
-#define FLAG_ITEM_ROUTE_127_ZINC                                    0x40A // FREE
-#define FLAG_ITEM_ROUTE_127_CARBOS                                  0x40B // FREE
-#define FLAG_ITEM_ROUTE_132_RARE_CANDY                              0x40C // FREE
+#define FLAG_ITEM_ASHFALL_CAVE_MAX_ELIXIR                           0x40A // Orchid G15: item ball (was FLAG_ITEM_ROUTE_127_ZINC)
+#define FLAG_ITEM_ASHFALL_CAVE_OLD_AMBER                            0x40B // Orchid G15: item ball (was FLAG_ITEM_ROUTE_127_CARBOS)
+#define FLAG_ITEM_MT_DRAKE_B1F_MAGMA_STONE                          0x40C // Orchid G15: item ball (was FLAG_ITEM_ROUTE_132_RARE_CANDY)
 #define FLAG_ITEM_ROUTE_133_BIG_PEARL                               0x40D // FREE
 #define FLAG_ITEM_ROUTE_133_STAR_PIECE                              0x40E // FREE
 #define FLAG_ITEM_SEVII_SIX_ISLAND_RUIN_VALLEY_HP_UP                0x40F // Sevii (was FLAG_ITEM_PETALBURG_CITY_MAX_REVIVE)

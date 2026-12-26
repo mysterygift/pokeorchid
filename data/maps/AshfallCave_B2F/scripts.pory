@@ -1,0 +1,52 @@
+mapscripts AshfallCave_B2F_MapScripts {}
+
+script AshfallCave_EventScript_Kade {
+    trainerbattle_single(TRAINER_ASHFALL_KADE, AshfallCave_Text_KadeIntro, AshfallCave_Text_KadeDefeat)
+    msgbox(AshfallCave_Text_KadePost, MSGBOX_AUTOCLOSE)
+}
+
+text AshfallCave_Text_KadeIntro {
+    format("Down here the rock fights back. So do I!")
+}
+
+text AshfallCave_Text_KadeDefeat {
+    format("The rock wins again.")
+}
+
+text AshfallCave_Text_KadePost {
+    format("I've been punching that wall for a week. It's a little bit smaller now.")
+}
+
+script AshfallCave_EventScript_Gorran {
+    trainerbattle_single(TRAINER_ASHFALL_GORRAN, AshfallCave_Text_GorranIntro, AshfallCave_Text_GorranDefeat)
+    msgbox(AshfallCave_Text_GorranPost, MSGBOX_AUTOCLOSE)
+}
+
+text AshfallCave_Text_GorranIntro {
+    format("Mind the lava! It doesn't mind you.")
+}
+
+text AshfallCave_Text_GorranDefeat {
+    format("I'll sit down a while.")
+}
+
+text AshfallCave_Text_GorranPost {
+    format("The lava only runs in the bends. Keep to the high rock and you'll be fine.")
+}
+
+script AshfallCave_EventScript_Sela {
+    trainerbattle_single(TRAINER_ASHFALL_SELA, AshfallCave_Text_SelaIntro, AshfallCave_Text_SelaDefeat)
+    msgbox(AshfallCave_Text_SelaPost, MSGBOX_AUTOCLOSE)
+}
+
+text AshfallCave_Text_SelaIntro {
+    format("A picnic in a volcano! The sandwiches toast themselves!")
+}
+
+text AshfallCave_Text_SelaDefeat {
+    format("Crispy...")
+}
+
+text AshfallCave_Text_SelaPost {
+    format("I'd go back up before your shoes melt.")
+}

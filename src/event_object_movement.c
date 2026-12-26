@@ -594,6 +594,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_MarlinPallet,          OBJ_EVENT_PAL_TAG_MARLIN_PALLET}, // Orchid: Marlin Co.'s pallets
     {gObjectEventPal_Linden,                OBJ_EVENT_PAL_TAG_LINDEN},
     {gObjectEventPal_SignalMachine,         OBJ_EVENT_PAL_TAG_SIGNAL_MACHINE}, // Orchid G10: the Tiksi Temple
+    {gObjectEventPal_MagmaStone,            OBJ_EVENT_PAL_TAG_MAGMA_STONE}, // Orchid G15: Mt. Drake B1F
     {gObjectEventPal_PurpleMochi,           OBJ_EVENT_PAL_TAG_PURPLE_MOCHI},
     {gObjectEventPal_Tractor,               OBJ_EVENT_PAL_TAG_TRACTOR},
     {gObjectEventPal_Wagon,                 OBJ_EVENT_PAL_TAG_WAGON},

@@ -1,0 +1,12 @@
+mapscripts AshfallCave_B3F_MapScripts {
+    // a boulder pushed onto lava sinks (src/holon_places.c); come up from below and the stones lie where the puzzle's answer puts them
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(Ashfall_Arrive)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(Ashfall_LayStones)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        callnative(Ashfall_LayStones)
+    }
+}

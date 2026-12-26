@@ -1341,6 +1341,7 @@ static enum RegionMapType GetVoyageRegionMapType(u32 mapSecId)
     case MAPSEC_MIRAGE_FOREST:
     case MAPSEC_RESEARCH_TOWER:
     case MAPSEC_HOLON_LAKE:
+    case MAPSEC_ASHFALL_CAVE:   // Orchid G15: inside Mirage Forest's volcano
         return REGION_MAP_HOLON;
     case MAPSEC_NEWMOON_ISLAND:
     case MAPSEC_FULLMOON_ISLAND:

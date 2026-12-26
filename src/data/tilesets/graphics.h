@@ -5968,3 +5968,113 @@ const u16 gTilesetPalettes_NightSafari[][16] =
     INCGFX_U16("data/tilesets/secondary/night_safari/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/night_safari/palettes/15.pal", ".gbapal"),
 };
+
+// Orchid G15: Holon Village's stone-brick town, a copy of gTileset_Holon (dev_scripts/g15_holon/inst_village.py)
+const u32 gTilesetTiles_HolonVillage[] = INCGFX_U32("data/tilesets/secondary/holon_village/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_HolonVillage[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_village/palettes/15.pal", ".gbapal"),
+};
+
+// Orchid G15: HolonCrystalCave, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_caves.py)
+const u32 gTilesetTiles_HolonCrystal[] = INCGFX_U32("data/tilesets/secondary/holon_crystal/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_HolonCrystal[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_crystal/palettes/15.pal", ".gbapal"),
+};
+
+// Orchid G15: HolonDragonsHollow, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_caves.py)
+const u32 gTilesetTiles_HolonHollow[] = INCGFX_U32("data/tilesets/secondary/holon_hollow/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_HolonHollow[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_hollow/palettes/15.pal", ".gbapal"),
+};
+
+// Orchid G15: HolonStrangeCave, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_caves.py)
+const u32 gTilesetTiles_HolonStrange[] = INCGFX_U32("data/tilesets/secondary/holon_strange/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_HolonStrange[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/holon_strange/palettes/15.pal", ".gbapal"),
+};
+
+// Orchid G15: Ashfall Cave, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_ashfall.py)
+const u32 gTilesetTiles_Ashfall[] = INCGFX_U32("data/tilesets/secondary/ashfall/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_Ashfall[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ashfall/palettes/15.pal", ".gbapal"),
+};

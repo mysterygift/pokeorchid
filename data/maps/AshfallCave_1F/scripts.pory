@@ -1,0 +1,40 @@
+// Orchid G15: Ashfall Cave, five floors inside Mirage Forest's volcano (dev_scripts/g15_holon/inst_ashfall.py)
+mapscripts AshfallCave_1F_MapScripts {}
+
+script AshfallCave_EventScript_Hiker {
+    msgbox(format("Boulders all the way down, and lava under all of them. Every boulder has one place it belongs."), MSGBOX_NPC)
+}
+
+script AshfallCave_EventScript_Dax {
+    trainerbattle_single(TRAINER_ASHFALL_DAX, AshfallCave_Text_DaxIntro, AshfallCave_Text_DaxDefeat)
+    msgbox(AshfallCave_Text_DaxPost, MSGBOX_AUTOCLOSE)
+}
+
+text AshfallCave_Text_DaxIntro {
+    format("The heat in here is the best training there is! Sweat it out with me!")
+}
+
+text AshfallCave_Text_DaxDefeat {
+    format("I'm boiled.")
+}
+
+text AshfallCave_Text_DaxPost {
+    format("Drink water before you go any deeper. Trust me.")
+}
+
+script AshfallCave_EventScript_Tobin {
+    trainerbattle_single(TRAINER_ASHFALL_TOBIN, AshfallCave_Text_TobinIntro, AshfallCave_Text_TobinDefeat)
+    msgbox(AshfallCave_Text_TobinPost, MSGBOX_AUTOCLOSE)
+}
+
+text AshfallCave_Text_TobinIntro {
+    format("I'm camping here till I see what's at the bottom. Want to see my Fire types first?")
+}
+
+text AshfallCave_Text_TobinDefeat {
+    format("Burnt out!")
+}
+
+text AshfallCave_Text_TobinPost {
+    format("Something down there has huge feet. I've seen the marks it left on the walls.")
+}

@@ -13,6 +13,7 @@ Z2 = '1353b6de6d'
 Z2_FILES = {'data/tilesets/secondary/holon/tiles.png', 'data/tilesets/secondary/holon/metatiles.bin', 'data/layouts/HolonVillage/map.bin',
             'data/maps/HolonVillage/map.json'}
 _cache = {}
+BASE = os.environ.get('G15_BASE')        # the installer reads every file as it was at this commit (before G15), so it can be run again
 
 
 def z2_merged():
@@ -24,7 +25,10 @@ def blob(rel):
     """bytes of a repo file; Z2's version for the files it repaired, unless Z2 is in HEAD already"""
     if rel in _cache: return _cache[rel]
     data = None
-    if rel in Z2_FILES and not z2_merged():
+    if BASE:
+        r = subprocess.run(['git', 'show', f'{BASE}:{rel}'], cwd=ROOT, capture_output=True)
+        if r.returncode == 0: data = r.stdout
+    if data is None and rel in Z2_FILES and not z2_merged():
         r = subprocess.run(['git', 'show', f'{Z2}:{rel}'], cwd=ROOT, capture_output=True)
         if r.returncode == 0: data = r.stdout
     if data is None: data = open(D(rel), 'rb').read()
@@ -84,7 +88,7 @@ def holon_pair():
 
 def load(name):
     d = json.loads(blob(f'data/maps/{name}/map.json'))
-    lay = next(l for l in json.load(open(D('data', 'layouts', 'layouts.json')))['layouts'] if l and l['id'] == d['layout'])
+    lay = next(l for l in json.loads(blob('data/layouts/layouts.json'))['layouts'] if l and l['id'] == d['layout'])
     w, h = lay['width'], lay['height']
     cells = list(struct.unpack('<%dH' % (w * h), blob(lay['blockdata_filepath'])[:2 * w * h]))
     return d, w, h, cells
@@ -183,7 +187,7 @@ def pair_of(prim, sec):
 
 def layout_of(name):
     """cells, w, h, pair of a layout by its folder name or LAYOUT_ id"""
-    lay = next(l for l in json.load(open(D('data', 'layouts', 'layouts.json')))['layouts'] if l and (l['id'] == name or l['name'] == name + '_Layout' or l['blockdata_filepath'].split('/')[-2] == name))
+    lay = next(l for l in json.loads(blob('data/layouts/layouts.json'))['layouts'] if l and (l['id'] == name or l['name'] == name + '_Layout' or l['blockdata_filepath'].split('/')[-2] == name))
     w, h = lay['width'], lay['height']
     cells = list(struct.unpack('<%dH' % (w * h), blob(lay['blockdata_filepath'])[:2 * w * h]))
     return cells, w, h, pair_of(lay['primary_tileset'], lay['secondary_tileset'])

@@ -1,0 +1,9 @@
+// Orchid G15: a quarter of Mirage Forest; its people's scripts are in HolonMirageForest/scripts.pory
+mapscripts HolonMirageForest_East_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(HolonForest_SetWeather)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(HolonForest_LayWeather)
+    }
+}

@@ -1,0 +1,69 @@
+// Orchid G15: the crystal cave under Holon Lake's west dome. The light comes in at the door; each crystal turns it (src/holon_places.c)
+mapscripts HolonCrystalCave_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        callnative(HolonCrystal_Lay)
+    }
+}
+
+script HolonCrystalCave_EventScript_Crystal1 {
+    setvar(VAR_0x8004, 0)
+    goto(HolonCrystalCave_EventScript_Crystal)
+}
+
+script HolonCrystalCave_EventScript_Crystal2 {
+    setvar(VAR_0x8004, 1)
+    goto(HolonCrystalCave_EventScript_Crystal)
+}
+
+script HolonCrystalCave_EventScript_Crystal3 {
+    setvar(VAR_0x8004, 2)
+    goto(HolonCrystalCave_EventScript_Crystal)
+}
+
+script HolonCrystalCave_EventScript_Crystal4 {
+    setvar(VAR_0x8004, 3)
+    goto(HolonCrystalCave_EventScript_Crystal)
+}
+
+script HolonCrystalCave_EventScript_Crystal {
+    lock
+    if (flag(FLAG_HOLON_CRYSTAL_LIT)) {
+        msgbox(format("The crystal is held fast in the light. It won't turn now."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    if (!flag(FLAG_TEMP_1)) {
+        setflag(FLAG_TEMP_1)
+        msgbox(format("A crystal on a stone stand. It looks as if it would turn.\pThe light wants to go somewhere."), MSGBOX_DEFAULT)
+    }
+    msgbox(format("Turn the crystal?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        release
+        end
+    }
+    closemessage
+    playse(SE_M_STRENGTH)
+    callnative(HolonCrystal_Turn)
+    waitse
+    if (var(VAR_RESULT) == TRUE) {
+        playse(SE_M_REFLECT)
+        waitse
+        msgbox(format("The light reached the big crystal! It's glowing from the inside...\pSomething came loose from its base."), MSGBOX_DEFAULT)
+        giveitem(ITEM_HOLON_FOSSIL)
+        setflag(FLAG_HOLON_CRYSTAL_LIT)
+        setvar(VAR_HOLON_LAKE_PILLARS, 4)
+    }
+    release
+}
+
+script HolonCrystalCave_EventScript_BigCrystal {
+    if (flag(FLAG_HOLON_CRYSTAL_LIT)) {
+        msgbox(format("The big crystal is full of light. It's pouring out of it, back towards the door."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("A huge crystal, dull and grey. It's cold to the touch."), MSGBOX_SIGN)
+    }
+}
+
+script HolonCrystalCave_EventScript_Carving {
+    msgbox(format("Diamonds are carved all over the rock. In the middle, a great sphere, with lines running out of it to three pillars."), MSGBOX_SIGN)
+}

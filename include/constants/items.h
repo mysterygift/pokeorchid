@@ -899,12 +899,9 @@ enum __attribute__((packed)) Item
     ITEM_WISH_TAG = 737, // Orchid G17: was Scanner, which nobody gives. The Boardwalk's old woman gives it once the three Tycoons are beaten; Jirachi comes to it at the White Rock
     ITEM_STORAGE_KEY = 738,
     ITEM_ALPH_KEY = 739, // Orchid G13: was Key to Room 1, which nobody gives. Left by the ring of Unown under Tanoby Ruins; opens Tanoby Delta
-    ITEM_KEY_TO_ROOM_2 = 740,
-    ITEM_RM_2_KEY = ITEM_KEY_TO_ROOM_2, // Pre-Gen VI name
-    ITEM_KEY_TO_ROOM_4 = 741,
-    ITEM_RM_4_KEY = ITEM_KEY_TO_ROOM_4, // Pre-Gen VI name
-    ITEM_KEY_TO_ROOM_6 = 742,
-    ITEM_RM_6_KEY = ITEM_KEY_TO_ROOM_6, // Pre-Gen VI name
+    ITEM_MAGMA_STONE = 740, // Orchid G15: was Key to Room 2, which nobody gives. On Mt. Drake B1F; held at Ashfall Cave B4F's footprints it wakes Heatran
+    ITEM_HOLON_TRANSCEIVER = 741, // Orchid G15: was Key to Room 4, which nobody gives. Says how hard Holon Lake's pillars hum
+    ITEM_HOLON_FOSSIL = 742, // Orchid G15: was Key to Room 6, which nobody gives. From the crystal cave; Eight Island's Lab brings back Kabuto Delta
     ITEM_METEORITE = 743,
     ITEM_MAGMA_EMBLEM = 744,
     ITEM_CONTEST_PASS = 745,
