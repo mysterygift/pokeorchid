@@ -550,9 +550,9 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .camouflageType = CAVE_CAMOUFLAGE_TYPE,
         .camouflageBlend = CAVE_CAMOUFLAGE_BLEND,
         .entry = ENVIRONMENT_ENTRY(Rock),
-        .background = ENVIRONMENT_BACKGROUND(OrchidRuins),
-        .palette = gBattleEnvironmentPalette_OrchidRuins,
-        .paletteNight = gBattleEnvironmentPaletteNight_OrchidRuins,
+        .background = ENVIRONMENT_BACKGROUND(OrchidCave), // Orchid: its own art went when Tanoby Delta got its picture
+        .palette = gBattleEnvironmentPalette_OrchidCave,
+        .paletteNight = gBattleEnvironmentPaletteNight_OrchidCave,
         .battleIntroSlide = CAVE_BATTLE_INTRO_SLIDE,
     },
 
@@ -580,9 +580,9 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .camouflageType = BUILDING_CAMOUFLAGE_TYPE,
         .camouflageBlend = BUILDING_CAMOUFLAGE_BLEND,
         .entry = ENVIRONMENT_ENTRY(Building),
-        .background = ENVIRONMENT_BACKGROUND(OrchidMall),
-        .palette = gBattleEnvironmentPalette_OrchidMall,
-        .paletteNight = gBattleEnvironmentPaletteNight_OrchidMall,
+        .background = ENVIRONMENT_BACKGROUND(OrchidOffice), // Orchid: no map used the mall art
+        .palette = gBattleEnvironmentPalette_OrchidOffice,
+        .paletteNight = gBattleEnvironmentPaletteNight_OrchidOffice,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
 
@@ -601,9 +601,9 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .camouflageType = TYPE_GRASS,
         .camouflageBlend = RGB(0, 15, 2),
         .entry = ENVIRONMENT_ENTRY(LongGrass),
-        .background = ENVIRONMENT_BACKGROUND(OrchidJungle),
-        .palette = gBattleEnvironmentPalette_OrchidJungle,
-        .paletteNight = gBattleEnvironmentPaletteNight_OrchidJungle,
+        .background = ENVIRONMENT_BACKGROUND(OrchidGrass), // Orchid: no map used the jungle art
+        .palette = gBattleEnvironmentPalette_OrchidGrass,
+        .paletteNight = gBattleEnvironmentPaletteNight_OrchidGrass,
         .battleIntroSlide = BattleIntroSlide1,
     },
 

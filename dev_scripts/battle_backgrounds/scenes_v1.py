@@ -572,3 +572,8 @@ PLACES = [("route403", "Route 403", route403), ("route315", "Route 315", route31
 WHERE = dict(route403=["MAPSEC_ROUTE_403"], route315=["MAPSEC_ROUTE_315"], damp_path=["MAPSEC_DAMP_PATH"],
              kantu_peak=["MAPSEC_KANTU_PEAK"], galangal_forest=["MAPSEC_GALANGAL_FOREST"],
              victory_village=["MAP_POKEMON_LEAGUE"])
+
+# Maps that keep their environment's own background although their region map section has a picture
+# (a cave inside an outdoor section, a test map). Collected from every scene file's KEEP by install.py --game.
+KEEP = ["MAP_LAKE_INGAT_CAVE", "MAP_LAKE_RASA_CAVE", "MAP_LAKE_TEKAD_CAVE", "MAP_CHALLENGERS_TRAIL_CLIFFS",
+        "MAP_SNOW_TEST"]

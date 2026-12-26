@@ -192,8 +192,9 @@ def game_table():
     import importlib
     sys.path.insert(0, HERE)
     import build
-    where, src = {}, os.path.join(HERE, "mockups", "v1")
+    where, keep, src = {}, [], os.path.join(HERE, "mockups", "v1")
     for mod in build.modules():
+        keep += getattr(importlib.import_module(mod), "KEEP", [])
         for key, places in getattr(importlib.import_module(mod), "WHERE", {}).items():
             if os.path.exists(os.path.join(src, key + "_wide.png")):
                 assert key not in where, "two scene files draw " + key
@@ -214,13 +215,15 @@ def game_table():
                   "    .palette = sBattleBackdropPalette_%s," % n, "    .paletteNight = sBattleBackdropPaletteNight_%s," % n,
                   "};", ""]
     lines += [
-              "// A single map. Checked first, so a map can differ from the rest of its section.",
+              "// A single map. Checked first, so a map can differ from the rest of its section (NULL: no picture).",
               "static const struct { u8 mapGroup, mapNum; const struct BattleBackdrop *backdrop; } sBattleBackdropsByMap[] =", "{"]
     maps = sorted((p, k) for k, ps in where.items() for p in ps if not p.startswith("MAPSEC_"))
     secs = sorted((p, k) for k, ps in where.items() for p in ps if p.startswith("MAPSEC_"))
     assert len(set(p for p, _ in maps + secs)) == len(maps + secs), "a place has two pictures"
     lines += ["    { MAP_GROUP(%s), MAP_NUM(%s), &sBattleBackdrop_%s }," % (p, p, camel(k)) for p, k in maps]
-    if not maps:
+    assert not set(keep) & set(p for p, _ in maps), "a map both kept and given a picture"
+    lines += ["    { MAP_GROUP(%s), MAP_NUM(%s), NULL }, // keeps its environment's background" % (p, p) for p in sorted(keep)]
+    if not maps and not keep:
         lines.append("    { 0xFF, 0xFF, NULL },")
     lines += ["};", "",
               "// Every outdoor or underground map in a region map section (indoor maps keep theirs).",

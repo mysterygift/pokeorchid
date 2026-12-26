@@ -25,25 +25,13 @@ const u16 gBattleEnvironmentPalette_OrchidCave[] = INCGFX_U16("graphics/battle_e
 const u16 gBattleEnvironmentPaletteNight_OrchidCave[] = INCGFX_U16("graphics/battle_environment/orchid_cave/palette_night.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_OrchidCave[] = INCGFX_U32("graphics/battle_environment/orchid_cave/map.bin", ".smolTM");
 
-const u32 gBattleEnvironmentTiles_OrchidRuins[] = INCGFX_U32("graphics/battle_environment/orchid_ruins/tiles.png", ".4bpp.smol");
-const u16 gBattleEnvironmentPalette_OrchidRuins[] = INCGFX_U16("graphics/battle_environment/orchid_ruins/palette.pal", ".gbapal");
-const u16 gBattleEnvironmentPaletteNight_OrchidRuins[] = INCGFX_U16("graphics/battle_environment/orchid_ruins/palette_night.pal", ".gbapal");
-const u32 gBattleEnvironmentTilemap_OrchidRuins[] = INCGFX_U32("graphics/battle_environment/orchid_ruins/map.bin", ".smolTM");
 
 const u32 gBattleEnvironmentTiles_OrchidOffice[] = INCGFX_U32("graphics/battle_environment/orchid_office/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_OrchidOffice[] = INCGFX_U16("graphics/battle_environment/orchid_office/palette.pal", ".gbapal");
 const u16 gBattleEnvironmentPaletteNight_OrchidOffice[] = INCGFX_U16("graphics/battle_environment/orchid_office/palette_night.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_OrchidOffice[] = INCGFX_U32("graphics/battle_environment/orchid_office/map.bin", ".smolTM");
 
-const u32 gBattleEnvironmentTiles_OrchidMall[] = INCGFX_U32("graphics/battle_environment/orchid_mall/tiles.png", ".4bpp.smol");
-const u16 gBattleEnvironmentPalette_OrchidMall[] = INCGFX_U16("graphics/battle_environment/orchid_mall/palette.pal", ".gbapal");
-const u16 gBattleEnvironmentPaletteNight_OrchidMall[] = INCGFX_U16("graphics/battle_environment/orchid_mall/palette_night.pal", ".gbapal");
-const u32 gBattleEnvironmentTilemap_OrchidMall[] = INCGFX_U32("graphics/battle_environment/orchid_mall/map.bin", ".smolTM");
 
-const u32 gBattleEnvironmentTiles_OrchidJungle[] = INCGFX_U32("graphics/battle_environment/orchid_jungle/tiles.png", ".4bpp.smol");
-const u16 gBattleEnvironmentPalette_OrchidJungle[] = INCGFX_U16("graphics/battle_environment/orchid_jungle/palette.pal", ".gbapal");
-const u16 gBattleEnvironmentPaletteNight_OrchidJungle[] = INCGFX_U16("graphics/battle_environment/orchid_jungle/palette_night.pal", ".gbapal");
-const u32 gBattleEnvironmentTilemap_OrchidJungle[] = INCGFX_U32("graphics/battle_environment/orchid_jungle/map.bin", ".smolTM");
 
 const u32 gBattleEnvironmentTiles_OrchidLake[] = INCGFX_U32("graphics/battle_environment/orchid_lake/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_OrchidLake[] = INCGFX_U16("graphics/battle_environment/orchid_lake/palette.pal", ".gbapal");

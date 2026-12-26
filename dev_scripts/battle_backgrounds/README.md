@@ -1,17 +1,25 @@
 # Localised battle backgrounds
 
 The map preview art kit (`dev_scripts/map_previews/`), adapted to draw a battle background for a place, to
-the background's real size and limits. Round 1 (V1) is six mockups; nothing is installed in the game yet.
+the background's real size and limits. Every outdoor place and cave with battles has one, in the game
+(the first six are on dev; the rest wait on the owner's look on `claude/battle-backgrounds`).
 
 ```
-.venv/bin/python -B dev_scripts/battle_backgrounds/build.py [OUT_DIR] [key ...]     # mockups/v1 by default
-.venv/bin/python -B dev_scripts/battle_backgrounds/install.py OUT_DIR [key ...]     # game files + exact round-trip check
+.venv/bin/python -B dev_scripts/battle_backgrounds/build.py [--module scenes_x] [key ...]  # mockups/v1
+.venv/bin/python -B dev_scripts/battle_backgrounds/install.py OUT_DIR [key ...]  # files + exact round-trip check
+.venv/bin/python -B dev_scripts/battle_backgrounds/install.py --game             # into graphics/ and the table
 ```
+
+After changing a picture: rebuild its module, then `install.py --game` (it converts every picture again and
+rewrites `src/data/battle_backdrops.h`). Each scene file has `PLACES`, `WHERE` (key -> MAPSEC_/MAP_ ids) and
+optionally `KEEP` (maps that keep their environment's own background, such as a cave inside an outdoor section).
 
 | File | What it does |
 |---|---|
 | `bbkit.py` | Widens the preview kit's canvas, the battle camera, the two floor pads, the finish (soften, Gen 3 saturation, 5-bit colours), palette packing, night palettes, budget stats |
-| `scenes_v1.py` | The six V1 places, each drawn from its finished map |
+| `scenes_v1.py` | The six first places (and the shared `KEEP` list) |
+| `scenes_tosa_*.py`, `scenes_tiksi_*.py`, `scenes_sevii_*.py` | Every other place, by region |
+| `render_map.py` | Draws a map's layout to a PNG, to draw a place from |
 | `build.py` | Renders each place: the bare picture, the wide canvas, the night version, and both in the battle screen; contact sheets |
 | `frame.py` | Puts a picture into the battle screen with the Orchid tray, healthboxes and stand-in Pokémon (the battle UI mock) |
 | `install.py` | Converts a picture into `tiles.png`, `map.bin`, `palette.pal`, `palette_night.pal` and draws them back to prove they match |
@@ -54,7 +62,7 @@ the background's real size and limits. Round 1 (V1) is six mockups; nothing is i
   colours only, never shapes: the renderer pairs every day colour with its night colour, so the packing
   always leaves room for both. Underground places keep their day colours.
 
-## How places get their own background (proposal)
+## How places get their own background (as built)
 
 Keep the gameplay environment exactly as it is (`gBattleEnvironment` from the metatile and the map's battle
 scene: Secret Power, Nature Power, Camouflage, the entry animation and the intro slide) and add a
@@ -63,7 +71,8 @@ scene: Secret Power, Nature Power, Camouflage, the entry animation and the intro
 1. `struct BattleBackdrop { const u32 *tiles, *tilemap; const u16 *palette, *paletteNight; }` and a table
    of them in `src/data/battle_backdrops.h`, files in `graphics/battle_environment/place_<name>/`.
 2. A lookup table, `{ MAPSEC_ROUTE_403, BACKDROP_ROUTE_403 }`, keyed by map section (so Route 311 East and
-   West share one), with an optional per-map table checked first for exceptions (a Gym, a cave's deep end).
+   West share one), with a per-map table checked first for exceptions (a cave's own picture, or NULL to keep
+   the environment's). Section entries only apply to outdoor and underground maps, never indoor ones.
 3. One helper in `battle_bg.c` that returns the tiles/map/palette to load: the backdrop if the place has one
    and the battle would otherwise use its natural environment; else today's environment. It is called from
    `LoadBattleEnvironmentGfx()` and `LoadChosenBattleElement()` cases 3-5, so the bag/party return, move
@@ -95,3 +104,15 @@ busy detail away from behind the Pokémon, and put the landmark where the health
 | `kantu_peak` | Kantu Peak (snow) | `KantuPeak` | Snow shelf, the cascade off the red rock terraces, firs, snowfall |
 | `galangal_forest` | Galangal Forest | `GalangalForest` | Clearing on the sandy path, round trees, canopy, light shafts, ginger |
 | `victory_village` | Victory Village (landmark) | `PokemonLeague` | The battle court, hedge and stone lanterns, a red-roofed house, the palace on the summit |
+
+## Waiting swaps
+
+- **Holon (G15).** `scenes_tiksi_more.py` draws Holon Lake, Holon Village and Mirage Forest as the maps are in the game
+  today (red roofs). The G15 look (grey stone houses, tuned pillars, the volcano) is kept beside them: when Holon is
+  rebuilt, set `HOLON_LOOK = "g15"` in that file, rebuild the module and run `install.py --game`.
+
+## What falls back on purpose
+
+Indoor maps keep their battle scene (Gyms, buildings); underwater maps and battles on the water keep the water;
+Routes 312-314 are open sea; the lake caves, the Cliffs and the snow test map are in `KEEP`. Groudon, Kyogre and
+Rayquaza keep theirs. On a map whose battle scene is the lake (the rice terraces) only surfing keeps the lake.
