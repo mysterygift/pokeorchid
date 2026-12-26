@@ -327,6 +327,66 @@ static const struct BattleBackdrop sBattleBackdrop_KrRoute410 =
     .paletteNight = sBattleBackdropPaletteNight_KrRoute410,
 };
 
+static const u32 sBattleBackdropTiles_LgChampion[] = INCGFX_U32("graphics/battle_environment/place_lg_champion/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_LgChampion[] = INCGFX_U32("graphics/battle_environment/place_lg_champion/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_LgChampion[] = INCGFX_U16("graphics/battle_environment/place_lg_champion/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_LgChampion[] = INCGFX_U16("graphics/battle_environment/place_lg_champion/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_LgChampion =
+{
+    .tileset = sBattleBackdropTiles_LgChampion,
+    .tilemap = sBattleBackdropTilemap_LgChampion,
+    .palette = sBattleBackdropPalette_LgChampion,
+    .paletteNight = sBattleBackdropPaletteNight_LgChampion,
+};
+
+static const u32 sBattleBackdropTiles_LgRoom1Ghost[] = INCGFX_U32("graphics/battle_environment/place_lg_room1_ghost/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_LgRoom1Ghost[] = INCGFX_U32("graphics/battle_environment/place_lg_room1_ghost/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_LgRoom1Ghost[] = INCGFX_U16("graphics/battle_environment/place_lg_room1_ghost/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_LgRoom1Ghost[] = INCGFX_U16("graphics/battle_environment/place_lg_room1_ghost/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_LgRoom1Ghost =
+{
+    .tileset = sBattleBackdropTiles_LgRoom1Ghost,
+    .tilemap = sBattleBackdropTilemap_LgRoom1Ghost,
+    .palette = sBattleBackdropPalette_LgRoom1Ghost,
+    .paletteNight = sBattleBackdropPaletteNight_LgRoom1Ghost,
+};
+
+static const u32 sBattleBackdropTiles_LgRoom2Fire[] = INCGFX_U32("graphics/battle_environment/place_lg_room2_fire/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_LgRoom2Fire[] = INCGFX_U32("graphics/battle_environment/place_lg_room2_fire/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_LgRoom2Fire[] = INCGFX_U16("graphics/battle_environment/place_lg_room2_fire/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_LgRoom2Fire[] = INCGFX_U16("graphics/battle_environment/place_lg_room2_fire/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_LgRoom2Fire =
+{
+    .tileset = sBattleBackdropTiles_LgRoom2Fire,
+    .tilemap = sBattleBackdropTilemap_LgRoom2Fire,
+    .palette = sBattleBackdropPalette_LgRoom2Fire,
+    .paletteNight = sBattleBackdropPaletteNight_LgRoom2Fire,
+};
+
+static const u32 sBattleBackdropTiles_LgRoom3Steel[] = INCGFX_U32("graphics/battle_environment/place_lg_room3_steel/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_LgRoom3Steel[] = INCGFX_U32("graphics/battle_environment/place_lg_room3_steel/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_LgRoom3Steel[] = INCGFX_U16("graphics/battle_environment/place_lg_room3_steel/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_LgRoom3Steel[] = INCGFX_U16("graphics/battle_environment/place_lg_room3_steel/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_LgRoom3Steel =
+{
+    .tileset = sBattleBackdropTiles_LgRoom3Steel,
+    .tilemap = sBattleBackdropTilemap_LgRoom3Steel,
+    .palette = sBattleBackdropPalette_LgRoom3Steel,
+    .paletteNight = sBattleBackdropPaletteNight_LgRoom3Steel,
+};
+
+static const u32 sBattleBackdropTiles_LgRoom4[] = INCGFX_U32("graphics/battle_environment/place_lg_room4/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_LgRoom4[] = INCGFX_U32("graphics/battle_environment/place_lg_room4/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_LgRoom4[] = INCGFX_U16("graphics/battle_environment/place_lg_room4/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_LgRoom4[] = INCGFX_U16("graphics/battle_environment/place_lg_room4/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_LgRoom4 =
+{
+    .tileset = sBattleBackdropTiles_LgRoom4,
+    .tilemap = sBattleBackdropTilemap_LgRoom4,
+    .palette = sBattleBackdropPalette_LgRoom4,
+    .paletteNight = sBattleBackdropPaletteNight_LgRoom4,
+};
+
 static const u32 sBattleBackdropTiles_Route315[] = INCGFX_U32("graphics/battle_environment/place_route315/tiles.png", ".4bpp.smol");
 static const u32 sBattleBackdropTilemap_Route315[] = INCGFX_U32("graphics/battle_environment/place_route315/map.bin", ".smolTM");
 static const u16 sBattleBackdropPalette_Route315[] = INCGFX_U16("graphics/battle_environment/place_route315/palette.pal", ".gbapal");
@@ -1535,6 +1595,11 @@ static const struct { u8 mapGroup, mapNum; const struct BattleBackdrop *backdrop
     { MAP_GROUP(MAP_BATTLE_GARDEN_MEADOW), MAP_NUM(MAP_BATTLE_GARDEN_MEADOW), &sBattleBackdrop_TxGardenMeadow },
     { MAP_GROUP(MAP_BATTLE_GARDEN_ORCHID_GARDEN), MAP_NUM(MAP_BATTLE_GARDEN_ORCHID_GARDEN), &sBattleBackdrop_TxGardenOrchid },
     { MAP_GROUP(MAP_BATTLE_GARDEN_RAINFOREST), MAP_NUM(MAP_BATTLE_GARDEN_RAINFOREST), &sBattleBackdrop_TxGardenRainforest },
+    { MAP_GROUP(MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM), MAP_NUM(MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM), &sBattleBackdrop_LgChampion },
+    { MAP_GROUP(MAP_EVER_GRANDE_CITY_DRAKES_ROOM), MAP_NUM(MAP_EVER_GRANDE_CITY_DRAKES_ROOM), &sBattleBackdrop_LgRoom4 },
+    { MAP_GROUP(MAP_EVER_GRANDE_CITY_GLACIAS_ROOM), MAP_NUM(MAP_EVER_GRANDE_CITY_GLACIAS_ROOM), &sBattleBackdrop_LgRoom3Steel },
+    { MAP_GROUP(MAP_EVER_GRANDE_CITY_PHOEBES_ROOM), MAP_NUM(MAP_EVER_GRANDE_CITY_PHOEBES_ROOM), &sBattleBackdrop_LgRoom2Fire },
+    { MAP_GROUP(MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM), MAP_NUM(MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM), &sBattleBackdrop_LgRoom1Ghost },
     { MAP_GROUP(MAP_FRIGO_CAVE_EXTERIOR), MAP_NUM(MAP_FRIGO_CAVE_EXTERIOR), &sBattleBackdrop_KmFrigoOutside },
     { MAP_GROUP(MAP_MATT_SHIP_DECK), MAP_NUM(MAP_MATT_SHIP_DECK), &sBattleBackdrop_TxMattShipDeck },
     { MAP_GROUP(MAP_MT_BATOK_LOWER_FACE), MAP_NUM(MAP_MT_BATOK_LOWER_FACE), &sBattleBackdrop_TxMtBatokFace },

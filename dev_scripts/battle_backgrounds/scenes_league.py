@@ -435,19 +435,21 @@ ROOMS = dict(
                pill=dict(pk="414a6a", pd="6a7b8b", ps="a4a49c", pg="d5d5cd", pr="e67341"), bottom=spike_floor,
                extras=spike_cones, cap=("a45252", "c5cd00", "d5d5cd"), pad_hi="t3"),   # its court lines are grey
     # rethemed to the members' types
-    ghost=dict(floor=dict(t0="4c4468", t1="5c547c", t2="746a94", t3="8478a4", ln="d8d0f0", cg="a494cc",
+    # rethemed (dev_scripts/league_town/retheme_rooms.py uses the same colours; rf0 and the rims' middle band are one
+    # palette slot in the rooms, and so are rf1 and the court's corner dots)
+    ghost=dict(floor=dict(t0="4c4468", t1="5c547c", t2="746a94", t3="8478a4", ln="d8d0f0", cg="4c4468",
                           rf0="3c3858", rf1="4c4468"),
                pill=dict(pk="2c2c44", pd="44445c", ps="54546c", pm="7c7898", pg="8c8c9c", py="6c6c7c",
                          gw0="8c64c4", gw1="b494e8", gw2="e8e0fc"), bottom=ghost_floor, extras=ghost_fires,
-               cap=("4c4468", "6c6c84", "a4a4bc")),
+               cap=("4c4468", "3c3858", "a4a4bc")),
     fire=dict(floor=dict(t0="5c4848", t1="6c5854", t2="8c7468", t3="a0887c", ln="f0cc94", cg="e0743c",
                          rf0="c44c30", rf1="e0743c"),
               pill=dict(pk="4c3434", pd="6c4038", fl1="c84c2c", fl2="ec8034", fl3="f8c45c"), bottom=lava,
-              cap=("5c4848", "7c6c68", "b4a49c")),
-    steel=dict(floor=dict(t0="6c7484", t1="848c9c", t2="a4acb8", t3="bcc4cc", ln="eef2f6", cg="5c6c84",
-                          rf0="4c5c78", rf1="6c7c94"),
+              cap=("5c4848", "c44c30", "b4a49c")),
+    steel=dict(floor=dict(t0="6c7484", t1="848c9c", t2="a4acb8", t3="bcc4cc", ln="eef2f6", cg="6c7c94",
+                          rf0="6c7890", rf1="6c7c94"),
                pill=dict(pk="3c4454", pd="646c7c", ps="8c94a4", pg="c4ccd8"), bottom=steel_floor, extras=girders,
-               cap=("6c7484", "949cac", "d4dae2")),
+               cap=("6c7484", "6c7890", "d4dae2")),
 )
 
 LEFT_PIT = Pit(-11.5, 7.2, -3.4, 14.2, depth=.9, ch=1.5)
@@ -605,11 +607,12 @@ SAT = dict(lg_room1=.36, lg_room2=.34, lg_room3=.30, lg_room4=.46, lg_champion=.
            lg_room1_ghost=.30, lg_room2_fire=.38, lg_room3_steel=.16)
 
 # The rooms are indoor maps, so only map entries work for them (checked before the sections, indoor or not).
-# The rethemed rooms are mockups for now: whichever look is picked takes the room's map.
+# Rooms 1-3 were rethemed in the game (owner, 26 December 2026: dev_scripts/league_town/retheme_rooms.py), so they take
+# the rethemed pictures; lg_room1-3 stay as mockups of the rooms as Hoenn left them.
 WHERE = dict(
-    lg_room1=["MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM"],
-    lg_room2=["MAP_EVER_GRANDE_CITY_PHOEBES_ROOM"],
-    lg_room3=["MAP_EVER_GRANDE_CITY_GLACIAS_ROOM"],
+    lg_room1_ghost=["MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM"],
+    lg_room2_fire=["MAP_EVER_GRANDE_CITY_PHOEBES_ROOM"],
+    lg_room3_steel=["MAP_EVER_GRANDE_CITY_GLACIAS_ROOM"],
     lg_room4=["MAP_EVER_GRANDE_CITY_DRAKES_ROOM"],
     lg_champion=["MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM"],
 )
