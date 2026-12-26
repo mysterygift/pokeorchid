@@ -1719,6 +1719,10 @@ static const struct SpriteFrameImage sPicTable_Faba[] = {
     overworld_ascending_frames(gObjectEventPic_Faba, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_ProfPalm[] = {
+    overworld_ascending_frames(gObjectEventPic_ProfPalm, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_ConstructionWorker[] = {
     overworld_ascending_frames(gObjectEventPic_ConstructionWorker, 2, 4),
 };

@@ -593,6 +593,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Cassia,                OBJ_EVENT_PAL_TAG_CASSIA},
     {gObjectEventPal_Matt,                  OBJ_EVENT_PAL_TAG_MATT}, // Orchid: Team Torrent's leader
     {gObjectEventPal_Faba,                  OBJ_EVENT_PAL_TAG_FABA}, // Orchid: Holon Leader Faba, by Beliot and bigboycrow
+    {gObjectEventPal_ProfPalm,              OBJ_EVENT_PAL_TAG_PROF_PALM}, // Orchid: Professor Palm
     {gObjectEventPal_MarlinPallet,          OBJ_EVENT_PAL_TAG_MARLIN_PALLET}, // Orchid: Marlin Co.'s pallets
     {gObjectEventPal_Linden,                OBJ_EVENT_PAL_TAG_LINDEN},
     {gObjectEventPal_SignalMachine,         OBJ_EVENT_PAL_TAG_SIGNAL_MACHINE}, // Orchid G10: the Tiksi Temple
