@@ -276,7 +276,7 @@ static void DrawHud(void)
         HudRect(30 + i * 5, 5, 32 + i * 5, 8, color);
     }
 
-    if (IndexOfSpriteTileTag(TAG_CLUB_HUD) != TAG_NONE)
+    if (IndexOfSpriteTileTag(TAG_CLUB_HUD) != 0xFF) // IndexOfSpriteTileTag gives 0xFF for a tag with no sheet
         CpuCopy32(sHudGfx, (void *)(OBJ_VRAM0 + GetSpriteTileStartByTag(TAG_CLUB_HUD) * TILE_SIZE_4BPP), sizeof(sHudGfx));
     sFx.hudDirty = FALSE;
 }
@@ -421,7 +421,7 @@ static void Light(void)
 // The bag or party screen resets every sprite; notice and rebuild.
 static bool32 SpritesIntact(void)
 {
-    return SpriteIs(sFx.hudId, &sHudTemplate) && IndexOfSpriteTileTag(TAG_CLUB_HUD) != TAG_NONE;
+    return SpriteIs(sFx.hudId, &sHudTemplate) && IndexOfSpriteTileTag(TAG_CLUB_HUD) != 0xFF;
 }
 
 static void ForgetSprites(void)

@@ -668,11 +668,29 @@ static s32 OrchidStartMenu_BannerX(void)
 }
 
 // Copy a block of canvas tiles (cols col0.., rows row0..row0+rows-1) to a sprite's tiles, in 1D OBJ order.
+// A sheet that failed to load (no room in OBJ VRAM) has no tiles: GetSpriteTileStartByTag gives 0xFFFF, and
+// both a copy and a sprite made through it land on tile 0xFFFF + n, which wraps onto the field sprites' tiles
+// (the player, the follower, people). So nothing here is drawn or created unless its sheet loaded.
+static bool32 OrchidSheetLoaded(u16 tileTag)
+{
+    return GetSpriteTileStartByTag(tileTag) != 0xFFFF;
+}
+
+static bool32 OrchidLoadSheet(const struct SpriteSheet *sheet)
+{
+    LoadSpriteSheet(sheet);
+    return OrchidSheetLoaded(sheet->tag);
+}
+
 static void OrchidCanvasToObjAt(u8 canvas, u16 tileTag, u32 tileOffset, u32 col0, u32 row0, u32 cols, u32 rows)
 {
     u8 *src = gWindows[canvas].tileData;
-    u8 *dst = (u8 *)(OBJ_VRAM0) + (GetSpriteTileStartByTag(tileTag) + tileOffset) * TILE_SIZE_4BPP;
+    u8 *dst;
     u32 r, c;
+
+    if (!OrchidSheetLoaded(tileTag))
+        return;
+    dst = (u8 *)(OBJ_VRAM0) + (GetSpriteTileStartByTag(tileTag) + tileOffset) * TILE_SIZE_4BPP;
 
     for (r = 0; r < rows; r++)
     {
@@ -808,7 +826,12 @@ static void OrchidStartMenu_CreatePill(void)
     sheet.data = gWindows[canvas].tileData;
     sheet.size = 64 * TILE_SIZE_4BPP; // 2 x 64x32 OBJs
     sheet.tag = TAG_OSM_PILL;
-    LoadSpriteSheet(&sheet);
+    if (!OrchidLoadSheet(&sheet))
+    {
+        RemoveWindow(canvas);
+        FreeSpritePaletteByTag(TAG_OSM_PILL_PAL);
+        return;
+    }
     OrchidCanvasToObj(canvas, TAG_OSM_PILL, 0, 0, 8, 4);
     OrchidCanvasToObj(canvas, TAG_OSM_PILL, 32, 8, 8, 4);
     RemoveWindow(canvas);
@@ -1014,7 +1037,18 @@ static void OrchidStartMenu_CreateIcons(void)
     banner.data = gOrchidStartBanner_Gfx + sOsmBannerLayout[n - 1][0] * TILE_SIZE_4BPP;
     banner.size = sOrchidBannerCount * 32 * TILE_SIZE_4BPP;
     banner.tag = TAG_OSM_BANNER;
-    LoadSpriteSheet(&banner);
+    tab.data = gOrchidStartBanner_Gfx; // placeholder contents, overwritten before it shows
+    tab.size = 64 * TILE_SIZE_4BPP;
+    tab.tag = TAG_OSM_TAB;
+    if (!OrchidLoadSheet(&banner) || !OrchidLoadSheet(&tab) || !OrchidLoadSheet(&icons))
+    {
+        FreeSpriteTilesByTag(TAG_OSM_BANNER);
+        FreeSpriteTilesByTag(TAG_OSM_TAB);
+        FreeSpriteTilesByTag(TAG_OSM_ICONS);
+        FreeSpritePaletteByTag(TAG_OSM_ICON_PAL);
+        FreeSpritePaletteByTag(TAG_OSM_OBJ_PAL);
+        return; // no room in OBJ VRAM: the menu still works (and closes), without its art
+    }
     for (i = 0; i < sOrchidBannerCount; i++)
     {
         sOrchidBannerSpriteIds[i] = CreateSprite(&sSpriteTemplate_OrchidBanner, x0 + 16, sOrchidBannerY + 64 * i + 32, 3);
@@ -1022,17 +1056,12 @@ static void OrchidStartMenu_CreateIcons(void)
     }
 
     // gold tab: 2 x 64x32 OBJs over the right 128 px, tiles filled by OrchidStartMenu_Select
-    tab.data = gOrchidStartBanner_Gfx; // placeholder contents, overwritten before it shows
-    tab.size = 64 * TILE_SIZE_4BPP;
-    tab.tag = TAG_OSM_TAB;
-    LoadSpriteSheet(&tab);
     for (i = 0; i < 2; i++)
     {
         sOrchidTabSpriteIds[i] = CreateSprite(&sSpriteTemplate_OrchidTab, OSM_TAB_SPRITE_X + 64 * i + 32, 0, 2);
         StartSpriteAnim(&gSprites[sOrchidTabSpriteIds[i]], i);
     }
 
-    LoadSpriteSheet(&icons);
     for (i = 0; i < n; i++)
     {
         u8 spriteId = CreateSprite(&sSpriteTemplate_OrchidIcon, x0 + 8, 0, 1);
@@ -1963,8 +1992,13 @@ static void OrchidSaveBall_Create(void)
         return; // save without the ball
     if (LoadSpritePalette(&pal) == 0xFF)
         return; // no free OBJ palette: save without the ball
-    LoadSpriteSheet(&ball);
-    LoadSpriteSheet(&sparkles);
+    if (!OrchidLoadSheet(&ball) || !OrchidLoadSheet(&sparkles))
+    {
+        FreeSpriteTilesByTag(TAG_OSM_BALL);
+        FreeSpriteTilesByTag(TAG_OSM_SPARKLES);
+        FreeSpritePaletteByTag(TAG_OSM_ICON_PAL);
+        return; // save without the ball
+    }
     sOrchidBallSpriteId = CreateSprite(&sSpriteTemplate_OrchidSaveBall, x + 8, OSM_BALL_Y + 8, 0);
     for (i = 0; i < ARRAY_COUNT(sOrchidSparkleSpriteIds); i++)
     {
@@ -2375,7 +2409,12 @@ static void ShowSaveInfoWindow(void)
     sheet.data = gWindows[canvas].tileData;
     sheet.size = OSV_SPRITES * 32 * TILE_SIZE_4BPP;
     sheet.tag = TAG_OSM_SAVE_CARD;
-    LoadSpriteSheet(&sheet);
+    if (!OrchidLoadSheet(&sheet))
+    {
+        RemoveWindow(canvas);
+        FreeSpritePaletteByTag(TAG_OSM_SAVE_PAL);
+        return; // no room in OBJ VRAM: save without the card
+    }
     for (k = 0; k < OSV_SPRITES; k++)
         OrchidCanvasToObjAt(canvas, TAG_OSM_SAVE_CARD, k * 32, (k % 2) * 8, (k / 2) * 4, 8, 4);
     RemoveWindow(canvas);
