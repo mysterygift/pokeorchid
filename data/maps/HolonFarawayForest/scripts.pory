@@ -1,0 +1,115 @@
+// Orchid G18: the Faraway Forest, through the Hidden Grotto behind Mirage Forest's Power Tree. Mew sits among seven of the forest's
+// Pokemon, turns into one of them and they scatter; find the real one. src/faraway_forest.c does the shapes and the shuffle.
+mapscripts HolonFarawayForest_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        special(FarawayForest_OnTransition)
+    }
+    // you come in from the grotto (or back after a wrong pick) facing into the forest
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_4, 0: FarawayForest_EventScript_FaceNorth
+    ]
+}
+
+script FarawayForest_EventScript_FaceNorth {
+    turnobject(LOCALID_PLAYER, DIR_NORTH)
+    setvar(VAR_TEMP_4, 1)
+}
+
+script FarawayForest_EventScript_Gathering {
+    lockall
+    applymovement(LOCALID_PLAYER, FarawayForest_Movement_StepUp)
+    waitmovement(0)
+    delay(20)
+    applymovement(LOCALID_FARAWAY_MEW, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    playmoncry(SPECIES_MEW, CRY_MODE_NORMAL)
+    waitmoncry
+    delay(40)
+    playse(SE_M_TELEPORT)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    special(FarawayForest_Transform)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    delay(30)
+    if (var(VAR_0x8005) == 0) {
+        applymovement(VAR_0x8004, FarawayForest_Movement_RunOffLeft)
+    } else {
+        applymovement(VAR_0x8004, FarawayForest_Movement_RunOffRight)
+    }
+    waitmovement(0)
+    removeobject(VAR_0x8004)
+    delay(30)
+    playse(SE_M_DOUBLE_TEAM)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    special(FarawayForest_Scatter)
+    delay(20)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    setvar(VAR_TEMP_1, 1)
+    releaseall
+}
+
+movement FarawayForest_Movement_StepUp {
+    walk_up
+}
+
+movement FarawayForest_Movement_RunOffLeft {
+    jump_in_place_left
+    walk_faster_left * 6
+}
+
+movement FarawayForest_Movement_RunOffRight {
+    jump_in_place_right
+    walk_faster_right * 6
+}
+
+script FarawayForest_EventScript_Pokemon {
+    lock
+    faceplayer
+    special(FarawayForest_BufferTalked)
+    playmoncry(VAR_0x8004, CRY_MODE_NORMAL)
+    if (flag(FLAG_CAUGHT_MEW) || var(VAR_TEMP_1) == 0) {
+        msgbox(format("{STR_VAR_1} looks at you calmly."), MSGBOX_DEFAULT)
+        waitmoncry
+        release
+        end
+    }
+    msgbox(format("{STR_VAR_1} stared at you, puzzled.\pSomething giggled in the trees..."), MSGBOX_DEFAULT)
+    waitmoncry
+    closemessage
+    special(FarawayForest_WarpBack)
+    waitstate
+}
+
+script FarawayForest_EventScript_Mew {
+    lock
+    faceplayer
+    playse(SE_M_TELEPORT)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    special(FarawayForest_RevealMew)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    playmoncry(SPECIES_MEW, CRY_MODE_ENCOUNTER)
+    msgbox(format("Mew: Myuu!!"), MSGBOX_DEFAULT)
+    waitmoncry
+    closemessage
+    setwildbattle(SPECIES_MEW, 70)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_MEW)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_FARAWAY_MEW)
+    special(FarawayForest_AfterBattle)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (!flag(FLAG_CAUGHT_MEW)) {
+        msgbox(format("Mew vanished into the trees... Something giggled, far off."), MSGBOX_DEFAULT)
+    }
+    release
+}
+
+script FarawayForest_EventScript_Leave {
+    lockall
+    setvar(VAR_FARAWAY_FOREST_STATE, 0)
+    warp(MAP_HOLON_MIRAGE_FOREST_EAST, 22, 1)
+    waitstate
+}

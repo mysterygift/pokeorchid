@@ -320,7 +320,7 @@ static const union AnimCmd *const sRegionMapPlayerIconAnimTable[] =
 static const mapsec_u8_t sMapSecIdsOffMap[] =
 {
     MAPSEC_BIRTH_ISLAND,
-    MAPSEC_FARAWAY_ISLAND
+    // Orchid G18: MAPSEC_FARAWAY_ISLAND is the Faraway Forest now, drawn on Mirage Forest's spot of the Holon map
 };
 
 static const u16 sFlyTargetIcons_Pal[] = INCGFX_U16("graphics/pokenav/region_map/fly_target_icons.png", ".gbapal");
@@ -1343,6 +1343,7 @@ static enum RegionMapType GetVoyageRegionMapType(u32 mapSecId)
     case MAPSEC_RESEARCH_TOWER:
     case MAPSEC_HOLON_LAKE:
     case MAPSEC_ASHFALL_CAVE:   // Orchid G15: inside Mirage Forest's volcano
+    case MAPSEC_FARAWAY_ISLAND: // Orchid G18: the Faraway Forest, hidden in Mirage Forest (no spot of its own)
         return REGION_MAP_HOLON;
     case MAPSEC_NEWMOON_ISLAND:
     case MAPSEC_FULLMOON_ISLAND:

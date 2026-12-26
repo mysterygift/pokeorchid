@@ -513,6 +513,11 @@ bool8 MetatileBehavior_IsPlayerFacingTVScreen(u8 metatileBehavior, u8 playerDir)
         return FALSE;
 }
 
+bool8 MetatileBehavior_IsHiddenGrotto(u8 metatileBehavior)
+{
+    return metatileBehavior == MB_HIDDEN_GROTTO;
+}
+
 bool8 MetatileBehavior_IsPC(u8 metatileBehavior)
 {
     if (metatileBehavior == MB_PC)

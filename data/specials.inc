@@ -704,3 +704,12 @@ gSpecials::
 	def_special NightSafari_DrawFeeders
 	def_special NightSafari_GetFeederInFront
 	def_special NightSafari_StockFeeder
+	def_special HiddenGrotto_BufferText
+	def_special HiddenGrotto_Warp
+	def_special FarawayForest_OnTransition
+	def_special FarawayForest_Transform
+	def_special FarawayForest_Scatter
+	def_special FarawayForest_BufferTalked
+	def_special FarawayForest_RevealMew
+	def_special FarawayForest_AfterBattle
+	def_special FarawayForest_WarpBack
