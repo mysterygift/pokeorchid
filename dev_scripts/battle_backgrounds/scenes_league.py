@@ -132,6 +132,20 @@ def emblem_door(a, c, x0, w=2.6, h=3.6, y0=0.0, z=WZ - .05):
     c.box(x0 - w / 2 + .3, y0 + h, z - .3, x0 + w / 2 - .3, y0 + h + .25, z, lambda *_: "lc", None, None, lambda *_: "ll")
 
 
+def row_dz(z):
+    """How much floor one screen row covers at distance z (the camera is level)."""
+    return z * z / (CAM_H * 150)
+
+
+def zcell(z):
+    """The spacing of the floor's cross lines at distance z: half squares near, whole or double squares far, so that
+    they stay at least two rows apart all the way back to the wall."""
+    for cell in (S / 2, S, 2 * S):
+        if cell >= 2.2 * row_dz(z):
+            return cell
+    return 2 * S
+
+
 def room_floor(a, c, court, ring, holes=()):
     """The tiled floor: each half square a pale cell with a darker outline; the darker row along the wall; the cream
     court lines and the half-coloured ring at the court's middle (court = x0, x1, z0, z1; ring = (x, z, r))."""
@@ -143,11 +157,11 @@ def room_floor(a, c, court, ring, holes=()):
                 return None
             if P.inside(x, z, max(.1, px * 1.1)):
                 return "wd"                                       # the navy rim round each hole
+        u = (x + 100) % (S / 2)
+        x_line = min(u, S / 2 - u) < max(.05, px * .6)            # the lines running back to the wall
+        z_line = (z + 100) % zcell(z) < max(.05, row_dz(z) * .9)  # the lines across, every row they can be told apart
         if z > WZ - S:                                            # the darker row along the wall's foot
-            u, v = (x + 100) % (S / 2), (z + 100) % (S / 2)
-            if min(u, v, S / 2 - u, S / 2 - v) < max(.07, px * 1.2):
-                return "t0"
-            return "t1" if (u > .2 and v > .2 and u < .6 and v < .6) else "t0"
+            return "t0" if x_line or z_line else "t1"
         lw_ = max(.1, px * 1.1)
         x0, x1, z0, z1 = court
         on_x = (abs(x - x0) < lw_ or abs(x - x1) < lw_) and z0 - lw_ < z < z1 + lw_
@@ -169,9 +183,9 @@ def room_floor(a, c, court, ring, holes=()):
                 return "rf0" if edge else "rf1"
             return "t0" if edge else "t1"
         u, v = (x + 100) % (S / 2), (z + 100) % (S / 2)
-        if px < .08 and min(u, v, S / 2 - u, S / 2 - v) < max(.05, px):
+        if x_line or z_line:
             return "t1"
-        if px < .06 and .26 < u < .54 and .26 < v < .54 and min(abs(u - .26), abs(u - .54), abs(v - .26), abs(v - .54)) < max(.05, px):
+        if zcell(z) == S / 2 and px < .07 and .26 < u < .54 and .26 < v < .54 and min(abs(u - .26), abs(u - .54), abs(v - .26), abs(v - .54)) < max(.05, px):
             return "t3"
         return "t2"
     c.ground(0, floor, 200)
