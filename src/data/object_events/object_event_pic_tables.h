@@ -1634,6 +1634,15 @@ static const struct SpriteFrameImage sPicTable_SignalMachine[] = {
     overworld_frame(gObjectEventPic_SignalMachine, 4, 4, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_MagmaStone[] = {
+    overworld_frame(gObjectEventPic_MagmaStone, 2, 2, 0),
+};
+
+// Orchid G15: the stone Nosepass shares the follower's frames (down, up, side; two of each)
+static const struct SpriteFrameImage sPicTable_NosepassStatue[] = {
+    overworld_ascending_frames(gObjectEventPic_Nosepass, 4, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_SignalMachineDead[] = {
     overworld_frame(gObjectEventPic_SignalMachine, 4, 4, 1),
 };

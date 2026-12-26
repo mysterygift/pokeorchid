@@ -797,5 +797,25 @@ const u16 gMetatileAttributes_MattShipDeck[] = INCBIN_U16("data/tilesets/seconda
 const u16 gMetatiles_NightSafari[] = INCBIN_U16("data/tilesets/secondary/night_safari/metatiles.bin");
 const u16 gMetatileAttributes_NightSafari[] = INCBIN_U16("data/tilesets/secondary/night_safari/metatile_attributes.bin");
 
+// Orchid G15: Holon Village's stone-brick town, a copy of gTileset_Holon (dev_scripts/g15_holon/inst_village.py)
+const u16 gMetatiles_HolonVillage[] = INCBIN_U16("data/tilesets/secondary/holon_village/metatiles.bin");
+const u16 gMetatileAttributes_HolonVillage[] = INCBIN_U16("data/tilesets/secondary/holon_village/metatile_attributes.bin");
+
+// Orchid G15: HolonCrystalCave, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_caves.py)
+const u16 gMetatiles_HolonCrystal[] = INCBIN_U16("data/tilesets/secondary/holon_crystal/metatiles.bin");
+const u16 gMetatileAttributes_HolonCrystal[] = INCBIN_U16("data/tilesets/secondary/holon_crystal/metatile_attributes.bin");
+
+// Orchid G15: HolonDragonsHollow, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_caves.py)
+const u16 gMetatiles_HolonHollow[] = INCBIN_U16("data/tilesets/secondary/holon_hollow/metatiles.bin");
+const u16 gMetatileAttributes_HolonHollow[] = INCBIN_U16("data/tilesets/secondary/holon_hollow/metatile_attributes.bin");
+
+// Orchid G15: HolonStrangeCave, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_caves.py)
+const u16 gMetatiles_HolonStrange[] = INCBIN_U16("data/tilesets/secondary/holon_strange/metatiles.bin");
+const u16 gMetatileAttributes_HolonStrange[] = INCBIN_U16("data/tilesets/secondary/holon_strange/metatile_attributes.bin");
+
+// Orchid G15: Ashfall Cave, a copy of gTileset_Cave (dev_scripts/g15_holon/inst_ashfall.py)
+const u16 gMetatiles_Ashfall[] = INCBIN_U16("data/tilesets/secondary/ashfall/metatiles.bin");
+const u16 gMetatileAttributes_Ashfall[] = INCBIN_U16("data/tilesets/secondary/ashfall/metatile_attributes.bin");
+
 const u16 gMetatiles_MeteorCrater[] = INCBIN_U16("data/tilesets/secondary/meteor_crater/metatiles.bin");
 const u16 gMetatileAttributes_MeteorCrater[] = INCBIN_U16("data/tilesets/secondary/meteor_crater/metatile_attributes.bin");

@@ -2118,39 +2118,41 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Focus Blast
 - Nasty Plot
 
-=== TRAINER_RICKY_4 ===
-Name: Ricky
-Class: Tuber M
-Pic: Tuber M
+=== TRAINER_HOLON_ORIN ===
+Name: Orin
+Class: Hiker
+Pic: Hiker
 Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PUPITAR_DELTA
+Level: 62
+
+SPECIES_GOLEM
+Level: 62
+
+SPECIES_TYRANITAR_DELTA
+Level: 64
+
+=== TRAINER_HOLON_WREN ===
+Name: Wren
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
 Music: Girl
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Linoone
-Level: 33
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-- Sand Attack
-- Pin Missile
-- Tail Whip
-- Surf
+SPECIES_BELLOSSOM_DELTA
+Level: 61
 
-=== TRAINER_RICKY_5 ===
-Name: Ricky
-Class: Tuber M
-Pic: Tuber M
-Gender: Male
-Music: Girl
-Double Battle: No
-AI: Check Bad Move
+SPECIES_ALTARIA_DELTA
+Level: 62
 
-Linoone
-Level: 36
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-- Sand Attack
-- Pin Missile
-- Tail Whip
-- Surf
+SPECIES_SYLVEON_DELTA
+Level: 62
 
 === TRAINER_RANDALL ===
 Name: Randall
@@ -2361,93 +2363,74 @@ Level: 64
 Machamp
 Level: 65
 
-=== TRAINER_WILTON_2 ===
-Name: Wilton
-Class: Cooltrainer
-Pic: Cooltrainer M
+=== TRAINER_HOLON_PIP ===
+Name: Pip
+Class: Bug Catcher
+Pic: Bug Catcher
 Gender: Male
-Music: Cool
-Items: Hyper Potion
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Electrike
-Level: 26
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+SPECIES_HERACROSS
+Level: 61
 
-Wailmer
-Level: 26
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+SPECIES_YANMEGA
+Level: 62
 
-Makuhita
-Level: 26
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+SPECIES_ARMALDO_DELTA
+Level: 62
 
-=== TRAINER_WILTON_3 ===
-Name: Wilton
-Class: Cooltrainer
-Pic: Cooltrainer M
+=== TRAINER_HOLON_TARO ===
+Name: Taro
+Class: Black Belt
+Pic: Black Belt
 Gender: Male
-Music: Cool
-Items: Hyper Potion
+Music: Intense
 Double Battle: No
 AI: Basic Trainer
 
-Manectric
-Level: 29
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+SPECIES_HARIYAMA
+Level: 62
 
-Wailmer
-Level: 29
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+SPECIES_PANGORO_DELTA
+Level: 63
 
-Makuhita
-Level: 29
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+SPECIES_GALLADE_DELTA
+Level: 63
 
-=== TRAINER_WILTON_4 ===
-Name: Wilton
-Class: Cooltrainer
-Pic: Cooltrainer M
+=== TRAINER_ASHFALL_DAX ===
+Name: Dax
+Class: Black Belt
+Pic: Black Belt
 Gender: Male
-Music: Cool
-Items: Full Restore
+Music: Intense
 Double Battle: No
 AI: Basic Trainer
 
-Manectric
-Level: 32
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+SPECIES_HITMONTOP
+Level: 62
 
-Wailmer
-Level: 32
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+SPECIES_CONKELDURR
+Level: 63
 
-Makuhita
-Level: 32
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
-
-=== TRAINER_WILTON_5 ===
-Name: Wilton
-Class: Cooltrainer
-Pic: Cooltrainer M
+=== TRAINER_ASHFALL_TOBIN ===
+Name: Tobin
+Class: Camper
+Pic: Camper
 Gender: Male
-Music: Cool
-Items: Full Restore
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Manectric
-Level: 35
-IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+SPECIES_CAMERUPT
+Level: 62
 
-Wailmer
-Level: 35
-IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+SPECIES_NINETALES_DELTA
+Level: 62
 
-Hariyama
-Level: 35
-IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+SPECIES_FLAREON_DELTA
+Level: 63
 
 === TRAINER_SEVII_STANLY ===
 Name: Stanly
@@ -2661,71 +2644,56 @@ Level: 67
 Girafarig
 Level: 68
 
-=== TRAINER_BROOKE_2 ===
-Name: Brooke
-Class: Cooltrainer
-Pic: Cooltrainer F
-Gender: Female
-Music: Cool
-Items: Hyper Potion
+=== TRAINER_ASHFALL_KADE ===
+Name: Kade
+Class: Black Belt
+Pic: Black Belt
+Gender: Male
+Music: Intense
 Double Battle: No
 AI: Basic Trainer
 
-Wingull
-Level: 26
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+SPECIES_BRELOOM
+Level: 63
 
-Numel
-Level: 26
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+SPECIES_LUCARIO
+Level: 64
 
-Roselia
-Level: 26
-IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
-
-=== TRAINER_BROOKE_3 ===
-Name: Brooke
-Class: Cooltrainer
-Pic: Cooltrainer F
-Gender: Female
-Music: Cool
-Items: Hyper Potion
+=== TRAINER_ASHFALL_GORRAN ===
+Name: Gorran
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
 Double Battle: No
 AI: Basic Trainer
 
-Pelipper
-Level: 29
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+SPECIES_TORKOAL
+Level: 63
 
-Numel
-Level: 29
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+SPECIES_RHYPERIOR
+Level: 64
 
-Roselia
-Level: 29
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+SPECIES_FLYGON_DELTA
+Level: 64
 
-=== TRAINER_BROOKE_4 ===
-Name: Brooke
-Class: Cooltrainer
-Pic: Cooltrainer F
+=== TRAINER_ASHFALL_SELA ===
+Name: Sela
+Class: Picnicker
+Pic: Picnicker
 Gender: Female
-Music: Cool
-Items: Full Restore
+Music: Girl
 Double Battle: No
 AI: Basic Trainer
 
-Pelipper
-Level: 32
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+SPECIES_ARCANINE
+Level: 63
 
-Numel
-Level: 32
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+SPECIES_CHARMELEON_DELTA
+Level: 63
 
-Roselia
-Level: 32
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+SPECIES_DRIFBLIM_DELTA
+Level: 64
 
 === TRAINER_BROOKE_5 ===
 Name: Brooke

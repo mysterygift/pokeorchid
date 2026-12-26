@@ -1,4 +1,12 @@
-mapscripts HolonMirageForest_MapScripts {}
+// Orchid G15: Mirage Forest is four maps (this one, _North, _East, _South); all four share its weather, the Adventurer's
+mapscripts HolonMirageForest_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(HolonForest_SetWeather)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(HolonForest_LayWeather)
+    }
+}
 
 script HolonMirageForest_EventScript_Sailor {
     lock
@@ -13,11 +21,140 @@ script Holon_SailorReturnPlaceholder {
 }
 
 script HolonMirageForest_EventScript_Lass {
-    msgbox(format("Folks call this the Mirage Forest. The trails twist so much they seem to move. Keep to the path east and you'll reach Holon Village."), MSGBOX_NPC)
+    msgbox(format("Folks call this the Mirage Forest. The trails twist so much they seem to move. Both of them come out at the gatehouse to Holon Village in the end."), MSGBOX_NPC)
 }
 
 script HolonMirageForest_EventScript_Sign {
-    msgbox(format("Mirage Forest\nHolon Village: follow the path east."), MSGBOX_SIGN)
+    msgbox(format("Mirage Forest\nHolon Village: follow either trail east."), MSGBOX_SIGN)
+}
+
+// ---------------------------------------------------------------- the Adventurer's camp: the forest's weather
+script HolonForest_EventScript_Adventurer {
+    lock
+    faceplayer
+    if (!flag(FLAG_TEMP_1)) {
+        msgbox(format("I've walked this forest for years. It looks different in every weather, and so do its paths.\pMy Castform can bring on any weather you like. Shall we change it?"), MSGBOX_YESNO)
+    } else {
+        msgbox(format("Another change of weather?"), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("The forest will keep."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    setflag(FLAG_TEMP_1)
+    message(format("Which weather?"))
+    waitmessage
+    dynmultichoice(0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, "Clear skies", "Harsh sun", "Rain", "Hail", "Leave it")
+    if (var(VAR_RESULT) > 3) {
+        msgbox(format("Then we'll leave it as it is."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    copyvar(VAR_0x8004, VAR_RESULT)
+    closemessage
+    playmoncry(SPECIES_CASTFORM, CRY_MODE_NORMAL)
+    waitmoncry
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    callnative(HolonForest_ChangeWeather)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    switch (var(VAR_HOLON_FOREST_WEATHER)) {
+        case 0: msgbox(format("There. The forest as most people know it."), MSGBOX_DEFAULT)
+        case 1: msgbox(format("Feel that heat. Things that were full of water won't be for long."), MSGBOX_DEFAULT)
+        case 2: msgbox(format("Rain, and plenty of it. Dry places won't stay dry."), MSGBOX_DEFAULT)
+        case 3: msgbox(format("The lagoon will freeze over in this. Out on the ice, start from the shrine and work back."), MSGBOX_DEFAULT)
+    }
+    release
+}
+
+script HolonForest_EventScript_Castform {
+    lock
+    faceplayer
+    playmoncry(SPECIES_CASTFORM, CRY_MODE_NORMAL)
+    msgbox(format("Castform: Fwoo!"), MSGBOX_DEFAULT)
+    waitmoncry
+    release
+}
+
+script HolonForest_EventScript_Fisherman {
+    msgbox(format("The coral down here only grows where the forest meets the sea. Holon's the only place I've seen it so pale."), MSGBOX_NPC)
+}
+
+script HolonForest_EventScript_CamperNorth {
+    msgbox(format("That shrine on the lagoon's island... nobody goes near it. They say the cave behind it comes out somewhere else entirely."), MSGBOX_NPC)
+}
+
+script HolonForest_EventScript_CamperEast {
+    msgbox(format("See the mountain? There's a cave right up under its peak. It's warm inside, even at night."), MSGBOX_NPC)
+}
+
+// ---------------------------------------------------------------- the forest's Trainers
+script HolonForest_EventScript_Picnicker {
+    trainerbattle_single(TRAINER_HOLON_WREN, HolonForest_Text_WrenIntro, HolonForest_Text_WrenDefeat)
+    msgbox(HolonForest_Text_WrenPost, MSGBOX_AUTOCLOSE)
+}
+
+text HolonForest_Text_WrenIntro {
+    format("I came for the coral and stayed for the Pokémon! Have you seen what lives out here?")
+}
+
+text HolonForest_Text_WrenDefeat {
+    format("You've seen them now, anyway.")
+}
+
+text HolonForest_Text_WrenPost {
+    format("The colours here are all wrong, but in a nice way. Like a picture someone painted from memory.")
+}
+
+script HolonForest_EventScript_BlackBelt {
+    trainerbattle_single(TRAINER_HOLON_TARO, HolonForest_Text_TaroIntro, HolonForest_Text_TaroDefeat)
+    msgbox(HolonForest_Text_TaroPost, MSGBOX_AUTOCLOSE)
+}
+
+text HolonForest_Text_TaroIntro {
+    format("I train on the long trail. Up and round, up and round! Show me your stamina!")
+}
+
+text HolonForest_Text_TaroDefeat {
+    format("You've got legs and fists both.")
+}
+
+text HolonForest_Text_TaroPost {
+    format("The trail goes the long way round on purpose. It's good for you.")
+}
+
+script HolonForest_EventScript_Hiker {
+    trainerbattle_single(TRAINER_HOLON_ORIN, HolonForest_Text_OrinIntro, HolonForest_Text_OrinDefeat)
+    msgbox(HolonForest_Text_OrinPost, MSGBOX_AUTOCLOSE)
+}
+
+text HolonForest_Text_OrinIntro {
+    format("These hills are made of the same rock as the volcano. Same as my Pokémon, near enough!")
+}
+
+text HolonForest_Text_OrinDefeat {
+    format("Crumbled like old ash.")
+}
+
+text HolonForest_Text_OrinPost {
+    format("The gully's dry most days. After a good rain you'd hardly know it.")
+}
+
+script HolonForest_EventScript_BugCatcher {
+    trainerbattle_single(TRAINER_HOLON_PIP, HolonForest_Text_PipIntro, HolonForest_Text_PipDefeat)
+    msgbox(HolonForest_Text_PipPost, MSGBOX_AUTOCLOSE)
+}
+
+text HolonForest_Text_PipIntro {
+    format("Shh! You'll scare them off! Well, now you have to battle me.")
+}
+
+text HolonForest_Text_PipDefeat {
+    format("They all flew off anyway.")
+}
+
+text HolonForest_Text_PipPost {
+    format("The bugs in the south woods hide under the big leaves when it rains.")
 }
 
 script HolonMirageForest_EventScript_Researcher1 {

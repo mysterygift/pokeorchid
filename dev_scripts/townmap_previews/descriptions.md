@@ -361,6 +361,9 @@ A forest west of Holon Village, where the ship comes in. Its paths twist so much
 ### Holon Lake (MAPSEC_HOLON_LAKE)
 A lake south of Holon Village, ringed by carved stone pillars that hum. Two stone domes on its shore have long been sealed.
 
+### Ashfall Cave (MAPSEC_ASHFALL_CAVE)
+A cave inside the volcano at the far end of Mirage Forest. Its lower floors run hot, and lava glows in the deepest rooms.
+
 ### Fullmoon Island (MAPSEC_FULLMOON_ISLAND)
 A quiet island far out at sea, reached by boat from Wavebreak Town. It is said to be at its most beautiful under a full moon.
 

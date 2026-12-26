@@ -28,6 +28,7 @@ static const struct { u16 item; u32 price; } sRelics[] = {
 static const u16 sFossils[][2] = {
     {ITEM_HELIX_FOSSIL,  SPECIES_OMANYTE},
     {ITEM_DOME_FOSSIL,   SPECIES_KABUTO},
+    {ITEM_HOLON_FOSSIL,  SPECIES_KABUTO_DELTA}, // Orchid G15: from the crystal cave under Holon Lake
     {ITEM_OLD_AMBER,     SPECIES_AERODACTYL},
     {ITEM_ROOT_FOSSIL,   SPECIES_LILEEP},
     {ITEM_CLAW_FOSSIL,   SPECIES_ANORITH},

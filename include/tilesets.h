@@ -185,5 +185,10 @@ extern const struct Tileset gTileset_MattShipCabins;
 extern const struct Tileset gTileset_MattShipCanteen;
 extern const struct Tileset gTileset_MattShipBridge;
 extern const struct Tileset gTileset_MattShipDeck;
+extern const struct Tileset gTileset_HolonVillage;
+extern const struct Tileset gTileset_HolonCrystal;
+extern const struct Tileset gTileset_HolonHollow;
+extern const struct Tileset gTileset_HolonStrange;
+extern const struct Tileset gTileset_Ashfall;
 
 #endif //GUARD_tilesets_H

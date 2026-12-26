@@ -92,8 +92,8 @@
 #define TRAINER_SEVII_MILO                   66
 #define TRAINER_SILPH_IMPOSTOR_UBE           67 // G9: the false President, Silph 3F (was TRAINER_RICKY_2)
 #define TRAINER_SILPH_IMPOSTOR_LODGE         68 // G9: the false President again, Snowbound Lodge (was TRAINER_RICKY_3)
-#define TRAINER_RICKY_4                      69 // FREE
-#define TRAINER_RICKY_5                      70 // FREE
+#define TRAINER_HOLON_ORIN                   69 // Orchid G15: Mirage Forest East, the hills (was TRAINER_RICKY_4)
+#define TRAINER_HOLON_WREN                   70 // Orchid G15: Mirage Forest, by the coral coast (was TRAINER_RICKY_5)
 #define TRAINER_RANDALL                      71
 #define TRAINER_PARKER                       72
 #define TRAINER_GEORGE                       73
@@ -107,10 +107,10 @@
 #define TRAINER_SEVII_SAMIR                  81
 #define TRAINER_SEVII_DENISE                 82
 #define TRAINER_SEVII_EARL                   83
-#define TRAINER_WILTON_2                     84 // FREE
-#define TRAINER_WILTON_3                     85 // FREE
-#define TRAINER_WILTON_4                     86 // FREE
-#define TRAINER_WILTON_5                     87 // FREE
+#define TRAINER_HOLON_PIP                    84 // Orchid G15: Mirage Forest South, the south woods (was TRAINER_WILTON_2)
+#define TRAINER_HOLON_TARO                   85 // Orchid G15: Mirage Forest North, the north trail (was TRAINER_WILTON_3)
+#define TRAINER_ASHFALL_DAX                  86 // Orchid G15: Ashfall Cave 1F (was TRAINER_WILTON_4)
+#define TRAINER_ASHFALL_TOBIN                87 // Orchid G15: Ashfall Cave 1F (was TRAINER_WILTON_5)
 #define TRAINER_SEVII_STANLY                 88
 #define TRAINER_MARY                         89
 #define TRAINER_ALEXIA                       90
@@ -124,9 +124,9 @@
 #define TRAINER_SEVII_JACKSON                98
 #define TRAINER_SEVII_LEROY                  99
 #define TRAINER_SEVII_MICHELLE               100
-#define TRAINER_BROOKE_2                    101 // FREE
-#define TRAINER_BROOKE_3                    102 // FREE
-#define TRAINER_BROOKE_4                    103 // FREE
+#define TRAINER_ASHFALL_KADE                101 // Orchid G15: Ashfall Cave B2F (was TRAINER_BROOKE_2)
+#define TRAINER_ASHFALL_GORRAN              102 // Orchid G15: Ashfall Cave B2F (was TRAINER_BROOKE_3)
+#define TRAINER_ASHFALL_SELA                103 // Orchid G15: Ashfall Cave B2F (was TRAINER_BROOKE_4)
 #define TRAINER_BROOKE_5                    104 // FREE
 #define TRAINER_SEVII_BRANDON                105
 #define TRAINER_SEVII_CLIFFORD               106

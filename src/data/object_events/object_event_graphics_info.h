@@ -5575,6 +5575,44 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SignalMachine = {
     .images = sPicTable_SignalMachine,
 };
 
+// Orchid G15: the Magma Stone lying on Mt. Drake B1F (16x16, its own palette)
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MagmaStone = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MAGMA_STONE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_MagmaStone,
+};
+
+// Orchid G15: a stone Nosepass in the Dragons' Hollow. It only ever faces: north as found, south once turned round
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NosepassStatue = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NOSEPASS_STATUE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = FALSE,
+    .compressed = OW_GFX_COMPRESS,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Following,
+    .images = sPicTable_NosepassStatue,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SignalMachineDead = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_SIGNAL_MACHINE,

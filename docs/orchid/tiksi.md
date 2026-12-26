@@ -682,7 +682,7 @@ the game's own rules (one-way edges, ledges, handholds, water) and lists what ca
 - **Oriel** counts the Unown letters the player has caught, and gives something at 10, 20 and 28.
 - **Route 410** has a new Trainer, two items and two hidden ones.
 
-**The vents** are under Mt. Drake's first floor, down a ladder that appears once Matt is beaten. Eight pairs of steam vents throw the player across the lava. Heatran (72), three Trainers (70 to 73), three items and a hidden one.
+**The vents** are under Mt. Drake's first floor, down a ladder that appears once Matt is beaten. Eight pairs of steam vents throw the player across the lava. Three Trainers (70 to 73), three items and a hidden one, and the Magma Stone where Heatran stood (G15 moved Heatran to Ashfall Cave on Holon: the stone wakes it there).
 
 **The three lakes:** Rasa through a gap in the trees west of Ube City, Ingat through a cave on Route 406, Tekad through one on Route 408. They can be visited at any time. Mesprit, Uxie and Azelf (70) wake in the caves on their islands after Matt.
 
@@ -723,7 +723,7 @@ Temple hall (Lv 78, `FLAG_CAUGHT_REGIGIGAS`), and the five giants now come back 
 
 1. **Do worn, carved stones count as man-made inside the shrines?** The plan has none inside, only natural rock, and keeps carvings for outdoors, the Tiksi Temple and Tanoby.
 2. **Is the Merlion Pokémon still part of Matt's last scene?** `TODO.md` has it captured there. If so, it's needed by phase 9.
-3. **Heatran in the vents?** It went in with phase 10.
+3. **Heatran in the vents?** It went in with phase 10; G15 moved it to Holon's Ashfall Cave and left the Magma Stone in its place.
 4. **Who is Matt's lieutenant?** Shelly has been beaten in Tosa, and has her own ending at the casino.
 5. **The names:** Rimba Wood, Lakes Rasa, Ingat and Tekad, the Snowbound Lodge and the Tiksi Temple are drafts, apart from the last, which is in `TODO.md`.
 6. **Four more Diamond and Pearl songs** are in the owner's `dppt conv` folder. If they're meant for Tiksi, which places are they for?

@@ -2,7 +2,19 @@ raw `
 HolonLake_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, HolonLake_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, HolonLake_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, HolonLake_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, HolonLake_OnFrame
 	.byte 0
+
+@ Orchid G15: back from the crystal cave with its light on (VAR_HOLON_LAKE_PILLARS 4), the beam crosses the lake
+HolonLake_OnFrame:
+	map_script_2 VAR_HOLON_LAKE_PILLARS, 4, HolonLake_EventScript_EastDomeOpens
+	.2byte 0
+
+@ Orchid G15: the pillars as far as they're tuned, and the domes that are open (src/holon_places.c)
+HolonLake_OnLoad:
+	callnative HolonLake_Lay
+	end
 
 HolonLake_OnTransition:
 	setflag FLAG_VISITED_HOLON_LAKE
@@ -150,6 +162,105 @@ script HolonLake_EventScript_SealedDome {
     msgbox(format("The doorway is sealed with a carved stone slab. A diamond is cut into its face."), MSGBOX_SIGN)
 }
 
+// ---------------------------------------------------------------- Orchid G15: the three pillars, tuned strongest first
+script HolonLake_EventScript_DomeResearcher {
+    lock
+    faceplayer
+    if (flag(FLAG_HOLON_PILLARS_TUNED)) {
+        msgbox(format("The dome opened the moment the last pillar sang. I've been standing here with my mouth open ever since."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    if (!flag(FLAG_HOLON_GOT_TRANSCEIVER)) {
+        msgbox(format("The pillars out on the lake hum, all three of them, but not the same. This dome's been sealed as long as anyone remembers.\pTake this. It picks up the hum, so you can hear it for yourself."), MSGBOX_DEFAULT)
+        giveitem(ITEM_HOLON_TRANSCEIVER)
+        if (var(VAR_RESULT) == FALSE) {
+            release
+            end
+        }
+        setflag(FLAG_HOLON_GOT_TRANSCEIVER)
+    }
+    msgbox(format("The loudest one leads."), MSGBOX_DEFAULT)
+    release
+}
+
+script HolonLake_EventScript_PillarStrong {
+    setvar(VAR_0x8004, 0)
+    goto(HolonLake_EventScript_Pillar)
+}
+
+script HolonLake_EventScript_PillarSteady {
+    setvar(VAR_0x8004, 1)
+    goto(HolonLake_EventScript_Pillar)
+}
+
+script HolonLake_EventScript_PillarFaint {
+    setvar(VAR_0x8004, 2)
+    goto(HolonLake_EventScript_Pillar)
+}
+
 script HolonLake_EventScript_Pillar {
-    msgbox(format("A tall carved pillar rising out of the lake. It hums faintly."), MSGBOX_SIGN)
+    lock
+    if (!checkitem(ITEM_HOLON_TRANSCEIVER)) {
+        msgbox(format("A tall carved pillar rising out of the lake. It hums faintly."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    if (flag(FLAG_HOLON_PILLARS_TUNED)) {
+        msgbox(format("The pillar's band of light is steady. The Transceiver hums along with it."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    switch (var(VAR_0x8004)) {
+        case 0: msgbox(format("The Transceiver crackles. This pillar's hum is strong."), MSGBOX_DEFAULT)
+        case 1: msgbox(format("The Transceiver crackles. This pillar's hum is steady."), MSGBOX_DEFAULT)
+        case 2: msgbox(format("The Transceiver crackles. This pillar's hum is faint."), MSGBOX_DEFAULT)
+    }
+    msgbox(format("Tune the Transceiver to it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        release
+        end
+    }
+    closemessage
+    callnative(HolonLake_Tune)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            playse(SE_FAILURE)
+            waitse
+            msgbox(format("The hum stuttered... Every pillar on the lake went dark."), MSGBOX_DEFAULT)
+        case 1:
+            playse(SE_M_DETECT)
+            waitse
+            msgbox(format("The pillar's carving lit up!"), MSGBOX_DEFAULT)
+        case 2:
+            playse(SE_M_DETECT)
+            waitse
+            msgbox(format("The pillar's carving lit up!\pAll three pillars are humming together..."), MSGBOX_DEFAULT)
+            closemessage
+            setflag(FLAG_HOLON_PILLARS_TUNED)
+            callnative(Holon_SetSphereGlow)
+            playse(SE_M_REFLECT)
+            waitse
+            delay(30)
+            playse(SE_M_ROCK_THROW)
+            callnative(HolonLake_OpenWestDome)
+            waitse
+            msgbox(format("Somewhere across the lake, stone ground against stone."), MSGBOX_DEFAULT)
+        case 3:
+            msgbox(format("This pillar is already humming along."), MSGBOX_DEFAULT)
+    }
+    release
+}
+
+// the crystal cave's light crosses the lake to the east dome, the first time you come out after lighting the big crystal
+script HolonLake_EventScript_EastDomeOpens {
+    lockall
+    playse(SE_M_REFLECT)
+    waitse
+    callnative(HolonLake_OpenEastDome)
+    playse(SE_M_ROCK_THROW)
+    waitse
+    msgbox(format("A beam of light shot out of the west dome, straight across the lake...\pThe slab over the east dome slid aside!"), MSGBOX_DEFAULT)
+    setvar(VAR_HOLON_LAKE_PILLARS, 5)
+    releaseall
 }

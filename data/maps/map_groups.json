@@ -458,6 +458,9 @@
   ],
   "gMapGroup_Holon": [
     "HolonMirageForest",
+    "HolonMirageForest_North",
+    "HolonMirageForest_East",
+    "HolonMirageForest_South",
     "HolonVillage",
     "HolonVillage_PokemonCenter_1F",
     "HolonVillage_Mart",
@@ -471,7 +474,15 @@
     "HolonVillage_RuinsHouse",
     "HolonResearchTower_1F",
     "HolonResearchTower_2F",
-    "HolonLake"
+    "HolonLake",
+    "HolonCrystalCave",
+    "HolonDragonsHollow",
+    "HolonStrangeCave",
+    "AshfallCave_1F",
+    "AshfallCave_B1F",
+    "AshfallCave_B2F",
+    "AshfallCave_B3F",
+    "AshfallCave_B4F"
   ],
   "gMapGroup_Sevii": [
     "OneIsland",

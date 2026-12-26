@@ -1,0 +1,44 @@
+// Orchid G15: Heatran's chamber. Held at the footprints, the Magma Stone wakes it; it comes back each visit until caught
+mapscripts AshfallCave_B4F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_11)
+    }
+}
+
+script AshfallCave_EventScript_Footprints {
+    lock
+    if (flag(FLAG_CAUGHT_HEATRAN)) {
+        msgbox(format("Two huge footprints, sunk deep in the rock. They're still warm."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    if (!checkitem(ITEM_MAGMA_STONE)) {
+        msgbox(format("Two huge footprints, sunk deep in the rock. They're cold, as if they were waiting for something hot."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    msgbox(format("The Magma Stone is burning in your Bag! The footprints start to glow..."), MSGBOX_DEFAULT)
+    closemessage
+    playse(SE_M_FLAME_WHEEL)
+    waitse
+    clearflag(FLAG_TEMP_11)
+    addobject(LOCALID_ASHFALL_HEATRAN)
+    playmoncry(SPECIES_HEATRAN, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_HEATRAN, 75)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_HEATRAN)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_ASHFALL_HEATRAN)
+    setflag(FLAG_TEMP_11)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (!flag(FLAG_CAUGHT_HEATRAN)) {
+        msgbox(format("It sank back into the rock. The footprints are still glowing."), MSGBOX_DEFAULT)
+    }
+    release
+}

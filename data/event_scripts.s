@@ -578,6 +578,17 @@ gStdScripts_End::
 	.include "data/maps/HolonResearchTower_1F/scripts.inc" @ holon-maps
 	.include "data/maps/HolonResearchTower_2F/scripts.inc" @ holon-maps
 	.include "data/maps/HolonLake/scripts.inc" @ holon-maps
+	.include "data/maps/HolonMirageForest_North/scripts.inc" @ holon-maps (G15)
+	.include "data/maps/HolonMirageForest_East/scripts.inc" @ holon-maps (G15)
+	.include "data/maps/HolonMirageForest_South/scripts.inc" @ holon-maps (G15)
+	.include "data/maps/HolonCrystalCave/scripts.inc" @ holon-maps (G15)
+	.include "data/maps/HolonDragonsHollow/scripts.inc" @ holon-maps (G15)
+	.include "data/maps/HolonStrangeCave/scripts.inc" @ holon-maps (G15)
+	.include "data/maps/AshfallCave_1F/scripts.inc" @ holon-maps (G15)
+	.include "data/maps/AshfallCave_B1F/scripts.inc" @ holon-maps (G15)
+	.include "data/maps/AshfallCave_B2F/scripts.inc" @ holon-maps (G15)
+	.include "data/maps/AshfallCave_B3F/scripts.inc" @ holon-maps (G15)
+	.include "data/maps/AshfallCave_B4F/scripts.inc" @ holon-maps (G15)
 	.include "data/maps/OneIsland/scripts.inc" @ sevii-maps
 	.include "data/maps/TwoIsland/scripts.inc" @ sevii-maps
 	.include "data/maps/ThreeIsland/scripts.inc" @ sevii-maps

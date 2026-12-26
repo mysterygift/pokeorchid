@@ -167,7 +167,7 @@ SternHolon_EventScript_WhereTo_4:
 # 97 "data/scripts/stern_holon.pory"
 	delay 90
 # 98 "data/scripts/stern_holon.pory"
-	warpsilent MAP_HOLON_MIRAGE_FOREST, 5, 36
+	warpsilent MAP_HOLON_MIRAGE_FOREST, 5, 28
 # 99 "data/scripts/stern_holon.pory"
 	waitstate
 	goto SternHolon_EventScript_WhereTo_1

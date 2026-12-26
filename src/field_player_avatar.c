@@ -1,5 +1,6 @@
 #include "global.h"
 #include "abyssal_ruins.h"
+#include "holon_places.h"
 #include "beams.h"
 #include "main.h"
 #include "bike.h"
@@ -1058,7 +1059,8 @@ static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
             x = gObjectEvents[objectEventId].currentCoords.x;
             y = gObjectEvents[objectEventId].currentCoords.y;
             MoveCoords(direction, &x, &y);
-            if (GetCollisionAtCoords(&gObjectEvents[objectEventId], x, y, direction) == COLLISION_NONE
+            enum Collision collision = GetCollisionAtCoords(&gObjectEvents[objectEventId], x, y, direction);
+            if ((collision == COLLISION_NONE || (collision == COLLISION_IMPASSABLE && Ashfall_BoulderCanSink(x, y)))   // Orchid G15: into lava, where it sinks
              && MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)) == FALSE
              && !RegolisShrine_StopsBoulder(x, y)
              && !SeviiGyms_StopsBoulder(x, y)
@@ -1936,6 +1938,7 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
         Tiksi_BoulderPushed(boulder);
         SeviiGyms_BoulderPushed(boulder);
         AbyssalRuins_BoulderPushed(boulder);
+        Ashfall_BoulderPushed(boulder); // Orchid G15: into lava, it sinks
         MarlinCo_PalletPushed(boulder);
     }
     return FALSE;

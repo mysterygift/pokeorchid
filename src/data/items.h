@@ -14558,55 +14558,55 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_AlphKey,
     },
 
-    [ITEM_KEY_TO_ROOM_2] =
+    [ITEM_MAGMA_STONE] = // Orchid G15: was Key to Room 2. On Mt. Drake B1F; it wakes Heatran in Ashfall Cave (icon: the Meteorite's, recoloured, V2)
     {
-        .name = ITEM_NAME("Key to Room 2"),
-        .pluralName = ITEM_PLURAL_NAME("Keys to Room 2"),
+        .name = ITEM_NAME("Magma Stone"),
+        .pluralName = ITEM_PLURAL_NAME("Magma Stones"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A key that opens a\n"
-            "door inside the\n"
-            "Abandoned Ship."),
+            "Magma remains sealed\n"
+            "inside this warm\n"
+            "stone."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_KeyToRoom2,
-        .iconPalette = gItemIconPalette_Key,
+        .iconPic = gItemIcon_MagmaStone,
+        .iconPalette = gItemIconPalette_MagmaStone,
     },
 
-    [ITEM_KEY_TO_ROOM_4] =
+    [ITEM_HOLON_TRANSCEIVER] = // Orchid G15: was Key to Room 4. From the Researcher by Holon Lake's west dome (icon: the Devon Scope's)
     {
-        .name = ITEM_NAME("Key to Room 4"),
-        .pluralName = ITEM_PLURAL_NAME("Keys to Room 4"),
+        .name = ITEM_NAME("Holon Transceiver"),
+        .pluralName = ITEM_PLURAL_NAME("Holon Transceivers"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A key that opens a\n"
-            "door inside the\n"
-            "Abandoned Ship."),
+            "Picks up the hum of\n"
+            "Holon Lake's stone\n"
+            "pillars."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_KeyToRoom4,
-        .iconPalette = gItemIconPalette_Key,
+        .iconPic = gItemIcon_DevonScope,
+        .iconPalette = gItemIconPalette_DevonScope,
     },
 
-    [ITEM_KEY_TO_ROOM_6] =
+    [ITEM_HOLON_FOSSIL] = // Orchid G15: was Key to Room 6. From the crystal cave; Eight Island's Lab brings back Kabuto Delta (icon: the Dome Fossil's)
     {
-        .name = ITEM_NAME("Key to Room 6"),
-        .pluralName = ITEM_PLURAL_NAME("Keys to Room 6"),
+        .name = ITEM_NAME("Holon Fossil"),
+        .pluralName = ITEM_PLURAL_NAME("Holon Fossils"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A key that opens a\n"
-            "door inside the\n"
-            "Abandoned Ship."),
+            "A fossil grown through\n"
+            "with crystal, found\n"
+            "under Holon Lake."),
         .importance = 1,
-        .pocket = POCKET_KEY_ITEMS,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_KeyToRoom6,
-        .iconPalette = gItemIconPalette_Key,
+        .iconPic = gItemIcon_DomeFossil,
+        .iconPalette = gItemIconPalette_KantoFossil,
     },
 
     [ITEM_METEORITE] =

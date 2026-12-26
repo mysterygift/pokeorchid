@@ -1,34 +1,23 @@
 // The red floor under Mt. Drake. The vents are warps with Lavaridge Gym's behaviour (dev_scripts/tiksi/vents.py): each one throws the player to its twin, and back.
 mapscripts MtDrake_B1F_MapScripts {
-    // Asleep until Team Torrent is finished, and gone for good once caught. Beaten or run from, it's back the next time the player comes in.
+    // Orchid G15: the Magma Stone lies where Heatran stood (Heatran is in Ashfall Cave now, on Holon). It's there once Team Torrent is finished.
     MAP_SCRIPT_ON_TRANSITION {
-        if (!flag(FLAG_TEAM_TORRENT_FINISHED) || flag(FLAG_CAUGHT_HEATRAN)) {
+        if (!flag(FLAG_TEAM_TORRENT_FINISHED) || flag(FLAG_ITEM_MT_DRAKE_B1F_MAGMA_STONE)) {
             setflag(FLAG_TEMP_11)
         }
     }
 }
 
-script MtDrake_B1F_EventScript_Heatran {
+script MtDrake_B1F_EventScript_MagmaStone {
     lock
-    faceplayer
-    msgbox(format("It's standing on the hottest rock in the mountain, with its feet sunk into it.\pIt lifts them out, one at a time."))
-    closemessage
-    playmoncry(SPECIES_HEATRAN, CRY_MODE_ENCOUNTER)
-    delay(40)
-    waitmoncry
-    setwildbattle(SPECIES_HEATRAN, 72)
-    special(BattleSetup_StartLegendaryBattle)
-    waitstate
-    specialvar(VAR_RESULT, GetBattleOutcome)
-    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
-        setflag(FLAG_CAUGHT_HEATRAN)
+    msgbox(format("A round stone is sunk into the hottest rock in the mountain. Something heavy stood on it for a long time."))
+    giveitem(ITEM_MAGMA_STONE)
+    if (var(VAR_RESULT) == FALSE) {
+        release
+        end
     }
-    fadescreenswapbuffers(FADE_TO_BLACK)
-    removeobject(LOCALID_MT_DRAKE_HEATRAN)
-    fadescreenswapbuffers(FADE_FROM_BLACK)
-    if (!flag(FLAG_CAUGHT_HEATRAN)) {
-        msgbox(format("It sank back into the rock. The floor is still glowing where it stood."))
-    }
+    setflag(FLAG_ITEM_MT_DRAKE_B1F_MAGMA_STONE)
+    removeobject(LOCALID_MT_DRAKE_MAGMA_STONE)
     release
 }
 
