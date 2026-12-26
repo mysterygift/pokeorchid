@@ -74,7 +74,8 @@ BTNP = [BLACK, INK, WHITE, NAVY, NAVY_DARK, NAVY_LIGHT, GOLD_DARK, GOLD, GOLD_LI
 
 
 def box_pal(rec):
-    return [BLACK, INK, NAVY, NAVY_DARK, NAVY_LIGHT, rec] + [BLACK] * 10
+    """The box (BG2): its floor in the box colour (index 5) and the white wells."""
+    return [BLACK, INK, NAVY, NAVY_DARK, NAVY_LIGHT, rec, PANEL, SHADE, WHITE] + [BLACK] * 7
 
 
 DOCK = [BLACK, INK, WHITE, PANEL, SHADE, NAVY, NAVY_DARK, NAVY_LIGHT, GOLD_DARK, GOLD, BL[0], BL[1], BL[2],
@@ -310,7 +311,7 @@ def dock_pieces():
     put("STRIP", [px[r][0:STRIP_END] + [mid[r]] + px[r][JUMP_W - STRIP_END:JUMP_W] for r in range(14)],
         2 * STRIP_END + 1, 14)
     ui = B.L()
-    M.spot(ui, 0, 0, False, (1, 2, 3))
+    M.spot(ui, 0, 0, False, (1, 2, 3), chip=True)
     px = pixels(ui)
     g = [[(None if v is None else (DOCK[15] if v == (1, 2, 3) else v)) for v in row[:M.SPOT]] for row in px[:M.SPOT]]
     put("SPOT", g, M.SPOT, M.SPOT)
@@ -320,16 +321,28 @@ def dock_pieces():
 # ------------------------------------------------------------------ OBJ
 def obj_sheet():
     frames = []
+    # RING: the cursor in the box, the gold well's inside (the white well under it has the same ink rim);
+    # RING_FLASH: one step lighter. CHIP_RING: a gold ring round a colour swatch (the colour picker).
+    lighter = {GOLD_DARK: GOLD, GOLD: GOLD_LIGHT, GOLD_LIGHT: WHITE}
     for flash in (False, True):
         im = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
         ui = B.L(32, 32)
         M.spot(ui, 5, 5, True, RECESS)
         px = pixels(ui)
-        ring = {(x, y) for y in range(32) for x in range(32) if px[y][x] in (GOLD, GOLD_DARK)}
-        for (x, y) in ring:
-            col = px[y][x] if not flash else (GOLD_LIGHT if px[y][x] == GOLD else GOLD)
-            im.putpixel((x, y), col + (255,))
+        for y in range(32):
+            for x in range(32):
+                if px[y][x] in lighter:
+                    im.putpixel((x, y), (lighter[px[y][x]] if flash else px[y][x]) + (255,))
         frames.append(("RING_FLASH" if flash else "RING", im, 32, 32))
+    im = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    ui = B.L(32, 32)
+    M.spot(ui, 5, 5, True, RECESS, chip=True)
+    px = pixels(ui)
+    for y in range(32):
+        for x in range(32):
+            if px[y][x] in (GOLD, GOLD_DARK):
+                im.putpixel((x, y), px[y][x] + (255,))
+    frames.append(("CHIP_RING", im, 32, 32))
     sh = Image.new("RGBA", (16, 8), (0, 0, 0, 0))
     for j in range(4):
         for k in range(14):
@@ -479,10 +492,10 @@ def build():
             cols = cell_colours(bpx, cx, cy)
             pal = PAL["BOX_0"]
             t = tuple(pal.index(bpx[cy * 8 + y][cx * 8 + x]) for y in range(8) for x in range(8))
-            assert cols <= set(pal[1:6])
+            assert cols <= set(pal[1:9])
             row.append(TB.add(t) + box_base)
         box_map.append(row)
-    for k, rec_ in enumerate(M.BOX_RECESS):          # the box colours change the recess only
+    for k, rec_ in enumerate(M.BOX_RECESS):          # the box colours change the floor only
         alt = box_render(rec_)
         for (x, y) in HOLE:
             a, b = alt[y][x], bpx[y][x]

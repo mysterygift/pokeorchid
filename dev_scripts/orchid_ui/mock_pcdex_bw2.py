@@ -156,13 +156,35 @@ def slot_xy(i):
     return GRID_X + (i % 6) * PITCH_X, GRID_Y + (i // 6) * PITCH_Y     # cell top-left (SPOT x SPOT)
 
 
-# Box colours (the COLOUR menu): the spots' recess. 0 = the default navy; the order keeps round 3's saved ids.
+# Box colours (the COLOUR menu): the box's floor between the wells. 0 = the default dark navy; the order keeps
+# round 3's saved ids.
 BOX_RECESS = [RECESS_DARK, c(24, 40, 96), c(88, 24, 48), c(24, 64, 32), c(16, 64, 72), c(88, 56, 16)]
+WELL_CORNER = [3, 1, 1]          # columns cut at a well's corner rows: kit.rounded_box's radius 3, as HABITATS
+SPOT_CORNER = [4, 2, 1, 1, 1]    # the box spots: one row rounder, so the top-left spot clears the slanted panel
 
 
-def spot(lay, x, y, cursor=False, recess=RECESS_DARK):
-    """The floor spot a box icon stands on: a recessed octagon; the cursor rings it in gold."""
-    m = poly_mask(x, x + SPOT - 1, y, y + SPOT - 1, left=3, right=3, left_dir="<", right_dir=">")
+def well_mask(x, y, w, h, corner=WELL_CORNER):
+    """A rounded box's pixels: corner[k] columns cut at both ends of the k-th row from the top or the bottom."""
+    ins = lambda j: corner[min(j, h - 1 - j)] if min(j, h - 1 - j) < len(corner) else 0
+    return {(x + i, y + j) for j in range(h) for i in range(ins(j), w - ins(j))}
+
+
+def well(lay, m, selected=False):
+    """The HABITATS well (owner 2026-12-26: the PC's slots match the Pokédex): a recessed white well, ink rim,
+    shade top-left lip and white bottom-right; the cursor's is gold (light top-left, dark bottom-right)."""
+    if selected:
+        fill(lay, m, GOLD, INK, GOLD_LIGHT, GOLD_DARK)
+    else:
+        fill(lay, m, PANEL, INK, SHADE, WHITE)
+
+
+def spot(lay, x, y, cursor=False, recess=RECESS_DARK, chip=False):
+    """The spot a box icon stands on: a white well, gold under the cursor. chip: a colour swatch for the box
+    colour picker instead (the well's shape in the recess colour; the cursor rings it in gold)."""
+    m = well_mask(x, y, SPOT, SPOT, SPOT_CORNER)
+    if not chip:
+        well(lay, m, cursor)
+        return m
     fill(lay, m, recess, INK, NAVY_DARK, NAVY_LIGHT)          # recess: dark top lip, light bottom lip
     if cursor:
         e = edge_of(m)
@@ -279,7 +301,7 @@ def pc_left(ui, out_icons, m, who="pc left"):
 def pc_box(ui, out_icons, box, cursor, held=None, who="pc box", recess=RECESS_DARK):
     x0, x1, y0, y1 = BOX_PANEL
     panel = poly_mask(x0, x1, y0, y1, left=4, right=4, left_dir="<", right_dir=">")
-    fill(ui, panel, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
+    fill(ui, panel, recess, INK, NAVY_LIGHT, NAVY_DARK)        # the floor takes the box colour
     inner = panel - edge_of(panel)
     inner = inner - edge_of(inner)          # inside the bevel
     spots = []
@@ -351,8 +373,8 @@ def party_slot_xy(k):
 
 
 def party_panel(ui, icons, cursor, who="pc party"):
-    """Over the box: 2 x 3 party slots (icon on a navy cap, Lv over a 24 px HP bar), then CANCEL.
-    An empty slot is a recess; the cursor rings it in gold like a box spot."""
+    """Over the box: 2 x 3 party slots as wells like the box's (icon at the left, Lv over a 24 px HP bar),
+    then CANCEL. An empty slot is an empty well; the cursor's well is gold."""
     x0, x1, y0, y1 = PARTY_PANEL
     m = poly_mask(x0, x1, y0, y1, left=4, right=4, left_dir="<", right_dir=">")
     fill(ui, m, NAVY_DARK, INK, NAVY, NAVY_DARK)
@@ -363,17 +385,12 @@ def party_panel(ui, icons, cursor, who="pc party"):
     for k in range(6):
         sx, sy = party_slot_xy(k)
         mon = P.PARTY[k]
+        whole = well_mask(sx, sy, sw, sh)
+        well(ui, whole, cursor == k + 1)
         if not mon:
-            em = poly_mask(sx, sx + sw - 1, sy, sy + sh - 1, left=4, right=4, left_dir="<", right_dir=">")
-            fill(ui, em, RECESS_DARK, INK, NAVY_DARK, NAVY)
-            if cursor == k + 1:
-                e = edge_of(em)
-                for p in e:
-                    ui.set(*p, GOLD_DARK)
-                for p in edge_of(em - e):
-                    ui.set(*p, GOLD)
             continue
-        whole, cap, face = strip(ui, sx, sx + sw - 1, sy, sh, cap_w=SLOT_CAP, selected=cursor == k + 1)
+        cap = {p for p in whole if p[0] <= sx + SLOT_CAP}        # as the strip's cap and face were
+        face = {p for p in whole if p[0] >= sx + SLOT_CAP}
         ic = K.mon_icon(mon["folder"], 0, mon["pal"])
         bx0, by0, bx1, by1 = ic.getbbox()
         ix = (sx + 3 + sx + SLOT_CAP) // 2 - (bx1 - bx0) // 2 - bx0
@@ -480,7 +497,7 @@ def dock_colours(sel):
         for k, rec in enumerate(BOX_RECESS):
             x, y = swatch_xy(k)
             with grab() as ps:
-                spot(ui, x, y, k == sel, rec)
+                spot(ui, x, y, k == sel, rec, chip=True)
             sets.append(ps)
         chk(who + ": swatches", area, set().union(*sets))
         apart(who + ": swatches", *sets)
