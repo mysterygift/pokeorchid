@@ -21,6 +21,14 @@ void LoadBattleTextboxAndBackground(void);
 void InitLinkBattleVsScreen(u8 taskId);
 void DrawBattleEntryBackground(void);
 bool8 LoadChosenBattleElement(u8 caseId);
+// Orchid UI, U1b tray windows
+void OrchidLoadTrayExtPalettes(void);
+void OrchidFillPoolWindow(u32 windowId, const u16 *cells);
+void OrchidDrawPoolWindow(u32 windowId, const u16 *cells);
+void OrchidSetWindowCellPalettes(u32 windowId, const u16 *cells);
+void OrchidTrayTextShade(u32 windowId);
+void OrchidTrayTextScrolled(u32 windowId, u32 distance);
+bool32 OrchidTrayDownArrow(u32 windowId, u32 frame);
 void DrawTerrainTypeBattleBackground(void);
 u32 GetBattleEnvironmentForMapScene(u32 mapBattleScene);
 bool32 IsBattleNight(void);
