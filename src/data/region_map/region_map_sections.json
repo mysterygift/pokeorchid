@@ -1381,7 +1381,11 @@
     },
     {
       "id": "MAPSEC_FARAWAY_ISLAND",
-      "name": "FARAWAY ISLAND"
+      "name": "Faraway Forest",
+      "x": 14,
+      "y": 11,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_ARTISAN_CAVE",
