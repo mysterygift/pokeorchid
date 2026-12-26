@@ -114,7 +114,6 @@ script MtBatok_UpperFace_EventScript_WhiteRock {
     waitmoncry
     setwildbattle(SPECIES_JIRACHI, 70)
     special(BattleSetup_StartLegendaryBattle)
-    waitstate
     specialvar(VAR_RESULT, GetBattleOutcome)
     if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
         setflag(FLAG_CAUGHT_JIRACHI)

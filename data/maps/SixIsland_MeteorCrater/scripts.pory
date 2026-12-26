@@ -42,7 +42,6 @@ script SixIsland_MeteorCrater_EventScript_Triangle {
     lock
     faceplayer
     special(DoDeoxysRockInteraction)
-    waitstate
     switch (var(VAR_RESULT)) {
         case DEOXYS_ROCK_SOLVED:
             goto(SixIsland_MeteorCrater_EventScript_Breaks)
@@ -106,7 +105,6 @@ script SixIsland_MeteorCrater_EventScript_Battle {
         setflag(FLAG_WILD_NO_CATCHING)
     }
     special(BattleSetup_StartLegendaryBattle)
-    waitstate
     clearflag(FLAG_WILD_NO_CATCHING)
     specialvar(VAR_RESULT, GetBattleOutcome)
     if (flag(FLAG_DEOXYS_BEAT_SPEED)) {
