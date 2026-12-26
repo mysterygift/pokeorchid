@@ -1,7 +1,45 @@
 mapscripts ChallengersTrail_3F_MapScripts {}
 
-script ChallengersTrail_3F_EventScript_PlaceholderSign {
-    msgbox(format("Challenger's Trail 3F: the summit is near. Placeholder map."), MSGBOX_SIGN)
+script ChallengersTrail_3F_EventScript_ZhiHao {
+    trainerbattle_single(TRAINER_ZHI_HAO_TRAIL, ChallengersTrail_3F_Text_ZhiHaoIntro, ChallengersTrail_3F_Text_ZhiHaoDefeat)
+    msgbox(format("The way on goes round the pit. Don't fall in."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_3F_Text_ZhiHaoIntro {
+    format("Dragons live at the top of this mountain. So do I.")
+}
+
+text ChallengersTrail_3F_Text_ZhiHaoDefeat {
+    format("My dragons bow to you.")
+}
+
+script ChallengersTrail_3F_EventScript_Rizal {
+    trainerbattle_single(TRAINER_RIZAL_TRAIL, ChallengersTrail_3F_Text_RizalIntro, ChallengersTrail_3F_Text_RizalDefeat)
+    msgbox(format("One more hall. Then it's Victory Village."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_3F_Text_RizalIntro {
+    format("The League's close. Can you smell it?")
+}
+
+text ChallengersTrail_3F_Text_RizalDefeat {
+    format("You'll do well up there.")
+}
+
+script ChallengersTrail_3F_EventScript_Ghani {
+    trainerbattle_single(TRAINER_GHANI_TRAIL, ChallengersTrail_3F_Text_GhaniIntro, ChallengersTrail_3F_Text_GhaniDefeat)
+    msgbox(format("Go on. Victory Village is through there, and the League after it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_3F_Text_GhaniIntro {
+    format("The last Trainer on the Trail. Nobody passes me without a fight.")
+}
+
+text ChallengersTrail_3F_Text_GhaniDefeat {
+    format("Nobody until now.")
 }
 
 // --- route_people.py (generated) ---

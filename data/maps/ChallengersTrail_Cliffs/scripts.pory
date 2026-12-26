@@ -1,7 +1,116 @@
 mapscripts ChallengersTrail_Cliffs_MapScripts {}
 
-script ChallengersTrail_Cliffs_EventScript_PlaceholderSign {
-    msgbox(format("Challenger's Trail: the open cliffs halfway up. Placeholder map."), MSGBOX_SIGN)
+// the chains on the cliff: field_control_avatar.c sends the player here when they face one (up or down)
+script ChallengersTrail_EventScript_Chain {
+    lockall
+    msgbox(format("A chain is bolted into the rock. The League put these here for challengers.\pClimb it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        releaseall
+        end
+    }
+    closemessage
+    setfieldeffectargument(0, ROCK_CLIMB_CHAIN)
+    dofieldeffect(FLDEFF_USE_ROCK_CLIMB)
+    waitstate
+    releaseall
+}
+
+script ChallengersTrail_Cliffs_EventScript_Bakar {
+    trainerbattle_single(TRAINER_BAKAR_TRAIL, ChallengersTrail_Cliffs_Text_BakarIntro, ChallengersTrail_Cliffs_Text_BakarDefeat)
+    msgbox(format("Take the steps on the right. The chains are for later, when the ledges run out."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_Cliffs_Text_BakarIntro {
+    format("Up there is the League. Up here is me!")
+}
+
+text ChallengersTrail_Cliffs_Text_BakarDefeat {
+    format("Ho! You've legs for this climb.")
+}
+
+script ChallengersTrail_Cliffs_EventScript_Razak {
+    trainerbattle_single(TRAINER_RAZAK_TRAIL, ChallengersTrail_Cliffs_Text_RazakIntro, ChallengersTrail_Cliffs_Text_RazakDefeat)
+    msgbox(format("Hand over hand on those chains. Never look down. That's my training."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_Cliffs_Text_RazakIntro {
+    format("I train on this ledge every morning. You're in my spot!")
+}
+
+text ChallengersTrail_Cliffs_Text_RazakDefeat {
+    format("Fine, fine. Share the ledge.")
+}
+
+script ChallengersTrail_Cliffs_EventScript_Yusof {
+    trainerbattle_single(TRAINER_YUSOF_TRAIL, ChallengersTrail_Cliffs_Text_YusofIntro, ChallengersTrail_Cliffs_Text_YusofDefeat)
+    msgbox(format("The cave on the next ledge goes right through the mountain. It's the only way past the overhang."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_Cliffs_Text_YusofIntro {
+    format("My birds fly to the top in a minute. You'll take all day!")
+}
+
+text ChallengersTrail_Cliffs_Text_YusofDefeat {
+    format("Grounded, all of them.")
+}
+
+script ChallengersTrail_Cliffs_EventScript_Teo {
+    trainerbattle_single(TRAINER_TEO_TRAIL, ChallengersTrail_Cliffs_Text_TeoIntro, ChallengersTrail_Cliffs_Text_TeoDefeat)
+    msgbox(format("Plenty of Trainers turn back at this ledge. You're not one of them."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_Cliffs_Text_TeoIntro {
+    format("Halfway up, and the wind starts to bite. Are you sure about this?")
+}
+
+text ChallengersTrail_Cliffs_Text_TeoDefeat {
+    format("Steady hands. Good.")
+}
+
+script ChallengersTrail_Cliffs_EventScript_Darius {
+    trainerbattle_single(TRAINER_DARIUS_TRAIL, ChallengersTrail_Cliffs_Text_DariusIntro, ChallengersTrail_Cliffs_Text_DariusDefeat)
+    msgbox(format("The League bolted those chains in years ago. They're rusty, but they hold."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_Cliffs_Text_DariusIntro {
+    format("You came through the mountain? Then you've earned a proper battle.")
+}
+
+text ChallengersTrail_Cliffs_Text_DariusDefeat {
+    format("That's the kind of team that reaches the top.")
+}
+
+script ChallengersTrail_Cliffs_EventScript_Nur {
+    trainerbattle_single(TRAINER_NUR_TRAIL, ChallengersTrail_Cliffs_Text_NurIntro, ChallengersTrail_Cliffs_Text_NurDefeat)
+    msgbox(format("Mind that little ledge over the chain. Someone dropped something up there."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_Cliffs_Text_NurIntro {
+    format("This ledge is barely a foot wide. One wrong step and you're off!")
+}
+
+text ChallengersTrail_Cliffs_Text_NurDefeat {
+    format("I kept my footing, at least.")
+}
+
+script ChallengersTrail_Cliffs_EventScript_Celeste {
+    trainerbattle_single(TRAINER_CELESTE_TRAIL, ChallengersTrail_Cliffs_Text_CelesteIntro, ChallengersTrail_Cliffs_Text_CelesteDefeat)
+    msgbox(format("The cave at the top comes out by Victory Village. Rest there before the League."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_Cliffs_Text_CelesteIntro {
+    format("Last ledge before the top. I won't let you past easily.")
+}
+
+text ChallengersTrail_Cliffs_Text_CelesteDefeat {
+    format("Go on, then. The last cave is yours.")
 }
 
 // --- route_people.py (generated) ---

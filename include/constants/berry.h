@@ -163,6 +163,11 @@ enum __attribute__((__packed__)) Flavor
 #define BERRY_TREE_PINESTAMP_9 104
 #define BERRY_TREE_PINESTAMP_10 105
 
+// Galangal Forest
+#define BERRY_TREE_GALANGAL_1 106
+#define BERRY_TREE_GALANGAL_2 107
+#define BERRY_TREE_GALANGAL_3 108
+
 // Remainder are unused
 
 #define BERRY_TREES_COUNT 128

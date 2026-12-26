@@ -21,6 +21,7 @@
 #include "gpu_regs.h"
 #include "field_camera.h"
 #include "overworld.h"
+#include "orchid_canopy.h"
 
 #define DROUGHT_COLOR_INDEX(color) ((((color) >> 1) & 0xF) | (((color) >> 2) & 0xF0) | (((color) >> 3) & 0xF00))
 
@@ -218,6 +219,7 @@ void StartWeather(void)
         gWeatherPtr->sandstormSpritesCreated = 0;
         gWeatherPtr->sandstormSwirlSpritesCreated = 0;
         gWeatherPtr->bubblesSpritesCreated = 0;
+        Canopy_Reset();
         gWeatherPtr->lightenedFogSpritePalsCount = 0;
         Weather_SetBlendCoeffs(16, 0);
         gWeatherPtr->currWeather = 0;
@@ -283,6 +285,7 @@ static void Task_WeatherInit(u8 taskId)
 {
     // Waits until it's ok to initialize weather.
     // When the screen fades in, this is set to TRUE.
+    Canopy_Update(); // Orchid: under the canopy as the screen fades in
     if (gWeatherPtr->readyForInit)
     {
         UpdateCameraPanning();
@@ -312,6 +315,7 @@ static void Task_WeatherMain(u8 taskId)
         sWeatherFuncs[gWeatherPtr->currWeather].main();
     }
 
+    Canopy_Update(); // Orchid
     gWeatherPalStateFuncs[gWeatherPtr->palProcessingState]();
 }
 

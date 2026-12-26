@@ -31,3 +31,35 @@ script ChallengerGate_EventScript_Npc4 {
         msgbox(format("One day I'll walk the Trail. Today I'm just here for the café."), MSGBOX_NPC)
     }
 }
+
+// --- Challenger's Trail badge guard (dev_scripts/galangal/install_events.py) ---
+script ChallengerGate_EventScript_BadgeGuard {
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE01_GET) && flag(FLAG_BADGE02_GET) && flag(FLAG_BADGE03_GET) && flag(FLAG_BADGE04_GET) && flag(FLAG_BADGE05_GET) && flag(FLAG_BADGE06_GET) && flag(FLAG_BADGE07_GET) && flag(FLAG_BADGE08_GET)) {
+        msgbox(format("All eight of Tosa's Badges. Go on through, and good luck on the Trail."))
+    } else {
+        msgbox(format("Only Trainers with all eight of Tosa's Badges may walk Challenger's Trail."))
+    }
+    release
+}
+
+script ChallengerGate_EventScript_BadgeCheck {
+    if (flag(FLAG_BADGE01_GET) && flag(FLAG_BADGE02_GET) && flag(FLAG_BADGE03_GET) && flag(FLAG_BADGE04_GET) && flag(FLAG_BADGE05_GET) && flag(FLAG_BADGE06_GET) && flag(FLAG_BADGE07_GET) && flag(FLAG_BADGE08_GET)) {
+        setvar(VAR_TEMP_1, 1)
+        end
+    }
+    lockall
+    applymovement(LOCALID_TRAIL_GUARD, Common_Movement_FaceLeft)
+    waitmovement(0)
+    msgbox(format("Hold on! Only Trainers with all eight of Tosa's Badges may walk Challenger's Trail."))
+    closemessage
+    applymovement(OBJ_EVENT_ID_PLAYER, ChallengerGate_Movement_StepBack)
+    waitmovement(0)
+    releaseall
+}
+
+movement ChallengerGate_Movement_StepBack {
+    walk_down
+}
+// --- end badge guard ---

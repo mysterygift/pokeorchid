@@ -4355,6 +4355,8 @@ bool8 (*const sRockClimbFieldEffectFuncs[])(struct Task *, struct ObjectEvent *)
     [STATE_ROCK_CLIMB_WAIT_STOP]     = RockClimb_WaitStopRockClimb
 };
 
+static EWRAM_DATA bool8 sClimbingChain = FALSE; // Orchid: this climb is up or down one of Challenger's Trail's chains
+
 bool8 FldEff_UseRockClimb(void)
 {
     u8 taskId;
@@ -4380,8 +4382,8 @@ static bool8 RockClimb_Init(struct Task *task, struct ObjectEvent *objectEvent)
     PlayerGetDestCoords(&task->tDestX, &task->tDestY);
     MoveCoords(gObjectEvents[gPlayerAvatar.objectEventId].movementDirection, &task->tDestX, &task->tDestY);
     // Orchid G11: racing up Base Camp's practice wall, she's off the moment you take hold, without the pose and picture
-    if (task->tMonId == ROCK_CLIMB_LENT_SNEASLER && ClimbRace_IsRunning())
-        task->tState = STATE_ROCK_CLIMB_JUMP_ON;
+    if ((task->tMonId == ROCK_CLIMB_LENT_SNEASLER && ClimbRace_IsRunning()) || task->tMonId == ROCK_CLIMB_CHAIN)
+        task->tState = STATE_ROCK_CLIMB_JUMP_ON; // Orchid: the race and the Trail's chains skip the pose and picture
     else
         task->tState++;
     return FALSE;
@@ -4425,6 +4427,17 @@ static bool8 RockClimb_JumpOnRockClimbBlob(struct Task *task, struct ObjectEvent
     if (!FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON))
     {
         objectEvent->noShadow = TRUE; // hide shadow
+        if (task->tMonId == ROCK_CLIMB_CHAIN)
+        {
+            // Orchid: on a chain the player climbs on their own, so no Pokemon to ride
+            ObjectEventClearHeldMovementIfFinished(objectEvent);
+            ObjectEventSetHeldMovement(objectEvent, GetJumpSpecialMovementAction(objectEvent->movementDirection));
+            objectEvent->fieldEffectSpriteId = MAX_SPRITES;
+            sClimbingChain = TRUE;
+            task->tState++;
+            return FALSE;
+        }
+        sClimbingChain = FALSE;
         ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
         ObjectEventClearHeldMovementIfFinished(objectEvent);
         ObjectEventSetHeldMovement(objectEvent, GetJumpSpecialMovementAction(objectEvent->movementDirection));
@@ -4442,7 +4455,8 @@ static bool8 RockClimb_WaitJumpOnRockClimbBlob(struct Task *task, struct ObjectE
 {
     if (ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
-        SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, BOB_PLAYER_AND_MON);
+        if (!sClimbingChain)
+            SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, BOB_PLAYER_AND_MON);
         switch (objectEvent->facingDirection)
         {
         case DIR_EAST:
@@ -4501,6 +4515,13 @@ static void RockClimbDust(struct ObjectEvent *objectEvent, enum Direction direct
 
 static bool8 RockClimb_Ride(struct Task *task, struct ObjectEvent *objectEvent)
 {
+    if (sClimbingChain) // Orchid: hand over hand, at a walk, the chain clinking
+    {
+        ObjectEventSetHeldMovement(objectEvent, objectEvent->movementDirection == DIR_SOUTH ? MOVEMENT_ACTION_WALK_NORMAL_DOWN : MOVEMENT_ACTION_WALK_NORMAL_UP);
+        PlaySE(SE_CLICK);
+        task->tState++;
+        return FALSE;
+    }
     ObjectEventSetHeldMovement(objectEvent, sRockClimbMovement[objectEvent->movementDirection].action);
     PlaySE(SE_M_ROCK_THROW);
     RockClimbDust(objectEvent, objectEvent->movementDirection);
@@ -4536,9 +4557,11 @@ static bool8 RockClimb_StopRockClimbInit(struct Task *task, struct ObjectEvent *
             return FALSE;
     }
 
-    RockClimbDust(objectEvent, DIR_NONE);   //dust on final spot
+    if (!sClimbingChain)
+        RockClimbDust(objectEvent, DIR_NONE);   //dust on final spot
     ObjectEventSetHeldMovement(objectEvent, GetJumpSpecialMovementAction(sRockClimbMovement[objectEvent->movementDirection].jumpDir));
-    SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, BOB_NONE);
+    if (!sClimbingChain)
+        SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, BOB_NONE);
     task->tState++;
     return TRUE;
 }
@@ -4556,7 +4579,9 @@ static bool8 RockClimb_WaitStopRockClimb(struct Task *task, struct ObjectEvent *
         objectEvent->noShadow = FALSE; // restore shadow
         UnfreezeObjectEvents();
         UnlockPlayerFieldControls();
-        DestroySprite(&gSprites[objectEvent->fieldEffectSpriteId]);
+        if (!sClimbingChain)
+            DestroySprite(&gSprites[objectEvent->fieldEffectSpriteId]);
+        sClimbingChain = FALSE;
         FieldEffectActiveListRemove(FLDEFF_USE_ROCK_CLIMB);
         objectEvent->triggerGroundEffectsOnMove = TRUE; // e.g. if dismount on grass
         DestroyTask(FindTaskIdByFunc(Task_UseRockClimb));

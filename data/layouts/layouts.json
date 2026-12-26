@@ -6724,10 +6724,10 @@
     {
       "id": "LAYOUT_GALANGAL_FOREST",
       "name": "GalangalForest_Layout",
-      "width": 40,
-      "height": 40,
+      "width": 56,
+      "height": 48,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_Galangal",
       "border_filepath": "data/layouts/GalangalForest/border.bin",
       "blockdata_filepath": "data/layouts/GalangalForest/map.bin",
       "layout_version": "emerald"
@@ -6868,9 +6868,9 @@
       "id": "LAYOUT_CHALLENGERS_TRAIL_CLIFFS",
       "name": "ChallengersTrail_Cliffs_Layout",
       "width": 40,
-      "height": 40,
+      "height": 76,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_ChallengersCliff",
       "border_filepath": "data/layouts/ChallengersTrail_Cliffs/border.bin",
       "blockdata_filepath": "data/layouts/ChallengersTrail_Cliffs/map.bin",
       "layout_version": "emerald"
