@@ -331,3 +331,9 @@ U1a battle healthboxes (singles, doubles, Safari / Park) + S1 status pills; U1b 
 Move Info, YES/NO, lineups, and the battle message box (owner 2026-12-26: the text boxes must match the rest;
 mock it in the V3 style first, then build); U1c party + summary; U1d start menu banner + field pills + radio toast; U1e PC;
 U1f Pokédex; U1g the Bag (owner 2026-12-26: after U1a; mock it in the V3 style first).
+
+**Old UI goes when the new lands** (owner 2026-12-26): each phase deletes the art, code paths and exporters it
+replaces. U1a removed the vanilla healthboxes (art, element table, bar font, HP-text swap, `B_HP_PERCENTAGE_DISPLAY`),
+the unused vanilla windows and bars, the vanilla lineup art and the direction-B healthbox export. The enemy shadow
+keeps its palette as `enemy_mon_shadow.pal`. The 16x16 status icons stay until U1c (party and summary use them); the
+round-3 tray stays until U1b.
