@@ -149,6 +149,14 @@ def designs():
     # the screen (installing that needs its own tiles cut from the picture, not regis.png's grid)
     D["regigigas_v2"] = gigas(13, 3, black2, grey2)
     SHIFT["regigigas_v2"] = 4
+    # 26 Dec, owner: "make regi dots green". Greens from its moss (normal.pal 7 and 6), same pattern,
+    # centred. G1: all seven one moss green on vanilla's ramp. G2: the diamond deep green and the
+    # three below a lighter green, keeping the owner's two tones.
+    moss = q8((32, 80, 48)), q8((48, 120, 72)), q8((72, 160, 96))
+    light = q8((32, 80, 48)), q8((72, 160, 96)), q8((128, 208, 120))
+    D["regigigas_green_v1"] = gigas(13, 3, moss, moss)
+    D["regigigas_green_v2"] = gigas(13, 3, moss, light)
+    SHIFT["regigigas_green_v1"] = SHIFT["regigigas_green_v2"] = 4
     # ---- vanilla, for comparison
     for n in ("regirock", "regice", "registeel"):
         p = q8(vanilla_pal(n)[0]), q8(vanilla_pal(n)[1]), q8(vanilla_pal(n)[2])
@@ -346,15 +354,17 @@ def main():
     groups = {
         "regidrago": ["regidrago_v1", "regidrago_v2"],
         "regieleki": ["regieleki_v1", "regieleki_v2"],
-        "regigigas": ["regigigas_v1", "regigigas_v2"],
+        "regigigas": ["regigigas_green_v1", "regigigas_green_v2", "regigigas_v2"],
     }
     names = {
         "regidrago_v1": "V1  dots where the sprite has them, the sprite's three blues",
         "regidrago_v2": "V2  even rows, middle dots drop a tile, vanilla's ramp on its blue",
         "regieleki_v1": "V1  dots where the sprite has them, cream fill, pink ring, gold rim",
         "regieleki_v2": "V2  even hourglass on vanilla's grid, pink with vanilla's ramp",
+        "regigigas_green_v1": "Green V1  all seven its moss green, vanilla's ramp, centred",
+        "regigigas_green_v2": "Green V2  diamond deep green, three below lighter green, centred",
         "regigigas_v1": "V1  your pattern: 4 black, 3 grey, 24px dots, slate",
-        "regigigas_v2": "V2  same spacing and dots, gold rim from its face plate, centred on screen",
+        "regigigas_v2": "Earlier V2 (black and grey), for comparison",
         "regigigas_a_v1": "A V1  face dots as drawn (24px dots), its gold",
         "regigigas_a_v2": "A V2  same, evened out down the screen",
         "regigigas_b_v1": "B V1  its six gems where the sprite has them, lilac casing",
