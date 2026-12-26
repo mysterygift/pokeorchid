@@ -109,6 +109,9 @@ def run_away(tag):
     for _ in range(300):
         if ns["overworld"]() and not ns["locked"]():
             return up
+        if ns["in_battle"]():                    # keep your Pokemon topped up while runs fail (Regieleki is fast)
+            b = e.sym("gBattleMons")
+            e.w16(b + ns["HP"], e.r16(b + ns["MAXHP"]))
         if ns["in_battle"]() and ns["action_menu"]():
             e.w8("gActionSelectionCursor", 3)
             e.frames(4)
