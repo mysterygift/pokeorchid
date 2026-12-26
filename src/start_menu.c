@@ -86,25 +86,28 @@ enum
 
 // Orchid start menu + save card (dev_scripts/orchid_ui/mock_system.py, assets from export_system.py)
 #include "data/start_menu_orchid.h"
+// U1d (BW2 look): banner A, the place / clock boxes H2 (dev_scripts/orchid_ui/mock_start_bw2.py, export_start_bw2.py)
+#define OSM_START_MENU
+#include "data/start_menu_bw2.h"
+#include "orchid_hud.h"
 
 #define TAG_OSM_ICONS        0x6E20
 #define TAG_OSM_ICON_PAL     (0x6E21 | BLEND_IMMUNE_FLAG) // menu_icons.png palette (also the saving ball + sparkles)
-#define TAG_OSM_ICON_MUTED   (0x6E22 | BLEND_IMMUNE_FLAG) // resting icons
 #define TAG_OSM_BALL         0x6E23
 #define TAG_OSM_SPARKLES     0x6E24
 #define TAG_OSM_SAFARI_ICON  0x6E25
-#define TAG_OSM_BANNER       0x6E26 // start menu v2: banner body
+#define TAG_OSM_BANNER       0x6E26 // the navy rail
 #define TAG_OSM_TAB          0x6E27 // gold tab with the option name (drawn at runtime)
-#define TAG_OSM_PILL         0x6E28 // location pill (drawn at runtime)
+#define TAG_OSM_PILL         0x6E28 // place box, top left (drawn at runtime)
 #define TAG_OSM_OBJ_PAL      (0x6E29 | BLEND_IMMUNE_FLAG) // start_obj.pal: banner, tab
-#define TAG_OSM_PILL_PAL     (0x6E2A | BLEND_IMMUNE_FLAG) // start_obj.pal with the cap ramp of the current weather: location pill
-#define TAG_OSM_CLOCK        0x6E2B // clock pill, bottom left (drawn at runtime)
-#define TAG_OSM_CLOCK_PAL    (0x6E2C | BLEND_IMMUNE_FLAG) // start_obj.pal with the cap ramp of the time of day: clock pill
+#define TAG_OSM_PILL_PAL     (0x6E2A | BLEND_IMMUNE_FLAG) // start_obj.pal with the current weather's ramp: place box
+#define TAG_OSM_CLOCK        0x6E2B // clock box, bottom left (drawn at runtime)
+#define TAG_OSM_CLOCK_PAL    (0x6E2C | BLEND_IMMUNE_FLAG) // start_obj.pal with the time of day's ramp: clock box
 
-// Start menu v2: the tab and the location pill are drawn into an off-screen window, then copied to OBJ tiles.
-#define OSM2_CANVAS_W        16 // tiles
-#define OSM2_CANVAS_H        4
-#define OSM2_TAB_SPRITE_X    (DISPLAY_WIDTH - OSM2_CANVAS_W * 8) // screen x of the canvas' left edge
+// The tab and the boxes are drawn into an off-screen window, then copied to OBJ tiles.
+#define OSM_CANVAS_W        16 // tiles
+#define OSM_CANVAS_H        4
+#define OSM_TAB_SPRITE_X    (DISPLAY_WIDTH - OSM_CANVAS_W * 8) // screen x of the canvas' left edge
 
 // Which info chip shows beside the start menu (top-left)
 enum
@@ -174,7 +177,7 @@ EWRAM_DATA static u8 sOrchidClockSpriteId = 0;
 EWRAM_DATA static bool8 sOrchidClockShown = FALSE;
 EWRAM_DATA static s8 sOrchidClockMinute = 0; // the minute on show; redrawn when the in-game clock moves on
 EWRAM_DATA static s16 sOrchidBannerY = 0;
-EWRAM_DATA static u8 sOrchidPitch = 0; // row pitch (set with the banner): tighter with OSM2_TIGHT_FROM rows or more
+EWRAM_DATA static u8 sOrchidPitch = 0; // row pitch (set with the banner): tighter with OSM_TIGHT_FROM rows or more
 EWRAM_DATA static u8 sOrchidSlideTaskId = 0;
 EWRAM_DATA static bool8 sOrchidSlideIn = FALSE; // slide in on the next open (a fresh START press)
 EWRAM_DATA static bool8 sOrchidBallShown = FALSE;
@@ -593,12 +596,12 @@ static void BuildMultiPartnerRoomStartMenu(void)
     AddStartMenuAction(MENU_ACTION_EXIT);
 }
 
-// ---------------------------------------------------------------- Orchid start menu v2
-// mock_start_v2.py, variant B: a slim ink banner flush with the right edge holds the icons (resting ones
-// muted); the selected row is a gold tab poking out to the left with the option's name (the PLAYER row in the
-// gender name colour). The banner slides in from the right as the location pill slides in from the left.
-// Everything is OBJ, so the slide moves banner, tab, icons and pill together (sprite x2). The tab and the
-// pill hold text: they are drawn into an off-screen window and its tiles are copied into their OBJ tiles.
+// ---------------------------------------------------------------- Orchid start menu (U1d, banner A)
+// mock_start_bw2.start_a: a slim navy rail flush with the right edge holds the icons, each centred in its row;
+// the selected row is a gold pointed tab poking out to the left with the option's name (the PLAYER row in the
+// gender name colour). The rail slides in from the right as the place and clock boxes (H2) slide in from the
+// left. Everything is OBJ, so the slide moves rail, tab, icons and boxes together (sprite x2). The tab and the
+// boxes hold text: they are drawn into an off-screen window (orchid_hud.c) and its tiles copied to OBJ tiles.
 enum
 {
     SLIDE_NONE,
@@ -641,17 +644,13 @@ static const struct SpriteTemplate sSpriteTemplate_OrchidClock =
 
 static const struct WindowTemplate sOrchidCanvasTemplate =
 {
-    .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = OSM2_CANVAS_W, .height = OSM2_CANVAS_H,
+    .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = OSM_CANVAS_W, .height = OSM_CANVAS_H,
     .paletteNum = 0, .baseBlock = 0x8, // never put on the tilemap or copied to VRAM
 };
 
-static const u8 sOrchidTabColors[3] = {TEXT_COLOR_TRANSPARENT, OSM2_INK, OSM2_SELECT_DARK};
-static const u8 sOrchidTabNameColors[3] = {TEXT_COLOR_TRANSPARENT, OSM2_SPARE_A, OSM2_SPARE_B};
-static const u8 sOrchidPillColors[3] = {TEXT_COLOR_TRANSPARENT, OSM2_INK, OSM2_PANEL_SHADE};
-
 static s32 OrchidStartMenu_BannerX(void)
 {
-    return OSM2_X0;
+    return OSM_X0;
 }
 
 // Copy a block of canvas tiles (cols col0.., rows 0..rows-1) to a sprite's tiles, in 1D OBJ order.
@@ -664,7 +663,7 @@ static void OrchidCanvasToObj(u8 canvas, u16 tileTag, u32 tileOffset, u32 col0, 
     for (r = 0; r < rows; r++)
     {
         for (c = 0; c < cols; c++)
-            CpuCopy32(src + (r * OSM2_CANVAS_W + col0 + c) * TILE_SIZE_4BPP, dst + (r * cols + c) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
+            CpuCopy32(src + (r * OSM_CANVAS_W + col0 + c) * TILE_SIZE_4BPP, dst + (r * cols + c) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
     }
 }
 
@@ -675,54 +674,56 @@ static bool32 OrchidStartMenu_IsNameRow(u32 row)
     return func == StartMenuPlayerNameCallback || func == StartMenuLinkModePlayerNameCallback;
 }
 
-// Selected row: the gold tab (mock_start_v2.draw_tab) with the option's name, icons muted except the selected
-// one, which moves 4 px left and 1 px up.
+// Icon top-left (mock_start_bw2.centred_icon_xy): its drawn box centred across the rail, and down its row's slot
+// (the slot runs from banner top + 1 + row * pitch, pitch + 2 rows; the gold tab's is 20 rows).
+static void OrchidStartMenu_IconXY(u32 row, bool32 selected, s32 *x, s32 *y)
+{
+    const u8 *box = sOsmIconBoxes[sOrchidStartMenuIcons[sCurrentStartMenuActions[row]]];
+    s32 slot = sOrchidBannerY + 1 + row * sOrchidPitch;
+
+    *x = OSM_X0 + 1 + (DISPLAY_WIDTH - OSM_X0 - box[2]) / 2 - box[0];
+    *y = slot + (selected ? OSM_TAB_H / 2 : (sOrchidPitch + 2) / 2) - box[3] / 2 - box[1];
+}
+
+// Selected row: the gold pointed tab (mock_start_bw2.start_a) with the option's name left of its icon.
 static void OrchidStartMenu_Select(void)
 {
     u8 canvas;
-    s32 x0 = OrchidStartMenu_BannerX();
-    s32 ty = sOrchidBannerY + 3 + sStartMenuCursorPos * sOrchidPitch;
-    s32 labelW, tx;
-    u8 normalPal, mutedPal;
+    s32 slot = sOrchidBannerY + 1 + sStartMenuCursorPos * sOrchidPitch;
+    s32 labelW, ix, iy;
     u32 i;
 
     if (!sOrchidIconsShown)
         return;
 
     StringExpandPlaceholders(gStringVar4, sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].text);
-    labelW = GetStringWidth(FONT_NORMAL, gStringVar4, 0);
-    tx = x0 - (labelW + 10) - 4;
+    labelW = GetStringWidth(FONT_SMALL, gStringVar4, 0);
+    OrchidStartMenu_IconXY(sStartMenuCursorPos, TRUE, &ix, &iy);
     canvas = AddWindow(&sOrchidCanvasTemplate);
     if (canvas != WINDOW_NONE)
     {
         FillWindowPixelBuffer(canvas, PIXEL_FILL(0));
-        OrchidDrawRoundedBox(canvas, tx - OSM2_TAB_SPRITE_X, 0, (x0 + OSM2_TAB_TAIL) - tx, sOrchidPitch - 1, 4,
-                             OSM2_SELECT, OSM2_INK, OSM2_SELECT_LIGHT, OSM2_SELECT_DARK);
-        AddTextPrinterParameterized4(canvas, FONT_NORMAL, tx - OSM2_TAB_SPRITE_X + OSM2_TAB_TEXT_DX, 1, 0, 0,
-                                     OrchidStartMenu_IsNameRow(sStartMenuCursorPos) ? sOrchidTabNameColors : sOrchidTabColors,
-                                     TEXT_SKIP_DRAW, gStringVar4);
+        OrchidHud_DrawTab(canvas, OSM_X0 - labelW - OSM_TAB_PAD - OSM_TAB_SPRITE_X, 0, gStringVar4,
+                          ix - OSM_NAME_GAP - OSM_TAB_SPRITE_X, OrchidStartMenu_IsNameRow(sStartMenuCursorPos));
         OrchidCanvasToObj(canvas, TAG_OSM_TAB, 0, 0, 8, 4);
         OrchidCanvasToObj(canvas, TAG_OSM_TAB, 32, 8, 8, 4);
         RemoveWindow(canvas);
     }
     for (i = 0; i < 2; i++)
-        gSprites[sOrchidTabSpriteIds[i]].y = ty + 16;
+        gSprites[sOrchidTabSpriteIds[i]].y = slot + 16;
 
-    normalPal = IndexOfSpritePaletteTag(TAG_OSM_ICON_PAL);
-    mutedPal = IndexOfSpritePaletteTag(TAG_OSM_ICON_MUTED);
-    for (i = 0; i < sNumStartMenuActions; i++)
+    for (i = 0; i < sNumStartMenuActions && i < OSM_MAX_ENTRIES; i++)
     {
         struct Sprite *sprite = &gSprites[sOrchidIconSpriteIds[i]];
-        bool32 sel = (i == sStartMenuCursorPos);
 
-        sprite->oam.paletteNum = (sel || mutedPal == 0xFF) ? normalPal : mutedPal;
-        sprite->x = x0 + OSM2_ICON_DX - (sel ? 4 : 0) + 8;
-        sprite->y = sOrchidBannerY + OSM2_ICON_DY + i * sOrchidPitch - (sel ? OSM_ICON_LIFT : 0) + 8;
+        OrchidStartMenu_IconXY(i, i == sStartMenuCursorPos, &ix, &iy);
+        sprite->x = ix + 8;
+        sprite->y = iy + 8;
     }
 }
 
-// The pill's cap follows the overworld weather (mock_weather_pill.STYLES); indoor / underground maps keep
-// the pin. Cycling weathers (Route 119 / 123, abnormal, dynamic) show the weather running right now.
+// The place box's pill follows the overworld weather (mock_weather_pill.STYLES); indoor / underground maps
+// show the place alone. Cycling weathers (Route 119 / 123, abnormal, dynamic) show the weather running now.
 static u32 OrchidStartMenu_WeatherCap(void)
 {
     if (gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_UNDERGROUND
@@ -761,20 +762,21 @@ static u32 OrchidStartMenu_WeatherCap(void)
     }
 }
 
-// Location pill straight on the field (mock_start_v2.chip_bare) with the weather cap (mock_weather_pill).
-// Its own copy of start_obj.pal: only the 3 cap ramp colours change with the weather.
+// H2's place box, top left (mock_start_bw2.place_box): the place over the weather pill. Its own copy of
+// start_obj.pal: only the accent ramp changes with the weather. The box top is canvas row 1, as text can
+// start a row above it.
 static void OrchidStartMenu_CreatePill(void)
 {
     struct SpriteSheet sheet;
-    struct SpritePalette pal = {gOrchidStartObj_Pal, TAG_OSM_PILL_PAL};
     u32 cap = OrchidStartMenu_WeatherCap();
     u8 canvas, palSlot;
     u32 i;
+    struct SpritePalette pal = {gOrchidStartObj_Pal, TAG_OSM_PILL_PAL};
 
     palSlot = LoadSpritePalette(&pal);
     if (palSlot == 0xFF)
         return;
-    LoadPalette(sOrchidWeatherCapRamps[cap], OBJ_PLTT_ID(palSlot) + OSM2_ACCENT_DARK, sizeof(sOrchidWeatherCapRamps[cap]));
+    OrchidHud_LoadPalette(OBJ_PLTT_ID(palSlot), sOrchidWeatherCapRamps[cap]);
     canvas = AddWindow(&sOrchidCanvasTemplate);
     if (canvas == WINDOW_NONE)
     {
@@ -783,12 +785,9 @@ static void OrchidStartMenu_CreatePill(void)
     }
     GetMapNameGeneric(gStringVar4, gMapHeader.regionMapSectionId);
     FillWindowPixelBuffer(canvas, PIXEL_FILL(0));
-    OrchidDrawRoundedBox(canvas, 0, OSM2_PILL_Y - 8, GetStringWidth(FONT_NORMAL, gStringVar4, 0) + OSM2_PILL_PAD, 14, 4,
-                         OSM2_PANEL, OSM2_INK, OSM2_WHITE, OSM2_PANEL_SHADE);
-    BlitBitmapRectToWindow(canvas, gOrchidWeatherCaps_Gfx, 0, cap * 16, 24, ORCHID_WXCAP_COUNT * 16, 0, 0, 17, 16);
-    AddTextPrinterParameterized4(canvas, FONT_NORMAL, OSM2_PILL_TEXT_DX, 0, 0, 0, sOrchidPillColors, TEXT_SKIP_DRAW, gStringVar4);
+    OrchidHud_DrawPlaceBox(canvas, 1, gStringVar4, cap);
     sheet.data = gWindows[canvas].tileData;
-    sheet.size = 64 * TILE_SIZE_4BPP; // 2 x 64x32 OBJs (the pill uses the top 16 px)
+    sheet.size = 64 * TILE_SIZE_4BPP; // 2 x 64x32 OBJs
     sheet.tag = TAG_OSM_PILL;
     LoadSpriteSheet(&sheet);
     OrchidCanvasToObj(canvas, TAG_OSM_PILL, 0, 0, 8, 4);
@@ -796,7 +795,7 @@ static void OrchidStartMenu_CreatePill(void)
     RemoveWindow(canvas);
     for (i = 0; i < 2; i++)
     {
-        sOrchidPillSpriteIds[i] = CreateSprite(&sSpriteTemplate_OrchidPill, OSM2_PILL_X + 64 * i + 32, 8 + 16, 2);
+        sOrchidPillSpriteIds[i] = CreateSprite(&sSpriteTemplate_OrchidPill, 64 * i + 32, OSM_BOX_TOP - 1 + 16, 2);
         if (sOrchidPillSpriteIds[i] != MAX_SPRITES)
             StartSpriteAnim(&gSprites[sOrchidPillSpriteIds[i]], i);
     }
@@ -819,11 +818,9 @@ static void OrchidStartMenu_DestroyPill(void)
     sOrchidPillShown = FALSE;
 }
 
-// Clock pill: the location pill's twin in the bottom-left corner (mirrored 9 px margin), the in-game time
-// with a cap that follows the time of day. It slides in from the left with the location pill and redraws
-// itself whenever the minute changes (the fake clock runs OW_FAKE_RTC_SPEED times faster than real time).
-#define OSM2_CLOCK_SPRITE_Y (DISPLAY_HEIGHT - OSM2_PILL_Y - 14 - 1) // sprite top: box bottom 9 px above the edge
-
+// H2's clock box, bottom left (mock_start_bw2.clock_box): the in-game time over its time-of-day pill. It slides
+// in from the left with the place box and redraws itself whenever the minute changes (the fake clock runs
+// OW_FAKE_RTC_SPEED times faster than real time).
 static const u8 sOrchidClockCaps[TIMES_OF_DAY_COUNT] =
 {
     [TIME_MORNING] = ORCHID_WXCAP_CLOCK_MORNING,
@@ -838,8 +835,7 @@ static void OrchidStartMenu_DrawClock(void)
     u8 canvas, *p;
 
     sOrchidClockMinute = gLocalTime.minutes;
-    LoadPalette(sOrchidWeatherCapRamps[cap], OBJ_PLTT_ID(IndexOfSpritePaletteTag(TAG_OSM_CLOCK_PAL)) + OSM2_ACCENT_DARK,
-                sizeof(sOrchidWeatherCapRamps[cap]));
+    OrchidHud_LoadPalette(OBJ_PLTT_ID(IndexOfSpritePaletteTag(TAG_OSM_CLOCK_PAL)), sOrchidWeatherCapRamps[cap]);
     canvas = AddWindow(&sOrchidCanvasTemplate);
     if (canvas == WINDOW_NONE)
         return;
@@ -847,10 +843,7 @@ static void OrchidStartMenu_DrawClock(void)
     *p++ = CHAR_COLON;
     ConvertIntToDecimalStringN(p, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
     FillWindowPixelBuffer(canvas, PIXEL_FILL(0));
-    OrchidDrawRoundedBox(canvas, 0, 1, GetStringWidth(FONT_NORMAL, gStringVar4, 0) + OSM2_PILL_PAD, 14, 4,
-                         OSM2_PANEL, OSM2_INK, OSM2_WHITE, OSM2_PANEL_SHADE);
-    BlitBitmapRectToWindow(canvas, gOrchidWeatherCaps_Gfx, 0, cap * 16, 24, ORCHID_WXCAP_COUNT * 16, 0, 0, 17, 16);
-    AddTextPrinterParameterized4(canvas, FONT_NORMAL, OSM2_PILL_TEXT_DX, 0, 0, 0, sOrchidPillColors, TEXT_SKIP_DRAW, gStringVar4);
+    OrchidHud_DrawClockBox(canvas, 1, gStringVar4, cap);
     OrchidCanvasToObj(canvas, TAG_OSM_CLOCK, 0, 0, 8, 4);
     RemoveWindow(canvas);
 }
@@ -869,7 +862,7 @@ static void OrchidStartMenu_CreateClock(void)
         return;
     }
     OrchidStartMenu_DrawClock();
-    sOrchidClockSpriteId = CreateSprite(&sSpriteTemplate_OrchidClock, OSM2_PILL_X + 32, OSM2_CLOCK_SPRITE_Y + 16, 2);
+    sOrchidClockSpriteId = CreateSprite(&sSpriteTemplate_OrchidClock, 32, OSM_CLOCK_TOP - 1 + 16, 2);
     sOrchidClockShown = TRUE;
 }
 
@@ -921,16 +914,16 @@ static void Task_OrchidStartMenuSlide(u8 taskId)
     OrchidStartMenu_UpdateClock();
     if (tSlideMode == SLIDE_OPEN)
     {
-        OrchidStartMenu_SetSlide(sOrchidSlideOpen[tSlideFrame][0], sOrchidSlideOpen[tSlideFrame][1]);
-        if (tSlideFrame < OSM2_OPEN_FRAMES)
+        OrchidStartMenu_SetSlide(sOsmSlideOpen[tSlideFrame][0], sOsmSlideOpen[tSlideFrame][1]);
+        if (tSlideFrame < OSM_OPEN_FRAMES)
             tSlideFrame++;
         else
             tSlideMode = SLIDE_NONE;
     }
     else if (tSlideMode == SLIDE_CLOSE)
     {
-        OrchidStartMenu_SetSlide(sOrchidSlideClose[tSlideFrame][0], sOrchidSlideClose[tSlideFrame][1]);
-        if (tSlideFrame < OSM2_CLOSE_FRAMES)
+        OrchidStartMenu_SetSlide(sOsmSlideClose[tSlideFrame][0], sOsmSlideClose[tSlideFrame][1]);
+        if (tSlideFrame < OSM_CLOSE_FRAMES)
             tSlideFrame++;
     }
 }
@@ -947,7 +940,7 @@ static bool32 OrchidStartMenu_CloseDone(void)
 {
     struct Task *task = &gTasks[sOrchidSlideTaskId];
 
-    return !sOrchidIconsShown || (task->tSlideMode == SLIDE_CLOSE && task->tSlideFrame >= OSM2_CLOSE_FRAMES);
+    return !sOrchidIconsShown || (task->tSlideMode == SLIDE_CLOSE && task->tSlideFrame >= OSM_CLOSE_FRAMES);
 }
 
 // Sprites the field can still create (weather, field effects) beside the menu art; the menu art and the
@@ -970,7 +963,6 @@ static void OrchidStartMenu_CreateIcons(void)
 {
     struct SpriteSheet icons = {gOrchidStartMenuIcons_Gfx, ICON_COUNT * 4 * TILE_SIZE_4BPP, TAG_OSM_ICONS};
     struct SpritePalette pal = {gOrchidStartMenuIcons_Pal, TAG_OSM_ICON_PAL};
-    struct SpritePalette muted = {gOrchidStartMenuIconsMuted_Pal, TAG_OSM_ICON_MUTED};
     struct SpritePalette objPal = {gOrchidStartObj_Pal, TAG_OSM_OBJ_PAL};
     struct SpriteSheet banner, tab;
     u16 nameColors[2];
@@ -979,29 +971,28 @@ static void OrchidStartMenu_CreateIcons(void)
 
     if (sOrchidIconsShown || n == 0)
         return;
-    if (n > OSM2_MAX_ENTRIES)
-        n = OSM2_MAX_ENTRIES;
-    // banner (up to 3) + tab (2) + icons + location pill (2) + clock pill (1)
-    if (CountFreeSpriteSlots() < n + sOrchidBannerLayout[n - 1][1] + 2 + 2 + 1 + ORCHID_SPRITE_RESERVE)
+    if (n > OSM_MAX_ENTRIES)
+        n = OSM_MAX_ENTRIES;
+    // banner (up to 3) + tab (2) + icons + place box (2) + clock box (1)
+    if (CountFreeSpriteSlots() < n + sOsmBannerLayout[n - 1][1] + 2 + 2 + 1 + ORCHID_SPRITE_RESERVE)
         return; // the menu still works (and closes), without its art
     if (LoadSpritePalette(&objPal) == 0xFF || LoadSpritePalette(&pal) == 0xFF)
     {
         FreeSpritePaletteByTag(TAG_OSM_OBJ_PAL);
         return; // no free OBJ palette: the menu still works, without its art
     }
-    LoadSpritePalette(&muted);
     // the gold tab prints the player's name in the gender name colour (SPARE_A / SPARE_B)
     objPalSlot = IndexOfSpritePaletteTag(TAG_OSM_OBJ_PAL);
     nameColors[0] = (gSaveBlock2Ptr->playerGender == MALE) ? ORCHID_NAME_MALE_FG : ORCHID_NAME_FEMALE_FG;
     nameColors[1] = (gSaveBlock2Ptr->playerGender == MALE) ? ORCHID_NAME_MALE_SHADOW : ORCHID_NAME_FEMALE_SHADOW;
-    LoadPalette(nameColors, OBJ_PLTT_ID(objPalSlot) + OSM2_SPARE_A, sizeof(nameColors));
+    LoadPalette(nameColors, OBJ_PLTT_ID(objPalSlot) + OSM_C_SPARE_A, sizeof(nameColors));
 
     // banner body for n entries, centred vertically
-    sOrchidPitch = (n >= OSM2_TIGHT_FROM) ? OSM2_PITCH_TIGHT : OSM2_PITCH;
+    sOrchidPitch = (n >= OSM_TIGHT_FROM) ? OSM_PITCH_TIGHT : OSM_PITCH;
     h = n * sOrchidPitch + 6;
     sOrchidBannerY = ((s32)DISPLAY_HEIGHT - (s32)h) / 2;
-    sOrchidBannerCount = sOrchidBannerLayout[n - 1][1];
-    banner.data = gOrchidStartBanner_Gfx + sOrchidBannerLayout[n - 1][0] * TILE_SIZE_4BPP;
+    sOrchidBannerCount = sOsmBannerLayout[n - 1][1];
+    banner.data = gOrchidStartBanner_Gfx + sOsmBannerLayout[n - 1][0] * TILE_SIZE_4BPP;
     banner.size = sOrchidBannerCount * 32 * TILE_SIZE_4BPP;
     banner.tag = TAG_OSM_BANNER;
     LoadSpriteSheet(&banner);
@@ -1018,14 +1009,14 @@ static void OrchidStartMenu_CreateIcons(void)
     LoadSpriteSheet(&tab);
     for (i = 0; i < 2; i++)
     {
-        sOrchidTabSpriteIds[i] = CreateSprite(&sSpriteTemplate_OrchidTab, OSM2_TAB_SPRITE_X + 64 * i + 32, 0, 2);
+        sOrchidTabSpriteIds[i] = CreateSprite(&sSpriteTemplate_OrchidTab, OSM_TAB_SPRITE_X + 64 * i + 32, 0, 2);
         StartSpriteAnim(&gSprites[sOrchidTabSpriteIds[i]], i);
     }
 
     LoadSpriteSheet(&icons);
     for (i = 0; i < n; i++)
     {
-        u8 spriteId = CreateSprite(&sSpriteTemplate_OrchidIcon, x0 + OSM2_ICON_DX + 8, 0, 1);
+        u8 spriteId = CreateSprite(&sSpriteTemplate_OrchidIcon, x0 + 8, 0, 1);
 
         sOrchidIconSpriteIds[i] = spriteId;
         if (spriteId != MAX_SPRITES)
@@ -1041,7 +1032,7 @@ static void OrchidStartMenu_CreateIcons(void)
     if (sOrchidSlideIn)
     {
         gTasks[sOrchidSlideTaskId].tSlideMode = SLIDE_OPEN;
-        OrchidStartMenu_SetSlide(sOrchidSlideOpen[0][0], sOrchidSlideOpen[0][1]);
+        OrchidStartMenu_SetSlide(sOsmSlideOpen[0][0], sOsmSlideOpen[0][1]);
     }
     sOrchidSlideIn = FALSE;
     OrchidStartMenu_Select();
@@ -1053,7 +1044,7 @@ static void OrchidStartMenu_DestroyIcons(void)
 
     if (!sOrchidIconsShown)
         return;
-    for (i = 0; i < sNumStartMenuActions && i < OSM2_MAX_ENTRIES; i++)
+    for (i = 0; i < sNumStartMenuActions && i < OSM_MAX_ENTRIES; i++)
     {
         if (sOrchidIconSpriteIds[i] != MAX_SPRITES)
             DestroySprite(&gSprites[sOrchidIconSpriteIds[i]]);
@@ -1069,7 +1060,6 @@ static void OrchidStartMenu_DestroyIcons(void)
     FreeSpriteTilesByTag(TAG_OSM_BANNER);
     FreeSpriteTilesByTag(TAG_OSM_TAB);
     FreeSpritePaletteByTag(TAG_OSM_ICON_PAL);
-    FreeSpritePaletteByTag(TAG_OSM_ICON_MUTED);
     FreeSpritePaletteByTag(TAG_OSM_OBJ_PAL);
     sOrchidIconsShown = FALSE;
 }

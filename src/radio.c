@@ -14,6 +14,7 @@
 #include "gpu_regs.h"
 #include "map_name_popup.h"
 #include "menu.h"
+#include "orchid_hud.h"
 #include "overworld.h"
 #include "palette.h"
 #include "phone_ui.h"
@@ -204,22 +205,13 @@ void Radio_Update(void)
 }
 
 // ---------------------------------------------------------------- now-playing toast
-// mock_radio.field_toast: kit card top-left (the map-name popup's slot), station-coloured note tile,
-// station name + song title; slides down, waits, slides back. Queued behind the map-name popup and
-// dropped as soon as a script runs (both share BG0 with the message boxes).
+// mock_start_bw2.toast_box (U1d): the two-tier box top left (the map-name popup's slot), station name in its
+// colour with the frequency pill, the note and the song in the rail; slides down, waits, slides back. Queued
+// behind the map-name popup and dropped as soon as a script runs (both share BG0 with the message boxes).
 #define TOAST_PAL       14      // the map-name popup's palette slot
 #define TOAST_BASE      0x107   // ... and its tiles
 #define TOAST_SLIDE     4
 #define TOAST_HOLD      150
-
-static const u16 sKitNeutral[16] =
-{
-    [KIT_INK] = RGB(5, 5, 8), [KIT_INK_SOFT] = RGB(14, 14, 17), [KIT_WHITE] = RGB(31, 31, 31),
-    [KIT_PANEL] = RGB(29, 29, 28), [KIT_PANEL_SHADE] = RGB(24, 24, 23), [KIT_PANEL_DARK] = RGB(18, 18, 19),
-};
-static const u8 sColors_StationName[] = {0, KIT_INK_SOFT, KIT_PANEL_SHADE};
-static const u8 sColors_Song[] = {0, KIT_INK, KIT_PANEL_SHADE};
-static const char sNote[7][8] = { "...XXXX", "...XXXX", "...X..X", "...X..X", ".XXX.XX", "XXXX.XX", ".XX...." };
 
 #define tState  data[0]
 #define tTimer  data[1]
@@ -241,36 +233,15 @@ static void Toast_Remove(u8 taskId)
 
 static void Toast_Draw(u8 taskId)
 {
+    static const struct WindowTemplate sToastWindow = { .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = 17,
+                                                        .height = 4, .paletteNum = TOAST_PAL, .baseBlock = TOAST_BASE };
     s16 *data = gTasks[taskId].data;
-    const struct RadioSong *song = Radio_GetCurrentSong();
-    const struct RadioStation *st = Radio_GetStation(Radio_GetStationId());
-    const u16 *ramp = Radio_GetRamp(Radio_GetStationId());
-    u16 pal[16];
-    s32 w, x, y;
+    s32 id = Radio_GetStationId();
 
-    memcpy(pal, sKitNeutral, sizeof(pal));
-    pal[KIT_ACCENT_DARK] = ramp[0];
-    pal[KIT_ACCENT] = ramp[1];
-    pal[KIT_ACCENT_LIGHT] = ramp[2];
-    LoadPalette(pal, BG_PLTT_ID(TOAST_PAL), PLTT_SIZE_4BPP);
-
-    {
-        static const struct WindowTemplate sToastWindow = { .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = 17,
-                                                            .height = 4, .paletteNum = TOAST_PAL, .baseBlock = TOAST_BASE };
-        tWin = AddWindow(&sToastWindow);
-    }
+    OrchidHud_LoadPalette(BG_PLTT_ID(TOAST_PAL), Radio_GetRamp(id));
+    tWin = AddWindow(&sToastWindow);
     FillWindowPixelBuffer(tWin, PIXEL_FILL(0));
-    w = 12 + 26 + max(GetStringWidth(FONT_NARROW, st->name, 0), GetStringWidth(FONT_NORMAL, song->title, 0)) + 8;
-    if (w > 17 * 8 - 2)
-        w = 17 * 8 - 2;
-    PhoneUI_RoundBox(tWin, 2, 2, w, 28, 4, KIT_PANEL, KIT_INK, KIT_WHITE, KIT_PANEL_SHADE, TRUE);
-    PhoneUI_RoundBox(tWin, 6, 6, 20, 20, 3, KIT_ACCENT, KIT_INK, KIT_ACCENT_LIGHT, KIT_ACCENT_DARK, TRUE);
-    for (y = 0; y < 7; y++)
-        for (x = 0; x < 7; x++)
-            if (sNote[y][x] == 'X')
-                FillWindowPixelRect(tWin, PIXEL_FILL(KIT_WHITE), 11 + x, 9 + y, 1, 1);
-    AddTextPrinterParameterized4(tWin, FONT_NARROW, 31, 1, 0, 0, sColors_StationName, TEXT_SKIP_DRAW, st->name);
-    AddTextPrinterParameterized4(tWin, FONT_NORMAL, 31, 13, 0, 0, sColors_Song, TEXT_SKIP_DRAW, song->title);
+    OrchidHud_DrawToast(tWin, 4, id, Radio_GetStation(id)->name, Radio_GetCurrentSong()->title);
     PutWindowTilemap(tWin);
     CopyWindowToVram(tWin, COPYWIN_FULL);
 }

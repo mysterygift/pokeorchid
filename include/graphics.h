@@ -1962,13 +1962,12 @@ extern const u16 gOrchidFrame8_Pal[];
 // Orchid UI: system
 extern const u8 gOrchidStartMenuIcons_Gfx[];
 extern const u16 gOrchidStartMenuIcons_Pal[];
-extern const u16 gOrchidStartMenuIconsMuted_Pal[];
 extern const u8 gOrchidSaveBall_Gfx[];
 extern const u8 gOrchidSaveSparkles_Gfx[];
 extern const u8 gOrchidSaveCard_Gfx[];
 extern const u8 gOrchidStartChips_Gfx[];
 extern const u8 gOrchidStartBanner_Gfx[];
-extern const u8 gOrchidWeatherCaps_Gfx[];
+extern const u8 gOrchidHudPieces_Gfx[];
 extern const u16 gOrchidStartObj_Pal[];
 
 // Orchid UI: trainer card

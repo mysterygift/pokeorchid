@@ -204,7 +204,7 @@ assets: `export_pass.py` → `graphics/poketopia_pass/`, `src/data/poketopia_pas
 - A passport book over the BG3 grid, **always teal leather** (an object, not gender-themed; popups follow FRAME).
   Opens from a new start-menu entry **PASS** (between PLAYER and SAVE, icon `menu_icons.py` "PASS"), shown while
   `FLAG_SYS_FRONTIER_PASS` is set (no new flag). **PLAYER always opens the trainer card** now.
-- Start menu: 9 rows use a 17 px pitch (9 × 17 + 6 = 159), fewer rows keep 18 (`mock_start_v2.pitch_for`).
+- Start menu: 9 rows use a 17 px pitch (9 × 17 + 6 = 159), fewer rows keep 18 (`export_start_bw2.pitch`).
 - Three spreads, one index tab each (gold + 3 px further out when selected): **PASS** (inner cover with crest and
   perforated serial | data page: photo, name, ID No., BP, stamps n/12 (gold counts 2), Ⓐ Trainer Card, MRZ),
   **MAP** (island map with facility / place markers | details of the hovered marker), **STAMPS** (six passport
@@ -385,3 +385,18 @@ Ball, item icon and arrow sprites, the markings, every vanilla summary graphic (
 tilemaps, move selector, A/B buttons) and the 16x16 status icons with `export_status.py` (the pills replaced them
 everywhere). `voyages/delta/ui_mocks.py` imports the old party / summary / PC / Pokédex mocks; it goes with U1f.
 ROM: -18,176 bytes against the U1c party build, so U1c as a whole is -8,416 bytes against U1b.
+
+**U1d start menu, field boxes and radio toast as built** (`export_start_bw2.py`, renders
+`mock_start_bw2.start_a` / `place_box` / `clock_box` / `toast_box`; `--check DIR` rebuilds them from the
+pieces the game uses and compares them with the mockup, every entry count 1-9 at every cursor): every shape is
+an end piece plus one repeating column, so `graphics/start_menu/hud_pieces.png` holds the four end pieces
+(tab end, both box ends, the note), the 16 weather / time pills and the 6 frequency pills, and
+`src/orchid_hud.c` draws the boxes into a window by filling the column a row at a time and blitting the rest.
+Colours are `start_obj.pal` roles; each box loads its own copy with the pill's ramp in the accent slots (place
+box: the weather now; clock: the time of day; toast: the station, BG palette 14). The rail keeps round 3's
+banner strip (`banner.png`, 1-9 entries) and slide, scaled to clear the tab and the 128 px box canvas. Icons are
+no longer muted; each is centred in its row by its drawn box. Indoors the place box is the white tier alone.
+Checked headless against the mockup pixel for pixel (8 and 9 entries at every cursor, all 11 weathers, indoors,
+five stations' toasts). Safari / Pyramid chips and the map-name popup are unchanged. Removed with it: the v2
+banner header block, `weather_caps.png`, `menu_icons_muted.pal`, `mock_start_v2.py` and their exporters in
+`export_system.py`. ROM: +1,440 bytes.

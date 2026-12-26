@@ -824,21 +824,10 @@ def pass_icon(muted=0.0):
     return K.sheet_rgba(im)
 
 
-def start_menu_frame(cursor=5, slide=0, chip_slide=0, pitch=17):
-    """Start menu v2 with the new PASS entry (9 rows -> 17 px pitch so the banner fits 160 px)."""
-    import mock_start_v2 as S
-    old_icon, old_pitch = X.menu_icon, S.PITCH
-    X.menu_icon = lambda name, muted=0.0: pass_icon(muted) if name == "PASS" else old_icon(name, muted)
-    S.PITCH = pitch
-    S.LABEL["PASS"] = "PASS"
-    try:
-        entries = ["POKéDEX", "POKéMON", "BAG", "PHONE", "PLAYER", "PASS", "SAVE", "OPTION", "EXIT"]
-        out = X.field_scene("brendan")
-        S.chip_bare(out, slide=chip_slide)
-        S.start_v2(out, entries, cursor, "M", "KAITO", "B", slide)
-    finally:
-        X.menu_icon, S.PITCH = old_icon, old_pitch
-    return out
+def start_menu_frame(cursor=5):
+    """The start menu (U1d banner A, mock_start_bw2.py) on the PASS entry."""
+    import mock_start_bw2 as S
+    return S.frame_start("A", cursor)
 
 
 def main(out, quick=False):

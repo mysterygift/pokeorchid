@@ -1813,13 +1813,12 @@ const u16 gOrchidFrame8_Pal[] = INCGFX_U16("graphics/text_window/orchid_frame_8.
 // Orchid UI: system (dev_scripts/orchid_ui/export_system.py; start menu icons from menu_icons.py)
 const u8 gOrchidStartMenuIcons_Gfx[] = INCGFX_U8("graphics/start_menu/menu_icons.png", ".4bpp");
 const u16 gOrchidStartMenuIcons_Pal[] = INCGFX_U16("graphics/start_menu/menu_icons.png", ".gbapal");
-const u16 gOrchidStartMenuIconsMuted_Pal[] = INCGFX_U16("graphics/start_menu/menu_icons_muted.pal", ".gbapal");
 const u8 gOrchidSaveBall_Gfx[] = INCGFX_U8("graphics/start_menu/saving_ball.png", ".4bpp");
 const u8 gOrchidSaveSparkles_Gfx[] = INCGFX_U8("graphics/start_menu/sparkles.png", ".4bpp");
 const u8 gOrchidSaveCard_Gfx[] = INCGFX_U8("graphics/start_menu/save_card.png", ".4bpp");
 const u8 gOrchidStartChips_Gfx[] = INCGFX_U8("graphics/start_menu/chips.png", ".4bpp");
 const u8 gOrchidStartBanner_Gfx[] = INCGFX_U8("graphics/start_menu/banner.png", ".4bpp");
-const u8 gOrchidWeatherCaps_Gfx[] = INCGFX_U8("graphics/start_menu/weather_caps.png", ".4bpp");
+const u8 gOrchidHudPieces_Gfx[] = INCGFX_U8("graphics/start_menu/hud_pieces.png", ".4bpp"); // U1d tab / boxes / pills
 const u16 gOrchidStartObj_Pal[] = INCGFX_U16("graphics/start_menu/start_obj.pal", ".gbapal");
 
 // Orchid UI: trainer card (dev_scripts/orchid_ui/export_card.py)
