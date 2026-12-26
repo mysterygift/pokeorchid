@@ -62,6 +62,7 @@ enum BattleTransition
     B_TRANSITION_FRONTIER_CIRCLES_ASYMMETRIC_SPIRAL_IN_SEQ,
     B_TRANSITION_FRONTIER_CIRCLES_SYMMETRIC_SPIRAL_IN_SEQ,
     B_TRANSITION_HOLON, // Wavebreak Voyages: Holon logo (Faba + Holon Researchers), Aqua's weave with holon.png
+    B_TRANSITION_REGIGIGAS, // Tiksi Temple: the Regi weave with Regigigas's face dots (regigigas.png, own tiles)
     B_TRANSITION_COUNT
 };
 
