@@ -334,7 +334,7 @@ def sheet_art():
             'V2, perspective, colour and shading pass: each slab\'s whole top face lifted 2 px and lit from the top-left, its side below, '
             'a lit lip, a coloured outline only right and bottom, a crack across the big ones, and a shadow on the grass right and down in '
             'the grass\'s own darker green. %(tiles_new)d new tiles, %(metas_new)d metatiles.' % rows[1][1]]
-    S.row([K.frame(rows[0][0], 'V1'), K.frame(rows[1][0], 'V2 (proposed)')], caps)
+    S.row([K.frame(rows[0][0], 'V1'), K.frame(rows[1][0], 'V2 (picked)')], caps)
     # in place, 3x: the same corner of the gathering clearing in V1 and V2
     shots = []
     for v in (1, 2):
@@ -361,9 +361,9 @@ def sheet_notes():
     row = [(F.ARRIVE[0], 0, mon(k)) for k in F.GROUP] + [(0, 0, mon('mew'))]
     strip = Image.new('RGBA', (len(row) * 40, 36), (244, 243, 238, 255))
     for i, (_, _, im) in enumerate(row): strip.alpha_composite(im, (i * 40 + 4, 2))
-    S.pic(K.frame(K.scale(strip, 3), 'the group (proposed): ' + ', '.join(F.NAMES[k] for k in F.GROUP) + ', and Mew'))
+    S.pic(K.frame(K.scale(strip, 3), 'the group: ' + ', '.join(F.NAMES[k] for k in F.GROUP) + ', and Mew'))
     S.cols([
-        ('The group (proposed)',
+        ('The group',
          'Seven of Mirage Forest\'s own Pokémon (its wild list): Tropius, Exeggutor, Treecko δ, Totodile δ, Charmander δ, Trapinch and '
          'Swablu δ, the most Jurassic-looking of the twelve. Swaps on the list: Spinda, Flaaffy δ, Altaria δ, Wingull δ. All are '
          'OBJ_EVENT_GFX_SPECIES(...) followers drawn from the species data (the Delta ones in their own overworld palettes), not named '
@@ -371,7 +371,7 @@ def sheet_notes():
         ('How the search is fair',
          'My reading of "Mew transforms into one of them": the Pokémon it copies runs off, so seven stay and all are different. If '
          'instead the copy joined the group, there would be two of one species and the player could see Mew is one of those two, '
-         'which makes it a coin toss. The owner decides. Each scatter the game picks seven of nine glades, and which species Mew copies.'),
+         'which makes it a coin toss. The owner agreed (26 Dec). Each scatter the game picks seven of nine glades, and which species Mew copies.'),
         ('The tell (one nudge)',
          'In the forest: the real six only turn their heads; Mew\'s copy wanders a step and back now and then (an ordinary movement '
          'type, no new code). Outside: Mirage Forest\'s researcher by the Power Tree says, once, "Mew lives past those two trees, they '
@@ -382,23 +382,23 @@ def sheet_notes():
          'that the seven still sit round the rock and cry if spoken to. A wrong pick costs nothing but the walk; the way out always works.'),
     ], 15)
     S.cols([
-        ('When it opens (to settle)',
+        ('When it opens (settled)',
          'The way in is a Hidden Grotto: a darker seam between two trees behind the Power Tree, reached only in rain, up the gully. '
-         'Proposed: the grotto\'s row needs FLAG_HOLON_FABA_DEFEATED (G16); before that, A at the seam does nothing. The shade is '
-         'drawn either way, as it is only a hint. Or open from the start: the owner picks.'),
+         'The grotto\'s row needs FLAG_HOLON_FABA_DEFEATED (G16); before that, A at the seam does nothing. The shade is drawn either '
+         'way, as it is only a hint.'),
         ('Saved state',
          'No new flags: FLAG_CAUGHT_MEW (0x1CA) and FLAG_HIDE_MEW (0x2CE) are vanilla Faraway Island\'s, whose maps are gone; only the '
          'Old Sea Map\'s Mystery Gift script still reads the first. '
          'Which glade each one is in, and which is Mew, live in temporary variables, so each visit starts at the gathering. The wrong '
          'pick moves you on the same map (a fadescreenswapbuffers fade, as every same-map fade here), not a warp, so the scatter holds.'),
-        ('Name and previews (to ask)',
+        ('Name and preview',
          'Name popup "FARAWAY FOREST" by renaming vanilla MAPSEC_FARAWAY_ISLAND, which nothing in Tosa uses: no new section, and no '
          'Town Map spot, as the place is hidden (the cursor stays on Mirage Forest). G15 already grew the preview save bits '
-         '(mapPreviewsSeen2 has 29 spare): may it have a map preview? None is drawn until the owner says yes.'),
+         '(mapPreviewsSeen2 has 29 spare): the owner said yes to a preview, which the map previews session draws.'),
         ('Room',
          'The ROM is 96.96%% full, about 1,019,444 bytes free. This adds about: the map %d B (44 x 40 x 2), border, header and events '
          'about 0.4 KB, scripts and text about 2.5 KB, a small C special for the shuffle about 0.4 KB, %d new tiles %d B, %d metatiles '
-         'and their attributes %d B; the Hidden Grottos code and the grotto about 1 KB; the new Power Tree 68 more tiles (125 new, 57 '
+         'and their attributes %d B; the Hidden Grottos code and the grotto about 1 KB; the new Power Tree 65 more tiles (122 new, 57 '
          'freed), about 2.2 KB. About 10 KB in all, about 0.04%% of the ROM.' % (blocks, r['tiles_new'], r['tiles_new'] * 32,
                                                                                    r['metas_new'] + 1, (r['metas_new'] + 1) * 18)),
     ], 15)
@@ -416,11 +416,11 @@ def sheet_notes():
         ('Checks run on these mockups',
          'ff_map.py check: the map fits (3186 of 10240), every one of the 36 ways of placing the seven leaves all of them reachable '
          'and the way out open. ff_art.py: 0 pixels outside palette 06, one palette per tile.'),
-        ('Questions for the owner',
-         '1. Mew\'s copy replaces the one it copied (seven, all different): yes? 2. The group, the tell, Lv 70, comes back until '
-         'caught. 3. The grotto opens after Faba (V1 picked)? 4. Slabs V1 or V2? 5. Power Tree shadow one step or two? 6. Prune G15\'s 190 '
-         'unplaced metatiles to make room (64 tiles)? 7. A map preview, or none? (Settled by the owner: the real one says "Mew: '
-         'Myuu!!" and the encounter starts.)'),
+        ('Settled by the owner (26 Dec)',
+         'Mew\'s copy replaces the one it copied: yes. The group, the tell, Lv 70, back until caught: yes. The grotto opens after Faba: '
+         'yes, look V1. Slabs: V2. Power Tree shadow: two steps. The real one says "Mew: Myuu!!" and the encounter starts. A map preview: '
+         'yes, drawn by the map previews session. Still open: whether to give back G15\'s unused metatiles (not needed: all of this fits, '
+         'with 4 tiles to spare).'),
     ], 15)
     S.save(os.path.join(OUT, 'g18_5_notes.png'))
 
@@ -455,9 +455,9 @@ def sheet_tree():
     S = K.Sheet('G18  The new Power Tree (the owner\'s tree sheet)', 'Cut from the supplied sheet as it is, leaves moved 1:1 onto Holon\'s '
                 'own tree greens. Mockup only: gTileset_Holon is not touched.', width=1860)
     S.row([K.frame(shots[0].crop(reg), 'today (G15), 1x'), K.frame(shots[1].crop(reg), 'new, shadow one step darker, 1x'),
-           K.frame(shots[2].crop(reg), 'new, shadow two steps darker, 1x')], gap=24)
+           K.frame(shots[2].crop(reg), 'new, shadow two steps darker, 1x (picked)')], gap=24)
     reg3 = (12 * 16, 1 * 16, 26 * 16, 13 * 16)
-    S.row([K.frame(K.scale(shots[0].crop(reg3), 3), 'today, 3x'), K.frame(K.scale(shots[1].crop(reg3), 3), 'new (shadow one step), 3x')],
+    S.row([K.frame(K.scale(shots[0].crop(reg3), 3), 'today, 3x'), K.frame(K.scale(shots[2].crop(reg3), 3), 'new (shadow two steps, picked), 3x')],
           ['G15\'s Power Tree, 5 x 5 at (16,3)-(20,7).',
            'The new tree, 6 x 7 at (15,2)-(20,8). The researcher stays at (20,10); the grotto\'s two trees at (22,0)-(23,0) stay clear of it.'], gap=24)
     src = T.cut(); bg = Image.new('RGBA', src.size, (150, 200, 170, 255)); bg.alpha_composite(src)
@@ -473,7 +473,7 @@ def sheet_tree():
            K.frame(K.scale(sw, 2), 'colours: the sheet\'s (top), Holon\'s (bottom)')],
           ['Its cell on the sheet, 96 x 112 at (96,208), every pixel as supplied. The sheet\'s shadow is see-through grey, so in the game it has to be a real colour.',
            'Leaves 4 to 4 onto palette 02\'s tree greens, light to dark, outline included. Trunk 3 to 3 onto the nearest Holon browns '
-           'in the same palette, in the same order. The shadow is the grass under it, one step darker.',
+           'in the same palette, in the same order. The shadow is the grass under it, two steps darker (picked).',
            'Leaves: 4 greens and the outline. Trunk: lit, mid, dark.'], gap=24)
     pk, n, sol = stats[0]; r = pk.report()
     pk2 = __import__('ff_art').Pack(); slab_free = 83
@@ -481,12 +481,13 @@ def sheet_tree():
            'clashes per 8x8 tile and %d pixels outside the palette. Of its 42 squares, %d reuse the ids of G15\'s Power Tree (0x219-0x232) and '
            '%d are new metatiles. Taking G15\'s tree out gives back the %d tiles only it used. Two steps of shadow: %d tiles.'
            % (r['tiles_new'], r['off_palette'], pk.reused, r['metas_new'], pk.released, stats[1][0].report()['tiles_new']), 16)
-    S.text('Budget, gTileset_Holon: 83 tile slots and 96 metatile ids are free today. The new tree is a big picture and costs %d - %d = %d net, which '
-           'with the Faraway Forest\'s rock slabs (12) and the hidden way\'s darker shadows (see g18_2) would leave almost nothing. But 190 of '
-           'gTileset_Holon\'s metatiles are placed on no map and named in no script or C table (0x262-0x31F, mostly the Fortree leftovers G15 '
-           'chose to drop), and 64 tiles are used only by them. Giving those back as well leaves about %d tiles free after all three. '
-           'Nothing is moved: only unused tiles are overwritten, and every placed metatile keeps its id.'
-           % (r['tiles_new'], pk.released, r['tiles_new'] - pk.released, 83 + pk.released + 64 - r['tiles_new'] - 12 - 4), 16)
+    import ff_grotto as Gr
+    allp = __import__('ff_art').build(2); T.build(2, allp); Gr.build(1, allp); ra = allp.report()
+    S.text('Budget, gTileset_Holon: 83 tile slots and 96 metatile ids are free today. Everything picked, packed together (slabs V2, the '
+           'tree with two steps of shadow, grotto V1), takes %d new tiles and gives back %d, leaving %d tiles and %d metatile ids free. '
+           'It fits as is. G15 also left %d metatiles that no map, border, script, C table, kit or neighbouring map uses (mostly the '
+           'Fortree pieces it started from); %d tiles are used only by them, so they are room for later if Holon needs it.'
+           % (ra['tiles_new'], ra['tiles_free_before'] - 83, ra['tiles_free_after'], ra['metas_free_after'], 220, 84), 16)
     S.text('Solid squares: those the tree covers more than a sixth of; squares with only shadow can be walked on. All are COVERED, like G15\'s tree, '
            'so the player is drawn over it. The old tree\'s sparkles go with it.', 16)
     S.save(os.path.join(OUT, 'g18_6_power_tree.png'))
