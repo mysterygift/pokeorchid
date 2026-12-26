@@ -494,16 +494,16 @@ _STATUS = ("c c . s . . s . . c s c c . c s . c s c s . c . . c s c s c . "
            "s c . . c s . . c . s . . s c . . c . s . . . c . . s").split()
 for _i, _st in enumerate(_STATUS):
     ENTRIES.append({"num": _i + 1, "const": _order[_i], "seen": _st in "cs", "caught": _st == "c",
-                    "catalogued": _st == "c" and _i % 3 != 1})
+                    "catalogued": _st == "c"})   # every caught Pokémon: colour ball (catalogued went in U1f)
 LIST_ROWS, ROW_H2, ROW_GAP = 8, 15, 2
 
 
-def dex_list(top=16, cursor=20):
+def dex_list(top=16, cursor=20, tabs=("TOSA", "NATIONAL"), page=0):
     out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     ui = L()
     B.weave(ui)
     icons = []
-    tabs_bar(ui, ["TOSA", "TIKSI"], 0, "dex tabs")
+    tabs_bar(ui, list(tabs), page, "dex tabs")
     # left: SEEN / OWN rows, dais, types
     for k, (lab, val) in enumerate((("SEEN", "87"), ("OWN", "41"))):
         y0 = 24 + k * 17
@@ -578,27 +578,58 @@ DESCS = {"TREECKO": "It makes its nest in a giant tree in the forest. It ferocio
                     "nearing its territory. It is said to be the protector of the forest's trees."}
 
 
-def dex_entry(idx=0, known=True):
-    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-    ui = L()
-    B.weave(ui)
-    icons = []
-    tabs_bar(ui, ["INFO", "AREA", "CRY", "SIZE"], 0, "dex entry tabs")
-    e = ENTRIES[idx]
-    sp = D.species(e["const"])
-    who = "dex entry %s%s" % (sp["name"], "" if known else " seen")
+E_X0, E_X1 = 104, 237
+ENTRY_TABS = ["INFO", "AREA", "CRY", "SIZE"]
+
+
+def entry_head(ui, icons, e, sp, page, who, tabs=True):
+    """Tab bar, the dais with the picture and the number / name strip (+ ball): every entry tab."""
+    if tabs:
+        tabs_bar(ui, ENTRY_TABS, page, "dex entry tabs")
     dm = dais(ui, 4, 100, 24, 96, who + " dais")
     place_pic(icons, K.mon_front(sp["folder"]), dm, 4, 94, 24, 96, who + ": picture")
-    X0, X1 = 104, 237
-    # number + name (+ ball)
-    whole, cap, face = strip(ui, X0, X1, 24, 14, cap_w=28)
+    whole, cap, face = strip(ui, E_X0, E_X1, 24, 14, cap_w=28)
     cap_label(ui, cap, 24, 14, "%03d" % e["num"], who + ": number", digits=True)
-    pn = face_text(ui, face, X0 + 33, 24, 14, sp["name"], who + ": name")
+    pn = face_text(ui, face, E_X0 + 33, 24, 14, sp["name"], who + ": name")
     if e["caught"]:
         with grab() as pb:
-            ball7(ui, X1 - 13, centre_y(25, 36, 0, 6), e["catalogued"])
+            ball7(ui, E_X1 - 13, centre_y(25, 36, 0, 6), e["catalogued"])
         chk(who + ": ball", face, pb)
         apart(who + ": name / ball", pn, pb)
+
+
+def dex_panel(ui, y0=99, y1=158):
+    m = poly_mask(2, 237, y0, y1)
+    fill(ui, m, WHITE, INK, WHITE, PANEL)
+    return m
+
+
+def panel_lines(ui, m, y0, y1, lines, who, fg=INK, sh=SHADE, centred=False, pitch=14):
+    """Normal-font lines at the 14 px pitch, centred as a group in the panel."""
+    t, b, d = B.FONT_BOX[("normal", False)]
+    gh = (len(lines) - 1) * pitch + (d - t + 1)
+    gy = centre_y(y0 + 1, y1 - 1, 0, gh - 1)
+    with grab() as pd:
+        for k, line in enumerate(lines):
+            x = centred_x(line, m, gy - t + k * pitch, "normal", sh) if centred else 9
+            text(ui, x, gy - t + k * pitch, line, fg, sh, font="normal")
+    chk(who, m, pd, (gy, gy + gh - 1))
+    return pd
+
+
+def recess(ui, x0, x1, y0, y1, chamfer=4):
+    """A recessed well (the PC spot's lips): ink edge, dark top lip, light bottom lip."""
+    m = poly_mask(x0, x1, y0, y1, left=chamfer, right=chamfer, left_dir="<", right_dir=">")
+    fill(ui, m, RECESS_DARK, INK, NAVY_DARK, NAVY_LIGHT)
+    return m
+
+
+def dex_entry_body(ui, icons, idx, known, tabs=True):
+    e = ENTRIES[idx]
+    sp = D.species(e["const"])
+    who = "dex entry %s%s" % (sp["name"], "" if known else " seen") if tabs else "dex registered %s" % sp["name"]
+    entry_head(ui, icons, e, sp, 0, who, tabs=tabs)
+    X0, X1 = E_X0, E_X1
     # category, centred on a white strip
     cat = ("%s POKéMON" % sp["category"]) if known else "????? POKéMON"
     whole, _, face = strip(ui, X0, X1, 41, 14)
@@ -659,6 +690,248 @@ def dex_entry(idx=0, known=True):
         with grab() as pd:
             text(ui, centred_x(s, pm_, ty, "normal", None), ty, s, B.INK_SOFT, None, font="normal")
         chk(who + ": hint", pm_, pd, caps_rows(ty, "normal"))
+
+
+def dex_entry(idx=0, known=True):
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ui = L()
+    B.weave(ui)
+    icons = []
+    dex_entry_body(ui, icons, idx, known)
+    out.alpha_composite(ui.im)
+    for im, xy in icons:
+        out.alpha_composite(im, xy)
+    return out.convert("RGB")
+
+
+# AREA: the region map in a recessed well under the name strip (BG0, 8bpp, its own palette; cropped to the
+# well's hole and framed on the places found), the places listed in the panel.
+AREA_WELL = (E_X0, E_X1, 41, 96)
+AREA_LINES = ["Taillow lives in:", "South Tosa Reserve (grass)", "Tosa Port (fishing)"]
+
+
+def area_hole():
+    m = recess(B.L(), *AREA_WELL, chamfer=0)
+    inner = m - edge_of(m)
+    return inner - edge_of(inner)
+
+
+def dex_area(idx=25, lines=AREA_LINES):
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ui = L()
+    B.weave(ui)
+    icons = []
+    e = ENTRIES[idx]
+    sp = D.species(e["const"])
+    who = "dex area %s" % sp["name"]
+    entry_head(ui, icons, e, sp, 1, who)
+    recess(ui, *AREA_WELL, chamfer=0)
+    m = dex_panel(ui)
+    if lines:
+        panel_lines(ui, m, 99, 158, lines, who + ": places")
+    out.alpha_composite(ui.im)
+    for im, xy in icons:
+        out.alpha_composite(im, xy)
+    return out.convert("RGB")
+
+
+# CRY: the VU dial on a navy plate (needle = affine OBJ, pivot DIAL_C), the hint and the scope well in the
+# panel; the well's hole shows BG0's scrolling waveform window (palette 8: SCOPE_PAL).
+CRY_PLATE = (E_X0, E_X1, 41, 96)
+DIAL_R = 38
+DIAL_C = ((E_X0 + E_X1 + 1) // 2, centre_y(42, 95, 0, DIAL_R + 1) + DIAL_R)
+SCOPE = (6, 233, 118, 155)          # the well; its hole (inside the lips) shows the waveform
+SCOPE_WIN_Y = 110                   # waveform window top on screen (tile row 14, BG0VOFS 2), as round 3
+CRY_HINT = "Press A to play the cry."
+DIAL_RED = c(232, 72, 64)           # the ball red
+SCOPE_PAL = [c(0, 0, 0), RECESS_DARK, NAVY] + [c(0, 0, 0)] * 5 + \
+    [c(int(80 + (248 - 80) * k / 7), int(96 + (240 - 96) * k / 7), int(144 + (168 - 144) * k / 7)) for k in range(8)]
+
+
+def dial(ui, cx, cy, r, who):
+    """Half-disc VU dial: ink rim, navy band, white face with a panel ring, ink ticks every 15 degrees over
+    the needle's +-45 degree sweep (red from +25), navy hub at the pivot."""
+    import math
+    pts = set()
+    for y in range(cy - r - 1, cy + 1):
+        for x in range(cx - r - 1, cx + r + 2):
+            d = math.hypot(x + 0.5 - cx, y + 0.5 - cy)
+            if d > r + 1:
+                continue
+            col = INK
+            if d <= r:
+                col = NAVY_LIGHT
+            if d <= r - 1:
+                col = NAVY
+            if d <= r - 3:
+                col = INK
+            if d <= r - 4:
+                col = PANEL if d > r - 9 else WHITE
+            ui.set(x, y, col)
+            pts.add((x, y))
+    ui.hline(cx - r - 1, cx + r + 1, cy + 1, INK)
+    pts |= {(x, cy + 1) for x in range(cx - r - 1, cx + r + 2)}
+    for k in range(-3, 4):
+        a = math.radians(k * 15)
+        r0 = r - 12 if k % 3 == 0 else r - 9
+        for t in range(int((r - 6 - r0) * 3)):
+            rr = r0 + t / 3
+            ui.set(int(round(cx + rr * math.sin(a) - 0.5)), int(round(cy - rr * math.cos(a) - 0.5)),
+                   DIAL_RED if k * 15 >= 25 else INK)
+    for deg in range(25, 46):
+        a = math.radians(deg)
+        for rr in (r - 6, r - 5.5):
+            ui.set(int(round(cx + rr * math.sin(a) - 0.5)), int(round(cy - rr * math.cos(a) - 0.5)), DIAL_RED)
+    for y in range(cy - 4, cy + 1):
+        for x in range(cx - 4, cx + 4):
+            d = math.hypot(x + 0.5 - cx, y + 0.5 - (cy - 0.5))
+            if d <= 3.5:
+                ui.set(x, y, NAVY if d <= 2.5 else INK)
+    return pts
+
+
+def needle(ui, cx, cy, deg, length=30):
+    import math
+    a = math.radians(deg)
+    for t in range(length * 2):
+        rr = t / 2
+        x, y = cx + rr * math.sin(a), cy - 0.5 - rr * math.cos(a)
+        ui.set(int(round(x - 0.5)), int(round(y - 0.5)), INK)
+        ui.set(int(round(x + 0.5)), int(round(y - 0.5)), GOLD_DARK if t > 4 else INK)
+
+
+def dex_cry(idx=0, deg=20, wave=True):
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ui = L()
+    B.weave(ui)
+    icons = []
+    e = ENTRIES[idx]
+    sp = D.species(e["const"])
+    who = "dex cry %s" % sp["name"]
+    entry_head(ui, icons, e, sp, 2, who)
+    x0, x1, y0, y1 = CRY_PLATE
+    plate = poly_mask(x0, x1, y0, y1, left=4, right=4, left_dir="<", right_dir=">")
+    fill(ui, plate, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
+    with grab() as pdl:
+        dial(ui, DIAL_C[0], DIAL_C[1], DIAL_R, who)
+    chk(who + ": dial", plate, pdl)
+    hchk(who + ": dial", plate, pdl)
+    needle(ui, DIAL_C[0], DIAL_C[1], deg)
+    m = dex_panel(ui)
+    ty = caps_y(100, SCOPE[2] - 2, "normal")
+    with grab() as ph:
+        text(ui, centred_x(CRY_HINT, m, ty, "normal", SHADE), ty, CRY_HINT, INK, SHADE, font="normal")
+    sw = recess(ui, SCOPE[0], SCOPE[1], SCOPE[2], SCOPE[3], chamfer=0)
+    chk(who + ": hint", poly_mask(2, 237, 99, SCOPE[2] - 1), ph, caps_rows(ty, "normal"), open_edges="")
+    hchk(who + ": hint", m, ph)
+    with grab() as ps:
+        for (x, y) in sw:
+            pass
+    if wave:
+        # a frozen trace for the picture: the vanilla window's centre line and one burst
+        import math
+        inner = sw - edge_of(sw)
+        hole = inner - edge_of(inner)
+        ys = [p[1] for p in hole]
+        mid = (min(ys) + max(ys)) // 2
+        for x in range(SCOPE[0] + 3, SCOPE[1] - 2):
+            amp = 0 if x < 150 else int(14 * math.sin(x * 0.9) * math.exp(-(x - 150) / 40.0))
+            for y in range(min(mid, mid - amp), max(mid, mid - amp) + 1):
+                if (x, y) in hole:
+                    ui.set(x, y, SCOPE_PAL[8 + min(7, abs(y - mid) // 2)])
+    out.alpha_composite(ui.im)
+    for im, xy in icons:
+        out.alpha_composite(im, xy)
+    return out.convert("RGB")
+
+
+# SIZE: round 3's stage (the vanilla affine silhouettes at x 88 / 152, centre y 56, feet on SIZE_FLOOR) on a
+# white panel with a shade floor and height ticks; the caption and the HT strip in the panel below.
+SIZE_STAGE = (2, 237, 24, 96)
+SIZE_FLOOR = 87
+SIZE_HT_W = 70
+
+
+def dex_size(idx=0, player="JAXSON", trainer="brendan"):
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ui = L()
+    B.weave(ui)
+    icons = []
+    e = ENTRIES[idx]
+    sp = D.species(e["const"])
+    who = "dex size %s" % sp["name"]
+    tabs_bar(ui, ENTRY_TABS, 3, "dex entry tabs")
+    x0, x1, y0, y1 = SIZE_STAGE
+    st = poly_mask(x0, x1, y0, y1)
+    fill(ui, st, WHITE, INK, WHITE, PANEL)
+    for y in range(SIZE_FLOOR + 1, y1):
+        ui.hline(x0 + 1, x1 - 1, y, PANEL)
+    ui.hline(x0 + 1, x1 - 1, SIZE_FLOOR, SHADE)
+    y, k = SIZE_FLOOR - 8, 1
+    while y > y0 + 3:
+        n = 6 if k % 4 == 0 else 3
+        ui.hline(x0 + 2, x0 + 1 + n, y, SHADE)
+        ui.hline(x1 - 1 - n, x1 - 2, y, SHADE)
+        y -= 8
+        k += 1
+    m = dex_panel(ui, 99, 158)
+    label = "Size comparison to %s" % player
+    t, b, d = B.FONT_BOX[("normal", False)]
+    blk = (b - t + 1) + 6 + 14              # caption caps, gap, the HT strip
+    gy = centre_y(100, 157, 0, blk - 1)
+    ty = gy - t
+    with grab() as pl:
+        text(ui, centred_x(label, m, ty, "normal", SHADE), ty, label, INK, SHADE, font="normal")
+    hy = gy + (b - t + 1) + 6
+    hx = (W - SIZE_HT_W) // 2
+    whole, cap, face = strip(ui, hx, hx + SIZE_HT_W - 1, hy, 14, cap_w=19)
+    cap_label(ui, cap, hy, 14, "HT", who + ": HT")
+    pv = face_text(ui, face, hx + SIZE_HT_W - 1 - 6, hy, 14, D.fmt_height(sp["height"]), who + ": HT value",
+                   right=True, digits=True)
+    chk(who + ": caption", m, pl | whole, (gy, gy + blk - 1))
+    apart(who + ": caption / HT", pl, whole)
+    out.alpha_composite(ui.im)
+    # the vanilla affine silhouettes (texture step scale / 256 per screen pixel)
+    import mock_dex as MD
+    ps, po, ts, to = D.species_size(e["const"])
+    tr = K.sprite_rgba(os.path.join(K.G("trainers", "front_pics"), trainer + ".png"),
+                       pal=K.load_jasc(os.path.join(K.G("trainers", "front_pics"), trainer + ".pal")))
+    D.affine_obj(MD.silhouette_obj(tr, NAVY_LIGHT), 152, 56 + to, ts, 0, 0, ts, out)
+    D.affine_obj(MD.silhouette_obj(D.mon_pic(sp["folder"]), INK), 88, 56 + po, ps, 0, 0, ps, out)
+    return out.convert("RGB")
+
+
+# Post-catch page: the rail loses the tabs and carries a gold NEW tab and the title; the INFO body.
+REG_TITLE = "Registered to the POKéDEX!"
+
+
+def reg_rail(ui, who="dex registered"):
+    ui.rect(0, 0, W - 1, 19, NAVY)
+    ui.hline(0, W - 1, 20, GOLD_DARK)
+    ui.hline(0, W - 1, 21, INK)
+    ty0, ty1 = 3, 17
+    nw = twidth("NEW", "normal") + 20
+    m = poly_mask(8, 8 + nw - 1, ty0, ty1, left=4, right=4, left_dir="<", right_dir=">")
+    fill(ui, m, GOLD, GOLD_DARK, GOLD_LIGHT, GOLD_DARK)
+    y = caps_y(ty0 + 1, ty1 - 1, "normal")
+    with grab() as pn:
+        text(ui, centred_x("NEW", m, y, "normal", SHADE), y, "NEW", INK, SHADE, font="normal")
+    chk(who + ": NEW", m, pn, caps_rows(y, "normal"))
+    hchk(who + ": NEW", m, pn)
+    zone = poly_mask(8 + nw + 1, W - 1, 0, 19)
+    with grab() as pt:
+        text(ui, centred_x(REG_TITLE, zone, y, "normal", INK), y, REG_TITLE, PANEL, INK, font="normal")
+    chk(who + ": title", zone, pt, caps_rows(y, "normal"), open_edges="r")
+    return 8, nw
+
+
+def dex_registered(idx=0):
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ui = L()
+    B.weave(ui)
+    icons = []
+    reg_rail(ui)
+    body = dex_entry_body(ui, icons, idx, True, tabs=False)
     out.alpha_composite(ui.im)
     for im, xy in icons:
         out.alpha_composite(im, xy)
@@ -709,8 +982,8 @@ def dex_search(cursor=0):
                 chk("search type %d" % j, face, pts)
                 sets.append(pts)
                 icons.append((ic, (ix, iy)))
-    B.button(ui, 40, 113, 115, 129, "green", "SEARCH", False, chamfer=4, font="small", who="search SEARCH")
-    B.button(ui, 124, 113, 199, 129, "blue", "CANCEL", False, chamfer=4, font="small", who="search CANCEL")
+    B.button(ui, 40, 113, 115, 129, "green", "SEARCH", cursor == 4, chamfer=4, font="small", who="search SEARCH")
+    B.button(ui, 124, 113, 199, 129, "blue", "CANCEL", cursor == 5, chamfer=4, font="small", who="search CANCEL")
     B.msg_box(ui, 2, 237, 134, 158, ["Pick the order the list is sorted in."], "search hint")
     out.alpha_composite(ui.im)
     for im, xy in icons:
@@ -735,6 +1008,13 @@ def main(out):
     up(dex_entry(0)).save(os.path.join(out, "dex_info.png"))
     up(dex_entry(20, known=False)).save(os.path.join(out, "dex_seen.png"))
     up(dex_search(0)).save(os.path.join(out, "dex_search.png"))
+    up(dex_list(16, 20, page=1)).save(os.path.join(out, "dex_list_national.png"))
+    up(dex_list(16, 20, tabs=("TOSA",))).save(os.path.join(out, "dex_list_tosa_only.png"))
+    up(dex_list(16, 20, tabs=("RESULTS",))).save(os.path.join(out, "dex_list_results.png"))
+    up(dex_area(25)).save(os.path.join(out, "dex_area.png"))
+    up(dex_cry(0)).save(os.path.join(out, "dex_cry.png"))
+    up(dex_size(0)).save(os.path.join(out, "dex_size.png"))
+    up(dex_registered(0)).save(os.path.join(out, "dex_registered.png"))
     bad = [ck for ck in CHECKS if not ck["ok"]]
     names = {ck["name"] for ck in CHECKS}
     json.dump({"checks": len(CHECKS), "distinct": len(names), "failing": bad},

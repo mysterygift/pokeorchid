@@ -315,23 +315,10 @@ extern const u16 gBattleEnvironmentPalette_StadiumWallace[];
 // Pokédex
 extern const u32 gPokedexInterface_Gfx[];
 extern const u16 gPokedexBgHoenn_Pal[];
-extern const u32 gPokedexMenu_Gfx[];
-extern const u32 gPokedexList_Tilemap[];
-extern const u32 gPokedexListUnderlay_Tilemap[];
-extern const u32 gPokedexStartMenuMain_Tilemap[];
-extern const u32 gPokedexStartMenuSearchResults_Tilemap[];
 extern const u16 gPokedexSearchResults_Pal[];
 extern const u16 gPokedexBgNational_Pal[];
-extern const u32 gPokedexInfoScreen_Tilemap[];
-extern const u32 gPokedexCryScreen_Tilemap[];
-extern const u32 gPokedexSizeScreen_Tilemap[];
-extern const u32 gPokedexScreenSelectBarMain_Tilemap[];
 extern const u32 gPokedexScreenSelectBarSubmenu_Tilemap[];
 extern const u16 gPokedexCaughtScreen_Pal[];
-extern const u32 gPokedexSearchMenu_Gfx[];
-extern const u32 gPokedexSearchMenuHoenn_Tilemap[];
-extern const u32 gPokedexSearchMenuNational_Tilemap[];
-extern const u16 gPokedexSearchMenu_Pal[];
 
 // berry tag screen
 extern const u32 gBerryCheck_Gfx[];
@@ -1880,22 +1867,36 @@ extern const u32 gOrchidYesNoFrame_Gfx[];
 extern const u32 gOrchidYesNoFrameBand_Gfx[];
 extern const u16 gOrchidYesNoFrame_Pal[];
 
-// Orchid UI: dex
-extern const u32 gOrchidDexList_Gfx[];
-extern const u32 gOrchidDexList_Tilemap[];
-extern const u32 gOrchidDexEntry_Gfx[];
-extern const u32 gOrchidDexInfo_Tilemap[];
-extern const u32 gOrchidDexArea_Tilemap[];
-extern const u32 gOrchidDexSearch_Tilemap[];
-extern const u32 gOrchidDexCry_Tilemap[];
-extern const u32 gOrchidDexSize_Tilemap[];
-extern const u32 gOrchidDexRegistered_Tilemap[];
+// Orchid UI: dex (BW2 look, dev_scripts/orchid_ui/export_dex_bw2.py)
+extern const u16 gOrchidDexBw2_Pal[];
+extern const u32 gOrchidDexBw2List_Gfx[];
+extern const u32 gOrchidDexBw2ListTosa_Tilemap[];
+extern const u32 gOrchidDexBw2ListNational_Tilemap[];
+extern const u32 gOrchidDexBw2ListTosaOnly_Tilemap[];
+extern const u32 gOrchidDexBw2ListResults_Tilemap[];
+extern const u32 gOrchidDexBw2Entry_Gfx[];
+extern const u32 gOrchidDexBw2Info_Tilemap[];
+extern const u32 gOrchidDexBw2Area_Tilemap[];
+extern const u32 gOrchidDexBw2Registered_Tilemap[];
+extern const u32 gOrchidDexBw2Other_Gfx[];
+extern const u32 gOrchidDexBw2Cry_Tilemap[];
+extern const u32 gOrchidDexBw2Size_Tilemap[];
+extern const u32 gOrchidDexBw2Search_Gfx[];
+extern const u32 gOrchidDexBw2Search0_Tilemap[];
+extern const u32 gOrchidDexBw2Search1_Tilemap[];
+extern const u32 gOrchidDexBw2Search2_Tilemap[];
+extern const u32 gOrchidDexBw2Search3_Tilemap[];
+extern const u32 gOrchidDexBw2Search4_Tilemap[];
+extern const u32 gOrchidDexBw2Search5_Tilemap[];
+extern const u32 gOrchidDexBw2Row_Gfx[];
+extern const u8 gOrchidDexBw2Ball_Gfx[];
+extern const u8 gOrchidDexBw2Chevron_Gfx[];
+extern const u8 gOrchidDexBw2Thumb_Gfx[];
+// round 3, kept for the Habitats pages (pokedex_habitats.c)
+extern const u16 gOrchidDexScreen_Pal[];
+extern const u8 gOrchidDexBall_Gfx[];
 extern const u32 gOrchidRegionMapFrame_Gfx[];
 extern const u32 gOrchidRegionMapFrame_Tilemap[];
-extern const u16 gOrchidDexScreen_Pal[];
-extern const u8 gOrchidDexRow_Gfx[];
-extern const u8 gOrchidDexBall_Gfx[];
-extern const u8 gOrchidDexThumb_Gfx[];
 extern const u8 gSatchelRing_Gfx[];
 extern const u8 gSatchelThumb_Gfx[];
 extern const u8 gSatchelArrow_Gfx[];
