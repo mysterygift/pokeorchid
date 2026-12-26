@@ -1,0 +1,32 @@
+# Sample Town Map descriptions, for the owner to judge the voice.
+# One place per block: the map section, then the text. About 85 characters: 4 short lines on the card (A), 2 to 3 on the panel (B).
+
+MAPSEC_CHANGU_CITY
+Tosa's gateway city. Office towers and City Hall ring a station square that never empties.
+
+MAPSEC_TOSA_PORT
+Where the ferries tie up. Cold stores and movers line a quay that is busy day and night.
+
+MAPSEC_OLDALE_TOWN
+A quiet town on a sheltered bay, where new journeys take root and young Trainers set out.
+
+MAPSEC_SOUTH_TOSA_RESERVE_1
+Old rainforest, kept wild by law. Only Trainers with a pass may walk its trails.
+
+MAPSEC_ROUTE_308
+Changu City's busy road east, with paths to Pinestamp Town and the Industrial Park.
+
+MAPSEC_KANTU_FALLS
+A chain of waterfalls in the northern hills. Their cold, clear water feeds much of Tosa.
+
+MAPSEC_MOONGROVE_MARSH
+A misty mangrove swamp by Moongrove City. Roots rise from dark water into the fog.
+
+MAPSEC_MT_BATOK
+Caves and cliff faces climb above Faber Town to a windy summit and its small white rock.
+
+MAPSEC_TOSA_POWER_PLANT
+Wind turbines line the cliffs past Senoko City, keeping the lights on across Tosa.
+
+MAPSEC_JURAN_CITY
+Shops, hotels and a red-and-gold casino. Juran City's lights stay on long after dark.
