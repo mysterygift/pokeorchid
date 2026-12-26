@@ -746,6 +746,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_SIGNAL_MACHINE          0x117B // Orchid G10: Silph's signal set at the Tiksi Temple (dev_scripts/g10_tiksi/machine.py)
 #define OBJ_EVENT_PAL_TAG_MAGMA_STONE             0x117C // Orchid G15: the Magma Stone (dev_scripts/g15_holon/inst_drake.py)
 #define OBJ_EVENT_PAL_TAG_NOSEPASS_STATUE         0x117D // Orchid G15: the Dragons' Hollow's stone Nosepass (V1)
+#define OBJ_EVENT_PAL_TAG_FABA                    0x1181 // Orchid: Faba, by Beliot and bigboycrow (dev_scripts/faba_sprite/install.py)
 #define OBJ_EVENT_PAL_TAG_NPC_HOLON               0x1180 // Orchid: the four Holon people (dev_scripts/trainer_classes/holon); 0x1180 leaves G15's next tags free
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

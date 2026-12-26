@@ -1,4 +1,7 @@
-"""Install the approved Holon Leader Faba art into graphics/ (4-bit, 16-colour PNGs + the transition tilemap).
+"""SUPERSEDED 2026-12-26: Faba's battle picture and walking sprite are now Beliot and bigboycrow's, installed by
+dev_scripts/faba_sprite/install.py. Never rerun this script: it would put the old art back.
+
+Install the approved Holon Leader Faba art into graphics/ (4-bit, 16-colour PNGs + the transition tilemap).
 
 usage: <venv python> dev_scripts/voyages/faba/install_faba.py
 - faba_front.png (pose A)  -> graphics/trainers/front_pics/holon_leader_faba.png   (64x64)
