@@ -61,6 +61,7 @@ static const u16 sDoorNullPalette6[16] = {};
 static const u8 sDoorAnimTiles_PokeCenter[] = INCGFX_U8("graphics/door_anims/poke_center.png", ".4bpp");
 static const u8 sDoorAnimTiles_Gym[] = INCGFX_U8("graphics/door_anims/gym.png", ".4bpp");
 static const u8 sDoorAnimTiles_PokeMart[] = INCGFX_U8("graphics/door_anims/poke_mart.png", ".4bpp"); // Orchid Mart: 1x2 sliding door
+static const u8 sDoorAnimTiles_KantuFallsCentre[] = INCGFX_U8("graphics/door_anims/kantu_falls_centre.png", ".4bpp"); // Orchid: the visitor centre's green door
 static const u8 sDoorAnimTiles_RustboroTan[] = INCGFX_U8("graphics/door_anims/rustboro_tan.png", ".4bpp");
 static const u16 sDoorNullPalette7[16] = {};
 static const u8 sDoorAnimTiles_RustboroGray[] = INCGFX_U8("graphics/door_anims/rustboro_gray.png", ".4bpp");
@@ -92,6 +93,7 @@ static const u8 sDoorAnimTiles_PokeMartLit[] = INCGFX_U8("graphics/door_anims/po
 static const u8 sDoorAnimTiles_JuranCasinoFront[] = INCGFX_U8("graphics/door_anims/juran_casino_front.png", ".4bpp");
 static const u8 sDoorAnimTiles_JuranCasinoSide[] = INCGFX_U8("graphics/door_anims/juran_casino_side.png", ".4bpp");
 static const u8 sDoorAnimTiles_LeagueSummit[] = INCGFX_U8("graphics/door_anims/league_summit.png", ".4bpp");
+static const u8 sDoorAnimTiles_BuraTVStudio[] = INCGFX_U8("graphics/door_anims/bura_tv_studio.png", ".4bpp"); // dev_scripts/tv_studio/install.py
 static const u8 sDoorAnimTiles_VictoryVillage[] = INCGFX_U8("graphics/door_anims/victory_village.png", ".4bpp");
 static const u8 sDoorAnimTiles_PokemonLeague[] = INCGFX_U8("graphics/door_anims/pokemon_league.png", ".4bpp");
 static const u16 sDoorNullPalette20[16] = {};
@@ -274,6 +276,7 @@ static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_PokeMart[] = {0, 0, 0, 0, 0, 0, 0, 0}; // Orchid Mart: 1x2 door, palette 0
+static const u8 sDoorAnimPalettes_KantuFallsCentre[] = {6, 6, 6, 6, 6, 6, 6, 6}; // Orchid: the visitor centre at Kantu Falls (dev_scripts/water_plant/install_centre.py)
 static const u8 sDoorAnimPalettes_Littleroot[] = {10, 10, 6, 6, 6, 6, 6, 6};
 static const u8 sDoorAnimPalettes_BirchsLab[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_RustboroTan[] = {11, 11, 11, 11, 11, 11, 11, 11};
@@ -282,6 +285,7 @@ static const u8 sDoorAnimPalettes_FallarborLightRoof[] = {7, 7, 7, 7, 7, 7, 7, 7
 static const u8 sDoorAnimPalettes_Lilycove[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_Oldale[] = {10, 10, 9, 9, 9, 9, 9, 9};
 static const u8 sDoorAnimPalettes_Mossdeep[] = {9, 9, 1, 1, 1, 1, 1, 1};
+static const u8 sDoorAnimPalettes_BuraTVStudio[] = {5, 5, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_JuranCasino[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_LeagueSummit[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_PokemonLeague[] = {8, 8, 8, 8, 8, 8, 8, 8};
@@ -936,6 +940,48 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_ColdStorage,
         .palettes = sDoorAnimPalettes_ColdStorage
     },
+    // The Night Safari's trails keep Tosa Port's door at its number, for the Gate
+    {
+        .metatileNum = METATILE_Slateport_Door,
+        .tileset = &gTileset_NightSafari,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Slateport,
+        .palettes = sDoorAnimPalettes_Slateport
+    },
+    // Bura City's copy of gTileset_TosaPort keeps the same doors, and adds the TV studio's
+    {
+        .metatileNum = METATILE_Slateport_Door,
+        .tileset = &gTileset_BuraCity,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Slateport,
+        .palettes = sDoorAnimPalettes_Slateport
+    },
+    {
+        .metatileNum = METATILE_Slateport_Door_BattleTent,
+        .tileset = &gTileset_BuraCity,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_BattleTent,
+        .palettes = sDoorAnimPalettes_BattleTent
+    },
+    {
+        .metatileNum = METATILE_Slateport_ColdStorage_Door,
+        .tileset = &gTileset_BuraCity,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_ColdStorage,
+        .palettes = sDoorAnimPalettes_ColdStorage
+    },
+    {
+        .metatileNum = METATILE_BuraCity_Door_TVStudio,
+        .tileset = &gTileset_BuraCity,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_BuraTVStudio,
+        .palettes = sDoorAnimPalettes_BuraTVStudio
+    },
     // Changu Airport's tileset keeps the first door, and has the Orchard Avenue building where the Cold Storage was
     {
         .metatileNum = METATILE_Slateport_Door,
@@ -1072,6 +1118,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_TrainerHillRoofElevator,
         .palettes = sDoorAnimPalettes_TrainerHillRoofElevator
+    },
+    {
+        .metatileNum = 0x26F, // Orchid: the visitor centre at Kantu Falls, look C's green door (dev_scripts/water_plant/install_centre.py)
+        .tileset = &gTileset_KantuFallsCentre,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_KantuFallsCentre,
+        .palettes = sDoorAnimPalettes_KantuFallsCentre
     },
 #else
     {

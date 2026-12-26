@@ -45,7 +45,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "4",
       "script": "ChoiTiksi_EventScript_CoveGrunt1",
-      "flag": "0"
+      "flag": "FLAG_TYCOON_CHOI_FINISHED"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
@@ -58,7 +58,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "ChoiTiksi_EventScript_CoveGrunt2",
-      "flag": "0"
+      "flag": "FLAG_TYCOON_CHOI_FINISHED"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MR_BRINEYS_BOAT",
@@ -84,7 +84,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ChoiTiksi_EventScript_Crate",
-      "flag": "0"
+      "flag": "FLAG_TYCOON_CHOI_FINISHED"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MOVING_BOX",
@@ -97,7 +97,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ChoiTiksi_EventScript_Crate",
-      "flag": "0"
+      "flag": "FLAG_TYCOON_CHOI_FINISHED"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MOVING_BOX",
@@ -109,8 +109,8 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "ChoiTiksi_EventScript_CrateCarrots",
-      "flag": "0"
+      "script": "ChoiTiksi_EventScript_CrateStar",
+      "flag": "FLAG_TYCOON_CHOI_FINISHED"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",

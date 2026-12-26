@@ -3083,7 +3083,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_RELIC_GOLD] =
     {
         .name = ITEM_NAME("Relic Gold"),
-        .price = (I_PRICE >= GEN_6) ? 60000 : 0,
+        .price = 0, // Eight Island: only Billy Billions and the Orchard Avenue antiques dealer buy relics
         .description = COMPOUND_STRING(
             "A gold coin used\n"
             "by a civilization\n"
@@ -13668,14 +13668,14 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_HM_FLASH] =
+    [ITEM_HM_WHIRLPOOL] = // Orchid: was Flash, which nobody gives
     {
         .name = ITEM_NAME("HM05"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Looses a powerful\n"
-            "blast of light that\n"
-            "lowers accuracy."),
+            "Traps the foe in a\n"
+            "vortex. Out of battle\n"
+            "it calms whirlpools."),
         .importance = 1,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14426,14 +14426,15 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldSeaMap,
     },
 
-    [ITEM_LETTER] =
+    [ITEM_RECEIPTS] = // Orchid G8: was Letter, which nobody gives
     {
-        .name = ITEM_NAME("Letter"),
+        .name = ITEM_NAME("Receipts"),
+        .pluralName = ITEM_PLURAL_NAME("Receipts"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A letter to Steven\n"
-            "from the President\n"
-            "of the Devon Corp."),
+            "Paid in cash, with\n"
+            "no names. Each has\n"
+            "a tiny abacus on it."),
         .importance = 2,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -14442,21 +14443,21 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_LavaCookieAndLetter,
     },
 
-    [ITEM_DEVON_PARTS] =
+    [ITEM_RELAY] = // Orchid: was Devon Parts, which nobody gives
     {
-        .name = ITEM_NAME("Devon Parts"),
-        .pluralName = ITEM_PLURAL_NAME("Devon Parts"),
+        .name = ITEM_NAME("Relay"),
+        .pluralName = ITEM_PLURAL_NAME("Relays"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A package that\n"
-            "contains Devon's\n"
-            "machine parts."),
+            "Celio's new relay\n"
+            "for Ember Spa. It\n"
+            "goes in one way."),
         .importance = 2,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_DevonParts,
-        .iconPalette = gItemIconPalette_DevonParts,
+        .iconPic = gItemIcon_Electirizer,
+        .iconPalette = gItemIconPalette_Electirizer,
     },
 
     [ITEM_GO_GOGGLES] =
@@ -14540,15 +14541,15 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldKey,
     },
 
-    [ITEM_KEY_TO_ROOM_1] =
+    [ITEM_ALPH_KEY] = // Orchid G13: was Key to Room 1, which nobody gives. Its icon too, for now (dev_scripts/g13_unown, option A)
     {
-        .name = ITEM_NAME("Key to Room 1"),
-        .pluralName = ITEM_PLURAL_NAME("Keys to Room 1"),
+        .name = ITEM_NAME("Alph Key"),
+        .pluralName = ITEM_PLURAL_NAME("Alph Keys"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A key that opens a\n"
-            "door inside the\n"
-            "Abandoned Ship."),
+            "Left by the Unown\n"
+            "in Tanoby's Heart.\n"
+            "It's always warm."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -14689,14 +14690,14 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_SecretKey,
     },
 
-    [ITEM_BIKE_VOUCHER] =
+    [ITEM_IMPORT_LICENSE] =
     {
-        .name = ITEM_NAME("Bike Voucher"),
+        .name = ITEM_NAME("Import License"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A voucher for\n"
-            "obtaining a bicycle\n"
-            "from the Bike Shop."),
+            "Lets the Champion\n"
+            "bring Pokémon from\n"
+            "Sevii and Holon home."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,

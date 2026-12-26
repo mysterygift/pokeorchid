@@ -7,6 +7,8 @@
 #include "battle_transition.h"
 #include "fieldmap.h"
 #include "power_plant.h"
+#include "rtc.h"
+#include "tilesets.h"
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -40,8 +42,10 @@ static void TilesetAnim_BattleFrontierOutsideEast(u16);
 static void TilesetAnim_Underwater(u16);
 static void TilesetAnim_SootopolisGym(u16);
 static void TilesetAnim_TimahGym(u16);
+static void TilesetAnim_SeviiWhirl(u16);
 static void TilesetAnim_CorralGym(u16);
 static void TilesetAnim_BattlePark(u16);
+static void TilesetAnim_BuraCity(u16);
 static void TilesetAnim_MoongroveGym(u16);
 static void TilesetAnim_Cave(u16);
 static void TilesetAnim_EliteFour(u16);
@@ -66,6 +70,7 @@ static void QueueAnimTiles_Mauville_Flowers(u16, u8);
 static void QueueAnimTiles_BikeShop_BlinkingLights(u16);
 static void QueueAnimTiles_BattlePyramid_Torch(u16);
 static void QueueAnimTiles_BattlePyramid_StatueShadow(u16);
+static void QueueAnimTiles_BattlePyramid_Lava(u16);
 static void BlendAnimPalette_BattleDome_FloorLights(u16);
 static void BlendAnimPalette_BattleDome_FloorLightsNoBlend(u16);
 static void QueueAnimTiles_Lavaridge_Steam(u8);
@@ -534,6 +539,46 @@ const u16 *const gTilesetAnims_BattlePark_Wheel[] = {
     gTilesetAnims_BattlePark_Wheel_Frame17
 };
 
+// Orchid: the TV studio's marquee lights in gTileset_BuraCity (dev_scripts/tv_studio/install.py)
+const u16 gTilesetAnims_BuraCity_Marquee_Frame0[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/00.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame1[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/01.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame2[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/02.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame3[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/03.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame4[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/04.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame5[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/05.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame6[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/06.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame7[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/07.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame8[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/08.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame9[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/09.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame10[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/10.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame11[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/11.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame12[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/12.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame13[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/13.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame14[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/14.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame15[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/15.png", ".4bpp");
+
+const u16 *const gTilesetAnims_BuraCity_Marquee[] = {
+    gTilesetAnims_BuraCity_Marquee_Frame0,
+    gTilesetAnims_BuraCity_Marquee_Frame1,
+    gTilesetAnims_BuraCity_Marquee_Frame2,
+    gTilesetAnims_BuraCity_Marquee_Frame3,
+    gTilesetAnims_BuraCity_Marquee_Frame4,
+    gTilesetAnims_BuraCity_Marquee_Frame5,
+    gTilesetAnims_BuraCity_Marquee_Frame6,
+    gTilesetAnims_BuraCity_Marquee_Frame7,
+    gTilesetAnims_BuraCity_Marquee_Frame8,
+    gTilesetAnims_BuraCity_Marquee_Frame9,
+    gTilesetAnims_BuraCity_Marquee_Frame10,
+    gTilesetAnims_BuraCity_Marquee_Frame11,
+    gTilesetAnims_BuraCity_Marquee_Frame12,
+    gTilesetAnims_BuraCity_Marquee_Frame13,
+    gTilesetAnims_BuraCity_Marquee_Frame14,
+    gTilesetAnims_BuraCity_Marquee_Frame15
+};
+
+#define BURA_MARQUEE_SLOT    1 // first moving tile in gTileset_BuraCity
+#define BURA_MARQUEE_TILES   8
+
 #define BATTLE_PARK_WHEEL_SLOT   299 // first moving tile in gTileset_BattlePark
 #define BATTLE_PARK_WHEEL_TILES  197
 
@@ -550,6 +595,31 @@ const u16 *const gTilesetAnims_TimahGym_Water[] = {
 };
 
 #define TIMAH_GYM_WATER_SLOT  1   // first animated tile in gTileset_TimahGym
+
+// Orchid: the whirlpools round the Bronze Shrine on Sevii (dev_scripts/sevii/whirlpool.py writes the frames and the slot count)
+const u16 gTilesetAnims_SeviiWhirl_Frame0[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/0.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame1[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/1.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame2[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/2.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame3[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/3.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame4[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/4.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame5[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/5.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame6[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/6.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame7[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/7.png", ".4bpp");
+
+const u16 *const gTilesetAnims_SeviiWhirl[] = {
+    gTilesetAnims_SeviiWhirl_Frame0,
+    gTilesetAnims_SeviiWhirl_Frame1,
+    gTilesetAnims_SeviiWhirl_Frame2,
+    gTilesetAnims_SeviiWhirl_Frame3,
+    gTilesetAnims_SeviiWhirl_Frame4,
+    gTilesetAnims_SeviiWhirl_Frame5,
+    gTilesetAnims_SeviiWhirl_Frame6,
+    gTilesetAnims_SeviiWhirl_Frame7
+};
+
+#define SEVII_WHIRL_SLOT  1
+#define SEVII_WHIRL_TILES 24
+
 #define TIMAH_GYM_WATER_TILES 13
 
 const u16 *const gTilesetAnims_SootopolisGym_SideWaterfall[] = {
@@ -1127,6 +1197,68 @@ void InitTilesetAnim_PowerPlantTurbines(void)
 
 // Power Plant, outdoors: end
 
+// Orchid: the sea and the bridge's rail go past the train's windows (dev_scripts/train_carriage/install.py). The view has a palette of its own,
+// with one for the day, one for the evening and one for the night next to each other
+#define TRAIN_CARRIAGE_VIEW_PALETTE 9
+static const u16 sTrainCarriageView0[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/0.png", ".4bpp");
+static const u16 sTrainCarriageView1[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/1.png", ".4bpp");
+static const u16 sTrainCarriageView2[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/2.png", ".4bpp");
+static const u16 sTrainCarriageView3[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/3.png", ".4bpp");
+static const u16 sTrainCarriageView4[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/4.png", ".4bpp");
+static const u16 sTrainCarriageView5[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/5.png", ".4bpp");
+static const u16 sTrainCarriageView6[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/6.png", ".4bpp");
+static const u16 sTrainCarriageView7[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/7.png", ".4bpp");
+static const u16 sTrainCarriageView8[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/8.png", ".4bpp");
+static const u16 sTrainCarriageView9[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/9.png", ".4bpp");
+static const u16 sTrainCarriageView10[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/10.png", ".4bpp");
+static const u16 sTrainCarriageView11[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/11.png", ".4bpp");
+static const u16 sTrainCarriageView12[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/12.png", ".4bpp");
+static const u16 sTrainCarriageView13[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/13.png", ".4bpp");
+static const u16 sTrainCarriageView14[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/14.png", ".4bpp");
+static const u16 sTrainCarriageView15[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/15.png", ".4bpp");
+static const u16 *const sTrainCarriageView[] =
+{
+    sTrainCarriageView0, sTrainCarriageView1, sTrainCarriageView2, sTrainCarriageView3,
+    sTrainCarriageView4, sTrainCarriageView5, sTrainCarriageView6, sTrainCarriageView7,
+    sTrainCarriageView8, sTrainCarriageView9, sTrainCarriageView10, sTrainCarriageView11,
+    sTrainCarriageView12, sTrainCarriageView13, sTrainCarriageView14, sTrainCarriageView15,
+};
+
+static void TilesetAnim_TrainCarriage(u16 timer)
+{
+    if (timer % 3 == 0)
+        AppendTilesetAnimToBuffer(sTrainCarriageView[timer / 3], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), sizeof(sTrainCarriageView0));
+}
+
+void InitTilesetAnim_TrainCarriage(void)
+{
+    u32 sky;
+
+    switch (GetTimeOfDay())
+    {
+    case TIME_EVENING:
+        sky = 1;
+        break;
+    case TIME_NIGHT:
+        sky = 2;
+        break;
+    default:
+        sky = 0;
+        break;
+    }
+    LoadPalette(gTileset_TrainCarriage.palettes[TRAIN_CARRIAGE_VIEW_PALETTE + sky], BG_PLTT_ID(TRAIN_CARRIAGE_VIEW_PALETTE), PLTT_SIZE_4BPP);
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 3 * ARRAY_COUNT(sTrainCarriageView);
+    sSecondaryTilesetAnimCallback = TilesetAnim_TrainCarriage;
+}
+
+void InitTilesetAnim_SeviiWhirl(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_SeviiWhirl;
+}
+
 void InitTilesetAnim_TimahGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -1139,6 +1271,13 @@ void InitTilesetAnim_BattlePark(void)
     sSecondaryTilesetAnimCounter = 0;
     sSecondaryTilesetAnimCounterMax = 8 * ARRAY_COUNT(gTilesetAnims_BattlePark_Wheel);
     sSecondaryTilesetAnimCallback = TilesetAnim_BattlePark;
+}
+
+void InitTilesetAnim_BuraCity(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 8 * ARRAY_COUNT(gTilesetAnims_BuraCity_Marquee);
+    sSecondaryTilesetAnimCallback = TilesetAnim_BuraCity;
 }
 
 void InitTilesetAnim_CorralGym(void)
@@ -1480,6 +1619,15 @@ static void TilesetAnim_MoongroveGym(u16 timer)
         QueueAnimTiles_Pacifidlog_WaterCurrents(timer / 16);
 }
 
+static void TilesetAnim_SeviiWhirl(u16 timer)
+{
+    if (timer % 6 == 0)
+    {
+        u16 i = (timer / 6) % ARRAY_COUNT(gTilesetAnims_SeviiWhirl);
+        AppendTilesetAnimToBuffer(gTilesetAnims_SeviiWhirl[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + SEVII_WHIRL_SLOT)), SEVII_WHIRL_TILES * TILE_SIZE_4BPP);
+    }
+}
+
 static void TilesetAnim_TimahGym(u16 timer)
 {
     if (timer % 8 == 0)
@@ -1494,6 +1642,12 @@ static void TilesetAnim_BattlePark(u16 timer)
 {
     if (timer % 8 == 6) // when gTileset_General's animations are idle
         AppendTilesetAnimToBuffer(gTilesetAnims_BattlePark_Wheel[timer / 8], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + BATTLE_PARK_WHEEL_SLOT)), BATTLE_PARK_WHEEL_TILES * TILE_SIZE_4BPP);
+}
+
+static void TilesetAnim_BuraCity(u16 timer)
+{
+    if (timer % 8 == 6) // when gTileset_General's animations are idle
+        AppendTilesetAnimToBuffer(gTilesetAnims_BuraCity_Marquee[timer / 8], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + BURA_MARQUEE_SLOT)), BURA_MARQUEE_TILES * TILE_SIZE_4BPP);
 }
 
 // Orchid: Marina's two waterfalls, the Sootopolis Gym's frames in tiles 1-20 of gTileset_CorralGym
@@ -1554,6 +1708,8 @@ static void TilesetAnim_BattlePyramid(u16 timer)
         QueueAnimTiles_BattlePyramid_Torch(timer / 8);
         QueueAnimTiles_BattlePyramid_StatueShadow(timer / 8);
     }
+    if (timer % 16 == 1)
+        QueueAnimTiles_BattlePyramid_Lava(timer / 16);
 }
 
 static void TilesetAnim_BattleDome(u16 timer)
@@ -1621,6 +1777,14 @@ static void QueueAnimTiles_BattlePyramid_StatueShadow(u16 timer)
 {
     u16 i = timer % ARRAY_COUNT(gTilesetAnims_BattlePyramid_StatueShadow);
     AppendTilesetAnimToBuffer(gTilesetAnims_BattlePyramid_StatueShadow[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 135)), 8 * TILE_SIZE_4BPP);
+}
+
+// Orchid: the Battle Dungeon's deepest chamber sits in Lavaridge's lava (dev_scripts/battle_resort/install_dungeon_inside.py
+// put its first frame in slots 1-4, in palette 9, with the frames' colours at the same indices)
+static void QueueAnimTiles_BattlePyramid_Lava(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Lavaridge_Cave_Lava);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Lavaridge_Cave_Lava[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), 4 * TILE_SIZE_4BPP);
 }
 
 static void BlendAnimPalette_BattleDome_FloorLights(u16 timer)

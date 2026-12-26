@@ -46,6 +46,28 @@ enum MapPreviewScreenId
     MPS_ROCKET_WAREHOUSE,
     MPS_DESALINATION_PLANT,
     MPS_PATTERN_BUSH,
+    MPS_LOST_CAVE,
+    MPS_SOVAL_TRENCH,
+    MPS_DESALINATION_REBUILT,
+    MPS_NINE_ISLAND,
+    MPS_BRONZE_SHRINE,
+    MPS_TIN_SHRINE,
+    MPS_MAGMA_PASS,
+    MPS_RESORT_GORGEOUS,
+    MPS_NAVEL_ROCK,
+    MPS_SEVII_LAB,
+    MPS_ABYSSAL_RUINS,
+    MPS_KANTU_CAVE,
+    MPS_BATTLE_GARDEN,
+    MPS_BATTLE_PARK,
+    MPS_BATTLE_SPIRE,
+    MPS_BATTLE_CLUB,
+    MPS_BATTLE_DUNGEON,
+    MPS_BATTLE_FACTORY,
+    MPS_BATTLE_MARKET,
+    MPS_BATTLE_RESORT,
+    MPS_RESORT_BOARDWALK,
+    MPS_NIGHT_SAFARI,
     MPS_COUNT
 };
 
@@ -68,6 +90,9 @@ struct MapPreviewScreen
     const void *tilesptr;
     const void *tilemapptr;
     const void *palptr;
+    const void *nightTilesptr;    // a second picture for the evening and night, if it has one
+    const void *nightTilemapptr;
+    const void *nightPalptr;
 };
 
 bool32 ShouldRunMapPreview(void);

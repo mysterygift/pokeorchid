@@ -1,1 +1,20 @@
-mapscripts KantuPeak_MapScripts {}
+// Kantu Peak. While the river runs warm (VAR_WATER_PLANT_STATE) the top shelf is melting, and two of Team Torrent stand by the cave.
+// dev_scripts/water_plant/install_site.py peak drew that layout, and src/water_plant.c hides the grunts the rest of the time
+mapscripts KantuPeak_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_WARM_RIVER) {
+            setmaplayoutindex(LAYOUT_KANTU_PEAK_MELTING)
+            setweather(WEATHER_NONE)    // too warm for snow
+        }
+    }
+}
+
+script KantuPeak_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_GRUNT_KANTU_PEAK_1, format("She said to bring a coat. Now she says to bring a boat!"), format("I'd have done better with the boat."))
+    msgbox(format("I asked where WE should stand. She said that I should stand higher."), MSGBOX_AUTOCLOSE)
+}
+
+script KantuPeak_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_GRUNT_KANTU_PEAK_2, format("Nobody goes into the cave! It's wet in there, and it's getting wetter."), format("Fine. You go and get wet."))
+    msgbox(format("When the ice goes, it all goes. The site, the wells and the road."), MSGBOX_AUTOCLOSE)
+}

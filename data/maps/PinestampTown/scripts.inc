@@ -1626,15 +1626,13 @@ PinestampTown_EventScript_TycoonShowdown_7:
 	waitfanfare
 # 806 "data/maps/PinestampTown/scripts.pory"
 	waitmessage
-# 807 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_TycoonShowdown_Text_7
 # 808 "data/maps/PinestampTown/scripts.pory"
-	giveitem ITEM_CARD_KEY
+	checkitem ITEM_CARD_KEY
 # 809 "data/maps/PinestampTown/scripts.pory"
-	compare VAR_RESULT, TRUE
+	compare VAR_RESULT, FALSE
 	goto_if_eq PinestampTown_EventScript_TycoonShowdown_11
 PinestampTown_EventScript_TycoonShowdown_10:
-# 812 "data/maps/PinestampTown/scripts.pory"
+# 816 "data/maps/PinestampTown/scripts.pory"
 	release
 	end
 
@@ -1661,349 +1659,359 @@ PinestampTown_EventScript_TycoonShowdown_8:
 
 PinestampTown_EventScript_TycoonShowdown_11:
 # 810 "data/maps/PinestampTown/scripts.pory"
+	msgbox PinestampTown_EventScript_TycoonShowdown_Text_7
+# 811 "data/maps/PinestampTown/scripts.pory"
+	giveitem ITEM_CARD_KEY
+# 812 "data/maps/PinestampTown/scripts.pory"
+	compare VAR_RESULT, TRUE
+	goto_if_eq PinestampTown_EventScript_TycoonShowdown_13
+	goto PinestampTown_EventScript_TycoonShowdown_10
+
+PinestampTown_EventScript_TycoonShowdown_13:
+# 813 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_TycoonShowdown_Text_8
 	goto PinestampTown_EventScript_TycoonShowdown_10
 
 
 PinestampTown_EventScript_GrandTableHand::
-# 821 "data/maps/PinestampTown/scripts.pory"
+# 825 "data/maps/PinestampTown/scripts.pory"
 	lock
-# 822 "data/maps/PinestampTown/scripts.pory"
+# 826 "data/maps/PinestampTown/scripts.pory"
 	faceplayer
-# 823 "data/maps/PinestampTown/scripts.pory"
+# 827 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_GetTycoon
-# 824 "data/maps/PinestampTown/scripts.pory"
+# 828 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_ACT_CO_OP
 	goto_if_eq PinestampTown_EventScript_GrandTableHand_2
-# 826 "data/maps/PinestampTown/scripts.pory"
+# 830 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_0x8005, ALLOTMENT_CONTRACT_SIGNED
 	goto_if_eq PinestampTown_EventScript_GrandTableHand_3
-# 829 "data/maps/PinestampTown/scripts.pory"
+# 833 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_GrandTableHand_Text_2
 PinestampTown_EventScript_GrandTableHand_1:
-# 831 "data/maps/PinestampTown/scripts.pory"
+# 835 "data/maps/PinestampTown/scripts.pory"
 	release
 	end
 
 PinestampTown_EventScript_GrandTableHand_2:
-# 825 "data/maps/PinestampTown/scripts.pory"
+# 829 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_GrandTableHand_Text_0
 	goto PinestampTown_EventScript_GrandTableHand_1
 
 PinestampTown_EventScript_GrandTableHand_3:
-# 827 "data/maps/PinestampTown/scripts.pory"
+# 831 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_GrandTableHand_Text_1
 	goto PinestampTown_EventScript_GrandTableHand_1
 
 
 PinestampTown_EventScript_GrandTable::
-# 837 "data/maps/PinestampTown/scripts.pory"
+# 841 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_CheckPitch
-# 838 "data/maps/PinestampTown/scripts.pory"
+# 842 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_PITCH_NONE
 	goto_if_ne PinestampTown_EventScript_GrandTable_2
 PinestampTown_EventScript_GrandTable_1:
-# 841 "data/maps/PinestampTown/scripts.pory"
-	goto_if_set FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN, PinestampTown_EventScript_GrandTable_5
 # 845 "data/maps/PinestampTown/scripts.pory"
+	goto_if_set FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN, PinestampTown_EventScript_GrandTable_5
+# 849 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_GetTycoon
-# 846 "data/maps/PinestampTown/scripts.pory"
+# 850 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_ACT_UNDERCUT
 	goto_if_eq PinestampTown_EventScript_GrandTable_8
-# 846 "data/maps/PinestampTown/scripts.pory"
+# 850 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_ACT_SQUEEZE
 	goto_if_eq PinestampTown_EventScript_GrandTable_8
-# 846 "data/maps/PinestampTown/scripts.pory"
+# 850 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_ACT_CO_OP
 	goto_if_eq PinestampTown_EventScript_GrandTable_8
 PinestampTown_EventScript_GrandTable_7:
 	end
 
 PinestampTown_EventScript_GrandTable_2:
-# 839 "data/maps/PinestampTown/scripts.pory"
+# 843 "data/maps/PinestampTown/scripts.pory"
 	goto PinestampTown_EventScript_Pitch
 	goto PinestampTown_EventScript_GrandTable_1
 
 PinestampTown_EventScript_GrandTable_5:
-# 842 "data/maps/PinestampTown/scripts.pory"
+# 846 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_GrandTable_Text_0, MSGBOX_SIGN
 	end
 
 PinestampTown_EventScript_GrandTable_8:
-# 847 "data/maps/PinestampTown/scripts.pory"
+# 851 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_GrandTable_Text_1, MSGBOX_SIGN
 	goto PinestampTown_EventScript_GrandTable_7
 
 
 PinestampTown_EventScript_KuehCart::
-# 854 "data/maps/PinestampTown/scripts.pory"
+# 858 "data/maps/PinestampTown/scripts.pory"
 	goto_if_set FLAG_TEMP_PINESTAMP_MARKET_OPEN, PinestampTown_EventScript_KuehCart_3
 PinestampTown_EventScript_KuehCart_1:
 	end
 
 PinestampTown_EventScript_KuehCart_2:
-# 855 "data/maps/PinestampTown/scripts.pory"
+# 859 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_KuehCart_Text_0, MSGBOX_SIGN
 	goto PinestampTown_EventScript_KuehCart_1
 
 PinestampTown_EventScript_KuehCart_3:
-# 854 "data/maps/PinestampTown/scripts.pory"
+# 858 "data/maps/PinestampTown/scripts.pory"
 	goto_if_set FLAG_TEMP_PINESTAMP_HIDE_KUEH, PinestampTown_EventScript_KuehCart_2
 	goto PinestampTown_EventScript_KuehCart_1
 
 
 PinestampTown_EventScript_Pitch:
-# 866 "data/maps/PinestampTown/scripts.pory"
+# 870 "data/maps/PinestampTown/scripts.pory"
 	lockall
-# 867 "data/maps/PinestampTown/scripts.pory"
+# 871 "data/maps/PinestampTown/scripts.pory"
 	goto_if_unset FLAG_TEMP_PINESTAMP_MARKET_OPEN, PinestampTown_EventScript_Pitch_2
-# 872 "data/maps/PinestampTown/scripts.pory"
+# 876 "data/maps/PinestampTown/scripts.pory"
 	switch VAR_RESULT
-# 873 "data/maps/PinestampTown/scripts.pory"
-	case ALLOTMENT_PITCH_DONE, PinestampTown_EventScript_Pitch_6
 # 877 "data/maps/PinestampTown/scripts.pory"
+	case ALLOTMENT_PITCH_DONE, PinestampTown_EventScript_Pitch_6
+# 881 "data/maps/PinestampTown/scripts.pory"
 	case ALLOTMENT_PITCH_EMPTY, PinestampTown_EventScript_Pitch_7
-# 882 "data/maps/PinestampTown/scripts.pory"
+# 886 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_Pitch_Text_3, MSGBOX_YESNO
-# 883 "data/maps/PinestampTown/scripts.pory"
+# 887 "data/maps/PinestampTown/scripts.pory"
 	closemessage
-# 884 "data/maps/PinestampTown/scripts.pory"
+# 888 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq PinestampTown_EventScript_Pitch_9
-# 888 "data/maps/PinestampTown/scripts.pory"
-	setvar VAR_0x8004, ALLOTMENT_SCREEN_PITCH
-# 889 "data/maps/PinestampTown/scripts.pory"
-	fadescreen FADE_TO_BLACK
-# 890 "data/maps/PinestampTown/scripts.pory"
-	callnative Allotment_OpenScreen
-# 891 "data/maps/PinestampTown/scripts.pory"
-	waitstate
 # 892 "data/maps/PinestampTown/scripts.pory"
+	setvar VAR_0x8004, ALLOTMENT_SCREEN_PITCH
+# 893 "data/maps/PinestampTown/scripts.pory"
+	fadescreen FADE_TO_BLACK
+# 894 "data/maps/PinestampTown/scripts.pory"
+	callnative Allotment_OpenScreen
+# 895 "data/maps/PinestampTown/scripts.pory"
+	waitstate
+# 896 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq PinestampTown_EventScript_Pitch_12
-# 897 "data/maps/PinestampTown/scripts.pory"
+# 901 "data/maps/PinestampTown/scripts.pory"
 	hidefollower 0
-# 898 "data/maps/PinestampTown/scripts.pory"
+# 902 "data/maps/PinestampTown/scripts.pory"
 	getplayerxy VAR_0x8000, VAR_0x8001
-# 899 "data/maps/PinestampTown/scripts.pory"
+# 903 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_0x8000, 13
 	goto_if_eq PinestampTown_EventScript_Pitch_15
-# 901 "data/maps/PinestampTown/scripts.pory"
+# 905 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_0x8000, 15
 	goto_if_eq PinestampTown_EventScript_Pitch_16
 PinestampTown_EventScript_Pitch_14:
-# 904 "data/maps/PinestampTown/scripts.pory"
-	waitmovement 0
-# 905 "data/maps/PinestampTown/scripts.pory"
-	delay 20
-# 906 "data/maps/PinestampTown/scripts.pory"
-	removeobject LOCALID_PINESTAMP_SHOPPER_1
-# 907 "data/maps/PinestampTown/scripts.pory"
-	removeobject LOCALID_PINESTAMP_SHOPPER_2
 # 908 "data/maps/PinestampTown/scripts.pory"
-	removeobject LOCALID_PINESTAMP_SHOPPER_3
+	waitmovement 0
 # 909 "data/maps/PinestampTown/scripts.pory"
-	callnative Allotment_OpenPitch
+	delay 20
 # 910 "data/maps/PinestampTown/scripts.pory"
-	callnative Allotment_ShowTakings
+	removeobject LOCALID_PINESTAMP_SHOPPER_1
 # 911 "data/maps/PinestampTown/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	removeobject LOCALID_PINESTAMP_SHOPPER_2
 # 912 "data/maps/PinestampTown/scripts.pory"
-	setvar VAR_0x8008, 0
+	removeobject LOCALID_PINESTAMP_SHOPPER_3
 # 913 "data/maps/PinestampTown/scripts.pory"
-	setvar VAR_0x8009, 0
+	callnative Allotment_OpenPitch
 # 914 "data/maps/PinestampTown/scripts.pory"
-	setvar VAR_0x800A, 0
+	callnative Allotment_ShowTakings
 # 915 "data/maps/PinestampTown/scripts.pory"
-	setvar VAR_0x8004, LOCALID_PINESTAMP_CUSTOMER_1
+	fadescreen FADE_FROM_BLACK
 # 916 "data/maps/PinestampTown/scripts.pory"
-	setvar VAR_0x8005, 0
+	setvar VAR_0x8008, 0
 # 917 "data/maps/PinestampTown/scripts.pory"
-	callnative Allotment_CallCustomer
+	setvar VAR_0x8009, 0
 # 918 "data/maps/PinestampTown/scripts.pory"
+	setvar VAR_0x800A, 0
+# 919 "data/maps/PinestampTown/scripts.pory"
+	setvar VAR_0x8004, LOCALID_PINESTAMP_CUSTOMER_1
+# 920 "data/maps/PinestampTown/scripts.pory"
+	setvar VAR_0x8005, 0
+# 921 "data/maps/PinestampTown/scripts.pory"
+	callnative Allotment_CallCustomer
+# 922 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampTown_EventScript_Pitch_20
 PinestampTown_EventScript_Pitch_19:
-# 924 "data/maps/PinestampTown/scripts.pory"
+# 928 "data/maps/PinestampTown/scripts.pory"
 	setvar VAR_0x8004, LOCALID_PINESTAMP_CUSTOMER_2
-# 925 "data/maps/PinestampTown/scripts.pory"
+# 929 "data/maps/PinestampTown/scripts.pory"
 	setvar VAR_0x8005, 1
-# 926 "data/maps/PinestampTown/scripts.pory"
+# 930 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_CallCustomer
-# 927 "data/maps/PinestampTown/scripts.pory"
+# 931 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampTown_EventScript_Pitch_23
 PinestampTown_EventScript_Pitch_22:
-# 933 "data/maps/PinestampTown/scripts.pory"
+# 937 "data/maps/PinestampTown/scripts.pory"
 	setvar VAR_0x8004, LOCALID_PINESTAMP_CUSTOMER_3
-# 934 "data/maps/PinestampTown/scripts.pory"
+# 938 "data/maps/PinestampTown/scripts.pory"
 	setvar VAR_0x8005, 2
-# 935 "data/maps/PinestampTown/scripts.pory"
+# 939 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_CallCustomer
-# 936 "data/maps/PinestampTown/scripts.pory"
+# 940 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampTown_EventScript_Pitch_26
 PinestampTown_EventScript_Pitch_25:
 PinestampTown_EventScript_Pitch_29:
-# 941 "data/maps/PinestampTown/scripts.pory"
+# 945 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_0x8008, 0
 	goto_if_ne PinestampTown_EventScript_Pitch_30
 PinestampTown_EventScript_Pitch_28:
-# 960 "data/maps/PinestampTown/scripts.pory"
+# 964 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_GetTakings
-# 961 "data/maps/PinestampTown/scripts.pory"
+# 965 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_0x8005, TRUE
 	goto_if_eq PinestampTown_EventScript_Pitch_33
-# 964 "data/maps/PinestampTown/scripts.pory"
+# 968 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_Pitch_Text_7
 PinestampTown_EventScript_Pitch_32:
-# 966 "data/maps/PinestampTown/scripts.pory"
-	closemessage
-# 967 "data/maps/PinestampTown/scripts.pory"
-	fadescreenswapbuffers FADE_TO_BLACK
-# 968 "data/maps/PinestampTown/scripts.pory"
-	callnative Allotment_HideTakings
-# 969 "data/maps/PinestampTown/scripts.pory"
-	removeobject LOCALID_PINESTAMP_CUSTOMER_1
 # 970 "data/maps/PinestampTown/scripts.pory"
-	removeobject LOCALID_PINESTAMP_CUSTOMER_2
+	closemessage
 # 971 "data/maps/PinestampTown/scripts.pory"
-	removeobject LOCALID_PINESTAMP_CUSTOMER_3
+	fadescreenswapbuffers FADE_TO_BLACK
 # 972 "data/maps/PinestampTown/scripts.pory"
-	callnative Allotment_ClosePitch
+	callnative Allotment_HideTakings
 # 973 "data/maps/PinestampTown/scripts.pory"
+	removeobject LOCALID_PINESTAMP_CUSTOMER_1
+# 974 "data/maps/PinestampTown/scripts.pory"
+	removeobject LOCALID_PINESTAMP_CUSTOMER_2
+# 975 "data/maps/PinestampTown/scripts.pory"
+	removeobject LOCALID_PINESTAMP_CUSTOMER_3
+# 976 "data/maps/PinestampTown/scripts.pory"
+	callnative Allotment_ClosePitch
+# 977 "data/maps/PinestampTown/scripts.pory"
 	goto_if_unset FLAG_TEMP_PINESTAMP_FESTIVAL, PinestampTown_EventScript_Pitch_40
 PinestampTown_EventScript_Pitch_39:
-# 978 "data/maps/PinestampTown/scripts.pory"
+# 982 "data/maps/PinestampTown/scripts.pory"
 	addobject LOCALID_PINESTAMP_SHOPPER_3
-# 979 "data/maps/PinestampTown/scripts.pory"
+# 983 "data/maps/PinestampTown/scripts.pory"
 	clearflag FLAG_TEMP_PINESTAMP_HIDE_SHOPPER
-# 980 "data/maps/PinestampTown/scripts.pory"
+# 984 "data/maps/PinestampTown/scripts.pory"
 	fadescreenswapbuffers FADE_FROM_BLACK
-# 981 "data/maps/PinestampTown/scripts.pory"
+# 985 "data/maps/PinestampTown/scripts.pory"
 	releaseall
 	end
 
 PinestampTown_EventScript_Pitch_2:
-# 868 "data/maps/PinestampTown/scripts.pory"
+# 872 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_Pitch_Text_0
-# 869 "data/maps/PinestampTown/scripts.pory"
+# 873 "data/maps/PinestampTown/scripts.pory"
 	releaseall
 	end
 
 PinestampTown_EventScript_Pitch_6:
-# 874 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_Pitch_Text_1
-# 875 "data/maps/PinestampTown/scripts.pory"
-	releaseall
-	end
-
-PinestampTown_EventScript_Pitch_7:
 # 878 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_Pitch_Text_2
+	msgbox PinestampTown_EventScript_Pitch_Text_1
 # 879 "data/maps/PinestampTown/scripts.pory"
 	releaseall
 	end
 
+PinestampTown_EventScript_Pitch_7:
+# 882 "data/maps/PinestampTown/scripts.pory"
+	msgbox PinestampTown_EventScript_Pitch_Text_2
+# 883 "data/maps/PinestampTown/scripts.pory"
+	releaseall
+	end
+
 PinestampTown_EventScript_Pitch_9:
-# 885 "data/maps/PinestampTown/scripts.pory"
+# 889 "data/maps/PinestampTown/scripts.pory"
 	releaseall
 	end
 
 PinestampTown_EventScript_Pitch_12:
-# 893 "data/maps/PinestampTown/scripts.pory"
+# 897 "data/maps/PinestampTown/scripts.pory"
 	releaseall
 	end
 
 PinestampTown_EventScript_Pitch_15:
-# 900 "data/maps/PinestampTown/scripts.pory"
+# 904 "data/maps/PinestampTown/scripts.pory"
 	applymovement LOCALID_PLAYER, PinestampTown_EventScript_Pitch_Movement_0
 	goto PinestampTown_EventScript_Pitch_14
 
 PinestampTown_EventScript_Pitch_16:
-# 902 "data/maps/PinestampTown/scripts.pory"
+# 906 "data/maps/PinestampTown/scripts.pory"
 	applymovement LOCALID_PLAYER, PinestampTown_EventScript_Pitch_Movement_1
 	goto PinestampTown_EventScript_Pitch_14
 
 PinestampTown_EventScript_Pitch_20:
-# 919 "data/maps/PinestampTown/scripts.pory"
+# 923 "data/maps/PinestampTown/scripts.pory"
 	addobject LOCALID_PINESTAMP_CUSTOMER_1
-# 920 "data/maps/PinestampTown/scripts.pory"
+# 924 "data/maps/PinestampTown/scripts.pory"
 	applymovement LOCALID_PINESTAMP_CUSTOMER_1, PinestampTown_Movement_ToTheCounter
-# 921 "data/maps/PinestampTown/scripts.pory"
+# 925 "data/maps/PinestampTown/scripts.pory"
 	setvar VAR_0x8008, LOCALID_PINESTAMP_CUSTOMER_1
-# 922 "data/maps/PinestampTown/scripts.pory"
+# 926 "data/maps/PinestampTown/scripts.pory"
 	delay 48
 	goto PinestampTown_EventScript_Pitch_19
 
 PinestampTown_EventScript_Pitch_23:
-# 928 "data/maps/PinestampTown/scripts.pory"
+# 932 "data/maps/PinestampTown/scripts.pory"
 	addobject LOCALID_PINESTAMP_CUSTOMER_2
-# 929 "data/maps/PinestampTown/scripts.pory"
+# 933 "data/maps/PinestampTown/scripts.pory"
 	applymovement LOCALID_PINESTAMP_CUSTOMER_2, PinestampTown_Movement_SecondInTheQueue
-# 930 "data/maps/PinestampTown/scripts.pory"
+# 934 "data/maps/PinestampTown/scripts.pory"
 	setvar VAR_0x8009, LOCALID_PINESTAMP_CUSTOMER_2
-# 931 "data/maps/PinestampTown/scripts.pory"
+# 935 "data/maps/PinestampTown/scripts.pory"
 	delay 48
 	goto PinestampTown_EventScript_Pitch_22
 
 PinestampTown_EventScript_Pitch_26:
-# 937 "data/maps/PinestampTown/scripts.pory"
+# 941 "data/maps/PinestampTown/scripts.pory"
 	addobject LOCALID_PINESTAMP_CUSTOMER_3
-# 938 "data/maps/PinestampTown/scripts.pory"
+# 942 "data/maps/PinestampTown/scripts.pory"
 	applymovement LOCALID_PINESTAMP_CUSTOMER_3, PinestampTown_Movement_ThirdInTheQueue
-# 939 "data/maps/PinestampTown/scripts.pory"
+# 943 "data/maps/PinestampTown/scripts.pory"
 	setvar VAR_0x800A, LOCALID_PINESTAMP_CUSTOMER_3
 	goto PinestampTown_EventScript_Pitch_25
 
 PinestampTown_EventScript_Pitch_30:
-# 942 "data/maps/PinestampTown/scripts.pory"
+# 946 "data/maps/PinestampTown/scripts.pory"
 	waitmovement VAR_0x8008
-# 943 "data/maps/PinestampTown/scripts.pory"
+# 947 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_CheckPackUp
-# 944 "data/maps/PinestampTown/scripts.pory"
+# 948 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampTown_EventScript_Pitch_37
 PinestampTown_EventScript_Pitch_36:
-# 951 "data/maps/PinestampTown/scripts.pory"
+# 955 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_HearCustomer
-# 952 "data/maps/PinestampTown/scripts.pory"
+# 956 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_SHOPPER_NONE
 	goto_if_eq PinestampTown_EventScript_Pitch_43
-# 957 "data/maps/PinestampTown/scripts.pory"
+# 961 "data/maps/PinestampTown/scripts.pory"
 	call PinestampTown_EventScript_ServeCustomer
-# 958 "data/maps/PinestampTown/scripts.pory"
+# 962 "data/maps/PinestampTown/scripts.pory"
 	call PinestampTown_EventScript_MoveUp
 	goto PinestampTown_EventScript_Pitch_29
 
 PinestampTown_EventScript_Pitch_33:
-# 962 "data/maps/PinestampTown/scripts.pory"
+# 966 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_Pitch_Text_6
 	goto PinestampTown_EventScript_Pitch_32
 
 PinestampTown_EventScript_Pitch_37:
-# 945 "data/maps/PinestampTown/scripts.pory"
+# 949 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_Pitch_Text_4, MSGBOX_YESNO
-# 946 "data/maps/PinestampTown/scripts.pory"
+# 950 "data/maps/PinestampTown/scripts.pory"
 	closemessage
-# 947 "data/maps/PinestampTown/scripts.pory"
+# 951 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq PinestampTown_EventScript_Pitch_45
 	goto PinestampTown_EventScript_Pitch_36
 
 PinestampTown_EventScript_Pitch_40:
-# 974 "data/maps/PinestampTown/scripts.pory"
+# 978 "data/maps/PinestampTown/scripts.pory"
 	addobject LOCALID_PINESTAMP_SHOPPER_1
-# 975 "data/maps/PinestampTown/scripts.pory"
+# 979 "data/maps/PinestampTown/scripts.pory"
 	addobject LOCALID_PINESTAMP_SHOPPER_2
-# 976 "data/maps/PinestampTown/scripts.pory"
+# 980 "data/maps/PinestampTown/scripts.pory"
 	clearflag FLAG_TEMP_PINESTAMP_HIDE_SHOPPERS
 	goto PinestampTown_EventScript_Pitch_39
 
 PinestampTown_EventScript_Pitch_43:
-# 953 "data/maps/PinestampTown/scripts.pory"
+# 957 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_Pitch_Text_5
-# 954 "data/maps/PinestampTown/scripts.pory"
+# 958 "data/maps/PinestampTown/scripts.pory"
 	closemessage
 	goto PinestampTown_EventScript_Pitch_28
 
@@ -2012,639 +2020,639 @@ PinestampTown_EventScript_Pitch_45:
 
 
 PinestampTown_EventScript_ServeCustomer:
-# 987 "data/maps/PinestampTown/scripts.pory"
+# 991 "data/maps/PinestampTown/scripts.pory"
 	setvar VAR_0x8005, TRUE
-# 988 "data/maps/PinestampTown/scripts.pory"
+# 992 "data/maps/PinestampTown/scripts.pory"
 	switch VAR_RESULT
-# 989 "data/maps/PinestampTown/scripts.pory"
+# 993 "data/maps/PinestampTown/scripts.pory"
 	case ALLOTMENT_SHOPPER_BUYS, PinestampTown_EventScript_ServeCustomer_3
-# 1001 "data/maps/PinestampTown/scripts.pory"
+# 1005 "data/maps/PinestampTown/scripts.pory"
 	case ALLOTMENT_SHOPPER_HAGGLES, PinestampTown_EventScript_ServeCustomer_4
-# 1014 "data/maps/PinestampTown/scripts.pory"
-	setvar VAR_0x8005, FALSE
-# 1015 "data/maps/PinestampTown/scripts.pory"
-	switch VAR_0x8006
-# 1016 "data/maps/PinestampTown/scripts.pory"
-	case 0, PinestampTown_EventScript_ServeCustomer_19
-# 1017 "data/maps/PinestampTown/scripts.pory"
-	case 1, PinestampTown_EventScript_ServeCustomer_20
 # 1018 "data/maps/PinestampTown/scripts.pory"
-	case 2, PinestampTown_EventScript_ServeCustomer_21
+	setvar VAR_0x8005, FALSE
 # 1019 "data/maps/PinestampTown/scripts.pory"
+	switch VAR_0x8006
+# 1020 "data/maps/PinestampTown/scripts.pory"
+	case 0, PinestampTown_EventScript_ServeCustomer_19
+# 1021 "data/maps/PinestampTown/scripts.pory"
+	case 1, PinestampTown_EventScript_ServeCustomer_20
+# 1022 "data/maps/PinestampTown/scripts.pory"
+	case 2, PinestampTown_EventScript_ServeCustomer_21
+# 1023 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ServeCustomer_Text_12
 PinestampTown_EventScript_ServeCustomer_1:
-# 1022 "data/maps/PinestampTown/scripts.pory"
+# 1026 "data/maps/PinestampTown/scripts.pory"
 	waitmessage
-# 1023 "data/maps/PinestampTown/scripts.pory"
+# 1027 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_0x8005, TRUE
 	goto_if_eq PinestampTown_EventScript_ServeCustomer_7
 PinestampTown_EventScript_ServeCustomer_6:
-# 1026 "data/maps/PinestampTown/scripts.pory"
+# 1030 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_ServeCustomer
-# 1027 "data/maps/PinestampTown/scripts.pory"
+# 1031 "data/maps/PinestampTown/scripts.pory"
 	waitbuttonpress
-# 1028 "data/maps/PinestampTown/scripts.pory"
+# 1032 "data/maps/PinestampTown/scripts.pory"
 	closemessage
 	return
 
 PinestampTown_EventScript_ServeCustomer_3:
-# 990 "data/maps/PinestampTown/scripts.pory"
+# 994 "data/maps/PinestampTown/scripts.pory"
 	switch VAR_0x8006
-# 991 "data/maps/PinestampTown/scripts.pory"
+# 995 "data/maps/PinestampTown/scripts.pory"
 	case 0, PinestampTown_EventScript_ServeCustomer_10
-# 992 "data/maps/PinestampTown/scripts.pory"
+# 996 "data/maps/PinestampTown/scripts.pory"
 	case 1, PinestampTown_EventScript_ServeCustomer_11
-# 993 "data/maps/PinestampTown/scripts.pory"
+# 997 "data/maps/PinestampTown/scripts.pory"
 	case 2, PinestampTown_EventScript_ServeCustomer_12
-# 999 "data/maps/PinestampTown/scripts.pory"
+# 1003 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ServeCustomer_Text_4
 	goto PinestampTown_EventScript_ServeCustomer_1
 
 PinestampTown_EventScript_ServeCustomer_4:
-# 1002 "data/maps/PinestampTown/scripts.pory"
+# 1006 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_0x8006, 2
 	goto_if_lt PinestampTown_EventScript_ServeCustomer_15
-# 1005 "data/maps/PinestampTown/scripts.pory"
+# 1009 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ServeCustomer_Text_6, MSGBOX_NO_FIRST
 PinestampTown_EventScript_ServeCustomer_14:
-# 1007 "data/maps/PinestampTown/scripts.pory"
+# 1011 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq PinestampTown_EventScript_ServeCustomer_26
-# 1010 "data/maps/PinestampTown/scripts.pory"
+# 1014 "data/maps/PinestampTown/scripts.pory"
 	setvar VAR_0x8005, FALSE
-# 1011 "data/maps/PinestampTown/scripts.pory"
+# 1015 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ServeCustomer_Text_8
 	goto PinestampTown_EventScript_ServeCustomer_1
 
 PinestampTown_EventScript_ServeCustomer_7:
-# 1024 "data/maps/PinestampTown/scripts.pory"
+# 1028 "data/maps/PinestampTown/scripts.pory"
 	playse SE_SHOP
 	goto PinestampTown_EventScript_ServeCustomer_6
 
 PinestampTown_EventScript_ServeCustomer_10:
-# 991 "data/maps/PinestampTown/scripts.pory"
+# 995 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ServeCustomer_Text_0
 	goto PinestampTown_EventScript_ServeCustomer_1
 
 PinestampTown_EventScript_ServeCustomer_11:
-# 992 "data/maps/PinestampTown/scripts.pory"
+# 996 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ServeCustomer_Text_1
 	goto PinestampTown_EventScript_ServeCustomer_1
 
 PinestampTown_EventScript_ServeCustomer_12:
-# 994 "data/maps/PinestampTown/scripts.pory"
+# 998 "data/maps/PinestampTown/scripts.pory"
 	goto_if_set FLAG_TEMP_PINESTAMP_FESTIVAL, PinestampTown_EventScript_ServeCustomer_23
-# 997 "data/maps/PinestampTown/scripts.pory"
+# 1001 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ServeCustomer_Text_3
 	goto PinestampTown_EventScript_ServeCustomer_1
 
 PinestampTown_EventScript_ServeCustomer_15:
-# 1003 "data/maps/PinestampTown/scripts.pory"
+# 1007 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ServeCustomer_Text_5, MSGBOX_NO_FIRST
 	goto PinestampTown_EventScript_ServeCustomer_14
 
 PinestampTown_EventScript_ServeCustomer_19:
-# 1016 "data/maps/PinestampTown/scripts.pory"
+# 1020 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ServeCustomer_Text_9
 	goto PinestampTown_EventScript_ServeCustomer_1
 
 PinestampTown_EventScript_ServeCustomer_20:
-# 1017 "data/maps/PinestampTown/scripts.pory"
+# 1021 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ServeCustomer_Text_10
 	goto PinestampTown_EventScript_ServeCustomer_1
 
 PinestampTown_EventScript_ServeCustomer_21:
-# 1018 "data/maps/PinestampTown/scripts.pory"
+# 1022 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ServeCustomer_Text_11
 	goto PinestampTown_EventScript_ServeCustomer_1
 
 PinestampTown_EventScript_ServeCustomer_23:
-# 995 "data/maps/PinestampTown/scripts.pory"
+# 999 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ServeCustomer_Text_2
 	goto PinestampTown_EventScript_ServeCustomer_1
 
 PinestampTown_EventScript_ServeCustomer_26:
-# 1008 "data/maps/PinestampTown/scripts.pory"
+# 1012 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ServeCustomer_Text_7
 	goto PinestampTown_EventScript_ServeCustomer_1
 
 
 PinestampTown_EventScript_MoveUp:
-# 1034 "data/maps/PinestampTown/scripts.pory"
-	applymovement VAR_0x8008, PinestampTown_Movement_LeaveTheCounter
-# 1035 "data/maps/PinestampTown/scripts.pory"
-	copyvar VAR_0x8004, VAR_0x8008
-# 1036 "data/maps/PinestampTown/scripts.pory"
-	copyvar VAR_0x8008, VAR_0x8009
-# 1037 "data/maps/PinestampTown/scripts.pory"
-	copyvar VAR_0x8009, VAR_0x800A
 # 1038 "data/maps/PinestampTown/scripts.pory"
-	setvar VAR_0x800A, 0
+	applymovement VAR_0x8008, PinestampTown_Movement_LeaveTheCounter
 # 1039 "data/maps/PinestampTown/scripts.pory"
+	copyvar VAR_0x8004, VAR_0x8008
+# 1040 "data/maps/PinestampTown/scripts.pory"
+	copyvar VAR_0x8008, VAR_0x8009
+# 1041 "data/maps/PinestampTown/scripts.pory"
+	copyvar VAR_0x8009, VAR_0x800A
+# 1042 "data/maps/PinestampTown/scripts.pory"
+	setvar VAR_0x800A, 0
+# 1043 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_0x8008, 0
 	goto_if_ne PinestampTown_EventScript_MoveUp_2
 PinestampTown_EventScript_MoveUp_1:
-# 1044 "data/maps/PinestampTown/scripts.pory"
+# 1048 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_0x8009, 0
 	goto_if_ne PinestampTown_EventScript_MoveUp_5
 PinestampTown_EventScript_MoveUp_4:
-# 1048 "data/maps/PinestampTown/scripts.pory"
-	waitmovement VAR_0x8004
-# 1049 "data/maps/PinestampTown/scripts.pory"
-	removeobject VAR_0x8004
-# 1050 "data/maps/PinestampTown/scripts.pory"
-	setvar VAR_0x8005, 2
-# 1051 "data/maps/PinestampTown/scripts.pory"
-	callnative Allotment_CallCustomer
 # 1052 "data/maps/PinestampTown/scripts.pory"
+	waitmovement VAR_0x8004
+# 1053 "data/maps/PinestampTown/scripts.pory"
+	removeobject VAR_0x8004
+# 1054 "data/maps/PinestampTown/scripts.pory"
+	setvar VAR_0x8005, 2
+# 1055 "data/maps/PinestampTown/scripts.pory"
+	callnative Allotment_CallCustomer
+# 1056 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampTown_EventScript_MoveUp_8
 PinestampTown_EventScript_MoveUp_7:
 	return
 
 PinestampTown_EventScript_MoveUp_2:
-# 1040 "data/maps/PinestampTown/scripts.pory"
+# 1044 "data/maps/PinestampTown/scripts.pory"
 	waitmovement VAR_0x8008
-# 1041 "data/maps/PinestampTown/scripts.pory"
+# 1045 "data/maps/PinestampTown/scripts.pory"
 	delay 8
-# 1042 "data/maps/PinestampTown/scripts.pory"
+# 1046 "data/maps/PinestampTown/scripts.pory"
 	applymovement VAR_0x8008, PinestampTown_Movement_FromSecondToFirst
 	goto PinestampTown_EventScript_MoveUp_1
 
 PinestampTown_EventScript_MoveUp_5:
-# 1045 "data/maps/PinestampTown/scripts.pory"
+# 1049 "data/maps/PinestampTown/scripts.pory"
 	waitmovement VAR_0x8009
-# 1046 "data/maps/PinestampTown/scripts.pory"
+# 1050 "data/maps/PinestampTown/scripts.pory"
 	applymovement VAR_0x8009, PinestampTown_Movement_FromThirdToSecond
 	goto PinestampTown_EventScript_MoveUp_4
 
 PinestampTown_EventScript_MoveUp_8:
-# 1053 "data/maps/PinestampTown/scripts.pory"
+# 1057 "data/maps/PinestampTown/scripts.pory"
 	addobject VAR_0x8004
-# 1054 "data/maps/PinestampTown/scripts.pory"
+# 1058 "data/maps/PinestampTown/scripts.pory"
 	applymovement VAR_0x8004, PinestampTown_Movement_ThirdInTheQueue
-# 1055 "data/maps/PinestampTown/scripts.pory"
+# 1059 "data/maps/PinestampTown/scripts.pory"
 	copyvar VAR_0x800A, VAR_0x8004
 	goto PinestampTown_EventScript_MoveUp_7
 
 
-# 1061 "data/maps/PinestampTown/scripts.pory"
+# 1065 "data/maps/PinestampTown/scripts.pory"
 PinestampTown_Movement_ToTheCounter:
-# 1062 "data/maps/PinestampTown/scripts.pory"
+# 1066 "data/maps/PinestampTown/scripts.pory"
 	walk_up
-# 1062 "data/maps/PinestampTown/scripts.pory"
+# 1066 "data/maps/PinestampTown/scripts.pory"
 	walk_up
-# 1062 "data/maps/PinestampTown/scripts.pory"
+# 1066 "data/maps/PinestampTown/scripts.pory"
 	walk_up
-# 1062 "data/maps/PinestampTown/scripts.pory"
+# 1066 "data/maps/PinestampTown/scripts.pory"
 	walk_up
-# 1062 "data/maps/PinestampTown/scripts.pory"
+# 1066 "data/maps/PinestampTown/scripts.pory"
 	walk_up
-# 1062 "data/maps/PinestampTown/scripts.pory"
+# 1066 "data/maps/PinestampTown/scripts.pory"
 	walk_up
-# 1063 "data/maps/PinestampTown/scripts.pory"
-	walk_left
-# 1063 "data/maps/PinestampTown/scripts.pory"
-	walk_left
-# 1063 "data/maps/PinestampTown/scripts.pory"
-	walk_left
-# 1064 "data/maps/PinestampTown/scripts.pory"
-	face_up
-	step_end
-
 # 1067 "data/maps/PinestampTown/scripts.pory"
-PinestampTown_Movement_SecondInTheQueue:
-# 1068 "data/maps/PinestampTown/scripts.pory"
-	walk_up
-# 1068 "data/maps/PinestampTown/scripts.pory"
-	walk_up
-# 1068 "data/maps/PinestampTown/scripts.pory"
-	walk_up
-# 1068 "data/maps/PinestampTown/scripts.pory"
-	walk_up
-# 1068 "data/maps/PinestampTown/scripts.pory"
-	walk_up
-# 1068 "data/maps/PinestampTown/scripts.pory"
-	walk_up
-# 1069 "data/maps/PinestampTown/scripts.pory"
 	walk_left
-# 1070 "data/maps/PinestampTown/scripts.pory"
-	face_left
-	step_end
-
-# 1073 "data/maps/PinestampTown/scripts.pory"
-PinestampTown_Movement_ThirdInTheQueue:
-# 1074 "data/maps/PinestampTown/scripts.pory"
-	walk_up
-# 1074 "data/maps/PinestampTown/scripts.pory"
-	walk_up
-# 1074 "data/maps/PinestampTown/scripts.pory"
-	walk_up
-# 1074 "data/maps/PinestampTown/scripts.pory"
-	walk_up
-# 1074 "data/maps/PinestampTown/scripts.pory"
-	walk_up
-# 1074 "data/maps/PinestampTown/scripts.pory"
-	walk_up
-# 1075 "data/maps/PinestampTown/scripts.pory"
-	face_left
-	step_end
-
-# 1078 "data/maps/PinestampTown/scripts.pory"
-PinestampTown_Movement_FromThirdToSecond:
-# 1079 "data/maps/PinestampTown/scripts.pory"
+# 1067 "data/maps/PinestampTown/scripts.pory"
 	walk_left
-# 1080 "data/maps/PinestampTown/scripts.pory"
-	face_left
-	step_end
-
-# 1083 "data/maps/PinestampTown/scripts.pory"
-PinestampTown_Movement_FromSecondToFirst:
-# 1084 "data/maps/PinestampTown/scripts.pory"
+# 1067 "data/maps/PinestampTown/scripts.pory"
 	walk_left
-# 1084 "data/maps/PinestampTown/scripts.pory"
-	walk_left
-# 1085 "data/maps/PinestampTown/scripts.pory"
+# 1068 "data/maps/PinestampTown/scripts.pory"
 	face_up
 	step_end
 
+# 1071 "data/maps/PinestampTown/scripts.pory"
+PinestampTown_Movement_SecondInTheQueue:
+# 1072 "data/maps/PinestampTown/scripts.pory"
+	walk_up
+# 1072 "data/maps/PinestampTown/scripts.pory"
+	walk_up
+# 1072 "data/maps/PinestampTown/scripts.pory"
+	walk_up
+# 1072 "data/maps/PinestampTown/scripts.pory"
+	walk_up
+# 1072 "data/maps/PinestampTown/scripts.pory"
+	walk_up
+# 1072 "data/maps/PinestampTown/scripts.pory"
+	walk_up
+# 1073 "data/maps/PinestampTown/scripts.pory"
+	walk_left
+# 1074 "data/maps/PinestampTown/scripts.pory"
+	face_left
+	step_end
+
+# 1077 "data/maps/PinestampTown/scripts.pory"
+PinestampTown_Movement_ThirdInTheQueue:
+# 1078 "data/maps/PinestampTown/scripts.pory"
+	walk_up
+# 1078 "data/maps/PinestampTown/scripts.pory"
+	walk_up
+# 1078 "data/maps/PinestampTown/scripts.pory"
+	walk_up
+# 1078 "data/maps/PinestampTown/scripts.pory"
+	walk_up
+# 1078 "data/maps/PinestampTown/scripts.pory"
+	walk_up
+# 1078 "data/maps/PinestampTown/scripts.pory"
+	walk_up
+# 1079 "data/maps/PinestampTown/scripts.pory"
+	face_left
+	step_end
+
+# 1082 "data/maps/PinestampTown/scripts.pory"
+PinestampTown_Movement_FromThirdToSecond:
+# 1083 "data/maps/PinestampTown/scripts.pory"
+	walk_left
+# 1084 "data/maps/PinestampTown/scripts.pory"
+	face_left
+	step_end
+
+# 1087 "data/maps/PinestampTown/scripts.pory"
+PinestampTown_Movement_FromSecondToFirst:
 # 1088 "data/maps/PinestampTown/scripts.pory"
+	walk_left
+# 1088 "data/maps/PinestampTown/scripts.pory"
+	walk_left
+# 1089 "data/maps/PinestampTown/scripts.pory"
+	face_up
+	step_end
+
+# 1092 "data/maps/PinestampTown/scripts.pory"
 PinestampTown_Movement_LeaveTheCounter:
-# 1089 "data/maps/PinestampTown/scripts.pory"
+# 1093 "data/maps/PinestampTown/scripts.pory"
 	walk_fast_down
-# 1089 "data/maps/PinestampTown/scripts.pory"
+# 1093 "data/maps/PinestampTown/scripts.pory"
 	walk_fast_down
-# 1089 "data/maps/PinestampTown/scripts.pory"
+# 1093 "data/maps/PinestampTown/scripts.pory"
 	walk_fast_down
-# 1089 "data/maps/PinestampTown/scripts.pory"
+# 1093 "data/maps/PinestampTown/scripts.pory"
 	walk_fast_down
-# 1089 "data/maps/PinestampTown/scripts.pory"
+# 1093 "data/maps/PinestampTown/scripts.pory"
 	walk_fast_down
-# 1089 "data/maps/PinestampTown/scripts.pory"
+# 1093 "data/maps/PinestampTown/scripts.pory"
 	walk_fast_down
 	step_end
 
 PinestampTown_EventScript_CalledToTheGate::
-# 1098 "data/maps/PinestampTown/scripts.pory"
-	lockall
-# 1099 "data/maps/PinestampTown/scripts.pory"
-	setvar VAR_TEMP_2, 0
-# 1100 "data/maps/PinestampTown/scripts.pory"
-	playse SE_PIN
-# 1101 "data/maps/PinestampTown/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
 # 1102 "data/maps/PinestampTown/scripts.pory"
-	waitmovement 0
+	lockall
 # 1103 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_CalledToTheGate_Text_0
+	setvar VAR_TEMP_2, 0
 # 1104 "data/maps/PinestampTown/scripts.pory"
-	closemessage
+	playse SE_PIN
 # 1105 "data/maps/PinestampTown/scripts.pory"
-	hidefollower
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
 # 1106 "data/maps/PinestampTown/scripts.pory"
-	warp MAP_PINESTAMP_TOWN, 16, 13
+	waitmovement 0
 # 1107 "data/maps/PinestampTown/scripts.pory"
-	waitstate
+	msgbox PinestampTown_EventScript_CalledToTheGate_Text_0
 # 1108 "data/maps/PinestampTown/scripts.pory"
+	closemessage
+# 1109 "data/maps/PinestampTown/scripts.pory"
+	hidefollower
+# 1110 "data/maps/PinestampTown/scripts.pory"
+	warp MAP_PINESTAMP_TOWN, 16, 13
+# 1111 "data/maps/PinestampTown/scripts.pory"
+	waitstate
+# 1112 "data/maps/PinestampTown/scripts.pory"
 	releaseall
 	end
 
 
 PinestampTown_EventScript_Thanks::
-# 1113 "data/maps/PinestampTown/scripts.pory"
-	lockall
-# 1114 "data/maps/PinestampTown/scripts.pory"
-	setvar VAR_TEMP_2, 0
-# 1115 "data/maps/PinestampTown/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-# 1116 "data/maps/PinestampTown/scripts.pory"
-	waitmovement 0
 # 1117 "data/maps/PinestampTown/scripts.pory"
-	delay 20
+	lockall
 # 1118 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_Thanks_Text_0
+	setvar VAR_TEMP_2, 0
 # 1119 "data/maps/PinestampTown/scripts.pory"
-	applymovement LOCALID_PINESTAMP_THANKS_BAKER, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 # 1120 "data/maps/PinestampTown/scripts.pory"
 	waitmovement 0
 # 1121 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_Thanks_Text_1
+	delay 20
 # 1122 "data/maps/PinestampTown/scripts.pory"
-	applymovement LOCALID_PINESTAMP_THANKS_BEEKEEPER, Common_Movement_WalkInPlaceFasterLeft
+	msgbox PinestampTown_EventScript_Thanks_Text_0
 # 1123 "data/maps/PinestampTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_PINESTAMP_THANKS_BAKER, Common_Movement_WalkInPlaceFasterDown
 # 1124 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_Thanks_Text_2
+	waitmovement 0
 # 1125 "data/maps/PinestampTown/scripts.pory"
-	applymovement LOCALID_PINESTAMP_THANKS_COLLECTOR, PinestampTown_EventScript_Thanks_Movement_0
+	msgbox PinestampTown_EventScript_Thanks_Text_1
 # 1126 "data/maps/PinestampTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_PINESTAMP_THANKS_BEEKEEPER, Common_Movement_WalkInPlaceFasterLeft
 # 1127 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_Thanks_Text_3
-# 1128 "data/maps/PinestampTown/scripts.pory"
-	applymovement LOCALID_PINESTAMP_THANKS_SENG, Common_Movement_WalkInPlaceFasterDown
-# 1129 "data/maps/PinestampTown/scripts.pory"
 	waitmovement 0
+# 1128 "data/maps/PinestampTown/scripts.pory"
+	msgbox PinestampTown_EventScript_Thanks_Text_2
+# 1129 "data/maps/PinestampTown/scripts.pory"
+	applymovement LOCALID_PINESTAMP_THANKS_COLLECTOR, PinestampTown_EventScript_Thanks_Movement_0
 # 1130 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_Thanks_Text_4
+	waitmovement 0
 # 1131 "data/maps/PinestampTown/scripts.pory"
-	givedecoration DECOR_GOLD_SHIELD
+	msgbox PinestampTown_EventScript_Thanks_Text_3
 # 1132 "data/maps/PinestampTown/scripts.pory"
-	copyvar VAR_0x8005, VAR_RESULT
+	applymovement LOCALID_PINESTAMP_THANKS_SENG, Common_Movement_WalkInPlaceFasterDown
 # 1133 "data/maps/PinestampTown/scripts.pory"
+	waitmovement 0
+# 1134 "data/maps/PinestampTown/scripts.pory"
+	msgbox PinestampTown_EventScript_Thanks_Text_4
+# 1135 "data/maps/PinestampTown/scripts.pory"
+	givedecoration DECOR_GOLD_SHIELD
+# 1136 "data/maps/PinestampTown/scripts.pory"
+	copyvar VAR_0x8005, VAR_RESULT
+# 1137 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_0x8005, FALSE
 	goto_if_eq PinestampTown_EventScript_Thanks_2
 PinestampTown_EventScript_Thanks_1:
-# 1136 "data/maps/PinestampTown/scripts.pory"
-	callnative Allotment_HoldFestival
-# 1137 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_Thanks_Text_6
-# 1138 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_Thanks_Text_7
-# 1139 "data/maps/PinestampTown/scripts.pory"
-	closemessage
 # 1140 "data/maps/PinestampTown/scripts.pory"
-	warp MAP_PINESTAMP_TOWN, 16, 13
+	callnative Allotment_HoldFestival
 # 1141 "data/maps/PinestampTown/scripts.pory"
-	waitstate
+	msgbox PinestampTown_EventScript_Thanks_Text_6
 # 1142 "data/maps/PinestampTown/scripts.pory"
+	msgbox PinestampTown_EventScript_Thanks_Text_7
+# 1143 "data/maps/PinestampTown/scripts.pory"
+	closemessage
+# 1144 "data/maps/PinestampTown/scripts.pory"
+	warp MAP_PINESTAMP_TOWN, 16, 13
+# 1145 "data/maps/PinestampTown/scripts.pory"
+	waitstate
+# 1146 "data/maps/PinestampTown/scripts.pory"
 	releaseall
 	end
 
 PinestampTown_EventScript_Thanks_2:
-# 1134 "data/maps/PinestampTown/scripts.pory"
+# 1138 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_Thanks_Text_5
 	goto PinestampTown_EventScript_Thanks_1
 
 
 PinestampTown_EventScript_ShowJudge::
-# 1148 "data/maps/PinestampTown/scripts.pory"
+# 1152 "data/maps/PinestampTown/scripts.pory"
 	lock
-# 1149 "data/maps/PinestampTown/scripts.pory"
+# 1153 "data/maps/PinestampTown/scripts.pory"
 	faceplayer
-# 1150 "data/maps/PinestampTown/scripts.pory"
+# 1154 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_IsShieldOwed
-# 1151 "data/maps/PinestampTown/scripts.pory"
+# 1155 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampTown_EventScript_ShowJudge_2
 PinestampTown_EventScript_ShowJudge_1:
-# 1160 "data/maps/PinestampTown/scripts.pory"
+# 1164 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_GetShow
-# 1161 "data/maps/PinestampTown/scripts.pory"
+# 1165 "data/maps/PinestampTown/scripts.pory"
 	switch VAR_RESULT
-# 1162 "data/maps/PinestampTown/scripts.pory"
-	case ALLOTMENT_SHOW_COUNT, PinestampTown_EventScript_ShowJudge_6
 # 1166 "data/maps/PinestampTown/scripts.pory"
+	case ALLOTMENT_SHOW_COUNT, PinestampTown_EventScript_ShowJudge_6
+# 1170 "data/maps/PinestampTown/scripts.pory"
 	case ALLOTMENT_SHOW_GROWN, PinestampTown_EventScript_ShowJudge_7
-# 1168 "data/maps/PinestampTown/scripts.pory"
+# 1172 "data/maps/PinestampTown/scripts.pory"
 	case ALLOTMENT_SHOW_COOKED, PinestampTown_EventScript_ShowJudge_8
-# 1171 "data/maps/PinestampTown/scripts.pory"
+# 1175 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ShowJudge_Text_5
 PinestampTown_EventScript_ShowJudge_4:
-# 1173 "data/maps/PinestampTown/scripts.pory"
+# 1177 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ShowJudge_Text_6, MSGBOX_YESNO
-# 1174 "data/maps/PinestampTown/scripts.pory"
+# 1178 "data/maps/PinestampTown/scripts.pory"
 	closemessage
-# 1175 "data/maps/PinestampTown/scripts.pory"
+# 1179 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq PinestampTown_EventScript_ShowJudge_13
-# 1180 "data/maps/PinestampTown/scripts.pory"
-	setvar VAR_0x8004, ALLOTMENT_SCREEN_SHOW
-# 1181 "data/maps/PinestampTown/scripts.pory"
-	fadescreen FADE_TO_BLACK
-# 1182 "data/maps/PinestampTown/scripts.pory"
-	callnative Allotment_OpenScreen
-# 1183 "data/maps/PinestampTown/scripts.pory"
-	waitstate
 # 1184 "data/maps/PinestampTown/scripts.pory"
+	setvar VAR_0x8004, ALLOTMENT_SCREEN_SHOW
+# 1185 "data/maps/PinestampTown/scripts.pory"
+	fadescreen FADE_TO_BLACK
+# 1186 "data/maps/PinestampTown/scripts.pory"
+	callnative Allotment_OpenScreen
+# 1187 "data/maps/PinestampTown/scripts.pory"
+	waitstate
+# 1188 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_GOOD_NONE
 	goto_if_eq PinestampTown_EventScript_ShowJudge_16
-# 1189 "data/maps/PinestampTown/scripts.pory"
-	copyvar VAR_0x8005, VAR_RESULT
-# 1190 "data/maps/PinestampTown/scripts.pory"
-	callnative Allotment_JudgeShow
-# 1191 "data/maps/PinestampTown/scripts.pory"
-	copyvar VAR_0x8006, VAR_RESULT
-# 1192 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_ShowJudge_Text_8
 # 1193 "data/maps/PinestampTown/scripts.pory"
-	closemessage
+	copyvar VAR_0x8005, VAR_RESULT
 # 1194 "data/maps/PinestampTown/scripts.pory"
-	playse SE_PIN
+	callnative Allotment_JudgeShow
 # 1195 "data/maps/PinestampTown/scripts.pory"
-	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
+	copyvar VAR_0x8006, VAR_RESULT
 # 1196 "data/maps/PinestampTown/scripts.pory"
-	waitmovement 0
+	msgbox PinestampTown_EventScript_ShowJudge_Text_8
 # 1197 "data/maps/PinestampTown/scripts.pory"
-	switch VAR_0x8006
+	closemessage
 # 1198 "data/maps/PinestampTown/scripts.pory"
-	case ALLOTMENT_ROSETTE_FIRST, PinestampTown_EventScript_ShowJudge_20
+	playse SE_PIN
+# 1199 "data/maps/PinestampTown/scripts.pory"
+	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
+# 1200 "data/maps/PinestampTown/scripts.pory"
+	waitmovement 0
+# 1201 "data/maps/PinestampTown/scripts.pory"
+	switch VAR_0x8006
 # 1202 "data/maps/PinestampTown/scripts.pory"
+	case ALLOTMENT_ROSETTE_FIRST, PinestampTown_EventScript_ShowJudge_20
+# 1206 "data/maps/PinestampTown/scripts.pory"
 	case ALLOTMENT_ROSETTE_SECOND, PinestampTown_EventScript_ShowJudge_21
-# 1207 "data/maps/PinestampTown/scripts.pory"
+# 1211 "data/maps/PinestampTown/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
-# 1208 "data/maps/PinestampTown/scripts.pory"
+# 1212 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ShowJudge_Text_11
-# 1209 "data/maps/PinestampTown/scripts.pory"
+# 1213 "data/maps/PinestampTown/scripts.pory"
 	waitfanfare
 PinestampTown_EventScript_ShowJudge_18:
-# 1211 "data/maps/PinestampTown/scripts.pory"
+# 1215 "data/maps/PinestampTown/scripts.pory"
 	waitmessage
-# 1212 "data/maps/PinestampTown/scripts.pory"
+# 1216 "data/maps/PinestampTown/scripts.pory"
 	playse SE_SHOP
-# 1213 "data/maps/PinestampTown/scripts.pory"
+# 1217 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ShowJudge_Text_12
-# 1214 "data/maps/PinestampTown/scripts.pory"
+# 1218 "data/maps/PinestampTown/scripts.pory"
 	release
 	end
 
 PinestampTown_EventScript_ShowJudge_2:
-# 1152 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_ShowJudge_Text_0
-# 1153 "data/maps/PinestampTown/scripts.pory"
-	givedecoration DECOR_GOLD_SHIELD
-# 1154 "data/maps/PinestampTown/scripts.pory"
-	copyvar VAR_0x8005, VAR_RESULT
-# 1155 "data/maps/PinestampTown/scripts.pory"
-	callnative Allotment_HoldFestival
 # 1156 "data/maps/PinestampTown/scripts.pory"
+	msgbox PinestampTown_EventScript_ShowJudge_Text_0
+# 1157 "data/maps/PinestampTown/scripts.pory"
+	givedecoration DECOR_GOLD_SHIELD
+# 1158 "data/maps/PinestampTown/scripts.pory"
+	copyvar VAR_0x8005, VAR_RESULT
+# 1159 "data/maps/PinestampTown/scripts.pory"
+	callnative Allotment_HoldFestival
+# 1160 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_0x8005, FALSE
 	goto_if_eq PinestampTown_EventScript_ShowJudge_10
 	goto PinestampTown_EventScript_ShowJudge_1
 
 PinestampTown_EventScript_ShowJudge_6:
-# 1163 "data/maps/PinestampTown/scripts.pory"
+# 1167 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ShowJudge_Text_2
-# 1164 "data/maps/PinestampTown/scripts.pory"
+# 1168 "data/maps/PinestampTown/scripts.pory"
 	release
 	end
 
 PinestampTown_EventScript_ShowJudge_7:
-# 1167 "data/maps/PinestampTown/scripts.pory"
+# 1171 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ShowJudge_Text_3
 	goto PinestampTown_EventScript_ShowJudge_4
 
 PinestampTown_EventScript_ShowJudge_8:
-# 1169 "data/maps/PinestampTown/scripts.pory"
+# 1173 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ShowJudge_Text_4
 	goto PinestampTown_EventScript_ShowJudge_4
 
 PinestampTown_EventScript_ShowJudge_10:
-# 1157 "data/maps/PinestampTown/scripts.pory"
+# 1161 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ShowJudge_Text_1
 	goto PinestampTown_EventScript_ShowJudge_1
 
 PinestampTown_EventScript_ShowJudge_13:
-# 1176 "data/maps/PinestampTown/scripts.pory"
+# 1180 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ShowJudge_Text_7
-# 1177 "data/maps/PinestampTown/scripts.pory"
+# 1181 "data/maps/PinestampTown/scripts.pory"
 	release
 	end
 
 PinestampTown_EventScript_ShowJudge_16:
-# 1185 "data/maps/PinestampTown/scripts.pory"
+# 1189 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ShowJudge_Text_7
-# 1186 "data/maps/PinestampTown/scripts.pory"
+# 1190 "data/maps/PinestampTown/scripts.pory"
 	release
 	end
 
 PinestampTown_EventScript_ShowJudge_20:
-# 1199 "data/maps/PinestampTown/scripts.pory"
+# 1203 "data/maps/PinestampTown/scripts.pory"
 	playfanfare MUS_OBTAIN_BADGE
-# 1200 "data/maps/PinestampTown/scripts.pory"
+# 1204 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ShowJudge_Text_9
-# 1201 "data/maps/PinestampTown/scripts.pory"
+# 1205 "data/maps/PinestampTown/scripts.pory"
 	waitfanfare
 	goto PinestampTown_EventScript_ShowJudge_18
 
 PinestampTown_EventScript_ShowJudge_21:
-# 1203 "data/maps/PinestampTown/scripts.pory"
+# 1207 "data/maps/PinestampTown/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
-# 1204 "data/maps/PinestampTown/scripts.pory"
+# 1208 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_ShowJudge_Text_10
-# 1205 "data/maps/PinestampTown/scripts.pory"
+# 1209 "data/maps/PinestampTown/scripts.pory"
 	waitfanfare
 	goto PinestampTown_EventScript_ShowJudge_18
 
 
 PinestampTown_EventScript_ScoopGoldeen:
-# 1220 "data/maps/PinestampTown/scripts.pory"
+# 1224 "data/maps/PinestampTown/scripts.pory"
 	showmoneybox 0, 0
-# 1221 "data/maps/PinestampTown/scripts.pory"
+# 1225 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ScoopGoldeen_Text_0, MSGBOX_NO_FIRST
 PinestampTown_EventScript_ScoopGoldeen_2:
-# 1222 "data/maps/PinestampTown/scripts.pory"
+# 1226 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq PinestampTown_EventScript_ScoopGoldeen_3
 PinestampTown_EventScript_ScoopGoldeen_1:
-# 1234 "data/maps/PinestampTown/scripts.pory"
+# 1238 "data/maps/PinestampTown/scripts.pory"
 	hidemoneybox
 	return
 
 PinestampTown_EventScript_ScoopGoldeen_3:
-# 1223 "data/maps/PinestampTown/scripts.pory"
+# 1227 "data/maps/PinestampTown/scripts.pory"
 	checkmoney ALLOTMENT_SCOOP_PRICE
-# 1224 "data/maps/PinestampTown/scripts.pory"
+# 1228 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq PinestampTown_EventScript_ScoopGoldeen_6
-# 1228 "data/maps/PinestampTown/scripts.pory"
-	removemoney ALLOTMENT_SCOOP_PRICE
-# 1229 "data/maps/PinestampTown/scripts.pory"
-	updatemoneybox
-# 1230 "data/maps/PinestampTown/scripts.pory"
-	playse SE_SHOP
-# 1231 "data/maps/PinestampTown/scripts.pory"
-	call PinestampTown_EventScript_ScoopOnce
 # 1232 "data/maps/PinestampTown/scripts.pory"
+	removemoney ALLOTMENT_SCOOP_PRICE
+# 1233 "data/maps/PinestampTown/scripts.pory"
+	updatemoneybox
+# 1234 "data/maps/PinestampTown/scripts.pory"
+	playse SE_SHOP
+# 1235 "data/maps/PinestampTown/scripts.pory"
+	call PinestampTown_EventScript_ScoopOnce
+# 1236 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ScoopGoldeen_Text_2, MSGBOX_NO_FIRST
 	goto PinestampTown_EventScript_ScoopGoldeen_2
 
 PinestampTown_EventScript_ScoopGoldeen_6:
-# 1225 "data/maps/PinestampTown/scripts.pory"
+# 1229 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ScoopGoldeen_Text_1
 	goto PinestampTown_EventScript_ScoopGoldeen_1
 
 
 PinestampTown_EventScript_ScoopOnce:
-# 1239 "data/maps/PinestampTown/scripts.pory"
+# 1243 "data/maps/PinestampTown/scripts.pory"
 	setvar VAR_0x8005, 0
-# 1240 "data/maps/PinestampTown/scripts.pory"
+# 1244 "data/maps/PinestampTown/scripts.pory"
 	setvar VAR_RESULT, YES
 PinestampTown_EventScript_ScoopOnce_2:
-# 1241 "data/maps/PinestampTown/scripts.pory"
+# 1245 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq PinestampTown_EventScript_ScoopOnce_3
 PinestampTown_EventScript_ScoopOnce_1:
-# 1259 "data/maps/PinestampTown/scripts.pory"
+# 1263 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_StopScooping
-# 1260 "data/maps/PinestampTown/scripts.pory"
+# 1264 "data/maps/PinestampTown/scripts.pory"
 	switch VAR_RESULT
-# 1261 "data/maps/PinestampTown/scripts.pory"
+# 1265 "data/maps/PinestampTown/scripts.pory"
 	case ALLOTMENT_SCOOP_BEST, PinestampTown_EventScript_ScoopOnce_7
-# 1268 "data/maps/PinestampTown/scripts.pory"
+# 1272 "data/maps/PinestampTown/scripts.pory"
 	case ALLOTMENT_SCOOP_GOOD, PinestampTown_EventScript_ScoopOnce_8
-# 1273 "data/maps/PinestampTown/scripts.pory"
+# 1277 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ScoopOnce_Text_6
-# 1274 "data/maps/PinestampTown/scripts.pory"
+# 1278 "data/maps/PinestampTown/scripts.pory"
 	giveitem ITEM_FRESH_WATER
-# 1275 "data/maps/PinestampTown/scripts.pory"
+# 1279 "data/maps/PinestampTown/scripts.pory"
 	call PinestampTown_EventScript_NoRoomForPrize
 PinestampTown_EventScript_ScoopOnce_5:
 	return
 
 PinestampTown_EventScript_ScoopOnce_3:
-# 1242 "data/maps/PinestampTown/scripts.pory"
-	message PinestampTown_EventScript_ScoopOnce_Text_0
-# 1243 "data/maps/PinestampTown/scripts.pory"
-	waitmessage
-# 1244 "data/maps/PinestampTown/scripts.pory"
-	delay 30
-# 1245 "data/maps/PinestampTown/scripts.pory"
-	callnative Allotment_Scoop
 # 1246 "data/maps/PinestampTown/scripts.pory"
+	message PinestampTown_EventScript_ScoopOnce_Text_0
+# 1247 "data/maps/PinestampTown/scripts.pory"
+	waitmessage
+# 1248 "data/maps/PinestampTown/scripts.pory"
+	delay 30
+# 1249 "data/maps/PinestampTown/scripts.pory"
+	callnative Allotment_Scoop
+# 1250 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq PinestampTown_EventScript_ScoopOnce_11
-# 1251 "data/maps/PinestampTown/scripts.pory"
+# 1255 "data/maps/PinestampTown/scripts.pory"
 	playse SE_M_BUBBLE
-# 1252 "data/maps/PinestampTown/scripts.pory"
+# 1256 "data/maps/PinestampTown/scripts.pory"
 	addvar VAR_0x8005, 1
-# 1253 "data/maps/PinestampTown/scripts.pory"
+# 1257 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_0x8005, 5
 	goto_if_eq PinestampTown_EventScript_ScoopOnce_14
-# 1256 "data/maps/PinestampTown/scripts.pory"
+# 1260 "data/maps/PinestampTown/scripts.pory"
 	buffernumberstring STR_VAR_1, VAR_0x8005
-# 1257 "data/maps/PinestampTown/scripts.pory"
+# 1261 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ScoopOnce_Text_2, MSGBOX_YESNO
 	goto PinestampTown_EventScript_ScoopOnce_2
 
 PinestampTown_EventScript_ScoopOnce_7:
-# 1262 "data/maps/PinestampTown/scripts.pory"
-	playfanfare MUS_OBTAIN_BADGE
-# 1263 "data/maps/PinestampTown/scripts.pory"
-	message PinestampTown_EventScript_ScoopOnce_Text_3
-# 1264 "data/maps/PinestampTown/scripts.pory"
-	waitfanfare
-# 1265 "data/maps/PinestampTown/scripts.pory"
-	waitmessage
 # 1266 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_ScoopOnce_Text_4
+	playfanfare MUS_OBTAIN_BADGE
 # 1267 "data/maps/PinestampTown/scripts.pory"
+	message PinestampTown_EventScript_ScoopOnce_Text_3
+# 1268 "data/maps/PinestampTown/scripts.pory"
+	waitfanfare
+# 1269 "data/maps/PinestampTown/scripts.pory"
+	waitmessage
+# 1270 "data/maps/PinestampTown/scripts.pory"
+	msgbox PinestampTown_EventScript_ScoopOnce_Text_4
+# 1271 "data/maps/PinestampTown/scripts.pory"
 	call PinestampTown_EventScript_WinGoldeen
 	goto PinestampTown_EventScript_ScoopOnce_5
 
 PinestampTown_EventScript_ScoopOnce_8:
-# 1269 "data/maps/PinestampTown/scripts.pory"
+# 1273 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ScoopOnce_Text_5
-# 1270 "data/maps/PinestampTown/scripts.pory"
+# 1274 "data/maps/PinestampTown/scripts.pory"
 	giveitem ITEM_NET_BALL
-# 1271 "data/maps/PinestampTown/scripts.pory"
+# 1275 "data/maps/PinestampTown/scripts.pory"
 	call PinestampTown_EventScript_NoRoomForPrize
 	goto PinestampTown_EventScript_ScoopOnce_5
 
 PinestampTown_EventScript_ScoopOnce_11:
-# 1247 "data/maps/PinestampTown/scripts.pory"
+# 1251 "data/maps/PinestampTown/scripts.pory"
 	playse SE_M_SCRATCH
-# 1248 "data/maps/PinestampTown/scripts.pory"
+# 1252 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_ScoopOnce_Text_1
 	return
 
@@ -2653,281 +2661,281 @@ PinestampTown_EventScript_ScoopOnce_14:
 
 
 PinestampTown_EventScript_NoRoomForPrize:
-# 1281 "data/maps/PinestampTown/scripts.pory"
+# 1285 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq PinestampTown_EventScript_NoRoomForPrize_2
 PinestampTown_EventScript_NoRoomForPrize_1:
 	return
 
 PinestampTown_EventScript_NoRoomForPrize_2:
-# 1282 "data/maps/PinestampTown/scripts.pory"
+# 1286 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_NoRoomForPrize_Text_0
 	goto PinestampTown_EventScript_NoRoomForPrize_1
 
 
 PinestampTown_EventScript_WinGoldeen:
-# 1288 "data/maps/PinestampTown/scripts.pory"
+# 1292 "data/maps/PinestampTown/scripts.pory"
 	givemon SPECIES_GOLDEEN, 20
-# 1289 "data/maps/PinestampTown/scripts.pory"
+# 1293 "data/maps/PinestampTown/scripts.pory"
 	switch VAR_RESULT
-# 1290 "data/maps/PinestampTown/scripts.pory"
+# 1294 "data/maps/PinestampTown/scripts.pory"
 	case MON_GIVEN_TO_PARTY, PinestampTown_EventScript_WinGoldeen_3
-# 1295 "data/maps/PinestampTown/scripts.pory"
+# 1299 "data/maps/PinestampTown/scripts.pory"
 	case MON_GIVEN_TO_PC, PinestampTown_EventScript_WinGoldeen_4
-# 1301 "data/maps/PinestampTown/scripts.pory"
+# 1305 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_WinGoldeen_Text_2
 PinestampTown_EventScript_WinGoldeen_1:
 	return
 
 PinestampTown_EventScript_WinGoldeen_3:
-# 1291 "data/maps/PinestampTown/scripts.pory"
+# 1295 "data/maps/PinestampTown/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
-# 1292 "data/maps/PinestampTown/scripts.pory"
+# 1296 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_WinGoldeen_Text_0
-# 1293 "data/maps/PinestampTown/scripts.pory"
+# 1297 "data/maps/PinestampTown/scripts.pory"
 	waitfanfare
-# 1294 "data/maps/PinestampTown/scripts.pory"
+# 1298 "data/maps/PinestampTown/scripts.pory"
 	waitmessage
 	goto PinestampTown_EventScript_WinGoldeen_1
 
 PinestampTown_EventScript_WinGoldeen_4:
-# 1296 "data/maps/PinestampTown/scripts.pory"
+# 1300 "data/maps/PinestampTown/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
-# 1297 "data/maps/PinestampTown/scripts.pory"
+# 1301 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_WinGoldeen_Text_1
-# 1298 "data/maps/PinestampTown/scripts.pory"
+# 1302 "data/maps/PinestampTown/scripts.pory"
 	waitfanfare
-# 1299 "data/maps/PinestampTown/scripts.pory"
+# 1303 "data/maps/PinestampTown/scripts.pory"
 	waitmessage
 	goto PinestampTown_EventScript_WinGoldeen_1
 
 
 PinestampTown_EventScript_SetUpMochiStall:
-# 1312 "data/maps/PinestampTown/scripts.pory"
+# 1316 "data/maps/PinestampTown/scripts.pory"
 	goto_if_unset FLAG_TEMP_PINESTAMP_HIDE_CARMINE, PinestampTown_EventScript_SetUpMochiStall_2
-# 1327 "data/maps/PinestampTown/scripts.pory"
+# 1331 "data/maps/PinestampTown/scripts.pory"
 	callnative Kitakami_GetStory
-# 1328 "data/maps/PinestampTown/scripts.pory"
+# 1332 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, KITAKAMI_STORY_MET
 	goto_if_ge PinestampTown_EventScript_SetUpMochiStall_6
 PinestampTown_EventScript_SetUpMochiStall_4:
 	return
 
 PinestampTown_EventScript_SetUpMochiStall_2:
-# 1313 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 34, 16, 0x3D3, FALSE
-# 1314 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 35, 16, 0x3D4, FALSE
-# 1315 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 36, 16, 0x3D5, FALSE
-# 1316 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 34, 17, 0x3DB, TRUE
 # 1317 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 35, 17, 0x3DC, TRUE
+	setmetatile 34, 16, 0x3D3, FALSE
 # 1318 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 36, 17, 0x3DD, TRUE
+	setmetatile 35, 16, 0x3D4, FALSE
 # 1319 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 34, 18, 0x3E3, TRUE
+	setmetatile 36, 16, 0x3D5, FALSE
 # 1320 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 35, 18, 0x3E4, FALSE
+	setmetatile 34, 17, 0x3DB, TRUE
 # 1321 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 36, 18, 0x3E5, TRUE
+	setmetatile 35, 17, 0x3DC, TRUE
 # 1322 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 34, 19, 0x3EB, TRUE
+	setmetatile 36, 17, 0x3DD, TRUE
 # 1323 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 35, 19, 0x3EC, TRUE
+	setmetatile 34, 18, 0x3E3, TRUE
 # 1324 "data/maps/PinestampTown/scripts.pory"
+	setmetatile 35, 18, 0x3E4, FALSE
+# 1325 "data/maps/PinestampTown/scripts.pory"
+	setmetatile 36, 18, 0x3E5, TRUE
+# 1326 "data/maps/PinestampTown/scripts.pory"
+	setmetatile 34, 19, 0x3EB, TRUE
+# 1327 "data/maps/PinestampTown/scripts.pory"
+	setmetatile 35, 19, 0x3EC, TRUE
+# 1328 "data/maps/PinestampTown/scripts.pory"
 	setmetatile 36, 19, 0x3ED, TRUE
 	return
 
 PinestampTown_EventScript_SetUpMochiStall_5:
-# 1329 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 34, 16, 0x3A0, FALSE
-# 1330 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 35, 16, 0x3A1, FALSE
-# 1331 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 36, 16, 0x3A2, FALSE
-# 1332 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 34, 17, 0x3A8, TRUE
 # 1333 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 35, 17, 0x3A9, TRUE
+	setmetatile 34, 16, 0x3A0, FALSE
 # 1334 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 36, 17, 0x3AA, TRUE
+	setmetatile 35, 16, 0x3A1, FALSE
 # 1335 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 34, 18, 0x3B0, TRUE
+	setmetatile 36, 16, 0x3A2, FALSE
 # 1336 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 35, 18, 0x3B1, TRUE
+	setmetatile 34, 17, 0x3A8, TRUE
 # 1337 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 36, 18, 0x3B2, TRUE
+	setmetatile 35, 17, 0x3A9, TRUE
 # 1338 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 34, 19, 0x3B8, TRUE
+	setmetatile 36, 17, 0x3AA, TRUE
 # 1339 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 35, 19, 0x3B9, TRUE
+	setmetatile 34, 18, 0x3B0, TRUE
 # 1340 "data/maps/PinestampTown/scripts.pory"
+	setmetatile 35, 18, 0x3B1, TRUE
+# 1341 "data/maps/PinestampTown/scripts.pory"
+	setmetatile 36, 18, 0x3B2, TRUE
+# 1342 "data/maps/PinestampTown/scripts.pory"
+	setmetatile 34, 19, 0x3B8, TRUE
+# 1343 "data/maps/PinestampTown/scripts.pory"
+	setmetatile 35, 19, 0x3B9, TRUE
+# 1344 "data/maps/PinestampTown/scripts.pory"
 	setmetatile 36, 19, 0x3BA, TRUE
 	goto PinestampTown_EventScript_SetUpMochiStall_4
 
 PinestampTown_EventScript_SetUpMochiStall_6:
-# 1328 "data/maps/PinestampTown/scripts.pory"
+# 1332 "data/maps/PinestampTown/scripts.pory"
 	goto_if_unset FLAG_TEMP_PINESTAMP_FESTIVAL, PinestampTown_EventScript_SetUpMochiStall_5
 	goto PinestampTown_EventScript_SetUpMochiStall_4
 
 
 PinestampTown_EventScript_Carmine::
-# 1346 "data/maps/PinestampTown/scripts.pory"
+# 1350 "data/maps/PinestampTown/scripts.pory"
 	lock
-# 1347 "data/maps/PinestampTown/scripts.pory"
+# 1351 "data/maps/PinestampTown/scripts.pory"
 	faceplayer
-# 1348 "data/maps/PinestampTown/scripts.pory"
+# 1352 "data/maps/PinestampTown/scripts.pory"
 	callnative Kitakami_CheckFreeMochi
-# 1349 "data/maps/PinestampTown/scripts.pory"
+# 1353 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampTown_EventScript_Carmine_2
-# 1352 "data/maps/PinestampTown/scripts.pory"
+# 1356 "data/maps/PinestampTown/scripts.pory"
 	call PinestampTown_EventScript_CarmineSaysHello
-# 1353 "data/maps/PinestampTown/scripts.pory"
+# 1357 "data/maps/PinestampTown/scripts.pory"
 	callnative Kitakami_GetStory
-# 1354 "data/maps/PinestampTown/scripts.pory"
+# 1358 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, KITAKAMI_STORY_MET
 	goto_if_eq PinestampTown_EventScript_Carmine_9
 PinestampTown_EventScript_Carmine_1:
-# 1359 "data/maps/PinestampTown/scripts.pory"
+# 1363 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_Carmine_Text_0
-# 1360 "data/maps/PinestampTown/scripts.pory"
+# 1364 "data/maps/PinestampTown/scripts.pory"
 	waitmessage
-# 1361 "data/maps/PinestampTown/scripts.pory"
+# 1365 "data/maps/PinestampTown/scripts.pory"
 	call PinestampTown_EventScript_CarminesMenu
 PinestampTown_EventScript_Carmine_6:
-# 1362 "data/maps/PinestampTown/scripts.pory"
+# 1366 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_lt PinestampTown_EventScript_Carmine_7
-# 1374 "data/maps/PinestampTown/scripts.pory"
+# 1378 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_Carmine_Text_3
-# 1375 "data/maps/PinestampTown/scripts.pory"
+# 1379 "data/maps/PinestampTown/scripts.pory"
 	release
 	end
 
 PinestampTown_EventScript_Carmine_2:
-# 1350 "data/maps/PinestampTown/scripts.pory"
+# 1354 "data/maps/PinestampTown/scripts.pory"
 	call PinestampTown_EventScript_FirstMochi
 	goto PinestampTown_EventScript_Carmine_1
 
 PinestampTown_EventScript_Carmine_7:
-# 1363 "data/maps/PinestampTown/scripts.pory"
+# 1367 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq PinestampTown_EventScript_Carmine_12
-# 1366 "data/maps/PinestampTown/scripts.pory"
+# 1370 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_Carmine_Text_1
-# 1367 "data/maps/PinestampTown/scripts.pory"
+# 1371 "data/maps/PinestampTown/scripts.pory"
 	closemessage
-# 1368 "data/maps/PinestampTown/scripts.pory"
+# 1372 "data/maps/PinestampTown/scripts.pory"
 	pokemart PinestampTown_Mart_Carmine
 PinestampTown_EventScript_Carmine_11:
-# 1370 "data/maps/PinestampTown/scripts.pory"
+# 1374 "data/maps/PinestampTown/scripts.pory"
 	message PinestampTown_EventScript_Carmine_Text_2
-# 1371 "data/maps/PinestampTown/scripts.pory"
+# 1375 "data/maps/PinestampTown/scripts.pory"
 	waitmessage
-# 1372 "data/maps/PinestampTown/scripts.pory"
+# 1376 "data/maps/PinestampTown/scripts.pory"
 	call PinestampTown_EventScript_CarminesMenu
 	goto PinestampTown_EventScript_Carmine_6
 
 PinestampTown_EventScript_Carmine_9:
-# 1355 "data/maps/PinestampTown/scripts.pory"
+# 1359 "data/maps/PinestampTown/scripts.pory"
 	callnative Kitakami_GetTale
-# 1356 "data/maps/PinestampTown/scripts.pory"
+# 1360 "data/maps/PinestampTown/scripts.pory"
 	call PinestampTown_EventScript_CarminesTale
 	goto PinestampTown_EventScript_Carmine_1
 
 PinestampTown_EventScript_Carmine_12:
-# 1364 "data/maps/PinestampTown/scripts.pory"
+# 1368 "data/maps/PinestampTown/scripts.pory"
 	call PinestampTown_EventScript_SwapRice
 	goto PinestampTown_EventScript_Carmine_11
 
 
 PinestampTown_EventScript_CarminesMenu:
-# 1380 "data/maps/PinestampTown/scripts.pory"
+# 1384 "data/maps/PinestampTown/scripts.pory"
 	dynmultichoice 12, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, PinestampTown_EventScript_CarminesMenu_Text_0, PinestampTown_EventScript_CarminesMenu_Text_1, PinestampTown_EventScript_CarminesMenu_Text_2
 	return
 
 
 	.align 2
-# 1384 "data/maps/PinestampTown/scripts.pory"
+# 1388 "data/maps/PinestampTown/scripts.pory"
 PinestampTown_Mart_Carmine:
-# 1385 "data/maps/PinestampTown/scripts.pory"
+# 1389 "data/maps/PinestampTown/scripts.pory"
 	.2byte ITEM_FRESH_START_MOCHI
 	.2byte ITEM_NONE
 
 PinestampTown_EventScript_FirstMochi:
-# 1390 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_FirstMochi_Text_0
-# 1391 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_FirstMochi_Text_1
-# 1392 "data/maps/PinestampTown/scripts.pory"
-	msgbox PinestampTown_EventScript_FirstMochi_Text_2
-# 1393 "data/maps/PinestampTown/scripts.pory"
-	message PinestampTown_EventScript_FirstMochi_Text_3
 # 1394 "data/maps/PinestampTown/scripts.pory"
-	waitmessage
+	msgbox PinestampTown_EventScript_FirstMochi_Text_0
 # 1395 "data/maps/PinestampTown/scripts.pory"
-	callnative Kitakami_PushMochi
+	msgbox PinestampTown_EventScript_FirstMochi_Text_1
 # 1396 "data/maps/PinestampTown/scripts.pory"
-	dynmultistack 14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	msgbox PinestampTown_EventScript_FirstMochi_Text_2
 # 1397 "data/maps/PinestampTown/scripts.pory"
+	message PinestampTown_EventScript_FirstMochi_Text_3
+# 1398 "data/maps/PinestampTown/scripts.pory"
+	waitmessage
+# 1399 "data/maps/PinestampTown/scripts.pory"
+	callnative Kitakami_PushMochi
+# 1400 "data/maps/PinestampTown/scripts.pory"
+	dynmultistack 14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+# 1401 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_eq PinestampTown_EventScript_FirstMochi_2
-# 1401 "data/maps/PinestampTown/scripts.pory"
+# 1405 "data/maps/PinestampTown/scripts.pory"
 	copyvar VAR_0x8005, VAR_RESULT
-# 1402 "data/maps/PinestampTown/scripts.pory"
+# 1406 "data/maps/PinestampTown/scripts.pory"
 	callnative Kitakami_TakeFreeMochi
-# 1403 "data/maps/PinestampTown/scripts.pory"
+# 1407 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq PinestampTown_EventScript_FirstMochi_5
-# 1407 "data/maps/PinestampTown/scripts.pory"
+# 1411 "data/maps/PinestampTown/scripts.pory"
 	giveitem VAR_0x8005
-# 1408 "data/maps/PinestampTown/scripts.pory"
+# 1412 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_FirstMochi_Text_6
 	return
 
 PinestampTown_EventScript_FirstMochi_2:
-# 1398 "data/maps/PinestampTown/scripts.pory"
+# 1402 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_FirstMochi_Text_4
 	return
 
 PinestampTown_EventScript_FirstMochi_5:
-# 1404 "data/maps/PinestampTown/scripts.pory"
+# 1408 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_FirstMochi_Text_5
 	return
 
 
 PinestampTown_EventScript_CarmineSaysHello:
-# 1413 "data/maps/PinestampTown/scripts.pory"
+# 1417 "data/maps/PinestampTown/scripts.pory"
 	setvar VAR_0x8007, LOCALID_PINESTAMP_PURPLE_MOCHI
-# 1414 "data/maps/PinestampTown/scripts.pory"
+# 1418 "data/maps/PinestampTown/scripts.pory"
 	call Kitakami_EventScript_Talk
-# 1415 "data/maps/PinestampTown/scripts.pory"
+# 1419 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampTown_EventScript_CarmineSaysHello_2
-# 1418 "data/maps/PinestampTown/scripts.pory"
-	goto_if_set FLAG_TEMP_PINESTAMP_FESTIVAL, PinestampTown_EventScript_CarmineSaysHello_5
 # 1422 "data/maps/PinestampTown/scripts.pory"
-	goto_if_set FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN, PinestampTown_EventScript_CarmineSaysHello_8
+	goto_if_set FLAG_TEMP_PINESTAMP_FESTIVAL, PinestampTown_EventScript_CarmineSaysHello_5
 # 1426 "data/maps/PinestampTown/scripts.pory"
+	goto_if_set FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN, PinestampTown_EventScript_CarmineSaysHello_8
+# 1430 "data/maps/PinestampTown/scripts.pory"
 	callnative Kitakami_GetStory
-# 1427 "data/maps/PinestampTown/scripts.pory"
+# 1431 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, KITAKAMI_STORY_CAUGHT
 	goto_if_eq PinestampTown_EventScript_CarmineSaysHello_11
-# 1430 "data/maps/PinestampTown/scripts.pory"
+# 1434 "data/maps/PinestampTown/scripts.pory"
 	random 3
 PinestampTown_EventScript_CarmineSaysHello_10:
-# 1432 "data/maps/PinestampTown/scripts.pory"
-	switch VAR_RESULT
-# 1433 "data/maps/PinestampTown/scripts.pory"
-	case 3, PinestampTown_EventScript_CarmineSaysHello_16
-# 1434 "data/maps/PinestampTown/scripts.pory"
-	case 0, PinestampTown_EventScript_CarmineSaysHello_17
-# 1435 "data/maps/PinestampTown/scripts.pory"
-	case 1, PinestampTown_EventScript_CarmineSaysHello_18
 # 1436 "data/maps/PinestampTown/scripts.pory"
+	switch VAR_RESULT
+# 1437 "data/maps/PinestampTown/scripts.pory"
+	case 3, PinestampTown_EventScript_CarmineSaysHello_16
+# 1438 "data/maps/PinestampTown/scripts.pory"
+	case 0, PinestampTown_EventScript_CarmineSaysHello_17
+# 1439 "data/maps/PinestampTown/scripts.pory"
+	case 1, PinestampTown_EventScript_CarmineSaysHello_18
+# 1440 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarmineSaysHello_Text_5
 PinestampTown_EventScript_CarmineSaysHello_14:
 	return
@@ -2936,144 +2944,144 @@ PinestampTown_EventScript_CarmineSaysHello_2:
 	return
 
 PinestampTown_EventScript_CarmineSaysHello_5:
-# 1419 "data/maps/PinestampTown/scripts.pory"
+# 1423 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarmineSaysHello_Text_0
 	return
 
 PinestampTown_EventScript_CarmineSaysHello_8:
-# 1423 "data/maps/PinestampTown/scripts.pory"
+# 1427 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarmineSaysHello_Text_1
 	return
 
 PinestampTown_EventScript_CarmineSaysHello_11:
-# 1428 "data/maps/PinestampTown/scripts.pory"
+# 1432 "data/maps/PinestampTown/scripts.pory"
 	random 4
 	goto PinestampTown_EventScript_CarmineSaysHello_10
 
 PinestampTown_EventScript_CarmineSaysHello_16:
-# 1433 "data/maps/PinestampTown/scripts.pory"
+# 1437 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarmineSaysHello_Text_2
 	goto PinestampTown_EventScript_CarmineSaysHello_14
 
 PinestampTown_EventScript_CarmineSaysHello_17:
-# 1434 "data/maps/PinestampTown/scripts.pory"
+# 1438 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarmineSaysHello_Text_3
 	goto PinestampTown_EventScript_CarmineSaysHello_14
 
 PinestampTown_EventScript_CarmineSaysHello_18:
-# 1435 "data/maps/PinestampTown/scripts.pory"
+# 1439 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarmineSaysHello_Text_4
 	goto PinestampTown_EventScript_CarmineSaysHello_14
 
 
 PinestampTown_EventScript_CarminesTale:
-# 1443 "data/maps/PinestampTown/scripts.pory"
-	switch VAR_RESULT
-# 1444 "data/maps/PinestampTown/scripts.pory"
-	case 0, PinestampTown_EventScript_CarminesTale_3
 # 1447 "data/maps/PinestampTown/scripts.pory"
+	switch VAR_RESULT
+# 1448 "data/maps/PinestampTown/scripts.pory"
+	case 0, PinestampTown_EventScript_CarminesTale_3
+# 1451 "data/maps/PinestampTown/scripts.pory"
 	case 1, PinestampTown_EventScript_CarminesTale_4
-# 1450 "data/maps/PinestampTown/scripts.pory"
+# 1454 "data/maps/PinestampTown/scripts.pory"
 	case 2, PinestampTown_EventScript_CarminesTale_5
-# 1453 "data/maps/PinestampTown/scripts.pory"
+# 1457 "data/maps/PinestampTown/scripts.pory"
 	case 3, PinestampTown_EventScript_CarminesTale_6
-# 1456 "data/maps/PinestampTown/scripts.pory"
+# 1460 "data/maps/PinestampTown/scripts.pory"
 	case 4, PinestampTown_EventScript_CarminesTale_7
 PinestampTown_EventScript_CarminesTale_1:
 	return
 
 PinestampTown_EventScript_CarminesTale_3:
-# 1445 "data/maps/PinestampTown/scripts.pory"
+# 1449 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarminesTale_Text_0
-# 1446 "data/maps/PinestampTown/scripts.pory"
+# 1450 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarminesTale_Text_1
 	goto PinestampTown_EventScript_CarminesTale_1
 
 PinestampTown_EventScript_CarminesTale_4:
-# 1448 "data/maps/PinestampTown/scripts.pory"
+# 1452 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarminesTale_Text_2
-# 1449 "data/maps/PinestampTown/scripts.pory"
+# 1453 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarminesTale_Text_3
 	goto PinestampTown_EventScript_CarminesTale_1
 
 PinestampTown_EventScript_CarminesTale_5:
-# 1451 "data/maps/PinestampTown/scripts.pory"
+# 1455 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarminesTale_Text_4
-# 1452 "data/maps/PinestampTown/scripts.pory"
+# 1456 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarminesTale_Text_5
 	goto PinestampTown_EventScript_CarminesTale_1
 
 PinestampTown_EventScript_CarminesTale_6:
-# 1454 "data/maps/PinestampTown/scripts.pory"
+# 1458 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarminesTale_Text_6
-# 1455 "data/maps/PinestampTown/scripts.pory"
+# 1459 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarminesTale_Text_7
 	goto PinestampTown_EventScript_CarminesTale_1
 
 PinestampTown_EventScript_CarminesTale_7:
-# 1457 "data/maps/PinestampTown/scripts.pory"
+# 1461 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarminesTale_Text_8
-# 1458 "data/maps/PinestampTown/scripts.pory"
+# 1462 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_CarminesTale_Text_9
 	goto PinestampTown_EventScript_CarminesTale_1
 
 
 PinestampTown_EventScript_SwapRice:
-# 1464 "data/maps/PinestampTown/scripts.pory"
+# 1468 "data/maps/PinestampTown/scripts.pory"
 	callnative Kitakami_CheckMochi
 PinestampTown_EventScript_SwapRice_2:
-# 1465 "data/maps/PinestampTown/scripts.pory"
+# 1469 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, KITAKAMI_MOCHI_READY
 	goto_if_eq PinestampTown_EventScript_SwapRice_3
-# 1495 "data/maps/PinestampTown/scripts.pory"
+# 1499 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, KITAKAMI_MOCHI_GONE
 	goto_if_eq PinestampTown_EventScript_SwapRice_6
-# 1503 "data/maps/PinestampTown/scripts.pory"
+# 1507 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_SwapRice_Text_5
-# 1504 "data/maps/PinestampTown/scripts.pory"
+# 1508 "data/maps/PinestampTown/scripts.pory"
 	callnative Kitakami_GetTip
-# 1505 "data/maps/PinestampTown/scripts.pory"
+# 1509 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, KITAKAMI_TIP_BARN
 	goto_if_eq PinestampTown_EventScript_SwapRice_12
 PinestampTown_EventScript_SwapRice_11:
 	return
 
 PinestampTown_EventScript_SwapRice_3:
-# 1466 "data/maps/PinestampTown/scripts.pory"
-	message PinestampTown_EventScript_SwapRice_Text_0
-# 1467 "data/maps/PinestampTown/scripts.pory"
-	waitmessage
-# 1468 "data/maps/PinestampTown/scripts.pory"
-	callnative Kitakami_PushMochi
-# 1469 "data/maps/PinestampTown/scripts.pory"
-	dynmultistack 14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 # 1470 "data/maps/PinestampTown/scripts.pory"
+	message PinestampTown_EventScript_SwapRice_Text_0
+# 1471 "data/maps/PinestampTown/scripts.pory"
+	waitmessage
+# 1472 "data/maps/PinestampTown/scripts.pory"
+	callnative Kitakami_PushMochi
+# 1473 "data/maps/PinestampTown/scripts.pory"
+	dynmultistack 14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+# 1474 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_eq PinestampTown_EventScript_SwapRice_9
-# 1473 "data/maps/PinestampTown/scripts.pory"
+# 1477 "data/maps/PinestampTown/scripts.pory"
 	copyvar VAR_0x8005, VAR_RESULT
-# 1474 "data/maps/PinestampTown/scripts.pory"
-	message PinestampTown_EventScript_SwapRice_Text_1
-# 1475 "data/maps/PinestampTown/scripts.pory"
-	waitmessage
-# 1476 "data/maps/PinestampTown/scripts.pory"
-	callnative Kitakami_PushAmounts
 # 1478 "data/maps/PinestampTown/scripts.pory"
-	dynmultistack 12, 0, FALSE, 6, FALSE, MULTI_B_PRESSED, DYN_MULTICHOICE_CB_NONE
+	message PinestampTown_EventScript_SwapRice_Text_1
 # 1479 "data/maps/PinestampTown/scripts.pory"
+	waitmessage
+# 1480 "data/maps/PinestampTown/scripts.pory"
+	callnative Kitakami_PushAmounts
+# 1482 "data/maps/PinestampTown/scripts.pory"
+	dynmultistack 12, 0, FALSE, 6, FALSE, MULTI_B_PRESSED, DYN_MULTICHOICE_CB_NONE
+# 1483 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_ne PinestampTown_EventScript_SwapRice_18
 PinestampTown_EventScript_SwapRice_17:
-# 1493 "data/maps/PinestampTown/scripts.pory"
+# 1497 "data/maps/PinestampTown/scripts.pory"
 	callnative Kitakami_CheckMochi
 	goto PinestampTown_EventScript_SwapRice_2
 
 PinestampTown_EventScript_SwapRice_6:
-# 1496 "data/maps/PinestampTown/scripts.pory"
+# 1500 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_SwapRice_Text_3
-# 1497 "data/maps/PinestampTown/scripts.pory"
+# 1501 "data/maps/PinestampTown/scripts.pory"
 	callnative Kitakami_GetTip
-# 1498 "data/maps/PinestampTown/scripts.pory"
+# 1502 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, KITAKAMI_TIP_TERRACES
 	goto_if_eq PinestampTown_EventScript_SwapRice_15
 PinestampTown_EventScript_SwapRice_14:
@@ -3083,223 +3091,223 @@ PinestampTown_EventScript_SwapRice_9:
 	return
 
 PinestampTown_EventScript_SwapRice_12:
-# 1506 "data/maps/PinestampTown/scripts.pory"
+# 1510 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_SwapRice_Text_6
 	goto PinestampTown_EventScript_SwapRice_11
 
 PinestampTown_EventScript_SwapRice_15:
-# 1499 "data/maps/PinestampTown/scripts.pory"
+# 1503 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_SwapRice_Text_4
 	goto PinestampTown_EventScript_SwapRice_14
 
 PinestampTown_EventScript_SwapRice_18:
-# 1480 "data/maps/PinestampTown/scripts.pory"
+# 1484 "data/maps/PinestampTown/scripts.pory"
 	copyvar VAR_0x8006, VAR_RESULT
-# 1481 "data/maps/PinestampTown/scripts.pory"
+# 1485 "data/maps/PinestampTown/scripts.pory"
 	callnative Kitakami_SwapRice
-# 1482 "data/maps/PinestampTown/scripts.pory"
+# 1486 "data/maps/PinestampTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampTown_EventScript_SwapRice_20
-# 1490 "data/maps/PinestampTown/scripts.pory"
+# 1494 "data/maps/PinestampTown/scripts.pory"
 	msgbox PinestampTown_EventScript_SwapRice_Text_2
 	goto PinestampTown_EventScript_SwapRice_17
 
 PinestampTown_EventScript_SwapRice_20:
-# 1483 "data/maps/PinestampTown/scripts.pory"
-	closemessage
-# 1484 "data/maps/PinestampTown/scripts.pory"
-	playse SE_M_VITAL_THROW2
-# 1485 "data/maps/PinestampTown/scripts.pory"
-	delay 24
-# 1486 "data/maps/PinestampTown/scripts.pory"
-	playse SE_M_VITAL_THROW2
 # 1487 "data/maps/PinestampTown/scripts.pory"
-	delay 24
+	closemessage
 # 1488 "data/maps/PinestampTown/scripts.pory"
+	playse SE_M_VITAL_THROW2
+# 1489 "data/maps/PinestampTown/scripts.pory"
+	delay 24
+# 1490 "data/maps/PinestampTown/scripts.pory"
+	playse SE_M_VITAL_THROW2
+# 1491 "data/maps/PinestampTown/scripts.pory"
+	delay 24
+# 1492 "data/maps/PinestampTown/scripts.pory"
 	giveitem VAR_0x8005, VAR_0x8006
 	goto PinestampTown_EventScript_SwapRice_17
 
 
 PinestampTown_EventScript_SetUpMarket::
-# 1515 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 24, 9, 0x300, TRUE
-# 1516 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 25, 9, 0x301, TRUE
-# 1517 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 26, 9, 0x302, TRUE
-# 1518 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 24, 10, 0x308, TRUE
 # 1519 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 25, 10, 0x309, TRUE
+	setmetatile 24, 9, 0x300, TRUE
 # 1520 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 26, 10, 0x30A, TRUE
+	setmetatile 25, 9, 0x301, TRUE
 # 1521 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 19, 14, 0x2A0, FALSE
+	setmetatile 26, 9, 0x302, TRUE
 # 1522 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 20, 14, 0x2A1, FALSE
+	setmetatile 24, 10, 0x308, TRUE
 # 1523 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 21, 14, 0x2A2, FALSE
+	setmetatile 25, 10, 0x309, TRUE
 # 1524 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 22, 14, 0x330, FALSE
+	setmetatile 26, 10, 0x30A, TRUE
 # 1525 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 23, 14, 0x331, FALSE
+	setmetatile 19, 14, 0x2A0, FALSE
 # 1526 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 24, 14, 0x332, FALSE
+	setmetatile 20, 14, 0x2A1, FALSE
 # 1527 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 25, 14, 0x310, FALSE
+	setmetatile 21, 14, 0x2A2, FALSE
 # 1528 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 26, 14, 0x311, FALSE
+	setmetatile 22, 14, 0x330, FALSE
 # 1529 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 27, 14, 0x312, FALSE
+	setmetatile 23, 14, 0x331, FALSE
 # 1530 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 28, 14, 0x350, FALSE
+	setmetatile 24, 14, 0x332, FALSE
 # 1531 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 29, 14, 0x351, FALSE
+	setmetatile 25, 14, 0x310, FALSE
 # 1532 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 30, 14, 0x352, FALSE
+	setmetatile 26, 14, 0x311, FALSE
 # 1533 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 19, 15, 0x2A8, TRUE
+	setmetatile 27, 14, 0x312, FALSE
 # 1534 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 20, 15, 0x2A9, TRUE
+	setmetatile 28, 14, 0x350, FALSE
 # 1535 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 21, 15, 0x2AA, TRUE
+	setmetatile 29, 14, 0x351, FALSE
 # 1536 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 22, 15, 0x338, TRUE
+	setmetatile 30, 14, 0x352, FALSE
 # 1537 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 23, 15, 0x339, TRUE
+	setmetatile 19, 15, 0x2A8, TRUE
 # 1538 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 24, 15, 0x33A, TRUE
+	setmetatile 20, 15, 0x2A9, TRUE
 # 1539 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 25, 15, 0x318, TRUE
+	setmetatile 21, 15, 0x2AA, TRUE
 # 1540 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 26, 15, 0x319, TRUE
+	setmetatile 22, 15, 0x338, TRUE
 # 1541 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 27, 15, 0x31A, TRUE
+	setmetatile 23, 15, 0x339, TRUE
 # 1542 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 28, 15, 0x358, TRUE
+	setmetatile 24, 15, 0x33A, TRUE
 # 1543 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 29, 15, 0x359, TRUE
+	setmetatile 25, 15, 0x318, TRUE
 # 1544 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 30, 15, 0x35A, TRUE
+	setmetatile 26, 15, 0x319, TRUE
 # 1545 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 19, 16, 0x2B0, TRUE
+	setmetatile 27, 15, 0x31A, TRUE
 # 1546 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 20, 16, 0x2B1, FALSE
+	setmetatile 28, 15, 0x358, TRUE
 # 1547 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 21, 16, 0x2B2, TRUE
+	setmetatile 29, 15, 0x359, TRUE
 # 1548 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 22, 16, 0x340, TRUE
+	setmetatile 30, 15, 0x35A, TRUE
 # 1549 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 23, 16, 0x341, FALSE
+	setmetatile 19, 16, 0x2B0, TRUE
 # 1550 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 24, 16, 0x342, TRUE
+	setmetatile 20, 16, 0x2B1, FALSE
 # 1551 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 25, 16, 0x320, TRUE
+	setmetatile 21, 16, 0x2B2, TRUE
 # 1552 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 26, 16, 0x321, FALSE
+	setmetatile 22, 16, 0x340, TRUE
 # 1553 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 27, 16, 0x322, TRUE
+	setmetatile 23, 16, 0x341, FALSE
 # 1554 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 28, 16, 0x360, TRUE
+	setmetatile 24, 16, 0x342, TRUE
 # 1555 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 29, 16, 0x361, FALSE
+	setmetatile 25, 16, 0x320, TRUE
 # 1556 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 30, 16, 0x362, TRUE
+	setmetatile 26, 16, 0x321, FALSE
 # 1557 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 19, 17, 0x2B8, TRUE
+	setmetatile 27, 16, 0x322, TRUE
 # 1558 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 20, 17, 0x2B9, TRUE
+	setmetatile 28, 16, 0x360, TRUE
 # 1559 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 21, 17, 0x2BA, TRUE
+	setmetatile 29, 16, 0x361, FALSE
 # 1560 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 22, 17, 0x348, TRUE
+	setmetatile 30, 16, 0x362, TRUE
 # 1561 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 23, 17, 0x349, TRUE
+	setmetatile 19, 17, 0x2B8, TRUE
 # 1562 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 24, 17, 0x34A, TRUE
+	setmetatile 20, 17, 0x2B9, TRUE
 # 1563 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 25, 17, 0x328, TRUE
+	setmetatile 21, 17, 0x2BA, TRUE
 # 1564 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 26, 17, 0x329, TRUE
+	setmetatile 22, 17, 0x348, TRUE
 # 1565 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 27, 17, 0x32A, TRUE
+	setmetatile 23, 17, 0x349, TRUE
 # 1566 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 28, 17, 0x368, TRUE
+	setmetatile 24, 17, 0x34A, TRUE
 # 1567 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 29, 17, 0x369, TRUE
+	setmetatile 25, 17, 0x328, TRUE
 # 1568 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 30, 17, 0x36A, TRUE
+	setmetatile 26, 17, 0x329, TRUE
 # 1569 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 19, 21, 0x2C0, FALSE
+	setmetatile 27, 17, 0x32A, TRUE
 # 1570 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 20, 21, 0x2C1, FALSE
+	setmetatile 28, 17, 0x368, TRUE
 # 1571 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 21, 21, 0x2C2, FALSE
+	setmetatile 29, 17, 0x369, TRUE
 # 1572 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 28, 21, 0x2E0, FALSE
+	setmetatile 30, 17, 0x36A, TRUE
 # 1573 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 29, 21, 0x2E1, FALSE
+	setmetatile 19, 21, 0x2C0, FALSE
 # 1574 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 30, 21, 0x2E2, FALSE
+	setmetatile 20, 21, 0x2C1, FALSE
 # 1575 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 19, 22, 0x2C8, TRUE
+	setmetatile 21, 21, 0x2C2, FALSE
 # 1576 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 20, 22, 0x2C9, TRUE
+	setmetatile 28, 21, 0x2E0, FALSE
 # 1577 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 21, 22, 0x2CA, TRUE
+	setmetatile 29, 21, 0x2E1, FALSE
 # 1578 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 22, 22, 0x296, FALSE
+	setmetatile 30, 21, 0x2E2, FALSE
 # 1579 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 23, 22, 0x297, FALSE
+	setmetatile 19, 22, 0x2C8, TRUE
 # 1580 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 26, 22, 0x2E6, FALSE
+	setmetatile 20, 22, 0x2C9, TRUE
 # 1581 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 27, 22, 0x2E7, FALSE
+	setmetatile 21, 22, 0x2CA, TRUE
 # 1582 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 28, 22, 0x2E8, TRUE
+	setmetatile 22, 22, 0x296, FALSE
 # 1583 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 29, 22, 0x2E9, TRUE
+	setmetatile 23, 22, 0x297, FALSE
 # 1584 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 30, 22, 0x2EA, TRUE
+	setmetatile 26, 22, 0x2E6, FALSE
 # 1585 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 19, 23, 0x2D0, TRUE
+	setmetatile 27, 22, 0x2E7, FALSE
 # 1586 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 20, 23, 0x2D1, FALSE
+	setmetatile 28, 22, 0x2E8, TRUE
 # 1587 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 21, 23, 0x2D2, TRUE
+	setmetatile 29, 22, 0x2E9, TRUE
 # 1588 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 22, 23, 0x29E, FALSE
+	setmetatile 30, 22, 0x2EA, TRUE
 # 1589 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 23, 23, 0x29F, FALSE
+	setmetatile 19, 23, 0x2D0, TRUE
 # 1590 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 26, 23, 0x2EE, FALSE
+	setmetatile 20, 23, 0x2D1, FALSE
 # 1591 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 27, 23, 0x2EF, FALSE
+	setmetatile 21, 23, 0x2D2, TRUE
 # 1592 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 28, 23, 0x2F0, TRUE
+	setmetatile 22, 23, 0x29E, FALSE
 # 1593 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 29, 23, 0x2F1, FALSE
+	setmetatile 23, 23, 0x29F, FALSE
 # 1594 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 30, 23, 0x2F2, TRUE
+	setmetatile 26, 23, 0x2EE, FALSE
 # 1595 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 19, 24, 0x2D8, TRUE
+	setmetatile 27, 23, 0x2EF, FALSE
 # 1596 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 20, 24, 0x2D9, TRUE
+	setmetatile 28, 23, 0x2F0, TRUE
 # 1597 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 21, 24, 0x2DA, TRUE
+	setmetatile 29, 23, 0x2F1, FALSE
 # 1598 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 22, 24, 0x2A6, TRUE
+	setmetatile 30, 23, 0x2F2, TRUE
 # 1599 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 23, 24, 0x2A7, TRUE
+	setmetatile 19, 24, 0x2D8, TRUE
 # 1600 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 26, 24, 0x2F6, TRUE
+	setmetatile 20, 24, 0x2D9, TRUE
 # 1601 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 27, 24, 0x2F7, TRUE
+	setmetatile 21, 24, 0x2DA, TRUE
 # 1602 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 28, 24, 0x2F8, TRUE
+	setmetatile 22, 24, 0x2A6, TRUE
 # 1603 "data/maps/PinestampTown/scripts.pory"
-	setmetatile 29, 24, 0x2F9, TRUE
+	setmetatile 23, 24, 0x2A7, TRUE
 # 1604 "data/maps/PinestampTown/scripts.pory"
+	setmetatile 26, 24, 0x2F6, TRUE
+# 1605 "data/maps/PinestampTown/scripts.pory"
+	setmetatile 27, 24, 0x2F7, TRUE
+# 1606 "data/maps/PinestampTown/scripts.pory"
+	setmetatile 28, 24, 0x2F8, TRUE
+# 1607 "data/maps/PinestampTown/scripts.pory"
+	setmetatile 29, 24, 0x2F9, TRUE
+# 1608 "data/maps/PinestampTown/scripts.pory"
 	setmetatile 30, 24, 0x2FA, TRUE
 	return
 
@@ -3328,23 +3336,23 @@ PinestampTown_EventScript_MeetTycoon_Movement_3:
 	walk_down
 	step_end
 
-# 900 "data/maps/PinestampTown/scripts.pory"
+# 904 "data/maps/PinestampTown/scripts.pory"
 PinestampTown_EventScript_Pitch_Movement_0:
-# 900 "data/maps/PinestampTown/scripts.pory"
+# 904 "data/maps/PinestampTown/scripts.pory"
 	walk_fast_right
 	step_end
 
-# 902 "data/maps/PinestampTown/scripts.pory"
+# 906 "data/maps/PinestampTown/scripts.pory"
 PinestampTown_EventScript_Pitch_Movement_1:
-# 902 "data/maps/PinestampTown/scripts.pory"
+# 906 "data/maps/PinestampTown/scripts.pory"
 	walk_fast_left
 	step_end
 
-# 1125 "data/maps/PinestampTown/scripts.pory"
+# 1129 "data/maps/PinestampTown/scripts.pory"
 PinestampTown_EventScript_Thanks_Movement_0:
-# 1125 "data/maps/PinestampTown/scripts.pory"
+# 1129 "data/maps/PinestampTown/scripts.pory"
 	jump_in_place_right
-# 1125 "data/maps/PinestampTown/scripts.pory"
+# 1129 "data/maps/PinestampTown/scripts.pory"
 	jump_in_place_right
 	step_end
 
@@ -3964,172 +3972,172 @@ PinestampTown_EventScript_TycoonShowdown_Text_6:
 	.string "Grand Table has packed up and gone!$"
 
 PinestampTown_EventScript_TycoonShowdown_Text_7:
-# 807 "data/maps/PinestampTown/scripts.pory"
+# 810 "data/maps/PinestampTown/scripts.pory"
 	.string "There's something in the grass, where\n"
 	.string "the tycoon was standing.$"
 
 PinestampTown_EventScript_TycoonShowdown_Text_8:
-# 810 "data/maps/PinestampTown/scripts.pory"
+# 813 "data/maps/PinestampTown/scripts.pory"
 	.string "“Grand Juran Hotel & Casino.”\n"
 	.string "But the sign in Juran City says it\l"
 	.string "hasn't opened yet…$"
 
 PinestampTown_EventScript_GrandTableHand_Text_0:
-# 825 "data/maps/PinestampTown/scripts.pory"
+# 829 "data/maps/PinestampTown/scripts.pory"
 	.string "Nobody's bought anything for an hour.\n"
 	.string "Can I go home now? This apron itches.$"
 
 PinestampTown_EventScript_GrandTableHand_Text_1:
-# 827 "data/maps/PinestampTown/scripts.pory"
+# 831 "data/maps/PinestampTown/scripts.pory"
 	.string "You're the one who grows things, right?\n"
 	.string "Out of the ground? Huh.\p"
 	.string "Talk to the boss if you're selling. I\n"
 	.string "only do the stacking.$"
 
 PinestampTown_EventScript_GrandTableHand_Text_2:
-# 829 "data/maps/PinestampTown/scripts.pory"
+# 833 "data/maps/PinestampTown/scripts.pory"
 	.string "Grand Table. From our field to your\n"
 	.string "table.\p"
 	.string "What field? The, er, big one. With the\n"
 	.string "plants in it.$"
 
 PinestampTown_EventScript_GrandTable_Text_0:
-# 842 "data/maps/PinestampTown/scripts.pory"
+# 846 "data/maps/PinestampTown/scripts.pory"
 	.string "“Grown in Pinestamp”, says the stamp on\n"
 	.string "every box. It's all half the price of\l"
 	.string "anything on the green.$"
 
 PinestampTown_EventScript_GrandTable_Text_1:
-# 847 "data/maps/PinestampTown/scripts.pory"
+# 851 "data/maps/PinestampTown/scripts.pory"
 	.string "The stall is packed up.\p"
 	.string "“Grand Table. From our field to your\n"
 	.string "table.”$"
 
 PinestampTown_EventScript_KuehCart_Text_0:
-# 855 "data/maps/PinestampTown/scripts.pory"
+# 859 "data/maps/PinestampTown/scripts.pory"
 	.string "“No kueh today. Nobody was buying, so\n"
 	.string "we've stayed at home. Grandmother\l"
 	.string "sends her love.”$"
 
 PinestampTown_EventScript_Pitch_Text_0:
-# 868 "data/maps/PinestampTown/scripts.pory"
+# 872 "data/maps/PinestampTown/scripts.pory"
 	.string "The stall is packed up.\p"
 	.string "“This pitch is {PLAYER}'s. With love\n"
 	.string "from everybody on the green.”$"
 
 PinestampTown_EventScript_Pitch_Text_1:
-# 874 "data/maps/PinestampTown/scripts.pory"
+# 878 "data/maps/PinestampTown/scripts.pory"
 	.string "Your pitch. Everybody's been already,\n"
 	.string "and they all went home with something\l"
 	.string "to think about.$"
 
 PinestampTown_EventScript_Pitch_Text_2:
-# 878 "data/maps/PinestampTown/scripts.pory"
+# 882 "data/maps/PinestampTown/scripts.pory"
 	.string "Your pitch, on the village green. There's\n"
 	.string "nothing in the farm store to put on it.$"
 
 PinestampTown_EventScript_Pitch_Text_3:
-# 882 "data/maps/PinestampTown/scripts.pory"
+# 886 "data/maps/PinestampTown/scripts.pory"
 	.string "Your pitch, on the village green.\n"
 	.string "Open up for the day?$"
 
 PinestampTown_EventScript_Pitch_Text_4:
-# 945 "data/maps/PinestampTown/scripts.pory"
+# 949 "data/maps/PinestampTown/scripts.pory"
 	.string "Pack up early?$"
 
 PinestampTown_EventScript_Pitch_Text_5:
-# 953 "data/maps/PinestampTown/scripts.pory"
+# 957 "data/maps/PinestampTown/scripts.pory"
 	.string "Sold out already? I'll come earlier next\n"
 	.string "time!$"
 
 PinestampTown_EventScript_Pitch_Text_6:
-# 962 "data/maps/PinestampTown/scripts.pory"
+# 966 "data/maps/PinestampTown/scripts.pory"
 	.string "That's everybody for today!\n"
 	.string "{PLAYER} packed up the pitch.$"
 
 PinestampTown_EventScript_Pitch_Text_7:
-# 964 "data/maps/PinestampTown/scripts.pory"
+# 968 "data/maps/PinestampTown/scripts.pory"
 	.string "{PLAYER} packed up the pitch.$"
 
 PinestampTown_EventScript_ServeCustomer_Text_0:
-# 991 "data/maps/PinestampTown/scripts.pory"
+# 995 "data/maps/PinestampTown/scripts.pory"
 	.string "{STR_VAR_1}! All your own work?\n"
 	.string "I'll have {STR_VAR_2}, please.$"
 
 PinestampTown_EventScript_ServeCustomer_Text_1:
-# 992 "data/maps/PinestampTown/scripts.pory"
+# 996 "data/maps/PinestampTown/scripts.pory"
 	.string "{STR_VAR_1}! That's what I came for.\n"
 	.string "Make it {STR_VAR_2}!$"
 
 PinestampTown_EventScript_ServeCustomer_Text_2:
-# 995 "data/maps/PinestampTown/scripts.pory"
+# 999 "data/maps/PinestampTown/scripts.pory"
 	.string "I came for the lanterns, but…\n"
 	.string "{STR_VAR_1}! I'll take\l"
 	.string "{STR_VAR_2}.$"
 
 PinestampTown_EventScript_ServeCustomer_Text_3:
-# 997 "data/maps/PinestampTown/scripts.pory"
+# 1001 "data/maps/PinestampTown/scripts.pory"
 	.string "They told me to come here for these.\n"
 	.string "{STR_VAR_1}, please! I'll take\l"
 	.string "{STR_VAR_2}.$"
 
 PinestampTown_EventScript_ServeCustomer_Text_4:
-# 999 "data/maps/PinestampTown/scripts.pory"
+# 1003 "data/maps/PinestampTown/scripts.pory"
 	.string "¥{STR_VAR_3}? That seems fair to\n"
 	.string "me.\n"
 	.string "{STR_VAR_1}, please. I'll take\l"
 	.string "{STR_VAR_2}.$"
 
 PinestampTown_EventScript_ServeCustomer_Text_5:
-# 1003 "data/maps/PinestampTown/scripts.pory"
+# 1007 "data/maps/PinestampTown/scripts.pory"
 	.string "{STR_VAR_1}! It's a bit dear, though.\n"
 	.string "I'd take {STR_VAR_2}, if you'll do\l"
 	.string "¥{STR_VAR_3}?$"
 
 PinestampTown_EventScript_ServeCustomer_Text_6:
-# 1005 "data/maps/PinestampTown/scripts.pory"
+# 1009 "data/maps/PinestampTown/scripts.pory"
 	.string "Hmm, {STR_VAR_1}. If I have\n"
 	.string "{STR_VAR_2},\n"
 	.string "would ¥{STR_VAR_3} do?$"
 
 PinestampTown_EventScript_ServeCustomer_Text_7:
-# 1008 "data/maps/PinestampTown/scripts.pory"
+# 1012 "data/maps/PinestampTown/scripts.pory"
 	.string "You're very kind. I'll tell all my friends!$"
 
 PinestampTown_EventScript_ServeCustomer_Text_8:
-# 1011 "data/maps/PinestampTown/scripts.pory"
+# 1015 "data/maps/PinestampTown/scripts.pory"
 	.string "No? Well, it was worth asking.$"
 
 PinestampTown_EventScript_ServeCustomer_Text_9:
-# 1016 "data/maps/PinestampTown/scripts.pory"
+# 1020 "data/maps/PinestampTown/scripts.pory"
 	.string "¥{STR_VAR_3} for {STR_VAR_1}?\n"
 	.string "I'd better ask at home first.$"
 
 PinestampTown_EventScript_ServeCustomer_Text_10:
-# 1017 "data/maps/PinestampTown/scripts.pory"
+# 1021 "data/maps/PinestampTown/scripts.pory"
 	.string "{STR_VAR_1}! Oh, but I've just\n"
 	.string "eaten.\n"
 	.string "Never mind.$"
 
 PinestampTown_EventScript_ServeCustomer_Text_11:
-# 1018 "data/maps/PinestampTown/scripts.pory"
+# 1022 "data/maps/PinestampTown/scripts.pory"
 	.string "I'll have another look round, and I\n"
 	.string "might come back. I probably won't.$"
 
 PinestampTown_EventScript_ServeCustomer_Text_12:
-# 1019 "data/maps/PinestampTown/scripts.pory"
+# 1023 "data/maps/PinestampTown/scripts.pory"
 	.string "¥{STR_VAR_3}? My purse says no. It's\n"
 	.string "a very strict purse.$"
 
 PinestampTown_EventScript_CalledToTheGate_Text_0:
-# 1103 "data/maps/PinestampTown/scripts.pory"
+# 1107 "data/maps/PinestampTown/scripts.pory"
 	.string "The whole green's covered in lanterns\n"
 	.string "and bunting!\p"
 	.string "Somebody's calling. “{PLAYER}! There\n"
 	.string "you are! Over here, by the gate!”$"
 
 PinestampTown_EventScript_Thanks_Text_0:
-# 1118 "data/maps/PinestampTown/scripts.pory"
+# 1122 "data/maps/PinestampTown/scripts.pory"
 	.string "{PLAYER}! You took your time. We've\n"
 	.string "been standing here since breakfast,\l"
 	.string "trying to look surprised.\p"
@@ -4137,38 +4145,38 @@ PinestampTown_EventScript_Thanks_Text_0:
 	.string "had one of these in twenty years.$"
 
 PinestampTown_EventScript_Thanks_Text_1:
-# 1121 "data/maps/PinestampTown/scripts.pory"
+# 1125 "data/maps/PinestampTown/scripts.pory"
 	.string "There was never anything to celebrate.\n"
 	.string "There was one carrot in the\l"
 	.string "greengrocer's, and everybody was being\l"
 	.string "polite about it.$"
 
 PinestampTown_EventScript_Thanks_Text_2:
-# 1124 "data/maps/PinestampTown/scripts.pory"
+# 1128 "data/maps/PinestampTown/scripts.pory"
 	.string "Then you came along, dear. And now\n"
 	.string "there isn't a stall on the green you\l"
 	.string "haven't had a hand in.$"
 
 PinestampTown_EventScript_Thanks_Text_3:
-# 1127 "data/maps/PinestampTown/scripts.pory"
+# 1131 "data/maps/PinestampTown/scripts.pory"
 	.string "AND you got rid of that tycoon! His\n"
 	.string "stamps weren't even real!$"
 
 PinestampTown_EventScript_Thanks_Text_4:
-# 1130 "data/maps/PinestampTown/scripts.pory"
+# 1134 "data/maps/PinestampTown/scripts.pory"
 	.string "What they're trying to say is thank you.\n"
 	.string "So here. We all put something in for it,\l"
 	.string "and the carver did the polishing.$"
 
 PinestampTown_EventScript_Thanks_Text_5:
-# 1134 "data/maps/PinestampTown/scripts.pory"
+# 1138 "data/maps/PinestampTown/scripts.pory"
 	.string "It's a Gold Shield, only you've no room\n"
 	.string "left for it at home! I'll leave it with\l"
 	.string "the judge. Ask about it on the green\l"
 	.string "when you've made some space.$"
 
 PinestampTown_EventScript_Thanks_Text_6:
-# 1137 "data/maps/PinestampTown/scripts.pory"
+# 1141 "data/maps/PinestampTown/scripts.pory"
 	.string "Hang it up somewhere it'll catch the\n"
 	.string "sun.\p"
 	.string "Now go on! There are Goldeen to scoop,\n"
@@ -4177,28 +4185,28 @@ PinestampTown_EventScript_Thanks_Text_6:
 	.string "you can't stop working for five minutes.$"
 
 PinestampTown_EventScript_Thanks_Text_7:
-# 1138 "data/maps/PinestampTown/scripts.pory"
+# 1142 "data/maps/PinestampTown/scripts.pory"
 	.string "I've got to get back. Somebody's got to\n"
 	.string "mind the allotments!$"
 
 PinestampTown_EventScript_ShowJudge_Text_0:
-# 1152 "data/maps/PinestampTown/scripts.pory"
+# 1156 "data/maps/PinestampTown/scripts.pory"
 	.string "Seng left your shield with me. I've been\n"
 	.string "giving it a rub with my sleeve.$"
 
 PinestampTown_EventScript_ShowJudge_Text_1:
-# 1157 "data/maps/PinestampTown/scripts.pory"
+# 1161 "data/maps/PinestampTown/scripts.pory"
 	.string "Still no room for it? I'll hang on to it,\n"
 	.string "then. It suits me.$"
 
 PinestampTown_EventScript_ShowJudge_Text_2:
-# 1163 "data/maps/PinestampTown/scripts.pory"
+# 1167 "data/maps/PinestampTown/scripts.pory"
 	.string "One entry each, I'm afraid! Otherwise\n"
 	.string "we'd be here until Sunday. Enjoy the\l"
 	.string "lanterns.$"
 
 PinestampTown_EventScript_ShowJudge_Text_3:
-# 1167 "data/maps/PinestampTown/scripts.pory"
+# 1171 "data/maps/PinestampTown/scripts.pory"
 	.string "Welcome to the Harvest Show! I'm\n"
 	.string "judging, because I'm the oldest and\l"
 	.string "nobody dares to argue.\p"
@@ -4207,7 +4215,7 @@ PinestampTown_EventScript_ShowJudge_Text_3:
 	.string "chances.$"
 
 PinestampTown_EventScript_ShowJudge_Text_4:
-# 1169 "data/maps/PinestampTown/scripts.pory"
+# 1173 "data/maps/PinestampTown/scripts.pory"
 	.string "Welcome to the Harvest Show! I'm\n"
 	.string "judging, because I'm the oldest and I\l"
 	.string "get to eat it all.\p"
@@ -4216,7 +4224,7 @@ PinestampTown_EventScript_ShowJudge_Text_4:
 	.string "chances.$"
 
 PinestampTown_EventScript_ShowJudge_Text_5:
-# 1171 "data/maps/PinestampTown/scripts.pory"
+# 1175 "data/maps/PinestampTown/scripts.pory"
 	.string "Welcome to the Harvest Show! I'm\n"
 	.string "judging, and I've brought my own spoon.\p"
 	.string "This time it's for jams and pickles. The\n"
@@ -4224,41 +4232,41 @@ PinestampTown_EventScript_ShowJudge_Text_5:
 	.string "chances.$"
 
 PinestampTown_EventScript_ShowJudge_Text_6:
-# 1173 "data/maps/PinestampTown/scripts.pory"
+# 1177 "data/maps/PinestampTown/scripts.pory"
 	.string "Have you got something to enter? We\n"
 	.string "keep what's entered, mind. That's how we\l"
 	.string "know it's good.$"
 
 PinestampTown_EventScript_ShowJudge_Text_7:
-# 1176 "data/maps/PinestampTown/scripts.pory"
+# 1180 "data/maps/PinestampTown/scripts.pory"
 	.string "The table's here until midnight.$"
 
 PinestampTown_EventScript_ShowJudge_Text_8:
-# 1192 "data/maps/PinestampTown/scripts.pory"
+# 1196 "data/maps/PinestampTown/scripts.pory"
 	.string "{STR_VAR_1}! Let me see. Hold it up\n"
 	.string "to the light. Mm. Mm-hm.$"
 
 PinestampTown_EventScript_ShowJudge_Text_9:
-# 1200 "data/maps/PinestampTown/scripts.pory"
+# 1204 "data/maps/PinestampTown/scripts.pory"
 	.string "First prize in the Harvest Show goes to\n"
 	.string "{PLAYER}'s {STR_VAR_1}!$"
 
 PinestampTown_EventScript_ShowJudge_Text_10:
-# 1204 "data/maps/PinestampTown/scripts.pory"
+# 1208 "data/maps/PinestampTown/scripts.pory"
 	.string "Second prize! It would have been first,\n"
 	.string "if I hadn't entered my own.$"
 
 PinestampTown_EventScript_ShowJudge_Text_11:
-# 1208 "data/maps/PinestampTown/scripts.pory"
+# 1212 "data/maps/PinestampTown/scripts.pory"
 	.string "Third prize! There's no shame in it.\n"
 	.string "There were four entries.$"
 
 PinestampTown_EventScript_ShowJudge_Text_12:
-# 1213 "data/maps/PinestampTown/scripts.pory"
+# 1217 "data/maps/PinestampTown/scripts.pory"
 	.string "{PLAYER} won ¥{STR_VAR_2}!$"
 
 PinestampTown_EventScript_ScoopGoldeen_Text_0:
-# 1221 "data/maps/PinestampTown/scripts.pory"
+# 1225 "data/maps/PinestampTown/scripts.pory"
 	.string "Goldeen scooping! It's ¥300 a go. The\n"
 	.string "net's only paper, so it gets weaker\l"
 	.string "every time.\p"
@@ -4268,107 +4276,107 @@ PinestampTown_EventScript_ScoopGoldeen_Text_0:
 	.string "¥300, then. Fancy a try?$"
 
 PinestampTown_EventScript_ScoopGoldeen_Text_1:
-# 1225 "data/maps/PinestampTown/scripts.pory"
+# 1229 "data/maps/PinestampTown/scripts.pory"
 	.string "Oh, you haven't got enough on you.\n"
 	.string "They'll still be here later!$"
 
 PinestampTown_EventScript_ScoopGoldeen_Text_2:
-# 1232 "data/maps/PinestampTown/scripts.pory"
+# 1236 "data/maps/PinestampTown/scripts.pory"
 	.string "Another go, for ¥300?$"
 
 PinestampTown_EventScript_ScoopOnce_Text_0:
-# 1242 "data/maps/PinestampTown/scripts.pory"
+# 1246 "data/maps/PinestampTown/scripts.pory"
 	.string "{PLAYER} slid the net into the water…$"
 
 PinestampTown_EventScript_ScoopOnce_Text_1:
-# 1248 "data/maps/PinestampTown/scripts.pory"
+# 1252 "data/maps/PinestampTown/scripts.pory"
 	.string "The net tore! The Goldeen plopped back\n"
 	.string "in, and they all look very pleased with\l"
 	.string "themselves.$"
 
 PinestampTown_EventScript_ScoopOnce_Text_2:
-# 1257 "data/maps/PinestampTown/scripts.pory"
+# 1261 "data/maps/PinestampTown/scripts.pory"
 	.string "Got one! In the bowl: {STR_VAR_1}\n"
 	.string "Keep going?$"
 
 PinestampTown_EventScript_ScoopOnce_Text_3:
-# 1263 "data/maps/PinestampTown/scripts.pory"
+# 1267 "data/maps/PinestampTown/scripts.pory"
 	.string "FIVE! I've never seen anybody get five!\n"
 	.string "The net's nothing but a hoop!$"
 
 PinestampTown_EventScript_ScoopOnce_Text_4:
-# 1266 "data/maps/PinestampTown/scripts.pory"
+# 1270 "data/maps/PinestampTown/scripts.pory"
 	.string "Go on, pick one. This one likes you. Look\n"
 	.string "after it!$"
 
 PinestampTown_EventScript_ScoopOnce_Text_5:
-# 1269 "data/maps/PinestampTown/scripts.pory"
+# 1273 "data/maps/PinestampTown/scripts.pory"
 	.string "Very neat! You've got steady hands.\n"
 	.string "Here, this is for you.$"
 
 PinestampTown_EventScript_ScoopOnce_Text_6:
-# 1273 "data/maps/PinestampTown/scripts.pory"
+# 1277 "data/maps/PinestampTown/scripts.pory"
 	.string "Stopping while you're ahead? Very wise.\n"
 	.string "Here, have something cold.$"
 
 PinestampTown_EventScript_NoRoomForPrize_Text_0:
-# 1282 "data/maps/PinestampTown/scripts.pory"
+# 1286 "data/maps/PinestampTown/scripts.pory"
 	.string "Oh, your Bag's full! Never mind. It was a\n"
 	.string "lovely bit of scooping.$"
 
 PinestampTown_EventScript_WinGoldeen_Text_0:
-# 1292 "data/maps/PinestampTown/scripts.pory"
+# 1296 "data/maps/PinestampTown/scripts.pory"
 	.string "{PLAYER} took the Goldeen home in a\n"
 	.string "Poké Ball!$"
 
 PinestampTown_EventScript_WinGoldeen_Text_1:
-# 1297 "data/maps/PinestampTown/scripts.pory"
+# 1301 "data/maps/PinestampTown/scripts.pory"
 	.string "{PLAYER}'s party is full, so the\n"
 	.string "Goldeen was sent to the PC!$"
 
 PinestampTown_EventScript_WinGoldeen_Text_2:
-# 1301 "data/maps/PinestampTown/scripts.pory"
+# 1305 "data/maps/PinestampTown/scripts.pory"
 	.string "You've nowhere to put it! It's gone back\n"
 	.string "in with its friends.$"
 
 PinestampTown_EventScript_Carmine_Text_0:
-# 1359 "data/maps/PinestampTown/scripts.pory"
+# 1363 "data/maps/PinestampTown/scripts.pory"
 	.string "So, what do you want?$"
 
 PinestampTown_EventScript_Carmine_Text_1:
-# 1366 "data/maps/PinestampTown/scripts.pory"
+# 1370 "data/maps/PinestampTown/scripts.pory"
 	.string "They make a Pokémon forget all its\n"
 	.string "training, so that you can start again.\l"
 	.string "¥300, because they take me ages.$"
 
 PinestampTown_EventScript_Carmine_Text_2:
-# 1370 "data/maps/PinestampTown/scripts.pory"
+# 1374 "data/maps/PinestampTown/scripts.pory"
 	.string "Anything else?$"
 
 PinestampTown_EventScript_Carmine_Text_3:
-# 1374 "data/maps/PinestampTown/scripts.pory"
+# 1378 "data/maps/PinestampTown/scripts.pory"
 	.string "Go on, then. Off you go. I've got rice to\n"
 	.string "hit.$"
 
 PinestampTown_EventScript_CarminesMenu_Text_0:
-# 1380 "data/maps/PinestampTown/scripts.pory"
+# 1384 "data/maps/PinestampTown/scripts.pory"
 	.string "Swap some rice$"
 
 PinestampTown_EventScript_CarminesMenu_Text_1:
-# 1380 "data/maps/PinestampTown/scripts.pory"
+# 1384 "data/maps/PinestampTown/scripts.pory"
 	.string "Fresh-Start Mochi$"
 
 PinestampTown_EventScript_CarminesMenu_Text_2:
-# 1380 "data/maps/PinestampTown/scripts.pory"
+# 1384 "data/maps/PinestampTown/scripts.pory"
 	.string "Nothing today$"
 
 PinestampTown_EventScript_FirstMochi_Text_0:
-# 1390 "data/maps/PinestampTown/scripts.pory"
+# 1394 "data/maps/PinestampTown/scripts.pory"
 	.string "Don't say anything. This is my second\n"
 	.string "mortar.$"
 
 PinestampTown_EventScript_FirstMochi_Text_1:
-# 1391 "data/maps/PinestampTown/scripts.pory"
+# 1395 "data/maps/PinestampTown/scripts.pory"
 	.string "You bring the rice, and I do the hitting.\n"
 	.string "It's four bundles to a mochi, and you\l"
 	.string "pick what it's good for.\p"
@@ -4376,66 +4384,66 @@ PinestampTown_EventScript_FirstMochi_Text_1:
 	.string "stronger, like it does from battling.$"
 
 PinestampTown_EventScript_FirstMochi_Text_2:
-# 1392 "data/maps/PinestampTown/scripts.pory"
+# 1396 "data/maps/PinestampTown/scripts.pory"
 	.string "The first one's free. I need somebody\n"
 	.string "to tell me they aren't awful.$"
 
 PinestampTown_EventScript_FirstMochi_Text_3:
-# 1393 "data/maps/PinestampTown/scripts.pory"
+# 1397 "data/maps/PinestampTown/scripts.pory"
 	.string "Which sort do you want?$"
 
 PinestampTown_EventScript_FirstMochi_Text_4:
-# 1398 "data/maps/PinestampTown/scripts.pory"
+# 1402 "data/maps/PinestampTown/scripts.pory"
 	.string "You don't want it? Fine. It'll be here\n"
 	.string "when you change your mind.$"
 
 PinestampTown_EventScript_FirstMochi_Text_5:
-# 1404 "data/maps/PinestampTown/scripts.pory"
+# 1408 "data/maps/PinestampTown/scripts.pory"
 	.string "Your Bag's full! Go and sort it out, and\n"
 	.string "I'll keep this one for you.$"
 
 PinestampTown_EventScript_FirstMochi_Text_6:
-# 1408 "data/maps/PinestampTown/scripts.pory"
+# 1412 "data/maps/PinestampTown/scripts.pory"
 	.string "Well? …Don't tell me yet. Let a Pokémon\n"
 	.string "try it first.$"
 
 PinestampTown_EventScript_CarmineSaysHello_Text_0:
-# 1419 "data/maps/PinestampTown/scripts.pory"
+# 1423 "data/maps/PinestampTown/scripts.pory"
 	.string "A whole festival, for vegetables! We've\n"
 	.string "got one at home as well, with masks and\l"
 	.string "lanterns and far too many people.\p"
 	.string "…This one's all right, actually.$"
 
 PinestampTown_EventScript_CarmineSaysHello_Text_1:
-# 1423 "data/maps/PinestampTown/scripts.pory"
+# 1427 "data/maps/PinestampTown/scripts.pory"
 	.string "That man with the enormous stall\n"
 	.string "offered to buy me out. I've only got one\l"
 	.string "mortar!\p"
 	.string "I told him where he could put it.$"
 
 PinestampTown_EventScript_CarmineSaysHello_Text_2:
-# 1433 "data/maps/PinestampTown/scripts.pory"
+# 1437 "data/maps/PinestampTown/scripts.pory"
 	.string "There aren't any purple ones today. I\n"
 	.string "look every morning.\p"
 	.string "…It's a habit. Leave me alone.$"
 
 PinestampTown_EventScript_CarmineSaysHello_Text_3:
-# 1434 "data/maps/PinestampTown/scripts.pory"
+# 1438 "data/maps/PinestampTown/scripts.pory"
 	.string "Oh, it's you. Good. I was running out of\n"
 	.string "people to shout at.$"
 
 PinestampTown_EventScript_CarmineSaysHello_Text_4:
-# 1435 "data/maps/PinestampTown/scripts.pory"
+# 1439 "data/maps/PinestampTown/scripts.pory"
 	.string "I've only hit my thumb once this\n"
 	.string "morning. I'm getting better at this.$"
 
 PinestampTown_EventScript_CarmineSaysHello_Text_5:
-# 1436 "data/maps/PinestampTown/scripts.pory"
+# 1440 "data/maps/PinestampTown/scripts.pory"
 	.string "You're late! …All right, you aren't. But\n"
 	.string "you could have been.$"
 
 PinestampTown_EventScript_CarminesTale_Text_0:
-# 1445 "data/maps/PinestampTown/scripts.pory"
+# 1449 "data/maps/PinestampTown/scripts.pory"
 	.string "There are three statues up the hill at\n"
 	.string "home. Okidogi, Munkidori and\l"
 	.string "Fezandipiti. Everybody calls them the\l"
@@ -4445,11 +4453,11 @@ PinestampTown_EventScript_CarminesTale_Text_0:
 	.string "shrine and everything.$"
 
 PinestampTown_EventScript_CarminesTale_Text_1:
-# 1446 "data/maps/PinestampTown/scripts.pory"
+# 1450 "data/maps/PinestampTown/scripts.pory"
 	.string "…It's complicated.$"
 
 PinestampTown_EventScript_CarminesTale_Text_2:
-# 1448 "data/maps/PinestampTown/scripts.pory"
+# 1452 "data/maps/PinestampTown/scripts.pory"
 	.string "There's an old story about a couple who\n"
 	.string "found a Pokémon, no bigger than a\l"
 	.string "peach, and took it in.\p"
@@ -4459,25 +4467,25 @@ PinestampTown_EventScript_CarminesTale_Text_2:
 	.string "more.$"
 
 PinestampTown_EventScript_CarminesTale_Text_3:
-# 1449 "data/maps/PinestampTown/scripts.pory"
+# 1453 "data/maps/PinestampTown/scripts.pory"
 	.string "Nobody will tell you how it ends. They\n"
 	.string "just go quiet and put the kettle on.$"
 
 PinestampTown_EventScript_CarminesTale_Text_4:
-# 1451 "data/maps/PinestampTown/scripts.pory"
+# 1455 "data/maps/PinestampTown/scripts.pory"
 	.string "Here's some advice, and it's free. Never\n"
 	.string "accept mochi from somebody you don't\l"
 	.string "know.$"
 
 PinestampTown_EventScript_CarminesTale_Text_5:
-# 1452 "data/maps/PinestampTown/scripts.pory"
+# 1456 "data/maps/PinestampTown/scripts.pory"
 	.string "Yes, I do know what I'm doing for a\n"
 	.string "living! You can watch me make mine.\p"
 	.string "But if you ever see a purple one, don't\n"
 	.string "eat it. Come and find me.$"
 
 PinestampTown_EventScript_CarminesTale_Text_6:
-# 1454 "data/maps/PinestampTown/scripts.pory"
+# 1458 "data/maps/PinestampTown/scripts.pory"
 	.string "Everybody in Mossui Town knows the\n"
 	.string "same dance. The old people know it, and\l"
 	.string "the babies know it.\p"
@@ -4485,59 +4493,59 @@ PinestampTown_EventScript_CarminesTale_Text_6:
 	.string "taught them.$"
 
 PinestampTown_EventScript_CarminesTale_Text_7:
-# 1455 "data/maps/PinestampTown/scripts.pory"
+# 1459 "data/maps/PinestampTown/scripts.pory"
 	.string "No, I won't show you. Stop asking.$"
 
 PinestampTown_EventScript_CarminesTale_Text_8:
-# 1457 "data/maps/PinestampTown/scripts.pory"
+# 1461 "data/maps/PinestampTown/scripts.pory"
 	.string "Does your spring always run that clear?\n"
 	.string "I mean right at the top, where it comes\l"
 	.string "out of the rock.$"
 
 PinestampTown_EventScript_CarminesTale_Text_9:
-# 1458 "data/maps/PinestampTown/scripts.pory"
+# 1462 "data/maps/PinestampTown/scripts.pory"
 	.string "I'm only asking. But if it ever changes\n"
 	.string "colour, or starts to smell sweet, I'd\l"
 	.string "want to know.\p"
 	.string "…It's the sort of thing tourists like.$"
 
 PinestampTown_EventScript_SwapRice_Text_0:
-# 1466 "data/maps/PinestampTown/scripts.pory"
+# 1470 "data/maps/PinestampTown/scripts.pory"
 	.string "Rice in store: {STR_VAR_2}\n"
 	.string "Mochi left today: {STR_VAR_1}$"
 
 PinestampTown_EventScript_SwapRice_Text_1:
-# 1474 "data/maps/PinestampTown/scripts.pory"
+# 1478 "data/maps/PinestampTown/scripts.pory"
 	.string "How many do you want?$"
 
 PinestampTown_EventScript_SwapRice_Text_2:
-# 1490 "data/maps/PinestampTown/scripts.pory"
+# 1494 "data/maps/PinestampTown/scripts.pory"
 	.string "You haven't got room in your Bag for\n"
 	.string "those! I'm not making them twice.$"
 
 PinestampTown_EventScript_SwapRice_Text_3:
-# 1496 "data/maps/PinestampTown/scripts.pory"
+# 1500 "data/maps/PinestampTown/scripts.pory"
 	.string "That's the lot. My arms have stopped\n"
 	.string "working. Come back next market.$"
 
 PinestampTown_EventScript_SwapRice_Text_4:
-# 1499 "data/maps/PinestampTown/scripts.pory"
+# 1503 "data/maps/PinestampTown/scripts.pory"
 	.string "If you want more, grow more. There's a\n"
 	.string "terrace up there doing nothing.$"
 
 PinestampTown_EventScript_SwapRice_Text_5:
-# 1503 "data/maps/PinestampTown/scripts.pory"
+# 1507 "data/maps/PinestampTown/scripts.pory"
 	.string "It's four bundles to a mochi, and you\n"
 	.string "haven't got four. I can't pound thin air.\p"
 	.string "Rice in your store: {STR_VAR_2}$"
 
 PinestampTown_EventScript_SwapRice_Text_6:
-# 1506 "data/maps/PinestampTown/scripts.pory"
+# 1510 "data/maps/PinestampTown/scripts.pory"
 	.string "I could have made you more, you know.\n"
 	.string "But that store of yours only holds\l"
 	.string "{STR_VAR_1} bundles. Build yourself\l"
 	.string "a proper barn!$"
 
 PinestampTown_Text_TycoonDefeat::
-# 816 "data/maps/PinestampTown/scripts.pory"
+# 820 "data/maps/PinestampTown/scripts.pory"
 	.string "Dear me. That wasn't in the forecast.$"

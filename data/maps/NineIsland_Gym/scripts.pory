@@ -1,0 +1,320 @@
+// Nine Island Gym: Lance's Quiet Walk (S9, docs/orchid/sevii.md). Dragons sleep in the hall, and some of them wake and look about. One that sees
+// the player walks them back to the bottom of that stretch. Rules: src/sevii_gyms.c (SeviiQuietWalk). The way through: dev_scripts/sevii/dragons.py.
+// Tiles: dev_scripts/sevii/quiet_walk.py. Beating Lance is the eighth Badge, and the quake (chapter 6).
+mapscripts NineIsland_Gym_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_12)   // the Navel Cup's Leader stays out of sight until called
+        callnative(SeviiQuietWalk_Reset)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        callnative(SeviiQuietWalk_ShowBubbles)
+    }
+}
+
+// A dragon that's awake has seen the player. VAR_0x8004, VAR_0x8005: the bottom of the stretch; VAR_0x8006: what it is. Run by SeviiQuietWalk
+script NineIsland_Gym_EventScript_Seen {
+    lockall
+    playse(SE_PIN)
+    applymovement(VAR_LAST_TALKED, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    playmoncry(VAR_0x8006, CRY_MODE_NORMAL)
+    waitmoncry
+    bufferspeciesname(STR_VAR_1, VAR_0x8006)
+    msgbox(format("The {STR_VAR_1} has seen {PLAYER}! It nudged {PLAYER} all the way back to the stairs, quite gently."))
+    closemessage
+    warpsilent(MAP_NINE_ISLAND_GYM, VAR_0x8004, VAR_0x8005)
+    waitstate
+    releaseall
+    end
+}
+
+script NineIsland_Gym_EventScript_Sleeper {
+    lock
+    if (flag(FLAG_SEVII_BADGE08_GET)) {
+        msgbox(format("It opened one eye, saw who it was and closed it again."))
+    } else {
+        msgbox(format("It's fast asleep. Every breath is a puff of warm air."))
+    }
+    release
+    end
+}
+
+script NineIsland_Gym_EventScript_Guide {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_BADGE08_GET)) {
+        msgbox(format("You walked the whole hall, and then you beat Lance. The dragons will be talking about it for weeks.\pWell. Snoring about it."))
+    } else {
+        msgbox(format("Hey, Champion! Lance's dragons are guarding the hall for him. They won't hurt a soul.\pBefore you go up the first stairs, watch them for a little while. They're creatures of habit, like Lance."))
+    }
+    release
+    end
+}
+
+script NineIsland_Gym_EventScript_Statue {
+    if (flag(FLAG_SEVII_BADGE08_GET)) {
+        msgbox(format("Nine Island Pokémon Gym\pLance's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Nine Island Pokémon Gym\pLance's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
+}
+
+script NineIsland_Gym_EventScript_Counter {
+    lockall
+    if (flag(FLAG_SEVII_BADGE08_GET)) {
+        msgbox(format("It's a Grand Table counter. The glass over the dial has cracked right across, and the needle's bent against the stop."))
+    } else {
+        msgbox(format("It's a Grand Table counter. Its needle trembles, a long way into the red. Lance has hung his cape over it."))
+    }
+    releaseall
+    end
+}
+
+// ------------------------------------------------------------------ Lance
+
+script NineIsland_Gym_EventScript_Lance {
+    if (flag(FLAG_SEVII_ARC_FINISHED) && flag(FLAG_SEVII_BADGE08_GET)) {
+        goto(NineIsland_Gym_EventScript_LanceAfter)
+    }
+    trainerbattle_single(TRAINER_LEADER_LANCE, NineIsland_Gym_Text_Intro, NineIsland_Gym_Text_Defeat, NineIsland_Gym_EventScript_Defeated, NO_MUSIC)
+    if (var(VAR_SEVII_STORY) == SEVII_STORY_QUAKE && !flag(FLAG_SEVII_CELIO_QUAKE)) {
+        msgbox(format("Go to One Island. Celio's machine is the heart of all this, and something has torn it out."), MSGBOX_AUTOCLOSE)
+        end
+    }
+    msgbox(format("The dragons have taken to you. I saw it on the walk up. Not one of them meant it when it sent you back."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script NineIsland_Gym_EventScript_Defeated {
+    setflag(FLAG_SEVII_BADGE08_GET)
+    settrainerflag(TRAINER_GARRICK)
+    settrainerflag(TRAINER_WYN)
+    message(format("{PLAYER} received the Apex Badge from Lance!"))
+    waitmessage
+    playfanfare(MUS_OBTAIN_BADGE)
+    waitfanfare
+    msgbox(format("The Apex Badge. The very top of the Rock, and the end of the League.\pYou've earned this too. It's what I carry when I don't intend to lose. I'll find another."))
+    giveitem(ITEM_LIFE_ORB)
+    closemessage
+    delay(30)
+    playse(SE_M_EARTHQUAKE)
+    setvar(VAR_0x8004, 2)
+    setvar(VAR_0x8005, 2)
+    setvar(VAR_0x8006, 20)
+    setvar(VAR_0x8007, 6)
+    special(ShakeCamera)
+    waitstate
+    msgbox(format("The floor shook. Every dragon in the hall is awake!"))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_M_ROCK_THROW)
+    msgbox(format("Then the lamps went out."))
+    closemessage
+    delay(40)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    setvar(VAR_SEVII_STORY, SEVII_STORY_QUAKE)
+    msgbox(format("That was no earthquake. Look at the counter. Its glass broke the moment our battle ended.\pI've been watching those boxes for a week. They aren't counting visitors. They're drinking every battle in.\pAnd my Dragonite says One Island has gone dark. Every light, from the harbour to the Net Center.\pCelio's machine is there. I'd stake the Badge on it. Dragonite can carry you, if you'll go now."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then the ferry. But don't wait for the wind."))
+        release
+        end
+    }
+    closemessage
+    playmoncry(SPECIES_DRAGONITE, CRY_MODE_NORMAL)
+    waitmoncry
+    warp(MAP_ONE_ISLAND, 0)
+    waitstate
+    release
+    end
+}
+
+text NineIsland_Gym_Text_Intro {
+    format("You walked the whole hall. Some of them must have seen you. I'd guess more than once.\pAnd you came anyway. Good.\pI came to Nine Island to see the nests, and stayed to guard them. The village made me its Leader. I let them.\pI'm Lance. A Trainer of dragons, and the last Gym in the Sevii League.\pShow me the Trainer who beat Tosa!")
+}
+
+text NineIsland_Gym_Text_Defeat {
+    format("That's how it should be. Dragons are proud, and so am I. You've beaten both.")
+}
+
+// ------------------------------------------------------------------ Trainers
+
+script NineIsland_Gym_EventScript_Garrick {
+    trainerbattle_single(TRAINER_GARRICK, NineIsland_Gym_Text_GarrickIntro, NineIsland_Gym_Text_GarrickDefeat)
+    msgbox(format("They don't mind the stairs, you know. You're quite safe on those."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text NineIsland_Gym_Text_GarrickIntro {
+    format("Psst! Keep your voice down. We'll battle quietly.")
+}
+
+text NineIsland_Gym_Text_GarrickDefeat {
+    format("Quietly beaten.")
+}
+
+script NineIsland_Gym_EventScript_Wyn {
+    trainerbattle_single(TRAINER_WYN, NineIsland_Gym_Text_WynIntro, NineIsland_Gym_Text_WynDefeat)
+    msgbox(format("Lance raised half of them from eggs. He knows when each one turns over in its sleep. I'm still learning."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text NineIsland_Gym_Text_WynIntro {
+    format("Every one of them has seen me at least twice today. They like me really.")
+}
+
+text NineIsland_Gym_Text_WynDefeat {
+    format("I'll be sent back down for that.")
+}
+
+// ------------------------------------------------------------------ S12: rematches
+// After the arc Lance runs the Navel Cup: four of the other Leaders, drawn by SeviiCup_Draw, then Lance, with no healing, once a
+// day. A Leader stands where Lance stood (the LOCALID_NAVEL_CUP_LEADER object, whose sprite is VAR_OBJ_GFX_ID_0). Losing whites out
+// as any battle does, and nothing is kept. dev_scripts/sevii/phase12.py
+script NineIsland_Gym_EventScript_LanceAfter {
+    lock
+    faceplayer
+    msgbox(format("The Navel Cup's open. Four of the Leaders, one after another, and no rest between. Then me.\pWill you take it on?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        if (flag(FLAG_SEVII_DAILY_CUP)) {
+            msgbox(format("You've won it today already. The Leaders have gone home to rest, and they've earned it. Tomorrow."))
+            release
+            end
+        }
+        goto(NineIsland_Gym_EventScript_Cup)
+    }
+    if (flag(FLAG_SEVII_DAILY_LANCE)) {
+        msgbox(format("We've battled today. The dragons are tired, and so am I. Tomorrow."))
+        release
+        end
+    }
+    msgbox(format("Just the two of us, then. A battle, with nothing riding on it but pride?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Another day. The dragons will keep."))
+        release
+        end
+    }
+    msgbox(format("Then come on! Everything you've got!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_LANCE_2, NineIsland_Gym_Text_RematchDefeat)
+    setflag(FLAG_SEVII_DAILY_LANCE)
+    msgbox(format("Tomorrow, if you want another. The dragons will be waiting."))
+    release
+    end
+}
+
+text NineIsland_Gym_Text_RematchDefeat {
+    format("The dragons saw that. They'll talk about it for weeks.")
+}
+
+script NineIsland_Gym_EventScript_Cup {
+    msgbox(format("Four Leaders, drawn by lot. Never the same four twice running.\pYou may use what's in your Bag, but nobody will heal your team between battles. Lose once, and it's over for today's try.\pReady?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Take your time. The Cup isn't going anywhere."))
+        release
+        end
+    }
+    callnative(SeviiCup_Draw)
+    msgbox(format("Then I'll call the first of them."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_NINE_ISLAND_GYM_LANCE)
+    setvar(VAR_0x8004, 0)
+    while (var(VAR_0x8004) < 4) {
+        callnative(SeviiCup_Get)
+        clearflag(FLAG_TEMP_12)
+        addobject(LOCALID_NAVEL_CUP_LEADER)
+        applymovement(LOCALID_NAVEL_CUP_LEADER, NineIsland_Gym_Movement_FacePlayer)
+        waitmovement(0)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
+        switch (var(VAR_RESULT)) {
+        case 0:
+            msgbox(format("Celio: Sorry, Lance asked me along! I'm the first one through the door, I think. Or the second. Shall we?"))
+            closemessage
+            trainerbattle_no_intro(TRAINER_LEADER_CELIO_2, NineIsland_Gym_Text_CupCelio)
+        case 1:
+            msgbox(format("Lostelle: Surprise! No, you knew. Everyone knows. Let's begin."))
+            closemessage
+            trainerbattle_no_intro(TRAINER_LEADER_LOSTELLE_2, NineIsland_Gym_Text_CupLostelle)
+        case 2:
+            msgbox(format("Janine: Lance called. I came. Begin."))
+            closemessage
+            trainerbattle_no_intro(TRAINER_LEADER_JANINE_2, NineIsland_Gym_Text_CupJanine)
+        case 3:
+            msgbox(format("Lorelei: Lance asked me to come. I don't usually do what I'm asked. Shall we?"))
+            closemessage
+            trainerbattle_no_intro(TRAINER_LEADER_LORELEI_2, NineIsland_Gym_Text_CupLorelei)
+        case 4:
+            msgbox(format("Morty: Hello. I came the long way, over the water. Shall we?"))
+            closemessage
+            trainerbattle_no_intro(TRAINER_LEADER_MORTY_2, NineIsland_Gym_Text_CupMorty)
+        case 5:
+            msgbox(format("Lucy: …Lance asked."))
+            closemessage
+            trainerbattle_no_intro(TRAINER_LEADER_LUCY_2, NineIsland_Gym_Text_CupLucy)
+        case 6:
+            msgbox(format("Crag: Lance said four of us. I said I'd come. I walked. Ready?"))
+            closemessage
+            trainerbattle_no_intro(TRAINER_LEADER_CRAG_2, NineIsland_Gym_Text_CupCrag)
+        }
+        fadescreenswapbuffers(FADE_TO_BLACK)
+        removeobject(LOCALID_NAVEL_CUP_LEADER)
+        addvar(VAR_0x8004, 1)
+    }
+    addobject(LOCALID_NINE_ISLAND_GYM_LANCE)
+    applymovement(LOCALID_NINE_ISLAND_GYM_LANCE, NineIsland_Gym_Movement_FacePlayer)
+    waitmovement(0)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("Lance: Four down. Your team's tired, and so are you. Good. That's when we find out what a Trainer is.\pDragons!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_LANCE_2, NineIsland_Gym_Text_CupLance)
+    setflag(FLAG_SEVII_DAILY_CUP)
+    if (!flag(FLAG_SEVII_CUP_WON)) {
+        setflag(FLAG_SEVII_CUP_WON)
+        msgbox(format("The first Navel Cup anybody's won. The Leaders asked me to give you this, from all eight of us."))
+        giveitem(ITEM_ABILITY_PATCH)
+    } else {
+        msgbox(format("Again. The Leaders will want a word with their teams. Here, for your trouble."))
+        giveitem(ITEM_BOTTLE_CAP)
+    }
+    msgbox(format("Come back tomorrow, and the lot will draw four more."))
+    release
+    end
+}
+
+movement NineIsland_Gym_Movement_FacePlayer {
+    face_player
+}
+
+text NineIsland_Gym_Text_CupLance {
+    format("The Cup is yours. That's how it should be.")
+}
+
+text NineIsland_Gym_Text_CupCelio {
+    format("That's me out. Good luck with the rest. Lance has been stretching.")
+}
+
+text NineIsland_Gym_Text_CupLostelle {
+    format("Off you go. Mind the next one. That's a real hint.")
+}
+
+text NineIsland_Gym_Text_CupJanine {
+    format("Go on. And don't drop anything on the stairs.")
+}
+
+text NineIsland_Gym_Text_CupLorelei {
+    format("Well done. Don't tell anyone I said so.")
+}
+
+text NineIsland_Gym_Text_CupMorty {
+    format("Good luck with the others. They're all here, you know. Even the ones you can't see.")
+}
+
+text NineIsland_Gym_Text_CupLucy {
+    format("Go.")
+}
+
+text NineIsland_Gym_Text_CupCrag {
+    format("On you go. Watch the step. There's always a step.")
+}
+
+// ------------------------------------------------------------------ end of S12

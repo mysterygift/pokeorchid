@@ -2,7 +2,7 @@
 
 The Sevii Islands are an archipelago off the coast of Kanto. All of them are in the game, with Trainers, wild Pokémon and people to talk to, but there's no story. This is the plan for one: a League of eight Gyms, Tycoon Lee's hotels, what sleeps under the islands, and the last of Faba.
 
-Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: the ferry (S0), the groundwork (S1), One and Two Island with their Gyms (S2), and Seven Island with its Gym and the Tanoby chambers (S6). **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
+Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: every phase, S0 to S13. That's the ferry, the groundwork, the first seven islands with their Gyms, the sea routes, the village on Nine Island, Navel Rock with Lance's Gym and the quake, the story's end in Faba's laboratory, the four legendary Pokémon, the Navel Cup and rematches, and Cassia in Lucy's old place. **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
 
 The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside them:
 
@@ -13,6 +13,7 @@ The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside the
 | `gym_mirror_hall.png` | Lostelle's Gym |
 | `gym_boulders.png` | Crag's Gym |
 | `sea_routes.png` | The four plain sea routes, today and redrawn, with the places to dive |
+| `sea_maps.png` | The sea routes as they went into the game, each beside its sea floor |
 | `whirl_sea.png` | Whirl Sea, its island and the Bronze Shrine |
 | `ember_vents.png` | Ember Vents, the Tin Shrine and the way in from Mt. Ember |
 | `two_caves.png` | Soval Trench and Magma Pass |
@@ -52,7 +53,7 @@ Decided on 17 December 2026:
 | **Names** | "Janice" is Janine. Celio's is the **Alloy Badge**, since Ferrum is a shrine in Tiksi |
 | **Crag** | A Rock Leader and a new character. The Gym is "a strength boulder puzzle", like the Dotted Hole, Sevault Canyon and Mt. Ember's summit |
 | **Lorelei** | On Four Island |
-| **Lucy** | No longer runs the Battle Pike. A new Frontier Brain does |
+| **Lucy** | No longer runs the Battle Pike. Cassia does (S13) |
 | **Nine Island** | The terraces |
 | **The Permit** | Sevii's Badges go on the front, and Left and Right swap the two rows. The Pokétopia Pass gets a Badges page as well |
 | **The laboratory** | Under the strait, with a way in from Six Island and from Seven |
@@ -222,7 +223,7 @@ Each island has a short quest, and each gives the main story one thing.
 - **Now:** Ecruteak's old Leader. He spent his life waiting for Ho-Oh, heard that one had nested at Navel Rock, and got here years too late. He stayed for the Memorial Pillar, where people come to remember their Pokémon.
 - **Quest:** the spirits have left the pillar, and Morty followed them into Lost Cave, off Resort Gorgeous. The player brings him back out. Together they follow the spirits to the cellars under Resort Gorgeous, where a counter bigger than any Gym's is running.
 - **For the story:** the cellar, and the Holon label that matches the punks' crate. The crew is gone by morning.
-- **Gym: the Vault.** Down a staircase in the Gym, and dark. Wisps follow you while your back is turned and stop when you look at them. You lead each one to a lantern by walking away from it.
+- **Gym: the Vault.** Down a staircase in the Gym, and dark. Wisps follow you while your back is turned and stop when you look at them. You lead each one to a lantern by walking away from it. *Built:* three dark rooms and four wisps. A wisp steps after you only as you walk away from it, and it goes home if you touch it. Every lantern lit pushes the dark back, and a room's door opens once its lanterns are lit. `wisps.py` proves every room can be done from anywhere you can get to.
 - **Team:** Sableye, Drifblim, Mismagius, Dusknoir, **Gengar**.
 
 **The Rocket Warehouse (owner).** Team Rocket left it empty years ago, and now it's "just full of punks". It's "grafiti'd to hell and back" and "a den for local thugs". They aren't part of anybody's plan.
@@ -262,28 +263,49 @@ Each island has a short quest, and each gives the main story one thing.
 
 **A new Frontier Brain for the Battle Pike (owner).** Lucy's battles, teams and rules stay as they are, and somebody new stands there. They need a name, a battle picture, a walking sprite and their own lines. Lucy is set in `src/frontier_util.c`, `TRAINER_LUCY` in `src/data/trainers.party` and the Pike's room scripts. In Sevii she gets a Trainer slot of her own.
 
+**Built in S13: Cassia, Pike Mistress (owner's pick, look A of `mockups/pike_brain.png`).** A fortune-teller who deals the curtains like cards: soft-spoken, teasing, and she never says which one is lucky. She's the Hex Maniac in the Pike's charcoal and gold, with a gold band on her hat and three cards fanned in her hands, two backs and a face with a red fang (`cassia.py`, second pass in `mockups/cassia.png`). `TRAINER_CASSIA` keeps Lucy's number, 810, and Lucy's teams and rules. **In Orchid the Pike's slot is the Battle Garden on Pokétopia, and its Brain is the Head Gardener, so that's where she stands:** she walks onto the Garden's court and battles as Pike Mistress Cassia. The old Pike's rooms aren't reached any more, but their lines, the lobby's and the Lounge's are hers too. `phase13.py` puts it all in. **Next (owner, 25 December 2026):** Cassia moves to the Juran City casino as its manager, with a luck challenge of her own, and a new Head Gardener, the head of the Tosa Reserve's Rangers, takes the Garden. See `battle_garden_and_cassia.md`.
+
 ## Nine Island
 
 **Who lives there:** people who came for the legend and stayed, with a few families from Six and Seven. There's a Center, a Mart, a market stall, a shrine keeper, and six to eight traditional houses. Some are guest houses.
 
 **The layout is the terraces (owner),** in `nine_island.png`. The Rock fills the north, and the village climbs to it from the harbour in three steps. You see where you're going as soon as you land. The Gym is on the top square.
 
-**The ferry** adds Nine Island once the player has seven Badges. If anyone asks about Eight Island, nobody agrees on why there isn't one.
+**The ferry** adds Nine Island once the player has the other seven Badges (`SeviiFerry_EventScript_CheckNine` in `data/scripts/sevii.inc`), and the old sailor says so the first time. If anyone asks about Eight Island, nobody agrees on why there isn't one.
+
+**Built in S8:** the village, a Center, a Mart, a stall, five homes and two guest houses where you can rest for nothing. A Grand Table man stands at the foot of the Rock, whose tickets are still at the printer's, and the Gym's door has Lance's notice on it. S9 takes over both. **On the region map,** the island is the peaked islet that FireRed always had south of Six Island, with Navel Rock as its upper half.
+
+**Built in S9:** Navel Rock's twenty rooms come back from Emerald (the Entrance, B1F, the Fork, four rooms up to the Top and eleven down to the Bottom), entered by the cave mouth above the village. The ticket is ¥1,500, or free if the shrine keeper tells you to say you've come to sweep the steps. At the Top, Lance is turning back two of Faba's measurers; you beat both, and he flies down to open his Gym. **The Quiet Walk** is a sandstone hall in three stretches: dragons sleep on the path, and seven of them wake on a fixed round, look one way and then another, and doze off. A "Zz" bubble over each sleeper goes a beat before it wakes. Being seen walks you back to the bottom of that stretch. `dev_scripts/sevii/dragons.py` holds the rules and proves each stretch can be walked; the game reads the same table (`src/data/sevii_quiet_walk.h`), and a test that walked by the proof's timings was never seen. Beating Lance gives the Apex Badge and starts chapter 6: the floor shakes, the lamps go out, the counter's glass cracks, and Dragonite offers a lift to One Island. Celio is at the Net Center from then until the arc ends, with the Ruby and Sapphire gone; what he says depends on whether Holon is done, and either way he'll ring.
+
+**Built in S10:** once Holon is done and Lee has left Tosa, Celio rings the first time the player is outdoors on the islands. From then until Faba's machine is off there's harsh sun over One to Three and rain over the rest (`SeviiStory_Weather` in `src/sevii_gyms.c`, outdoors only, so each map's own weather comes back by itself). Resort Gorgeous is empty, and Lee has one more battle in him (Lv. 70 to 72); beaten, he hands over his key. That opens the Dotted Hole, where a ladder in the Sapphire's room goes down, and the tunnel the Excadrill cut at Crag's quarry. Both come out in **the laboratory under the strait**, drawn entirely in Emerald's Weather Institute pieces (`lab.py`): a hall with three of Faba's crew and a machine room with three domes. Faba (Lv. 73 to 75) is beaten, the player pulls the lever, and Looker, Anabel, a policeman and Lee (who rang them himself) take Faba away. Anabel gives the player the Ruby and Sapphire; Celio takes them, says they'll go back where they were found, gives an Ability Patch, and sets `FLAG_SEVII_ARC_FINISHED`, so Palkia can be met at Tanoby Delta. **Looker's walking sprite** is Emerald's Executive with his suit recoloured into a tan trench coat (`looker.py`); nothing else was drawn.
 
 **Both nests are empty,** before and after the arc. The birds *had* nested there, many years ago. They don't come back to Navel Rock.
 
 ## The sea
 
-**Four of the sea routes are plain open water today.** `sea_routes.png` shows each one now and redrawn, with sandbars, shallows, small islets, reefs and rock spires, all from tiles the game has. The scripts check that no way through is cut off and that each edge meets its neighbour.
+**Four of the sea routes were plain open water.** They're now redrawn with sandbars, shallows, small islets, reefs and rock spires, all from tiles the game already had. `sea_maps.png` shows each one beside the sea floor under it. `sea_maps.py` proves that no way through is cut off, that the sides which lead nowhere are closed, and that there's open water above every place you can come up.
 
 | Route | Between | Size | What it's like |
 |---|---|---|---|
 | A, `SeviiSeaRouteA` | One and Two | 40 by 17 | Holiday water, with a sandbar to land on. Two places to dive |
 | B, `SeviiSeaRouteB` | Two and Three | 36 by 22 | Cliffs, and a short cut under the rocks. Two places to dive |
 | C, `SeviiSeaRouteC` | Four and Five | 40 by 24 | Quiet, with a long curved sandbar. Three places to dive |
-| D, `SeviiSeaRouteD` | Six and Seven | 40 by 48 | Dark water, with **Soval Trench** underneath. **Whirl Sea** (40 by 46) joins its north side |
+| D, `SeviiSeaRouteD` | Six and Seven | 40 by 54 | Dark water, with **Soval Trench** underneath: a long chasm with a cave at its north end, and a small one to the east. **Whirl Sea** (40 by 46) joins its north side, through a gap in the reefs along the top at x 18 to 23 (S11) |
 
-**Diving (owner)** uses Dive as it already works. The player has it from Uncle Raj in Corral City. Each place to dive needs an underwater map joined to the one above, as `Underwater_CorralCity_Gym` is. Down there: items, wild Pokémon, and the trench's closed mouth, which can be seen long before it opens.
+**Diving (owner)** uses Dive as it already works. The player has it from the diver in the grey house on the Pokétopia Coast Road, by Corral City (G2c). Each route has a sea floor, `Underwater_SeviiSeaRouteA` to `D`, the same size as the map above it. Down there: nine items, wild Pokémon in the weed, and the trench's cave. **A boulder stands in front of the cave,** and the water round it is warm and moves slowly in and out. `FLAG_SEVII_TRENCH_OPEN` takes it away once Lugia and Ho-Oh are both caught, and the cave mouth behind it at (4, 4) leads into Soval Trench's cave (S11).
+
+**People (built):** five new Trainers with Dylan, Rory and Lana (Lv. 58 to 65), and a quiet angler on route C's sandbar who hands over five Dive Balls.
+
+**Lagoons you dive into (owner, built 18 December 2026).** Each route has one patch of water closed off by a ring of rocks, like the rocks south of Mossdeep. You can only get in by diving under the rocks and coming up through the dark patch inside, and you leave the same way. The way across each route still needs only Surf.
+
+| Route | Lagoon | What's in it |
+|---|---|---|
+| A | West end, by the north reefs | A small sandbar with a Big Nugget |
+| B | The old sandbar in the south-west corner | The Star Piece that was already there, and Nerissa (Swimmer, Lv. 60 to 61) |
+| C | Below the north cliffs | A sandbar with a Bottle Cap, and Bran (Fisherman, Lv. 62) |
+| D | Over the head of the small chasm | Morwenna (Swimmer, Lv. 65). Under the rocks the chasm floor is weed, so nobody comes up inside a rock |
+
+`sea_maps.pocket()` draws them, and `check()` proves, for each, that surfing can't reach it, that it has somewhere to come up and dive again, and that the floor under it joins the rest. All four were also played: dived in, couldn't swim out, dived out, and the items and battles work.
 
 ## After the arc: four legendary Pokémon
 
@@ -292,7 +314,7 @@ Each island has a short quest, and each gives the main story one thing.
 | | Where | How to get there | Who's there |
 |---|---|---|---|
 | **Tin Shrine** | A crater near the top of Mt. Ember, open to the sky | On foot. The grassy path on Mt. Ember's east side was always a dead end. A cave opens there, into **Ember Vents**, a steamy climb with Trainers and wild Pokémon | **Ho-Oh**, Lv. 75 |
-| **Bronze Shrine** | A green hollow inside an island in **Whirl Sea**, a new sea map joined to the north of route D | By sea. One ring of whirlpools goes all the way round the island. The gap by the beach has a whirlpool in it too, until the arc is finished | **Lugia**, Lv. 75 |
+| **Bronze Shrine** | A green hollow inside an island in **Whirl Sea**, a new sea map joined to the north of route D through a gap in its reefs | By sea. A ring of reefs goes all the way round the island, with four channels through it, north, south, east and west, and a whirlpool turning in each. HM05 Whirlpool calms one until the player leaves the map. **Marina** gives it at Resort Gorgeous once the arc is finished | **Lugia**, Lv. 75 |
 
 Each shrine has a sage, who says, in the owner's words:
 
@@ -307,9 +329,9 @@ Then the player can battle it and catch it.
 
 **So each bird is above one of the two sleepers (suggestion).** Ho-Oh's crater is above Groudon's cave, and Lugia's island is just past the head of Kyogre's trench.
 
-**Steam (owner).** Ember Vents and Magma Pass use Fiery Path's rock and its drifting steam, under the game's own fog (`WEATHER_FOG_HORIZONTAL`). Magma Pass has a lake of Mt. Chimney's lava. The caves Mt. Ember already has get the same fog and keep their layouts. None of it needs new tiles. In this build overworld fog starts Fog in battle (`B_OVERWORLD_FOG` is `GEN_4`), which makes moves miss. Steam shouldn't do that, so these maps need an exception in `src/battle_main.c`.
+**Steam (owner).** Ember Vents and Magma Pass use Fiery Path's rock and its drifting steam, under the game's own fog (`WEATHER_FOG_HORIZONTAL`). Magma Pass has a lake of Mt. Chimney's lava. The caves Mt. Ember already has get the same fog and keep their layouts. None of it needs new tiles. In this build overworld fog starts Fog in battle (`B_OVERWORLD_FOG` is `GEN_4`), which makes moves miss. Steam doesn't: `SeviiSteam_IsHere()` (`src/sevii_gyms.c`) is checked in `src/battle_util.c`, for Mt. Ember, the Tin Shrine and Magma Pass.
 
-**The whirlpool is new art,** five squares across. It looks the same turned half way round, so it takes 50 tiles, too many for the Sevii set. Whirl Sea gets a small tileset of its own. The sea's edges use only General's squares, so it meets route D without a seam.
+**The whirlpool is new art,** after Heart Gold and Soul Silver's (the owner's picture): two arms of white foam lying on the sea, three squares across and two down, in General's sea colours over General's own moving water. Eight frames, 24 tiles that turn (`dev_scripts/sevii/whirlpool.py`). It and the bronze shrine are `gTileset_SeviiWhirl`. The sea's edges use only General's squares, so it meets route D without a seam. Ember Vents, the Tin Shrine and Magma Pass use `gTileset_SeviiEmber`, a copy of Lavaridge's whose palette 9 is tin, for the shrine.
 
 **None of the four can be lost.** The caves wait for the birds to be *caught*, so one that faints or gets away has to come back. Each has a "caught" flag, and unless it's set the Pokémon is there again the next time the map loads.
 
@@ -336,8 +358,8 @@ The eight Gyms count up by island. The first seven can be done in any order, as 
 
 **After the eighth Badge** there's no Elite Four. The finale is the arc's ending. Then:
 
-- **The Navel Cup,** on Nine Island. Four Leaders in a row with no healing, and Lance last. It can be repeated, with a different four each time.
-- **Rematches** with each Leader, once a day.
+- **The Navel Cup,** on Nine Island, run by Lance in his Gym. Four of the other seven Leaders in a row with no healing, and Lance last. Each Leader takes Lance's place on the carpet in turn. The four are drawn at random, never the same four as the time before (`SeviiCup_Draw` in `src/sevii_gyms.c`). It can be won once a day. The first win gives a Gold Bottle Cap, and every win after that a Bottle Cap.
+- **Rematches** with each Leader, once a day, once the arc is over: talk to them in their Gym. Their teams are a Pokémon bigger and Lv. 75 to 78, and Lance's Lv. 76 to 80 (`TRAINER_LEADER_<NAME>_2`, which the Cup uses too). Built by `dev_scripts/sevii/phase12.py`.
 
 ## The Badges
 
@@ -361,8 +383,8 @@ The eight Gyms count up by island. The first seven can be done in any order, as 
 |---|---|---|
 | **Maps** | 98 that exist. Green Path, Pattern Bush, Outcast Island, Resort Gorgeous, the Water Labyrinth, Lost Cave and Navel Rock, from git. Groudon's cavern from the Magma Hideout, and Soval Trench from Hoenn's sea floor | Nine Island and its rooms, the Gyms' rooms, Whirl Sea, Ember Vents and the shrines, the rest of Magma Pass, the places to dive, the laboratory. About 45 maps, the restored ones included |
 | **Tiles** | The Gym building, Mossdeep's Gym, the caves, the Magma Hideout, Sevii's own towns, Holon's lab | The glass wall and mirrors, the boulder hole and switch, stoves, silk curtains, plugs. The whirlpool. The two shrines are recolours |
-| **Battle pictures** | Lorelei, Lance, Lucy, Lee, Faba | Celio, Lostelle, Janine, Morty, Crag, the new Pike Brain |
-| **Walking sprites** | Lorelei, Lance, Celio, Lucy, Lee, Anabel, Faba, Maxie and the four legendary Pokémon | Lostelle, Janine, Morty, Crag, Looker, the new Pike Brain, a sage |
+| **Battle pictures** | Lorelei, Lance, Lucy, Lee, Faba | Celio, Lostelle, Janine, Morty, Crag, Cassia |
+| **Walking sprites** | Lorelei, Lance, Celio, Lucy, Lee, Anabel, Faba, Maxie and the four legendary Pokémon | Lostelle, Janine, Morty, Crag, Looker, Cassia, a sage |
 | **Music** | FireRed and LeafGreen's Gym, Leader and island songs, and Sevii's battle songs | Nothing |
 
 **Limits to know about:**
@@ -382,18 +404,18 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 |---|---|---|---|---|
 | **S0** | The ferry (built) | S | Navel Rock's piers and planks on all seven islands, and the old sailor's own words | Done: every door, every harbour room and the whole ferry loop work in the game |
 | **S1** | The groundwork (built) | L | `struct Sevii`, the Badges, their row on the Permit, the whole Badges page in the Pokétopia Pass, reserved Trainer slots and flags, a debug menu page, the League's book, the network machine and Celio at the Net Center | Done: a Badge given from the debug menu shows on the Permit and in the Pass. With no Sevii Badges, the Permit looks the same as before |
-| **S2** | One and Two Island (built) | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Done: both Gyms played from the door to the Badge, and neither can trap you |
+| **S2** | One and Two Island (built) | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Done: both Gyms played from the door to the Badge, and neither can trap you. Celio's relay is a key item you hand to the Spa's attendant (owner, 25 December 2026) |
 | **S3** | Three and Four Island (built) | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei is gone | Done: both quests and both Gyms played from the locked door to the Badge. The ice hall was walked from stove to stove with the coal the solver says |
-| **S4** | Five Island | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | The same, and Lee is only there once Tosa has thrown him out |
+| **S4** | Five Island (built) | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | Done: the punks' den, Lost Cave, the cellars, the Gym and the Badge all played in the game. Lee is in his suite only after his defeat in Tosa; before it, his manager answers the door. Saving in the dark carries on in the dark. Not judged: how hard the battles are |
 | **S5** | Six Island (built) | L | Lucy, her three games and the Silk Curtains. Green Path, Outcast Island, Pattern Bush and Altering Cave return | Done: played from the locked door to the Badge, at any hour of the day. You can walk there from the Water Path. Every curtain leads on, leaving shuffles them all, and a save made behind a curtain or in Pattern Bush carries on from there. All the route Trainers, items, doorways and crossings work. Not judged: how hard the battles are |
 | **S6** | Seven Island (built) | M | Crag, the quarry in Sevault Canyon, the Boulder Floors, Tanoby Key and the seven chambers of Tanoby Ruins | Done: played from the locked door to the last chamber. Both floors are proved by `boulder_floors.py`, and leaving puts every boulder back until the stone door is open |
-| **S7** | The sea routes | M | The four routes redrawn, the places to dive, and Soval Trench with its cave shut | Every route can be crossed both ways, and every dive comes back up |
-| **S8** | Nine Island | M | The village, its rooms, the ferry and the region map | You can sail there with seven Badges and not with six |
-| **S9** | Navel Rock | L | The Rock, Lance, the Quiet Walk, the quake and the theft | The eighth Badge sets off chapter 6, with Holon done and without |
-| **S10** | The laboratory | L | The weather, Lee's last battle, the Dotted Hole, the lab, Faba, Looker and Anabel | It plays from the quake to the arrests, and Palkia appears |
-| **S11** | Shrines and caves | M | Whirl Sea, Ember Vents, the two shrines, Ho-Oh, Lugia, Kyogre's cave, Magma Pass, Maxie and Groudon | All four can be caught, and one that faints comes back |
-| **S12** | The Navel Cup | M | The Cup and the rematches | The Cup can be run twice |
-| **S13** | The new Pike Brain | S | Their name, picture, sprite and lines, in Lucy's place | The Pike's silver and gold battles both work, and nothing there says Lucy |
+| **S7** | The sea routes (built) | M | The four routes redrawn, a sea floor under each, and Soval Trench with its cave shut | Done: every route crossed both ways, with a dive and a return on each. All the items and Trainers work, and a save made at the bottom of the trench carries on there. Not judged: how hard the battles are |
+| **S8** | Nine Island (built) | M | The village, its rooms, the ferry, flying there and the region map | Done: with seven Badges you can sail there from every island and back, and with six it isn't offered. Every door, shop, guest house, person and item works, and you can fly there and save |
+| **S9** | Navel Rock (built) | L | The Rock, Lance, the Quiet Walk, the quake and the theft | Done: the ticket both ways, every ladder up and down, the measurers at the Top, the hall walked by the proof four times without being seen, being caught and sent back, both Tamers, Lance, the quake, the lift, and Celio with Holon done and without |
+| **S10** | The laboratory (built) | L | The weather, Lee's last battle, the Dotted Hole, the lab, Faba, Looker and Anabel | Done: played from Celio's call through the weather, Lee, both ways into the lab, the crew, Faba, the arrests and Celio's ending, and saved. Palkia's stone answers to the arc's flag |
+| **S11** | Shrines and caves (built) | M | Whirl Sea, Ember Vents, the two shrines, Ho-Oh, Lugia, Kyogre's cave, Magma Pass, Maxie and Groudon | Done: route D north to Whirl Sea, a whirlpool calmed, both sages, all four caught, the caves opening on the second bird, Maxie's scene, both cave doors and the dive into Soval Trench, and saved. No Fog in battle in the steam. Not judged: how hard the battles are |
+| **S12** | The Navel Cup (built) | M | The Cup and the rematches | Done: the Cup won twice with a different four, every Leader's rematch, and "tomorrow" after each, and saved. Not judged: how hard the battles are |
+| **S13** | The new Pike Brain (built) | S | Their name, picture, sprite and lines, in Lucy's place | Done: on the Battle Garden's court, Cassia's silver and gold battles both played and both stamps given, and nothing there says Lucy |
 
 **What waits for what:** S1 came first. S2 to S8 can be built in any order. S9 needs S8. S10 needs all of those. S11 and S12 need S10, and S11's cave needs S7. S13 can go in at any time.
 
@@ -415,8 +437,17 @@ Everything is in `dev_scripts/sevii/`:
 | `boulder_floors.py`, `crag_depth.py` | Seven Island's Gym: its two floors with the proof that nobody can be trapped, and its stone pieces with their perspective pass |
 | `six_routes.py` | Six Island's three lost maps, drawn again in Sevii's tiles from FireRed's, and Emerald's own Altering Cave. Run once |
 | `silk_curtains.py` | Six Island's Gym: the Battle Pike's tiles in undyed silk and green, and its four rooms |
+| `punks.py` | The Rocket Warehouse as the punks' den: its own copy of the tiles, with graffiti, a sofa, a stereo, litter and bikes |
+| `vault.py`, `wisps.py` | Five Island's Gym: the room, and the proof that nobody can be trapped |
+| `lost_cave.py`, `resort.py`, `resort_rooms.py` | Lost Cave and Resort Gorgeous, outside and in |
+| `phase4.py` | S4's maps, Trainers, people and wild Pokémon. It can be run again |
 | `phase5.py` | S5's maps, Trainers, people and wild Pokémon. It can be run again |
 | `phase6.py` | S6's maps, Trainers, people, carved slabs and wild Unown. It can be run again |
+| `sea_routes.py`, `sea_maps.py`, `phase7.py` | The sea routes and their floors, the proofs, and S7's maps, Trainers, items and wild Pokémon. It can be run again |
+| `nine_island.py`, `phase8.py` | The village, and S8's rooms, ferry, region map and people. It can be run again |
+| `pike_brain.py`, `cassia.py`, `phase13.py` | S13: the three looks, Cassia's second pass and sprites, and putting her in Lucy's place. `phase13.py` can be run again |
+| `lab.py`, `looker.py`, `phase10.py` | The laboratory's two rooms in Emerald's lab pieces, Looker's recoloured sprite, and S10's Trainers, maps and ways in. Each can be run again |
+| `dragons.py`, `quiet_walk.py`, `sleep_bubble.py`, `phase9.py` | Lance's Gym: its rules and proof, its tiles (built as solids), the Zz bubble, and S9's maps, people and trainers. Navel Rock's rooms come back from git. Each can be run again |
 
 A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shut until its Leader comes home, and a line in `Debug_EventScript_SeviiOpenGyms` (`data/scripts/debug.inc`).
 
@@ -430,6 +461,12 @@ A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shu
 
 **Holes** (`MB_MT_PYRE_HOLE`) need a warp event on the hole and another where the player lands.
 
+**Sprites drawn from C** (Lorelei's thermometer, the wisps' glow) need `CreateSpriteAtEnd`. As a saved game is continued, the player's picture is put into the first sprite before the player has one, and whatever is there loses its own.
+
+**An object with two pictures** changes with `walk_in_place_up`, not `face_up`. Turning only refreshes a person's picture.
+
+**After a map is deleted** (`FiveIsland_House1` in S4), an old build folder stops with "no such file". Delete `build/emerald/data/maps.d`, `map_events.d` and `event_scripts.d` and build again.
+
 ## How the build is run
 
 - **The tracker** is the owner's phase page, "Pokémon Orchid phases", with S0 to S13 as a part of its own. It changes whenever a phase starts, passes its check, reaches `dev` or leaves a decision.
@@ -442,4 +479,4 @@ A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shu
 
 This doesn't hold anything up.
 
-1. **Who is the new Pike Brain?** *Recommended: a few designs to choose from, when S13 comes up.*
+1. ~~**Who is the new Pike Brain?**~~ Cassia, the fortune-teller (owner, 25 December 2026).

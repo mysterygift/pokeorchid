@@ -1,0 +1,63 @@
+// Orchid W7: Marlin Co.'s office, up the stairs in Unit 1 (docs/orchid/water_plant_w7.md, part 1). The foreman is the last Trainer in
+// the warehouses, packing up the ship's papers. Beaten, he leaves them on the desk: the papers send the player to Matt's ship off
+// Wavebreak Town (FLAG_MARLIN_SHIP_PAPERS). The switch by the window raises Unit 1's front shutter onto the park (FLAG_MARLIN_FRONT_OPEN).
+// G8 (docs/orchid/story_plan.md, section 5): the files hold Marlin Co.'s loan, from Tycoon Pak's bank, with his abacus on it.
+
+mapscripts IndustrialPark_Unit1_Office_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_MARLIN_OFFICE_REACHED)
+    }
+}
+
+script IndustrialPark_Unit1_Office_EventScript_Foreman {
+    trainerbattle_single(TRAINER_MARLIN_FOREMAN, format("You got through every unit? Then I'd better finish packing these papers quickly."), format("That's it. I'm not paid enough for this."))
+    msgbox(format("Take the papers, then. I'm done with Marlin Co., and I'm done with Matt."), MSGBOX_AUTOCLOSE)
+}
+
+script IndustrialPark_Unit1_Office_EventScript_Papers {
+    lockall
+    if (!defeated(TRAINER_MARLIN_FOREMAN)) {
+        msgbox(format("The foreman slaps a hand down on the papers before you can read them."), MSGBOX_DEFAULT)
+    } elif (flag(FLAG_MARLIN_SHIP_PAPERS)) {
+        msgbox(format("They're a ship's papers. The ship is anchored off Wavebreak Town, and Matt signed for it."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("They're a ship's papers. The ship is anchored off Wavebreak Town, and Matt signed for it."), MSGBOX_DEFAULT)
+        playfanfare(MUS_OBTAIN_ITEM)
+        msgbox(format("{PLAYER} took the ship's papers."), MSGBOX_DEFAULT)
+        waitfanfare
+        setflag(FLAG_MARLIN_SHIP_PAPERS)
+    }
+    releaseall
+}
+
+script IndustrialPark_Unit1_Office_EventScript_Switch {
+    lockall
+    if (flag(FLAG_MARLIN_FRONT_OPEN)) {
+        msgbox(format("It's the switch for the front shutter. The shutter is up."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("It's the switch for the front shutter. Press it?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            playse(SE_SWITCH)
+            waitse
+            setflag(FLAG_MARLIN_FRONT_OPEN)
+            playse(SE_DOOR)
+            msgbox(format("Down below, the front shutter rolls up onto the park."), MSGBOX_DEFAULT)
+        }
+    }
+    closemessage
+    releaseall
+}
+
+// Marlin Co. is Team Torrent's front, and Pak's bank lent it the money. Nobody in Tosa knows the abacus yet: Pak's part one explains it
+script IndustrialPark_Unit1_Office_EventScript_Files {
+    lockall
+    if (!defeated(TRAINER_MARLIN_FOREMAN)) {
+        msgbox(format("The filing cabinets. The foreman is watching you, so you'd better not."), MSGBOX_DEFAULT)
+    } elif (var(VAR_PAK_STORY) >= PAK_STORY_STAMP) {
+        msgbox(format("A loan agreement from the Tosa Mercantile Bank. Marlin Co. borrowed enough for four warehouses and a ship.\pIn the corner there's a tiny abacus. Tycoon Pak lent Team Torrent the money for all of this."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Invoices, delivery notes, and a loan agreement from the Tosa Mercantile Bank. Marlin Co. borrowed enough for four warehouses and a ship.\pIt was approved in a hurry. There's no signature, only a stamp: a tiny abacus."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}

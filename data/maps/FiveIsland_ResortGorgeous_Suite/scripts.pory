@@ -1,0 +1,99 @@
+// Resort Gorgeous's best suite (S4, docs/orchid/sevii.md): Tycoon Lee, once he's been beaten in Juran City. Until then, and after the arc, his manager.
+mapscripts FiveIsland_ResortGorgeous_Suite_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // FLAG_TEMP_11 hides Lee, and FLAG_TEMP_12 his manager
+        if (defeated(TRAINER_JURAN_CASINO_LEE) && !flag(FLAG_SEVII_ARC_FINISHED) && !flag(FLAG_SEVII_LAB_FABA_GONE)) {
+            setflag(FLAG_TEMP_12)
+        } else {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+script FiveIsland_ResortGorgeous_Suite_EventScript_Desk {
+    lockall
+    if (flag(FLAG_SEVII_ARC_FINISHED)) {
+        msgbox(format("Good morning! The islands run the house between them now. Selphy's asked for the harp back.\pThe desk's to go to the Net Center. They've a use for the drawers."))
+        releaseall
+        end
+    }
+    if (flag(FLAG_SEVII_LAB_FABA_GONE)) {
+        msgbox(format("Good morning! The owner's gone off with the police. Very politely, and he paid the bill on his way out.\pHe left you a message. It says “No hard feelings, partner. Not one.”"))
+        releaseall
+        end
+    }
+    if (!defeated(TRAINER_JURAN_CASINO_LEE)) {
+        msgbox(format("Welcome to Resort Gorgeous! I'm the manager. The owner's expected any day. He has a little business to finish in Tosa first.\pI'm keeping his chair warm. It's a very good chair."))
+        releaseall
+        end
+    }
+    if (var(VAR_SEVII_STORY) == SEVII_STORY_WEATHER) {
+        goto(FiveIsland_ResortGorgeous_Suite_EventScript_LastBattle)
+    }
+    buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
+    if (var(VAR_SEVII_STORY) == SEVII_STORY_KEY) {
+        msgbox(format("TYCOON {STR_VAR_1}: The Six door's in Ruin Valley, and the Seven door's at Crag's quarry. I'll be right here, partner. Where else would I go?"))
+        releaseall
+        end
+    }
+    if (!flag(FLAG_SEVII_RESORT_ROOM)) {
+        msgbox(format("TYCOON {STR_VAR_1}: Partner! Come in, come in, you're letting the view out.\pYou're surprised. The police had some questions about a certain ledger. I had some very good lawyers, and a sudden need for sea air."))
+        msgbox(format("TYCOON {STR_VAR_1}: And look what I found! Seven islands, the kindest people in the world, and not one decent hot tub between them. I'm in spas now. No casinos. I've been as good as gold.\pThe counters in the Gyms? A present. I like to give something back."))
+        msgbox(format("TYCOON {STR_VAR_1}: No hard feelings about Juran City. In fact, you'll stay as my guest! The room on the right's yours, for as long as you like.\pThere's nothing to sign. No page four. My word on it."))
+        setflag(FLAG_SEVII_RESORT_ROOM)
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("{PLAYER} has a free room at Resort Gorgeous!"))
+        waitfanfare
+    }
+    buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
+    if (var(VAR_SEVII_FIVE) >= SEVII_FIVE_GYM_OPEN) {
+        if (!flag(FLAG_SEVII_BADGE05_GET)) {
+            msgbox(format("TYCOON {STR_VAR_1}: My cellar? Towels, partner. Towels, and a boiler that I was told was very modern.\pScientists! Fancy that. I rent out cellars. I don't ask what people keep in them. It's only good manners.\pGo down and look, by all means. You'll find it very clean."))
+        } else {
+            msgbox(format("TYCOON {STR_VAR_1}: Another Badge! You do collect things. So do I. It's why we get on.\pEvery one you win sells me ten more rooms, did you know? People do like to say they've seen a Champion in the lift. I must put in a lift."))
+        }
+    } else {
+        msgbox(format("TYCOON {STR_VAR_1}: Just look at that view. It'd be perfect, if it weren't for that stone on the cape.\pI've offered to have it moved. With respect! At my own expense! They just smile, and ask whether I've eaten."))
+    }
+    releaseall
+    end
+}
+
+script FiveIsland_ResortGorgeous_Suite_EventScript_Aquarium {
+    msgbox(format("It's a Luvdisc. There's only one, and it's looking at its reflection."), MSGBOX_SIGN)
+}
+
+script FiveIsland_ResortGorgeous_Suite_EventScript_Plans {
+    msgbox(format("It's a plan of Five Island. Where the Memorial Pillar stands, somebody has drawn a swimming pool."), MSGBOX_SIGN)
+}
+
+script FiveIsland_ResortGorgeous_Suite_EventScript_Portrait {
+    msgbox(format("A portrait of the tycoon. It's had to be folded to fit in a suitcase, and the crease goes right across his smile."), MSGBOX_SIGN)
+}
+
+script FiveIsland_ResortGorgeous_Suite_EventScript_Safe {
+    msgbox(format("It's locked. It smells, very faintly, of carrots."), MSGBOX_SIGN)
+}
+
+script FiveIsland_ResortGorgeous_Suite_EventScript_Monitors {
+    msgbox(format("Every screen shows a Gym. You can see the needle on each of the counters.\p“Security,” says a note stuck underneath."), MSGBOX_SIGN)
+}
+
+// Chapter 7 (S10): the guests have gone, and Lee has one more battle in him. Beaten, he hands over the key
+script FiveIsland_ResortGorgeous_Suite_EventScript_LastBattle {
+    buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
+    msgbox(format("TYCOON {STR_VAR_1}: Partner. Sit down, if you like. Every chair's free tonight. Every room, too.\pThe guests went home on the last boat. You can't sell a sunset in the rain, and on One Island you can't sell shade."))
+    msgbox(format("TYCOON {STR_VAR_1}: The counters were for heat. Free heat for every spa from here to Nine Island. That's what the man said. He had a great many long words and a very good pen.\pI rented him the cellar. Then he wanted the Gyms, and the boats, and the old door in the Dotted Hole. I said yes to all of it. I'm good at yes.\pI've one more battle in me, partner. Let's have it. You win, and you get what's in my pocket."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_TYCOON_LEE, format("That's the deal closed, then. Fair and square."))
+    buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
+    msgbox(format("TYCOON {STR_VAR_1}: Here. The key to the Dotted Hole, on Six Island. His people come and go by it every night.\pThere's another door, at the quarry in Sevault Canyon. The Excadrill dug a good deal further than anybody told Crag.\pHis name's Faba. Mind how you go."))
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received Lee's key!"))
+    waitfanfare
+    waitmessage
+    setflag(FLAG_SEVII_DOTTED_HOLE_OPEN)
+    setvar(VAR_SEVII_STORY, SEVII_STORY_KEY)
+    releaseall
+    end
+}

@@ -210,11 +210,11 @@ ChoiTiksi_EventScript_Crate::
 	end
 
 
-ChoiTiksi_EventScript_CrateCarrots::
+ChoiTiksi_EventScript_CrateStar::
 # 118 "data/scripts/tycoon_choi_tiksi.pory"
 	lockall
 # 119 "data/scripts/tycoon_choi_tiksi.pory"
-	msgbox ChoiTiksi_EventScript_CrateCarrots_Text_0
+	msgbox ChoiTiksi_EventScript_CrateStar_Text_0
 # 120 "data/scripts/tycoon_choi_tiksi.pory"
 	releaseall
 	end
@@ -684,8 +684,6 @@ ChoiTiksi_EventScript_Choi_Movement_0:
 # 191 "data/scripts/tycoon_choi_tiksi.pory"
 	face_player
 # 191 "data/scripts/tycoon_choi_tiksi.pory"
-	emote_exclamation_mark
-# 191 "data/scripts/tycoon_choi_tiksi.pory"
 	delay_16
 # 191 "data/scripts/tycoon_choi_tiksi.pory"
 	delay_16
@@ -753,10 +751,12 @@ ChoiTiksi_EventScript_FenOwnsUp_Text_2:
 ChoiTiksi_EventScript_FenOwnsUp_Text_3:
 # 52 "data/scripts/tycoon_choi_tiksi.pory"
 	.string "When they took the man in blue away,\n"
-	.string "somebody else wrote. Wanted the same\l"
-	.string "pier, the same boats, and every carrot\l"
-	.string "in Tiksi.\p"
-	.string "Carrots, Outsider! And the night that\n"
+	.string "somebody else wrote. A very polite\l"
+	.string "letter. He wanted the same pier, the\l"
+	.string "same boats, and nobody asking what was\l"
+	.string "in them.\p"
+	.string "He sent a gold star to nail over the\n"
+	.string "boathouse. And the night his first\l"
 	.string "shipment came in, Lian fell asleep.$"
 
 ChoiTiksi_EventScript_FenOwnsUp_Text_4:
@@ -800,9 +800,10 @@ ChoiTiksi_EventScript_Lian_Text_2:
 
 ChoiTiksi_EventScript_Boat_Text_0:
 # 102 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "The name's been painted out, and a new\n"
-	.string "one painted over it.\p"
-	.string "“The Twenty-Five Carrot.”$"
+	.string "Team Torrent's name has been painted\n"
+	.string "out. Over it there's a gold star with\l"
+	.string "four points, and a new name.\p"
+	.string "“The Meridian Dusk.”$"
 
 ChoiTiksi_EventScript_Boat_Text_1:
 # 104 "data/scripts/tycoon_choi_tiksi.pory"
@@ -817,27 +818,32 @@ ChoiTiksi_EventScript_Crate_Text_0:
 	.string "some straw. Whatever was in it has been\l"
 	.string "let go, or sold.$"
 
-ChoiTiksi_EventScript_CrateCarrots_Text_0:
+ChoiTiksi_EventScript_CrateStar_Text_0:
 # 119 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "It's full of carrot tops. Only the tops.$"
+	.string "It's stamped with a gold star with four\n"
+	.string "points. Inside there's straw, and a page\l"
+	.string "of somebody's accounts, all in tiny,\l"
+	.string "careful numbers.$"
 
 ChoiTiksi_EventScript_Corwin_Text_0:
 # 126 "data/scripts/tycoon_choi_tiksi.pory"
 	.string "I've been on watch four nights running.\n"
 	.string "I'm not brave, I just can't sleep. None\l"
 	.string "of us can.\p"
-	.string "The boss is the worst of the lot. The\n"
-	.string "boss has stopped finishing them,\l"
-	.string "Outsider. The carrots! There are half\l"
-	.string "ones everywhere.$"
+	.string "The boss can't either. He doesn't sit\n"
+	.string "down. He stands at the back of the cave\l"
+	.string "with his books, and you can't tell he's\l"
+	.string "tired. That's the worst part.$"
 
 ChoiTiksi_EventScript_CoveGrunt1_Text_0:
 # 133 "data/scripts/tycoon_choi_tiksi.pory"
 	.string "Matt's locked up, Shelly's gone\n"
 	.string "straight, and I had rent to pay. What\l"
 	.string "was I supposed to do?\p"
-	.string "The new boss pays in carrots. I thought\n"
-	.string "that was a figure of speech.$"
+	.string "The new boss pays twice what Matt did.\n"
+	.string "Nobody's ever left. One day you just\l"
+	.string "stop seeing somebody, and nobody says\l"
+	.string "their name.$"
 
 ChoiTiksi_EventScript_CoveGrunt2_Text_0:
 # 140 "data/scripts/tycoon_choi_tiksi.pory"
@@ -881,67 +887,60 @@ ChoiTiksi_EventScript_ColdBox_Text_1:
 
 ChoiTiksi_EventScript_Choi_Text_0:
 # 189 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "TYCOON {STR_VAR_1}: …Thirteen\n"
-	.string "thousand and six. Thirteen thousand\l"
-	.string "and seven. They keep jumping over the\l"
-	.string "fence, and they're all carrots.$"
+	.string "TYCOON {STR_VAR_1}: …Eleven boats.\n"
+	.string "Every hold, and everything in them.\l"
+	.string "Thirteen thousand, and seven.$"
 
 ChoiTiksi_EventScript_Choi_Text_1:
 # 193 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "TYCOON {STR_VAR_1}: Ah. The farmer.\n"
-	.string "(…Crunch.) You'll forgive me if I don't\l"
-	.string "get up. I am up. I've been up for four\l"
-	.string "days.$"
+	.string "TYCOON {STR_VAR_1}: {PLAYER}. Of\n"
+	.string "course.$"
 
 ChoiTiksi_EventScript_Choi_Text_2:
 # 194 "data/scripts/tycoon_choi_tiksi.pory"
 	.string "TYCOON {STR_VAR_1}: I told you the\n"
-	.string "boats would be going cheap. Eleven of\l"
-	.string "them, with everything that was left in\l"
-	.string "the holds! Matt's whole business, for\l"
-	.string "the price of a decent lunch.$"
+	.string "boats would go cheap. Matt's whole\l"
+	.string "business, for less than a dinner at City\l"
+	.string "Hall. Torrent was small. I am not.$"
 
 ChoiTiksi_EventScript_Choi_Text_3:
 # 195 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "TYCOON {STR_VAR_1}: And one box was\n"
-	.string "cold. “Do not open after dark.” Well, I'd\l"
-	.string "paid for it. I opened it after dark.\p"
-	.string "There was nothing in it, farmer. Just a\n"
-	.string "bit of shadow in the bottom. And then it\l"
-	.string "got up.$"
+	.string "TYCOON {STR_VAR_1}: One box was\n"
+	.string "cold. “Do not open after dark.” I'd paid\l"
+	.string "for it, so I opened it after dark.\p"
+	.string "There was a little shadow in the bottom.\n"
+	.string "Then it stood up.$"
 
 ChoiTiksi_EventScript_Choi_Text_4:
 # 196 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "TYCOON {STR_VAR_1}: It went past\n"
-	.string "me, and out over the water. It only\l"
-	.string "looked at me once. I've had the same\l"
-	.string "dream ever since, and so has everybody\l"
-	.string "between here and the village.\p"
-	.string "I can't even taste them any more.\n"
-	.string "(Crunch.) See? Nothing.$"
+	.string "TYCOON {STR_VAR_1}: It looked at me\n"
+	.string "once, and went out over the water.\l"
+	.string "Nobody on this coast has slept since. I\l"
+	.string "haven't, for four days.\p"
+	.string "It changes nothing. The books still\n"
+	.string "balance. The ships still sail.$"
 
 ChoiTiksi_EventScript_Choi_Text_5:
 # 197 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "TYCOON {STR_VAR_1}: I can't sell a\n"
-	.string "bad night's sleep. But I can still beat a\l"
-	.string "farmer. Let me have that, at least. It\l"
-	.string "might be what does it.$"
+	.string "TYCOON {STR_VAR_1}: You've cost me\n"
+	.string "a ship, a pier in Tosa, and Lee. Let's see\l"
+	.string "what else you can cost me.$"
 
 ChoiTiksi_EventScript_Choi_Text_6:
 # 203 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "TYCOON {STR_VAR_1}: No. Wide awake.\n"
-	.string "(Crunch.)\p"
-	.string "There's usually another boat, about\n"
-	.string "now. I usually say so, and then I leave.$"
+	.string "TYCOON {STR_VAR_1}: …\p"
+	.string "There's always another boat. I say so,\n"
+	.string "and then I leave.$"
 
 ChoiTiksi_EventScript_Choi_Text_7:
 # 212 "data/scripts/tycoon_choi_tiksi.pory"
 	.string "STERN: There isn't another boat. I've\n"
 	.string "tied them all together, and I've got the\l"
 	.string "keys.\p"
-	.string "I followed the carrot tops, {PLAYER}.\n"
-	.string "There's one every ten paces, all the way\l"
-	.string "from my ship.$"
+	.string "I followed the crates, {PLAYER}. The\n"
+	.string "ones with the gold star. They've been\l"
+	.string "washing up on every beach from here to\l"
+	.string "my ship.$"
 
 ChoiTiksi_EventScript_Choi_Text_8:
 # 214 "data/scripts/tycoon_choi_tiksi.pory"
@@ -952,22 +951,25 @@ ChoiTiksi_EventScript_Choi_Text_8:
 
 ChoiTiksi_EventScript_Choi_Text_9:
 # 215 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "TYCOON {STR_VAR_1}: Is there a bed,\n"
-	.string "where we're going? A quiet one?$"
+	.string "TYCOON {STR_VAR_1}: Then you'll\n"
+	.string "want to write this down. I won't be\l"
+	.string "saying it twice.\p"
+	.string "I have nothing to say.$"
 
 ChoiTiksi_EventScript_Choi_Text_10:
 # 216 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "OFFICER: They're all quiet.$"
+	.string "OFFICER: That'll do. Come along.$"
 
 ChoiTiksi_EventScript_Choi_Text_11:
 # 217 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "TYCOON {STR_VAR_1}: Then I'm ready.\n"
-	.string "You win, farmer. Take this, it came with\l"
-	.string "the boats. I never got past the first\l"
-	.string "page.\p"
-	.string "…They were very good carrots, you know.\n"
-	.string "Yours. I ought to have just bought\l"
-	.string "those.$"
+	.string "TYCOON {STR_VAR_1}: Take this,\n"
+	.string "{PLAYER}. It came with the boats.\l"
+	.string "Torrent wrote everything down. I never\l"
+	.string "write anything down.\p"
+	.string "The people who cost me something tend\n"
+	.string "to find things go badly for them,\l"
+	.string "afterwards. Not today. Remember that it\l"
+	.string "was only today.$"
 
 ChoiTiksi_EventScript_Choi_Text_12:
 # 227 "data/scripts/tycoon_choi_tiksi.pory"
@@ -1177,8 +1179,9 @@ ChoiTiksi_EventScript_SternHint_Text_0:
 	.string "days, {PLAYER}. I've stopped trying.\l"
 	.string "And look what's been floating past my\l"
 	.string "ship.\p"
-	.string "Carrot tops. It can't be, can it? I'd ask\n"
-	.string "the old man in the south house. It's his\l"
+	.string "Empty crates, with a gold star on them.\n"
+	.string "Four points, like a compass. I'd ask the\l"
+	.string "old man in the south house. It's his\l"
 	.string "pier.$"
 
 ChoiTiksi_EventScript_SternHint_Text_1:
@@ -1191,9 +1194,10 @@ ChoiTiksi_EventScript_SternHint_Text_1:
 ChoiTiksi_EventScript_SternHint_Text_2:
 # 400 "data/scripts/tycoon_choi_tiksi.pory"
 	.string "Choi's down in my hold, {PLAYER},\n"
-	.string "waiting for the tide with two officers\l"
-	.string "and a blanket. Snoring! How's that\l"
-	.string "little girl?$"
+	.string "waiting for the tide with two officers.\l"
+	.string "Sitting up very straight. He hasn't said\l"
+	.string "a word, and he hasn't shut his eyes.\l"
+	.string "How's that little girl?$"
 
 ChoiTiksi_Text_CorwinIntro::
 # 128 "data/scripts/tycoon_choi_tiksi.pory"
@@ -1226,9 +1230,8 @@ ChoiTiksi_Text_CoveGrunt2Defeat::
 
 ChoiTiksi_Text_TullyIntro::
 # 160 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "It's the farmer! Tosa Port, the\n"
-	.string "Twenty-Four Carrot! You cost me my\l"
-	.string "bunk!$"
+	.string "It's you! Tosa Port, the Meridian Star!\n"
+	.string "You cost me my bunk!$"
 
 ChoiTiksi_Text_TullyDefeat::
 # 161 "data/scripts/tycoon_choi_tiksi.pory"
@@ -1246,9 +1249,9 @@ ChoiTiksi_Text_CaveGruntDefeat::
 
 ChoiTiksi_Text_AmbroseIntro::
 # 174 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "The Tycoon isn't receiving visitors. The\n"
-	.string "Tycoon is having a lie-down with both\l"
-	.string "eyes open.$"
+	.string "Mr. Choi isn't receiving visitors. He\n"
+	.string "hasn't closed his eyes in four days, and\l"
+	.string "the accounts are still perfect.$"
 
 ChoiTiksi_Text_AmbroseDefeat::
 # 175 "data/scripts/tycoon_choi_tiksi.pory"
@@ -1256,4 +1259,4 @@ ChoiTiksi_Text_AmbroseDefeat::
 
 ChoiTiksi_Text_ChoiDefeat::
 # 244 "data/scripts/tycoon_choi_tiksi.pory"
-	.string "(…Crunch.) I did think that might do it.$"
+	.string "So.$"

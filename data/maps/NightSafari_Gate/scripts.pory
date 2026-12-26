@@ -121,16 +121,16 @@ script NightSafari_Gate_EventScript_CounterTrigger {
     setvar(VAR_SAFARI_ZONE_STATE, 0)
     switch (var(VAR_0x8004)) {
         case 0:
-            warp(MAP_NIGHT_SAFARI_RIVERBANK_TRAIL, 29, 12)
+            warp(MAP_NIGHT_SAFARI_RIVERBANK_TRAIL, 37, 19)
             waitstate
         case 1:
-            warp(MAP_NIGHT_SAFARI_RAINFOREST_TRAIL, 16, 26)
+            warp(MAP_NIGHT_SAFARI_RAINFOREST_TRAIL, 21, 25)
             waitstate
         case 2:
-            warp(MAP_NIGHT_SAFARI_GRASSLAND_TRAIL, 6, 10)
+            warp(MAP_NIGHT_SAFARI_GRASSLAND_TRAIL, 6, 19)
             waitstate
         case 3:
-            warp(MAP_NIGHT_SAFARI_RIDGE_TRAIL, 4, 14)
+            warp(MAP_NIGHT_SAFARI_RIDGE_TRAIL, 4, 28)
             waitstate
     }
     applymovement(OBJ_EVENT_ID_PLAYER, NightSafari_Gate_Movement_ToTrails)

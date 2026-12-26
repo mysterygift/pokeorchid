@@ -1,245 +1,292 @@
 WavebreakTown_MapScripts::
-# 3 "data/maps/WavebreakTown/scripts.pory"
+# 7 "data/maps/WavebreakTown/scripts.pory"
 	map_script MAP_SCRIPT_ON_TRANSITION, WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION
+# 21 "data/maps/WavebreakTown/scripts.pory"
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, WavebreakTown_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
 	.byte 0
 
 WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 4 "data/maps/WavebreakTown/scripts.pory"
+# 8 "data/maps/WavebreakTown/scripts.pory"
 	setflag FLAG_VISITED_WAVEBREAK_TOWN
-# 5 "data/maps/WavebreakTown/scripts.pory"
-	goto_if_unset FLAG_SYS_GAME_CLEAR, WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
+# 9 "data/maps/WavebreakTown/scripts.pory"
+	goto_if_unset FLAG_SYS_GAME_CLEAR, WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
+WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
+# 12 "data/maps/WavebreakTown/scripts.pory"
+	call WavebreakTown_EventScript_IsSailorAtDock
+# 13 "data/maps/WavebreakTown/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
+# 16 "data/maps/WavebreakTown/scripts.pory"
+	goto_if_set FLAG_SYS_GAME_CLEAR, WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
+WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
+# 19 "data/maps/WavebreakTown/scripts.pory"
+	call PalmQuests_EventScript_ReadyDock
 	return
 
-WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-# 6 "data/maps/WavebreakTown/scripts.pory"
+WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
+# 10 "data/maps/WavebreakTown/scripts.pory"
 	setflag FLAG_TEMP_1
+	goto WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
+
+WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
+# 14 "data/maps/WavebreakTown/scripts.pory"
+	setflag FLAG_TEMP_2
+# 15 "data/maps/WavebreakTown/scripts.pory"
+	setflag FLAG_TEMP_3
+	goto WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
+
+WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
+# 17 "data/maps/WavebreakTown/scripts.pory"
+	setflag FLAG_TEMP_3
+	goto WavebreakTown_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
+
+WavebreakTown_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
+# 22 "data/maps/WavebreakTown/scripts.pory"
+	map_script_2 VAR_TEMP_4, 1, PalmQuests_EventScript_Dock
+	.2byte 0
+
+
+WavebreakTown_EventScript_IsSailorAtDock::
+# 31 "data/maps/WavebreakTown/scripts.pory"
+	checktrainerflag TRAINER_OLD_SAILOR
+	goto_if 1, WavebreakTown_EventScript_IsSailorAtDock_2
+# 31 "data/maps/WavebreakTown/scripts.pory"
+	goto_if_set FLAG_VOYAGE_SEVII, WavebreakTown_EventScript_IsSailorAtDock_2
+# 34 "data/maps/WavebreakTown/scripts.pory"
+	setvar VAR_RESULT, FALSE
+WavebreakTown_EventScript_IsSailorAtDock_1:
 	return
+
+WavebreakTown_EventScript_IsSailorAtDock_2:
+# 32 "data/maps/WavebreakTown/scripts.pory"
+	setvar VAR_RESULT, TRUE
+	goto WavebreakTown_EventScript_IsSailorAtDock_1
 
 
 WavebreakTown_EventScript_TownSign::
-# 12 "data/maps/WavebreakTown/scripts.pory"
+# 40 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_TownSign_Text_0, MSGBOX_SIGN
 	return
 
 
 WavebreakTown_EventScript_Npc1::
-# 16 "data/maps/WavebreakTown/scripts.pory"
+# 44 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq WavebreakTown_EventScript_Npc1_1
-# 18 "data/maps/WavebreakTown/scripts.pory"
+# 46 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_COURTNEY_BEATEN
 	goto_if_eq WavebreakTown_EventScript_Npc1_2
-# 20 "data/maps/WavebreakTown/scripts.pory"
+# 48 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
 	goto_if_ge WavebreakTown_EventScript_Npc1_3
-# 23 "data/maps/WavebreakTown/scripts.pory"
+# 51 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Npc1_Text_3, MSGBOX_NPC
 	return
 
 WavebreakTown_EventScript_Npc1_1:
-# 17 "data/maps/WavebreakTown/scripts.pory"
+# 45 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Npc1_Text_0, MSGBOX_NPC
 	return
 
 WavebreakTown_EventScript_Npc1_2:
-# 19 "data/maps/WavebreakTown/scripts.pory"
+# 47 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Npc1_Text_1, MSGBOX_NPC
 	return
 
 WavebreakTown_EventScript_Npc1_3:
-# 21 "data/maps/WavebreakTown/scripts.pory"
+# 49 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Npc1_Text_2, MSGBOX_NPC
 	return
 
 
 WavebreakTown_EventScript_Npc2::
-# 28 "data/maps/WavebreakTown/scripts.pory"
+# 56 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Npc2_Text_0, MSGBOX_NPC
 	return
 
 
 WavebreakTown_EventScript_Npc3::
-# 32 "data/maps/WavebreakTown/scripts.pory"
+# 60 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_NONE
 	goto_if_eq WavebreakTown_EventScript_Npc3_1
-# 32 "data/maps/WavebreakTown/scripts.pory"
+# 60 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq WavebreakTown_EventScript_Npc3_1
-# 34 "data/maps/WavebreakTown/scripts.pory"
+# 62 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_DIGGING
 	goto_if_ge WavebreakTown_EventScript_Npc3_2
-# 37 "data/maps/WavebreakTown/scripts.pory"
+# 65 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Npc3_Text_2, MSGBOX_NPC
 	return
 
 WavebreakTown_EventScript_Npc3_1:
-# 33 "data/maps/WavebreakTown/scripts.pory"
+# 61 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Npc3_Text_0, MSGBOX_NPC
 	return
 
 WavebreakTown_EventScript_Npc3_2:
-# 35 "data/maps/WavebreakTown/scripts.pory"
+# 63 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Npc3_Text_1, MSGBOX_NPC
 	return
 
 
 WavebreakTown_EventScript_Npc4::
-# 42 "data/maps/WavebreakTown/scripts.pory"
+# 70 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Npc4_Text_0, MSGBOX_NPC
 	return
 
 
 WavebreakTown_EventScript_Npc5::
-# 46 "data/maps/WavebreakTown/scripts.pory"
+# 74 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Npc5_Text_0, MSGBOX_NPC
 	return
 
 
 WavebreakTown_EventScript_Npc6::
-# 50 "data/maps/WavebreakTown/scripts.pory"
+# 78 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Npc6_Text_0, MSGBOX_NPC
 	return
 
 
 WavebreakTown_EventScript_Npc7::
-# 54 "data/maps/WavebreakTown/scripts.pory"
+# 82 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Npc7_Text_0, MSGBOX_NPC
 	return
 
 
 WavebreakTown_EventScript_Stern::
-# 59 "data/maps/WavebreakTown/scripts.pory"
+# 87 "data/maps/WavebreakTown/scripts.pory"
 	lock
-# 60 "data/maps/WavebreakTown/scripts.pory"
+# 88 "data/maps/WavebreakTown/scripts.pory"
 	faceplayer
-# 61 "data/maps/WavebreakTown/scripts.pory"
+# 89 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_TIKSI_STORY, 3
 	goto_if_lt WavebreakTown_EventScript_Stern_2
-# 67 "data/maps/WavebreakTown/scripts.pory"
+# 95 "data/maps/WavebreakTown/scripts.pory"
 	call PakLast_EventScript_Stern
-# 68 "data/maps/WavebreakTown/scripts.pory"
+# 96 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq WavebreakTown_EventScript_Stern_8
 WavebreakTown_EventScript_Stern_1:
-# 73 "data/maps/WavebreakTown/scripts.pory"
+# 101 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Stern_Text_3, MSGBOX_YESNO
-# 74 "data/maps/WavebreakTown/scripts.pory"
+# 102 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq WavebreakTown_EventScript_Stern_6
-# 79 "data/maps/WavebreakTown/scripts.pory"
+# 107 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Stern_Text_5
-# 80 "data/maps/WavebreakTown/scripts.pory"
+# 108 "data/maps/WavebreakTown/scripts.pory"
 	closemessage
-# 81 "data/maps/WavebreakTown/scripts.pory"
+# 109 "data/maps/WavebreakTown/scripts.pory"
 	playse SE_SHIP
-# 82 "data/maps/WavebreakTown/scripts.pory"
+# 110 "data/maps/WavebreakTown/scripts.pory"
 	fadescreen FADE_TO_BLACK
-# 83 "data/maps/WavebreakTown/scripts.pory"
+# 111 "data/maps/WavebreakTown/scripts.pory"
 	delay 60
-# 84 "data/maps/WavebreakTown/scripts.pory"
+# 112 "data/maps/WavebreakTown/scripts.pory"
 	warpsilent MAP_FURONG_VILLAGE, 22, 11
-# 85 "data/maps/WavebreakTown/scripts.pory"
+# 113 "data/maps/WavebreakTown/scripts.pory"
 	waitstate
-# 86 "data/maps/WavebreakTown/scripts.pory"
+# 114 "data/maps/WavebreakTown/scripts.pory"
 	release
 	return
 
 WavebreakTown_EventScript_Stern_2:
-# 62 "data/maps/WavebreakTown/scripts.pory"
+# 90 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Stern_Text_0
-# 63 "data/maps/WavebreakTown/scripts.pory"
+# 91 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Stern_Text_1
-# 64 "data/maps/WavebreakTown/scripts.pory"
+# 92 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Stern_Text_2
-# 65 "data/maps/WavebreakTown/scripts.pory"
+# 93 "data/maps/WavebreakTown/scripts.pory"
 	setvar VAR_TIKSI_STORY, 3
 	goto WavebreakTown_EventScript_Stern_1
 
 WavebreakTown_EventScript_Stern_6:
-# 75 "data/maps/WavebreakTown/scripts.pory"
+# 103 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Stern_Text_4
-# 76 "data/maps/WavebreakTown/scripts.pory"
+# 104 "data/maps/WavebreakTown/scripts.pory"
 	release
 	end
 
 WavebreakTown_EventScript_Stern_8:
-# 69 "data/maps/WavebreakTown/scripts.pory"
+# 97 "data/maps/WavebreakTown/scripts.pory"
 	call PakStory_EventScript_Stern
-# 70 "data/maps/WavebreakTown/scripts.pory"
+# 98 "data/maps/WavebreakTown/scripts.pory"
 	call ChoiTiksi_EventScript_NightmareAgain
 	goto WavebreakTown_EventScript_Stern_1
 
 
 WavebreakTown_EventScript_TownSign_Text_0:
-# 12 "data/maps/WavebreakTown/scripts.pory"
+# 40 "data/maps/WavebreakTown/scripts.pory"
 	.string "Wavebreak Town\n"
 	.string "“Tosa's first harbour.”$"
 
 WavebreakTown_EventScript_Npc1_Text_0:
-# 17 "data/maps/WavebreakTown/scripts.pory"
+# 45 "data/maps/WavebreakTown/scripts.pory"
 	.string "It rained all week here. We were never\n"
 	.string "short, you know.$"
 
 WavebreakTown_EventScript_Npc1_Text_1:
-# 19 "data/maps/WavebreakTown/scripts.pory"
+# 47 "data/maps/WavebreakTown/scripts.pory"
 	.string "Somebody came here about the rally!\n"
 	.string "They were lost, but they had some tea.$"
 
 WavebreakTown_EventScript_Npc1_Text_2:
-# 21 "data/maps/WavebreakTown/scripts.pory"
+# 49 "data/maps/WavebreakTown/scripts.pory"
 	.string "Nobody came here with a petition, but\n"
 	.string "then nobody ever does.$"
 
 WavebreakTown_EventScript_Npc1_Text_3:
-# 23 "data/maps/WavebreakTown/scripts.pory"
+# 51 "data/maps/WavebreakTown/scripts.pory"
 	.string "Wavebreak was Tosa's first port, you\n"
 	.string "know. Then Tosa Port opened and the\l"
 	.string "ships stopped coming.$"
 
 WavebreakTown_EventScript_Npc2_Text_0:
-# 28 "data/maps/WavebreakTown/scripts.pory"
+# 56 "data/maps/WavebreakTown/scripts.pory"
 	.string "Nobody's left to scare the Pokémon off,\n"
 	.string "so the fishing's never been better.$"
 
 WavebreakTown_EventScript_Npc3_Text_0:
-# 33 "data/maps/WavebreakTown/scripts.pory"
+# 61 "data/maps/WavebreakTown/scripts.pory"
 	.string "My husband worked the docks here for\n"
 	.string "forty years. Now the only thing that\l"
 	.string "washes in is seaweed.$"
 
 WavebreakTown_EventScript_Npc3_Text_1:
-# 35 "data/maps/WavebreakTown/scripts.pory"
+# 63 "data/maps/WavebreakTown/scripts.pory"
 	.string "A man from Changu tried to buy my rain\n"
 	.string "barrel. He'd never seen one before.$"
 
 WavebreakTown_EventScript_Npc3_Text_2:
-# 37 "data/maps/WavebreakTown/scripts.pory"
+# 65 "data/maps/WavebreakTown/scripts.pory"
 	.string "We've a full rain barrel and nobody to\n"
 	.string "share it with. It's quite a feeling.$"
 
 WavebreakTown_EventScript_Npc4_Text_0:
-# 42 "data/maps/WavebreakTown/scripts.pory"
+# 70 "data/maps/WavebreakTown/scripts.pory"
 	.string "Smugglers love a quiet harbour. Just\n"
 	.string "saying.$"
 
 WavebreakTown_EventScript_Npc5_Text_0:
-# 46 "data/maps/WavebreakTown/scripts.pory"
+# 74 "data/maps/WavebreakTown/scripts.pory"
 	.string "The fish bite best under these trees at\n"
 	.string "the north end. Shade on the water, see?$"
 
 WavebreakTown_EventScript_Npc6_Text_0:
-# 50 "data/maps/WavebreakTown/scripts.pory"
+# 78 "data/maps/WavebreakTown/scripts.pory"
 	.string "Left my spare rods by the Centre. If\n"
 	.string "they're gone, so's my luck.$"
 
 WavebreakTown_EventScript_Npc7_Text_0:
-# 54 "data/maps/WavebreakTown/scripts.pory"
+# 82 "data/maps/WavebreakTown/scripts.pory"
 	.string "That old sailor's boat goes places my\n"
 	.string "line never reaches. Wonder what bites\l"
 	.string "out there.$"
 
 WavebreakTown_EventScript_Stern_Text_0:
-# 62 "data/maps/WavebreakTown/scripts.pory"
+# 90 "data/maps/WavebreakTown/scripts.pory"
 	.string "There you are, {PLAYER}. Look at this\n"
 	.string "old tub. Not much, is she?\p"
 	.string "She's a smuggling ship. Team Torrent ran\n"
@@ -248,7 +295,7 @@ WavebreakTown_EventScript_Stern_Text_0:
 	.string "questions.$"
 
 WavebreakTown_EventScript_Stern_Text_1:
-# 63 "data/maps/WavebreakTown/scripts.pory"
+# 91 "data/maps/WavebreakTown/scripts.pory"
 	.string "I've read her log. It's the same course\n"
 	.string "every time: Tiksi, the land across the\l"
 	.string "water. Tosa and Tiksi have hardly\l"
@@ -258,7 +305,7 @@ WavebreakTown_EventScript_Stern_Text_1:
 	.string "to steer.$"
 
 WavebreakTown_EventScript_Stern_Text_2:
-# 64 "data/maps/WavebreakTown/scripts.pory"
+# 92 "data/maps/WavebreakTown/scripts.pory"
 	.string "So most of them are still there, and I\n"
 	.string "want to know why. The League has no say\l"
 	.string "in Tiksi, but a Champion can go where\l"
@@ -270,14 +317,14 @@ WavebreakTown_EventScript_Stern_Text_2:
 	.string "over there.$"
 
 WavebreakTown_EventScript_Stern_Text_3:
-# 73 "data/maps/WavebreakTown/scripts.pory"
+# 101 "data/maps/WavebreakTown/scripts.pory"
 	.string "She still floats, and I know the course.\n"
 	.string "Shall we sail for Tiksi?$"
 
 WavebreakTown_EventScript_Stern_Text_4:
-# 75 "data/maps/WavebreakTown/scripts.pory"
+# 103 "data/maps/WavebreakTown/scripts.pory"
 	.string "Take your time. I'll see to her engine.$"
 
 WavebreakTown_EventScript_Stern_Text_5:
-# 79 "data/maps/WavebreakTown/scripts.pory"
+# 107 "data/maps/WavebreakTown/scripts.pory"
 	.string "Then come aboard. Mind the third plank.$"

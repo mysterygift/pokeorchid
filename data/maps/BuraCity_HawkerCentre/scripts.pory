@@ -1,1 +1,87 @@
-mapscripts BuraCity_HawkerCentre_MapScripts {}
+// Bura City's hawker centre. The stalls and diners share HawkerCentreTest's lines, apart from the chicken rice stall.
+// Orchid G8 (docs/orchid/story_plan.md, section 5): Tycoon Lee wants to buy the whole place, and his mother, who runs the chicken
+// rice stall, won't sell. He's here, once, until the scene's been seen or he's left Tosa. While he is, two diners stay away, so
+// nobody runs past the limit of sixteen people on screen.
+//   FLAG_TEMP_1  hides two diners
+//   FLAG_TEMP_2  hides Lee
+
+mapscripts BuraCity_HawkerCentre_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(BuraCity_HawkerCentre_EventScript_PlaceLee)
+    }
+}
+
+script(local) BuraCity_HawkerCentre_EventScript_PlaceLee {
+    callnative(JuranCasino_GetState)
+    if (flag(FLAG_BURA_LEE_HAWKER_SCENE) || var(VAR_RESULT) != JURAN_CASINO_SHUT) {
+        setflag(FLAG_TEMP_2)
+    } else {
+        setflag(FLAG_TEMP_1)
+    }
+    return
+}
+
+script BuraCity_HawkerCentre_EventScript_Lee {
+    lock
+    goto(BuraCity_HawkerCentre_EventScript_LeeScene)
+}
+
+script BuraCity_HawkerCentre_EventScript_Auntie {
+    lock
+    if (!flag(FLAG_TEMP_2)) {
+        goto(BuraCity_HawkerCentre_EventScript_LeeScene)
+    }
+    faceplayer
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_GONE) {
+        msgbox(format("AUNTIE: Chicken rice? Roasted or steamed? The chilli is the secret.\pMy son writes to me from an island now. He says the hotel food there is terrible. Good. He'll come home when he's hungry enough."))
+    } elif (flag(FLAG_BURA_LEE_HAWKER_SCENE)) {
+        msgbox(format("AUNTIE: Chicken rice? Roasted or steamed? The chilli is the secret.\pForty years on this spot, and my son wants to put it on the top floor of a hotel and call it “heritage”. I'll give him heritage."))
+    } else {
+        msgbox(format("AUNTIE: Chicken rice. Roasted or steamed?\pThe chilli is the secret."))
+    }
+    release
+    end
+}
+
+// From the stall's side of the counter: Lee faces his mother, and the player's beside him
+script(local) BuraCity_HawkerCentre_EventScript_LeeScene {
+    buffertrainername(STR_VAR_1, TRAINER_GRAND_TABLE)
+    msgbox(format("{STR_VAR_1}: Ma, be reasonable. I'm offering for the whole centre. Every stall, every table, every stool.\p“Grand Table Hawker Hall”, on the top floor of my hotel, with air-conditioning. You'd have the best pitch in the house."))
+    msgbox(format("AUNTIE: I've got the best pitch in Bura. I've had it for forty years. No."))
+    msgbox(format("{STR_VAR_1}: Think of the customers, Ma! Clean tablecloths. A pianist. A young man to pull out your chair."))
+    msgbox(format("AUNTIE: My customers pull out their own chairs. Eat your rice."))
+    closemessage
+    applymovement(LOCALID_BURA_HAWKER_LEE, moves(face_player))
+    waitmovement(0)
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_RESULT) >= ALLOTMENT_ACT_OFFER) {
+        msgbox(format("{STR_VAR_1}: Ah! My favourite grower. You'll back me up. Wouldn't you pay twice as much for this, on a nice plate?"), MSGBOX_YESNO)
+    } else {
+        msgbox(format("{STR_VAR_1}: Ah! A customer. You'll back me up. Wouldn't you pay twice as much for this, on a nice plate?"), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == YES) {
+        msgbox(format("{STR_VAR_1}: There, Ma. You heard.\pAUNTIE: Then they can pay twice for their own plate, and you can pay for yours. You never have."))
+    } else {
+        msgbox(format("AUNTIE: You see? Even the young ones know.\p{STR_VAR_1}: Everybody says no, Ma, right up until the number's big enough."))
+    }
+    msgbox(format("AUNTIE: Not everything's for sale, son."))
+    msgbox(format("{STR_VAR_1}: Everything is, Ma. That's the first thing I ever learned, and I learned it at this counter."))
+    closemessage
+    applymovement(LOCALID_BURA_HAWKER_LEE, moves(face_up))
+    waitmovement(0)
+    delay(30)
+    applymovement(LOCALID_BURA_HAWKER_LEE, moves(face_player))
+    waitmovement(0)
+    msgbox(format("{STR_VAR_1}: Lee, of the Grand Juran Hotel. Opening soon, in Juran City. Do come. I always have a table for somebody with an appetite."))
+    closemessage
+    setflag(FLAG_BURA_LEE_HAWKER_SCENE)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    removeobject(LOCALID_BURA_HAWKER_LEE)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("AUNTIE: He left the chicken. He always leaves the chicken.\pForty years, and he's never once finished a plate."))
+    release
+    end
+}

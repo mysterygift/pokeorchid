@@ -1,13 +1,117 @@
 mapscripts SeviiSeaRouteB_MapScripts {}
 
 script SeviiSeaRouteB_EventScript_Swimmer1 {
-    msgbox(format("Sometimes Lapras swim past these islands. It's beautiful."), MSGBOX_NPC)
+    msgbox(format("Sometimes Lapras swim past these islands. It's beautiful.\pTread water and keep quiet, and they come quite close."), MSGBOX_NPC)
 }
 
-script SeviiSeaRouteB_EventScript_Swimmer2 {
-    msgbox(format("Two Island and Three Isle Port are joined by this strait."), MSGBOX_NPC)
+script SeviiSeaRouteB_EventScript_Mirela {
+    trainerbattle_single(TRAINER_MIRELA, SeviiSeaRouteB_Text_MirelaIntro, SeviiSeaRouteB_Text_MirelaDefeat)
+    msgbox(format("You can go round the rocks, or you can Dive and go under them. Under's prettier."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteB_Text_MirelaIntro {
+    format("I came here for a week, and that was in spring! Come on, show me what you've got!")
+}
+
+text SeviiSeaRouteB_Text_MirelaDefeat {
+    format("Lovely. That beats a week at the office.")
 }
 
 script SeviiSeaRouteB_EventScript_Swimmer3 {
-    msgbox(format("Two Island and Three Isle Port are joined by this strait."), MSGBOX_NPC)
+    msgbox(format("Three Isle Port's just along the cliff. If you hear engines, it's only the bikers.\pWave at them. They love it."), MSGBOX_NPC)
 }
+
+// in the lagoon behind the rocks, which you dive into
+script SeviiSeaRouteB_EventScript_Nerissa {
+    trainerbattle_single(TRAINER_NERISSA, SeviiSeaRouteB_Text_NerissaIntro, SeviiSeaRouteB_Text_NerissaDefeat)
+    msgbox(format("Nobody comes in here unless they swim under the rocks. I found it on my honeymoon, and I've come back every year since."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteB_Text_NerissaIntro {
+    format("Oh! Did you come under the rocks too? Then you've earned a battle!")
+}
+
+text SeviiSeaRouteB_Text_NerissaDefeat {
+    format("Well done! You've earned the view as well.")
+}
+
+// ---- the longer sea route (dev_scripts/sevii_sea_routes/install.py writes from here to the end mark)
+
+script SeviiSeaRouteB_EventScript_Bryn {
+    trainerbattle_single(TRAINER_BRYN, SeviiSeaRouteB_Text_BrynIntro, SeviiSeaRouteB_Text_BrynDefeat)
+    msgbox(format("The steps down the south cliff take you to the water, if you're off to Three Isle Port."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteB_Text_BrynIntro {
+    format("I've walked every bit of Kin Isle. Took all morning! Let's battle while I get my breath back.")
+}
+
+text SeviiSeaRouteB_Text_BrynDefeat {
+    format("Right, that's me out of breath again.")
+}
+
+script SeviiSeaRouteB_EventScript_Gareth {
+    trainerbattle_single(TRAINER_GARETH, SeviiSeaRouteB_Text_GarethIntro, SeviiSeaRouteB_Text_GarethDefeat)
+    msgbox(format("Rock sticks up through the shallows along the foot of the cliffs. Mind your toes."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteB_Text_GarethIntro {
+    format("The cliffs keep the wind off the channel. Perfect swimming!")
+}
+
+text SeviiSeaRouteB_Text_GarethDefeat {
+    format("Perfect losing, too.")
+}
+
+script SeviiSeaRouteB_EventScript_Ffion {
+    trainerbattle_single(TRAINER_FFION, SeviiSeaRouteB_Text_FfionIntro, SeviiSeaRouteB_Text_FfionDefeat)
+    msgbox(format("The port's south of here. The rocks make you work for it, that's all."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteB_Text_FfionIntro {
+    format("This bit's a maze of rocks! I've been round it ten times.")
+}
+
+text SeviiSeaRouteB_Text_FfionDefeat {
+    format("Eleven, now.")
+}
+
+script SeviiSeaRouteB_EventScript_Owain {
+    trainerbattle_single(TRAINER_OWAIN, SeviiSeaRouteB_Text_OwainIntro, SeviiSeaRouteB_Text_OwainDefeat)
+    msgbox(format("The ferries stir the water up as they come in. The fish love it."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteB_Text_OwainIntro {
+    format("Three Isle Port's right there! Fancy a battle before you land?")
+}
+
+text SeviiSeaRouteB_Text_OwainDefeat {
+    format("Off you go, then!")
+}
+
+script SeviiSeaRouteB_EventScript_Nia {
+    trainerbattle_single(TRAINER_NIA, SeviiSeaRouteB_Text_NiaIntro, SeviiSeaRouteB_Text_NiaDefeat)
+    msgbox(format("That one's Biscuit. That one's Pebble. And that one's yours now."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteB_Text_NiaIntro {
+    format("Every islet round here has a name, and I named all of them myself!")
+}
+
+text SeviiSeaRouteB_Text_NiaDefeat {
+    format("I'll name that one after you.")
+}
+
+script SeviiSeaRouteB_EventScript_Rhian {
+    trainerbattle_single(TRAINER_RHIAN, SeviiSeaRouteB_Text_RhianIntro, SeviiSeaRouteB_Text_RhianDefeat)
+    msgbox(format("They say it's called Kin Isle because everybody on Three Island has a cousin who got lost here."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteB_Text_RhianIntro {
+    format("Kin Isle's so big I keep getting lost. Battle me while I work out which way's home?")
+}
+
+text SeviiSeaRouteB_Text_RhianDefeat {
+    format("I still don't know which way's home.")
+}
+// ---- end of the longer sea route

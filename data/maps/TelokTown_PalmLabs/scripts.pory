@@ -11,6 +11,8 @@ TelokTown_PalmLabs_OnTransition:
 	call_if_eq VAR_TELOK_TOWN_STATE, 0, TelokTown_PalmLabs_EventScript_HideAide
 	call_if_eq VAR_TELOK_TOWN_STATE, 1, TelokTown_PalmLabs_EventScript_AideAtDoor
 	call_if_eq VAR_TELOK_TOWN_STATE, 3, TelokTown_PalmLabs_EventScript_ProfFacesPlayer
+	call PalmTrain_EventScript_HideFromTelok
+	call PalmQuests_EventScript_ReadyEvening
 	end
 
 @ Aide is still waiting outside in Telok Town
@@ -41,6 +43,7 @@ TelokTown_PalmLabs_EventScript_PlayerFacesProf:
 TelokTown_PalmLabs_OnFrame:
 	map_script_2 VAR_TELOK_TOWN_STATE, 1, TelokTown_PalmLabs_EventScript_AideIntro
 	map_script_2 VAR_TELOK_TOWN_STATE, 3, TelokTown_PalmLabs_EventScript_ProfBriefing
+	map_script_2 VAR_TEMP_3, 1, PalmQuests_EventScript_Evening
 	.2byte 0
 
 TelokTown_PalmLabs_EventScript_Machine::
@@ -166,14 +169,9 @@ script TelokTown_PalmLabs_EventScript_ProfBriefing {
 	releaseall
 }
 
+// Orchid G7: what he says depends on his quests (data/scripts/palm_quests.pory)
 script TelokTown_PalmLabs_EventScript_Prof {
-	lock
-	faceplayer
-	msgbox(format("I've got to get back to work, {PLAYER}. My assistant can answer any questions you have!"), MSGBOX_DEFAULT)
-	closemessage
-	applymovement(LOCALID_PALM_LABS_PROF, moves(face_right))
-	waitmovement(0)
-	release
+	goto(PalmQuests_EventScript_Prof)
 }
 
 // Aide Q&A after the intro

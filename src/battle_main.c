@@ -366,7 +366,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_PALACE_MAVEN] = { _("Palace Maven") },
     [TRAINER_CLASS_ARENA_TYCOON] = { _("Arena Tycoon") },
     [TRAINER_CLASS_FACTORY_HEAD] = { _("Factory Head") },
-    [TRAINER_CLASS_PIKE_QUEEN] = { _("Pike Queen") },
+    [TRAINER_CLASS_HEAD_GARDENER] = { _("Head Gardener") },
     [TRAINER_CLASS_PYRAMID_KING] = { _("Pyramid King") },
     [TRAINER_CLASS_RS_PROTAG] = { _("{PKMN} Trainer") },
 
@@ -444,6 +444,8 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_TYCOON] =               { _("Tycoon"), 20, BALL_LUXURY },
     [TRAINER_CLASS_FARMER] =               { _("Farmer"), 8 },
     [TRAINER_CLASS_ELECTRICIAN] =          { _("Electrician"), 10 },
+    [TRAINER_CLASS_TAROT_QUEEN] =          { _("Tarot Queen"), 20, BALL_LUXURY },
+    [TRAINER_CLASS_CROUPIER] =             { _("Croupier"), 12, BALL_LUXURY },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =

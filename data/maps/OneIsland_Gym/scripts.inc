@@ -1,6 +1,8 @@
 OneIsland_Gym_MapScripts::
 # 14 "data/maps/OneIsland_Gym/scripts.pory"
 	map_script MAP_SCRIPT_ON_LOAD, OneIsland_Gym_MapScripts_MAP_SCRIPT_ON_LOAD
+# 17 "data/maps/OneIsland_Gym/scripts.pory"
+	map_script MAP_SCRIPT_ON_TRANSITION, OneIsland_Gym_MapScripts_MAP_SCRIPT_ON_TRANSITION
 	.byte 0
 
 OneIsland_Gym_MapScripts_MAP_SCRIPT_ON_LOAD:
@@ -8,338 +10,423 @@ OneIsland_Gym_MapScripts_MAP_SCRIPT_ON_LOAD:
 	callnative SeviiSwitchboard_Draw
 	return
 
+OneIsland_Gym_MapScripts_MAP_SCRIPT_ON_TRANSITION:
+# 19 "data/maps/OneIsland_Gym/scripts.pory"
+	compare VAR_SEVII_STORY, SEVII_STORY_QUAKE
+	goto_if_ge OneIsland_Gym_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
+	return
+
+OneIsland_Gym_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
+# 20 "data/maps/OneIsland_Gym/scripts.pory"
+	setflag FLAG_TEMP_11
+	return
+
+OneIsland_Gym_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
+# 19 "data/maps/OneIsland_Gym/scripts.pory"
+	goto_if_unset FLAG_SEVII_ARC_FINISHED, OneIsland_Gym_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
+	return
+
 
 OneIsland_Gym_EventScript_Socket::
-# 20 "data/maps/OneIsland_Gym/scripts.pory"
-	lockall
-# 21 "data/maps/OneIsland_Gym/scripts.pory"
-	callnative SeviiSwitchboard_Socket
-# 22 "data/maps/OneIsland_Gym/scripts.pory"
-	switch VAR_RESULT
-# 23 "data/maps/OneIsland_Gym/scripts.pory"
-	case 0, OneIsland_Gym_EventScript_Socket_3
 # 26 "data/maps/OneIsland_Gym/scripts.pory"
+	lockall
+# 27 "data/maps/OneIsland_Gym/scripts.pory"
+	callnative SeviiSwitchboard_Socket
+# 28 "data/maps/OneIsland_Gym/scripts.pory"
+	switch VAR_RESULT
+# 29 "data/maps/OneIsland_Gym/scripts.pory"
+	case 0, OneIsland_Gym_EventScript_Socket_3
+# 32 "data/maps/OneIsland_Gym/scripts.pory"
 	case 1, OneIsland_Gym_EventScript_Socket_4
-# 31 "data/maps/OneIsland_Gym/scripts.pory"
-	case 2, OneIsland_Gym_EventScript_Socket_5
-# 34 "data/maps/OneIsland_Gym/scripts.pory"
-	case 3, OneIsland_Gym_EventScript_Socket_6
 # 37 "data/maps/OneIsland_Gym/scripts.pory"
-	case 4, OneIsland_Gym_EventScript_Socket_7
+	case 2, OneIsland_Gym_EventScript_Socket_5
+# 40 "data/maps/OneIsland_Gym/scripts.pory"
+	case 3, OneIsland_Gym_EventScript_Socket_6
 # 43 "data/maps/OneIsland_Gym/scripts.pory"
+	case 4, OneIsland_Gym_EventScript_Socket_7
+# 49 "data/maps/OneIsland_Gym/scripts.pory"
 	case 5, OneIsland_Gym_EventScript_Socket_8
 OneIsland_Gym_EventScript_Socket_1:
-# 47 "data/maps/OneIsland_Gym/scripts.pory"
+# 53 "data/maps/OneIsland_Gym/scripts.pory"
 	releaseall
 	end
 
 OneIsland_Gym_EventScript_Socket_3:
-# 24 "data/maps/OneIsland_Gym/scripts.pory"
+# 30 "data/maps/OneIsland_Gym/scripts.pory"
 	playse SE_CLICK
-# 25 "data/maps/OneIsland_Gym/scripts.pory"
+# 31 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Socket_Text_0
 	goto OneIsland_Gym_EventScript_Socket_1
 
 OneIsland_Gym_EventScript_Socket_4:
-# 27 "data/maps/OneIsland_Gym/scripts.pory"
+# 33 "data/maps/OneIsland_Gym/scripts.pory"
 	playse SE_SWITCH
-# 28 "data/maps/OneIsland_Gym/scripts.pory"
+# 34 "data/maps/OneIsland_Gym/scripts.pory"
 	waitse
-# 29 "data/maps/OneIsland_Gym/scripts.pory"
+# 35 "data/maps/OneIsland_Gym/scripts.pory"
 	playse SE_M_THUNDERBOLT2
-# 30 "data/maps/OneIsland_Gym/scripts.pory"
+# 36 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Socket_Text_1
 	goto OneIsland_Gym_EventScript_Socket_1
 
 OneIsland_Gym_EventScript_Socket_5:
-# 32 "data/maps/OneIsland_Gym/scripts.pory"
+# 38 "data/maps/OneIsland_Gym/scripts.pory"
 	playse SE_CLICK
-# 33 "data/maps/OneIsland_Gym/scripts.pory"
+# 39 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Socket_Text_2
 	goto OneIsland_Gym_EventScript_Socket_1
 
 OneIsland_Gym_EventScript_Socket_6:
-# 35 "data/maps/OneIsland_Gym/scripts.pory"
+# 41 "data/maps/OneIsland_Gym/scripts.pory"
 	playse SE_FAILURE
-# 36 "data/maps/OneIsland_Gym/scripts.pory"
+# 42 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Socket_Text_3
 	goto OneIsland_Gym_EventScript_Socket_1
 
 OneIsland_Gym_EventScript_Socket_7:
-# 38 "data/maps/OneIsland_Gym/scripts.pory"
+# 44 "data/maps/OneIsland_Gym/scripts.pory"
 	goto_if_set FLAG_SEVII_SWITCHBOARD_CORD, OneIsland_Gym_EventScript_Socket_9
-# 41 "data/maps/OneIsland_Gym/scripts.pory"
+# 47 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Socket_Text_5
 	goto OneIsland_Gym_EventScript_Socket_1
 
 OneIsland_Gym_EventScript_Socket_8:
-# 44 "data/maps/OneIsland_Gym/scripts.pory"
+# 50 "data/maps/OneIsland_Gym/scripts.pory"
 	playse SE_CLICK
-# 45 "data/maps/OneIsland_Gym/scripts.pory"
+# 51 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Socket_Text_6
 	goto OneIsland_Gym_EventScript_Socket_1
 
 OneIsland_Gym_EventScript_Socket_9:
-# 39 "data/maps/OneIsland_Gym/scripts.pory"
+# 45 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Socket_Text_4
 	goto OneIsland_Gym_EventScript_Socket_1
 
 
 OneIsland_Gym_EventScript_Pad::
-# 52 "data/maps/OneIsland_Gym/scripts.pory"
+# 58 "data/maps/OneIsland_Gym/scripts.pory"
 	callnative SeviiSwitchboard_Pad
-# 53 "data/maps/OneIsland_Gym/scripts.pory"
+# 59 "data/maps/OneIsland_Gym/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq OneIsland_Gym_EventScript_Pad_2
 OneIsland_Gym_EventScript_Pad_1:
 	end
 
 OneIsland_Gym_EventScript_Pad_2:
-# 54 "data/maps/OneIsland_Gym/scripts.pory"
+# 60 "data/maps/OneIsland_Gym/scripts.pory"
 	lockall
-# 55 "data/maps/OneIsland_Gym/scripts.pory"
+# 61 "data/maps/OneIsland_Gym/scripts.pory"
 	warpteleport MAP_ONE_ISLAND_GYM, VAR_0x8004, VAR_0x8005
-# 56 "data/maps/OneIsland_Gym/scripts.pory"
+# 62 "data/maps/OneIsland_Gym/scripts.pory"
 	waitstate
-# 57 "data/maps/OneIsland_Gym/scripts.pory"
+# 63 "data/maps/OneIsland_Gym/scripts.pory"
 	releaseall
 	goto OneIsland_Gym_EventScript_Pad_1
 
 
 OneIsland_Gym_EventScript_Guide::
-# 63 "data/maps/OneIsland_Gym/scripts.pory"
+# 69 "data/maps/OneIsland_Gym/scripts.pory"
 	lock
-# 64 "data/maps/OneIsland_Gym/scripts.pory"
+# 70 "data/maps/OneIsland_Gym/scripts.pory"
 	faceplayer
-# 65 "data/maps/OneIsland_Gym/scripts.pory"
+# 71 "data/maps/OneIsland_Gym/scripts.pory"
 	goto_if_set FLAG_SEVII_BADGE01_GET, OneIsland_Gym_EventScript_Guide_2
-# 68 "data/maps/OneIsland_Gym/scripts.pory"
+# 74 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Guide_Text_1
 OneIsland_Gym_EventScript_Guide_1:
-# 70 "data/maps/OneIsland_Gym/scripts.pory"
+# 76 "data/maps/OneIsland_Gym/scripts.pory"
 	release
 	end
 
 OneIsland_Gym_EventScript_Guide_2:
-# 66 "data/maps/OneIsland_Gym/scripts.pory"
+# 72 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Guide_Text_0
 	goto OneIsland_Gym_EventScript_Guide_1
 
 
 OneIsland_Gym_EventScript_Statue::
-# 75 "data/maps/OneIsland_Gym/scripts.pory"
+# 81 "data/maps/OneIsland_Gym/scripts.pory"
 	goto_if_set FLAG_SEVII_BADGE01_GET, OneIsland_Gym_EventScript_Statue_1
-# 78 "data/maps/OneIsland_Gym/scripts.pory"
+# 84 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Statue_Text_1, MSGBOX_SIGN
 	return
 
 OneIsland_Gym_EventScript_Statue_1:
-# 76 "data/maps/OneIsland_Gym/scripts.pory"
+# 82 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Statue_Text_0, MSGBOX_SIGN
 	return
 
 
 OneIsland_Gym_EventScript_Counter::
-# 83 "data/maps/OneIsland_Gym/scripts.pory"
+# 89 "data/maps/OneIsland_Gym/scripts.pory"
 	lockall
-# 84 "data/maps/OneIsland_Gym/scripts.pory"
+# 90 "data/maps/OneIsland_Gym/scripts.pory"
 	goto_if_set FLAG_SEVII_BADGE01_GET, OneIsland_Gym_EventScript_Counter_2
-# 87 "data/maps/OneIsland_Gym/scripts.pory"
+# 93 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Counter_Text_1
 OneIsland_Gym_EventScript_Counter_1:
-# 89 "data/maps/OneIsland_Gym/scripts.pory"
+# 95 "data/maps/OneIsland_Gym/scripts.pory"
 	releaseall
 	end
 
 OneIsland_Gym_EventScript_Counter_2:
-# 85 "data/maps/OneIsland_Gym/scripts.pory"
+# 91 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Counter_Text_0
 	goto OneIsland_Gym_EventScript_Counter_1
 
 
 OneIsland_Gym_EventScript_Celio::
-# 96 "data/maps/OneIsland_Gym/scripts.pory"
+# 102 "data/maps/OneIsland_Gym/scripts.pory"
+	goto_if_set FLAG_SEVII_ARC_FINISHED, OneIsland_Gym_EventScript_Celio_3
+OneIsland_Gym_EventScript_Celio_1:
+# 105 "data/maps/OneIsland_Gym/scripts.pory"
 	lock
-# 97 "data/maps/OneIsland_Gym/scripts.pory"
+# 106 "data/maps/OneIsland_Gym/scripts.pory"
 	faceplayer
-# 98 "data/maps/OneIsland_Gym/scripts.pory"
+# 107 "data/maps/OneIsland_Gym/scripts.pory"
 	compare VAR_SEVII_ONE, SEVII_ONE_SPA_ASKED
-	goto_if_eq OneIsland_Gym_EventScript_Celio_2
-# 109 "data/maps/OneIsland_Gym/scripts.pory"
-	compare VAR_SEVII_ONE, SEVII_ONE_SPA_FITTED
-	goto_if_eq OneIsland_Gym_EventScript_Celio_5
-# 117 "data/maps/OneIsland_Gym/scripts.pory"
-	trainerbattle_single TRAINER_LEADER_CELIO, OneIsland_Gym_Text_Intro, OneIsland_Gym_Text_Defeat, OneIsland_Gym_EventScript_Defeated, NO_MUSIC
-# 118 "data/maps/OneIsland_Gym/scripts.pory"
+	goto_if_eq OneIsland_Gym_EventScript_Celio_7
+# 116 "data/maps/OneIsland_Gym/scripts.pory"
 	compare VAR_SEVII_ONE, SEVII_ONE_SPA_PART
-	goto_if_eq OneIsland_Gym_EventScript_Celio_8
-# 122 "data/maps/OneIsland_Gym/scripts.pory"
+	goto_if_eq OneIsland_Gym_EventScript_Celio_10
+OneIsland_Gym_EventScript_Celio_9:
+# 125 "data/maps/OneIsland_Gym/scripts.pory"
+	compare VAR_SEVII_ONE, SEVII_ONE_SPA_FITTED
+	goto_if_eq OneIsland_Gym_EventScript_Celio_13
+# 133 "data/maps/OneIsland_Gym/scripts.pory"
+	trainerbattle_single TRAINER_LEADER_CELIO, OneIsland_Gym_Text_Intro, OneIsland_Gym_Text_Defeat, OneIsland_Gym_EventScript_Defeated, NO_MUSIC
+# 134 "data/maps/OneIsland_Gym/scripts.pory"
+	compare VAR_SEVII_ONE, SEVII_ONE_SPA_PART
+	goto_if_eq OneIsland_Gym_EventScript_Celio_18
+# 138 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Celio_Text_6, MSGBOX_AUTOCLOSE
 	end
 
 OneIsland_Gym_EventScript_Celio_2:
-# 99 "data/maps/OneIsland_Gym/scripts.pory"
-	setvar VAR_SEVII_ONE, SEVII_ONE_SPA_PART
-# 100 "data/maps/OneIsland_Gym/scripts.pory"
-	msgbox OneIsland_Gym_EventScript_Celio_Text_0
-# 101 "data/maps/OneIsland_Gym/scripts.pory"
-	playfanfare MUS_OBTAIN_ITEM
-# 102 "data/maps/OneIsland_Gym/scripts.pory"
-	message OneIsland_Gym_EventScript_Celio_Text_1
 # 103 "data/maps/OneIsland_Gym/scripts.pory"
-	waitfanfare
-# 104 "data/maps/OneIsland_Gym/scripts.pory"
-	waitmessage
-# 105 "data/maps/OneIsland_Gym/scripts.pory"
-	msgbox OneIsland_Gym_EventScript_Celio_Text_2
-# 106 "data/maps/OneIsland_Gym/scripts.pory"
-	release
-	end
+	goto OneIsland_Gym_EventScript_Rematch
+	goto OneIsland_Gym_EventScript_Celio_1
 
-OneIsland_Gym_EventScript_Celio_5:
+OneIsland_Gym_EventScript_Celio_3:
+# 102 "data/maps/OneIsland_Gym/scripts.pory"
+	goto_if_set FLAG_SEVII_BADGE01_GET, OneIsland_Gym_EventScript_Celio_2
+	goto OneIsland_Gym_EventScript_Celio_1
+
+OneIsland_Gym_EventScript_Celio_7:
+# 108 "data/maps/OneIsland_Gym/scripts.pory"
+	setvar VAR_SEVII_ONE, SEVII_ONE_SPA_PART
+# 109 "data/maps/OneIsland_Gym/scripts.pory"
+	msgbox OneIsland_Gym_EventScript_Celio_Text_0
 # 110 "data/maps/OneIsland_Gym/scripts.pory"
-	setvar VAR_SEVII_ONE, SEVII_ONE_SPA_DONE
+	giveitem ITEM_RELAY
 # 111 "data/maps/OneIsland_Gym/scripts.pory"
-	msgbox OneIsland_Gym_EventScript_Celio_Text_3
+	msgbox OneIsland_Gym_EventScript_Celio_Text_1
 # 112 "data/maps/OneIsland_Gym/scripts.pory"
-	giveitem ITEM_METAL_COAT
-# 113 "data/maps/OneIsland_Gym/scripts.pory"
-	msgbox OneIsland_Gym_EventScript_Celio_Text_4
-# 114 "data/maps/OneIsland_Gym/scripts.pory"
 	release
 	end
 
-OneIsland_Gym_EventScript_Celio_8:
+OneIsland_Gym_EventScript_Celio_10:
+# 117 "data/maps/OneIsland_Gym/scripts.pory"
+	checkitem ITEM_RELAY
+# 118 "data/maps/OneIsland_Gym/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq OneIsland_Gym_EventScript_Celio_15
+	goto OneIsland_Gym_EventScript_Celio_9
+
+OneIsland_Gym_EventScript_Celio_13:
+# 126 "data/maps/OneIsland_Gym/scripts.pory"
+	setvar VAR_SEVII_ONE, SEVII_ONE_SPA_DONE
+# 127 "data/maps/OneIsland_Gym/scripts.pory"
+	msgbox OneIsland_Gym_EventScript_Celio_Text_3
+# 128 "data/maps/OneIsland_Gym/scripts.pory"
+	giveitem ITEM_METAL_COAT
+# 129 "data/maps/OneIsland_Gym/scripts.pory"
+	msgbox OneIsland_Gym_EventScript_Celio_Text_4
+# 130 "data/maps/OneIsland_Gym/scripts.pory"
+	release
+	end
+
+OneIsland_Gym_EventScript_Celio_15:
 # 119 "data/maps/OneIsland_Gym/scripts.pory"
+	msgbox OneIsland_Gym_EventScript_Celio_Text_2
+# 120 "data/maps/OneIsland_Gym/scripts.pory"
+	giveitem ITEM_RELAY
+# 121 "data/maps/OneIsland_Gym/scripts.pory"
+	release
+	end
+
+OneIsland_Gym_EventScript_Celio_18:
+# 135 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Celio_Text_5, MSGBOX_AUTOCLOSE
 	end
 
 
 OneIsland_Gym_EventScript_Defeated::
-# 127 "data/maps/OneIsland_Gym/scripts.pory"
+# 143 "data/maps/OneIsland_Gym/scripts.pory"
 	setflag FLAG_SEVII_BADGE01_GET
-# 128 "data/maps/OneIsland_Gym/scripts.pory"
+# 144 "data/maps/OneIsland_Gym/scripts.pory"
 	settrainerflag TRAINER_DIRK
-# 129 "data/maps/OneIsland_Gym/scripts.pory"
+# 145 "data/maps/OneIsland_Gym/scripts.pory"
 	settrainerflag TRAINER_ORRIN
-# 130 "data/maps/OneIsland_Gym/scripts.pory"
+# 146 "data/maps/OneIsland_Gym/scripts.pory"
 	settrainerflag TRAINER_WES
-# 131 "data/maps/OneIsland_Gym/scripts.pory"
+# 147 "data/maps/OneIsland_Gym/scripts.pory"
 	message OneIsland_Gym_EventScript_Defeated_Text_0
-# 132 "data/maps/OneIsland_Gym/scripts.pory"
+# 148 "data/maps/OneIsland_Gym/scripts.pory"
 	waitmessage
-# 133 "data/maps/OneIsland_Gym/scripts.pory"
+# 149 "data/maps/OneIsland_Gym/scripts.pory"
 	playfanfare MUS_OBTAIN_BADGE
-# 134 "data/maps/OneIsland_Gym/scripts.pory"
+# 150 "data/maps/OneIsland_Gym/scripts.pory"
 	waitfanfare
-# 135 "data/maps/OneIsland_Gym/scripts.pory"
+# 151 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Defeated_Text_1
-# 136 "data/maps/OneIsland_Gym/scripts.pory"
+# 152 "data/maps/OneIsland_Gym/scripts.pory"
 	release
 	end
 
 
 OneIsland_Gym_EventScript_Dirk::
-# 151 "data/maps/OneIsland_Gym/scripts.pory"
+# 167 "data/maps/OneIsland_Gym/scripts.pory"
 	trainerbattle_single TRAINER_DIRK, OneIsland_Gym_Text_DirkIntro, OneIsland_Gym_Text_DirkDefeat
-# 152 "data/maps/OneIsland_Gym/scripts.pory"
+# 168 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Dirk_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 OneIsland_Gym_EventScript_Orrin::
-# 165 "data/maps/OneIsland_Gym/scripts.pory"
+# 181 "data/maps/OneIsland_Gym/scripts.pory"
 	trainerbattle_single TRAINER_ORRIN, OneIsland_Gym_Text_OrrinIntro, OneIsland_Gym_Text_OrrinDefeat
-# 166 "data/maps/OneIsland_Gym/scripts.pory"
+# 182 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Orrin_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 OneIsland_Gym_EventScript_Wes::
-# 180 "data/maps/OneIsland_Gym/scripts.pory"
+# 196 "data/maps/OneIsland_Gym/scripts.pory"
 	trainerbattle_single TRAINER_WES, OneIsland_Gym_Text_WesIntro, OneIsland_Gym_Text_WesDefeat, OneIsland_Gym_EventScript_WesCord
-# 181 "data/maps/OneIsland_Gym/scripts.pory"
+# 197 "data/maps/OneIsland_Gym/scripts.pory"
 	goto_if_unset FLAG_SEVII_SWITCHBOARD_CORD, OneIsland_Gym_EventScript_Wes_2
 OneIsland_Gym_EventScript_Wes_1:
-# 184 "data/maps/OneIsland_Gym/scripts.pory"
+# 200 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_Wes_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 OneIsland_Gym_EventScript_Wes_2:
-# 182 "data/maps/OneIsland_Gym/scripts.pory"
+# 198 "data/maps/OneIsland_Gym/scripts.pory"
 	goto OneIsland_Gym_EventScript_WesCord
 	goto OneIsland_Gym_EventScript_Wes_1
 
 
 OneIsland_Gym_EventScript_WesCord::
-# 189 "data/maps/OneIsland_Gym/scripts.pory"
+# 205 "data/maps/OneIsland_Gym/scripts.pory"
 	goto_if_unset FLAG_SEVII_SWITCHBOARD_CORD, OneIsland_Gym_EventScript_WesCord_2
 OneIsland_Gym_EventScript_WesCord_1:
-# 198 "data/maps/OneIsland_Gym/scripts.pory"
+# 214 "data/maps/OneIsland_Gym/scripts.pory"
 	release
 	end
 
 OneIsland_Gym_EventScript_WesCord_2:
-# 190 "data/maps/OneIsland_Gym/scripts.pory"
+# 206 "data/maps/OneIsland_Gym/scripts.pory"
 	msgbox OneIsland_Gym_EventScript_WesCord_Text_0
-# 191 "data/maps/OneIsland_Gym/scripts.pory"
+# 207 "data/maps/OneIsland_Gym/scripts.pory"
 	setflag FLAG_SEVII_SWITCHBOARD_CORD
-# 192 "data/maps/OneIsland_Gym/scripts.pory"
+# 208 "data/maps/OneIsland_Gym/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
-# 193 "data/maps/OneIsland_Gym/scripts.pory"
+# 209 "data/maps/OneIsland_Gym/scripts.pory"
 	message OneIsland_Gym_EventScript_WesCord_Text_1
-# 194 "data/maps/OneIsland_Gym/scripts.pory"
+# 210 "data/maps/OneIsland_Gym/scripts.pory"
 	waitfanfare
-# 195 "data/maps/OneIsland_Gym/scripts.pory"
+# 211 "data/maps/OneIsland_Gym/scripts.pory"
 	waitmessage
-# 196 "data/maps/OneIsland_Gym/scripts.pory"
+# 212 "data/maps/OneIsland_Gym/scripts.pory"
 	closemessage
 	goto OneIsland_Gym_EventScript_WesCord_1
 
 
+OneIsland_Gym_EventScript_Rematch::
+# 229 "data/maps/OneIsland_Gym/scripts.pory"
+	lock
+# 230 "data/maps/OneIsland_Gym/scripts.pory"
+	faceplayer
+# 231 "data/maps/OneIsland_Gym/scripts.pory"
+	goto_if_set FLAG_SEVII_DAILY_CELIO, OneIsland_Gym_EventScript_Rematch_2
+# 236 "data/maps/OneIsland_Gym/scripts.pory"
+	msgbox OneIsland_Gym_EventScript_Rematch_Text_1, MSGBOX_YESNO
+# 237 "data/maps/OneIsland_Gym/scripts.pory"
+	compare VAR_RESULT, NO
+	goto_if_eq OneIsland_Gym_EventScript_Rematch_5
+# 242 "data/maps/OneIsland_Gym/scripts.pory"
+	msgbox OneIsland_Gym_EventScript_Rematch_Text_3
+# 243 "data/maps/OneIsland_Gym/scripts.pory"
+	closemessage
+# 244 "data/maps/OneIsland_Gym/scripts.pory"
+	trainerbattle_no_intro TRAINER_LEADER_CELIO_2, OneIsland_Gym_Text_RematchDefeat
+# 245 "data/maps/OneIsland_Gym/scripts.pory"
+	setflag FLAG_SEVII_DAILY_CELIO
+# 246 "data/maps/OneIsland_Gym/scripts.pory"
+	msgbox OneIsland_Gym_EventScript_Rematch_Text_4
+# 247 "data/maps/OneIsland_Gym/scripts.pory"
+	release
+	end
+
+OneIsland_Gym_EventScript_Rematch_2:
+# 232 "data/maps/OneIsland_Gym/scripts.pory"
+	msgbox OneIsland_Gym_EventScript_Rematch_Text_0
+# 233 "data/maps/OneIsland_Gym/scripts.pory"
+	release
+	end
+
+OneIsland_Gym_EventScript_Rematch_5:
+# 238 "data/maps/OneIsland_Gym/scripts.pory"
+	msgbox OneIsland_Gym_EventScript_Rematch_Text_2
+# 239 "data/maps/OneIsland_Gym/scripts.pory"
+	release
+	end
+
+
 OneIsland_Gym_EventScript_Socket_Text_0:
-# 25 "data/maps/OneIsland_Gym/scripts.pory"
+# 31 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "{PLAYER} plugged in one end of a cord.\p"
 	.string "The other end goes in another socket.\n"
 	.string "It reaches two along, and no further.$"
 
 OneIsland_Gym_EventScript_Socket_Text_1:
-# 30 "data/maps/OneIsland_Gym/scripts.pory"
+# 36 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "The other end clicked in, and the two\n"
 	.string "shapes lit up!$"
 
 OneIsland_Gym_EventScript_Socket_Text_2:
-# 33 "data/maps/OneIsland_Gym/scripts.pory"
+# 39 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "{PLAYER} pulled the cord out, both\n"
 	.string "ends of it.$"
 
 OneIsland_Gym_EventScript_Socket_Text_3:
-# 36 "data/maps/OneIsland_Gym/scripts.pory"
+# 42 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "The cord won't reach that far.$"
 
 OneIsland_Gym_EventScript_Socket_Text_4:
-# 39 "data/maps/OneIsland_Gym/scripts.pory"
+# 45 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "All three cords are in the board. Pull\n"
 	.string "one out first.$"
 
 OneIsland_Gym_EventScript_Socket_Text_5:
-# 41 "data/maps/OneIsland_Gym/scripts.pory"
+# 47 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "Both cords are in the board. Pull one\n"
 	.string "out first.$"
 
 OneIsland_Gym_EventScript_Socket_Text_6:
-# 45 "data/maps/OneIsland_Gym/scripts.pory"
+# 51 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "{PLAYER} took the loose end out\n"
 	.string "again.$"
 
 OneIsland_Gym_EventScript_Guide_Text_0:
-# 66 "data/maps/OneIsland_Gym/scripts.pory"
+# 72 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "That's the League's first Badge, and\n"
 	.string "you're the first to have it! One\l"
 	.string "Island's very proud of you.$"
 
 OneIsland_Gym_EventScript_Guide_Text_1:
-# 68 "data/maps/OneIsland_Gym/scripts.pory"
+# 74 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "Hey, Champion! Welcome to the first Gym\n"
 	.string "in the Sevii League!\p"
 	.string "Celio wired this place himself. Every\n"
@@ -356,19 +443,19 @@ OneIsland_Gym_EventScript_Guide_Text_1:
 	.string "moves!$"
 
 OneIsland_Gym_EventScript_Statue_Text_0:
-# 76 "data/maps/OneIsland_Gym/scripts.pory"
+# 82 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "One Island Pokémon Gym\p"
 	.string "Celio's certified Trainers:\n"
 	.string "{PLAYER}$"
 
 OneIsland_Gym_EventScript_Statue_Text_1:
-# 78 "data/maps/OneIsland_Gym/scripts.pory"
+# 84 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "One Island Pokémon Gym\p"
 	.string "Celio's certified Trainers:\n"
 	.string "None yet.$"
 
 OneIsland_Gym_EventScript_Counter_Text_0:
-# 85 "data/maps/OneIsland_Gym/scripts.pory"
+# 91 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "It's a box with a dial. The needle hasn't\n"
 	.string "come back out of the red since your\l"
 	.string "battle with Celio.\p"
@@ -376,14 +463,14 @@ OneIsland_Gym_EventScript_Counter_Text_0:
 	.string "compliments of Grand Table”.$"
 
 OneIsland_Gym_EventScript_Counter_Text_1:
-# 87 "data/maps/OneIsland_Gym/scripts.pory"
+# 93 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "It's a box with a dial. The needle's\n"
 	.string "resting in the green.\p"
 	.string "A little plate says “With the\n"
 	.string "compliments of Grand Table”.$"
 
 OneIsland_Gym_EventScript_Celio_Text_0:
-# 100 "data/maps/OneIsland_Gym/scripts.pory"
+# 109 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "Ember Spa rang? Too hot by how much?\n"
 	.string "Nine degrees?\p"
 	.string "Oh no. Sorry. That'll be the relay. I\n"
@@ -393,19 +480,21 @@ OneIsland_Gym_EventScript_Celio_Text_0:
 	.string "way round.$"
 
 OneIsland_Gym_EventScript_Celio_Text_1:
-# 102 "data/maps/OneIsland_Gym/scripts.pory"
-	.string "{PLAYER} took the relay from Celio!$"
-
-OneIsland_Gym_EventScript_Celio_Text_2:
-# 105 "data/maps/OneIsland_Gym/scripts.pory"
-	.string "It goes in the back of the counter, the\n"
-	.string "box with the dial. Mind the steam.\p"
+# 111 "data/maps/OneIsland_Gym/scripts.pory"
+	.string "Give it to the attendant at the Spa.\n"
+	.string "She'll know the box, it's the one with\l"
+	.string "the dial. Mind the steam.\p"
 	.string "I'd go myself, but somebody might come\n"
 	.string "for a battle. You, for example! Whenever\l"
 	.string "you're ready.$"
 
+OneIsland_Gym_EventScript_Celio_Text_2:
+# 119 "data/maps/OneIsland_Gym/scripts.pory"
+	.string "Oh! I never actually gave you the relay,\n"
+	.string "did I? Sorry. Here it is.$"
+
 OneIsland_Gym_EventScript_Celio_Text_3:
-# 111 "data/maps/OneIsland_Gym/scripts.pory"
+# 127 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "It works? And the needle went into the\n"
 	.string "red, then came back? How long did it\l"
 	.string "take?\p"
@@ -417,19 +506,19 @@ OneIsland_Gym_EventScript_Celio_Text_3:
 	.string "this!$"
 
 OneIsland_Gym_EventScript_Celio_Text_4:
-# 113 "data/maps/OneIsland_Gym/scripts.pory"
+# 129 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "Grand Table gave us a counter for every\n"
 	.string "Gym, you know. They're paying for all of\l"
 	.string "it. I ought to read the manual properly.$"
 
 OneIsland_Gym_EventScript_Celio_Text_5:
-# 119 "data/maps/OneIsland_Gym/scripts.pory"
-	.string "The relay goes in the back of the\n"
-	.string "counter at Ember Spa, up Kindle Road.\l"
-	.string "Sorry to send you so far!$"
+# 135 "data/maps/OneIsland_Gym/scripts.pory"
+	.string "The relay's for the attendant at Ember\n"
+	.string "Spa, up Kindle Road. Sorry to send you\l"
+	.string "so far!$"
 
 OneIsland_Gym_EventScript_Celio_Text_6:
-# 122 "data/maps/OneIsland_Gym/scripts.pory"
+# 138 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "Seven to go! Two Island's the nearest.\n"
 	.string "It's twenty minutes on the ferry, or\l"
 	.string "nineteen with the wind behind you.\p"
@@ -439,12 +528,12 @@ OneIsland_Gym_EventScript_Celio_Text_6:
 	.string "are kind, and somebody will know.$"
 
 OneIsland_Gym_EventScript_Defeated_Text_0:
-# 131 "data/maps/OneIsland_Gym/scripts.pory"
+# 147 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "{PLAYER} received the Alloy Badge\n"
 	.string "from Celio!$"
 
 OneIsland_Gym_EventScript_Defeated_Text_1:
-# 135 "data/maps/OneIsland_Gym/scripts.pory"
+# 151 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "It's the first one we've ever given out.\n"
 	.string "I polished it twice. Three times, if you\l"
 	.string "count this morning.\p"
@@ -459,35 +548,65 @@ OneIsland_Gym_EventScript_Defeated_Text_1:
 	.string "{PLAYER}!$"
 
 OneIsland_Gym_EventScript_Dirk_Text_0:
-# 152 "data/maps/OneIsland_Gym/scripts.pory"
+# 168 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "Two pads in every room out here, mate.\n"
 	.string "Once you've seen a shape, you know\l"
 	.string "which room it belongs to. Write it down!$"
 
 OneIsland_Gym_EventScript_Orrin_Text_0:
-# 166 "data/maps/OneIsland_Gym/scripts.pory"
+# 182 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "Cords go in and out as often as you\n"
 	.string "like. If you're stuck, go back to the\l"
 	.string "first room and try another pair.$"
 
 OneIsland_Gym_EventScript_Wes_Text_0:
-# 184 "data/maps/OneIsland_Gym/scripts.pory"
+# 200 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "You'll want all three cords in the board\n"
 	.string "to reach the diamond.$"
 
 OneIsland_Gym_EventScript_WesCord_Text_0:
-# 190 "data/maps/OneIsland_Gym/scripts.pory"
+# 206 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "Here, this is the spare. Celio leaves it\n"
 	.string "with me, because I'm the one who always\l"
 	.string "knows where things are.$"
 
 OneIsland_Gym_EventScript_WesCord_Text_1:
-# 193 "data/maps/OneIsland_Gym/scripts.pory"
+# 209 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "{PLAYER} got a third cord for the\n"
 	.string "board!$"
 
+OneIsland_Gym_EventScript_Rematch_Text_0:
+# 232 "data/maps/OneIsland_Gym/scripts.pory"
+	.string "Sorry, I'm still mending the team from\n"
+	.string "earlier. Tomorrow, please? I'll be ready\l"
+	.string "by nine. Nine-ish.$"
+
+OneIsland_Gym_EventScript_Rematch_Text_1:
+# 236 "data/maps/OneIsland_Gym/scripts.pory"
+	.string "Another battle? Oh, yes please. I've\n"
+	.string "rebuilt the whole team since last time.\l"
+	.string "Well, retrained. Rebuilt sounds like I\l"
+	.string "took them apart.\p"
+	.string "Shall we?$"
+
+OneIsland_Gym_EventScript_Rematch_Text_2:
+# 238 "data/maps/OneIsland_Gym/scripts.pory"
+	.string "Oh. Of course. Sorry, I'll stop asking.\n"
+	.string "No, I won't, actually.$"
+
+OneIsland_Gym_EventScript_Rematch_Text_3:
+# 242 "data/maps/OneIsland_Gym/scripts.pory"
+	.string "Right! Here's everything I've got, to\n"
+	.string "three decimal places.$"
+
+OneIsland_Gym_EventScript_Rematch_Text_4:
+# 246 "data/maps/OneIsland_Gym/scripts.pory"
+	.string "Come back tomorrow? I'll have changed\n"
+	.string "something. Probably the wrong thing,\l"
+	.string "but something.$"
+
 OneIsland_Gym_Text_Intro::
-# 140 "data/maps/OneIsland_Gym/scripts.pory"
+# 156 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "You found the way through! Was it three\n"
 	.string "cords? I hoped it would be three.\p"
 	.string "I've never had a challenger before. I've\n"
@@ -499,36 +618,41 @@ OneIsland_Gym_Text_Intro::
 	.string "Sorry, was that too loud? Let's begin!$"
 
 OneIsland_Gym_Text_Defeat::
-# 144 "data/maps/OneIsland_Gym/scripts.pory"
+# 160 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "Everything was connected properly, and\n"
 	.string "you still beat me. How wonderful!$"
 
 OneIsland_Gym_Text_DirkIntro::
-# 156 "data/maps/OneIsland_Gym/scripts.pory"
+# 172 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "They said it was a Steel Gym. I said, “I\n"
 	.string "play metal.” And here I am!$"
 
 OneIsland_Gym_Text_DirkDefeat::
-# 160 "data/maps/OneIsland_Gym/scripts.pory"
+# 176 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "That's my encore over.$"
 
 OneIsland_Gym_Text_OrrinIntro::
-# 170 "data/maps/OneIsland_Gym/scripts.pory"
+# 186 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "I used to dig for ore on Mt. Ember. Now I\n"
 	.string "stand about in a nice clean room. My\l"
 	.string "Pokémon miss the digging!$"
 
 OneIsland_Gym_Text_OrrinDefeat::
-# 174 "data/maps/OneIsland_Gym/scripts.pory"
+# 190 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "You've hit rock bottom. No, hang on. I\n"
 	.string "have.$"
 
 OneIsland_Gym_Text_WesIntro::
-# 202 "data/maps/OneIsland_Gym/scripts.pory"
+# 218 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "I carried every bit of this Gym off the\n"
 	.string "ferry. Let's see if you can carry\l"
 	.string "yourself!$"
 
 OneIsland_Gym_Text_WesDefeat::
-# 206 "data/maps/OneIsland_Gym/scripts.pory"
+# 222 "data/maps/OneIsland_Gym/scripts.pory"
 	.string "Dropped it.$"
+
+OneIsland_Gym_Text_RematchDefeat::
+# 251 "data/maps/OneIsland_Gym/scripts.pory"
+	.string "Beaten again, and by more than last\n"
+	.string "time. I measured.$"

@@ -554,6 +554,25 @@ const u32 gObjectEventPic_GrandTableCounter[] = INCGFX_U32("graphics/object_even
 const u16 gObjectEventPal_GrandTableCounter[] = INCGFX_U16("graphics/object_events/palettes/grand_table_counter.pal", ".gbapal");
 const u32 gObjectEventPic_Crag[] = INCGFX_U32("graphics/object_events/pics/people/crag.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Crag[] = INCGFX_U16("graphics/object_events/palettes/crag.pal", ".gbapal");
+const u32 gObjectEventPic_Morty[] = INCGFX_U32("graphics/object_events/pics/people/morty.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Morty[] = INCGFX_U16("graphics/object_events/palettes/morty.pal", ".gbapal");
+const u32 gObjectEventPic_Wisp[] = INCGFX_U32("graphics/object_events/pics/misc/wisp.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u16 gObjectEventPal_Wisp[] = INCGFX_U16("graphics/object_events/palettes/wisp.pal", ".gbapal");
+const u32 gObjectEventPic_BigCounter[] = INCGFX_U32("graphics/object_events/pics/misc/big_counter.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u16 gObjectEventPal_BigCounter[] = INCGFX_U16("graphics/object_events/palettes/big_counter.pal", ".gbapal");
+const u32 gObjectEventPic_Looker[] = INCGFX_U32("graphics/object_events/pics/people/looker.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Looker[] = INCGFX_U16("graphics/object_events/palettes/looker.pal", ".gbapal");
+const u16 gObjectEventPal_CourtneyPlain[] = INCGFX_U16("graphics/object_events/palettes/courtney_plain.pal", ".gbapal");
+const u32 gObjectEventPic_Cassia[] = INCGFX_U32("graphics/object_events/pics/people/cassia.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Cassia[] = INCGFX_U16("graphics/object_events/palettes/cassia.pal", ".gbapal");
+// Orchid: Matt, Team Torrent's leader (dev_scripts/matt_sprite/install.py)
+const u32 gObjectEventPic_Matt[] = INCGFX_U32("graphics/object_events/pics/people/matt.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Matt[] = INCGFX_U16("graphics/object_events/palettes/matt.pal", ".gbapal");
+// Orchid: Marlin Co.'s pallets of water drums, Unit 2 (dev_scripts/water_plant/w7_sprites.py)
+const u32 gObjectEventPic_MarlinPallet[] = INCGFX_U32("graphics/object_events/pics/misc/marlin_pallet.png", ".4bpp");
+const u16 gObjectEventPal_MarlinPallet[] = INCGFX_U16("graphics/object_events/palettes/marlin_pallet.pal", ".gbapal");
+const u32 gObjectEventPic_Linden[] = INCGFX_U32("graphics/object_events/pics/people/linden.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Linden[] = INCGFX_U16("graphics/object_events/palettes/linden.pal", ".gbapal");
 const u32 gObjectEventPic_PurpleMochi[] = INCGFX_U32("graphics/object_events/pics/misc/purple_mochi.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_PurpleMochi[] = INCGFX_U16("graphics/object_events/palettes/purple_mochi.pal", ".gbapal");
 const u32 gObjectEventPic_SageLeader[] = INCGFX_U32("graphics/object_events/pics/people/sage_leader.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -603,6 +622,7 @@ const u16 gObjectEventPic_WorkerF[] = INCGFX_U16("graphics/object_events/pics/pe
 const u16 gObjectEventPic_Celio[] = INCGFX_U16("graphics/object_events/pics/people/celio.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Lorelei[] = INCGFX_U16("graphics/object_events/pics/people/lorelei.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Lance[] = INCGFX_U16("graphics/object_events/pics/people/lance.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_Channeler[] = INCGFX_U16("graphics/object_events/pics/people/channeler.png", ".4bpp", "-mwidth 2 -mheight 4");
 #if IS_FRLG
 
 const u16 gObjectEventPic_RedNormal[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -657,7 +677,6 @@ const u16 gObjectEventPic_PicnickerFrlg[] = INCGFX_U16("graphics/object_events/p
 const u16 gObjectEventPic_CooltrainerM[] = INCGFX_U16("graphics/object_events/pics/people/cooltrainer_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_CooltrainerF[] = INCGFX_U16("graphics/object_events/pics/people/cooltrainer_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_PokeManiacFrlg[] = INCGFX_U16("graphics/object_events/pics/people/poke_maniac_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_Channeler[] = INCGFX_U16("graphics/object_events/pics/people/channeler.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_RocketF[] = INCGFX_U16("graphics/object_events/pics/people/rocket_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_SwimmerMWater[] = INCGFX_U16("graphics/object_events/pics/people/swimmer_m_water.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_SwimmerFWater[] = INCGFX_U16("graphics/object_events/pics/people/swimmer_f_water.png", ".4bpp", "-mwidth 2 -mheight 4");

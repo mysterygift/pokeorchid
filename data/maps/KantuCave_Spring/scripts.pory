@@ -1,0 +1,121 @@
+// Kantu Cave's Spring: Courtney, her last heater, and the arrest (W6, docs/orchid/water_plant.md "Courtney on Kantu Peak").
+// While the heater is on the room is lit red (src/kantu_cave.c). Beating her sets FLAG_KANTU_COURTNEY_DEFEATED and moves the water plant
+// straight to WATER_PLANT_COURTNEY_BEATEN, so the Peak and the falls are cold again on the way down
+mapscripts KantuCave_Spring_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        callnative(KantuCave_DrawHeaters)
+    }
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_KANTU_SPRING_HIDE_HELP)
+        if (flag(FLAG_KANTU_COURTNEY_DEFEATED)) {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+}
+
+script KantuCave_Spring_EventScript_Heater5 {
+    if (flag(FLAG_KANTU_COURTNEY_DEFEATED)) {
+        msgbox(format("The heater is cold. Somebody has taken its fuel away."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("The heater is roaring, and the ice above it drips without a pause."), MSGBOX_SIGN)
+    }
+}
+
+script KantuCave_Spring_EventScript_Courtney {
+    lockall
+    setvar(VAR_TEMP_1, 1)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) == 10) {
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_right, face_up))
+    } elif (var(VAR_0x8004) == 12) {
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_left, face_up))
+    } else {
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(face_up))
+    }
+    waitmovement(0)
+    playbgm(MUS_ENCOUNTER_AQUA, FALSE)
+    msgbox(format("Courtney: You are late, but I allowed for that."))
+    closemessage
+    applymovement(LOCALID_SPRING_COURTNEY, moves(face_down))
+    waitmovement(0)
+    msgbox(format("Courtney: This ice is older than every town in Tosa, and today it melts.\pCourtney: It will all go down at once, and it will take the site with it.\pCourtney: It will take the wells, and the roads, and everybody on them."))
+    msgbox(format("Courtney: The Pokémon were here first. I am only giving them the room back.\pCourtney: Shelly calls it clearing the coast, and I promised her my half."))
+    msgbox(format("Courtney: You are wondering why I would do all this for Shelly.\pCourtney: Team Magma was defeated years ago, and the others went home.\pCourtney: I had no home to go to. I found a boiler, and I looked after it."))
+    msgbox(format("Courtney: Shelly had been my enemy for years, and she came and found me.\pCourtney: She brought me soup. Then she asked me to come to Tosa with her."))
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_SHELLY) {
+        msgbox(format("Courtney: She has left the team now. I told her I had one thing to finish."))
+    } else {
+        msgbox(format("Courtney: She still rings me every night to ask if I have eaten."))
+    }
+    callnative(KantuCave_CountHeatersOff)
+    if (var(VAR_RESULT) == 5) {
+        msgbox(format("Courtney: You have turned off five of my heaters. You may try for the sixth."))
+    } else {
+        msgbox(format("Courtney: You have been turning my heaters off. You may try for this one."))
+    }
+    closemessage
+    trainerbattle_no_intro(TRAINER_COURTNEY_KANTU, format("That was not in the plan."))
+
+    // Meru has come up behind the player, with two Rangers
+    clearflag(FLAG_TEMP_KANTU_SPRING_HIDE_HELP)
+    addobject(LOCALID_SPRING_MERU)
+    applymovement(LOCALID_SPRING_MERU, moves(walk_up * 7))
+    waitmovement(0)
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_down))
+    waitmovement(0)
+    msgbox(format("Meru: There are Lotad in those pools, and Marill. Where do they go?"))
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_up))
+    waitmovement(0)
+    msgbox(format("Courtney: They float."))
+    msgbox(format("Meru: They float down a cliff?"))
+    msgbox(format("Courtney: I did not have a column for that.\pCourtney: I should have had a column."))
+    closemessage
+
+    // The player shuts the last heater, and the red light goes out
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_right, walk_up * 2, walk_right, walk_up, face_up))
+    waitmovement(0)
+    playse(SE_M_ICY_WIND)
+    callnative(KantuCave_PutOutLight)
+    waitse
+    msgbox(format("{PLAYER} turned off the heater."))
+    closemessage
+    delay(30)
+    applymovement(LOCALID_SPRING_COURTNEY, moves(face_right))
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_left))
+    waitmovement(0)
+    msgbox(format("Courtney: You are looking for a second boiler, but there isn't one this time.\pCourtney: I kept this gauge from the sea plant. I was going to show Shelly."))
+    msgbox(format("Courtney: Please tell her that I kept my promise for as long as I could."))
+    closemessage
+
+    // The arrest
+    addobject(LOCALID_SPRING_RANGER_M)
+    addobject(LOCALID_SPRING_RANGER_F)
+    applymovement(LOCALID_SPRING_RANGER_M, moves(walk_up * 4, walk_left, walk_up * 7, face_right))
+    applymovement(LOCALID_SPRING_RANGER_F, moves(delay_16 * 4, walk_up * 4, walk_left, walk_up * 4, walk_right, walk_up, walk_right, walk_up * 2, face_left))
+    waitmovement(LOCALID_SPRING_RANGER_M)
+    waitmovement(LOCALID_SPRING_RANGER_F)
+    applymovement(LOCALID_SPRING_COURTNEY, moves(face_down))
+    applymovement(LOCALID_SPRING_MERU, moves(walk_up, face_up))
+    waitmovement(LOCALID_SPRING_MERU)
+    msgbox(format("Meru: It's cold up here, isn't it? You can warm up by walking."))
+    msgbox(format("Courtney: May I stay for one minute? I would like to see it reach zero."))
+    closemessage
+    delay(60)
+    applymovement(LOCALID_SPRING_COURTNEY, moves(face_right))
+    waitmovement(0)
+    msgbox(format("Courtney: Matt is on a ship. The papers are in Unit 2, at the Industrial Park.\pCourtney: I don't mind telling you. Matt has never once brought me soup."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_SPRING_COURTNEY)
+    removeobject(LOCALID_SPRING_MERU)
+    removeobject(LOCALID_SPRING_RANGER_M)
+    removeobject(LOCALID_SPRING_RANGER_F)
+    setflag(FLAG_TEMP_KANTU_SPRING_HIDE_HELP)
+    setflag(FLAG_KANTU_COURTNEY_DEFEATED)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_WARM_RIVER) {
+        setvar(VAR_WATER_PLANT_STATE, WATER_PLANT_COURTNEY_BEATEN)
+    }
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+}

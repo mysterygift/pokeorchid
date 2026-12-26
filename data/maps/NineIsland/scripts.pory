@@ -1,0 +1,142 @@
+mapscripts NineIsland_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_NINE_ISLAND)
+        if (var(VAR_SEVII_NINE) >= SEVII_NINE_TICKET) {
+            setobjectxyperm(LOCALID_NINE_TICKET_SELLER, 26, 16)
+            setobjectmovementtype(LOCALID_NINE_TICKET_SELLER, MOVEMENT_TYPE_FACE_LEFT)
+        }
+    }
+}
+
+// Grand Table sells tickets up the Rock. Lee's people, and the measurers have them too (S9)
+script NineIsland_EventScript_TicketSeller {
+    lock
+    faceplayer
+    if (var(VAR_SEVII_STORY) >= SEVII_STORY_QUAKE) {
+        msgbox(format("After that shake, the Rock's closed until further notice. Refunds are at Resort Gorgeous.\pI'll let you in, though. You look like you know your way."))
+        release
+        end
+    }
+    if (var(VAR_SEVII_NINE) >= SEVII_NINE_TICKET) {
+        msgbox(format("Enjoy the Rock! Mind the ladders. Mind the nests. Don't mind the people with the instruments."))
+        release
+        end
+    }
+    if (flag(FLAG_SEVII_NINE_SWEEPER)) {
+        msgbox(format("Navel Rock, by Grand Table! Tickets just in, still warm from the… Oh. You've come to sweep the steps?\p…The keeper sent you, didn't she. All right, all right. Up you go, and mind you do sweep."))
+        goto(NineIsland_EventScript_TicketSellerStepAside)
+    }
+    msgbox(format("Navel Rock, by Grand Table! The tickets came this morning.\pUp to Ho-Oh's nest and down to Lugia's, ¥1,500. Guaranteed nests! Will you buy one?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("No ticket, no Rock. I'm sorry, but it's the rule. Somebody made it this week."))
+        release
+        end
+    }
+    checkmoney(1500)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Ah, you're a little short. Come back when the till's happier."))
+        release
+        end
+    }
+    removemoney(1500)
+    playse(SE_SHOP)
+    msgbox(format("Thank you very much! Here's your ticket. I'll hold on to it for you. It's mostly for show."))
+    goto(NineIsland_EventScript_TicketSellerStepAside)
+}
+
+script NineIsland_EventScript_TicketSellerStepAside {
+    closemessage
+    applymovement(LOCALID_NINE_TICKET_SELLER, NineIsland_Movement_StepAside)
+    waitmovement(0)
+    setobjectxyperm(LOCALID_NINE_TICKET_SELLER, 26, 16)
+    setvar(VAR_SEVII_NINE, SEVII_NINE_TICKET)
+    release
+    end
+}
+
+movement NineIsland_Movement_StepAside {
+    walk_right
+    walk_down
+    face_left
+}
+
+script NineIsland_EventScript_ShrineKeeper {
+    lock
+    faceplayer
+    msgbox(format("Welcome to Nine Island. I look after the Rock, as my mother did.\pTwo great birds nested up there once, one at the very top and one at the very bottom. That was in her grandmother's time.\pThey left one evening, together. Nobody here frightened them off. We still sweep the steps, just in case."))
+    if (var(VAR_SEVII_NINE) < SEVII_NINE_TICKET && !flag(FLAG_SEVII_NINE_SWEEPER)) {
+        msgbox(format("Tickets! For the Rock! My mother would have laughed until she cried.\pTell that young man you've come to sweep the steps. Everyone who sweeps goes up for nothing. It's always been the rule."))
+        setflag(FLAG_SEVII_NINE_SWEEPER)
+    }
+    release
+    end
+}
+
+script NineIsland_EventScript_Stall {
+    lock
+    faceplayer
+    message(format("Hello! All this came over on the same boat as you."))
+    waitmessage
+    pokemart(NineIsland_Stall)
+    msgbox(format("Thanks! Mind the steps. They're steeper with shopping."))
+    release
+    end
+}
+
+mart NineIsland_Stall {
+    ITEM_DRAGON_FANG
+    ITEM_DRAGON_GEM
+    ITEM_HABAN_BERRY
+}
+
+script NineIsland_EventScript_Hiker {
+    msgbox(format("I've climbed Mt. Ember and walked every yard of Sevault Canyon. This is the last one on my list.\pAfter that I'll need a new list."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_Girl {
+    msgbox(format("I'm Ho-Oh! I live at the top. He's Lugia, so he has to stay at the bottom of the stairs."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_Boy {
+    msgbox(format("I'm always Lugia. It's fine. Lugia can hold his breath for an hour.\p… … …\pThat was practice."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_Woman {
+    msgbox(format("I came for a weekend to see the Rock. That was four years ago.\pPeople kept asking whether I'd like to stay for supper, and I kept saying yes."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_Camper {
+    msgbox(format("You're the first person I've seen with seven of those Badges! The sailor won't bring just anybody, you know. I had to promise to wash his boat."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_OldMan {
+    msgbox(format("One to Seven, and then Nine. The fellow who made the map counted a sandbank, and in the morning it had gone. That's all there is to it."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_OldWoman {
+    msgbox(format("Don't you listen to him. There was an Eight Island. My aunt had a lovely little place there.\pIt moved."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_Pokefan {
+    msgbox(format("I'm over from Vermilion City with my sister. We'd never have done this crossing when we were girls. It was too rough.\pThen there was that accident in Hoenn, years ago, and now look at it. Like a pond!"), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_IslandSign {
+    msgbox(format("NINE ISLAND\nThe village under the Rock."), MSGBOX_SIGN)
+}
+
+script NineIsland_EventScript_RockSign {
+    msgbox(format("NAVEL ROCK\nMind your head. Mind the birds."), MSGBOX_SIGN)
+}
+
+script NineIsland_EventScript_GuestHouseSign {
+    msgbox(format("Guest houses: one to the right, one up the steps.\nSupper's at seven, or whenever you arrive."), MSGBOX_SIGN)
+}
+
+// The Gym's door, while Lance is up the Rock (sLockedDoors)
+script NineIsland_EventScript_GymNotice {
+    lockall
+    msgbox(format("The doors are locked. There's a notice on them in a large, bold hand.\p“I am needed on the Rock. The League will wait, and so will I. Lance”"))
+    releaseall
+    end
+}

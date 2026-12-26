@@ -1,4 +1,5 @@
 #include "global.h"
+#include "abyssal_ruins.h"
 #include "allotment.h"
 #include "cottage.h"
 #include "battle_setup.h"
@@ -44,6 +45,7 @@
 #include "vs_seeker.h"
 #include "wild_encounter.h"
 #include "wild_encounter_ow.h"
+#include "water_plant.h"
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
 #include "constants/field_poison.h"
@@ -183,6 +185,12 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         return TRUE;
 
     if (TryRunOnFrameMapScript() == TRUE)
+        return TRUE;
+
+    if (WaterPlant_TryCall()) // Orchid: Meru rings about the river, in whichever town the player reaches
+        return TRUE;
+
+    if (SeviiStory_TryCall()) // Orchid: Celio rings once Holon's done, and the weather turns
         return TRUE;
 
     if (input->pressedBButton && TrySetupDiveEmergeScript() == TRUE)
@@ -683,6 +691,8 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *position, u8 metat
         else
             return EventScript_CannotUseWaterfall;
     }
+    if (MetatileBehavior_IsWhirlpool(metatileBehavior) == TRUE) // Orchid: HM05
+        return TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) ? EventScript_UseWhirlpool : EventScript_CannotUseWhirlpool;
     return NULL;
 }
 
@@ -720,7 +730,7 @@ bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior
         return TRUE;
     if (TryStartMiscWalkingScripts(metatileBehavior) == TRUE)
         return TRUE;
-    if (SeviiColdCount_Step())
+    if (SeviiColdCount_Step() || SeviiVault_Step())
         return TRUE;
     if (TryStartStepCountScript(metatileBehavior) == TRUE)
         return TRUE;
@@ -844,6 +854,8 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     }
 
     if (SafariZoneTakeStep() == TRUE)
+        return TRUE;
+    if (AbyssalRuins_TakeStep() == TRUE)
         return TRUE;
     if (Ranch_TryRing()) // Orchid: Deng, with news
         return TRUE;

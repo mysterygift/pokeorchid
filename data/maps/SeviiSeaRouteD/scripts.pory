@@ -1,9 +1,130 @@
 mapscripts SeviiSeaRouteD_MapScripts {}
 
 script SeviiSeaRouteD_EventScript_Swimmer1 {
-    msgbox(format("Seven Island is west and Six Island is east."), MSGBOX_NPC)
+    msgbox(format("Seven Island's west and Six Island's east. It's a long way, but the water's lovely."), MSGBOX_NPC)
 }
 
 script SeviiSeaRouteD_EventScript_Swimmer2 {
-    msgbox(format("Seven Island is west and Six Island is east."), MSGBOX_NPC)
+    msgbox(format("That dark water's Soval Trench. It goes down further than anybody's been.\pI float over it sometimes and look. It's like being in a plane."), MSGBOX_NPC)
 }
+
+script SeviiSeaRouteD_EventScript_Cadoc {
+    trainerbattle_single(TRAINER_CADOC, SeviiSeaRouteD_Text_CadocIntro, SeviiSeaRouteD_Text_CadocDefeat)
+    msgbox(format("There's a cave at the north end of the trench, right at the bottom. A boulder came down over it years ago, and nobody's shifted it since."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD_Text_CadocIntro {
+    format("There's nothing under us but sea! Doesn't that make you want to battle?")
+}
+
+text SeviiSeaRouteD_Text_CadocDefeat {
+    format("Now it makes me want a towel.")
+}
+
+script SeviiSeaRouteD_EventScript_Thalassa {
+    trainerbattle_single(TRAINER_THALASSA, SeviiSeaRouteD_Text_ThalassaIntro, SeviiSeaRouteD_Text_ThalassaDefeat)
+    msgbox(format("There are two trenches here, did you know? The little one's just east of us, and hardly anybody bothers with it."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD_Text_ThalassaIntro {
+    format("You came all this way south? Nobody comes south! Let's make it worth your while.")
+}
+
+text SeviiSeaRouteD_Text_ThalassaDefeat {
+    format("Oh, that was worth mine!")
+}
+
+// in the lagoon over the head of the small chasm, which you dive into
+script SeviiSeaRouteD_EventScript_Morwenna {
+    trainerbattle_single(TRAINER_MORWENNA, SeviiSeaRouteD_Text_MorwennaIntro, SeviiSeaRouteD_Text_MorwennaDefeat)
+    msgbox(format("The water's warm here, straight up from the trench. My Pokémon say it hums. I can't hear it."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD_Text_MorwennaIntro {
+    format("You came up from the deep water? So did I. Let's see what else we've got in common!")
+}
+
+text SeviiSeaRouteD_Text_MorwennaDefeat {
+    format("Not that, then.")
+}
+
+// ---- the longer sea route (dev_scripts/sevii_sea_routes/install.py writes from here to the end mark)
+
+script SeviiSeaRouteD_EventScript_Corwen {
+    trainerbattle_single(TRAINER_CORWEN, SeviiSeaRouteD_Text_CorwenIntro, SeviiSeaRouteD_Text_CorwenDefeat)
+    msgbox(format("The Murkrow here pinch my lunch every day. I've stopped bringing any."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD_Text_CorwenIntro {
+    format("I train in the dark wood on Raven Isle. Nobody comes to bother me. Well, nearly nobody.")
+}
+
+text SeviiSeaRouteD_Text_CorwenDefeat {
+    format("Good! That's the most fun I've had all week.")
+}
+
+script SeviiSeaRouteD_EventScript_Idris {
+    trainerbattle_single(TRAINER_IDRIS, SeviiSeaRouteD_Text_IdrisIntro, SeviiSeaRouteD_Text_IdrisDefeat)
+    msgbox(format("Rookery Rocks, they call these. Noisy in the spring."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD_Text_IdrisIntro {
+    format("The rocks round here are full of nests. Mind nothing dives on you!")
+}
+
+text SeviiSeaRouteD_Text_IdrisDefeat {
+    format("I think something just dived on me.")
+}
+
+script SeviiSeaRouteD_EventScript_Elin {
+    trainerbattle_single(TRAINER_ELIN, SeviiSeaRouteD_Text_ElinIntro, SeviiSeaRouteD_Text_ElinDefeat)
+    msgbox(format("Between the rocks it's just shallow enough to walk. Your shoes'll get wet, mind."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD_Text_ElinIntro {
+    format("The water barely moves out here. It's like swimming in a bath.")
+}
+
+text SeviiSeaRouteD_Text_ElinDefeat {
+    format("A warm bath, after that.")
+}
+
+script SeviiSeaRouteD_EventScript_Iolo {
+    trainerbattle_single(TRAINER_IOLO, SeviiSeaRouteD_Text_IoloIntro, SeviiSeaRouteD_Text_IoloDefeat)
+    msgbox(format("The fish here bite best at night. It's a bit spooky, mind."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD_Text_IoloIntro {
+    format("I came out to Raven Isle to fish where it's quiet. You've found me anyway!")
+}
+
+text SeviiSeaRouteD_Text_IoloDefeat {
+    format("No more quiet for me.")
+}
+
+script SeviiSeaRouteD_EventScript_Seren {
+    trainerbattle_single(TRAINER_SEREN, SeviiSeaRouteD_Text_SerenIntro, SeviiSeaRouteD_Text_SerenDefeat)
+    msgbox(format("On a clear night out here you can see every star there is."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD_Text_SerenIntro {
+    format("My name means star. Want to see me shine?")
+}
+
+text SeviiSeaRouteD_Text_SerenDefeat {
+    format("Oh, I've gone dim.")
+}
+
+script SeviiSeaRouteD_EventScript_Emrys {
+    trainerbattle_single(TRAINER_EMRYS, SeviiSeaRouteD_Text_EmrysIntro, SeviiSeaRouteD_Text_EmrysDefeat)
+    msgbox(format("There's a way through the wood if you look for it. I found it in the end."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD_Text_EmrysIntro {
+    format("Raven Isle's darker than it looks. I keep walking into trees!")
+}
+
+text SeviiSeaRouteD_Text_EmrysDefeat {
+    format("Ow. That one felt like a tree too.")
+}
+// ---- end of the longer sea route

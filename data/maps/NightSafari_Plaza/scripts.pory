@@ -15,6 +15,40 @@ script NightSafari_EventScript_DayNightObjects {
     }
 }
 
+// the berry feeders on the trails (src/night_safari.c)
+script NightSafari_EventScript_Feeder {
+    lockall
+    special(NightSafari_GetFeederInFront)
+    if (var(VAR_RESULT) == 2) {
+        msgbox(format("A feeder for the night's visitors. The tray is empty."))
+        releaseall
+        end
+    }
+    if (var(VAR_RESULT) == 1) {
+        msgbox(format("There are berries in the tray."))
+        releaseall
+        end
+    }
+    msgbox(format("The feeder's tray is empty. Put a berry in?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        releaseall
+        end
+    }
+    fadescreen(FADE_TO_BLACK) // as the allotments do: the map comes back from the Bag with its night colours
+    closemessage
+    special(Bag_ChooseBerry) // waits by itself
+    if (var(VAR_ITEM_ID) == ITEM_NONE) {
+        releaseall
+        end
+    }
+    removeitem(VAR_ITEM_ID)
+    special(NightSafari_StockFeeder)
+    special(DrawWholeMapView)
+    bufferitemname(STR_VAR_1, VAR_ITEM_ID)
+    msgbox(format("{PLAYER} put the {STR_VAR_1} in the tray."))
+    releaseall
+}
+
 script NightSafari_EventScript_PlantBerries {
     setberrytree(BERRY_TREE_NIGHT_SAFARI_1, BERRY_ID_LEPPA, BERRY_STAGE_BERRIES)
     setberrytree(BERRY_TREE_NIGHT_SAFARI_2, BERRY_ID_LUM, BERRY_STAGE_BERRIES)

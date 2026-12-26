@@ -102,7 +102,7 @@
 #define VAR_LOTAD_SIZE_RECORD                            0x404F
 #define VAR_TOSA_PORT_STATE                              0x4050
 #define VAR_TELOK_TOWN_STATE                             0x4051 // 0: aide waiting outside, 1: walking into Palm Labs, 2: flashback, 3: briefing, 4: intro done
-#define VAR_DEWFORD_TOWN_STATE                           0x4052 // Unused Var
+#define VAR_KANTU_CAVE_HEATERS                           0x4052 // Orchid: Kantu Cave's heaters, a bit for each, 1 when it's off (src/kantu_cave.c) (was VAR_DEWFORD_TOWN_STATE)
 #define VAR_LAVARIDGE_TOWN_STATE                         0x4053
 #define VAR_CURRENT_SECRET_BASE                          0x4054 // was probably allocated for VAR_FALLARBOR_TOWN_STATE at one point
 #define VAR_VERDANTURF_TOWN_STATE                        0x4055 // Unused Var
@@ -191,10 +191,10 @@
 #define VAR_NO_BAG_USE                                   0x40A8 // Orchid: B_VAR_NO_BAG_USE (1 = no Bag in Trainer battles); whiting out clears it
 #define VAR_CYCLING_CHALLENGE_STATE                      0x40A9
 #define VAR_SLATEPORT_MUSEUM_1F_STATE                    0x40AA
-#define VAR_TRICK_HOUSE_PUZZLE_1_STATE                   0x40AB
-#define VAR_TRICK_HOUSE_PUZZLE_2_STATE                   0x40AC
-#define VAR_TRICK_HOUSE_PUZZLE_3_STATE                   0x40AD
-#define VAR_TRICK_HOUSE_PUZZLE_4_STATE                   0x40AE
+#define VAR_NIGHT_SAFARI_FEEDERS_1                      0x40AB // Orchid: was the Trick House's puzzle 1-4 state; two Night Safari feeders each (src/night_safari.c)
+#define VAR_NIGHT_SAFARI_FEEDERS_2                      0x40AC
+#define VAR_NIGHT_SAFARI_FEEDERS_3                      0x40AD
+#define VAR_NIGHT_SAFARI_FEEDERS_4                      0x40AE
 #define VAR_TRICK_HOUSE_PUZZLE_5_STATE                   0x40AF
 #define VAR_TRICK_HOUSE_PUZZLE_6_STATE                   0x40B0
 #define VAR_TRICK_HOUSE_PUZZLE_7_STATE                   0x40B1

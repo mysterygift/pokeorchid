@@ -1,0 +1,9 @@
+mapscripts EightIsland_House1_MapScripts {}
+
+script EightIsland_House1_EventScript_OldWoman {
+    msgbox(format("When I was a girl, we saw lights under the water on calm nights. My mother said it was the old city, still awake."), MSGBOX_NPC)
+}
+
+script EightIsland_House1_EventScript_Boy {
+    msgbox(format("Do you think there's treasure down there? Billy thinks there is."), MSGBOX_NPC)
+}

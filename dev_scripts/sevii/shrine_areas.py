@@ -34,21 +34,29 @@ def whirl(n, phase=0.0):
     return im
 
 
+WHIRL0, EXIT = 0x200, 0x20C                                                      # gTileset_SeviiWhirl's whirlpool: six squares, three across (whirlpool.py)
+
+
 class Whirls(Sea):
-    """a sea with whirlpools in it: solid, like the rocks, 5 squares across"""
+    """a sea with whirlpools in it, after Heart Gold's: three squares across and two down, solid until Whirlpool calms one"""
     def __init__(self, w, h): super().__init__(w, h); self.whirls = []; self.shut = set()
 
-    def whirl(self, cx, cy, n=5):
-        x, y = cx - n // 2, cy - n // 2; c = {(x + i, y + j) for i in range(n) for j in range(n)}
-        if c & self.shut or any(not (0 <= a < self.w and 0 <= b < self.h) or self.g[b][a] != WATER for a, b in c): print('whirlpool on something', cx, cy)
-        self.whirls.append((x, y, n)); self.shut |= c
+    def whirl(self, x, y):
+        c = [(x + i, y + j) for j in range(2) for i in range(3)]
+        assert all(0 <= a < self.w and 0 <= b < self.h and self.g[b][a] == WATER for a, b in c), ('whirlpool on something', x, y)
+        for k, (a, b) in enumerate(c): self.g[b][a] = WHIRL0 + k
+        self.whirls.append((x, y)); self.shut |= set(c)
+
+    def calm(self, k):
+        """what Whirlpool does to the k-th one"""
+        x, y = self.whirls[k]
+        for j in range(2):
+            for i in range(3): self.g[y + j][x + i] = WATER; self.shut.discard((x + i, y + j))
+        return self
 
     def open(self, x, y): return (x, y) not in self.shut and super().open(x, y)
 
-    def picture(self, tiles, phase=0.0):
-        im = draw(self.g, tiles).convert('RGB')
-        for x, y, n in self.whirls: a = whirl(n * 16, phase); im.paste(a, (x * 16, y * 16), a)
-        return im
+    def picture(self, tiles=None): return draw(self.g, tiles or Tiles('sevii_whirl')).convert('RGB')
 
 
 PEAK = (0x73, ROCK, 0x75, 0x73, ROCK, 0x75, 0x7B, 0x7C, 0x7D, 0x74, 0x89, ROCK, ROCK)          # rock on rock: open at the back
@@ -56,11 +64,10 @@ PEAK_ON_GRASS = (0x70, ROCK, 0x72, 0x70, ROCK, 0x72, 0x78, 0x79, 0x7A, 0x74, 0x8
 TREE = [[0x1D4, 0x1D5], [0x1DC, 0x1DD]]
 
 
-RING = [(0, -14), *((a * x, b * y) for x, y in ((5, -13), (10, -10), (13, -5), (14, 0)) for a in (1, -1) for b in ((1, -1) if y else (1,)))]
-
-
-def whirl_sea(shut=False):
-    """north of route D. One ring of whirlpools, the same size, each touching the next, with one way in at the beach. Left and right match"""
+def whirl_sea():
+    """north of route D. The island sits in a ring of reefs two squares thick, square with its corners cut, like the rocks round
+    Mossdeep's lagoons. Four channels cross the ring, north, south, east and west, and a whirlpool fills each, so the island can
+    be seen from the route but reached only with Whirlpool (Marina gives it once the arc is over). Left and right match"""
     W, H = 40, 46; s = Whirls(W, H); cx, cy = 20, 18
     rows = lambda y, *half: {(cx + i, y + j) for j, n in enumerate(half) for i in range(-n, n + 1)}
     isle = rows(11, 4, 6, 7, 8, 8, 8, 8, 8, 8, 7, 6, 5, 4); s.islet(isle)
@@ -74,9 +81,13 @@ def whirl_sea(shut=False):
     s.g[23][cx - 1:cx + 2] = [0xAF, 0xCF, 0xCF]
     for x in (cx - 7, cx + 6): stamp(s.g, x, 16, TREE); stamp(s.g, x, 18, TREE)
     for x, y in ((-3, 19), (3, 19), (-3, 21), (3, 21)): s.g[y][cx + x] = 4
-    for x, y in RING: s.whirl(cx + x, cy + 1 + y)
-    if shut: s.whirl(cx, cy + 15)
-    s.spire((2, 3), (36, 3), (5, 38), (33, 38))
+    # the ring: x 7..33, y 5..32, two thick. Channels three wide at x 19..21 (top, bottom) and two tall at y 19..20 (sides)
+    top, bot, lft, rgt = 5, 31, 7, 32
+    for x in (*range(9, 19, 2), *range(22, 32, 2)): s.reef((x, top)); s.reef((x, bot))
+    for y in (*range(9, 19, 2), *range(21, 29, 2)): s.reef((lft, y)); s.reef((rgt, y))
+    s.spire((lft + 1, top + 2), (rgt - 1, top + 2), (lft + 1, bot - 2), (rgt - 1, bot - 2))                      # the cut corners
+    for x, y in ((19, top), (19, bot), (lft, 19), (rgt - 1, 19)): s.whirl(x, y)
+    s.spire((2, 3), (36, 3), (3, 38), (35, 38)); s.reef((13, 37), (25, 37))
     return s
 
 
@@ -106,12 +117,13 @@ def bronze_hollow():
     stamp(g, 17, 7, [[0xC3, 0xB1, 0xB1, 0xB2], [0xB8, 0xA1, 0xA1, 0xBA], [0xB8, 0xA1, 0xA1, 0xBA], [2, 2, 2, 2]])
     for x, y in ((4, 8), (4, 10), (6, 11), (18, 11), (16, 12), (6, 6)): stamp(g, x, y, TREE)
     for x, y in ((8, 9), (16, 10), (9, 13), (15, 9), (10, 12)): g[y][x] = 4
-    g[18][12], g[18][13] = 0x7C, 0x7C
-    im = draw(g, Tiles('sevii_islands')).convert('RGB'); T = Tiles('tosa_reserve_shrines').recolour(8, BRONZE)
-    house(im, T, ((0x215, 0x216), (0x21D, 0x21E)), 12, 5); house(im, T, ((0x206,), (0x20E,)), 10, 5); house(im, T, ((0x206,), (0x20E,)), 15, 5)
+    g[18][12], g[18][13] = 0x7C, 0x7C; g[17][12], g[17][13] = EXIT, EXIT                                         # the way out, back to the cave mouth
+    stamp(g, 12, 5, [[0x206, 0x207], [0x208, 0x209]]); stamp(g, 10, 5, [[0x20A], [0x20B]]); stamp(g, 15, 5, [[0x20A], [0x20B]])   # Tosa Reserve's shrine in bronze
+    im = draw(g, Tiles('sevii_whirl')).convert('RGB')
     return g, im, (('sage', 10, 9, 0), ('brendan/walking', 13, 12, 1)), ('lugia', 13, 9)
 
 
+ROOMS = {}                                                            # each cavern's floor, for the maps' collision (phase11.py)
 RED, DARKROCK = 0x271, 0x308                                          # open ground on the mountain, and Fiery Path's floor
 # walls round a floor, by which sides the floor is on: s n e w, s+e s+w n+e n+w, then only touching a corner: se sw ne nw
 FIERY = (0x274, 0x30C, 0x307, 0x306, 0x30F, 0x30E, 0x30B, 0x30A, 0x3C1, 0x3C2, 0x3C5, 0x3C4)
@@ -165,7 +177,7 @@ def vents():
     room = blob((11, 5, 11), (9, 6, 17), (8, 7, 19), (8, 8, 19), (9, 9, 18), (19, 10, 8), (20, 11, 7), (21, 12, 6), (21, 13, 6), (20, 14, 7), (14, 15, 13), (8, 16, 18), (6, 17, 20), (6, 18, 20), (6, 19, 19), (6, 20, 17), *((6, y, 6) for y in range(21, 26)),
                 (6, 26, 7), (7, 27, 18), (7, 28, 20), (8, 29, 20), (9, 30, 19), (9, 31, 19), (10, 32, 18), (22, 33, 6), (22, 34, 6), (22, 35, 6), (22, 36, 6), (22, 37, 5), (13, 38, 13), (12, 39, 13), (12, 40, 12), (13, 41, 9), (14, 42, 6))
     room -= blob((12, 17, 2), (12, 18, 2), (12, 19, 2)) | blob((15, 29, 2), (15, 30, 2), (15, 31, 2)) | blob((14, 6, 2), (14, 7, 2), (14, 8, 2))
-    g = volcano(W, H, room, steam=.2, seed=4); door(g, 12, 4); way_out(g, 16, 43)
+    g = volcano(W, H, room, steam=.2, seed=4); door(g, 12, 4); way_out(g, 16, 43); ROOMS['vents'] = room
     for x, y in ((24, 8), (23, 13), (7, 19), (19, 18), (8, 24), (23, 28), (11, 31), (22, 39), (25, 35)): g[y][x] = 0x30D
     return g, draw(g, Tiles('lavaridge')).convert('RGB'), (('brendan/walking', 16, 41, 1), ('hiker', 23, 30, 0), ('ninja_boy', 9, 23, 0), ('black_belt', 23, 16, 0)), None
 
@@ -174,11 +186,11 @@ def tin_crater():
     """open sky again: a crater near the top, with steam coming up through it"""
     W, H = 28, 22
     room = blob((11, 5, 8), (7, 6, 15), (6, 7, 17), (5, 8, 18), (5, 9, 18), (5, 10, 18), (5, 11, 18), (6, 12, 17), (7, 13, 15), (8, 14, 13), (10, 15, 9))
-    g = volcano(W, H, room, dark=False, rises=3, seed=8, steam=.16); door(g, 8, 5)
+    g = volcano(W, H, room, dark=False, rises=3, seed=8, steam=.16); door(g, 8, 5); ROOMS['tin'] = room
     for x, y in ((6, 9), (21, 9), (20, 12), (7, 12), (18, 13)): stamp(g, x, y - 1, [[0x2C5], [0x2CC]])
     for x, y in ((17, 8), (9, 11), (12, 14)): g[y][x] = 0x0E1
-    im = draw(g, Tiles('lavaridge')).convert('RGB'); T = Tiles('lavaridge').recolour(1, TIN); V = Tiles('lavaridge')
-    house(im, T, ((0x3F6, 0x3F7), (0x3FE, 0x3FF)), 14, 6); house(im, V, ((0x3B7,), (0x3BF,)), 12, 6); house(im, V, ((0x3B7,), (0x3BF,)), 17, 6)
+    stamp(g, 14, 6, [[0x3F6, 0x3F7], [0x3FE, 0x3FF]]); stamp(g, 12, 6, [[0x3B7], [0x3BF]]); stamp(g, 17, 6, [[0x3B7], [0x3BF]])     # Lavaridge's shrine, in tin in the Ember set
+    im = draw(g, Tiles('sevii_ember' if os.path.isdir(os.path.join(ROOT, 'data/tilesets/secondary/sevii_ember')) else 'lavaridge')).convert('RGB')
     return g, im, (('sage', 12, 10, 0), ('brendan/walking', 15, 13, 1)), ('ho_oh', 15, 10)
 
 
@@ -188,7 +200,7 @@ def magma_pass():
     lake = blob((15, 7, 5), (13, 8, 9), (12, 9, 11), (11, 10, 13), (11, 11, 14), (11, 12, 14), (11, 13, 13), (12, 14, 11), (13, 15, 9), (15, 16, 6))
     room = blob((31, 6, 3), (30, 7, 5), (29, 8, 6), (29, 9, 6), (29, 10, 6), (29, 11, 6), (28, 12, 7), (25, 13, 10), (24, 14, 11), (23, 15, 12), (22, 16, 12), (6, 17, 28), (6, 18, 27), (6, 19, 26), (6, 20, 25), (7, 21, 22), (8, 22, 10), (9, 23, 9), (9, 24, 8), (9, 25, 8), (9, 26, 8), (9, 27, 9), (9, 28, 16), (10, 29, 18), (11, 30, 17), (13, 31, 14), (17, 32, 6))
     room |= blob((6, 15, 5), (6, 16, 7)); room -= set(lake)
-    g = volcano(W, H, room, frozenset(lake), dark=False, rises=2, seed=6, steam=.2); door(g, 32, 5); way_out(g, 19, 33)
+    g = volcano(W, H, room, frozenset(lake), dark=False, rises=2, seed=6, steam=.2); door(g, 32, 5); way_out(g, 19, 33); ROOMS['magma'] = room
     for x, y in ((32, 13), (8, 20), (25, 20), (10, 26), (24, 30), (14, 30)): g[y][x] = 0x0E1
     return g, draw(g, Tiles('lavaridge')).convert('RGB'), (('team_magma/maxie', 18, 18, 1), ('brendan/walking', 18, 21, 1)), None
 
@@ -200,8 +212,8 @@ def ember_mouth():
 
 
 def check():
-    s = whirl_sea(); d = SR.route_d()[0]; start = (25, 45); seen = s.reach(start); beach = (20, max(y for y in range(46) if s.g[y][20] == SAND))
-    print('beach reached', beach in seen, '| shut until the end', beach not in whirl_sea(True).reach(start))
+    import sea_maps; s = whirl_sea(); d = sea_maps.route_d()[0]; start = (25, 45); beach = (20, max(y for y in range(46) if s.g[y][20] == SAND))
+    print('beach shut', beach not in s.reach(start), '| open past any one whirlpool', [beach in whirl_sea().calm(k).reach(start) for k in range(len(s.whirls))])
     print('edge with route D', [x for x in range(40) if s.open(x, 45) != d.open(x, 0)])
     return s
 
@@ -225,14 +237,14 @@ def scene(f, fog=False):
 if __name__ == '__main__':
     big = lambda i, k: i.resize((i.width * k, i.height * k), 0); T = Tiles('sevii_islands'); s = check()
     # Lugia's side: the new sea on top of route D's north end
-    top = s.picture(T); d0, _, _ = SR.route_d(); low = draw(d0.g, T).convert('RGB').crop((0, 0, 640, 13 * 16)); person(top, 'brendan/walking', 20, 34, 1); a = Image.new('RGB', (top.width, top.height + low.height), BG); a.paste(top, (0, 0)); a.paste(low, (0, top.height))
+    top = s.picture(); d0, _, _ = SR.route_d(); low = draw(d0.g, T).convert('RGB').crop((0, 0, 640, 13 * 16)); person(top, 'brendan/walking', 20, 34, 1); a = Image.new('RGB', (top.width, top.height + low.height), BG); a.paste(top, (0, 0)); a.paste(low, (0, top.height))
     b = scene(bronze_hollow); K = 2; o = Image.new('RGB', (a.width * K + b.width * K + 90, a.height * K + 190), BG); d = ImageDraw.Draw(o)
     d.text((30, 22), "Lugia: Whirl Sea and the Bronze Shrine", font=font(46, True), fill=INK); d.text((30, 84), 'New water north of the sea route between Six and Seven Island, right over the head of Soval Trench.', font=font(24), fill=SOFT)
     y = 140; o.paste(big(a, K), (30, y)); X = a.width * K + 60; o.paste(big(b, K), (X, y)); yy = y + b.height * K + 24
-    for n, x, v in ((1, 20.5, 44.5), (2, 5.5, 19.5), (3, 22.2, 32.5), (4, 22, 17.6)): pin(d, int(30 + x * 32 + 34), int(y + v * 32), n)
+    for n, x, v in ((1, 20.5, 44.5), (2, 4.5, 14), (3, 22.6, 32), (4, 22, 17.6)): pin(d, int(30 + x * 32 + 34), int(y + v * 32), n)
     pin(d, X + int(13 * 32), y + int(4.4 * 32), 5)
-    notes(d, X, yy, b.width * K, ((1, 'The way there', 'Straight up from the sea route, which is the strip along the bottom.'), (2, 'The ring', "Whirlpools all the way round. They're solid, like rocks, so you can't swim between them."),
-        (3, 'The one gap', 'A whirlpool fills it too until the story is over. You can see the island before then, but not reach it.'), (4, 'The cave mouth', "The shrine can't be seen from the water."),
+    notes(d, X, yy, b.width * K, ((1, 'The way there', 'Straight up from the sea route, which is the strip along the bottom.'), (2, 'The ring', "Reefs all the way round, with four channels through them, north, south, east and west. A whirlpool turns in each."),
+        (3, 'Whirlpool', "Marina gives you the HM once the story is over. Facing a whirlpool, it calms that one until you leave the map."), (4, 'The cave mouth', "The shrine can't be seen from the water."),
         (5, 'The Bronze Shrine', 'A green hollow in the middle of the island, open to the sky, with a spring. The sage speaks, then Lugia.')), 22)
     o.save(os.path.join(OUT, 'whirl_sea.png')); print(o.size)
     # Ho-Oh's side

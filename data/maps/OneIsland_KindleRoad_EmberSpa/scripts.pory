@@ -50,7 +50,25 @@ script OneIsland_KindleRoad_EmberSpa_EventScript_Attendant {
     } elif (var(VAR_SEVII_ONE) == SEVII_ONE_SPA_ASKED) {
         msgbox(format("Celio's usually at the Gym on One Island. Tell them nine degrees!"))
     } elif (var(VAR_SEVII_ONE) == SEVII_ONE_SPA_PART) {
-        msgbox(format("Is that the relay? Oh, well done! It goes in the back of the box, just there."))
+        checkitem(ITEM_RELAY)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Did Celio have a relay for us? I'm sure they'll find one."))
+            release
+            end
+        }
+        msgbox(format("Is that the relay? Oh, well done! May I? It goes in the back of the box, just here."))
+        closemessage
+        removeitem(ITEM_RELAY)
+        playse(SE_CLICK)
+        waitse
+        delay(20)
+        playse(SE_SWITCH)
+        setvar(VAR_SEVII_ONE, SEVII_ONE_SPA_FITTED)
+        msgbox(format("{PLAYER} handed over the Relay.\pIt clicked in. The needle on the box swung all the way into the red, shivered, and dropped back to green.\pThe steam over the pool is thinning out already."))
+        closemessage
+        applymovement(LOCALID_EMBER_SPA_ATTENDANT, Common_Movement_ExclamationMark)
+        waitmovement(0)
+        msgbox(format("Oh, it's lovely again! Does the dial always do that, though? I've never seen it go red."))
     } elif (var(VAR_SEVII_ONE) == SEVII_ONE_SPA_FITTED) {
         msgbox(format("Listen to that. Nobody's shouting! Please tell Celio it's perfect."))
     } else {
@@ -63,20 +81,7 @@ script OneIsland_KindleRoad_EmberSpa_EventScript_Attendant {
 script OneIsland_KindleRoad_EmberSpa_EventScript_Counter {
     lockall
     if (var(VAR_SEVII_ONE) == SEVII_ONE_SPA_PART) {
-        msgbox(format("It's a box with a dial, and it smells of burnt dust. Fit Celio's relay?"), MSGBOX_YESNO)
-        if (var(VAR_RESULT) == YES) {
-            closemessage
-            playse(SE_CLICK)
-            waitse
-            delay(20)
-            playse(SE_SWITCH)
-            setvar(VAR_SEVII_ONE, SEVII_ONE_SPA_FITTED)
-            msgbox(format("The relay clicked in. The needle swung all the way into the red, shivered, and dropped back to green.\pThe steam over the pool is thinning out already."))
-            closemessage
-            applymovement(LOCALID_EMBER_SPA_ATTENDANT, Common_Movement_ExclamationMark)
-            waitmovement(0)
-            msgbox(format("Oh, it's lovely again! Does the dial always do that, though? I've never seen it go red."))
-        }
+        msgbox(format("It's a box with a dial, and it smells of burnt dust. The attendant will know how it opens."))
     } elif (var(VAR_SEVII_ONE) < SEVII_ONE_SPA_FITTED) {
         msgbox(format("It's a box with a dial. The needle's stuck, and the back's too hot to touch.\pA little plate says “With the compliments of Grand Table”."))
     } else {

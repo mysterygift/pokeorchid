@@ -1,0 +1,29 @@
+{
+  "id": "MAP_UNDERWATER_SOVAL_TRENCH",
+  "name": "Underwater_SovalTrench",
+  "layout": "LAYOUT_UNDERWATER_SOVAL_TRENCH",
+  "music": "MUS_UNDERWATER",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_SOVAL_TRENCH",
+  "requires_flash": false,
+  "weather": "WEATHER_UNDERWATER_BUBBLES",
+  "map_type": "MAP_TYPE_UNDERWATER",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 9,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_UNDERWATER_SEVII_SEA_ROUTE_D",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

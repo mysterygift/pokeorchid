@@ -6,6 +6,9 @@
 mapscripts CorralCity_Gym_MapScripts {}
 
 script CorralCity_Gym_EventScript_Marina {
+    if (flag(FLAG_IS_CHAMPION) && flag(FLAG_BADGE06_GET)) {
+        goto(CorralCity_Gym_EventScript_Rematch)
+    }
     trainerbattle_single(TRAINER_LEADER_MARINA, CorralCity_Gym_Text_MarinaIntro, CorralCity_Gym_Text_MarinaDefeat, CorralCity_Gym_EventScript_Defeated, NO_MUSIC)
     msgbox(CorralCity_Gym_Text_MarinaPost, MSGBOX_AUTOCLOSE)
 }
@@ -19,6 +22,8 @@ script CorralCity_Gym_EventScript_Defeated {
     settrainerflag(TRAINER_NURIN)
     settrainerflag(TRAINER_HAZIQ)
     msgbox(format("{PLAYER} received the Pearl Badge!"))
+    setvar(VAR_0x8004, 3)
+    call(Common_EventScript_StampPermit)          // the Permit's stamp page (G2)
     msgbox(CorralCity_Gym_Text_MarinaPost)
     release
 }
@@ -32,6 +37,11 @@ script CorralCity_Gym_EventScript_Guide {
         end
     }
     msgbox(format("Hey, Challenger! Marina's at the far end, and the only way there is under the floor.\pIt's pitch dark down there. So look through the glass first! Learn the way, then dive and swim it from memory.\pSee a shadow? That's one of our divers, waiting down a wrong turning.\pEvery room's closed off, and not every pool leads on. If you're lost, call me on the intercom."))
+    if (!flag(FLAG_BADGE05_GET)) {
+        msgbox(format("You'll need Mo's Badge first, though. Nobody Surfs in here until he's certified them!"))
+        release
+        end
+    }
     checkfieldmove(FIELD_MOVE_SURF)
     if (var(VAR_RESULT) == PARTY_SIZE) {
         goto(CorralCity_Gym_EventScript_GuideNotReady)
@@ -40,7 +50,7 @@ script CorralCity_Gym_EventScript_Guide {
     if (var(VAR_RESULT) == PARTY_SIZE) {
         goto(CorralCity_Gym_EventScript_GuideNotReady)
     }
-    msgbox(format("Marina uses Water types. Electric and Grass moves are your best bet!"))
+    msgbox(format("In here, the Gym lends you a licence to Dive. Out at sea, you'll need Marina's Badge.\pMarina uses Water types. Electric and Grass moves are your best bet!"))
     release
 }
 
@@ -84,3 +94,32 @@ text CorralCity_Gym_Text_MarinaDefeat {
 text CorralCity_Gym_Text_MarinaPost {
     format("Marina: The sea always gives back what you put into it.\pNo need to swim home. Use the intercom on the wall, and you'll be back at the door.")
 }
+
+// ------------------------------------------------------------------ G6: rematch
+// Once the player is Champion, once a day, with TRAINER_LEADER_MARINA_2 (dev_scripts/g6_rematches/install.py)
+script CorralCity_Gym_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_REMATCH_MARINA)) {
+        msgbox(format("We've been under once today. Tomorrow, when the water's clear."))
+        release
+        end
+    }
+    msgbox(format("Marina: The Champion, back in the deep end! The current's strong today. Dive in again?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("The sea will still be here."))
+        release
+        end
+    }
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_MARINA_2, CorralCity_Gym_Text_RematchDefeat)
+    setflag(FLAG_DAILY_REMATCH_MARINA)
+    msgbox(format("Come back tomorrow. It's a different sea every day."))
+    release
+    end
+}
+
+text CorralCity_Gym_Text_RematchDefeat {
+    format("You read the tide again. I'll have to swim further out.")
+}
+// ------------------------------------------------------------------ end of G6

@@ -1,0 +1,5 @@
+mapscripts NineIsland_House2_MapScripts {}
+
+script NineIsland_House2_EventScript_KeepersWife {
+    msgbox(format("My husband's the keeper of the Rock, so I'm the keeper of the keeper.\pPeople ask if we're sad that the nests are empty. Goodness, no. They're nests. You're meant to leave them."), MSGBOX_NPC)
+}

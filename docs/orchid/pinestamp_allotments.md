@@ -934,6 +934,10 @@ The owner's idea (16 December 2026): finishing the ranch leads to the Sevii Isla
 `FLAG_VOYAGE_SEVII`. So nothing has to change at his end. The window should read the password out of `sVoyageDestinations` in `src/voyages.c`, not repeat it, so the two
 can't disagree.
 
+- **The Wavebreak sailor stays at home until then** (the owner's request, 17 December 2026). He waits in the Sailors' Hut, and still takes any password there, until
+  this old seafarer has been beaten (or `SEAGALLOP` typed in anyway). Then he and his little boat are down on the dock. Before that, Captain Stern's ship is the only
+  boat at the dock. The condition is one line, in `WavebreakTown_EventScript_IsSailorAtDock` (`data/maps/WavebreakTown/scripts.pory`).
+
 - **Why he waits for the Champion** (the owner's decision, 16 December 2026): the Wavebreak Sailor only takes passwords from the Champion, and the ranch can be finished
   before that. This way nobody is sent to Wavebreak Town only to be turned away.
 - **Talking to him again shows the window again,** so the password can't be lost.

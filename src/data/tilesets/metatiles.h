@@ -673,3 +673,126 @@ const u16 gMetatileAttributes_BoulderFloors[] = INCBIN_U16("data/tilesets/second
 // Sevii: Lucy's Gym on Six Island: the Battle Pike's tiles in other colours (dev_scripts/sevii/silk_curtains.py)
 const u16 gMetatiles_SilkCurtains[] = INCBIN_U16("data/tilesets/secondary/silk_curtains/metatiles.bin");
 const u16 gMetatileAttributes_SilkCurtains[] = INCBIN_U16("data/tilesets/secondary/silk_curtains/metatile_attributes.bin");
+
+// Sevii: Morty's Gym (dev_scripts/sevii/vault.py)
+const u16 gMetatiles_Vault[] = INCBIN_U16("data/tilesets/secondary/vault/metatiles.bin");
+const u16 gMetatileAttributes_Vault[] = INCBIN_U16("data/tilesets/secondary/vault/metatile_attributes.bin");
+
+// Sevii: the punks' den in the old Rocket Warehouse (dev_scripts/sevii/punks.py)
+const u16 gMetatiles_PunkDen[] = INCBIN_U16("data/tilesets/secondary/punk_den/metatiles.bin");
+const u16 gMetatileAttributes_PunkDen[] = INCBIN_U16("data/tilesets/secondary/punk_den/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsDigging[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_digging/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsDigging[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_digging/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsBuilding[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_building/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsBuilding[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_building/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsRiver[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_river/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsRiver[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_river/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_centre/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_centre/metatile_attributes.bin");
+
+const u16 gMetatiles_TosaReserveWells[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve_wells/metatiles.bin");
+const u16 gMetatileAttributes_TosaReserveWells[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve_wells/metatile_attributes.bin");
+
+// Sevii: Lance's Gym (dev_scripts/sevii/quiet_walk.py)
+const u16 gMetatiles_QuietWalk[] = INCBIN_U16("data/tilesets/secondary/quiet_walk/metatiles.bin");
+const u16 gMetatileAttributes_QuietWalk[] = INCBIN_U16("data/tilesets/secondary/quiet_walk/metatile_attributes.bin");
+
+const u16 gMetatiles_TrainCarriage[] = INCBIN_U16("data/tilesets/secondary/train_carriage/metatiles.bin");
+const u16 gMetatileAttributes_TrainCarriage[] = INCBIN_U16("data/tilesets/secondary/train_carriage/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuPeakMelting[] = INCBIN_U16("data/tilesets/secondary/kantu_peak_melting/metatiles.bin");
+const u16 gMetatileAttributes_KantuPeakMelting[] = INCBIN_U16("data/tilesets/secondary/kantu_peak_melting/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuCaveIce[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_ice/metatiles.bin");
+const u16 gMetatileAttributes_KantuCaveIce[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_ice/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuCaveOpened[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_opened/metatiles.bin");
+const u16 gMetatileAttributes_KantuCaveOpened[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_opened/metatile_attributes.bin");
+
+// Sevii: the whirlpools round the Bronze Shrine, and the shrine (dev_scripts/sevii/whirlpool.py)
+const u16 gMetatiles_SeviiWhirl[] = INCBIN_U16("data/tilesets/secondary/sevii_whirl/metatiles.bin");
+const u16 gMetatileAttributes_SeviiWhirl[] = INCBIN_U16("data/tilesets/secondary/sevii_whirl/metatile_attributes.bin");
+
+// Sevii: Lavaridge's, for Ember Vents, the Tin Shrine and Magma Pass, with a tin shrine (dev_scripts/sevii/phase11.py)
+const u16 gMetatiles_SeviiEmber[] = INCBIN_U16("data/tilesets/secondary/sevii_ember/metatiles.bin");
+const u16 gMetatileAttributes_SeviiEmber[] = INCBIN_U16("data/tilesets/secondary/sevii_ember/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatile_attributes.bin");
+
+// Sevii: Eight Island: a copy of gTileset_SeviiIslands with the owner's palms and the Fossil Lab (dev_scripts/eight_island/install_e1.py)
+const u16 gMetatiles_EightIsland[] = INCBIN_U16("data/tilesets/secondary/eight_island/metatiles.bin");
+const u16 gMetatileAttributes_EightIsland[] = INCBIN_U16("data/tilesets/secondary/eight_island/metatile_attributes.bin");
+// Sevii: the owner's pieces for the longer sea routes, at half size (dev_scripts/sevii_sea_routes/install.py)
+const u16 gMetatiles_SeviiSea[] = INCBIN_U16("data/tilesets/secondary/sevii_sea/metatiles.bin");
+const u16 gMetatileAttributes_SeviiSea[] = INCBIN_U16("data/tilesets/secondary/sevii_sea/metatile_attributes.bin");
+
+const u16 gMetatiles_IndustrialParkUnit2[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit2/metatiles.bin");
+const u16 gMetatileAttributes_IndustrialParkUnit2[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit2/metatile_attributes.bin");
+
+const u16 gMetatiles_IndustrialParkUnit4[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit4/metatiles.bin");
+const u16 gMetatileAttributes_IndustrialParkUnit4[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit4/metatile_attributes.bin");
+
+const u16 gMetatiles_IndustrialParkUnit3[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit3/metatiles.bin");
+const u16 gMetatileAttributes_IndustrialParkUnit3[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit3/metatile_attributes.bin");
+
+const u16 gMetatiles_IndustrialParkUnit1Office[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit1office/metatiles.bin");
+const u16 gMetatileAttributes_IndustrialParkUnit1Office[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit1office/metatile_attributes.bin");
+
+const u16 gMetatiles_IndustrialParkUnit1[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit1/metatiles.bin");
+const u16 gMetatileAttributes_IndustrialParkUnit1[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit1/metatile_attributes.bin");
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const u16 gMetatiles_BattleGarden[] = INCBIN_U16("data/tilesets/secondary/battle_garden/metatiles.bin");
+const u16 gMetatileAttributes_BattleGarden[] = INCBIN_U16("data/tilesets/secondary/battle_garden/metatile_attributes.bin");
+
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const u16 gMetatiles_BattleGardenPavilion[] = INCBIN_U16("data/tilesets/secondary/battle_garden_pavilion/metatiles.bin");
+const u16 gMetatileAttributes_BattleGardenPavilion[] = INCBIN_U16("data/tilesets/secondary/battle_garden_pavilion/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipHold[] = INCBIN_U16("data/tilesets/secondary/matt_ship_hold/metatiles.bin");
+const u16 gMetatileAttributes_MattShipHold[] = INCBIN_U16("data/tilesets/secondary/matt_ship_hold/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipEngineroom[] = INCBIN_U16("data/tilesets/secondary/matt_ship_engineroom/metatiles.bin");
+const u16 gMetatileAttributes_MattShipEngineroom[] = INCBIN_U16("data/tilesets/secondary/matt_ship_engineroom/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipPumproom[] = INCBIN_U16("data/tilesets/secondary/matt_ship_pumproom/metatiles.bin");
+const u16 gMetatileAttributes_MattShipPumproom[] = INCBIN_U16("data/tilesets/secondary/matt_ship_pumproom/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipPassage[] = INCBIN_U16("data/tilesets/secondary/matt_ship_passage/metatiles.bin");
+const u16 gMetatileAttributes_MattShipPassage[] = INCBIN_U16("data/tilesets/secondary/matt_ship_passage/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipCabins[] = INCBIN_U16("data/tilesets/secondary/matt_ship_cabins/metatiles.bin");
+const u16 gMetatileAttributes_MattShipCabins[] = INCBIN_U16("data/tilesets/secondary/matt_ship_cabins/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipCanteen[] = INCBIN_U16("data/tilesets/secondary/matt_ship_canteen/metatiles.bin");
+const u16 gMetatileAttributes_MattShipCanteen[] = INCBIN_U16("data/tilesets/secondary/matt_ship_canteen/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipBridge[] = INCBIN_U16("data/tilesets/secondary/matt_ship_bridge/metatiles.bin");
+const u16 gMetatileAttributes_MattShipBridge[] = INCBIN_U16("data/tilesets/secondary/matt_ship_bridge/metatile_attributes.bin");
+
+const u16 gMetatiles_BuraCity[] = INCBIN_U16("data/tilesets/secondary/bura_city/metatiles.bin");
+const u16 gMetatileAttributes_BuraCity[] = INCBIN_U16("data/tilesets/secondary/bura_city/metatile_attributes.bin");
+
+const u16 gMetatiles_TVStudio[] = INCBIN_U16("data/tilesets/secondary/tv_studio/metatiles.bin");
+const u16 gMetatileAttributes_TVStudio[] = INCBIN_U16("data/tilesets/secondary/tv_studio/metatile_attributes.bin");
+
+const u16 gMetatiles_ChanguCity[] = INCBIN_U16("data/tilesets/secondary/changu_city/metatiles.bin");
+const u16 gMetatileAttributes_ChanguCity[] = INCBIN_U16("data/tilesets/secondary/changu_city/metatile_attributes.bin");
+
+const u16 gMetatiles_ChanguCityHall[] = INCBIN_U16("data/tilesets/secondary/changu_city_hall/metatiles.bin");
+const u16 gMetatileAttributes_ChanguCityHall[] = INCBIN_U16("data/tilesets/secondary/changu_city_hall/metatile_attributes.bin");
+
+// Orchid G4: inside the Bura City library; dev_scripts/g4_bura_library/install.py
+const u16 gMetatiles_BuraLibrary[] = INCBIN_U16("data/tilesets/secondary/bura_library/metatiles.bin");
+const u16 gMetatileAttributes_BuraLibrary[] = INCBIN_U16("data/tilesets/secondary/bura_library/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipDeck[] = INCBIN_U16("data/tilesets/secondary/matt_ship_deck/metatiles.bin");
+const u16 gMetatileAttributes_MattShipDeck[] = INCBIN_U16("data/tilesets/secondary/matt_ship_deck/metatile_attributes.bin");
+
+// The Night Safari's trails (dev_scripts/night_safari/install.py)
+const u16 gMetatiles_NightSafari[] = INCBIN_U16("data/tilesets/secondary/night_safari/metatiles.bin");
+const u16 gMetatileAttributes_NightSafari[] = INCBIN_U16("data/tilesets/secondary/night_safari/metatile_attributes.bin");

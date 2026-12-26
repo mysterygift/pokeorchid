@@ -1,4 +1,15 @@
-mapscripts SnowboundLodge_MapScripts {}
+// G9 (story_plan.md, Tiksi beat 11): after Ube, the false President has fled here, where Torrent has kept the real one
+// since his "holiday". FLAG_TEMP_1 hides the impostor, FLAG_TEMP_2 the President.
+mapscripts SnowboundLodge_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_UBE_SILPH_IMPOSTOR_FLED) || flag(FLAG_LODGE_PRESIDENT_FREED)) {
+            setflag(FLAG_TEMP_1)
+            setflag(FLAG_TEMP_2)
+        } elif (defeated(TRAINER_SILPH_IMPOSTOR_LODGE)) {
+            setflag(FLAG_TEMP_1)
+        }
+    }
+}
 
 // The only rest on any road in Tiksi. It's free.
 script SnowboundLodge_EventScript_Keeper {
@@ -12,6 +23,9 @@ script SnowboundLodge_EventScript_Keeper {
     special(HealPlayerParty)
     fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("That's better. You've some colour in you.\pThe cave's at the far end. Up the steps, along the top and down again. Signe's on the door, and Signe doesn't move for anybody."))
+    if (flag(FLAG_UBE_SILPH_IMPOSTOR_FLED) && !flag(FLAG_LODGE_PRESIDENT_FREED)) {
+        msgbox(format("The gentleman's brother turned up this morning, in a suit and no coat. In this weather! Twins, they must be. I can't tell them apart."))
+    }
     release
 }
 
@@ -31,4 +45,41 @@ script SnowboundLodge_EventScript_Guest2 {
 
 script SnowboundLodge_EventScript_Stove {
     msgbox(format("The stove is roaring. Your face hurts, in a good way."), MSGBOX_SIGN)
+}
+
+script SnowboundLodge_EventScript_Impostor {
+    lock
+    faceplayer
+    msgbox(format("You! How did you get up here? It's snowed in!\pThis is a private holiday. Mine. I'm the President of Silph. Ask anyone. Ask him!"))
+    trainerbattle_no_intro(TRAINER_SILPH_IMPOSTOR_LODGE, SnowboundLodge_Text_ImpostorDefeat)
+    msgbox(format("Matt can find somebody else to wear the tie. It itches."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    removeobject(LOCALID_LODGE_IMPOSTOR)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("He ran out into the snow, still in the suit."))
+    release
+}
+
+text SnowboundLodge_Text_ImpostorDefeat {
+    format("Fine! Have him back! All he talks about is Porygon.")
+}
+
+script SnowboundLodge_EventScript_President {
+    lock
+    faceplayer
+    if (!defeated(TRAINER_SILPH_IMPOSTOR_LODGE)) {
+        msgbox(format("Don't listen to him. I'm Harlan, the President of Silph. The real one. He's been wearing my suit since March.\pThe keeper thinks we're brothers. I've stopped trying to explain."))
+        release
+        end
+    }
+    msgbox(format("Thank you, Outsider. They took me off the boat in March, and I've been kept here ever since.\pThey needed my name on the orders. Years ago Silph built a signal set for the mines. It sends a call through solid rock, so the diggers can talk through a mountain.\pTeam Torrent wanted one, with the cable to run it. They made me sign for it, and sent him to Ube in my suit to see it delivered.\pI can't think what anybody wants with a signal through rock on top of Mt. Drake. I don't like it.\pI'm going home. Come up to the top floor when you're in Ube. I'll make the tea properly."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    removeobject(LOCALID_LODGE_PRESIDENT)
+    setflag(FLAG_LODGE_PRESIDENT_FREED)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    release
 }

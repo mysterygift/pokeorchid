@@ -1,0 +1,13 @@
+mapscripts NineIsland_Mart_MapScripts {}
+
+raw `
+NineIsland_Mart_EventScript_Clerk::
+	lock
+	faceplayer
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart SeviiMart_Items
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+`

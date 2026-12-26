@@ -112,6 +112,9 @@ script FourIsland_Gym_EventScript_Counter {
 // ------------------------------------------------------------------ Lorelei
 
 script FourIsland_Gym_EventScript_Lorelei {
+    if (flag(FLAG_SEVII_ARC_FINISHED) && flag(FLAG_SEVII_BADGE04_GET)) {
+        goto(FourIsland_Gym_EventScript_Rematch)
+    }
     trainerbattle_single(TRAINER_LEADER_LORELEI, FourIsland_Gym_Text_Intro, FourIsland_Gym_Text_Defeat, FourIsland_Gym_EventScript_Defeated, NO_MUSIC)
     if (flag(FLAG_SEVII_BADGE05_GET)) {
         msgbox(format("Morty's Badge. Then you've been to the Memorial Pillar. I take flowers there in the spring. Don't tell people."), MSGBOX_AUTOCLOSE)
@@ -218,3 +221,34 @@ text FourIsland_Gym_Text_MarenIntro {
 text FourIsland_Gym_Text_MarenDefeat {
     format("Oh, that did me good.")
 }
+
+// ------------------------------------------------------------------ S12: rematches
+// After the arc, once a day, with TRAINER_LEADER_LORELEI_2 (dev_scripts/sevii/phase12.py)
+script FourIsland_Gym_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_DAILY_LORELEI)) {
+        msgbox(format("Not today. Tomorrow. Bring a coat."))
+        release
+        end
+    }
+    msgbox(format("You again. I wondered when you'd come back. A battle, then?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("As you like. The ice will keep."))
+        release
+        end
+    }
+    msgbox(format("Don't expect me to go easy. I never have."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_LORELEI_2, FourIsland_Gym_Text_RematchDefeat)
+    setflag(FLAG_SEVII_DAILY_LORELEI)
+    msgbox(format("Come back tomorrow, if you want another. I'll be here. I'm always here."))
+    release
+    end
+}
+
+text FourIsland_Gym_Text_RematchDefeat {
+    format("Hm. You've got colder since last time. I mean that kindly.")
+}
+
+// ------------------------------------------------------------------ end of S12

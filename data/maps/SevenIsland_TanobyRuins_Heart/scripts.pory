@@ -1,0 +1,299 @@
+// G13: the Heart, under Viapois Chamber (written by dev_scripts/g13_unown/install_maps.py from heart_ring.pory).
+// A ring of eight Unown circles the light (they read ALPHKEY! clockwise from the top), then vanishes and leaves the
+// Alph Key. Cynthia came down with you; she goes back to the Battle Café. Afterwards the room is empty and stays open.
+mapscripts SevenIsland_TanobyRuins_Heart_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        special(Tanoby_DrawHeartLight)
+    }
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_13)
+        if (!flag(FLAG_UNOWN_CYNTHIA_JOINED) || flag(FLAG_RECEIVED_ALPH_KEY)) {
+            setflag(FLAG_TEMP_12)
+        } else {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: SevenIsland_TanobyRuins_Heart_EventScript_Ring
+    ]
+}
+
+script SevenIsland_TanobyRuins_Heart_EventScript_Ring {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    delay(30)
+    msgbox(format("Unown. A ring of them, turning round a light."))
+    closemessage
+    applymovement(LOCALID_HEART_UNOWN_1, SevenIsland_TanobyRuins_Heart_Movement_Lap1)
+    applymovement(LOCALID_HEART_UNOWN_2, SevenIsland_TanobyRuins_Heart_Movement_Lap2)
+    applymovement(LOCALID_HEART_UNOWN_3, SevenIsland_TanobyRuins_Heart_Movement_Lap3)
+    applymovement(LOCALID_HEART_UNOWN_4, SevenIsland_TanobyRuins_Heart_Movement_Lap4)
+    applymovement(LOCALID_HEART_UNOWN_5, SevenIsland_TanobyRuins_Heart_Movement_Lap5)
+    applymovement(LOCALID_HEART_UNOWN_6, SevenIsland_TanobyRuins_Heart_Movement_Lap6)
+    applymovement(LOCALID_HEART_UNOWN_7, SevenIsland_TanobyRuins_Heart_Movement_Lap7)
+    applymovement(LOCALID_HEART_UNOWN_8, SevenIsland_TanobyRuins_Heart_Movement_Lap8)
+    waitmovement(0)
+    msgbox(format("Cynthia: Don't move, {PLAYER}. I think they've been waiting for this a long time."))
+    closemessage
+    playmoncry(SPECIES_UNOWN, CRY_MODE_ENCOUNTER)
+    waitmoncry
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    removeobject(LOCALID_HEART_UNOWN_1)
+    removeobject(LOCALID_HEART_UNOWN_2)
+    removeobject(LOCALID_HEART_UNOWN_3)
+    removeobject(LOCALID_HEART_UNOWN_4)
+    removeobject(LOCALID_HEART_UNOWN_5)
+    removeobject(LOCALID_HEART_UNOWN_6)
+    removeobject(LOCALID_HEART_UNOWN_7)
+    removeobject(LOCALID_HEART_UNOWN_8)
+    setflag(FLAG_RECEIVED_ALPH_KEY)
+    special(DrawWholeMapView)
+    clearflag(FLAG_TEMP_13)
+    addobject(LOCALID_HEART_KEY)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    msgbox(format("The Unown are gone, every one of them at once. The light has gone out with them.\pThere's something lying where it was."))
+    closemessage
+    applymovement(OBJ_EVENT_ID_PLAYER, SevenIsland_TanobyRuins_Heart_Movement_ToKey)
+    applymovement(LOCALID_HEART_CYNTHIA, SevenIsland_TanobyRuins_Heart_Movement_ToKey)
+    waitmovement(0)
+    removeobject(LOCALID_HEART_KEY)
+    setflag(FLAG_TEMP_13)
+    giveitem(ITEM_ALPH_KEY)
+    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterRight)
+    applymovement(LOCALID_HEART_CYNTHIA, Common_Movement_WalkInPlaceFasterLeft)
+    waitmovement(0)
+    msgbox(format("Cynthia: The Alph Key. It's warm, isn't it? Like a stone that's been out in the sun.\pI've seen carvings like these once before, on five doors in a river delta out in Tiksi. Tanoby Delta. Nobody's been through them in living memory.\pI think that's what this is for."))
+    msgbox(format("Cynthia: Thank you for bringing me, {PLAYER}. I'll be at the café in Changu, writing all of this down before I forget a word of it.\pTell me what's behind those doors."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_HEART_CYNTHIA)
+    playse(SE_EXIT)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+    end
+}
+
+movement SevenIsland_TanobyRuins_Heart_Movement_ToKey {
+    walk_up
+    walk_up
+    walk_up
+}
+
+movement SevenIsland_TanobyRuins_Heart_Movement_Lap1 {
+    walk_right
+    walk_right
+    walk_down
+    walk_right
+    walk_down
+    walk_down
+    walk_down
+    walk_down
+    walk_left
+    walk_down
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_up
+    walk_left
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_right
+    walk_up
+    walk_right
+    walk_right
+}
+
+movement SevenIsland_TanobyRuins_Heart_Movement_Lap2 {
+    walk_right
+    walk_down
+    walk_down
+    walk_down
+    walk_down
+    walk_left
+    walk_down
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_up
+    walk_left
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_right
+    walk_up
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_down
+}
+
+movement SevenIsland_TanobyRuins_Heart_Movement_Lap3 {
+    walk_down
+    walk_down
+    walk_left
+    walk_down
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_up
+    walk_left
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_right
+    walk_up
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_down
+    walk_right
+    walk_down
+    walk_down
+}
+
+movement SevenIsland_TanobyRuins_Heart_Movement_Lap4 {
+    walk_down
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_up
+    walk_left
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_right
+    walk_up
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_down
+    walk_right
+    walk_down
+    walk_down
+    walk_down
+    walk_down
+    walk_left
+}
+
+movement SevenIsland_TanobyRuins_Heart_Movement_Lap5 {
+    walk_left
+    walk_left
+    walk_up
+    walk_left
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_right
+    walk_up
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_down
+    walk_right
+    walk_down
+    walk_down
+    walk_down
+    walk_down
+    walk_left
+    walk_down
+    walk_left
+    walk_left
+}
+
+movement SevenIsland_TanobyRuins_Heart_Movement_Lap6 {
+    walk_left
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_right
+    walk_up
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_down
+    walk_right
+    walk_down
+    walk_down
+    walk_down
+    walk_down
+    walk_left
+    walk_down
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_up
+}
+
+movement SevenIsland_TanobyRuins_Heart_Movement_Lap7 {
+    walk_up
+    walk_up
+    walk_right
+    walk_up
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_down
+    walk_right
+    walk_down
+    walk_down
+    walk_down
+    walk_down
+    walk_left
+    walk_down
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_up
+    walk_left
+    walk_up
+    walk_up
+}
+
+movement SevenIsland_TanobyRuins_Heart_Movement_Lap8 {
+    walk_up
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_down
+    walk_right
+    walk_down
+    walk_down
+    walk_down
+    walk_down
+    walk_left
+    walk_down
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_up
+    walk_left
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_right
+}
+

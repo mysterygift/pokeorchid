@@ -22,6 +22,11 @@
       "map": "MAP_ROUTE404",
       "offset": -21,
       "direction": "up"
+    },
+    {
+      "map": "MAP_DRAKE_BASE_CAMP_PRACTICE_WALL",
+      "offset": -6,
+      "direction": "right"
     }
   ],
   "object_events": [

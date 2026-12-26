@@ -37,7 +37,9 @@ void InitTilesetAnim_PowerPlantTurbines(void);
 void InitTilesetAnim_PowerPlantInside(void);
 void InitTilesetAnim_PowerPlantBasement(void);
 void InitTilesetAnim_PowerPlantGantry(void);
+void InitTilesetAnim_SeviiWhirl(void);
 void InitTilesetAnim_TimahGym(void);
+void InitTilesetAnim_TrainCarriage(void);
 void InitTilesetAnim_CorralGym(void);
 void InitTilesetAnim_BattlePark(void);
 void InitTilesetAnim_MoongroveGym(void);
@@ -53,5 +55,6 @@ void InitTilesetAnim_VermilionGym(void);
 void InitTilesetAnim_CeladonGym(void);
 void InitTilesetAnim_SilphCo(void);
 void InitTilesetAnim_MtEmber(void);
+void InitTilesetAnim_BuraCity(void);
 
 #endif // GUARD_TILESET_ANIMS_H

@@ -1,0 +1,9 @@
+mapscripts NavelRock_Bottom_MapScripts {}
+
+script NavelRock_Bottom_EventScript_Climber {
+    msgbox(format("Eleven ladders. Nobody said it was empty at the bottom too.\pStill, listen to that sea. You can hear it through the rock. It's like the whole island's breathing."), MSGBOX_NPC)
+}
+
+script NavelRock_Bottom_EventScript_Nest {
+    msgbox(format("It's a hollow in the rock, worn smooth as glass. The sea comes and goes underneath it.\pThere's nothing in it but a little silver dust."), MSGBOX_SIGN)
+}

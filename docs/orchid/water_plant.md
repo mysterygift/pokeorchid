@@ -147,6 +147,18 @@ Frea has to be harder than Matt now, and Courtney easier than Frea is today.
 
 **The Gym mustn't close until Matt can be beaten,** or nobody could finish the game. So the Guide, Frea's levels and her new line all go in with W7, and not before. A save that already has Frea's Badge keeps it, and the Guide stays inside.
 
+**Built, 25 December 2026, after W7** (the owner: "Build the fix"). The Guide stands in front of the Gym's door (31,14) until `FLAG_MATT_SHIP_DEFEATED`, or for good on a save that already has Frea's Badge (`FLAG_HIDE_INKA_GYM_GUIDE`, 0x2D4, set in Inka City's ON_TRANSITION). His lines follow the table above, by `VAR_WATER_PLANT_STATE`, the blackout and the Badges:
+
+| When | What the Guide says, as built |
+|---|---|
+| Before the blackout | Frea only battles Trainers with seven Badges. Come back when you have them! |
+| The blackout | As before: Frea's at the cold store |
+| Water limits, without the other seven | The Gym's shut. Frea drained the pools and gave all their water to the town. |
+| Water limits, with the other seven | You're next on Frea's list! But there's no water for the yard's pools yet. |
+| Once Courtney is beaten | One ship has all the water, they say. / Ask about Marlin Co. at the Industrial Park. |
+
+Frea's intro is the two lines above. Her team is Lv 48 to 50, and her yard's seven Trainers are two levels up (45 to 48). The emulator test is `dev_scripts/water_plant/play_frea_gate.py`. Nothing between Courtney and Matt's ship needs the eighth Badge: no field move asks for it (Waterfall needs the seventh), and the game has no level cap (`B_LEVEL_CAP_TYPE` is `LEVEL_CAP_NONE`).
+
 ## The petition
 
 ### Who's asking
@@ -284,7 +296,7 @@ The map is `KantuFalls`, 65 x 84. The site goes on **the east lawn**, the big em
 - the way up from the footbridge at (37, 58), which goes round the south of the site and up its east side;
 - the last seven columns, x 58 to 64. Route 304 shows those before the map changes, so they can only use General's tiles and have to look the same at every stage.
 
-**Route 304's road should come in from the start.** It stops dead at the border today. It would run along y 40 and 41 to the foot of the stairs at (53, 39), at every stage.
+**Route 304's road runs on to the stairs,** at every stage. It used to stop dead at the border. It follows y 40 and 41 to the foot of the stairs at (53, 39). From stage 3 a track branches off it down to the yard.
 
 **The site is about 13 x 17 squares,** x 41 to 53 and y 43 to 60, in the corner between the cliff and the pool. The pump house is x 41 to 47 and y 43 to 50. The beds are x 49 to 52, and the yard is y 52 and 53. Both benches go. `dev_scripts/water_plant/falls_site.py` checks at every stage that you can still walk from the footbridge to the stairs, the door, the pool and Route 304.
 
@@ -304,8 +316,9 @@ The map is `KantuFalls`, 65 x 84. The site goes on **the east lawn**, the big em
 
 - it stands in the corner between the cliff and the pool, instead of in the middle of the grass;
 - the beds step down the slope beside it, with General's own pond banks and a ledge between them. Water falls from one to the next, goes under the road, and winds down to the river;
-- Route 304's road runs on down to the yard and the door, and the ground is bare earth where they're digging;
+- a sandy track runs from the stairs down to the yard and the door, and the ground is bare earth where they're digging;
 - bushes, flowers, a mossy log and bamboo close in round it, and it gets the Reserve's own thatch and timber as a visitor centre.
+- **Built as look C** (sheet 18, 18 December 2026): a timber hall between two wings, all roofed in the Day Care's red tiles. The owner turned down the thatch and roof gardens.
 
 **Tiles:** the map uses 215 of the 486 tiles in `gTileset_TosaReserveShrines`, and it's the only map on that set. Dropping the pieces it doesn't use leaves nearly 300 of 512 free. It uses two of the seven palettes a map's second set can have.
 
@@ -540,7 +553,7 @@ The second line still works: it's only heard between the arrest and the centre o
 - **Kantu Falls:** the water is freezing again, and the boy is furious.
 - **The rally.** Nobody wants a plant under that mountain any more, and nobody wants the Reserve dug up either. Every town talks about rebuilding by the sea, and about what else they could look after. One board at the site says it plainly:
 
-> TOSA WATER BOARD / Work here has stopped. See you by the sea.
+> Works stopped permanently. / - Tosa Water Board
 
 - **The cave** stays open, with the heaters cold and everything frozen. Wild Pokémon appear there and on the Peak. Neither has any today.
 - **The sage** has a Never-Melt Ice for the player.
@@ -550,6 +563,8 @@ The second line still works: it's only heard between the arrest and the centre o
 The owner's decision, 17 December 2026: the half-built site at Kantu Falls is turned into a visitor centre for the Reserve, full of children, parents and Trainers, with Rangers explaining small displays of places in Tosa. How it's done is a suggestion. It's phase W6c, and it opens at stage 7.
 
 ### Outside
+
+**Being redrawn.** Sheet 17 has three versions on the pump house's own footprint, made by `centre_out.py`: A, one big thatched roof with a gable over the doors; B, a garden on the roof and glass below; C, a thatched hall between two garden wings. All three have a veranda, two ponds with a boardwalk between them, and a plank bridge over the stream. Until one's picked, the game has the older outside described here.
 
 The pump house gets its roof, a thatched timber front and green doors. **The two filter beds become ponds,** with reeds, lilies and wild Lotad and Marill in them. The pipe from the pool has gone, and the stream runs there instead.
 
@@ -801,8 +816,8 @@ The grunts still believe the part about giving the land back. Matt doesn't, and 
 
 | Map | Change |
 |---|---|
-| `KantuFalls` | Five more layouts of the same map (stages 2, 3, 4 and 6, 5, and 7), changed with `setmaplayoutindex`, as Pinestamp's festival does. Cones and barriers are single squares |
-| `NorthTosaReserve` | Four more layouts (stages 2, 3, 4 to 6, and 7) |
+| `KantuFalls` | Done: six more layouts of the same map (stages 2 to 7), changed with `setmaplayoutindex`, as Pinestamp's festival does. Cones and barriers are single squares |
+| `NorthTosaReserve` | Done: five more layouts (stages 2, 3, 4 and 6, 5, and 7) |
 | `KantuPeak` | One more layout, for stage 5: bare rock, puddles and running meltwater. Grunts, crates, boot prints, wild Pokémon |
 | `KantuCave` | One gap in the back wall |
 | `KantuCave_Galleries`, `_MeltHall`, `_Spring` | New, in `gMapGroup_KantuPeak`, which has two maps in it. `gMapGroup_TosaRoutesAndInteriors` is full |
@@ -822,8 +837,8 @@ With their borders, the biggest are Route 312 at 8,470 squares and Kantu Falls a
 
 | Set | What for | New art expected |
 |---|---|---|
-| A copy of the Shrines set for Kantu Falls | The site, then the visitor centre | Unfinished walls, the banks of the filter beds, the porch |
-| A small set for the North Reserve | Wells, and where they were | Little or none |
+| Copies of the Shrines set for Kantu Falls | The site, then the visitor centre | Done: four sets, because one couldn't hold every stage |
+| A set for the North Reserve | Wells, and where they were | Done |
 | A copy of a museum set, in green | Inside the visitor centre | The five models |
 | A cave set: Frigo Cave's ice with drips and heaters | The four cave rooms | The heater, puddles, the gap in the ice |
 | `gTileset_ChanguCargo`, as it is | Marlin Co.'s warehouse | Little or none. It's being redrawn in another session, so use it once that's in |
@@ -855,11 +870,11 @@ Each can be tested on its own with a debug switch that sets the stage.
 |---|---|---|
 | W1 | **The stage counter,** the debug switch, and the water limits in every town | The Desalination Plant's flag |
 | W2 | **The petition:** five tables, the launch, signing, the result | W1 |
-| W3 | **Kantu Falls and the Reserve** at every stage | W1, and mockups picked |
-| W4 | **The way up:** Meru's call, Haru, the sage, Waterfall (and its change to the seventh Badge), the Peak's grunts | W3 |
-| W5 | **The cave:** the proof, then the rooms, ice, heaters and grunts | Mockups picked |
-| W6 | **Courtney:** the scene, the battle, the arrest, and everything afterwards | W4, W5, and her sprites |
-| W6c | **The visitor centre,** outside and in, and Courtney's goodbye | W3 and W6, and mockups picked |
+| W3 | **Kantu Falls and the Reserve** at every stage. Built: see `water_plant_build.md` | W1, and mockups picked |
+| W4 | **The way up:** Meru's call, Haru, the sage, Waterfall (and its change to the seventh Badge), the Peak's grunts. Built: see `water_plant_build.md` | W3 |
+| W5 | **The cave:** the proof, then the rooms, ice, heaters and grunts. Built: see `water_plant_build.md`, with the way in from the first room (sheet 4 V2) | Mockups picked |
+| W6 | **Courtney:** the scene, the battle, the arrest, and everything afterwards. Built: see `water_plant_build.md` | W4, W5, and her sprites |
+| W6c | **The visitor centre,** outside and in, and Courtney's goodbye. Built: see `water_plant_build.md` | W3 and W6, and mockups picked |
 | W7 | **Marlin Co. and Matt in Tosa,** with a plan of its own: Unit 2, then the ship. It shuts Frea's Gym until then, with her new levels and line. Beating Matt sets stage 7, which opens the rebuilt plant (the Desalination Plant's plan), ends the limits and opens the centre | W6, and the ship's mockups picked |
 | W8 | **A play-through** from Badge 5 to the Hall of Fame | W7 |
 
@@ -876,11 +891,25 @@ In `dev_scripts/water_plant/mockups/`. Sheets 10 to 12 (the petition) are picked
 7. The visitor centre's room with its crowd, the museums it's made from, and Courtney in plain clothes (sheet 14).
 8. Every new piece: before, after, and the nearest one from Emerald (sheet 16).
 
-Still to come, with their phases: the Industrial Park with Marlin Co.'s door and its warehouse; the ship on Route 312, in two or three looks; and the ship's four rooms.
+For W7 (`unit2.py`, `ship_out.py`, `ship_in.py`):
+
+9. Unit 2's way in, three ways (sheet 19). **C is picked:** the shed's own shutter raised over two squares.
+10. The warehouse inside Unit 2, full or half packed up, from the cargo room's pieces (sheet 21).
+11. The ship on Route 312: a tanker, an old cargo ship or a container ship, and its ladder up and down (sheet 20). Route 312 gets a tileset of its own, which keeps the 16 Tosa Port pieces Wavebreak Town's edge needs at their numbers and leaves three palettes and about 470 tiles for the ship.
+12. The passage, a cabin with the chart, and the hold, copied from the S.S. Tidal, as they are or worn (palettes only), with the chart, water tanks and cages drawn in a first pass (sheet 22).
+
+13. **The owner's pick for the ship, 25 December 2026: C, the container ship, "much bigger", with only part of it on screen, and the ladder leading to a deck map of its own, which leads to the rooms inside.** Redrawn 36 squares long and 15 high on Route 312, south of the sand island on rows 19 to 33, where one rock at (17, 27) has to move (sheet 23, `ship_big.py`).
+14. The deck map, 44 x 18 squares at the player's scale, with the sea as its border: containers against the far rail, a walkway along the near one, the bridge tower aft with its door, a gate across the walkway that opens after the bridge, and Matt in the bow, dry and in the rain (sheet 24). The way through: ladder, deck, tower door, passage and cabins, hold, bridge, then out past the gate to Matt. The foredeck is no longer a room of its own: it's the deck map's bow.
+
+After four more answers from the owner on 25 December 2026, Unit 2 became a dungeon through all four warehouses, and the ship a dungeon through every part of a container ship, ending with Matt on the bridge. Their plan and sheets 22b, 25 and 26 are in `water_plant_w7.md`, which replaces "Marlin Co. moves to the Industrial Park" and "The ship" here where they differ.
 
 ## Questions for the owner
 
-None. What I've taken for granted is below, so say if any of it is wrong.
+- Which outside should the visitor centre have: A, B or C on sheet 17?
+
+The owner's answer on the second round, 17 December 2026: "Yes to all but let's give the outdoor visitor centre a nicer look it needs more finesse." That covers the centre's room (sheet 14), the melting Peak (15), Courtney's room (9), the heater puzzle (6) and Route 304's road. Sheets 4, 7 and 8 weren't asked about, so show anything in them that differs from 5, 6 and 9 first.
+
+What I've taken for granted is below, so say if any of it is wrong.
 
 ## Assumed
 

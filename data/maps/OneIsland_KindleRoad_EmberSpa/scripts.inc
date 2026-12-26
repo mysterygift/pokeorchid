@@ -82,13 +82,13 @@ OneIsland_KindleRoad_EmberSpa_EventScript_Attendant::
 # 52 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	compare VAR_SEVII_ONE, SEVII_ONE_SPA_PART
 	goto_if_eq OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_5
-# 54 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+# 72 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	compare VAR_SEVII_ONE, SEVII_ONE_SPA_FITTED
 	goto_if_eq OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_6
-# 57 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_7
+# 75 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_10
 OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_1:
-# 59 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+# 77 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	release
 	end
 
@@ -114,12 +114,41 @@ OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_4:
 
 OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_5:
 # 53 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_5
+	checkitem ITEM_RELAY
+# 54 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_17
+# 59 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_6
+# 60 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	closemessage
+# 61 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	removeitem ITEM_RELAY
+# 62 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	playse SE_CLICK
+# 63 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	waitse
+# 64 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	delay 20
+# 65 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	playse SE_SWITCH
+# 66 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	setvar VAR_SEVII_ONE, SEVII_ONE_SPA_FITTED
+# 67 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_7
+# 68 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	closemessage
+# 69 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	applymovement LOCALID_EMBER_SPA_ATTENDANT, Common_Movement_ExclamationMark
+# 70 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	waitmovement 0
+# 71 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_8
 	goto OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_1
 
 OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_6:
-# 55 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_6
+# 73 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_9
 	goto OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_1
 
 OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_13:
@@ -129,59 +158,38 @@ OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_13:
 	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_2
 	goto OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_1
 
+OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_17:
+# 55 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_5
+# 56 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	release
+	end
+
 
 OneIsland_KindleRoad_EmberSpa_EventScript_Counter::
-# 64 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+# 82 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	lockall
-# 65 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+# 83 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	compare VAR_SEVII_ONE, SEVII_ONE_SPA_PART
 	goto_if_eq OneIsland_KindleRoad_EmberSpa_EventScript_Counter_2
-# 80 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+# 85 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	compare VAR_SEVII_ONE, SEVII_ONE_SPA_FITTED
 	goto_if_lt OneIsland_KindleRoad_EmberSpa_EventScript_Counter_3
-# 83 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_4
+# 88 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_2
 OneIsland_KindleRoad_EmberSpa_EventScript_Counter_1:
-# 85 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+# 90 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	releaseall
 	end
 
 OneIsland_KindleRoad_EmberSpa_EventScript_Counter_2:
-# 66 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_0, MSGBOX_YESNO
-# 67 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	compare VAR_RESULT, YES
-	goto_if_eq OneIsland_KindleRoad_EmberSpa_EventScript_Counter_7
+# 84 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_0
 	goto OneIsland_KindleRoad_EmberSpa_EventScript_Counter_1
 
 OneIsland_KindleRoad_EmberSpa_EventScript_Counter_3:
-# 81 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_3
-	goto OneIsland_KindleRoad_EmberSpa_EventScript_Counter_1
-
-OneIsland_KindleRoad_EmberSpa_EventScript_Counter_7:
-# 68 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	closemessage
-# 69 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	playse SE_CLICK
-# 70 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	waitse
-# 71 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	delay 20
-# 72 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	playse SE_SWITCH
-# 73 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	setvar VAR_SEVII_ONE, SEVII_ONE_SPA_FITTED
-# 74 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+# 86 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_1
-# 75 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	closemessage
-# 76 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	applymovement LOCALID_EMBER_SPA_ATTENDANT, Common_Movement_ExclamationMark
-# 77 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	waitmovement 0
-# 78 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	msgbox OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_2
 	goto OneIsland_KindleRoad_EmberSpa_EventScript_Counter_1
 
 
@@ -261,48 +269,56 @@ OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_4:
 	.string "Island. Tell them nine degrees!$"
 
 OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_5:
-# 53 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	.string "Is that the relay? Oh, well done! It\n"
-	.string "goes in the back of the box, just there.$"
+# 55 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	.string "Did Celio have a relay for us? I'm sure\n"
+	.string "they'll find one.$"
 
 OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_6:
-# 55 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+# 59 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	.string "Is that the relay? Oh, well done! May I?\n"
+	.string "It goes in the back of the box, just\l"
+	.string "here.$"
+
+OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_7:
+# 67 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	.string "{PLAYER} handed over the Relay.\p"
+	.string "It clicked in. The needle on the box\n"
+	.string "swung all the way into the red,\l"
+	.string "shivered, and dropped back to green.\p"
+	.string "The steam over the pool is thinning out\n"
+	.string "already.$"
+
+OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_8:
+# 71 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+	.string "Oh, it's lovely again! Does the dial\n"
+	.string "always do that, though? I've never seen\l"
+	.string "it go red.$"
+
+OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_9:
+# 73 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	.string "Listen to that. Nobody's shouting!\n"
 	.string "Please tell Celio it's perfect.$"
 
-OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_7:
-# 57 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+OneIsland_KindleRoad_EmberSpa_EventScript_Attendant_Text_10:
+# 75 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	.string "Welcome to Ember Spa, by Grand Table!\n"
 	.string "The water's just right, and that's\l"
 	.string "thanks to you.$"
 
 OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_0:
-# 66 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+# 84 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	.string "It's a box with a dial, and it smells of\n"
-	.string "burnt dust. Fit Celio's relay?$"
+	.string "burnt dust. The attendant will know how\l"
+	.string "it opens.$"
 
 OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_1:
-# 74 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	.string "The relay clicked in. The needle swung\n"
-	.string "all the way into the red, shivered, and\l"
-	.string "dropped back to green.\p"
-	.string "The steam over the pool is thinning out\n"
-	.string "already.$"
-
-OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_2:
-# 78 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
-	.string "Oh, it's lovely again! Does the dial\n"
-	.string "always do that, though? I've never seen\l"
-	.string "it go red.$"
-
-OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_3:
-# 81 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+# 86 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	.string "It's a box with a dial. The needle's\n"
 	.string "stuck, and the back's too hot to touch.\p"
 	.string "A little plate says “With the\n"
 	.string "compliments of Grand Table”.$"
 
-OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_4:
-# 83 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
+OneIsland_KindleRoad_EmberSpa_EventScript_Counter_Text_2:
+# 88 "data/maps/OneIsland_KindleRoad_EmberSpa/scripts.pory"
 	.string "The needle's resting in the green. It\n"
 	.string "twitches when a Pokémon goes by.$"

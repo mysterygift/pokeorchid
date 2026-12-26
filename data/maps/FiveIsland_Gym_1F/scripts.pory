@@ -1,0 +1,38 @@
+// Five Island Gym, the way in (S4, docs/orchid/sevii.md). The Vault itself is down the stairs.
+mapscripts FiveIsland_Gym_1F_MapScripts {}
+
+script FiveIsland_Gym_1F_EventScript_Guide {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_BADGE05_GET)) {
+        msgbox(format("You did it! And you came back up, too. I never know which to be happier about.\pShall I ask the wisps to go back where they were? Some people like another go."), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            callnative(SeviiVault_Reset)
+            playse(SE_M_CONFUSE_RAY)
+            waitse
+            msgbox(format("There they go. Mind the stairs!"))
+        } else {
+            msgbox(format("Leave the lights on, then. I'll sleep better."))
+        }
+        release
+        end
+    }
+    msgbox(format("Hello! Welcome to the Vault. It's downstairs, and it's dark.\pThere are wisps down there. They're shy. Look at one and it won't move. Turn your back and it comes after you.\pEvery lantern wants a wisp in it. So don't chase them. Walk away, and mind which way you're walking.\pIf one goes wrong, just touch it. It'll jump, and run home, and take its friends along.\pMorty's on Ghost types. Dark moves are good. Normal and Fighting moves go straight through."))
+    release
+    end
+}
+
+script FiveIsland_Gym_1F_EventScript_Statue {
+    lockall
+    if (flag(FLAG_SEVII_BADGE05_GET)) {
+        msgbox(format("FIVE ISLAND POKéMON GYM\nLeader: Morty\p“Some things only come closer when you've stopped looking.”\pWinning Trainers: {PLAYER}"))
+    } else {
+        msgbox(format("FIVE ISLAND POKéMON GYM\nLeader: Morty\p“Some things only come closer when you've stopped looking.”"))
+    }
+    releaseall
+    end
+}
+
+script FiveIsland_Gym_1F_EventScript_Lantern {
+    msgbox(format("A stone lantern. The flame in it isn't hot at all, and it's looking at you."), MSGBOX_SIGN)
+}

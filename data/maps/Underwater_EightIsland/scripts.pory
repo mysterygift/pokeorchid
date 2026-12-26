@@ -1,0 +1,7 @@
+// The sea floor under Eight Island's bay, and the hatch into the Abyssal Ruins. Your Pokémon can breathe here, so the air refills.
+// Written by dev_scripts/eight_island/install_ruins.py
+mapscripts Underwater_EightIsland_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setvar(VAR_SEVII_AIR, RUINS_AIR)
+    }
+}

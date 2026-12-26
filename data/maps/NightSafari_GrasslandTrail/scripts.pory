@@ -2,6 +2,9 @@ mapscripts NightSafari_GrasslandTrail_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         call(NightSafari_EventScript_DayNightObjects)
     }
+    MAP_SCRIPT_ON_LOAD {
+        special(NightSafari_DrawFeeders)
+    }
 }
 
 script NightSafari_GrasslandTrail_EventScript_Person1 {

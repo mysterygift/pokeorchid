@@ -1,18 +1,13 @@
 mapscripts FiveIsland_Meadow_MapScripts {}
 
-script FiveIsland_Meadow_EventScript_Rocket3 {
-    msgbox(format("The boss said to keep an eye on the islands. So I'm keeping an eye."), MSGBOX_NPC)
+script FiveIsland_Meadow_EventScript_Punk1 {
+    msgbox(format("You off to the warehouse? Wipe your feet. Nah, I'm messing with you. Nobody's ever wiped anything in there."), MSGBOX_NPC)
 }
 
-script FiveIsland_Meadow_EventScript_Rocket1 {
-    msgbox(format("Hey! This is official business. Move along."), MSGBOX_NPC)
+script FiveIsland_Meadow_EventScript_Punk2 {
+    msgbox(format("They tried to get us to paint over the R on the door. I said, that's history, that is.\pThen we ran out of wall."), MSGBOX_NPC)
 }
 
-script FiveIsland_Meadow_EventScript_Rocket2 {
-    msgbox(format("We're just... looking after this place. Nothing to see."), MSGBOX_NPC)
-}
-
-script FiveIsland_Meadow_EventScript_WarehouseDoor {
-    msgbox(format("The door is locked tight.\n"
-        "A strange red R is painted on the shutter."), MSGBOX_SIGN)
+script FiveIsland_Meadow_EventScript_Punk3 {
+    msgbox(format("What are you looking at? I'm waiting for the bus.\pAll right, there isn't a bus. There isn't a road. You don't have to tell everybody."), MSGBOX_NPC)
 }

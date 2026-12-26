@@ -1,0 +1,63 @@
+mapscripts MtEmber_TinShrine_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_SEVII_ARC_FINISHED) || flag(FLAG_SEVII_CAUGHT_HO_OH)) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+script MtEmber_TinShrine_EventScript_SageStops {
+    if (flag(FLAG_SEVII_TIN_SAGE) || flag(FLAG_TEMP_11)) {
+        end
+    }
+    lockall
+    turnobject(LOCALID_TIN_SAGE, DIR_NORTH)
+    playse(SE_PIN)
+    applymovement(LOCALID_TIN_SAGE, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    msgbox(format("Mind the steam. It comes up hottest just where you think it won't.\pYou've come a long way up to hear an old man say this, so here it is."))
+    msgbox(Sevii_Text_ShrineSage)
+    setflag(FLAG_SEVII_TIN_SAGE)
+    releaseall
+}
+
+script MtEmber_TinShrine_EventScript_Sage {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_CAUGHT_HO_OH)) {
+        msgbox(format("It flew down off its perch and went with you. I'll ring the tin bell for it tonight."))
+    } else {
+        msgbox(Sevii_Text_ShrineSage)
+        setflag(FLAG_SEVII_TIN_SAGE)
+    }
+    release
+}
+
+script MtEmber_TinShrine_EventScript_HoOh {
+    lock
+    if (!flag(FLAG_SEVII_TIN_SAGE)) {
+        msgbox(Sevii_Text_ShrineSage)
+        setflag(FLAG_SEVII_TIN_SAGE)
+    }
+    msgbox(format("Ho-Oh is resting in the steam. Its feathers shine every colour at once."))
+    closemessage
+    playmoncry(SPECIES_HO_OH, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_HO_OH, 75)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_SEVII_CAUGHT_HO_OH)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_TIN_HO_OH)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (flag(FLAG_SEVII_CAUGHT_HO_OH)) {
+        call(Sevii_EventScript_BothBirds)
+    } else {
+        msgbox(format("Ho-Oh has flown up out of the crater. It'll come back here to rest."))
+    }
+    release
+}

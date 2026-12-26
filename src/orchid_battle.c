@@ -25,6 +25,8 @@
 //          and only an overclocked Pokémon may use the gimmick. Every other gimmick is off.
 // Spire    floor trials: each guard sets a condition (win fast, no switching...). Clearing it earns a
 //          Summit Token for the Rest floor's boons.
+// Tarot    Cassia's table at the Juran City casino: a card turned before the battle, and again every three
+//          turns, sets a rule for both sides (include/tarot.h). The cards themselves are src/tarot.c.
 #include "global.h"
 #include "battle.h"
 #include "battle_message.h"
@@ -45,6 +47,7 @@
 #include "pokemon.h"
 #include "random.h"
 #include "string_util.h"
+#include "tarot.h"
 #include "trainer_see.h"
 #include "constants/battle.h"
 #include "constants/battle_frontier.h"
@@ -69,6 +72,7 @@ enum OrchidBattleKind
     KIND_MARKET,
     KIND_FACTORY,
     KIND_SPIRE,
+    KIND_TAROT,
 };
 
 // Messages for BattleScript_OrchidAnnounce (printfromtable gOrchidAnnounceStringIds)
@@ -85,6 +89,7 @@ enum
     MSG_SEASON_WINTER,
     MSG_TORCH_OUT,
     MSG_CALL_FILLED,
+    MSG_TAROT_WIPE,
     MSG_CALL_FIRST,
 };
 
@@ -103,6 +108,7 @@ const u16 gOrchidAnnounceStringIds[] =
     [MSG_SEASON_WINTER]   = STRINGID_ORCHID_SEASON_WINTER,
     [MSG_TORCH_OUT]       = STRINGID_ORCHID_TORCH_OUT,
     [MSG_CALL_FILLED]     = STRINGID_ORCHID_CALL_FILLED,
+    [MSG_TAROT_WIPE]      = STRINGID_ORCHID_TAROT_WIPE,
     [MSG_CALL(ORCHID_CALL_SPICY)]  = STRINGID_ORCHID_CALL_SPICY,
     [MSG_CALL(ORCHID_CALL_COLD)]   = STRINGID_ORCHID_CALL_COLD,
     [MSG_CALL(ORCHID_CALL_SWEET)]  = STRINGID_ORCHID_CALL_SWEET,
@@ -115,7 +121,30 @@ const u16 gOrchidAnnounceStringIds[] =
 };
 
 const u16 gOrchidOverclockStringIds[] = {STRINGID_ORCHID_OVERCLOCK_TERA, STRINGID_ORCHID_OVERCLOCK_DYNAMAX};
-const u16 gOrchidHealStringIds[] = {STRINGID_ORCHID_SHELL_CHIME, STRINGID_ORCHID_TASTE_OF_HOME};
+const u16 gOrchidHealStringIds[] = {STRINGID_ORCHID_SHELL_CHIME, STRINGID_ORCHID_TASTE_OF_HOME, STRINGID_ORCHID_TAROT_HEAL};
+
+// Cassia's table: what each card does, said once as it's put in (BattleScript_TarotStart). The Wheel and The World turn others
+const u16 gTarotRuleStringIds[TAROT_CARD_COUNT] =
+{
+    [TAROT_FOOL]           = STRINGID_TAROT_FOOL,
+    [TAROT_MAGICIAN]       = STRINGID_TAROT_MAGICIAN,
+    [TAROT_HIGH_PRIESTESS] = STRINGID_TAROT_HIGH_PRIESTESS,
+    [TAROT_EMPRESS]        = STRINGID_TAROT_EMPRESS,
+    [TAROT_EMPEROR]        = STRINGID_TAROT_EMPEROR,
+    [TAROT_HIEROPHANT]     = STRINGID_TAROT_HIEROPHANT,
+    [TAROT_LOVERS]         = STRINGID_TAROT_LOVERS,
+    [TAROT_CHARIOT]        = STRINGID_TAROT_CHARIOT,
+    [TAROT_STRENGTH]       = STRINGID_TAROT_STRENGTH,
+    [TAROT_HERMIT]         = STRINGID_TAROT_HERMIT,
+    [TAROT_WHEEL]          = STRINGID_TAROT_HERMIT,
+    [TAROT_DEATH]          = STRINGID_TAROT_DEATH,
+    [TAROT_TOWER]          = STRINGID_TAROT_TOWER,
+    [TAROT_STAR]           = STRINGID_TAROT_STAR,
+    [TAROT_MOON]           = STRINGID_TAROT_MOON,
+    [TAROT_SUN]            = STRINGID_TAROT_SUN,
+    [TAROT_JUDGEMENT]      = STRINGID_TAROT_JUDGEMENT,
+    [TAROT_WORLD]          = STRINGID_TAROT_HERMIT,
+};
 
 // Per-battle state, reset by OrchidBattle_Init when a battle starts.
 struct OrchidBattleState
@@ -134,6 +163,7 @@ struct OrchidBattleState
     u8 overclockShown[NUM_BATTLE_SIDES];     // Factory: party slots announced as overclocked
     u8 healBattler;        // pending heal (Shell Chime / a filled call at the serving), 0xFF = none
     u16 healAmount;
+    u8 tarotSeed;          // Tarot: The Chariot's coin, per battle
 };
 
 static EWRAM_DATA struct OrchidBattleState sState = {0};
@@ -584,6 +614,8 @@ static u32 GetKind(void)
         return KIND_DUNGEON; // trainers and the wild guardians alike
     if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
         return KIND_NONE;
+    if (Tarot_IsActive())
+        return KIND_TAROT;
     if (OrchidClub_IsActive())
         return KIND_CLUB;
     if (OrchidGarden_IsBattlePhase())
@@ -603,6 +635,9 @@ void OrchidBattle_Init(void)
     sState.healBattler = 0xFF;
     sState.lastPartyIndex[0] = sState.lastPartyIndex[1] = PARTY_SIZE;
     sState.kind = GetKind();
+    sState.tarotSeed = Random();
+    if (sState.kind == KIND_TAROT)
+        Tarot_BattleStart();
     OrchidClubFx_Init(sState.kind == KIND_CLUB);
 }
 
@@ -660,6 +695,12 @@ void OrchidBattle_QueueStartEffects(void)
             }
         }
         break;
+    case KIND_TAROT:
+        // the cards are dealt (or the ones turned before the battle put in) as the player's first Pokémon comes out
+        battler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+        if (battler < gBattlersCount)
+            gOrchidQueuedVolatiles[battler] |= ORCHID_NOTE_TAROT;
+        break;
     case KIND_SPIRE:
         for (stat = 0; stat < 2; stat++)
         {
@@ -691,6 +732,8 @@ u32 OrchidBattle_AccuracyPercent(u32 battlerAtk, u32 move)
 {
     if (sState.kind == KIND_DUNGEON && IsDark())
         return 80;
+    if (sState.kind == KIND_TAROT && Tarot_HasRule(TAROT_MOON))
+        return 80;
     return 100;
 }
 
@@ -698,7 +741,20 @@ s32 OrchidBattle_PriorityBonus(u32 battler, u32 move)
 {
     if (sState.kind == KIND_CLUB && IsQuietMove(move) && CurrentBeat() == ORCHID_BEAT_QUIET)
         return 1;
+    // The Chariot: one Pokémon in five dashes ahead this turn. The same every time it's asked within a turn
+    if (sState.kind == KIND_TAROT && Tarot_HasRule(TAROT_CHARIOT) && ((Turn() * 7 + battler * 13 + sState.tarotSeed) * 2654435761u >> 24) % 5 == 0)
+        return 1;
     return 0;
+}
+
+s32 OrchidBattle_CritBonus(u32 battler)
+{
+    return (sState.kind == KIND_TAROT && Tarot_HasRule(TAROT_STRENGTH)) ? 1 : 0;
+}
+
+bool32 OrchidBattle_NobodyEscapes(void)
+{
+    return sState.kind == KIND_TAROT && Tarot_HasRule(TAROT_HERMIT);
 }
 
 // MoveEndClearBits, once per move
@@ -740,6 +796,8 @@ bool32 OrchidBattle_MoveEndMessage(u32 attacker, u32 move)
 enum
 {
     STEP_HEAL,
+    STEP_LOVERS,   // Tarot: one step for each battler
+    STEP_LOVERS_LAST = STEP_LOVERS + MAX_BATTLERS_COUNT - 1,
     STEP_RESULT,   // groove cheer / call filled / trial broken / overclock
     STEP_NEXT,     // what the next turn brings
     STEP_DONE,
@@ -763,9 +821,39 @@ static bool32 EndTurnStep(u32 step)
             return TRUE;
         }
         return FALSE;
+    case STEP_LOVERS ... STEP_LOVERS_LAST:
+        battler = step - STEP_LOVERS;
+        if (sState.kind == KIND_TAROT && Tarot_HasRule(TAROT_LOVERS) && battler < gBattlersCount && IsBattlerAlive(battler)
+         && gBattleMons[battler].hp < gBattleMons[battler].maxHP && !gBattleMons[battler].volatiles.healBlockTimer)
+        {
+            gBattlerAttacker = battler;
+            SetHealAmount(battler, max(gBattleMons[battler].maxHP / 16, 1));
+            gBattleCommunication[MULTISTRING_CHOOSER] = 2;
+            BattleScriptCall(BattleScript_OrchidHeal);
+            return TRUE;
+        }
+        return FALSE;
     case STEP_RESULT:
         switch (sState.kind)
         {
+        case KIND_TAROT:
+            if (Tarot_HasRule(TAROT_JUDGEMENT))
+            {
+                bool32 any = FALSE;
+                u32 stat;
+                for (battler = 0; battler < gBattlersCount; battler++)
+                {
+                    for (stat = 0; stat < NUM_BATTLE_STATS; stat++)
+                    {
+                        if (gBattleMons[battler].statStages[stat] != DEFAULT_STAT_STAGE)
+                            any = TRUE;
+                        gBattleMons[battler].statStages[stat] = DEFAULT_STAT_STAGE;
+                    }
+                }
+                if (any)
+                    return Announce(MSG_TAROT_WIPE);
+            }
+            break;
         case KIND_CLUB:
             if (sState.cheeredTurn == Turn()) // set during the turn that just ended
             {
@@ -823,6 +911,14 @@ static bool32 EndTurnStep(u32 step)
             break;
         case KIND_MARKET:
             return Announce(MSG_CALL(OrchidBattle_GetCall(RunBattle(), OrchidMarket_GetCallStall(), next)));
+        case KIND_TAROT:
+            // every three turns, a new card: the old one's effects come off as it's dealt
+            if (next > 0 && next % TAROT_DRAW_TURNS == 0)
+            {
+                BattleScriptCall(BattleScript_TarotDraw);
+                return TRUE;
+            }
+            break;
         }
         return FALSE;
     }
@@ -887,6 +983,10 @@ const u8 *OrchidBattle_ApplyFirstTurnEffect(u32 battler)
         break;
     case KIND_SPIRE:
         return BattleScript_SpireAltitude;
+    case KIND_TAROT:
+        if (volatiles & ORCHID_NOTE_TAROT)
+            return Tarot_NeedsFirstDraw() ? BattleScript_TarotFirstDraw : BattleScript_TarotStart;
+        break;
     }
     return BattleScript_TotemBoost;
 }

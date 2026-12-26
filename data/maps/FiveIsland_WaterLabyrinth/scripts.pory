@@ -1,0 +1,34 @@
+mapscripts FiveIsland_WaterLabyrinth_MapScripts {}
+
+script FiveIsland_WaterLabyrinth_EventScript_EggGentleman {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_LABYRINTH_EGG)) {
+        msgbox(format("How's the Egg? Mine always hatched on the ferry. It's the rocking that does it."))
+        release
+        end
+    }
+    msgbox(format("Good day to you! I used to walk the whole of Kanto with my Pokémon. These days I sit on this rock and watch the boats go wrong.\pNow, I've been given an Egg, and I'm too old to walk it anywhere. You look as if you never sit down. Would you take it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Quite right. It's a big thing, an Egg. I'll be here."))
+        release
+        end
+    }
+    if (getpartysize() == PARTY_SIZE) {
+        msgbox(format("Ah, but you've six with you already. Leave one at home, and come back."))
+        release
+        end
+    }
+    giveegg(SPECIES_TOGEPI)
+    setflag(FLAG_SEVII_LABYRINTH_EGG)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received the Egg!"))
+    waitfanfare
+    msgbox(format("Keep it warm, and take it somewhere interesting. It's listening, you know."))
+    release
+    end
+}
+
+script FiveIsland_WaterLabyrinth_EventScript_Alize {
+    msgbox(format("I'm painting every rock in the Labyrinth. I've done thirty-one. I think I did one of them twice."), MSGBOX_NPC)
+}

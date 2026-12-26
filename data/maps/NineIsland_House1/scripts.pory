@@ -1,0 +1,13 @@
+mapscripts NineIsland_House1_MapScripts {}
+
+script NineIsland_House1_EventScript_Mother {
+    msgbox(format("We moved here from Seven Island. It's quieter there, believe it or not. Here everybody knocks to see if you need anything.\pDo you need anything?"), MSGBOX_NPC)
+}
+
+script NineIsland_House1_EventScript_Son {
+    if (var(VAR_SEVII_NINE) >= SEVII_NINE_GYM_OPEN) {
+        msgbox(format("The man in the cape came down off the Rock on a Dragonite! Mum says she knew it wasn't a flag all along."), MSGBOX_NPC)
+        end
+    }
+    msgbox(format("There's someone in a cape on top of the Rock. I've seen it through Dad's telescope!\pMum says it's a flag. Flags don't have a Dragonite."), MSGBOX_NPC)
+}

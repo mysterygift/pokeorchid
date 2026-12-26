@@ -591,6 +591,9 @@ extern const u8 EventScript_CurrentTooFast[];
 extern const u8 MoongroveCity_Gym_EventScript_Boat[];
 extern const u8 EventScript_UseSurf[];
 extern const u8 EventScript_UseWaterfall[];
+extern const u8 EventScript_UseWhirlpool[];
+extern const u8 EventScript_UseWhirlpoolFromMenu[];
+extern const u8 EventScript_CannotUseWhirlpool[];
 extern const u8 EventScript_CannotUseWaterfall[];
 extern const u8 EventScript_UseDive[];
 extern const u8 EventScript_UseDiveUnderwater[];
@@ -804,7 +807,10 @@ extern const u8 CableClub_EventScript_ShowBattleRecords_Frlg[];
 extern const u8 EventScript_Indigo_UltimateGoal[];
 extern const u8 EventScript_Indigo_HighestAuthority[];
 
-extern const u8 Rotom_EventScript_ResearchTaskDone[];
+extern const u8 UnownStory_EventScript_Call[];         // Orchid G13: the call from Tanoby Ruins (data/scripts/unown_story.pory)
+extern const u8 PalmQuests_EventScript_Finding[];   // Orchid G7: Palm's calls (data/scripts/palm_quests.pory)
+extern const u8 PalmQuests_EventScript_Intro[];
+extern const u8 PalmQuests_EventScript_SengCall[];
 
 extern const u8 PinestampAllotments_EventScript_Plot[];
 extern const u8 PinestampAllotments_EventScript_UsePail[];

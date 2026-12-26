@@ -1,0 +1,45 @@
+// The Guardians' Hall: Strength, two statues onto the two square stones (AbyssalRuins_BoulderPushed)
+mapscripts AbyssalRuins_GuardiansHall_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_RUINS_GUARDIANS)) {
+            setmetatile(10, 1, 0x20c, TRUE)
+        setmetatile(10, 2, 0x26f, FALSE)
+        }
+    }
+    MAP_SCRIPT_ON_TRANSITION {
+        setvar(VAR_SEVII_ECHO, 0)
+        callnative(AbyssalRuins_Scatter)
+        if (flag(FLAG_RUINS_GUARDIANS)) {
+            setobjectxyperm(LOCALID_RUINS_GUARDIAN_1, 6, 8)
+            setobjectxyperm(LOCALID_RUINS_GUARDIAN_2, 14, 8)
+        }
+    }
+}
+
+script AbyssalRuins_GuardiansHall_EventScript_Plaque {
+    lockall
+    msgbox(format("There's writing on the stone, in raised dots."))
+    braillemsgbox(AbyssalRuins_Braille_Guardians)
+    releaseall
+}
+
+script AbyssalRuins_GuardiansHall_EventScript_Open {
+    lockall
+    playse(SE_M_STRENGTH)
+    msgbox(format("The guardians are home. The door opens."))
+    closemessage
+    setflag(FLAG_RUINS_GUARDIANS)
+    setmetatile(10, 1, 0x20c, TRUE)
+        setmetatile(10, 2, 0x26f, FALSE)
+    special(DrawWholeMapView)
+    releaseall
+}
+
+raw `
+AbyssalRuins_Braille_Guardians:
+	brailleformat 0, 0, 0, 0, 0, 0
+	.braille "THE GUARDIANS\n"
+	.braille "SIT ON THEIR\n"
+	.braille "STONES. THEN\n"
+	.braille "WE OPEN.$"
+`

@@ -2,47 +2,41 @@ FiveIsland_Meadow_MapScripts::
 	.byte 0
 
 
-FiveIsland_Meadow_EventScript_Rocket3::
+FiveIsland_Meadow_EventScript_Punk1::
 # 4 "data/maps/FiveIsland_Meadow/scripts.pory"
-	msgbox FiveIsland_Meadow_EventScript_Rocket3_Text_0, MSGBOX_NPC
+	msgbox FiveIsland_Meadow_EventScript_Punk1_Text_0, MSGBOX_NPC
 	return
 
 
-FiveIsland_Meadow_EventScript_Rocket1::
+FiveIsland_Meadow_EventScript_Punk2::
 # 8 "data/maps/FiveIsland_Meadow/scripts.pory"
-	msgbox FiveIsland_Meadow_EventScript_Rocket1_Text_0, MSGBOX_NPC
+	msgbox FiveIsland_Meadow_EventScript_Punk2_Text_0, MSGBOX_NPC
 	return
 
 
-FiveIsland_Meadow_EventScript_Rocket2::
+FiveIsland_Meadow_EventScript_Punk3::
 # 12 "data/maps/FiveIsland_Meadow/scripts.pory"
-	msgbox FiveIsland_Meadow_EventScript_Rocket2_Text_0, MSGBOX_NPC
+	msgbox FiveIsland_Meadow_EventScript_Punk3_Text_0, MSGBOX_NPC
 	return
 
 
-FiveIsland_Meadow_EventScript_WarehouseDoor::
-# 16 "data/maps/FiveIsland_Meadow/scripts.pory"
-	msgbox FiveIsland_Meadow_EventScript_WarehouseDoor_Text_0, MSGBOX_SIGN
-	return
-
-
-FiveIsland_Meadow_EventScript_Rocket3_Text_0:
+FiveIsland_Meadow_EventScript_Punk1_Text_0:
 # 4 "data/maps/FiveIsland_Meadow/scripts.pory"
-	.string "The boss said to keep an eye on the\n"
-	.string "islands. So I'm keeping an eye.$"
+	.string "You off to the warehouse? Wipe your\n"
+	.string "feet. Nah, I'm messing with you.\l"
+	.string "Nobody's ever wiped anything in there.$"
 
-FiveIsland_Meadow_EventScript_Rocket1_Text_0:
+FiveIsland_Meadow_EventScript_Punk2_Text_0:
 # 8 "data/maps/FiveIsland_Meadow/scripts.pory"
-	.string "Hey! This is official business. Move\n"
-	.string "along.$"
+	.string "They tried to get us to paint over the R\n"
+	.string "on the door. I said, that's history, that\l"
+	.string "is.\p"
+	.string "Then we ran out of wall.$"
 
-FiveIsland_Meadow_EventScript_Rocket2_Text_0:
+FiveIsland_Meadow_EventScript_Punk3_Text_0:
 # 12 "data/maps/FiveIsland_Meadow/scripts.pory"
-	.string "We're just... looking after this place.\n"
-	.string "Nothing to see.$"
-
-FiveIsland_Meadow_EventScript_WarehouseDoor_Text_0:
-# 16 "data/maps/FiveIsland_Meadow/scripts.pory"
-	.string "The door is locked tight.\n"
-	.string "A strange red R is painted on the\l"
-	.string "shutter.$"
+	.string "What are you looking at? I'm waiting for\n"
+	.string "the bus.\p"
+	.string "All right, there isn't a bus. There isn't\n"
+	.string "a road. You don't have to tell\l"
+	.string "everybody.$"

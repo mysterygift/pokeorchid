@@ -1,6 +1,13 @@
 mapscripts InkaCity_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_RUSTBORO_CITY)
+        // Frea comes last (docs/orchid/water_plant.md): the Guide stands in front of the Gym's door until Matt is beaten on his ship.
+        // A save that already has her Badge finds the door clear
+        if (flag(FLAG_MATT_SHIP_DEFEATED) || flag(FLAG_BADGE08_GET)) {
+            setflag(FLAG_HIDE_INKA_GYM_GUIDE)
+        } else {
+            clearflag(FLAG_HIDE_INKA_GYM_GUIDE)
+        }
         callnative(InkaCity_CheckDark)
         if (var(VAR_RESULT) == TRUE) {
             setobjectxyperm(LOCALID_INKA_PORT_WORKER_2, 9, 15)
@@ -9,10 +16,12 @@ mapscripts InkaCity_MapScripts {
             }
         } else {
             setflag(FLAG_TEMP_INKA_HIDE_DARK)
+            call(PalmTrain_EventScript_ReadyCall) // not on the same visit as Mo's
         }
     }
     MAP_SCRIPT_ON_FRAME_TABLE [
         VAR_TEMP_1, 1: InkaCity_EventScript_LightsBack
+        VAR_TEMP_2, 1: PalmTrain_EventScript_Call
     ]
     // The map is stored with the road works knocked aside, as the coast road sees it. Until the Power Plant is saved, they stand across the street
     MAP_SCRIPT_ON_LOAD {
@@ -137,8 +146,21 @@ script InkaCity_EventScript_Barrier {
 
 // ---- The blackout, from the bang in Senoko until the Desalination Plant is settled (docs/orchid/desalination_plant.md) ----
 
+// The Guide, in front of the Gym's door until Matt is beaten. Frea has drained the yard's pools for the town, and Matt's ship fills them
+// again (docs/orchid/water_plant.md, "Frea comes last")
 script InkaCity_EventScript_GymGuide {
-    msgbox(format("Frea's not in! She's at the cold store, with every Ice type she has.\pIt's the big blue roof, past the Pokémon Centre. Wrap up warm!"), MSGBOX_NPC)
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Frea's not in! She's at the cold store, with every Ice type she has.\pIt's the big blue roof, past the Pokémon Centre. Wrap up warm!"), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("One ship has all the water, they say.\pAsk about Marlin Co. at the Industrial Park."), MSGBOX_NPC)
+    } elif (!flag(FLAG_INKA_CITY_LIGHTS_BACK) && var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE) {
+        msgbox(format("Frea only battles Trainers with seven Badges. Come back when you have them!"), MSGBOX_NPC)
+    } elif (flag(FLAG_BADGE01_GET) && flag(FLAG_BADGE02_GET) && flag(FLAG_BADGE03_GET) && flag(FLAG_BADGE04_GET) && flag(FLAG_BADGE05_GET) && flag(FLAG_BADGE06_GET) && flag(FLAG_BADGE07_GET)) {
+        msgbox(format("You're next on Frea's list! But there's no water for the yard's pools yet."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The Gym's shut. Frea drained the pools and gave all their water to the town."), MSGBOX_NPC)
+    }
 }
 
 script InkaCity_EventScript_ColdStoreDoor {
@@ -163,7 +185,6 @@ script InkaCity_EventScript_LightsBack {
     playse(SE_PC_LOGIN)
     setflag(FLAG_INKA_CITY_LIGHTS_BACK)
     setflag(FLAG_TEMP_INKA_HIDE_DARK)
-    removeobject(LOCALID_INKA_GYM_GUIDE)
     setmetatile(10, 13, METATILE_Slateport_ColdStorage_Door, TRUE)
     delay(60)
     playse(SE_POKENAV_CALL)

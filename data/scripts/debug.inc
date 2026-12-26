@@ -126,6 +126,8 @@ Debug_CheatStartFrlg::
 	setflag FLAG_WORLD_MAP_FOUR_ISLAND
 	setflag FLAG_WORLD_MAP_FIVE_ISLAND
 	setflag FLAG_WORLD_MAP_SIX_ISLAND
+	setflag FLAG_VISITED_EIGHT_ISLAND
+	setflag FLAG_VISITED_NINE_ISLAND
 	setflag FLAG_WORLD_MAP_SEVEN_ISLAND
 	release
 	end
@@ -338,7 +340,7 @@ Debug_EventScript_PakNextStep::
 	addvar VAR_PAK_STORY, 1
 	goto_if_le VAR_PAK_STORY, PAK_STORY_HOLON, Debug_EventScript_PakReceipts
 	setvar VAR_PAK_STORY, PAK_STORY_NONE
-	clearflag FLAG_PAK_STORY_RECEIVED_KRABBY
+	removeitem ITEM_RECEIPTS
 	cleartrainerflag TRAINER_PAK_STORY_DESMOND
 	cleartrainerflag TRAINER_PAK_STORY_PRISCILLA
 	cleartrainerflag TRAINER_PAK_STORY_LIM
@@ -348,6 +350,9 @@ Debug_EventScript_PakReceipts:
 	settrainerflag TRAINER_PAK_STORY_DESMOND
 	settrainerflag TRAINER_PAK_STORY_PRISCILLA
 	settrainerflag TRAINER_PAK_STORY_LIM
+	checkitem ITEM_RECEIPTS
+	goto_if_eq VAR_RESULT, TRUE, Debug_EventScript_PakSay
+	additem ITEM_RECEIPTS
 Debug_EventScript_PakSay:
 	buffernumberstring STR_VAR_1, VAR_PAK_STORY
 	msgbox Debug_Text_PakNextStep, MSGBOX_DEFAULT
@@ -1439,8 +1444,10 @@ Debug_EventScript_SeviiOpenGyms::
 	call_if_lt VAR_SEVII_TWO, SEVII_TWO_GYM_OPEN, Debug_EventScript_SeviiOpenTwo
 	call_if_lt VAR_SEVII_THREE, SEVII_THREE_GYM_OPEN, Debug_EventScript_SeviiOpenThree
 	call_if_lt VAR_SEVII_FOUR, SEVII_FOUR_GYM_OPEN, Debug_EventScript_SeviiOpenFour
+	call_if_lt VAR_SEVII_FIVE, SEVII_FIVE_GYM_OPEN, Debug_EventScript_SeviiOpenFive
 	call_if_lt VAR_SEVII_SIX, SEVII_SIX_GYM_OPEN, Debug_EventScript_SeviiOpenSix
 	call_if_lt VAR_SEVII_SEVEN, SEVII_SEVEN_GYM_OPEN, Debug_EventScript_SeviiOpenSeven
+	call_if_lt VAR_SEVII_NINE, SEVII_NINE_GYM_OPEN, Debug_EventScript_SeviiOpenNine
 	msgbox Debug_Text_SeviiOpenGyms, MSGBOX_DEFAULT
 	closemessage
 	releaseall
@@ -1462,12 +1469,21 @@ Debug_EventScript_SeviiOpenFour:
 	setvar VAR_SEVII_FOUR, SEVII_FOUR_GYM_OPEN
 	return
 
+Debug_EventScript_SeviiOpenFive:
+	setvar VAR_SEVII_FIVE, SEVII_FIVE_GYM_OPEN
+	return
+
 Debug_EventScript_SeviiOpenSix:
 	setvar VAR_SEVII_SIX, SEVII_SIX_GYM_OPEN
 	return
 
 Debug_EventScript_SeviiOpenSeven:
 	setvar VAR_SEVII_SEVEN, SEVII_SEVEN_GYM_OPEN
+	return
+
+Debug_EventScript_SeviiOpenNine::
+	setvar VAR_SEVII_NINE, SEVII_NINE_GYM_OPEN
+	setflag FLAG_SEVII_NINE_LANCE_LEFT
 	return
 
 Debug_Text_SeviiOpenGyms:

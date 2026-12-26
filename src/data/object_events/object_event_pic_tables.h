@@ -1579,6 +1579,44 @@ static const struct SpriteFrameImage sPicTable_Crag[] = {
     overworld_ascending_frames(gObjectEventPic_Crag, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Morty[] = {
+    overworld_ascending_frames(gObjectEventPic_Morty, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Wisp[] = {
+    overworld_frame(gObjectEventPic_Wisp, 2, 2, 0),
+    overworld_frame(gObjectEventPic_Wisp, 2, 2, 1),
+    overworld_frame(gObjectEventPic_Wisp, 2, 2, 2),
+    overworld_frame(gObjectEventPic_Wisp, 2, 2, 3),
+};
+
+static const struct SpriteFrameImage sPicTable_BigCounter[] = {
+    overworld_frame(gObjectEventPic_BigCounter, 8, 8, 0),
+    overworld_frame(gObjectEventPic_BigCounter, 8, 8, 1),
+    overworld_frame(gObjectEventPic_BigCounter, 8, 8, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_Looker[] = {
+    overworld_ascending_frames(gObjectEventPic_Looker, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Cassia[] = {
+    overworld_ascending_frames(gObjectEventPic_Cassia, 2, 4),
+};
+
+// Orchid: Matt, Team Torrent's leader
+static const struct SpriteFrameImage sPicTable_Matt[] = {
+    overworld_ascending_frames(gObjectEventPic_Matt, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MarlinPallet[] = {
+    obj_frame_tiles(gObjectEventPic_MarlinPallet),
+};
+
+static const struct SpriteFrameImage sPicTable_Linden[] = {
+    overworld_ascending_frames(gObjectEventPic_Linden, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_PurpleMochi[] = {
     obj_frame_tiles(gObjectEventPic_PurpleMochi),
 };
@@ -1763,6 +1801,10 @@ static const struct SpriteFrameImage sPicTable_Lance[] = {
     overworld_frame(gObjectEventPic_Lance, 2, 4, 1),
     overworld_frame(gObjectEventPic_Lance, 2, 4, 2),
     overworld_frame(gObjectEventPic_Lance, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_Channeler[] = {
+    overworld_ascending_frames(gObjectEventPic_Channeler, 2, 4),
 };
 
 #if IS_FRLG
@@ -1990,10 +2032,6 @@ static const struct SpriteFrameImage sPicTable_Boy[] = {
 
 static const struct SpriteFrameImage sPicTable_PokeManiacFrlg[] = {
     overworld_ascending_frames(gObjectEventPic_PokeManiacFrlg, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_Channeler[] = {
-    overworld_ascending_frames(gObjectEventPic_Channeler, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_RocketF[] = {

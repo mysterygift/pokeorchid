@@ -99,40 +99,55 @@ EverGrandeCity_SidneysRoom_EventScript_Sidney::
 # 50 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 # 51 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	msgbox EverGrandeCity_SidneysRoom_Text_IntroSpeech, MSGBOX_DEFAULT
+	goto_if_set FLAG_IS_CHAMPION, EverGrandeCity_SidneysRoom_EventScript_Rematch
 # 52 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	trainerbattle_no_intro TRAINER_SIYA, EverGrandeCity_SidneysRoom_Text_Defeat
+	msgbox EverGrandeCity_SidneysRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 # 53 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	goto EverGrandeCity_SidneysRoom_EventScript_Defeated
+	trainerbattle_no_intro TRAINER_SIYA, EverGrandeCity_SidneysRoom_Text_Defeat
 # 54 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	end
+	goto EverGrandeCity_SidneysRoom_EventScript_Defeated
 # 55 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-
-# 56 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-EverGrandeCity_SidneysRoom_EventScript_PostBattleSpeech::
-# 57 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	msgbox EverGrandeCity_SidneysRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
-# 58 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	release
-# 59 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 	end
-# 60 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+# 56 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 
-# 61 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-EverGrandeCity_SidneysRoom_EventScript_Defeated::
-# 62 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	setflag FLAG_DEFEATED_ELITE_4_SIDNEY
-# 63 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	call PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles
-# 64 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+# 57 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+EverGrandeCity_SidneysRoom_EventScript_PostBattleSpeech::
+# 58 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 	msgbox EverGrandeCity_SidneysRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
-# 65 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+# 59 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 	release
+# 60 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+	end
+# 61 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+
+# 62 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+EverGrandeCity_SidneysRoom_EventScript_Defeated::
+# 63 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+	setflag FLAG_DEFEATED_ELITE_4_SIDNEY
+# 64 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+	call PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles
+# 65 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+	msgbox EverGrandeCity_SidneysRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
 # 66 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+	release
+# 67 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+	end
+
+# 84 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+
+# 85 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+EverGrandeCity_SidneysRoom_EventScript_Rematch::
+# 86 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+	msgbox EverGrandeCity_SidneysRoom_Text_RematchIntro, MSGBOX_DEFAULT
+# 87 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+	trainerbattle_no_intro TRAINER_SIYA_2, EverGrandeCity_SidneysRoom_Text_Defeat
+# 88 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+	goto EverGrandeCity_SidneysRoom_EventScript_Defeated
+# 89 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 	end
 
 EverGrandeCity_SidneysRoom_Text_IntroSpeech::
-# 69 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+# 70 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 	.string "Welcome, challenger. I am Siya of the\n"
 	.string "Elite Four.\p"
 	.string "I have swept this floor every morning\n"
@@ -143,13 +158,20 @@ EverGrandeCity_SidneysRoom_Text_IntroSpeech::
 	.string "myself.$"
 
 EverGrandeCity_SidneysRoom_Text_Defeat::
-# 73 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+# 74 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 	.string "The dust settles, and you are still\n"
 	.string "standing.$"
 
 EverGrandeCity_SidneysRoom_Text_PostBattleSpeech::
-# 77 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+# 78 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 	.string "You were not afraid of what you could\n"
 	.string "not see. That is rarer than strength.\p"
 	.string "Go on to the next room. I shall put the\n"
 	.string "broom away for today.$"
+
+EverGrandeCity_SidneysRoom_Text_RematchIntro::
+# 92 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
+	.string "Welcome back, Champion. I swept this\n"
+	.string "floor again this morning.\p"
+	.string "My Ghost-type Pokémon swept it last\n"
+	.string "night, a good deal harder than before.$"

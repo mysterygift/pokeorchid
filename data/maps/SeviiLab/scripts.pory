@@ -1,0 +1,57 @@
+// Faba's laboratory under the strait (S10, docs/orchid/sevii.md). Stairs up to the Dotted Hole on Six, and to Crag's quarry on Seven.
+// Drawn in Emerald's own lab pieces: dev_scripts/sevii/lab.py
+mapscripts SeviiLab_MapScripts {}
+
+script SeviiLab_EventScript_Arken {
+    trainerbattle_single(TRAINER_ARKEN, SeviiLab_Text_ArkenIntro, SeviiLab_Text_ArkenDefeat)
+    msgbox(format("The doctor says the machine will thank us all one day. I've never heard him thank anybody."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SeviiLab_Text_ArkenIntro {
+    format("Visitors use the other door! This one's for staff.\pThere isn't another door. You can't come in at all.")
+}
+
+text SeviiLab_Text_ArkenDefeat {
+    format("I should have stayed in Holon.")
+}
+
+script SeviiLab_EventScript_Tove {
+    trainerbattle_single(TRAINER_TOVE, SeviiLab_Text_ToveIntro, SeviiLab_Text_ToveDefeat)
+    msgbox(format("The domes catch every big battle in the islands. Yours were the biggest by far. He was ever so pleased."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SeviiLab_Text_ToveIntro {
+    format("You came through the Dotted Hole? I've been here a month and I still get lost in it!")
+}
+
+text SeviiLab_Text_ToveDefeat {
+    format("And now I've lost this, too.")
+}
+
+script SeviiLab_EventScript_Mirel {
+    trainerbattle_single(TRAINER_MIREL, SeviiLab_Text_MirelIntro, SeviiLab_Text_MirelDefeat)
+    msgbox(format("Sun on one side, rain on the other. The doctor calls it the pull. Down here you can feel it in your teeth."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SeviiLab_Text_MirelIntro {
+    format("The gems have been humming all week. That means he's pleased. Don't spoil it!")
+}
+
+text SeviiLab_Text_MirelDefeat {
+    format("He won't be pleased now.")
+}
+
+script SeviiLab_EventScript_Computer {
+    if (var(VAR_SEVII_LAB) >= SEVII_LAB_OFF) {
+        msgbox(format("The screen shows eight Gyms. Under each is an empty bar."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("The screen shows eight Gyms. Under each is a bar, and every bar is full."), MSGBOX_SIGN)
+    }
+}
+
+script SeviiLab_EventScript_Shelves {
+    msgbox(format("Ring binders, every one of them labelled HOLON. On each, somebody has crossed it out and written SEVII."), MSGBOX_SIGN)
+}

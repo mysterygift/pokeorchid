@@ -2,6 +2,14 @@
 
 // Handholds worn into a cliff (MB_ROCK_CLIMB). Nobody in the player's own team climbs them: Bram, Ferrum Shrine's Guardian, lends a Sneasler.
 script Tiksi_EventScript_Handholds {
+    // G11: in the middle of the race up Base Camp's practice wall, no asking
+    specialvar(VAR_RESULT, ClimbRace_IsOn)
+    if (var(VAR_RESULT) == TRUE) {
+        setfieldeffectargument(0, ROCK_CLIMB_LENT_SNEASLER)
+        dofieldeffect(FLDEFF_USE_ROCK_CLIMB)
+        waitstate
+        end
+    }
     lockall
     if (!flag(FLAG_TIKSI_LENT_SNEASLER)) {
         msgbox(format("Handholds are worn into the rock, too far apart for you. Something with long claws could climb them."))

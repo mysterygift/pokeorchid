@@ -85,6 +85,9 @@ script ThreeIsland_Gym_EventScript_Unmask {
 // ------------------------------------------------------------------ Janine, by the red flowers
 
 script ThreeIsland_Gym_EventScript_Janine {
+    if (flag(FLAG_SEVII_ARC_FINISHED) && flag(FLAG_SEVII_BADGE03_GET)) {
+        goto(ThreeIsland_Gym_EventScript_Rematch)
+    }
     lock
     faceplayer
     if (flag(FLAG_SEVII_BADGE03_GET)) {
@@ -252,3 +255,34 @@ script ThreeIsland_Gym_EventScript_Jiro {
 text ThreeIsland_Gym_Text_JiroDefeat {
     format("I fell off my box!")
 }
+
+// ------------------------------------------------------------------ S12: rematches
+// After the arc, once a day, with TRAINER_LEADER_JANINE_2 (dev_scripts/sevii/phase12.py)
+script ThreeIsland_Gym_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_DAILY_JANINE)) {
+        msgbox(format("Once a day is enough. Rest your team. Come back tomorrow."))
+        release
+        end
+    }
+    msgbox(format("A rematch. Good. My team has trained every day since you left. Have yours?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then train. I'll be here."))
+        release
+        end
+    }
+    msgbox(format("No tricks this time. Only poison."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_JANINE_2, ThreeIsland_Gym_Text_RematchDefeat)
+    setflag(FLAG_SEVII_DAILY_JANINE)
+    msgbox(format("Tomorrow, then. Bring the same nerve."))
+    release
+    end
+}
+
+text ThreeIsland_Gym_Text_RematchDefeat {
+    format("Clean and quick. I've nothing to say against it.")
+}
+
+// ------------------------------------------------------------------ end of S12

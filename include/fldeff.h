@@ -55,6 +55,8 @@ bool8 FldEff_UseRockSmash(void);
 bool32 SetUpFieldMove_Defog(void);
 bool8 FldEff_Defog(void);
 bool32 SetUpFieldMove_Humidify(void);
+bool32 SetUpFieldMove_Whirlpool(void);
+void Whirlpool_Calm(void);
 bool8 FldEff_Humidify(void);
 
 void Task_EnterCaveTransition2(u8 taskId);

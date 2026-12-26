@@ -1,0 +1,59 @@
+// Orchid W7: Matt's ship, the bridge: the last Tosa battle with Matt (docs/orchid/water_plant.md, "Matt"). Up the stairs from behind
+// the canteen's galley. The first mate is the last Trainer. Matt leaves by the wing door to the small boat, into the rain, and beating
+// him moves the story on (FLAG_MATT_SHIP_DEFEATED, src/water_plant.c: the plant by Inka City opens).
+
+mapscripts MattShip_Bridge_MapScripts {
+}
+
+script MattShip_Bridge_EventScript_FirstMate {
+    trainerbattle_single(TRAINER_MATT_SHIP_FIRST_MATE, format("Matt doesn't want to be disturbed. You'll have to get past me first."), format("I really should have locked my cabin."))
+    msgbox(format("Matt's at the windows. He's been waiting for you."), MSGBOX_AUTOCLOSE)
+}
+
+script MattShip_Bridge_EventScript_Matt {
+    lock
+    msgbox(format("Matt: You've beaten Shelly and Courtney, and you've beaten me twice."), MSGBOX_DEFAULT)
+    closemessage
+    applymovement(LOCALID_BRIDGE_MATT, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    faceplayer
+    msgbox(format("Matt: Do you know what's on this ship? It's only water, and everybody needs it."), MSGBOX_DEFAULT)
+    msgbox(format("Matt: When people are thirsty, they never ask who they're buying it from."), MSGBOX_DEFAULT)
+    trainerbattle_no_intro(TRAINER_MATT_SHIP, MattShip_Bridge_Text_MattDefeat)
+    msgbox(format("Matt: You can keep the ship, and you can keep the water. It was only money."), MSGBOX_DEFAULT)
+    msgbox(format("Matt: I know a coast where nobody asks any questions at all."), MSGBOX_DEFAULT)
+    closemessage
+    applymovement(LOCALID_BRIDGE_MATT, MattShip_Bridge_Movement_ToWing)
+    waitmovement(0)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_DOOR)
+    removeobject(LOCALID_BRIDGE_MATT)
+    setflag(FLAG_HIDE_MATT_SHIP_MATT)
+    setflag(FLAG_MATT_SHIP_DEFEATED)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("Matt went out by the wing door.\pBy the time you reach the window, his boat is gone into the rain."), MSGBOX_DEFAULT)
+    release
+}
+
+movement MattShip_Bridge_Movement_ToWing {
+    face_right
+    walk_right
+    face_right
+}
+
+text MattShip_Bridge_Text_MattDefeat {
+    format("Hm. I should have sailed last night.")
+}
+
+script MattShip_Bridge_EventScript_Wheel {
+    msgbox(format("It's the ship's wheel. The ship is at anchor, so it won't turn."), MSGBOX_SIGN)
+}
+
+script MattShip_Bridge_EventScript_Console {
+    msgbox(format("The screens show the anchor chain, and rain all over the radar."), MSGBOX_SIGN)
+}
+
+script MattShip_Bridge_EventScript_Chart {
+    msgbox(format("It's a chart of the coast round Wavebreak Town."), MSGBOX_SIGN)
+}

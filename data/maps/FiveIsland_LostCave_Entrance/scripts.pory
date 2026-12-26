@@ -1,0 +1,124 @@
+// Lost Cave, off Resort Gorgeous (S4, docs/orchid/sevii.md). FireRed's puzzle: the boulders in a room are an hour on a clock, and the hour is the way on.
+// Every other way goes back to the first room. The rooms: dev_scripts/sevii/lost_cave.py.
+mapscripts FiveIsland_LostCave_Entrance_MapScripts {}
+
+script FiveIsland_LostCave_EventScript_Lawson {
+    trainerbattle_single(TRAINER_LAWSON, FiveIsland_LostCave_Text_LawsonIntro, FiveIsland_LostCave_Text_LawsonDefeat)
+    msgbox(format("Four doors, and three of them bring you straight back to me. I've been round nine times!\pThere are three rocks in this room. There are twelve in the next one. I thought it was just untidy."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text FiveIsland_LostCave_Text_LawsonIntro {
+    format("You again! Oh. No, you're somebody else. I'm so sorry. Everybody looks like somebody, down here.")
+}
+
+text FiveIsland_LostCave_Text_LawsonDefeat {
+    format("Well, that passed the time.")
+}
+
+script FiveIsland_LostCave_EventScript_Mavis {
+    trainerbattle_single(TRAINER_MAVIS, FiveIsland_LostCave_Text_MavisIntro, FiveIsland_LostCave_Text_MavisDefeat)
+    msgbox(format("It isn't four o'clock. It isn't, is it? It's six, in here. It's always six, in here."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text FiveIsland_LostCave_Text_MavisIntro {
+    format("What time do you make it? Quick!")
+}
+
+text FiveIsland_LostCave_Text_MavisDefeat {
+    format("Too late, whatever it is.")
+}
+
+// The last room. Morty, until he's been found
+script FiveIsland_LostCave_EventScript_Morty {
+    lock
+    faceplayer
+    msgbox(format("…Oh. You're real.\pI'm sorry. I've been down here long enough to have to ask."))
+    msgbox(format("I'm Morty. I look after the Gym on Five Island. And the ones who live at the Memorial Pillar, when they let me.\pSomething pulled them away. I followed them this far. I think it's the last place they could hold on to."))
+    msgbox(format("These two waited for me. The others have gone.\p…\pPut your hand on the floor. There. Do you feel that? It's a hum, and it's coming from the west. There's only one thing west of here.\pResort Gorgeous. I'll meet you there, by the cellar stairs."))
+    setvar(VAR_SEVII_FIVE, SEVII_FIVE_CAVE)
+    msgbox(format("These two know the quick way out. Would you like to come with us?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        closemessage
+        playse(SE_M_CONFUSE_RAY)
+        warp(MAP_FIVE_ISLAND_RESORT_GORGEOUS, 64, 14)
+        waitstate
+        end
+    }
+    msgbox(format("Then mind how you go. If it all starts to look the same, sit down for a bit. It's only a cave."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    setflag(FLAG_TEMP_11)
+    removeobject(LOCALID_LOST_CAVE_MORTY)
+    removeobject(LOCALID_LOST_CAVE_WISP_1)
+    removeobject(LOCALID_LOST_CAVE_WISP_2)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    release
+    end
+}
+
+// ---- The ways on, east and west (made by dev_scripts/sevii/phase4.py from lost_cave.py's list)
+script FiveIsland_LostCave_EventScript_EastToRoom1 {
+    lockall
+    playse(SE_EXIT)
+    warp(MAP_FIVE_ISLAND_LOST_CAVE_ROOM1, 2, 5)
+    waitstate
+    end
+}
+
+script FiveIsland_LostCave_EventScript_EastToRoom2 {
+    lockall
+    playse(SE_EXIT)
+    warp(MAP_FIVE_ISLAND_LOST_CAVE_ROOM2, 2, 5)
+    waitstate
+    end
+}
+
+script FiveIsland_LostCave_EventScript_EastToRoom6 {
+    lockall
+    playse(SE_EXIT)
+    warp(MAP_FIVE_ISLAND_LOST_CAVE_ROOM6, 2, 5)
+    waitstate
+    end
+}
+
+script FiveIsland_LostCave_EventScript_EastToRoom9 {
+    lockall
+    playse(SE_EXIT)
+    warp(MAP_FIVE_ISLAND_LOST_CAVE_ROOM9, 2, 5)
+    waitstate
+    end
+}
+
+script FiveIsland_LostCave_EventScript_EastToRoom13 {
+    lockall
+    playse(SE_EXIT)
+    warp(MAP_FIVE_ISLAND_LOST_CAVE_ROOM13, 2, 5)
+    waitstate
+    end
+}
+
+script FiveIsland_LostCave_EventScript_WestToRoom1 {
+    lockall
+    playse(SE_EXIT)
+    warp(MAP_FIVE_ISLAND_LOST_CAVE_ROOM1, 8, 5)
+    waitstate
+    end
+}
+
+script FiveIsland_LostCave_EventScript_WestToRoom7 {
+    lockall
+    playse(SE_EXIT)
+    warp(MAP_FIVE_ISLAND_LOST_CAVE_ROOM7, 8, 5)
+    waitstate
+    end
+}
+
+script FiveIsland_LostCave_EventScript_WestToRoom14 {
+    lockall
+    playse(SE_EXIT)
+    warp(MAP_FIVE_ISLAND_LOST_CAVE_ROOM14, 8, 5)
+    waitstate
+    end
+}

@@ -53,12 +53,13 @@
     F(SNATCH) \
     F(OVERHEAT)
 
+// Orchid: HM05 is Whirlpool, for the whirlpools round the Bronze Shrine on Sevii (Marina gives it). Flash is never given
 #define FOREACH_HM(F) \
     F(CUT) \
     F(FLY) \
     F(SURF) \
     F(STRENGTH) \
-    F(FLASH) \
+    F(WHIRLPOOL) \
     F(ROCK_SMASH) \
     F(WATERFALL) \
     F(DIVE)

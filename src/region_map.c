@@ -186,6 +186,10 @@ static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
     {MAPSEC_UNDERWATER_129,             MAPSEC_ROUTE_129},
     {MAPSEC_UNDERWATER_SOOTOPOLIS,      MAPSEC_SOOTOPOLIS_CITY},
     {MAPSEC_UNDERWATER_SEAFLOOR_CAVERN, MAPSEC_ROUTE_128},
+    {MAPSEC_BRONZE_SHRINE,              MAPSEC_SIX_SEVEN_STRAIT},
+    {MAPSEC_TIN_SHRINE,                 MAPSEC_MT_EMBER},
+    {MAPSEC_MAGMA_PASS,                 MAPSEC_MT_EMBER},
+    {MAPSEC_SOVAL_TRENCH,               MAPSEC_SIX_SEVEN_STRAIT},
     {MAPSEC_AQUA_HIDEOUT,               MAPSEC_LILYCOVE_CITY},
     {MAPSEC_AQUA_HIDEOUT_OLD,           MAPSEC_LILYCOVE_CITY},
     {MAPSEC_MAGMA_HIDEOUT,              MAPSEC_ROUTE_112},
@@ -315,8 +319,7 @@ static const union AnimCmd *const sRegionMapPlayerIconAnimTable[] =
 static const mapsec_u8_t sMapSecIdsOffMap[] =
 {
     MAPSEC_BIRTH_ISLAND,
-    MAPSEC_FARAWAY_ISLAND,
-    MAPSEC_NAVEL_ROCK
+    MAPSEC_FARAWAY_ISLAND
 };
 
 static const u16 sFlyTargetIcons_Pal[] = INCGFX_U16("graphics/pokenav/region_map/fly_target_icons.png", ".gbapal");
@@ -580,6 +583,8 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_THREE_ISLAND] = {MAP_GROUP(MAP_THREE_ISLAND), MAP_NUM(MAP_THREE_ISLAND), HEAL_LOCATION_THREE_ISLAND},
     [MAPSEC_FOUR_ISLAND] = {MAP_GROUP(MAP_FOUR_ISLAND), MAP_NUM(MAP_FOUR_ISLAND), HEAL_LOCATION_FOUR_ISLAND},
     [MAPSEC_FIVE_ISLAND] = {MAP_GROUP(MAP_FIVE_ISLAND), MAP_NUM(MAP_FIVE_ISLAND), HEAL_LOCATION_FIVE_ISLAND},
+    [MAPSEC_EIGHT_ISLAND] = {MAP_GROUP(MAP_EIGHT_ISLAND), MAP_NUM(MAP_EIGHT_ISLAND), HEAL_LOCATION_EIGHT_ISLAND},
+    [MAPSEC_NINE_ISLAND] = {MAP_GROUP(MAP_NINE_ISLAND), MAP_NUM(MAP_NINE_ISLAND), HEAL_LOCATION_NINE_ISLAND},
     [MAPSEC_SEVEN_ISLAND] = {MAP_GROUP(MAP_SEVEN_ISLAND), MAP_NUM(MAP_SEVEN_ISLAND), HEAL_LOCATION_SEVEN_ISLAND},
     [MAPSEC_SIX_ISLAND] = {MAP_GROUP(MAP_SIX_ISLAND), MAP_NUM(MAP_SIX_ISLAND), HEAL_LOCATION_SIX_ISLAND},
     [MAPSEC_KINDLE_ROAD] = {MAP_GROUP(MAP_ONE_ISLAND_KINDLE_ROAD), MAP_NUM(MAP_ONE_ISLAND_KINDLE_ROAD), HEAL_LOCATION_NONE},
@@ -589,6 +594,8 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_THREE_ISLE_PORT] = {MAP_GROUP(MAP_THREE_ISLAND_PORT), MAP_NUM(MAP_THREE_ISLAND_PORT), HEAL_LOCATION_NONE},
     [MAPSEC_HOLON_VILLAGE] = {MAP_GROUP(MAP_HOLON_VILLAGE), MAP_NUM(MAP_HOLON_VILLAGE), HEAL_LOCATION_HOLON_VILLAGE},
     [MAPSEC_MIRAGE_FOREST] = {MAP_GROUP(MAP_HOLON_MIRAGE_FOREST), MAP_NUM(MAP_HOLON_MIRAGE_FOREST), HEAL_LOCATION_NONE},
+    [MAPSEC_FIVE_RESORT_GORGEOUS] = {MAP_GROUP(MAP_FIVE_ISLAND_RESORT_GORGEOUS), MAP_NUM(MAP_FIVE_ISLAND_RESORT_GORGEOUS), HEAL_LOCATION_NONE},
+    [MAPSEC_FIVE_WATER_LABYRINTH] = {MAP_GROUP(MAP_FIVE_ISLAND_WATER_LABYRINTH), MAP_NUM(MAP_FIVE_ISLAND_WATER_LABYRINTH), HEAL_LOCATION_NONE},
     [MAPSEC_FIVE_ISLE_MEADOW] = {MAP_GROUP(MAP_FIVE_ISLAND_MEADOW), MAP_NUM(MAP_FIVE_ISLAND_MEADOW), HEAL_LOCATION_NONE},
     [MAPSEC_MEMORIAL_PILLAR] = {MAP_GROUP(MAP_FIVE_ISLAND_MEMORIAL_PILLAR), MAP_NUM(MAP_FIVE_ISLAND_MEMORIAL_PILLAR), HEAL_LOCATION_NONE},
     [MAPSEC_RESEARCH_TOWER] = {MAP_GROUP(MAP_HOLON_RESEARCH_TOWER_1F), MAP_NUM(MAP_HOLON_RESEARCH_TOWER_1F), HEAL_LOCATION_NONE},
@@ -611,7 +618,7 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_ROCKET_WAREHOUSE] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_TRAINER_TOWER_2] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_DOTTED_HOLE] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
-    [MAPSEC_LOST_CAVE] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
+    [MAPSEC_LOST_CAVE] = {MAP_GROUP(MAP_FIVE_ISLAND_LOST_CAVE_ENTRANCE), MAP_NUM(MAP_FIVE_ISLAND_LOST_CAVE_ENTRANCE), HEAL_LOCATION_NONE},
     [MAPSEC_PATTERN_BUSH] = {MAP_GROUP(MAP_SIX_ISLAND_PATTERN_BUSH), MAP_NUM(MAP_SIX_ISLAND_PATTERN_BUSH), HEAL_LOCATION_NONE},
     [MAPSEC_ALTERING_CAVE_FRLG] = {MAP_GROUP(MAP_SIX_ISLAND_ALTERING_CAVE), MAP_NUM(MAP_SIX_ISLAND_ALTERING_CAVE), HEAL_LOCATION_NONE},
     [MAPSEC_TANOBY_CHAMBERS] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
@@ -1278,6 +1285,8 @@ static enum RegionMapType GetVoyageRegionMapType(u32 mapSecId)
     case MAPSEC_CAPE_BRINK:
     case MAPSEC_BOND_BRIDGE:
     case MAPSEC_THREE_ISLE_PORT:
+    case MAPSEC_TIN_SHRINE:
+    case MAPSEC_MAGMA_PASS:
     case MAPSEC_MT_EMBER:
     case MAPSEC_BERRY_FOREST:
     case MAPSEC_EMBER_SPA:
@@ -1287,6 +1296,8 @@ static enum RegionMapType GetVoyageRegionMapType(u32 mapSecId)
     case MAPSEC_FOUR_ISLAND:
     case MAPSEC_FIVE_ISLAND:
     case MAPSEC_FIVE_ISLE_MEADOW:
+    case MAPSEC_FIVE_RESORT_GORGEOUS:
+    case MAPSEC_FIVE_WATER_LABYRINTH:
     case MAPSEC_MEMORIAL_PILLAR:
     case MAPSEC_ICEFALL_CAVE:
     case MAPSEC_ROCKET_WAREHOUSE:
@@ -1316,6 +1327,12 @@ static enum RegionMapType GetVoyageRegionMapType(u32 mapSecId)
     case MAPSEC_SCUFIB_CHAMBER:
     case MAPSEC_RIXY_CHAMBER:
     case MAPSEC_VIAPOIS_CHAMBER:
+    case MAPSEC_SOVAL_TRENCH:
+    case MAPSEC_NINE_ISLAND:
+    case MAPSEC_NAVEL_ROCK:
+    case MAPSEC_EIGHT_ISLAND:
+    case MAPSEC_ABYSSAL_RUINS:
+    case MAPSEC_BRONZE_SHRINE:
     case MAPSEC_SIX_SEVEN_STRAIT:
         return REGION_MAP_SEVII67;
     case MAPSEC_EON_ISLAND:
@@ -1433,7 +1450,7 @@ const u8 *GetRegionMapSubAreaName(void)
     case REGION_MAP_SEVII45:
         return COMPOUND_STRING("ISLES 4-5");
     case REGION_MAP_SEVII67:
-        return COMPOUND_STRING("ISLES 6-7");
+        return COMPOUND_STRING("ISLES 6-9");
     default:
         return NULL;
     }
@@ -1637,6 +1654,26 @@ static void InitMapBasedOnPlayerLocation(void)
                 progress = (gSaveBlock1Ptr->pos.x * 256) / mapWidth;
                 if (s->diagonal)
                     progress = (progress + (gSaveBlock1Ptr->pos.y * 256) / mapHeight) / 2;
+                // Sevii sea routes: where a strait is two maps, each takes its share of the cells, by how long it takes to cross
+                {
+                    static const struct { u16 map; u8 start, span, diagonal; } sTwoMapStraits[] = {
+                        {MAP_SEVII_SEA_ROUTE_C, 0, 133, TRUE}, {MAP_UNDERWATER_SEVII_SEA_ROUTE_C, 0, 133, TRUE},
+                        {MAP_SEVII_SEA_ROUTE_C2, 133, 123, FALSE}, {MAP_UNDERWATER_SEVII_SEA_ROUTE_C2, 133, 123, FALSE},
+                        {MAP_SEVII_SEA_ROUTE_D2, 0, 135, FALSE}, {MAP_UNDERWATER_SEVII_SEA_ROUTE_D2, 0, 135, FALSE},
+                        {MAP_SEVII_SEA_ROUTE_D, 135, 121, FALSE},
+                    };
+                    u32 j, here = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+                    for (j = 0; j < ARRAY_COUNT(sTwoMapStraits); j++)
+                    {
+                        if (sTwoMapStraits[j].map != here)
+                            continue;
+                        progress = (gSaveBlock1Ptr->pos.x * 256) / mapWidth;
+                        if (sTwoMapStraits[j].diagonal)
+                            progress = (progress + (gSaveBlock1Ptr->pos.y * 256) / mapHeight) / 2;
+                        progress = sTwoMapStraits[j].start + progress * sTwoMapStraits[j].span / 256;
+                        break;
+                    }
+                }
                 idx = (progress * s->count) / 256;
                 if (idx >= s->count)
                     idx = s->count - 1;
@@ -1737,6 +1774,10 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
         return FlagGet(FLAG_WORLD_MAP_FOUR_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_FIVE_ISLAND:
         return FlagGet(FLAG_WORLD_MAP_FIVE_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_EIGHT_ISLAND:
+        return FlagGet(FLAG_VISITED_EIGHT_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_NINE_ISLAND:
+        return FlagGet(FLAG_VISITED_NINE_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_SEVEN_ISLAND:
         return FlagGet(FLAG_WORLD_MAP_SEVEN_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_SIX_ISLAND:
@@ -2521,6 +2562,16 @@ static const struct FlyLocation sFlyLocations[] =
         .regionMapType = REGION_MAP_SEVII67,
         .mapsec = MAPSEC_SIX_ISLAND,
         .flag = FLAG_WORLD_MAP_SIX_ISLAND,
+    },
+    {
+        .regionMapType = REGION_MAP_SEVII67,
+        .mapsec = MAPSEC_NINE_ISLAND,
+        .flag = FLAG_VISITED_NINE_ISLAND,
+    },
+    {
+        .regionMapType = REGION_MAP_SEVII67,
+        .mapsec = MAPSEC_EIGHT_ISLAND,
+        .flag = FLAG_VISITED_EIGHT_ISLAND,
     },
     {
         .regionMapType = REGION_MAP_KANTO,

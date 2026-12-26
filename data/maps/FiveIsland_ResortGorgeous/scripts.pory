@@ -1,0 +1,77 @@
+mapscripts FiveIsland_ResortGorgeous_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // Marina is on holiday here once the Sevii arc is over
+        if (!flag(FLAG_SEVII_ARC_FINISHED)) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+script FiveIsland_ResortGorgeous_EventScript_Sign {
+    msgbox(format("RESORT GORGEOUS\nA house for guests.\p“Under new management. Grand Table welcomes you to the best view in the Sevii Islands.”"), MSGBOX_SIGN)
+}
+
+script FiveIsland_ResortGorgeous_EventScript_Gillian {
+    trainerbattle_single(TRAINER_GILLIAN, FiveIsland_ResortGorgeous_Text_GillianIntro, FiveIsland_ResortGorgeous_Text_GillianDefeat)
+    msgbox(format("I've stayed here every summer since I was six. It used to have a harp in the hall.\pI don't play the harp. It's only that I liked to know it was there."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text FiveIsland_ResortGorgeous_Text_GillianIntro {
+    format("Oh, how nice, somebody new! Breakfast isn't until nine. We've plenty of time.")
+}
+
+text FiveIsland_ResortGorgeous_Text_GillianDefeat {
+    format("Goodness! I feel wide awake.")
+}
+
+script FiveIsland_ResortGorgeous_EventScript_Tobin {
+    trainerbattle_single(TRAINER_TOBIN, FiveIsland_ResortGorgeous_Text_TobinIntro, FiveIsland_ResortGorgeous_Text_TobinDefeat)
+    msgbox(format("That cave on the next island? My sister went in for five minutes, and came out on Thursday.\pNow she says you've got to count the rocks. She won't say any more. She's still cross."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text FiveIsland_ResortGorgeous_Text_TobinIntro {
+    format("I swam here from the town! I'm hardly tired at all. Look!")
+}
+
+text FiveIsland_ResortGorgeous_Text_TobinDefeat {
+    format("All right. A bit tired.")
+}
+
+script FiveIsland_ResortGorgeous_EventScript_Celina {
+    msgbox(format("The light's perfect from here. I only wish the house would keep still.\pIt hums. You can't hear it, but my water's got rings in it. Look at the jar!"), MSGBOX_NPC)
+}
+
+script FiveIsland_ResortGorgeous_EventScript_Rayna {
+    msgbox(format("My sister paints the house, my other sister paints the rocks, and I've got the sea. I've run out of blue."), MSGBOX_NPC)
+}
+
+script FiveIsland_ResortGorgeous_EventScript_Destin {
+    lock
+    faceplayer
+    if (var(VAR_SEVII_FIVE) >= SEVII_FIVE_GYM_OPEN) {
+        msgbox(format("Men in white coats went past in a boat, ever so early. They had a thing with a sheet on it as big as a van!\pNobody at breakfast believed me."))
+    } else {
+        msgbox(format("We're on holiday! Our room's warm even at night, and they haven't got a fire on. I checked."))
+    }
+    release
+    end
+}
+
+// Corral City's Gym Leader on holiday, once the arc is over. She gives HM05 Whirlpool, for the Bronze Shrine
+script FiveIsland_ResortGorgeous_EventScript_Marina {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_GOT_WHIRLPOOL)) {
+        msgbox(format("Marina: The whirlpools up past Seven Island turn the other way at night. I timed them. It's my holiday, I can do what I like."))
+        release
+        end
+    }
+    msgbox(format("Marina: {PLAYER}! Of all the beaches. I came here for a week of doing nothing, and I've been diving every morning.\pThere's a ring of whirlpools out in the strait, north of the way between Six and Seven Island, round an island nobody can reach. The fishermen say something big comes and goes there now.\pYou'll want this. It calms a whirlpool long enough to slip through."))
+    giveitem(ITEM_HM05)
+    setflag(FLAG_SEVII_GOT_WHIRLPOOL)
+    msgbox(format("Marina: Teach it to a Water type and face the whirlpool. It calms as long as you're on that stretch of sea, then it starts up again.\pThe sea always gives back what you put into it. Go and see what it gives you."))
+    release
+    end
+}

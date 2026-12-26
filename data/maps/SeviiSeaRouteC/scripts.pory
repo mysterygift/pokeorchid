@@ -2,7 +2,7 @@ mapscripts SeviiSeaRouteC_MapScripts {}
 
 script SeviiSeaRouteC_EventScript_Swimmer1 {
     trainerbattle_single(TRAINER_SEVII_RORY, SeviiSeaRouteC_Text_Swimmer1Intro, SeviiSeaRouteC_Text_Swimmer1Defeat)
-    msgbox(SeviiSeaRouteC_Text_Swimmer1Post, MSGBOX_AUTOCLOSE)
+    msgbox(format("The currents are gentle today. Perfect for a long swim."), MSGBOX_AUTOCLOSE)
 }
 
 text SeviiSeaRouteC_Text_Swimmer1Intro {
@@ -13,13 +13,9 @@ text SeviiSeaRouteC_Text_Swimmer1Defeat {
     format("I'm sunk!")
 }
 
-text SeviiSeaRouteC_Text_Swimmer1Post {
-    format("The currents are gentle today. Perfect for a long swim.")
-}
-
 script SeviiSeaRouteC_EventScript_Swimmer2 {
     trainerbattle_single(TRAINER_SEVII_LANA, SeviiSeaRouteC_Text_Swimmer2Intro, SeviiSeaRouteC_Text_Swimmer2Defeat)
-    msgbox(SeviiSeaRouteC_Text_Swimmer2Post, MSGBOX_AUTOCLOSE)
+    msgbox(format("There's a garden under here, if you can Dive. It's all weed and Corsola. I go down when it rains."), MSGBOX_AUTOCLOSE)
 }
 
 text SeviiSeaRouteC_Text_Swimmer2Intro {
@@ -27,13 +23,124 @@ text SeviiSeaRouteC_Text_Swimmer2Intro {
 }
 
 text SeviiSeaRouteC_Text_Swimmer2Defeat {
-    format("I need a rest...")
-}
-
-text SeviiSeaRouteC_Text_Swimmer2Post {
-    format("Sometimes Lapras swim past these islands. It's beautiful.")
+    format("I need a rest…")
 }
 
 script SeviiSeaRouteC_EventScript_Swimmer3 {
-    msgbox(format("Four Island is north and Five Island is east of here."), MSGBOX_NPC)
+    msgbox(format("Four Island's north and Five Island's east. The sandbar's halfway, so that's where you have your lunch."), MSGBOX_NPC)
 }
+
+script SeviiSeaRouteC_EventScript_Amos {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_SEA_DIVE_BALLS)) {
+        msgbox(format("Nothing's biting. It's a perfect day."))
+        release
+        end
+    }
+    msgbox(format("Shh.\p…\pYou came up the beach without splashing. People always splash.\pHere. I only ever need the one."))
+    giveitem(ITEM_DIVE_BALL, 5)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("No room? Never mind. They'll keep, and so will I."))
+        release
+        end
+    }
+    setflag(FLAG_SEVII_SEA_DIVE_BALLS)
+    release
+    end
+}
+
+// on the sandbar in the lagoon behind the rocks, which you dive into
+script SeviiSeaRouteC_EventScript_Bran {
+    trainerbattle_single(TRAINER_BRAN, SeviiSeaRouteC_Text_BranIntro, SeviiSeaRouteC_Text_BranDefeat)
+    msgbox(format("The fish in here have never seen a hook. Don't tell anybody where it is. Well, you know already."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC_Text_BranIntro {
+    format("I swam a rod and a picnic in under those rocks. You're not having my spot without a battle!")
+}
+
+text SeviiSeaRouteC_Text_BranDefeat {
+    format("All right, all right. There's room for two.")
+}
+
+// ---- the longer sea route (dev_scripts/sevii_sea_routes/install.py writes from here to the end mark)
+
+script SeviiSeaRouteC_EventScript_Poppy {
+    trainerbattle_single(TRAINER_POPPY, SeviiSeaRouteC_Text_PoppyIntro, SeviiSeaRouteC_Text_PoppyDefeat)
+    msgbox(format("When the wind gets up they all float off again, towards Five Island."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC_Text_PoppyIntro {
+    format("Hoppip Isle's where all the Hoppip land when the wind drops. Isn't it lovely?")
+}
+
+text SeviiSeaRouteC_Text_PoppyDefeat {
+    format("Lovely, but you're too strong!")
+}
+
+script SeviiSeaRouteC_EventScript_Ewan {
+    trainerbattle_single(TRAINER_EWAN, SeviiSeaRouteC_Text_EwanIntro, SeviiSeaRouteC_Text_EwanDefeat)
+    msgbox(format("The spit goes most of the way east. At the end the water's deep enough to swim."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC_Text_EwanIntro {
+    format("I walked out along the spit to get away from everybody. Then you turned up!")
+}
+
+text SeviiSeaRouteC_Text_EwanDefeat {
+    format("That's what I get for being friendly.")
+}
+
+script SeviiSeaRouteC_EventScript_Isla {
+    trainerbattle_single(TRAINER_ISLA, SeviiSeaRouteC_Text_IslaIntro, SeviiSeaRouteC_Text_IslaDefeat)
+    msgbox(format("The second half's the hard half. Keep an eye out for the reefs."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC_Text_IslaIntro {
+    format("You've come a long way from Four Island! Five's still a long way off, mind.")
+}
+
+text SeviiSeaRouteC_Text_IslaDefeat {
+    format("You'll get there, going like that.")
+}
+
+script SeviiSeaRouteC_EventScript_Alfie {
+    trainerbattle_single(TRAINER_ALFIE, SeviiSeaRouteC_Text_AlfieIntro, SeviiSeaRouteC_Text_AlfieDefeat)
+    msgbox(format("My big sister's out here somewhere. She's meant to be looking after me."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC_Text_AlfieIntro {
+    format("I'm not lost. I'm exploring!")
+}
+
+text SeviiSeaRouteC_Text_AlfieDefeat {
+    format("Exploring's hard work.")
+}
+
+script SeviiSeaRouteC_EventScript_Hamish {
+    trainerbattle_single(TRAINER_HAMISH, SeviiSeaRouteC_Text_HamishIntro, SeviiSeaRouteC_Text_HamishDefeat)
+    msgbox(format("I've climbed every hill on Four Island, so now it's the little islands. This one's the flattest yet."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC_Text_HamishIntro {
+    format("I came all this way to see the Hoppip, and there's a Trainer in my way. That's you!")
+}
+
+text SeviiSeaRouteC_Text_HamishDefeat {
+    format("Fine, fine. Back to the Hoppip.")
+}
+
+script SeviiSeaRouteC_EventScript_Callum {
+    trainerbattle_single(TRAINER_CALLUM, SeviiSeaRouteC_Text_CallumIntro, SeviiSeaRouteC_Text_CallumDefeat)
+    msgbox(format("The water past here goes on for ages. You're only halfway to Five Island."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC_Text_CallumIntro {
+    format("The flats are lovely and warm. Have a battle, then have a paddle!")
+}
+
+text SeviiSeaRouteC_Text_CallumDefeat {
+    format("Have a paddle, then. You've earned it.")
+}
+// ---- end of the longer sea route

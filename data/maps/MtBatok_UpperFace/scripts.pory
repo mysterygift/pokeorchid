@@ -1,0 +1,80 @@
+// Mt. Batok (G19, plan A): UpperFace. Built by dev_scripts/g19_batok/plan_a (stage.py draws the map, install.py the events).
+mapscripts MtBatok_UpperFace_MapScripts {}
+
+// --- G19: dev_scripts/g19_batok/plan_a/install.py (generated) ---
+
+script MtBatok_UpperFace_EventScript_Faridah {
+    trainerbattle_single(TRAINER_FARIDAH, MtBatok_UpperFace_Text_FaridahIntro, MtBatok_UpperFace_Text_FaridahDefeat)
+    msgbox(format("Go on, the summit's just ahead."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_UpperFace_Text_FaridahIntro {
+    format("The top of Batok! Almost. One more battle.")
+}
+
+text MtBatok_UpperFace_Text_FaridahDefeat {
+    format("You've earned the view.")
+}
+
+script MtBatok_UpperFace_EventScript_Shanti {
+    trainerbattle_single(TRAINER_SHANTI, MtBatok_UpperFace_Text_ShantiIntro, MtBatok_UpperFace_Text_ShantiDefeat)
+    msgbox(format("Have you seen the white rock? People make wishes there."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_UpperFace_Text_ShantiIntro {
+    format("Last shelf before the top. Last chance to stop you!")
+}
+
+text MtBatok_UpperFace_Text_ShantiDefeat {
+    format("No stopping you, then.")
+}
+
+script MtBatok_UpperFace_EventScript_Goh {
+    trainerbattle_single(TRAINER_GOH_BATOK, MtBatok_UpperFace_Text_GohIntro, MtBatok_UpperFace_Text_GohDefeat)
+    msgbox(format("The summit is just past the last stairs."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_UpperFace_Text_GohIntro {
+    format("Few people make it this high. Show me why you did.")
+}
+
+text MtBatok_UpperFace_Text_GohDefeat {
+    format("Now I know why.")
+}
+
+script MtBatok_UpperFace_EventScript_Zainal {
+    trainerbattle_single(TRAINER_ZAINAL, MtBatok_UpperFace_Text_ZainalIntro, MtBatok_UpperFace_Text_ZainalDefeat)
+    msgbox(format("There's a quiet spot at the east end of the top shelf."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_UpperFace_Text_ZainalIntro {
+    format("Rangers patrol all the way to the summit. Ready?")
+}
+
+text MtBatok_UpperFace_Text_ZainalDefeat {
+    format("Ready, and then some.")
+}
+
+script MtBatok_UpperFace_EventScript_Rajan {
+    trainerbattle_single(TRAINER_RAJAN_BATOK, MtBatok_UpperFace_Text_RajanIntro, MtBatok_UpperFace_Text_RajanDefeat)
+    msgbox(format("The path ducks into the rock twice more."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_UpperFace_Text_RajanIntro {
+    format("Thin air up here! Breathe deep and battle!")
+}
+
+text MtBatok_UpperFace_Text_RajanDefeat {
+    format("Out of breath. You?")
+}
+
+// The White Rock (G19). G17 puts its Wish Tag scene here.
+script MtBatok_UpperFace_EventScript_WhiteRock {
+    msgbox(format("A small white rock, smooth and oddly warm to the touch."), MSGBOX_SIGN)
+}
+// --- end G19 ---

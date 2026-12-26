@@ -1,0 +1,120 @@
+// Orchid W7: Matt's ship, the deck (docs/orchid/water_plant_w7.md, part 2, rows 1 and 2; dev_scripts/water_plant/w7_deck.py). Up the
+// ship's ladder from Route 312's landing, onto the near walkway amidships. Two gantry cranes, Inka Gym's rule: each carries one box for
+// good and steps it round three yellow marks, one step a press of A at a control on its near legs. Crane 1's place is VAR_TEMP_1, crane
+// 2's VAR_TEMP_2 (0, 1, 2): kept through battles, put back when the player leaves. src/marlin_co.c paints them (states 0 and 1 are
+// crane 1's second and third places, 2 and 3 crane 2's, 4 the gate open, 5 the tower's door open). w7_proofs.py (deck) proves it takes
+// both cranes, and that nothing traps the player. The gate and the tower's door open while the engine room's switchboard powers them.
+
+mapscripts MattShip_Deck_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        call(MattShip_Deck_EventScript_PaintCranes)
+        if (flag(FLAG_MATT_SHIP_POWER_GATE)) {
+            setvar(VAR_0x8004, 4)
+            setvar(VAR_0x8005, TRUE)
+            callnative(MarlinCo_PaintState)
+        }
+        if (flag(FLAG_MATT_SHIP_POWER_DOOR)) {
+            setvar(VAR_0x8004, 5)
+            setvar(VAR_0x8005, TRUE)
+            callnative(MarlinCo_PaintState)
+        }
+    }
+}
+
+// paints both cranes' boxes at their places (the map has them at their first), or (VAR_0x8005 FALSE) takes them away again
+script MattShip_Deck_EventScript_PaintCranes {
+    setvar(VAR_0x8005, TRUE)
+    call(MattShip_Deck_EventScript_Crane1State)
+    call(MattShip_Deck_EventScript_Crane2State)
+}
+
+script MattShip_Deck_EventScript_Crane1State {
+    if (var(VAR_TEMP_1) != 0) {
+        copyvar(VAR_0x8004, VAR_TEMP_1)
+        subvar(VAR_0x8004, 1)
+        callnative(MarlinCo_PaintState)
+    }
+}
+
+script MattShip_Deck_EventScript_Crane2State {
+    if (var(VAR_TEMP_2) != 0) {
+        copyvar(VAR_0x8004, VAR_TEMP_2)
+        addvar(VAR_0x8004, 1)
+        callnative(MarlinCo_PaintState)
+    }
+}
+
+script MattShip_Deck_EventScript_Crane1 {
+    lockall
+    msgbox(format("It's the crane's controls. Move its container to the next yellow mark?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        closemessage
+        playse(SE_SWITCH)
+        waitse
+        setvar(VAR_0x8005, FALSE)
+        call(MattShip_Deck_EventScript_Crane1State)
+        addvar(VAR_TEMP_1, 1)
+        if (var(VAR_TEMP_1) >= 3) {
+            setvar(VAR_TEMP_1, 0)
+        }
+        setvar(VAR_0x8005, TRUE)
+        call(MattShip_Deck_EventScript_Crane1State)
+        call(MattShip_Deck_EventScript_CraneMoved)
+    }
+    closemessage
+    releaseall
+}
+
+script MattShip_Deck_EventScript_Crane2 {
+    lockall
+    msgbox(format("It's the crane's controls. Move its container to the next yellow mark?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        closemessage
+        playse(SE_SWITCH)
+        waitse
+        setvar(VAR_0x8005, FALSE)
+        call(MattShip_Deck_EventScript_Crane2State)
+        addvar(VAR_TEMP_2, 1)
+        if (var(VAR_TEMP_2) >= 3) {
+            setvar(VAR_TEMP_2, 0)
+        }
+        setvar(VAR_0x8005, TRUE)
+        call(MattShip_Deck_EventScript_Crane2State)
+        call(MattShip_Deck_EventScript_CraneMoved)
+    }
+    closemessage
+    releaseall
+}
+
+script MattShip_Deck_EventScript_CraneMoved {
+    special(DrawWholeMapView)
+    playse(SE_BANG)
+    waitse
+    msgbox(format("The crane runs its trolley along the beam and sets the container down."), MSGBOX_DEFAULT)
+}
+
+script MattShip_Deck_EventScript_Gate {
+    if (!flag(FLAG_MATT_SHIP_POWER_GATE)) {
+        msgbox(format("The gate is locked. Its lock runs on the ship's power, and there isn't any."), MSGBOX_SIGN)
+    }
+}
+
+script MattShip_Deck_EventScript_TowerDoor {
+    if (!flag(FLAG_MATT_SHIP_POWER_DOOR)) {
+        msgbox(format("It's the door into the tower. It has no power, so it won't open."), MSGBOX_SIGN)
+    }
+}
+
+script MattShip_Deck_EventScript_CraneHand {
+    msgbox(format("The cranes only stop where the deck's painted yellow."), MSGBOX_NPC)
+}
+
+script MattShip_Deck_EventScript_WatchGrunt {
+    trainerbattle_single(TRAINER_GRUNT_MATT_SHIP_8, format("Nobody comes up that ladder! I'm supposed to be on watch!"), format("I was watching. I just wasn't very good at it."))
+    msgbox(format("The boss is up on the bridge.\pThe tower's door has had no power since the engines went cold."), MSGBOX_AUTOCLOSE)
+}
+
+script MattShip_Deck_EventScript_StacksGrunt {
+    trainerbattle_single(TRAINER_GRUNT_MATT_SHIP_9, format("You climbed all the way up here? Then you can climb back down!"), format("It's a long way down, and I'm the one going."))
+    msgbox(format("The forward hatch goes down into the hold.\pIt's full of water, and none of it's ours."), MSGBOX_AUTOCLOSE)
+}

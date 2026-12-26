@@ -2706,3 +2706,459 @@ const struct Tileset gTileset_SilkCurtains =
     .metatileAttributes = gMetatileAttributes_SilkCurtains,
     .callback = NULL,
 };
+
+// Sevii: Morty's Gym (dev_scripts/sevii/vault.py)
+const struct Tileset gTileset_Vault =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Vault,
+    .palettes = gTilesetPalettes_Vault,
+    .metatiles = gMetatiles_Vault,
+    .metatileAttributes = gMetatileAttributes_Vault,
+    .callback = NULL,
+};
+
+// Sevii: the punks' den in the old Rocket Warehouse (dev_scripts/sevii/punks.py)
+const struct Tileset gTileset_PunkDen =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PunkDen,
+    .palettes = gTilesetPalettes_PunkDen,
+    .metatiles = gMetatiles_PunkDen,
+    .metatileAttributes = gMetatileAttributes_PunkDen,
+    .callback = NULL,
+};
+
+// The water plant at Kantu Falls (dev_scripts/water_plant/install_site.py): gTileset_TosaReserveShrines as that map uses it, with the site at stages 2 and 3
+const struct Tileset gTileset_KantuFallsDigging =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuFallsDigging,
+    .palettes = gTilesetPalettes_KantuFallsDigging,
+    .metatiles = gMetatiles_KantuFallsDigging,
+    .metatileAttributes = gMetatileAttributes_KantuFallsDigging,
+    .callback = NULL,
+};
+
+// The same at stage 4
+const struct Tileset gTileset_KantuFallsBuilding =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuFallsBuilding,
+    .palettes = gTilesetPalettes_KantuFallsBuilding,
+    .metatiles = gMetatiles_KantuFallsBuilding,
+    .metatileAttributes = gMetatileAttributes_KantuFallsBuilding,
+    .callback = NULL,
+};
+
+// The same at stages 5 and 6
+const struct Tileset gTileset_KantuFallsRiver =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuFallsRiver,
+    .palettes = gTilesetPalettes_KantuFallsRiver,
+    .metatiles = gMetatiles_KantuFallsRiver,
+    .metatileAttributes = gMetatileAttributes_KantuFallsRiver,
+    .callback = NULL,
+};
+
+// The same at stage 7, the visitor centre
+const struct Tileset gTileset_KantuFallsCentre =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuFallsCentre,
+    .palettes = gTilesetPalettes_KantuFallsCentre,
+    .metatiles = gMetatiles_KantuFallsCentre,
+    .metatileAttributes = gMetatileAttributes_KantuFallsCentre,
+    .callback = NULL,
+};
+
+// The Reserve's wells (dev_scripts/water_plant/install_site.py): gTileset_TosaReserve as North Tosa Reserve uses it, with the wells at every stage
+const struct Tileset gTileset_TosaReserveWells =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TosaReserveWells,
+    .palettes = gTilesetPalettes_TosaReserveWells,
+    .metatiles = gMetatiles_TosaReserveWells,
+    .metatileAttributes = gMetatileAttributes_TosaReserveWells,
+    .callback = NULL,
+};
+
+// Sevii: Lance's Gym (dev_scripts/sevii/quiet_walk.py)
+const struct Tileset gTileset_QuietWalk =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_QuietWalk,
+    .palettes = gTilesetPalettes_QuietWalk,
+    .metatiles = gMetatiles_QuietWalk,
+    .metatileAttributes = gMetatileAttributes_QuietWalk,
+    .callback = NULL,
+};
+
+// The inside of a Tosa Rail train, with the sea going by; see dev_scripts/train_carriage/install.py.
+const struct Tileset gTileset_TrainCarriage =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TrainCarriage,
+    .palettes = gTilesetPalettes_TrainCarriage,
+    .metatiles = gMetatiles_TrainCarriage,
+    .metatileAttributes = gMetatileAttributes_TrainCarriage,
+    .callback = InitTilesetAnim_TrainCarriage,
+};
+
+// Kantu Peak at stage 5 (dev_scripts/water_plant/install_site.py): gTileset_KantuPeak, with the ice caps melting
+const struct Tileset gTileset_KantuPeakMelting =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuPeakMelting,
+    .palettes = gTilesetPalettes_KantuPeakMelting,
+    .metatiles = gMetatiles_KantuPeakMelting,
+    .metatileAttributes = gMetatileAttributes_KantuPeakMelting,
+    .callback = NULL,
+};
+
+// Kantu Cave's three new rooms (dev_scripts/water_plant/install_cave.py): the blocks of gTileset_Cave they use, with heaters, warm pools, icicles and the Spring
+const struct Tileset gTileset_KantuCaveIce =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuCaveIce,
+    .palettes = gTilesetPalettes_KantuCaveIce,
+    .metatiles = gMetatiles_KantuCaveIce,
+    .metatileAttributes = gMetatileAttributes_KantuCaveIce,
+    .callback = NULL,
+};
+
+// Kantu Cave's first room from stage 5 (dev_scripts/water_plant/install_cave.py): the blocks of gTileset_Cave it uses, with the opening melted in its back wall and Team Torrent's machines
+const struct Tileset gTileset_KantuCaveOpened =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuCaveOpened,
+    .palettes = gTilesetPalettes_KantuCaveOpened,
+    .metatiles = gMetatiles_KantuCaveOpened,
+    .metatileAttributes = gMetatileAttributes_KantuCaveOpened,
+    .callback = NULL,
+};
+
+// Sevii: the whirlpools round the Bronze Shrine, and the shrine (dev_scripts/sevii/whirlpool.py)
+const struct Tileset gTileset_SeviiWhirl =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiWhirl,
+    .palettes = gTilesetPalettes_SeviiWhirl,
+    .metatiles = gMetatiles_SeviiWhirl,
+    .metatileAttributes = gMetatileAttributes_SeviiWhirl,
+    .callback = InitTilesetAnim_SeviiWhirl,
+};
+
+// Sevii: Lavaridge's, for Ember Vents, the Tin Shrine and Magma Pass, with a tin shrine (dev_scripts/sevii/phase11.py)
+const struct Tileset gTileset_SeviiEmber =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiEmber,
+    .palettes = gTilesetPalettes_SeviiEmber,
+    .metatiles = gMetatiles_SeviiEmber,
+    .metatileAttributes = gMetatileAttributes_SeviiEmber,
+    .callback = InitTilesetAnim_Lavaridge,
+};
+
+// The visitor centre's room at Kantu Falls (dev_scripts/water_plant/install_centre.py): sheet 14, with the right half of the back wall bare for Professor Palm's findings
+const struct Tileset gTileset_KantuFallsVisitorCentre =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuFallsVisitorCentre,
+    .palettes = gTilesetPalettes_KantuFallsVisitorCentre,
+    .metatiles = gMetatiles_KantuFallsVisitorCentre,
+    .metatileAttributes = gMetatileAttributes_KantuFallsVisitorCentre,
+    .callback = NULL,
+};
+
+// Sevii: Eight Island: a copy of gTileset_SeviiIslands with the owner's palms and the Fossil Lab (dev_scripts/eight_island/install_e1.py)
+const struct Tileset gTileset_EightIsland =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EightIsland,
+    .palettes = gTilesetPalettes_EightIsland,
+    .metatiles = gMetatiles_EightIsland,
+    .metatileAttributes = gMetatileAttributes_EightIsland,
+    .callback = InitTilesetAnim_Rustboro,
+};
+
+// Sevii: the owner's pieces for the longer sea routes, at half size (dev_scripts/sevii_sea_routes/install.py)
+const struct Tileset gTileset_SeviiSea =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiSea,
+    .palettes = gTilesetPalettes_SeviiSea,
+    .metatiles = gMetatiles_SeviiSea,
+    .metatileAttributes = gMetatileAttributes_SeviiSea,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 2 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit2,
+    .palettes = gTilesetPalettes_IndustrialParkUnit2,
+    .metatiles = gMetatiles_IndustrialParkUnit2,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit2,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 4 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit4 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit4,
+    .palettes = gTilesetPalettes_IndustrialParkUnit4,
+    .metatiles = gMetatiles_IndustrialParkUnit4,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit4,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 3 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit3,
+    .palettes = gTilesetPalettes_IndustrialParkUnit3,
+    .metatiles = gMetatiles_IndustrialParkUnit3,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit3,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 1 office at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit1Office =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit1Office,
+    .palettes = gTilesetPalettes_IndustrialParkUnit1Office,
+    .metatiles = gMetatiles_IndustrialParkUnit1Office,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit1Office,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 1 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit1,
+    .palettes = gTilesetPalettes_IndustrialParkUnit1,
+    .metatiles = gMetatiles_IndustrialParkUnit1,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit1,
+    .callback = NULL,
+};
+
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const struct Tileset gTileset_BattleGarden =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleGarden,
+    .palettes = gTilesetPalettes_BattleGarden,
+    .metatiles = gMetatiles_BattleGarden,
+    .metatileAttributes = gMetatileAttributes_BattleGarden,
+    .callback = NULL,
+};
+
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const struct Tileset gTileset_BattleGardenPavilion =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleGardenPavilion,
+    .palettes = gTilesetPalettes_BattleGardenPavilion,
+    .metatiles = gMetatiles_BattleGardenPavilion,
+    .metatileAttributes = gMetatileAttributes_BattleGardenPavilion,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The hold on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipHold =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipHold,
+    .palettes = gTilesetPalettes_MattShipHold,
+    .metatiles = gMetatiles_MattShipHold,
+    .metatileAttributes = gMetatileAttributes_MattShipHold,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The engine room on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipEngineroom =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipEngineroom,
+    .palettes = gTilesetPalettes_MattShipEngineroom,
+    .metatiles = gMetatiles_MattShipEngineroom,
+    .metatileAttributes = gMetatileAttributes_MattShipEngineroom,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The pump room on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipPumproom =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipPumproom,
+    .palettes = gTilesetPalettes_MattShipPumproom,
+    .metatiles = gMetatiles_MattShipPumproom,
+    .metatileAttributes = gMetatileAttributes_MattShipPumproom,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The passage on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipPassage =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipPassage,
+    .palettes = gTilesetPalettes_MattShipPassage,
+    .metatiles = gMetatiles_MattShipPassage,
+    .metatileAttributes = gMetatileAttributes_MattShipPassage,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The cabins on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipCabins =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipCabins,
+    .palettes = gTilesetPalettes_MattShipCabins,
+    .metatiles = gMetatiles_MattShipCabins,
+    .metatileAttributes = gMetatileAttributes_MattShipCabins,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The canteen on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipCanteen =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipCanteen,
+    .palettes = gTilesetPalettes_MattShipCanteen,
+    .metatiles = gMetatiles_MattShipCanteen,
+    .metatileAttributes = gMetatileAttributes_MattShipCanteen,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The bridge on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipBridge =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipBridge,
+    .palettes = gTilesetPalettes_MattShipBridge,
+    .metatiles = gMetatiles_MattShipBridge,
+    .metatileAttributes = gMetatileAttributes_MattShipBridge,
+    .callback = NULL,
+};
+
+// Bura City and Route 309: gTileset_TosaPort with the TV studio (same ids and tile slots for everything TosaPort's maps use here)
+const struct Tileset gTileset_BuraCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BuraCity,
+    .palettes = gTilesetPalettes_BuraCity,
+    .metatiles = gMetatiles_BuraCity,
+    .metatileAttributes = gMetatileAttributes_BuraCity,
+    .callback = InitTilesetAnim_BuraCity,
+};
+
+// Inside the Bura City TV studio (primary gTileset_Building)
+const struct Tileset gTileset_TVStudio =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TVStudio,
+    .palettes = gTilesetPalettes_TVStudio,
+    .metatiles = gMetatiles_TVStudio,
+    .metatileAttributes = gMetatileAttributes_TVStudio,
+    .callback = NULL,
+};
+
+// Orchid: Changu City's copy of gTileset_TosaPort with City Hall; dev_scripts/g3_city_hall/install.py
+const struct Tileset gTileset_ChanguCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChanguCity,
+    .palettes = gTilesetPalettes_ChanguCity,
+    .metatiles = gMetatiles_ChanguCity,
+    .metatileAttributes = gMetatileAttributes_ChanguCity,
+    .callback = NULL,
+};
+
+// Orchid: Inside Changu City Hall (primary gTileset_Building); dev_scripts/g3_city_hall/install.py
+const struct Tileset gTileset_ChanguCityHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChanguCityHall,
+    .palettes = gTilesetPalettes_ChanguCityHall,
+    .metatiles = gMetatiles_ChanguCityHall,
+    .metatileAttributes = gMetatileAttributes_ChanguCityHall,
+    .callback = NULL,
+};
+
+// Orchid G4: inside the Bura City library (primary gTileset_Building); dev_scripts/g4_bura_library/install.py
+const struct Tileset gTileset_BuraLibrary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BuraLibrary,
+    .palettes = gTilesetPalettes_BuraLibrary,
+    .metatiles = gMetatiles_BuraLibrary,
+    .metatileAttributes = gMetatileAttributes_BuraLibrary,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Deck on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipDeck =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipDeck,
+    .palettes = gTilesetPalettes_MattShipDeck,
+    .metatiles = gMetatiles_MattShipDeck,
+    .metatileAttributes = gMetatileAttributes_MattShipDeck,
+    .callback = NULL,
+};
+
+// The Night Safari's trails (dev_scripts/night_safari/install.py)
+const struct Tileset gTileset_NightSafari =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NightSafari,
+    .palettes = gTilesetPalettes_NightSafari,
+    .metatiles = gMetatiles_NightSafari,
+    .metatileAttributes = gMetatileAttributes_NightSafari,
+    .callback = NULL,
+};

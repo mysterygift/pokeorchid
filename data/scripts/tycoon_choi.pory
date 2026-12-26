@@ -1,34 +1,43 @@
-// Tycoon Choi, part one: the Twenty-Four Carrot (docs/orchid/tycoon_choi.md). VAR_CHOI_STORY is how far it's got.
-// The maps call in here: Telok Town (the crate of carrots), Tosa Port (the gangway, and the end) and the ship, which is the old S.S. Tidal
+// Tycoon Choi, part one: the Meridian Star (docs/orchid/tycoon_choi.md). VAR_CHOI_STORY is how far it's got.
+// The maps call in here: Telok Town (the crate with Meridian Lines' gold star, and afterwards the deckhand who lost it), Tosa Port (the
+// gangway, and the end) and the ship, which is the old S.S. Tidal. Choi is cold in private and charming in public: short lines, never loud
 
 // ---- 1. Telok Town: somebody's in the way ----
 
-// ON_TRANSITION. FLAG_TEMP_2 hides the sailor and the quiet girl. VAR_TEMP_3 = 1 if walking past them starts the scene
+// ON_TRANSITION. FLAG_TEMP_2 hides the sailor and FLAG_TEMP_4 the quiet girl. VAR_TEMP_3 = 1 if walking past them starts the scene.
+// Once the captain has his ship back, the sailor's at home again, and his life's in pieces: Choi doesn't keep anybody who fails him
 script ChoiStory_EventScript_PlaceTelok {
     callnative(JuranCasino_GetState)
     if (var(VAR_CHOI_STORY) == CHOI_STORY_NONE && flag(FLAG_SYS_GAME_CLEAR) && var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
         setvar(VAR_TEMP_3, 1)
+    } elif (var(VAR_CHOI_STORY) >= CHOI_STORY_EON) {
+        setflag(FLAG_TEMP_4)
+        setobjectmovementtype(LOCALID_TELOK_CHOI_SAILOR, MOVEMENT_TYPE_FACE_DOWN)
     } else {
         setflag(FLAG_TEMP_2)
+        setflag(FLAG_TEMP_4)
     }
     return
 }
 
-// Walking past them, or speaking to either
+// Walking past them, or speaking to either. Afterwards, only the sailor's there
 script ChoiStory_EventScript_Crate {
+    if (var(VAR_CHOI_STORY) >= CHOI_STORY_EON) {
+        goto(ChoiStory_EventScript_Bakri)
+    }
     lockall
     setvar(VAR_TEMP_3, 0)
-    msgbox(format("SAILOR: Out of the way, miss! These carrots won't carry themselves, and the boss is hungry."))
+    msgbox(format("SAILOR: Out of the way, miss! This goes to the ship by noon, and the boss doesn't wait."))
     msgbox(format("The girl doesn't move. She doesn't say a word, either."))
     closemessage
     playse(SE_PIN)
     applymovement(LOCALID_TELOK_CHOI_SAILOR, moves(face_player, emote_exclamation_mark, delay_16 * 2))
     waitmovement(0)
-    msgbox(format("SAILOR: And what are you staring at? …Hang on. I know that face. You're the one from the casino!\pThe boss has got your photograph up over the chart table. It's got holes in it, from the darts."))
-    msgbox(format("SAILOR: If I bring you back as well as the carrots, I'll get the whole weekend off!"))
+    msgbox(format("SAILOR: And what are you staring at? …Hang on. I know that face. You're the one from the casino!\pMr. Choi asked about you. Quietly. He asks about everything quietly."))
+    msgbox(format("SAILOR: I'm sorry. If I'm late with this crate, I'm finished. I'd rather go through you than explain it to him."))
     trainerbattle_no_intro(TRAINER_CHOI_STORY_BAKRI, ChoiStory_Text_BakriDefeat)
-    setvar(VAR_CHOI_STORY, CHOI_STORY_CARROTS)
-    msgbox(format("SAILOR: Keep them! Every carrot in Telok, that's the order. It's been the same order every week for a month.\pI joined up to see the world, and all I've seen is greengrocers."))
+    setvar(VAR_CHOI_STORY, CHOI_STORY_CRATE)
+    msgbox(format("SAILOR: That's it, then. That's me done.\pDon't open it. Nobody opens anything with the star on. Nobody asks, and nobody opens."))
     closemessage
     fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_EXIT)
@@ -37,8 +46,8 @@ script ChoiStory_EventScript_Crate {
     waitmovement(0)
     delay(30)
     fadescreenswapbuffers(FADE_FROM_BLACK)
-    msgbox(format("He's left the crate behind. There's a label on the lid.\p“CARROTS. To the Twenty-Four Carrot, at the jetty, Tosa Port. Leave them outside the cabin, and don't knock.”"))
-    msgbox(format("The girl hums a few notes. It isn't a tune you know. Then she puts the crate in your arms, and points towards the sea."))
+    msgbox(format("He's left the crate behind. There's a gold star stamped on the side, with four points, like a compass.\p“MERIDIAN LINES. To the Meridian Star, at the jetty, Tosa Port. For the hold. Do not open.”"))
+    msgbox(format("The girl lifts the lid. There's a net inside, folded very small, as fine as silk and as strong as wire. It's the sort you'd use for something that flies.\pShe looks at it for a long time. Then she closes the lid, puts the crate in your arms, and points towards the sea."))
     closemessage
     fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_TELOK_CHOI_GIRL)
@@ -49,12 +58,30 @@ script ChoiStory_EventScript_Crate {
     end
 }
 
-text ChoiStory_Text_BakriDefeat { format("There goes my weekend!") }
+text ChoiStory_Text_BakriDefeat { format("No. No, no, no…") }
+
+// The man Choi let go. Nobody's touched him, and nobody's said a word, and he's lost everything
+script(local) ChoiStory_EventScript_Bakri {
+    lock
+    faceplayer
+    if (!flag(FLAG_CHOI_BAKRI_TALKED)) {
+        msgbox(format("BAKRI: Oh. It's you. Don't worry, I'm not angry. I haven't the energy.\pI never got the crate to the ship, did I? Nobody said anything. Mr. Choi never says anything."))
+        msgbox(format("BAKRI: The next morning the bank wanted the loan on my mother's house back, all of it, by Friday. My brother lost his job at the docks. My wife's gone to her sister's, with the children.\pNobody at Tosa Port will take me on. Not as a deckhand, not to sweep the quay. They don't say why. They just look past me."))
+        msgbox(format("BAKRI: I worked for him nine years. I never once asked what was in the boxes. I thought that made me safe."))
+        setflag(FLAG_CHOI_BAKRI_TALKED)
+    } elif (flag(FLAG_TYCOON_CHOI_FINISHED)) {
+        msgbox(format("BAKRI: They say Mr. Choi's under arrest. I keep waiting to feel better.\pThe captain of the Meridian Star came by. He says she's going to carry rice again, and he could use a deckhand who doesn't ask questions. I told him I'll start asking."))
+    } else {
+        msgbox(format("BAKRI: I sit here and watch the boats. It's all I'm good for now, apparently."))
+    }
+    release
+    end
+}
 
 // The boy who likes a quiet town, until the crate's been delivered. VAR_RESULT = whether there was anything to say
 script ChoiStory_EventScript_TelokHint {
-    if (var(VAR_CHOI_STORY) == CHOI_STORY_CARROTS) {
-        msgbox(format("Is that crate for the ship at Tosa Port? There's been a sailor here every week, buying up the carrots.\pWe're a peaceful town, but we'd like a carrot now and then."))
+    if (var(VAR_CHOI_STORY) == CHOI_STORY_CRATE) {
+        msgbox(format("Is that crate for the ship at Tosa Port? It's got the gold star on it. Meridian Lines, that is. Mr. Choi's company.\pHe gave the town a new clock last year. Everybody says how kind he is. Nobody says it while his men are about."))
         setvar(VAR_RESULT, TRUE)
     } else {
         setvar(VAR_RESULT, FALSE)
@@ -73,7 +100,7 @@ script ChoiStory_EventScript_PlaceTosaPort {
     setflag(FLAG_TEMP_5)
     setflag(FLAG_TEMP_6)
     switch (var(VAR_CHOI_STORY)) {
-        case CHOI_STORY_CARROTS:
+        case CHOI_STORY_CRATE:
         case CHOI_STORY_ABOARD:
             clearflag(FLAG_TEMP_3)
         case CHOI_STORY_CHART:
@@ -93,19 +120,19 @@ script ChoiStory_EventScript_PlaceTosaPort {
 script ChoiStory_EventScript_Guard {
     lock
     faceplayer
-    if (var(VAR_CHOI_STORY) == CHOI_STORY_CARROTS) {
-        msgbox(format("Nobody comes aboard the Twenty-Four Carrot. Those are the boss's orders, and the boss is in a mood."))
+    if (var(VAR_CHOI_STORY) == CHOI_STORY_CRATE) {
+        msgbox(format("Nobody comes aboard the Meridian Star. Mr. Choi's orders."))
         closemessage
         playse(SE_PIN)
         applymovement(VAR_LAST_TALKED, moves(emote_exclamation_mark, delay_16 * 2))
         waitmovement(0)
-        msgbox(format("…Are those carrots? Why didn't you say so? We ran out at breakfast, and it's been dreadful in there!"))
-        msgbox(format("Take them down to the hold. It's round the passage and down the stairs at the far end. And whatever you do, don't ask about the cages.\p…I didn't say anything about cages."))
+        msgbox(format("…That's got the star on. That's for the hold. Where's Bakri?\pNo. Don't tell me. I don't want to know. Mr. Choi wanted that crate this morning."))
+        msgbox(format("Take it down to the hold. It's round the passage and down the stairs at the far end. And whatever you see down there, you didn't.\pNobody on this ship has ever seen anything."))
         setvar(VAR_CHOI_STORY, CHOI_STORY_ABOARD)
     } else {
-        msgbox(format("It's the one with the carrots! Are you going aboard?"), MSGBOX_YESNO)
+        msgbox(format("It's the one with the crate. Are you going aboard?"), MSGBOX_YESNO)
         if (var(VAR_RESULT) == NO) {
-            msgbox(format("I don't blame you."))
+            msgbox(format("Good. Neither would I."))
             release
             end
         }
@@ -152,7 +179,7 @@ script ChoiStory_EventScript_GoAshore {
 
 script ChoiStory_EventScript_Dinesh {
     trainerbattle_single(TRAINER_CHOI_STORY_DINESH, ChoiStory_Text_DineshIntro, ChoiStory_Text_DineshDefeat)
-    msgbox(format("This was a decent ship once. We carried rice, and furniture, and somebody's grand piano.\pThen Tycoon Choi bought us, and we were carrying boxes that growled. Now it's carrots."), MSGBOX_AUTOCLOSE)
+    msgbox(format("This was a decent ship once. We carried rice, and furniture, and somebody's grand piano.\pThen Mr. Choi bought us, and we were carrying boxes that growled. You learn not to hear them."), MSGBOX_AUTOCLOSE)
 }
 
 text ChoiStory_Text_DineshIntro { format("Deliveries go to the hold. You aren't even wearing a hat! Who let you aboard?") }
@@ -164,7 +191,7 @@ script ChoiStory_EventScript_Osman {
 }
 
 script(local) ChoiStory_EventScript_OsmanDefeated {
-    msgbox(format("Go on down, then. I've had enough of it. I told the captain I'd look after the ship, and look at us. We've got two cages in the hold and no captain.\pIt's the first cabin, if you want to know where we're going. And I never said so."))
+    msgbox(format("Go on down, then. It makes no difference now. Mr. Choi doesn't keep anybody who loses. Not a deckhand, not a First Mate.\pI told the captain I'd look after his ship, and look at us. Two cages in the hold, and no captain. He's in the first cabin, if you want to know where we're going. And I never said so."))
     closemessage
     fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_EXIT)
@@ -175,13 +202,13 @@ script(local) ChoiStory_EventScript_OsmanDefeated {
     end
 }
 
-text ChoiStory_Text_OsmanIntro { format("I'm the First Mate, and these are the only stairs to the hold. The boss isn't seeing anybody until the carrots come.\p…I don't care if you've got the carrots. I know who you are.") }
+text ChoiStory_Text_OsmanIntro { format("I'm the First Mate, and these are the only stairs to the hold. Mr. Choi isn't seeing anybody.\p…I don't care what's in that crate. I know who you are.") }
 text ChoiStory_Text_OsmanDefeat { format("That's me sunk.") }
 
 script ChoiStory_EventScript_ShutInCaptain {
     lock
     faceplayer
-    msgbox(format("CAPTAIN: Who's there? If it's carrot soup again, you can take it away.\p…You aren't one of mine. I'm the captain. I was, at any rate. I owed some money, and Tycoon Choi bought the debt. The ship came with it."))
+    msgbox(format("CAPTAIN: Who's there? If it's the cook again, I'm still not hungry.\p…You aren't one of mine. I'm the captain. I was, at any rate. I owed some money, and Choi bought the debt. The ship came with it, and he painted his star on her bow."))
     msgbox(format("CAPTAIN: We're sailing for an island that isn't on any chart but mine. I drew it when I was no older than you are.\pTwo Pokémon live there, a red one and a blue one. They've never done anybody any harm. Did you see the cages?"))
     msgbox(format("CAPTAIN: I said I wouldn't steer, so I'm shut in here, and Choi has my chart. Get it back for me. Please."))
     release
@@ -191,7 +218,7 @@ script ChoiStory_EventScript_ShutInCaptain {
 script ChoiStory_EventScript_ShipCook {
     lock
     faceplayer
-    msgbox(format("Carrot soup. Carrot pie. Carrot curry, with the carrots cut up to look like prawns.\pI trained for six years in Lumiose City! You look worn out. Have a lie-down on that bed, if you like. Nobody's using it."))
+    msgbox(format("Mr. Choi eats alone, at six, and he sends everything back. He never says what's wrong with it. He just looks at the plate.\pI trained for six years in Lumiose City! You look worn out. Have a lie-down on that bed, if you like. Nobody's using it."))
     release
     end
 }
@@ -217,7 +244,7 @@ script ChoiStory_EventScript_ShipSailor {
 
 script ChoiStory_EventScript_ShipBowls {
     lockall
-    msgbox(format("There are eleven soup bowls on the table, and they've all been licked clean."))
+    msgbox(format("There are eleven bowls of soup on the table, and nobody's touched them. Nobody eats until Mr. Choi has."))
     releaseall
     end
 }
@@ -225,14 +252,14 @@ script ChoiStory_EventScript_ShipBowls {
 // Part two's clue. Nobody says where the pier is
 script ChoiStory_EventScript_ShipLetter {
     lockall
-    msgbox(format("There's a letter beside the soup bowls.\p“The pier is yours whenever you want it. It's quiet, and nobody here asks any questions. Bring your own lunch. F.”"))
+    msgbox(format("There's a letter beside the soup bowls.\p“The pier is yours whenever you want it. It's quiet, and nobody here asks any questions. F.”"))
     releaseall
     end
 }
 
 script ChoiStory_EventScript_ShipAccounts {
     lockall
-    msgbox(format("It's the ship's account book.\p“Fuel. Carrots. Rope. Carrots. Two cages, large. Carrots. Two blankets, the soft sort. Carrots.”"))
+    msgbox(format("It's the ship's account book.\p“Fuel. Rope. Two cages, large. Two blankets, the soft sort. One net, silk, from Telok. Crew's wages: stopped.”"))
     releaseall
     end
 }
@@ -241,7 +268,7 @@ script ChoiStory_EventScript_ShipWingull {
     lock
     faceplayer
     playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
-    msgbox(format("Wingull: Pihyoh! It's found a carrot, and it isn't going to share."))
+    msgbox(format("Wingull: Pihyoh! It's found a fish head, and it isn't going to share."))
     waitmoncry
     release
     end
@@ -252,7 +279,7 @@ script ChoiStory_EventScript_Phillip {
     msgbox(format("We're the Cleanup Brothers! We came with the ship. Nobody's ever asked us whose side we're on.\pWe're on the side of a clean floor."), MSGBOX_AUTOCLOSE)
 }
 
-text ChoiStory_Text_PhillipIntro { format("There are carrot tops in the bilge. There are carrot tops in the beds! I need to take it out on somebody.") }
+text ChoiStory_Text_PhillipIntro { format("Mr. Choi checks the floors with a white glove. A white glove! I need to take it out on somebody.") }
 text ChoiStory_Text_PhillipDefeat { format("Little brother, I lost!") }
 
 script ChoiStory_EventScript_Leonard {
@@ -265,7 +292,7 @@ text ChoiStory_Text_LeonardDefeat { format("Big brother, I lost!") }
 
 script ChoiStory_EventScript_ShipPorthole {
     lockall
-    msgbox(format("There's a fine view of Tosa Port. Somebody has drawn a carrot in the steam on the glass."))
+    msgbox(format("There's a fine view of Tosa Port. Somebody has drawn a little four-pointed star in the steam on the glass, and then rubbed it out."))
     releaseall
     end
 }
@@ -273,7 +300,7 @@ script ChoiStory_EventScript_ShipPorthole {
 script ChoiStory_EventScript_Cabin1 { msgbox(format("Cabin 1. The Captain."), MSGBOX_SIGN) }
 script ChoiStory_EventScript_Cabin2 { msgbox(format("Cabin 2. The Cook."), MSGBOX_SIGN) }
 script ChoiStory_EventScript_Cabin3 { msgbox(format("Cabin 3. The Crew."), MSGBOX_SIGN) }
-script ChoiStory_EventScript_Cabin4 { msgbox(format("Cabin 4. Tycoon Choi. Leave the carrots outside, and don't knock."), MSGBOX_SIGN) }
+script ChoiStory_EventScript_Cabin4 { msgbox(format("Cabin 4. Mr. Choi. Don't knock."), MSGBOX_SIGN) }
 
 // ---- 4. The hold ----
 
@@ -309,9 +336,9 @@ script ChoiStory_EventScript_HoldCage2 {
     end
 }
 
-script ChoiStory_EventScript_HoldCarrots {
+script ChoiStory_EventScript_HoldCrates {
     lockall
-    msgbox(format("Carrots. You could feed every Rapidash in Tosa."))
+    msgbox(format("Crates with the gold star on. Every one has holes in the lid, and every one is empty."))
     releaseall
     end
 }
@@ -332,24 +359,24 @@ script ChoiStory_EventScript_Hold {
     applymovement(LOCALID_PLAYER, moves(walk_left, face_left))
     waitmovement(0)
     buffertrainername(STR_VAR_1, TRAINER_TYCOON_CHOI)
-    msgbox(format("(Crunch.)\pTYCOON {STR_VAR_1}: Leave them outside the cabin, I said. And don't knock."))
+    msgbox(format("TYCOON {STR_VAR_1}: Put it down by the cages. Then go."))
     closemessage
     playse(SE_PIN)
-    applymovement(LOCALID_CHOI_SHIP_CHOI, moves(face_right, emote_exclamation_mark, delay_16 * 2))
+    applymovement(LOCALID_CHOI_SHIP_CHOI, moves(face_right, emote_question_mark, delay_16 * 2))
     waitmovement(0)
-    msgbox(format("TYCOON {STR_VAR_1}: Ah. The farmer. (Crunch.) I ought to have known. You can always taste who grew it."))
-    msgbox(format("TYCOON {STR_VAR_1}: You've cost me a very good customer. Who do you think carried Team Torrent's Pokémon about for them?\pBoats don't ask what's in the boxes. I've always liked that about boats."))
-    msgbox(format("TYCOON {STR_VAR_1}: But I'm tired of carrying other people's things. There's an island that isn't on any chart, except for the one in my pocket.\pTwo Pokémon live there, a red one and a blue one, and nobody has ever owned either of them."))
-    msgbox(format("TYCOON {STR_VAR_1}: Do you know what people will pay for something nobody's ever owned? Nor do I. I can't wait to find out.\pWe sail on the tide. (Crunch.) You can swim home, or we can settle up now."))
+    msgbox(format("TYCOON {STR_VAR_1}: You aren't Bakri.\pNo. You're the Champion. Lee's little problem."))
+    msgbox(format("TYCOON {STR_VAR_1}: Team Torrent's Pokémon went round Tosa in my ships. Boats don't ask what's in the boxes. I've always liked that about boats.\pYou've cost me that. I don't mind. Torrent was small."))
+    msgbox(format("TYCOON {STR_VAR_1}: There's an island on no chart but one. Two Pokémon live there, a red one and a blue one. Nobody has ever owned either.\pPeople will pay anything for what nobody's ever owned. And afterwards, they owe me. That's the part I want."))
+    msgbox(format("TYCOON {STR_VAR_1}: We sail on the tide. Stand aside, or be moved."))
     trainerbattle_no_intro(TRAINER_TYCOON_CHOI, ChoiStory_Text_ChoiDefeat)
     buffertrainername(STR_VAR_1, TRAINER_TYCOON_CHOI)
-    msgbox(format("TYCOON {STR_VAR_1}: Keep the ship. I've had my money's worth out of it, and it smells of carrots.\pI wonder why that is."))
+    msgbox(format("TYCOON {STR_VAR_1}: …\pKeep the ship. It was never the ship I wanted."))
     if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
-        msgbox(format("TYCOON {STR_VAR_1}: There's always another boat. Team Torrent left a good many behind, and they're going very cheap."))
+        msgbox(format("TYCOON {STR_VAR_1}: There's always another boat. Team Torrent left a good many behind. They'll go cheap."))
     } else {
-        msgbox(format("TYCOON {STR_VAR_1}: There's always another boat. Team Torrent has a good many, and at the rate you're going, they'll soon be very cheap."))
+        msgbox(format("TYCOON {STR_VAR_1}: There's always another boat. Team Torrent has a good many, and at the rate you're going, they'll soon go cheap."))
     }
-    msgbox(format("TYCOON {STR_VAR_1}: And I know a quiet little pier, where nobody asks any questions. Goodbye, farmer. Do keep growing them."))
+    msgbox(format("TYCOON {STR_VAR_1}: And there's always a quiet pier somewhere, where nobody asks questions.\pI remember everybody who costs me money, {PLAYER}. Everybody."))
     closemessage
     applymovement(LOCALID_CHOI_SHIP_CHOI, moves(walk_fast_left * 4, walk_fast_down))
     waitmovement(0)
@@ -362,7 +389,7 @@ script ChoiStory_EventScript_Hold {
     waitse
     fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("There's a splash, and then the sound of an engine, getting further away."))
-    msgbox(format("Something's been dropped on the floor, next to a carrot top. It's a chart of the sea, drawn by hand. There's an island on it that isn't on any other."))
+    msgbox(format("Something's been left on top of the cages. It's a chart of the sea, drawn by hand. There's an island on it that isn't on any other.\pChoi didn't drop it. It's been put there, square to the edge, for you to find."))
     setvar(VAR_CHOI_STORY, CHOI_STORY_CHART)
     setvar(VAR_0x8006, VOYAGE_DEST_EON)
     callnative(Voyage_BufferCode)
@@ -376,7 +403,7 @@ script ChoiStory_EventScript_Hold {
     end
 }
 
-text ChoiStory_Text_ChoiDefeat { format("(Crunch.) …That one was bitter.") }
+text ChoiStory_Text_ChoiDefeat { format("Noted.") }
 
 // ---- 5. Tosa Port again: the quiet girl ----
 
@@ -458,7 +485,7 @@ script ChoiStory_EventScript_Captain {
         end
     }
     if (flag(FLAG_VOYAGE_EON)) {
-        msgbox(format("CAPTAIN: How are the pair of them? If you hear her humming, stop and listen. It's worth missing a tide for.\pWe've got the smell of carrots out of everything but the curtains."))
+        msgbox(format("CAPTAIN: How are the pair of them? If you hear her humming, stop and listen. It's worth missing a tide for.\pWe've sanded that star off her bow. It took three days. It went deeper than the paint."))
     } else {
         msgbox(format("CAPTAIN: Tell the old sailor in Wavebreak Town the word on that chart, and he'll take you to the island."))
         call(ChoiStory_EventScript_TheWord)

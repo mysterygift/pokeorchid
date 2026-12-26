@@ -1,0 +1,286 @@
+// Professor Palm and the train to Corral City (docs/orchid/tosa_rail.md, "Palm's ride"). Once the Desalination Plant is gone, Palm rings and asks
+// the player to meet on Juran City's platform. Palm gets the two of them onto the first train across the sea line, and asks about the journey
+// so far on the way. Corral City's station and Pokétopia Gate's open when they arrive: a road joins the two, so neither can open sooner.
+//   FLAG_PALM_CORRAL_CALL     he's rung (or been found on the platform anyway). He isn't in Telok Town until they've arrived
+//   FLAG_PALM_CORRAL_BOARDED  they're on the train
+//   FLAG_PALM_CORRAL_DONE     he's said goodbye
+// Inka, Changu and Juran City call in here, and so do both platforms and Telok Town. The ride itself is src/train_travel.c
+
+// ---- The call ----
+
+// VAR_RESULT = whether Palm is waiting. Somebody who's been to Corral City already has no need of him
+script PalmTrain_EventScript_CheckWaiting {
+    setvar(VAR_RESULT, FALSE)
+    if (var(VAR_DESALINATION_STORY) >= DESALINATION_OVER && !flag(FLAG_PALM_CORRAL_BOARDED) && !flag(FLAG_VISITED_SOOTOPOLIS_CITY)) {
+        setvar(VAR_RESULT, TRUE)
+    }
+    return
+}
+
+// From a city's ON_TRANSITION, last. VAR_TEMP_2 = 1 to run the call from its frame table
+script PalmTrain_EventScript_ReadyCall {
+    call(PalmTrain_EventScript_CheckWaiting)
+    if (var(VAR_RESULT) == TRUE && !flag(FLAG_PALM_CORRAL_CALL)) {
+        setvar(VAR_TEMP_2, 1)
+    }
+    return
+}
+
+script PalmTrain_EventScript_Call {
+    lockall
+    setvar(VAR_TEMP_2, 0)
+    delay(30)
+    playse(SE_POKENAV_CALL)
+    waitse
+    pokenavcall(PalmTrain_Text_Call)
+    waitmessage
+    closemessage
+    setflag(FLAG_PALM_CORRAL_CALL)
+    releaseall
+    end
+}
+
+text PalmTrain_Text_Call {
+    format("PALM: {PLAYER}, it's Palm! I've just heard about the plant. I'm so glad that you're in one piece.\pI'm off to Corral City to see how the reef is doing, and I'd love some company.\pCome and find me at Juran City's station. I'll be down on the platform.", 168)
+}
+
+// In Telok Town and Palm Labs, after src/water_plant.c has placed him
+script PalmTrain_EventScript_HideFromTelok {
+    if (flag(FLAG_PALM_CORRAL_CALL) && !flag(FLAG_PALM_CORRAL_DONE) && !flag(FLAG_VISITED_SOOTOPOLIS_CITY)) {
+        setflag(FLAG_TEMP_PETITION_HIDE_NOTABLE)
+    }
+    return
+}
+
+// ---- Juran City's platform ----
+
+script PalmTrain_EventScript_PlaceAtJuran {
+    call(PalmTrain_EventScript_CheckWaiting)
+    if (var(VAR_RESULT) == FALSE) {
+        setflag(FLAG_TEMP_1)
+    }
+    return
+}
+
+script PalmTrain_EventScript_Attendant {
+    call(PalmTrain_EventScript_CheckWaiting)
+    if (var(VAR_RESULT) == TRUE) {
+        lock
+        faceplayer
+        msgbox(format("One moment, please. I think this gentleman's waiting for you."))
+        release
+        end
+    }
+    if (!flag(FLAG_PALM_CORRAL_DONE) && !flag(FLAG_VISITED_SOOTOPOLIS_CITY) && !flag(FLAG_TRAIN_UNLOCK_CORRAL_CITY)) {
+        lock
+        faceplayer
+        msgbox(format("The sea line to Pokétopia and Corral City is shut while they check the bridge. The other lines are running."))
+        closemessage
+    }
+    goto(TosaRail_EventScript_PlatformAttendant)
+}
+
+script PalmTrain_EventScript_Meet {
+    lockall
+    setflag(FLAG_PALM_CORRAL_CALL)
+    applymovement(LOCALID_JURAN_PLATFORM_PALM, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("{PLAYER}! There you are. How have you… No, don't tell me yet. Save it for the train.\pCorral City is right across the water. Are you ready to go?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) != YES) {
+        msgbox(format("Take your time. The sea isn't going anywhere."))
+        closemessage
+        releaseall
+        end
+    }
+    closemessage
+    applymovement(LOCALID_JURAN_PLATFORM_PALM, moves(face_right, delay_16))
+    waitmovement(0)
+    msgbox(format("Two for Corral City, please."))
+    msgbox(format("Guard: I'm sorry, sir. Nobody goes out on the sea line until the bridge is passed as safe."))
+    msgbox(format("Palm: It was passed this morning. Here's the report. I wrote the chapter on barnacles."))
+    closemessage
+    applymovement(LOCALID_JURAN_PLATFORM_ATTENDANT, moves(face_down, delay_16 * 3, face_left))
+    waitmovement(0)
+    msgbox(format("Guard: …So you did. All fourteen pages of it.\pGuard: You'll be the first ones across, then. Stand back from the edge, please!"))
+    closemessage
+    hidefollower
+    // The door opens in column 9: Palm stands in front of it, with the player behind him
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8005) == 5) {
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_down, face_up))
+    } else {
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_left, face_up))
+    }
+    waitmovement(0)
+    applymovement(LOCALID_JURAN_PLATFORM_PALM, moves(walk_left, face_up))
+    waitmovement(0)
+    setflag(FLAG_PALM_CORRAL_BOARDED)
+    setvar(VAR_0x8004, TRAIN_STATION_CORRAL_CITY)
+    setvar(VAR_0x8005, TRUE)
+    setvar(VAR_0x8006, LOCALID_JURAN_PLATFORM_PALM)
+    special(TrainTravel_DepartWithCompanion)
+    waitstate
+    end
+}
+
+// ---- On the train ----
+
+script PalmTrain_EventScript_Ride {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    delay(60)
+    applymovement(LOCALID_CARRIAGE_PALM, moves(face_left, delay_16, face_right, delay_16, face_down))
+    waitmovement(0)
+    msgbox(format("A whole train to ourselves! I should write about barnacles more often."))
+    closemessage
+    delay(40)
+    applymovement(LOCALID_CARRIAGE_PALM, moves(face_left))
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(delay_8, face_right))
+    waitmovement(0)
+    message(format("So, {PLAYER}. You've seen a good deal of Tosa by now. How are you finding it?"))
+    waitmessage
+    dynmultichoice(10, 5, TRUE, 3, 0, DYN_MULTICHOICE_CB_NONE, "It's beautiful.", "It's hard work.", "It's not what I expected.")
+    switch (var(VAR_RESULT)) {
+        case 0: msgbox(format("It is, isn't it? I came here to study for one summer. That was a very long time ago."))
+        case 1: msgbox(format("It is. I won't pretend it isn't. But look how far you've come since the day you walked into my lab."))
+        default: msgbox(format("No. The brochures do leave a few things out. I'm glad that you've seen it as it really is."))
+    }
+    call(PalmTrain_EventScript_AboutPokedex)
+    closemessage
+    applymovement(LOCALID_CARRIAGE_PALM, moves(face_up, delay_16 * 4))
+    waitmovement(0)
+    msgbox(format("You can't see the plant from this side. I keep looking for it anyway."))
+    closemessage
+    applymovement(LOCALID_CARRIAGE_PALM, moves(delay_16 * 2, face_left))
+    waitmovement(0)
+    msgbox(format("I spent years writing letters about that stretch of coast. You ran in and got people out of it. I know which did more good."))
+    // What else the player has been up to, three things at most. VAR_TEMP_3 counts them
+    setvar(VAR_TEMP_3, 0)
+    call(PalmTrain_EventScript_AboutPetition)
+    call(PalmTrain_EventScript_AboutTycoonLee)
+    call(PalmTrain_EventScript_AboutPinestamp)
+    if (var(VAR_TEMP_3) < 3) {
+        call(PalmTrain_EventScript_AboutChoisShip)
+    }
+    if (var(VAR_TEMP_3) == 0) {
+        msgbox(format("You've gone from one Gym to the next, haven't you? There's no harm in that. But the best things in Tosa tend to be down a side road."))
+    }
+    bufferleadmonspeciesname(STR_VAR_1)
+    msgbox(format("Your {STR_VAR_1} looks well, too. That tells me more about a Trainer than any Badge does."))
+    closemessage
+    delay(40)
+    msgbox(format("I asked you here to count Pokémon, {PLAYER}. That's all I asked.\pYou've done a great deal more than that. Thank you."))
+    closemessage
+    delay(30)
+    playse(SE_TRAIN_DOOR_CHIME)
+    delay(70)
+    applymovement(LOCALID_CARRIAGE_PALM, moves(face_down))
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_down))
+    waitmovement(0)
+    msgbox(format("Ah! That'll be us. Mind the gap."))
+    closemessage
+    setvar(VAR_0x8004, TRAIN_STATION_CORRAL_CITY)
+    setvar(VAR_0x8006, LOCALID_CORRAL_PLATFORM_PALM)
+    special(TrainTravel_LeaveCarriage)
+    waitstate
+    end
+}
+
+script(local) PalmTrain_EventScript_AboutPokedex {
+    setvar(VAR_0x8004, 1)
+    specialvar(VAR_RESULT, ScriptGetPokedexInfo)
+    buffernumberstring(STR_VAR_1, VAR_0x8006)
+    if (var(VAR_0x8006) < 25) {
+        msgbox(format("A bell rings in the lab whenever you catch something new. It's been rather a quiet bell, so far. There's no hurry!"))
+    } elif (var(VAR_0x8006) < 70) {
+        msgbox(format("A bell rings in the lab whenever you catch something new. {STR_VAR_1} times, so far! My assistant jumps at every one."))
+    } else {
+        msgbox(format("A bell rings in the lab whenever you catch something new. {STR_VAR_1} times, so far! My assistant has put a sock in it."))
+    }
+    return
+}
+
+script(local) PalmTrain_EventScript_AboutPetition {
+    if (var(VAR_WATER_PETITION) == WATER_PETITION_AGAINST) {
+        msgbox(format("I saw your name on the petition, under mine. It isn't easy to say no when people are thirsty. I know that it cost you something."))
+    } elif (var(VAR_WATER_PETITION) == WATER_PETITION_FOR) {
+        msgbox(format("I saw your name on the petition, in the other column. No, don't look like that! People are thirsty, and you didn't look away. I wish there'd been a third column."))
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_PETITION) {
+        msgbox(format("There's a petition going round, about digging for water in the Reserve. Read it twice before you sign it. Whichever way you sign."))
+    } else {
+        return
+    }
+    addvar(VAR_TEMP_3, 1)
+    return
+}
+
+script(local) PalmTrain_EventScript_AboutTycoonLee {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_GONE) {
+        msgbox(format("They say that Tycoon Lee left Tosa in a hurry, and that a young Trainer had something to do with it. I don't suppose you'd know who?"))
+    } elif (var(VAR_0x8005) == ALLOTMENT_CONTRACT_SIGNED) {
+        msgbox(format("I hear that you're growing vegetables for Grand Table. They do pay on time. Just keep an eye on what else they ask for."))
+    } elif (var(VAR_0x8005) == ALLOTMENT_CONTRACT_REFUSED) {
+        msgbox(format("Tycoon Lee made you an offer, and you turned it down? Hah! I'd have paid to see that face."))
+    } elif (var(VAR_0x8005) == ALLOTMENT_CONTRACT_ENDED) {
+        msgbox(format("You tore up a contract with Tycoon Lee? Half of Juran City would like to shake your hand."))
+    } else {
+        return
+    }
+    addvar(VAR_TEMP_3, 1)
+    return
+}
+
+script(local) PalmTrain_EventScript_AboutPinestamp {
+    callnative(Ranch_GetState)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("And you've a ranch now, out by Pinestamp! Pokémon with room to run about. If I could put that in a report, I'd never need to write another."))
+        addvar(VAR_TEMP_3, 1)
+        return
+    }
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) == ALLOTMENT_STATE_STARTED) {
+        msgbox(format("Is that soil under your nails? Uncle Seng told me that he'd found somebody for his allotment. He didn't say that it was you!"))
+        addvar(VAR_TEMP_3, 1)
+    }
+    return
+}
+
+script(local) PalmTrain_EventScript_AboutChoisShip {
+    if (var(VAR_CHOI_STORY) >= CHOI_STORY_CHART) {
+        msgbox(format("Oh, and there's a ship at Tosa Port that's carrying rice again, with a star sanded off her bow. Nobody will tell me why. They only say to ask you."))
+        addvar(VAR_TEMP_3, 1)
+    }
+    return
+}
+
+// ---- Corral City's platform ----
+
+script PalmTrain_EventScript_PlaceAtCorral {
+    if (flag(FLAG_PALM_CORRAL_BOARDED) && !flag(FLAG_PALM_CORRAL_DONE)) {
+        setvar(VAR_TEMP_1, 1)
+    } else {
+        setflag(FLAG_TEMP_1)
+    }
+    return
+}
+
+script PalmTrain_EventScript_Goodbye {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_right))
+    waitmovement(0)
+    msgbox(format("Smell that? Salt, sun cream, and somebody frying something. That's Corral City.\pI'll be out on the reef with a bucket and a notebook. You'll want to meet Marina. She runs the Gym, and she knows this water better than any book of mine."))
+    msgbox(format("The trains will be running both ways from now on. Do have a swim, {PLAYER}. Call it research!"))
+    closemessage
+    applymovement(LOCALID_CORRAL_PLATFORM_PALM, moves(walk_down * 2, walk_left * 9))
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(delay_16 * 2, face_down, delay_16, face_left))
+    waitmovement(LOCALID_CORRAL_PLATFORM_PALM)
+    removeobject(LOCALID_CORRAL_PLATFORM_PALM)
+    waitmovement(0)
+    settrainstation(TRAIN_STATION_POKETOPIA_GATE, TRAIN_ACCESS_OPEN)
+    settrainstation(TRAIN_STATION_CORRAL_CITY, TRAIN_ACCESS_OPEN)
+    setflag(FLAG_PALM_CORRAL_DONE)
+    releaseall
+    end
+}

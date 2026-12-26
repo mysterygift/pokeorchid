@@ -1,4 +1,5 @@
 // Orchid: narrow beams (the Senoko Power Plant, docs/orchid/power_plant.md).
+// Also the Night Safari's rope bridges (dev_scripts/night_safari), outdoors over water or dry ground.
 // On a beam (MB_BEAM_*) you walk slowly with your arms out. Stand still and after a second you lean, one way and then the other, further each
 // time; a step along the beam, or a press against the lean, steadies you. Two seconds of leaning and you fall in: washed away, and back on the
 // shore at the end you stepped on from. Indoors you land on the floor below instead. On a windy beam a gust also comes, half a second after you see and hear it, and you press against it.
@@ -99,9 +100,20 @@ static void Task_FallOffBeam(u8 taskId);
 
 #define sPlayer (&gObjectEvents[gPlayerAvatar.objectEventId])
 
+// A beam cell at elevation 15 is a bridge over a path (the Night Safari's): a beam only to someone up on the deck, who
+// is at BEAM_DECK_ELEVATION (the deck's other cells; its landings are 0). Anyone on the path walks on underneath
+bool32 Beams_IsPassingUnder(const struct ObjectEvent *objectEvent, s16 x, s16 y)
+{
+    return MapGridGetElevationAt(x, y) == 15 && objectEvent->currentElevation != BEAM_DECK_ELEVATION
+        && MetatileBehavior_IsBeam(MapGridGetMetatileBehaviorAt(x, y));
+}
+
 static u32 GetBeamAt(s16 x, s16 y)
 {
     u32 behavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    if (Beams_IsPassingUnder(sPlayer, x, y))
+        return MB_NORMAL;
 
     return MetatileBehavior_IsBeam(behavior) ? behavior : MB_NORMAL;
 }
@@ -352,6 +364,7 @@ bool32 Beams_TryWalkOnBeam(enum Direction direction)
 
 #define FALL_FRAMES 22
 #define BELOW_DROP  20 // pixels further, when there is a floor to land on
+#define RIPPLE_FRAME 24
 
 enum { FALL_START, FALL_DROP, FALL_SPLASH, FALL_FADE_OUT, FALL_TO_SHORE, FALL_WAIT, FALL_FADE_IN };
 
@@ -422,14 +435,23 @@ static void Task_FallOffBeam(u8 taskId)
                 DestroyTask(taskId);
                 return;
             }
-            PlaySE(SE_M_DIVE);
-            StartSplash(x, y);
-            task->tTimer = 0;
+            // outdoors over dry ground (the Night Safari's rope bridges) you land with a thud, and nothing ripples
+            if (MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(x, y)))
+            {
+                PlaySE(SE_M_DIVE);
+                StartSplash(x, y);
+                task->tTimer = 0;
+            }
+            else
+            {
+                PlaySE(SE_M_STRENGTH);
+                task->tTimer = RIPPLE_FRAME;
+            }
             task->tState++;
         }
         break;
     case FALL_SPLASH:
-        if (++task->tTimer == 24)
+        if (++task->tTimer == RIPPLE_FRAME)
         {
             StartRipple(sprite);
         }

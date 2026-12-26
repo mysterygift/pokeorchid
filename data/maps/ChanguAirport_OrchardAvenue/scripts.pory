@@ -735,8 +735,16 @@ script ChanguAirport_OrchardAvenue_EventScript_Owner {
             call(ChanguAirport_OrchardAvenue_EventScript_Stock)
             msgbox(format("Don't forget to water them!"))
         case ORCHARD_SHOP_ANTIQUES:
-            msgbox(format("{STR_VAR_2}\pPay for the box, and whatever's inside is yours. No peeking!"))
-            call(ChanguAirport_OrchardAvenue_EventScript_Boxes)
+            message(format("{STR_VAR_2}\pBuying or selling?"))
+            waitmessage
+            dynmultichoice(0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, "Buy a box", "Sell relics", "Cancel")
+            switch (var(VAR_RESULT)) {
+                case 0:
+                    msgbox(format("Pay for the box, and whatever's inside is yours. No peeking!"))
+                    call(ChanguAirport_OrchardAvenue_EventScript_Boxes)
+                case 1:
+                    call(ChanguAirport_OrchardAvenue_EventScript_SellRelics)
+            }
         case ORCHARD_SHOP_CAFE:
             message(format("{STR_VAR_2}\pAre you eating in?"))
             waitmessage
@@ -827,6 +835,37 @@ script(local) ChanguAirport_OrchardAvenue_EventScript_OneService {
         case ORCHARD_SERVICE_NOT_EGG:
             msgbox(format("{STR_VAR_3}'s a little old for this. I only look after Eggs."))
     }
+    return
+}
+
+// The antiques dealer buys relics, at half what Billy Billions pays on Eight Island (src/eight_island.c)
+script(local) ChanguAirport_OrchardAvenue_EventScript_SellRelics {
+    setvar(VAR_0x8004, EIGHT_LIST_RELICS)
+    callnative(EightIsland_PushHeld)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("Relics? You haven't got any on you. Come back when you do."))
+        return
+    }
+    message(format("Ooh, something old! Which one?"))
+    waitmessage
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        msgbox(format("Suit yourself. Old things keep."))
+        return
+    }
+    copyvar(VAR_0x8008, VAR_RESULT)
+    setvar(VAR_0x8004, TRUE)
+    callnative(EightIsland_RelicPrice)
+    bufferitemname(STR_VAR_1, VAR_0x8008)
+    msgbox(format("{STR_VAR_1}?\nI'll give you ¥{STR_VAR_2} for it."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Suit yourself. Old things keep."))
+        return
+    }
+    setvar(VAR_0x8004, TRUE)
+    callnative(EightIsland_SellRelic)
+    playse(SE_SHOP)
+    msgbox(format("Pleasure doing business! It'll look lovely in the window."))
     return
 }
 

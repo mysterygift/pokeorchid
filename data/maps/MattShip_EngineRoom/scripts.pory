@@ -1,0 +1,148 @@
+// Orchid W7: Matt's ship, the engine room. Three generators, each started at its own panel once the pump room sends the engine tank
+// water, make 1 each. The switchboard shares that out: the heavy stairs' shutter up to the passage takes 3, the tower's door on deck,
+// the gate on deck 1 each, the canteen's lights and cookers 2 (MATT_SHIP_COST_*, src/marlin_co.c). The bridge stairs are at the back of the
+// canteen and can't be found in the dark, so the shutter right here is the wrong way up: the lights and the tower's door, round by
+// the deck, are the right one. dev_scripts/water_plant/w7_proofs.py (engine) proves it. Every switch can be put back.
+
+mapscripts MattShip_EngineRoom_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MATT_SHIP_POWER_SHUTTER)) {
+            call(MattShip_EngineRoom_EventScript_ShutterSquare)
+            callnative(MarlinCo_OpenSquare)
+        }
+    }
+}
+
+script(local) MattShip_EngineRoom_EventScript_ShutterSquare {
+    setvar(VAR_0x8004, 0)
+    setvar(VAR_0x8005, 9)
+}
+
+script(local) MattShip_EngineRoom_EventScript_Generator {
+    lockall
+    callnative(MarlinCo_FlagGet)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("This generator is running.\nStop it?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == NO) {
+            releaseall
+            end
+        }
+        callnative(MattShip_GeneratorCanStop)
+        if (var(VAR_RESULT) == FALSE) {
+            playse(SE_FAILURE)
+            msgbox(format("The switchboard is drawing on it. Switch something off first."), MSGBOX_DEFAULT)
+            releaseall
+            end
+        }
+        callnative(MarlinCo_FlagToggle)
+        playse(SE_M_MINIMIZE)
+        msgbox(format("The generator winds down and stops."), MSGBOX_DEFAULT)
+        releaseall
+        end
+    }
+    callnative(MattShip_PumpEnd)
+    if (var(VAR_RESULT) != PUMP_TO_INLET) {
+        msgbox(format("The generator won't start. Its cooling pipe is dry."), MSGBOX_DEFAULT)
+        releaseall
+        end
+    }
+    msgbox(format("It's the generator's panel.\nStart it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        releaseall
+        end
+    }
+    callnative(MarlinCo_FlagToggle)
+    playse(SE_M_EXPLOSION)
+    delay(20)
+    playse(SE_PIN)
+    msgbox(format("The generator rumbles into life."), MSGBOX_DEFAULT)
+    releaseall
+}
+
+script MattShip_EngineRoom_EventScript_Generator1 {
+    setvar(VAR_0x8007, FLAG_MATT_SHIP_GEN_1)
+    goto(MattShip_EngineRoom_EventScript_Generator)
+}
+
+script MattShip_EngineRoom_EventScript_Generator2 {
+    setvar(VAR_0x8007, FLAG_MATT_SHIP_GEN_2)
+    goto(MattShip_EngineRoom_EventScript_Generator)
+}
+
+script MattShip_EngineRoom_EventScript_Generator3 {
+    setvar(VAR_0x8007, FLAG_MATT_SHIP_GEN_3)
+    goto(MattShip_EngineRoom_EventScript_Generator)
+}
+
+script(local) MattShip_EngineRoom_EventScript_Status {
+    callnative(MattShip_Power)
+    buffernumberstring(STR_VAR_1, VAR_RESULT)
+    buffernumberstring(STR_VAR_2, VAR_0x8006)
+    msgbox(format("The generators are making {STR_VAR_1}.\pThe switches that are on take {STR_VAR_2}."), MSGBOX_DEFAULT)
+}
+
+script MattShip_EngineRoom_EventScript_Switchboard {
+    lockall
+    msgbox(format("It's the ship's switchboard."), MSGBOX_DEFAULT)
+    call(MattShip_EngineRoom_EventScript_Status)
+    msgbox(format("Which switch will you flip?"), MSGBOX_DEFAULT)
+    dynmultichoice(0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, "Stairs' shutter", "Tower's door", "Gate on deck", "Canteen lights", "Leave it")
+    closemessage
+    if (var(VAR_RESULT) > MATT_SHIP_BREAKER_LIGHTS) {
+        releaseall
+        end
+    }
+    copyvar(VAR_0x8004, VAR_RESULT)
+    switch (var(VAR_0x8004)) {
+        case MATT_SHIP_BREAKER_SHUTTER: setvar(VAR_0x8007, FLAG_MATT_SHIP_POWER_SHUTTER)
+        case MATT_SHIP_BREAKER_DOOR:    setvar(VAR_0x8007, FLAG_MATT_SHIP_POWER_DOOR)
+        case MATT_SHIP_BREAKER_GATE:    setvar(VAR_0x8007, FLAG_MATT_SHIP_POWER_GATE)
+        default:                        setvar(VAR_0x8007, FLAG_MATT_SHIP_POWER_LIGHTS)
+    }
+    callnative(MarlinCo_FlagGet)
+    if (var(VAR_RESULT) == TRUE) {
+        callnative(MarlinCo_FlagToggle)
+        playse(SE_SWITCH)
+        if (var(VAR_0x8004) == MATT_SHIP_BREAKER_SHUTTER) {
+            call(MattShip_EngineRoom_EventScript_ShutterSquare)
+            callnative(MarlinCo_CloseSquare)
+            playse(SE_SLIDING_DOOR)
+        }
+        msgbox(format("Click! That switch is off."), MSGBOX_DEFAULT)
+    } else {
+        callnative(MattShip_BreakerFits)
+        if (var(VAR_RESULT) == FALSE) {
+            playse(SE_FAILURE)
+            msgbox(format("The switch won't stay on. There isn't the power for it."), MSGBOX_DEFAULT)
+            releaseall
+            end
+        }
+        callnative(MarlinCo_FlagToggle)
+        playse(SE_SWITCH)
+        if (var(VAR_0x8004) == MATT_SHIP_BREAKER_SHUTTER) {
+            call(MattShip_EngineRoom_EventScript_ShutterSquare)
+            callnative(MarlinCo_OpenSquare)
+            playse(SE_SLIDING_DOOR)
+        }
+        msgbox(format("Click! That switch is on."), MSGBOX_DEFAULT)
+    }
+    call(MattShip_EngineRoom_EventScript_Status)
+    releaseall
+}
+
+script MattShip_EngineRoom_EventScript_Shutter {
+    if (flag(FLAG_MATT_SHIP_POWER_SHUTTER)) {
+        msgbox(format("The shutter's up. Stairs go up behind it."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("A heavy steel shutter is down over the stairs. It has no power."), MSGBOX_SIGN)
+    }
+}
+
+script MattShip_EngineRoom_EventScript_Grunt {
+    trainerbattle_single(TRAINER_GRUNT_MATT_SHIP_3, format("Nobody gets past the engine room!"), format("Well, you got past me."))
+    msgbox(format("The boss is up on the bridge. Good luck finding the way up."), MSGBOX_AUTOCLOSE)
+}
+
+script MattShip_EngineRoom_EventScript_Engineer {
+    msgbox(format("Three generators, and every door on this ship wants one."), MSGBOX_NPC)
+}

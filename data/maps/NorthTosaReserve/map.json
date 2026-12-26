@@ -35,7 +35,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NorthTosaReserve_EventScript_Route1",
+      "script": "NorthTosaReserve_EventScript_Ranger",
       "flag": "0"
     },
     {
@@ -48,7 +48,203 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NorthTosaReserve_EventScript_Route2",
+      "script": "NorthTosaReserve_EventScript_Scientist",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 24,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NorthTosaReserve_EventScript_OfficialM",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_1"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 22,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NorthTosaReserve_EventScript_OfficialF",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_1"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CONSTRUCTION_WORKER",
+      "x": 31,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NorthTosaReserve_EventScript_Worker1",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CONSTRUCTION_WORKER",
+      "x": 29,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NorthTosaReserve_EventScript_Worker2",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CONSTRUCTION_WORKER",
+      "x": 30,
+      "y": 51,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NorthTosaReserve_EventScript_Worker3",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CONSTRUCTION_WORKER",
+      "x": 30,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NorthTosaReserve_EventScript_Worker1",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_3"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CONSTRUCTION_WORKER",
+      "x": 28,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NorthTosaReserve_EventScript_Worker2",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_3"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CONSTRUCTION_WORKER",
+      "x": 29,
+      "y": 52,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NorthTosaReserve_EventScript_Worker3",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_3"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CONSTRUCTION_WORKER",
+      "x": 33,
+      "y": 52,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NorthTosaReserve_EventScript_Worker4",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_3"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_POKEMON_RANGER_F",
+      "x": 28,
+      "y": 50,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NorthTosaReserve_EventScript_PlantingRanger",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_7"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+      "x": 31,
+      "y": 54,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NorthTosaReserve_EventScript_PlantingBoy",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_7"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 32,
+      "y": 54,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NorthTosaReserve_EventScript_PlantingGirl",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_7"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LOTAD)",
+      "x": 25,
+      "y": 52,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_7"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LOTAD)",
+      "x": 28,
+      "y": 52,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_7"
+    },
+    {
+      "local_id": "LOCALID_NTR_HOLLOW_RANGER",
+      "graphics_id": "OBJ_EVENT_GFX_POKEMON_RANGER_M",
+      "x": 17,
+      "y": 92,
+      "script": "PalmQuests_EventScript_HollowRanger",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
       "flag": "0"
     }
   ],
@@ -70,6 +266,150 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "NorthTosaReserve_EventScript_PlaceholderSign"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Peg"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Hole"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Hole"
+    },
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Hole"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Shed"
+    },
+    {
+      "type": "sign",
+      "x": 34,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Pump"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 33,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Peg"
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 34,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Hole"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 34,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Hole"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 34,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Hole"
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 33,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Shed"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 33,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Pump"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 51,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Peg"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 52,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Hole"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 52,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Hole"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 52,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Hole"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 51,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Shed"
+    },
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 51,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NorthTosaReserve_EventScript_Pump"
     }
   ],
   "region": "REGION_HOENN"

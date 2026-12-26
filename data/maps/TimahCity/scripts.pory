@@ -8,6 +8,7 @@ TimahCity_MapScripts::
 @ 2 research unlocked - include/research.h). Arming it here too covers saves that already have the badge.
 TimahCity_OnTransition:
 	setflag FLAG_VISITED_PETALBURG_CITY
+	call TimahCity_EventScript_PlaceBanker
 	goto_if_unset FLAG_BADGE01_GET, TimahCity_OnTransition_End
 	goto_if_ne VAR_ORCHID_RESEARCH, 0, TimahCity_OnTransition_End
 	setvar VAR_ORCHID_RESEARCH, 1
@@ -27,12 +28,13 @@ script TimahCity_EventScript_PalmCall {
     waitmessage
     closemessage
     setvar(VAR_ORCHID_RESEARCH, 2)
+    call(PalmQuests_EventScript_TunnelsStarted)
     msgbox(format("Bzzt! Palm's Research is now in the QUESTS app!"), MSGBOX_ROTOM)
     releaseall
 }
 
 text TimahCity_Text_PalmCall {
-    format("PALM: {PLAYER}! It's Palm. Word travels fast: you beat Hana! Congratulations!\pI've sent some field notes to your Rotom Phone that I'd like you to complete. Look for Research in the QUESTS app!", 168)
+    format("PALM: {PLAYER}! It's Palm. Word travels fast: you beat Hana! Congratulations!\pI've a few questions about Tosa's Pokémon that I can't answer from the lab. I'll ring you with them as they come up.\pThe first: there are Pokémon down in the Railway Tunnels that I can't explain. Could you catch one of each kind?", 168)
 }
 
 script TimahCity_EventScript_TownSign {
@@ -75,4 +77,51 @@ script TimahCity_EventScript_Npc5 {
     } else {
         msgbox(format("Mum says we have to share the bath with Lotad. Lotad goes first."), MSGBOX_NPC)
     }
+}
+
+// Phase G2: nobody else in Tosa hands out a rod, so this angler gives the first one
+script TimahCity_EventScript_Angler {
+    lock
+    faceplayer
+    checkitem(ITEM_OLD_ROD)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("There's a pond through that gate, in the reserve. I've fished it every morning for forty years.\pYou've no rod? Here, have my old one. I bought a better one last week and haven't told my wife."))
+        giveitem(ITEM_OLD_ROD)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Your Bag's too full for a rod! Come back when there's room."))
+        }
+        release
+        end
+    }
+    msgbox(format("Any water will do for an Old Rod. Face it, cast, and wait for a bite."))
+    release
+}
+
+// Orchid G8 (docs/orchid/story_plan.md, section 5): after Hana, a polite man from Tycoon Pak's bank is buying up the leases. He lends
+// the player his umbrella, and Pak brings the bill to the dinner at Changu City Hall. FLAG_TEMP_1 hides him
+script TimahCity_EventScript_PlaceBanker {
+    if (!flag(FLAG_BADGE01_GET) || flag(FLAG_TIMAH_BANK_UMBRELLA)) {
+        setflag(FLAG_TEMP_1)
+    }
+    return
+}
+
+script TimahCity_EventScript_Banker {
+    lock
+    faceplayer
+    msgbox(format("Ah, Hana's newest Badge! Congratulations. A hot day for it.\pI'm from the Tosa Mercantile Bank. I'm buying up the leases along this street. The Mart, the houses, the little café. Purely as an investment."))
+    msgbox(format("Nobody's selling yet. They will. People always do, once the rent goes up.\pBut look at you, out in this sun! Here, take my umbrella. No, no, I insist. Good day!"))
+    closemessage
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("The man from the bank lent {PLAYER} his umbrella."))
+    waitmessage
+    waitfanfare
+    closemessage
+    setflag(FLAG_TIMAH_BANK_UMBRELLA)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_TIMAH_BANKER)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    release
+    end
 }

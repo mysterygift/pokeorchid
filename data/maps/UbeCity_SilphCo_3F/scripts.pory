@@ -1,0 +1,100 @@
+// G9: the President's office (docs/orchid/story_plan.md, Tiksi beat 5). The man behind the desk is an impostor: he meets
+// you at the top of the stairs, battles you, and goes out of the window, still in the suit. Once the real President is
+// freed at the Snowbound Lodge (beat 11), he's here by the window.
+mapscripts UbeCity_SilphCo_3F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_UBE_SILPH_IMPOSTOR_FLED)) {
+            setvar(VAR_TEMP_1, 1)
+        }
+        if (!flag(FLAG_LODGE_PRESIDENT_FREED)) {
+            setflag(FLAG_TEMP_1)
+        }
+    }
+}
+
+// The step below the stairs: the only way off them
+script UbeCity_SilphCo_3F_EventScript_Confront {
+    lockall
+    setvar(VAR_TEMP_1, 1)
+    playse(SE_PIN)
+    applymovement(LOCALID_UBE_SILPH_IMPOSTOR, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    msgbox(format("Who let you up? This floor is closed. I closed it, because I'm the President. Of Silph. Obviously."))
+    closemessage
+    applymovement(LOCALID_UBE_SILPH_IMPOSTOR, UbeCity_SilphCo_3F_Movement_ToStairs)
+    applymovement(OBJ_EVENT_ID_PLAYER, UbeCity_SilphCo_3F_Movement_FaceLeft)
+    waitmovement(0)
+    msgbox(format("A Trainer! Silph loves Trainers. We make the round things for you. Poké Balls! And the… the duck.\pPorygon. Is that a duck? It doesn't matter.\pYou've seen quite enough of my office, I think."))
+    trainerbattle_no_intro(TRAINER_SILPH_IMPOSTOR_UBE, UbeCity_SilphCo_3F_Text_ImpostorDefeat)
+    msgbox(format("It was the tea, wasn't it? Milk or lemon. Who can remember a thing like that?\pI'd love to stay and talk about Silph. Truly. Goodbye!"))
+    closemessage
+    applymovement(LOCALID_UBE_SILPH_IMPOSTOR, UbeCity_SilphCo_3F_Movement_ToWindow)
+    waitmovement(0)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_WIN_OPEN)
+    waitse
+    removeobject(LOCALID_UBE_SILPH_IMPOSTOR)
+    setflag(FLAG_UBE_SILPH_IMPOSTOR_FLED)
+    playse(SE_M_GUST)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("He went out of the window, still in the suit. Snow is blowing in onto the carpet."))
+    releaseall
+}
+
+text UbeCity_SilphCo_3F_Text_ImpostorDefeat {
+    format("Running a company is much harder than it looks.")
+}
+
+movement UbeCity_SilphCo_3F_Movement_ToStairs {
+    walk_right * 5
+    face_right
+}
+
+movement UbeCity_SilphCo_3F_Movement_ToWindow {
+    walk_fast_left * 7
+    face_up
+}
+
+movement UbeCity_SilphCo_3F_Movement_FaceLeft {
+    face_left
+}
+
+// Never reached before the stairs' step, but just in case
+script UbeCity_SilphCo_3F_EventScript_Impostor {
+    msgbox(format("The President is busy. Come back never."), MSGBOX_NPC)
+}
+
+script UbeCity_SilphCo_3F_EventScript_President {
+    lock
+    faceplayer
+    msgbox(format("Outsider! Come in. The window's mended, and the tea's made properly. Black, no sugar, as it always was.\pI've cancelled the cable and I've told Saffron everything. But the machine had already gone before I got back.\pIt went north, up Mt. Drake."))
+    release
+}
+
+script UbeCity_SilphCo_3F_EventScript_Orders {
+    msgbox(format("Orders lie on the desk. Four drums of armoured cable, to be taken to the foot of Mt. Drake. One signal set of the kind Silph built for the mines, to be set up “wherever the buyer wishes”.\pBoth are signed by the President, in his own hand. The pen has pressed very hard."), MSGBOX_SIGN)
+}
+
+script UbeCity_SilphCo_3F_EventScript_Window {
+    if (flag(FLAG_UBE_SILPH_IMPOSTOR_FLED) && !flag(FLAG_LODGE_PRESIDENT_FREED)) {
+        msgbox(format("The window's been left open. The cold pours in."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("You can see the whole of Ube from up here, and the snow on Mt. Drake behind it."), MSGBOX_SIGN)
+    }
+}
+
+script UbeCity_SilphCo_3F_EventScript_Chart {
+    msgbox(format("A chart of Tiksi's coast. Somebody has ringed the beach on Route 401 in red pencil."), MSGBOX_SIGN)
+}
+
+script UbeCity_SilphCo_3F_EventScript_Tea {
+    if (flag(FLAG_LODGE_PRESIDENT_FREED)) {
+        msgbox(format("A cup of black tea, still hot."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("A cup of tea, gone cold. Milk, lemon and three sugars, all in the one cup. Nobody has drunk any of it."), MSGBOX_SIGN)
+    }
+}
+
+script UbeCity_SilphCo_3F_EventScript_Cable {
+    msgbox(format("A drum of heavy cable, as thick as your wrist. There's more of it in this room than Silph sells in a year."), MSGBOX_SIGN)
+}

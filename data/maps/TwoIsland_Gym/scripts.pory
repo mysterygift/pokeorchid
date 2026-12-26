@@ -83,6 +83,9 @@ script TwoIsland_Gym_EventScript_Counter {
 // ------------------------------------------------------------------ Lostelle
 
 script TwoIsland_Gym_EventScript_Lostelle {
+    if (flag(FLAG_SEVII_ARC_FINISHED) && flag(FLAG_SEVII_BADGE02_GET)) {
+        goto(TwoIsland_Gym_EventScript_Rematch)
+    }
     trainerbattle_single(TRAINER_LEADER_LOSTELLE, TwoIsland_Gym_Text_Intro, TwoIsland_Gym_Text_Defeat, TwoIsland_Gym_EventScript_Defeated, NO_MUSIC)
     if (flag(FLAG_SEVII_BADGE03_GET)) {
         msgbox(format("You've got Janine's Badge as well! Did you spot Janine straight away, or did you have to be told?"), MSGBOX_AUTOCLOSE)
@@ -158,3 +161,34 @@ text TwoIsland_Gym_Text_IsoldeIntro {
 text TwoIsland_Gym_Text_IsoldeDefeat {
     format("I'm awake now.")
 }
+
+// ------------------------------------------------------------------ S12: rematches
+// After the arc, once a day, with TRAINER_LEADER_LOSTELLE_2 (dev_scripts/sevii/phase12.py)
+script TwoIsland_Gym_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_DAILY_LOSTELLE)) {
+        msgbox(format("Not today. My Pokémon have done their thinking for the day. Tomorrow!"))
+        release
+        end
+    }
+    msgbox(format("You came back! I knew you would. Well, I guessed. A battle?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Ah. I didn't see that coming. That's twice now."))
+        release
+        end
+    }
+    msgbox(format("I'll try not to read your mind. I can't promise."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_LOSTELLE_2, TwoIsland_Gym_Text_RematchDefeat)
+    setflag(FLAG_SEVII_DAILY_LOSTELLE)
+    msgbox(format("Same time tomorrow? I've a feeling you'll say yes."))
+    release
+    end
+}
+
+text TwoIsland_Gym_Text_RematchDefeat {
+    format("I saw that one coming and I still couldn't stop it.")
+}
+
+// ------------------------------------------------------------------ end of S12

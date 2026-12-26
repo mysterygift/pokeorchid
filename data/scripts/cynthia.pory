@@ -35,6 +35,10 @@ script Common_EventScript_CynthiaHolonLake {
 script Common_EventScript_CynthiaCafe {
     lock
     faceplayer
+    // G13: the call from Tanoby Ruins (data/scripts/unown_story.pory)
+    if (flag(FLAG_UNOWN_CALL) && !flag(FLAG_UNOWN_CYNTHIA_JOINED)) {
+        goto(UnownStory_EventScript_CafeCynthia)
+    }
     specialvar(VAR_RESULT, IsCynthiaCafeRematchAvailable)
     if (var(VAR_RESULT) == FALSE) {
         msgbox(format("Splendid. I think I'll stay in Changu a little longer.\pCome back tomorrow, and we'll battle again."), MSGBOX_DEFAULT)

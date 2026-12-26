@@ -27,10 +27,12 @@ STATIC_ASSERT(CASINO_MACHINE_OFF_1 < CASINO_MACHINE_OFF_2, CasinoMachinesOffAreI
 // The casino's back rooms in Juran City, where Tycoon Lee is seen off for good: docs/orchid/pinestamp_tycoon.md. How far the
 // player has got is gSaveBlock3Ptr->allotment.casino. The goons keep their own trainer flags, and the scenes are in the maps' scripts
 
-// Once he's been beaten in Pinestamp and Matt in the control tower, nobody guards the side door
+// Once he's been beaten in Pinestamp (or the player has the card a guest dropped at Changu City Hall, the way in that
+// doesn't need the farm) and Matt in the control tower, nobody guards the side door
 bool32 JuranCasino_IsTorrentGone(void)
 {
-    return gSaveBlock3Ptr->allotment.act == ALLOTMENT_ACT_OVER && FlagGet(FLAG_CHANGU_TOWER_MATT_DEFEATED);
+    return (gSaveBlock3Ptr->allotment.act == ALLOTMENT_ACT_OVER || FlagGet(FLAG_CITY_HALL_KEY_CARD))
+        && FlagGet(FLAG_CHANGU_TOWER_MATT_DEFEATED);
 }
 
 void JuranCasino_MoveTo(u32 step)
@@ -277,9 +279,17 @@ void JuranCasino_GetState(void)
 // VAR_0x8004 = JURAN_CASINO_*
 void JuranCasino_SetState(void)
 {
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
     JuranCasino_MoveTo(gSpecialVar_0x8004);
     if (gSpecialVar_0x8004 == JURAN_CASINO_GONE)
+    {
         FreeCagedPokemon();
+        // G8: a player who came in with the card from City Hall may have left him halfway through his business in Pinestamp.
+        // He's gone from Tosa for good, so he takes it with him. One who never met him there never will (Allotment_ComeToMarket)
+        if (farm->act != ALLOTMENT_ACT_NONE && farm->act != ALLOTMENT_ACT_OVER)
+            Allotment_BeatTycoon();
+    }
 }
 
 // The casino's doors in the city, wherever they are: the front one opens once it's an honest place, and the side one with the key card.

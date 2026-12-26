@@ -1,7 +1,10 @@
 #include "global.h"
+#include "abyssal_ruins.h"
 #include "desalination_plant.h"
+#include "kantu_cave.h"
 #include "overworld.h"
 #include "research.h"
+#include "tanoby_delta.h"
 #include "radio.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -1123,7 +1126,7 @@ void SetDefaultFlashLevel(void)
 {
     if (!gMapHeader.cave)
         gSaveBlock1Ptr->flashLevel = 0;
-    else if (FlagGet(FLAG_SYS_USE_FLASH))
+    else if (FlagGet(FLAG_SYS_USE_FLASH) || AbyssalRuins_HasLight())
         gSaveBlock1Ptr->flashLevel = 1;
     else
         gSaveBlock1Ptr->flashLevel = gMaxFlashLevel - 1;
@@ -1811,7 +1814,8 @@ bool32 MapHasNaturalLight(enum MapType mapType)
           || mapType == MAP_TYPE_CITY
           || mapType == MAP_TYPE_ROUTE
           || mapType == MAP_TYPE_OCEAN_ROUTE
-          || BoilerHall_HasOwnLight()));
+          || BoilerHall_HasOwnLight()
+          || KantuCave_HasOwnLight()));
 }
 
 bool32 CurrentMapHasShadows(void)
@@ -1881,6 +1885,7 @@ static void OverworldBasic(void)
     ScriptContext_RunScript();
     Radio_Update();
     Research_Update();
+    UnownStory_Update();
     RunTasks();
     AnimateSprites();
     CameraUpdate();
@@ -2144,6 +2149,29 @@ static void FieldCB_FadeTryShowMapPopup(void)
     FieldCB_WarpExitFadeFromBlack();
 }
 
+// G19: Mt. Batok's five caves were re-laid over the old placeholder boxes, so a save made in one before G19 can stand the
+// player in what is now rock or water. Saves made since carry FLAG_BATOK_RELAID_SEEN (each cave sets it on entry); one
+// without it continues at that cave's first warp, with the cave loaded fresh.
+static void MtBatok_RescueOldSave(void)
+{
+    static const u16 sRelaid[] = {MAP_MT_BATOK_1F, MAP_MT_BATOK_2F, MAP_MT_BATOK_3F, MAP_MT_BATOK_EAST_1F, MAP_MT_BATOK_EAST_2F};
+    u16 here = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    u32 i;
+
+    if (FlagGet(FLAG_BATOK_RELAID_SEEN))
+        return;
+    for (i = 0; i < ARRAY_COUNT(sRelaid); i++)
+    {
+        if (here == sRelaid[i])
+        {
+            SetWarpData(&gSaveBlock1Ptr->continueGameWarp, sRelaid[i] >> 8, sRelaid[i] & 0xFF, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            FlagSet(FLAG_BATOK_RELAID_SEEN);
+            return;
+        }
+    }
+}
+
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
@@ -2179,6 +2207,7 @@ void CB2_ContinueSavedGame(void)
     UnlockPlayerFieldControls();
     gExitStairsMovementDisabled = TRUE;
     InitMatchCallCounters();
+    MtBatok_RescueOldSave();
     if (UseContinueGameWarp() == TRUE)
     {
         ClearContinueGameWarpStatus();

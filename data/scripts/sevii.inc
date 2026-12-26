@@ -14,6 +14,34 @@ SeviiFerry_EventScript_Board::
 	call Common_EventScript_FerryDepartIsland
 	return
 
+@ VAR_RESULT: whether the sailor goes to Nine Island, which takes the other seven Badges. He says so once
+SeviiFerry_EventScript_CheckNine::
+	goto_if_unset FLAG_SEVII_BADGE01_GET, SeviiFerry_EventScript_NotNine
+	goto_if_unset FLAG_SEVII_BADGE02_GET, SeviiFerry_EventScript_NotNine
+	goto_if_unset FLAG_SEVII_BADGE03_GET, SeviiFerry_EventScript_NotNine
+	goto_if_unset FLAG_SEVII_BADGE04_GET, SeviiFerry_EventScript_NotNine
+	goto_if_unset FLAG_SEVII_BADGE05_GET, SeviiFerry_EventScript_NotNine
+	goto_if_unset FLAG_SEVII_BADGE06_GET, SeviiFerry_EventScript_NotNine
+	goto_if_unset FLAG_SEVII_BADGE07_GET, SeviiFerry_EventScript_NotNine
+	goto_if_set FLAG_SEVII_NINE_FERRY, SeviiFerry_EventScript_Nine
+	msgbox SeviiFerry_Text_NineOffer, MSGBOX_DEFAULT
+	setflag FLAG_SEVII_NINE_FERRY
+SeviiFerry_EventScript_Nine::
+	setvar VAR_RESULT, TRUE
+	return
+
+SeviiFerry_EventScript_NotNine::
+	setvar VAR_RESULT, FALSE
+	return
+
+@ Eight Island: once the Navel Cup is won (docs/orchid/eight_island.md, section 1)
+SeviiFerry_EventScript_CheckEight::
+	goto_if_unset FLAG_SEVII_CUP_WON, SeviiFerry_EventScript_NotNine
+	goto_if_set FLAG_SEVII_EIGHT_FERRY, SeviiFerry_EventScript_Nine
+	msgbox SeviiFerry_Text_EightOffer, MSGBOX_DEFAULT
+	setflag FLAG_SEVII_EIGHT_FERRY
+	goto SeviiFerry_EventScript_Nine
+
 @ The old sailor from Wavebreak Town, who brought you here (Voyage_EventScript_Sailor in voyages.inc). He and his boat are at every harbour.
 SeviiFerry_Text_WhereTo:
 	.string "The old boat's ready when you are.\n"
@@ -47,6 +75,22 @@ SeviiFerry_Text_SixIsland:
 SeviiFerry_Text_SevenIsland:
 	.string "SEVEN ISLAND$"
 
+SeviiFerry_Text_NineIsland:
+	.string "NINE ISLAND$"
+
+SeviiFerry_Text_EightIsland:
+	.string "EIGHT ISLAND$"
+
+@ SeviiFerry_Text_EightOffer is in data/maps/EightIsland/scripts.pory
+
+SeviiFerry_Text_NineOffer:
+	.string "Seven Badges, is it? Well, now.\n"
+	.string "Then there's one more island for you.\p"
+	.string "It's a longer crossing, so I don't\n"
+	.string "offer it to everyone. Nine Island.\p"
+	.string "And before you ask, there's no Eight.\n"
+	.string "I've looked.$"
+
 SeviiFerry_Text_Stay_Option:
 	.string "STAY HERE$"
 
@@ -68,7 +112,6 @@ SeviiStall_Items:
 	.2byte ITEM_ABILITY_CAPSULE
 	.2byte ITEM_ABILITY_PATCH
 	.2byte ITEM_BOTTLE_CAP
-	.2byte ITEM_GOLD_BOTTLE_CAP
 	.2byte ITEM_PP_MAX
 	.2byte ITEM_RARE_CANDY
 	.2byte ITEM_EXP_CANDY_XL

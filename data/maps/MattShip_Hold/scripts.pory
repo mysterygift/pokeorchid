@@ -1,0 +1,41 @@
+// Orchid W7: Matt's ship, the hold (docs/orchid/water_plant_w7.md, part 2). Down the ladder from the deck's forward hatch. Water drums on
+// wheeled pallets stand in the bay by the cartons: pushed like Strength boulders, without Strength (src/marlin_co.c), and they stay in
+// the bay. The way down to the pump room is through the grating; the stairs go up to the aft deck, the short cut.
+// dev_scripts/water_plant/w7_proofs.py (hold) proves it: 3 pushes, and nobody can be shut in.
+
+mapscripts MattShip_Hold_MapScripts {
+}
+
+script MattShip_Hold_EventScript_Crate {
+    msgbox(format("It's a drum of water on a wheeled pallet. It moves when you push it."), MSGBOX_SIGN)
+}
+
+script MattShip_Hold_EventScript_Grunt {
+    lock
+    faceplayer
+    msgbox(format("I've had enough of this ship. Go on, I won't stop you."), MSGBOX_DEFAULT)
+    msgbox(format("Push the drums down the aisles. They don't come back by themselves."), MSGBOX_DEFAULT)
+    closemessage
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8005) < 6) {
+        applymovement(LOCALID_HOLD_GRUNT, MattShip_Hold_Movement_AsideDown)
+    } else {
+        applymovement(LOCALID_HOLD_GRUNT, MattShip_Hold_Movement_AsideUp)
+    }
+    waitmovement(0)
+    release
+}
+
+// out of the aisle, away from the player: it's one square wide between the crate stacks
+movement MattShip_Hold_Movement_AsideDown {
+    walk_down
+    walk_down
+    walk_right
+    face_left
+}
+
+movement MattShip_Hold_Movement_AsideUp {
+    walk_up
+    walk_right
+    face_left
+}

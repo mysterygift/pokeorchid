@@ -1,0 +1,190 @@
+// G4: Bura City's library (docs/orchid/story_plan.md, section 4). Flavour only: a line for every bookcase, a newspaper
+// whose front page follows the story, the Unown book nobody can read yet, and one reader who offers a trade.
+mapscripts BuraCity_Library_MapScripts {}
+
+// ---------------------------------------------------------------- people
+script BuraCity_Library_EventScript_Librarian {
+    msgbox(format("Welcome to the Bura City library. Membership is free, and so is the quiet. Please keep it that way."), MSGBOX_NPC)
+}
+
+script BuraCity_Library_EventScript_Storyteller {
+    msgbox(format("…and so the first Orchid grew where the river met the sea. Every Pokémon in Tosa came to see it, and not one of them picked it.\pThat's the end. No, there isn't a dragon in it. Next week, maybe."), MSGBOX_NPC)
+}
+
+script BuraCity_Library_EventScript_Kid1 {
+    msgbox(format("Shh! She's at the good bit."), MSGBOX_NPC)
+}
+
+script BuraCity_Library_EventScript_Kid2 {
+    msgbox(format("I've heard this one four times. I still don't know why nobody picks it."), MSGBOX_NPC)
+}
+
+script BuraCity_Library_EventScript_Kid3 {
+    msgbox(format("My mum says if I sit still for story hour I can have kaya toast."), MSGBOX_NPC)
+}
+
+script BuraCity_Library_EventScript_Kid4 {
+    msgbox(format("There should be a dragon in it."), MSGBOX_NPC)
+}
+
+script BuraCity_Library_EventScript_Browser {
+    msgbox(format("I've read every book on this shelf. Twice. Now I read the covers."), MSGBOX_NPC)
+}
+
+script BuraCity_Library_EventScript_Student {
+    msgbox(format("Exams next week. I've been on the same page since nine o'clock."), MSGBOX_NPC)
+}
+
+script BuraCity_Library_EventScript_Napper {
+    msgbox(format("Zzz… Not asleep. Resting my eyes. On the bookcase."), MSGBOX_NPC)
+}
+
+script BuraCity_Library_EventScript_CaseWatcher {
+    msgbox(format("Nobody can read that book. Not yet. I come in every day, in case it's changed its mind."), MSGBOX_NPC)
+}
+
+script BuraCity_Library_EventScript_HexManiac {
+    msgbox(format("The shapes in the Unown book look back at you, you know. Only when you've stopped looking."), MSGBOX_NPC)
+}
+
+script BuraCity_Library_EventScript_PaperReader {
+    msgbox(format("I read the paper from the back. The weather first, then the puzzles. The news can wait."), MSGBOX_NPC)
+}
+
+script BuraCity_Library_EventScript_FrontPageReader {
+    msgbox(format("They only print one copy of the front page for in here. You have to queue for it."), MSGBOX_NPC)
+}
+
+// ---------------------------------------------------------------- the trade
+script BuraCity_Library_EventScript_Trader {
+    lock
+    faceplayer
+    if (flag(FLAG_BURA_LIBRARY_TRADE_DONE)) {
+        msgbox(format("My Psyduck holds its head all through my revision. It's a comfort, somehow. Is Folio reading for you?"))
+        release
+        end
+    }
+    ingame_trade(INGAME_TRADE_BURA_LIBRARY_NATU, BuraCity_Library_Text_WantTrade, BuraCity_Library_EventScript_Decline, BuraCity_Library_EventScript_WrongMon, BuraCity_Library_Text_TradeDone)
+    setflag(FLAG_BURA_LIBRARY_TRADE_DONE)
+    release
+}
+
+script BuraCity_Library_EventScript_Decline {
+    msgbox(format("That's all right. Folio hasn't noticed you anyway."))
+    release
+}
+
+script BuraCity_Library_EventScript_WrongMon {
+    bufferspeciesname(STR_VAR_1, VAR_0x8009)
+    msgbox(format("That isn't a {STR_VAR_1}. Even I can see that, and I've been reading since nine."))
+    release
+}
+
+text BuraCity_Library_Text_WantTrade {
+    format("My {STR_VAR_2} stares at the same page all day and never turns it. I think it wants a Trainer who goes outside.\pWould you trade me a {STR_VAR_1} for it? One with a headache would keep me company.")
+}
+
+text BuraCity_Library_Text_TradeDone {
+    format("Thank you. My new {STR_VAR_1} is holding its head already. Look after Folio. It likes the bit just before the end of a chapter.")
+}
+
+// ---------------------------------------------------------------- the Unown case and the front page
+script BuraCity_Library_EventScript_UnownBook {
+    msgbox(format("Behind the rope, a book lies open in the glass case. Its pages are covered in little shapes like eyes and hands.\pThe card beside it says that nobody has ever read it."), MSGBOX_SIGN)
+}
+
+// Today's paper follows the story: the newest thing that has happened is on the front
+script BuraCity_Library_EventScript_FrontPage {
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("Today's paper. “MOUNTAIN STILL. Team Torrent's leader is held on Mt. Drake, and the sea comes back to Tiksi's shore.”"), MSGBOX_SIGN)
+    } elif (flag(FLAG_SYS_GAME_CLEAR)) {
+        msgbox(format("Today's paper. “A NEW CHAMPION. Victory Village cheers a Trainer that nobody had heard of a year ago.” There's a photograph. You look tired in it."), MSGBOX_SIGN)
+    } elif (flag(FLAG_MATT_SHIP_DEFEATED)) {
+        msgbox(format("Today's paper. “SHIP TAKEN OFF WAVEBREAK. Police board Marlin Co.'s vessel. Its owner is nowhere to be found.”"), MSGBOX_SIGN)
+    } elif (flag(FLAG_WATER_PETITION_RESULT)) {
+        msgbox(format("Today's paper. “TOSA HAS ITS SAY. The water petition is counted, and the queue at the wells is shorter.”"), MSGBOX_SIGN)
+    } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
+        msgbox(format("Today's paper. “INKA'S LIGHTS ARE ON. The last dark city in Tosa has its power back.”"), MSGBOX_SIGN)
+    } elif (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
+        msgbox(format("Today's paper. “PLANT BLAST. The Desalination Plant is gone. Don't waste a drop, says City Hall.”"), MSGBOX_SIGN)
+    } elif (flag(FLAG_POWER_PLANT_SAVED)) {
+        msgbox(format("Today's paper. “POWER BACK. Every town has its lights again, all but Inka City.”"), MSGBOX_SIGN)
+    } elif (flag(FLAG_CHANGU_TOWER_MATT_DEFEATED)) {
+        msgbox(format("Today's paper. “TROUBLE AT THE AIRPORT. A gang in blue held Changu's control tower for a night. A young Trainer sent them packing.”"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Today's paper. “BURA'S HAWKERS DO IT AGAIN. The chicken rice stall keeps its prize for the third year running.” There's a photograph of a Pokémon on the beach."), MSGBOX_SIGN)
+    }
+}
+
+script BuraCity_Library_EventScript_BackIssues {
+    msgbox(format("Old papers, folded over the poles. The oldest is about the first ferry to Tosa Port. It cost a single coin."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Returns {
+    msgbox(format("Books waiting to go back on the shelves. The one on top is overdue by eleven years."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Blackboard {
+    msgbox(format("Story hour is chalked on the blackboard, with a drawing of an orchid. Somebody has added a dragon."), MSGBOX_SIGN)
+}
+
+// ---------------------------------------------------------------- the stacks: a line for every bookcase
+script BuraCity_Library_EventScript_Shelf1 {
+    msgbox(format("“The Pokémon of Tosa, Volume One.” Volume Two has been out since before you were born."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf2 {
+    msgbox(format("Cookbooks. “One Hundred Ways with Chicken Rice.” Ninety-nine of them are the same."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf3 {
+    msgbox(format("Maps of Tosa, old and new. On the oldest, the sea comes right up to where Bura stands."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf4 {
+    msgbox(format("“Cats of the Straits.” A whole shelf of them. Bura's Gym Leader has signed every one."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf5 {
+    msgbox(format("Poetry. A pressed orchid falls out of one of the books. You put it back."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf6 {
+    msgbox(format("“Berries and How to Grow Them.” Somebody from Pinestamp has written “WRONG” in the margins."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf7 {
+    msgbox(format("Books on battling. “Type Matchups for Beginners” is the most borrowed book in the library."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf8 {
+    msgbox(format("Ghost stories. One is about the old road through Kantu Falls. Nobody walks it at night."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf9 {
+    msgbox(format("Shipping timetables, one for every year since the port opened. They're all late."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf10 {
+    msgbox(format("“The Sevii Islands: A Traveller's Guide.” The islands look much closer in the pictures."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf11 {
+    msgbox(format("Crossword books. Every one of them has been finished in pen."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf12 {
+    msgbox(format("Books about the weather. They agree that it will be hot, and then it will rain."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf13 {
+    msgbox(format("“A History of Silph Co.” The chapter on Porygon is longer than all the others put together."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf14 {
+    msgbox(format("Children's books, chewed at the corners. A Skitty did it, according to the sign."), MSGBOX_SIGN)
+}
+
+script BuraCity_Library_EventScript_Shelf15 {
+    msgbox(format("“Old Tales of the Far North.” Giants who sleep in the rock, and something bigger that sleeps beneath them."), MSGBOX_SIGN)
+}

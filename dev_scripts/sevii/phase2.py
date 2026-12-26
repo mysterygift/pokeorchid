@@ -48,7 +48,7 @@ if __name__ == '__main__':
     trainer('WES', 'Wes', 'Port Worker', 'Port Worker', 'Male', 'Male', [('Excadrill', 58, 'Drill Run, Iron Head, Rock Slide, Swords Dance'), ('Ferrothorn', 59, 'Power Whip, Gyro Ball, Leech Seed, Protect')], 'Sevii: One Island Gym')
     G = 'OneIsland_Gym_EventScript_'
     K.new_map('OneIsland_Gym', 'ONE_ISLAND', music='MUS_RG_GYM', scene='GYM', objects=[
-        obj('CELIO', 15, 3, G + 'Celio', id='LOCALID_ONE_ISLAND_GYM_CELIO'), obj('GRAND_TABLE_COUNTER', 17, 3, G + 'Counter', 'NONE', 'FLAG_SEVII_ARC_FINISHED'),
+        obj('CELIO', 15, 3, G + 'Celio', flag='FLAG_TEMP_11', id='LOCALID_ONE_ISLAND_GYM_CELIO'), obj('GRAND_TABLE_COUNTER', 17, 3, G + 'Counter', 'NONE', 'FLAG_SEVII_ARC_FINISHED'),
         obj('GYM_GUY', 13, 31, G + 'Guide'), obj('MAN_5', 4, 17, G + 'Dirk', 'FACE_UP', trainer='NORMAL', sight=2),
         obj('HIKER', 14, 17, G + 'Orrin', 'FACE_UP', trainer='NORMAL', sight=2), obj('PORT_WORKER', 24, 17, G + 'Wes', 'FACE_UP', trainer='NORMAL', sight=2)],
         warps=[warp(14, 32, 'MAP_ONE_ISLAND', 4), warp(15, 32, 'MAP_ONE_ISLAND', 4)],

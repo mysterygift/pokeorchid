@@ -133,7 +133,11 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 ### Pokémon Orchid Sprite Credits:
 - lichen: Cynthia trainer and overworld sprites
 - misusin: the base for Carmine's overworld sprite
+- Boncielart: the design for Merapura (the sprites are a stand-in drawn from it, to be replaced)
 - Pokémon Heart and Soul 2.0: Sage and Sage Leader trainer and overworld sprites
+
+### Pokémon Orchid Tileset Credits:
+- Dawn Bronze, Heartlessdragoon, TheDeadHeroAlistair, Calis Projects, Cilerba, Magiscarf, DaNerdyDude, XDinky and KyleDove: tilesets used in the Sevii Islands and their underwater areas (`dev_scripts/supplied_art/sevii_tilesets_2026-12-25/`)
 
 ## Resources
 - [Sugimori Palettes and Sprites](https://www.pokecommunity.com/showthread.php?t=336945)

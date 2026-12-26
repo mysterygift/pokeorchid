@@ -2,7 +2,42 @@ mapscripts OneIsland_PokemonCenter_1F_MapScripts {
     MAP_SCRIPT_ON_RESUME: CableClub_OnResume
     MAP_SCRIPT_ON_TRANSITION {
         setrespawn(HEAL_LOCATION_ONE_ISLAND)
+        // from the quake until the end of the arc, Celio's at his machine
+        if (var(VAR_SEVII_STORY) >= SEVII_STORY_QUAKE && !flag(FLAG_SEVII_ARC_FINISHED)) {
+            clearflag(FLAG_SEVII_HIDE_CELIO_CENTER)
+        } elif (flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+            setflag(FLAG_SEVII_HIDE_CELIO_CENTER)
+        }
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 0: OneIsland_PokemonCenter_1F_EventScript_Quake
+    ]
+}
+
+// Chapter 6: the eighth Badge, and the gems are gone. Celio tells the player once
+script OneIsland_PokemonCenter_1F_EventScript_Quake {
+    setvar(VAR_TEMP_1, 1)
+    if (var(VAR_SEVII_STORY) != SEVII_STORY_QUAKE || flag(FLAG_SEVII_CELIO_QUAKE)) {
+        end
+    }
+    lockall
+    playse(SE_PIN)
+    applymovement(LOCALID_ONE_ISLAND_CELIO, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    msgbox(format("{PLAYER}! Over here, please. Sorry. Would you come and look at this?"))
+    releaseall
+    end
+}
+
+script OneIsland_PokemonCenter_1F_EventScript_CelioQuake {
+    msgbox(format("Everything went off at once, all over the island. When the lights came back, the machine was still humming. But look behind the glass.\pThe Ruby and the Sapphire are gone. The glass isn't broken, and the door's still locked. It's as if they were never there.\pAnd at the same moment, every Gym's counter went into the red. I can see them all from here, on the network.\pThe counters are joined to this machine. I joined them myself, because Grand Table asked so nicely."))
+    if (flag(FLAG_HOLON_FABA_DEFEATED)) {
+        msgbox(format("I opened one of them last week. The parts inside said HOLON. I didn't know what that meant.\pYou do, don't you? I can see it on your face.\pI need to find out where all that power went. Sorry, this might take a little while. I'll ring you the minute I know anything."))
+    } else {
+        msgbox(format("I don't understand it yet. Sorry. I'm not sure I've ever said that about my own machine.\pI'll need time to work out what happened, and where it all went. I'll ring you the minute I know anything."))
+    }
+    setflag(FLAG_SEVII_CELIO_QUAKE)
+    return
 }
 
 script OneIsland_PokemonCenter_1F_EventScript_NetTech {
@@ -13,6 +48,28 @@ script OneIsland_PokemonCenter_1F_EventScript_NetTech {
 script OneIsland_PokemonCenter_1F_EventScript_Celio {
     lock
     faceplayer
+    if (var(VAR_SEVII_LAB) == SEVII_LAB_DONE && !flag(FLAG_SEVII_ARC_FINISHED)) {
+        goto(OneIsland_PokemonCenter_1F_EventScript_CelioEnd)
+    }
+    if (var(VAR_SEVII_STORY) == SEVII_STORY_WEATHER) {
+        msgbox(format("Mr. Lee's at Resort Gorgeous, on Five Island. Sorry, I know I keep saying that. I've been saying it to the machine as well."))
+        release
+        end
+    }
+    if (var(VAR_SEVII_STORY) == SEVII_STORY_KEY) {
+        msgbox(format("Under the strait, between Six and Seven Island. Through the Dotted Hole, or the quarry.\pPlease be careful. Sorry. You always are."))
+        release
+        end
+    }
+    if (var(VAR_SEVII_STORY) >= SEVII_STORY_QUAKE && var(VAR_SEVII_STORY) < SEVII_STORY_FINISHED) {
+        if (!flag(FLAG_SEVII_CELIO_QUAKE)) {
+            call(OneIsland_PokemonCenter_1F_EventScript_CelioQuake)
+        } else {
+            msgbox(format("I'm tracing every wire in the islands. Sorry, it's a lot of wires. I'll ring you, I promise."))
+        }
+        release
+        end
+    }
     if (flag(FLAG_SEVII_LEAGUE_SIGNED)) {
         goto(OneIsland_PokemonCenter_1F_EventScript_CelioSigned)
     } elif (flag(FLAG_SEVII_MET_CELIO)) {
@@ -100,7 +157,13 @@ script OneIsland_PokemonCenter_1F_EventScript_CountBadges {
 
 // The Ruby came from Mt. Ember and the Sapphire from the Dotted Hole, years ago. It matters later
 script OneIsland_PokemonCenter_1F_EventScript_NetworkMachine {
-    msgbox(format("The network machine hums. Behind the glass, a Ruby and a Sapphire take turns to glow."), MSGBOX_SIGN)
+    if (var(VAR_SEVII_STORY) >= SEVII_STORY_QUAKE && !flag(FLAG_SEVII_ARC_FINISHED)) {
+        msgbox(format("The network machine hums. Behind the glass are two empty hollows, one round and one long."), MSGBOX_SIGN)
+    } elif (flag(FLAG_SEVII_ARC_FINISHED)) {
+        msgbox(format("The network machine hums along on its own. The two hollows behind the glass have been dusted."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("The network machine hums. Behind the glass, a Ruby and a Sapphire take turns to glow."), MSGBOX_SIGN)
+    }
 }
 
 raw `
@@ -112,3 +175,34 @@ OneIsland_PokemonCenter_1F_EventScript_Nurse::
 	release
 	end
 `
+
+// Chapter 7 (S10): once Holon's done and Lee has left Tosa. SeviiStory_TryCall runs it the first time the player is outdoors on the islands
+script OneIsland_PokemonCenter_1F_EventScript_CelioCall {
+    lockall
+    playse(SE_POKENAV_CALL)
+    waitse
+    pokenavcall(format("Celio: {PLAYER}? It's Celio. Sorry, is this a bad time? I'll be quick.\pCelio: I've traced the power. Every counter feeds a cable, and every cable runs down. Under the sea, between Six and Seven Island.\pCelio: And the weather's gone wrong. It's been sunny on One for nine days, and on Four it hasn't stopped raining since Tuesday. The ferries have stopped bringing guests.\pCelio: Mr. Lee paid for the counters. If anybody has a key to wherever that is, it's him. He's at Resort Gorgeous.\pCelio: Sorry. I'd go myself, but I can't leave the machine."))
+    waitmessage
+    closemessage
+    setvar(VAR_SEVII_STORY, SEVII_STORY_WEATHER)
+    callnative(SeviiStory_StartWeather)
+    doweather
+    releaseall
+    end
+}
+
+// Chapter 9 (S10): the gems come back from the laboratory, and the arc is over. Palkia waits at Tanoby Delta
+script OneIsland_PokemonCenter_1F_EventScript_CelioEnd {
+    msgbox(format("{PLAYER}! The lights came on, all of them, and every needle dropped to nothing at once. Was that you?\pOf course it was. Sorry. Of course it was."))
+    msgbox(format("Are those… May I?"))
+    removeitem(ITEM_RUBY)
+    removeitem(ITEM_SAPPHIRE)
+    playse(SE_SUCCESS)
+    msgbox(format("{PLAYER} handed the Ruby and the Sapphire to Celio."))
+    msgbox(format("The machine ran on these for years. It'll have to learn to run without them. Sorry, I've decided.\pThe Ruby goes back to Mt. Ember, and the Sapphire to the Dotted Hole. I'll take them myself, on the first boat.\pThe counters are coming out of every Gym, too. The Leaders want to keep the League, though. So do I.\pThank you, {PLAYER}. Somebody ought to say it, so I'm saying it twice. Thank you."))
+    giveitem(ITEM_ABILITY_PATCH)
+    setflag(FLAG_SEVII_ARC_FINISHED)
+    setvar(VAR_SEVII_STORY, SEVII_STORY_FINISHED)
+    release
+    end
+}

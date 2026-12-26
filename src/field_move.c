@@ -6,6 +6,7 @@
 #include "party_menu.h"
 #include "strings.h"
 #include "constants/field_move.h"
+#include "constants/map_groups.h"
 #include "constants/moves.h"
 #include "constants/party_menu.h"
 
@@ -19,9 +20,25 @@ static bool32 IsAlwaysTrue(enum FieldMove fieldMove)
     return TRUE;
 }
 
+#define ON_MAP(map) (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(map) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(map))
+
+// Orchid: a Gym Leader certifies you for a move with their Badge, but their own Gym lends you a temporary licence for it
+static bool32 HasTemporaryLicence(enum FieldMove fieldMove)
+{
+    switch (fieldMove)
+    {
+    case FIELD_MOVE_SURF:
+        return ON_MAP(MAP_SENOKO_CITY_GYM);
+    case FIELD_MOVE_DIVE:
+        return ON_MAP(MAP_CORRAL_CITY_GYM) || ON_MAP(MAP_UNDERWATER_CORRAL_CITY_GYM);
+    default:
+        return FALSE;
+    }
+}
+
 static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
 {
-    return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET);
+    return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET) || HasTemporaryLicence(fieldMove);
 }
 
 const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =
@@ -89,7 +106,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .unlockType = BADGE_UNLOCK,
         .moveID = MOVE_SURF,
         .partyMsgID = PARTY_MSG_CANT_SURF_HERE,
-        .arg = FLAG_TO_BADGE(FLAG_BADGE05_GET),
+        .arg = FLAG_TO_BADGE(FLAG_BADGE05_GET), // Orchid: Mo certifies it, and his Gym lends a licence
     },
 
     [FIELD_MOVE_FLY] =
@@ -107,7 +124,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .unlockType = BADGE_UNLOCK,
         .moveID = MOVE_DIVE,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
-        .arg = IS_FRLG ? FLAG_TO_BADGE(FLAG_BADGE07_GET) : FLAG_TO_BADGE(FLAG_BADGE05_GET), // Orchid: the Corral Gym, the sixth, needs it
+        .arg = IS_FRLG ? FLAG_TO_BADGE(FLAG_BADGE07_GET) : FLAG_TO_BADGE(FLAG_BADGE06_GET), // Orchid: Marina certifies it, and her Gym lends a licence
     },
 
     [FIELD_MOVE_WATERFALL] =
@@ -116,7 +133,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .unlockType = BADGE_UNLOCK,
         .moveID = MOVE_WATERFALL,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
-        .arg = IS_FRLG ? FLAG_TO_BADGE(FLAG_BADGE07_GET) : FLAG_TO_BADGE(FLAG_BADGE08_GET),
+        .arg = FLAG_TO_BADGE(FLAG_BADGE07_GET), // Orchid: Kantu Peak comes before the eighth Gym
     },
 
     [FIELD_MOVE_TELEPORT] =
@@ -195,6 +212,14 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .fieldMoveFunc = SetUpFieldMove_Humidify,
         .unlockType = ALWAYS_UNLOCKED,
         .moveID = MOVE_HUMIDIFY,
+        .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+    },
+
+    [FIELD_MOVE_WHIRLPOOL] = // Orchid: calms the whirlpools round the Bronze Shrine on Sevii
+    {
+        .fieldMoveFunc = SetUpFieldMove_Whirlpool,
+        .unlockType = ALWAYS_UNLOCKED,
+        .moveID = MOVE_WHIRLPOOL,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
 };

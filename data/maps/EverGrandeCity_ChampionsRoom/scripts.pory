@@ -35,6 +35,7 @@ EverGrandeCity_ChampionsRoom_Movement_PlayerApproachHaru:
 
 EverGrandeCity_ChampionsRoom_EventScript_Haru::
 	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
+	goto_if_set FLAG_IS_CHAMPION, EverGrandeCity_ChampionsRoom_EventScript_Rematch
 	msgbox EverGrandeCity_ChampionsRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_HARU_CHAMPION, EverGrandeCity_ChampionsRoom_Text_Defeat
 	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
@@ -45,7 +46,9 @@ EverGrandeCity_ChampionsRoom_EventScript_Defeated::
 	setmetatile 6, 1, METATILE_EliteFour_OpenDoorChampion_Frame, FALSE
 	setmetatile 6, 2, METATILE_EliteFour_OpenDoorChampion_Opening, FALSE
 	special DrawWholeMapView
+	goto_if_set FLAG_IS_CHAMPION, EverGrandeCity_ChampionsRoom_EventScript_RematchPost
 	msgbox EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
+EverGrandeCity_ChampionsRoom_EventScript_ComeWithMe:
 	closemessage
 	delay 20
 	applymovement LOCALID_CHAMPIONS_ROOM_HARU, Common_Movement_WalkInPlaceFasterUp
@@ -110,3 +113,30 @@ text EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech {
 text EverGrandeCity_ChampionsRoom_Text_HaruComeWithMe {
     format("Haru: Come with me, {PLAYER}. There's a room behind that door that only Champions can enter, and it's your turn to go in.")
 }
+
+// ------------------------------------------------------------------ G6: rematch
+// Once the player is Champion: a shorter welcome and the second team (dev_scripts/g6_rematches/install.py)
+raw `
+EverGrandeCity_ChampionsRoom_EventScript_Rematch::
+	msgbox EverGrandeCity_ChampionsRoom_Text_RematchIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_HARU_CHAMPION_2, EverGrandeCity_ChampionsRoom_Text_RematchDefeat
+	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
+	end
+
+EverGrandeCity_ChampionsRoom_EventScript_RematchPost::
+	msgbox EverGrandeCity_ChampionsRoom_Text_RematchPost, MSGBOX_DEFAULT
+	goto EverGrandeCity_ChampionsRoom_EventScript_ComeWithMe
+`
+
+text EverGrandeCity_ChampionsRoom_Text_RematchIntro {
+    format("Haru: {PLAYER}! You came back up!\pThe title's yours, but I've trained every single day since. I'm still looking for the ultimate Pokémon.\pLet's look again!")
+}
+
+text EverGrandeCity_ChampionsRoom_Text_RematchDefeat {
+    format("Beaten again, and I'm still smiling. Great work, Haxorus.")
+}
+
+text EverGrandeCity_ChampionsRoom_Text_RematchPost {
+    format("Haru: You're still the Champion, {PLAYER}. I'll keep looking, and you keep coming back. Deal?")
+}
+// ------------------------------------------------------------------ end of G6

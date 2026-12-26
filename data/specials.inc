@@ -647,6 +647,8 @@ gSpecials::
 	def_special TrainStation_CountDestinations
 	def_special TrainStation_BufferName
 	def_special TrainTravel_Depart
+	def_special TrainTravel_DepartWithCompanion
+	def_special TrainTravel_LeaveCarriage
 	def_special TrainStation_OpenMap
 	def_special IsCynthiaCafeRematchAvailable
 	def_special SetCynthiaCafeRematchDay
@@ -672,3 +674,33 @@ gSpecials::
 	def_special FrigoCave_SetIce
 	def_special Tanoby_CheckWord
 	def_special Tanoby_CountLetters
+	def_special Tanoby_ChamberLetters
+	def_special Tanoby_CheckWake
+	def_special Tanoby_SetAwake
+	def_special Tanoby_CountAwake
+	def_special Tanoby_DrawChamber
+	def_special Tanoby_DrawHeartLight
+	@ Orchid: Cassia's table at the Juran City casino (src/tarot.c)
+	def_special Tarot_StartRun
+	def_special Tarot_EndRun
+	def_special Tarot_FieldDeal, waitstate=1
+	def_special Tarot_FieldTurnOthers
+	def_special Tarot_FieldEndDeal
+	@ Orchid G11: the climbing race at Drake Base Camp (src/climb_race.c)
+	def_special ClimbRace_Start
+	def_special ClimbRace_Cancel
+	def_special ClimbRace_Resume
+	def_special ClimbRace_IsOn
+	def_special ClimbRace_Result
+	def_special ShowPermitCertification, waitstate=1
+	def_special PalmQuests_SetIntroduced
+	def_special PalmQuests_SetHeard
+	def_special PalmQuests_CountHeard
+	def_special PalmQuests_IsHeard
+	def_special PalmQuests_IsBackFromTiksi
+	def_special PalmQuests_CornerOpen
+	def_special PalmQuests_DrawWall
+	def_special PalmQuests_ShowWallPhotos
+	def_special NightSafari_DrawFeeders
+	def_special NightSafari_GetFeederInFront
+	def_special NightSafari_StockFeeder

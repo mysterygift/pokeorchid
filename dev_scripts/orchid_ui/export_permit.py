@@ -24,6 +24,9 @@ Writes (under the repo root):
   graphics/trainer_card/orchid/badges.png   BG3 tiles: badge k already shifted to spot k
   graphics/trainer_card/orchid/badges_sevii.png  the same for Sevii's, numbered after Tosa's
   graphics/trainer_card/orchid/socket.png   OBJ 16x16: the empty disc, while a row slides
+  graphics/trainer_card/orchid/stamps.png   BG3 tiles of the stamp page's five stamps, earned and not (G2)
+  graphics/trainer_card/orchid/stamp_ink.png OBJ 64x64 x 10: each stamp's wet ink, spread then not
+  graphics/trainer_card/orchid/stamper.png  OBJ 64x64 x 2: the wooden stamper (stamp_tool.py), at rest and pressed
   graphics/trainer_card/orchid/card.pal     11 BG palettes
   src/data/trainer_card_orchid.h            layout constants, tilemaps and patches
 
@@ -36,6 +39,8 @@ import card_ext as C
 import mock_card as M
 import mock_permit as P
 from backdrop import GRID_PAL, grid_tile_image
+import mock_permit_stamps as PS
+import stamp_tool as ST
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "graphics", "trainer_card", "orchid")
@@ -46,6 +51,9 @@ COLS, ROWS = 30, 20
 PIC_WIN = (2, 4, 9, 10)           # left, top, w, h
 PIC_BASE_BLOCK = 0x60             # after the badge tiles (asserted)
 TEXT_WIN = (1, 1)                 # BG1 card text window origin (tiles), 28x18 as vanilla
+STAMP_BASE = PIC_BASE_BLOCK + PIC_WIN[2] * PIC_WIN[3]   # BG3: the stamp page's tiles follow the trainer pic window
+STAMP_W, STAMP_H = 52, 38
+STAMP_SPOTS = [(18, 33), (94, 33), (170, 33), (56, 89), (132, 89)]   # mock_permit_stamps.draw_A, look A (the owner's pick)
 
 
 def pad16(p):
@@ -112,6 +120,12 @@ def back(**kw):
     return im
 
 
+def face(**kw):
+    im = C.card_sheet(M.W, M.H)
+    P.card_face(Canvas(im), dict(BASE, **kw)["stars"])
+    return im
+
+
 def diff_cells(a, b):
     return {i for i, (x, y) in enumerate(zip(a, b)) if x != y}
 
@@ -141,6 +155,7 @@ def export_bg0():
     f_base = T.tilemap(front())
     l_base = T.tilemap(front(link=True))
     backs = {g: T.tilemap(back(gender=g)) for g in ("male", "female")}
+    stamps_face = T.tilemap(face())                      # the stamp page: the card's face and nothing else (BG3 has the stamps)
     # the front art does not depend on the POKeDEX row (fields are text)
     assert T.tilemap(front(has_dex=False)) == f_base
 
@@ -154,6 +169,7 @@ def export_bg0():
     for s in range(5):
         others = [(T.tilemap(front(link=True, stars=s)), l_base)]
         others += [(T.tilemap(back(gender=g, stars=s)), backs[g]) for g in backs]
+        others += [(T.tilemap(face(stars=s)), stamps_face)]
         for other, base in others:
             for i in diff_cells(other, base):
                 assert in_rect(i, pip_rect), "star change outside the star rect"
@@ -180,7 +196,7 @@ def export_bg0():
             T.tiles.append(tuple(g[tx * 8 + x, ty * 8 + y] for y in range(8) for x in range(8)))
     assert len(T.tiles) <= 512, "BG0 + grid must fit charblock 0"
     save_indexed(T.tiles, os.path.join(OUT, "tiles.png"), C.card_palette("male", 0))
-    return dict(front=f_base, link=l_base, back_m=backs["male"], back_f=backs["female"], pip_rect=pip_rect,
+    return dict(front=f_base, link=l_base, back_m=backs["male"], back_f=backs["female"], stamps=stamps_face, pip_rect=pip_rect,
                 pips=pips, sockets=sockets, n_art=n_art, grid_base=grid_base, n_tiles=len(T.tiles))
 
 
@@ -222,6 +238,80 @@ def export_socket():
     im.save(os.path.join(OUT, "socket.png"), transparency=0)
 
 
+# ---------------------------------------------------------------- the stamp page (G2)
+def stamp_spots():
+    """(key, Leader, x, y) of each stamp's top left, in screen pixels"""
+    out = []
+    for (key, move, who, town, shape), (x, y) in zip(PS.MOVES, STAMP_SPOTS):
+        nx, ny = PS.NUDGE[key]
+        out.append((key, move, who, shape, x + nx, y + ny))
+    return out
+
+
+def export_stamps():
+    """BG3 patches, transparent round each stamp so the card's face shows: [k] = (rect, [faint, earned])"""
+    T = Tiler(); out = []
+    for key, move, who, shape, x, y in stamp_spots():
+        r = (x // 8, y // 8, (x + STAMP_W - 1) // 8 - x // 8 + 1, (y + STAMP_H - 1) // 8 - y // 8 + 1)
+        assert r[2] <= 8 and r[3] <= 6
+        for (r2, _) in out:
+            assert not overlaps(r, r2), "stamp %s shares tile cells with another" % key
+        ents = []
+        for earned in (False, True):
+            sheet = Image.new("P", (M.W, M.H), 0)
+            PS.put_stamp(Canvas(sheet), x, y, key, shape, move, earned, w=STAMP_W, h=STAMP_H)
+            px = sheet.load(); ent = []
+            for j in range(r[3]):
+                row = []
+                for i in range(r[2]):
+                    vals = tuple(px[(r[0] + i) * 8 + xx, (r[1] + j) * 8 + yy] for yy in range(8) for xx in range(8))
+                    e = T.add(vals) if any(vals) else 0
+                    row.append(((e & 0x3FF) + STAMP_BASE - 1) | (e & 0xC00) if e else 0)
+                ent.append(row)
+            ents.append(ent)
+        out.append((r, ents))
+    assert STAMP_BASE - 1 + len(T.tiles) <= 512, "the stamp page's tiles run out of charblock 1"
+    save_indexed(T.tiles[1:], os.path.join(OUT, "stamps.png"), C.card_palette("male", 0))
+    return out, len(T.tiles) - 1
+
+
+def export_stamp_ink():
+    """each stamp's ink, all dark, as a 64x64 sprite whose top left is one pixel up and left of the stamp:
+    frame 2k spread a little (the moment it lands), 2k + 1 not"""
+    frames = []
+    for key, move, who, shape, x, y in stamp_spots():
+        tones = PS.stamp_tones(key, shape, move, True, STAMP_W, STAMP_H)
+        for spread in (True, False):
+            im = Image.new("P", (64, 64), 0); px = im.load()
+            for (sx, sy) in tones:
+                px[sx + 1, sy + 1] = INK
+                if spread and (sx * 7 + sy * 13) % 5 == 0:
+                    dx, dy = [(1, 0), (0, 1), (-1, 0), (0, -1)][(sx + sy) % 4]
+                    px[sx + 1 + dx, sy + 1 + dy] = INK
+            frames.append(im)
+    sheet = Image.new("P", (64, 64 * len(frames)), 0)
+    sheet.putpalette([c for rgb in pad16(C.card_palette("male", 0)) for c in rgb] + [0] * (768 - 48))
+    for i, f in enumerate(frames):
+        sheet.paste(f, (0, 64 * i))
+    sheet.save(os.path.join(OUT, "stamp_ink.png"), transparency=0)
+
+
+def export_stamper():
+    """two 64x64 frames, at rest and pressed 2 px, bottom-aligned; 16 colours of its own"""
+    pal = [(0, 0, 0)] + ST.COLOURS
+    sheet = Image.new("P", (64, 128), 0)
+    sheet.putpalette([c for rgb in pad16(pal) for c in rgb] + [0] * (768 - 48))
+    hmax = 0
+    for i, sq in enumerate((0, 2)):
+        im = ST.stamper(sq, True); hmax = max(hmax, im.height); assert im.width <= 64 and im.height <= 64
+        a = im.load(); px = sheet.load()
+        for yy in range(im.height):
+            for xx in range(im.width):
+                if a[xx, yy][3]:
+                    px[xx, 64 * i + 64 - im.height + yy] = pal.index(a[xx, yy][:3])
+    sheet.save(os.path.join(OUT, "stamper.png"), transparency=0)
+
+
 def G_(*p):
     return os.path.join(ROOT, "graphics", *p)
 
@@ -258,7 +348,7 @@ def arr2(rows):
     return "{" + ", ".join("{" + ", ".join("0x%04X" % e for e in r) + "}" for r in rows) + "}"
 
 
-def write_header(bg, badges, n_badge_tiles, sevii, n_sevii_tiles, pics):
+def write_header(bg, badges, n_badge_tiles, sevii, n_sevii_tiles, pics, stamps=None, n_stamp_tiles=0):
     L = []
     A = L.append
     tx, ty = TEXT_WIN
@@ -334,7 +424,8 @@ def write_header(bg, badges, n_badge_tiles, sevii, n_sevii_tiles, pics):
     A("")
     A("// BG0 full maps (30x20), 0 stars, no badges")
     for name, tm in (("sOrchidCardFront", bg["front"]), ("sOrchidCardLinkFront", bg["link"]),
-                     ("sOrchidCardBackMale", bg["back_m"]), ("sOrchidCardBackFemale", bg["back_f"])):
+                     ("sOrchidCardBackMale", bg["back_m"]), ("sOrchidCardBackFemale", bg["back_f"]),
+                     ("sOrchidCardStampsFace", bg["stamps"])):
         A("static const u16 %s[20 * 30] = {" % name)
         for r in range(ROWS):
             A("    " + ", ".join("0x%04X" % e for e in tm[r * COLS:(r + 1) * COLS]) + ",")
@@ -373,6 +464,24 @@ def write_header(bg, badges, n_badge_tiles, sevii, n_sevii_tiles, pics):
         A("    {%d, %d, %d, %d, %s}," % (r[0], r[1], r[2], r[3], arr2(full)))
     A("};")
     A("")
+    A("// The stamp page (G2, look A): a third face after the back. BG0 is sOrchidCardStampsFace; each stamp is a BG3 patch")
+    A("// (palette OCARD_PAL_CARD, transparent round it), faint until its Leader certifies you. Names under them are text.")
+    A("#define OCARD_STAMP_BASE      0x%X   // BG3 tile of stamps.png's first" % STAMP_BASE)
+    A("#define OCARD_NUM_STAMP_TILES %d" % n_stamp_tiles)
+    A("#define OCARD_NUM_STAMPS      %d" % len(stamps))
+    A("struct OrchidCardStamp { u8 x, y, w, h; s16 px, py; u16 map[2][6][8]; };   // cells; the stamp's top left in screen px; [faint, earned]")
+    A("static const struct OrchidCardStamp sOrchidCardStamps[OCARD_NUM_STAMPS] = {")
+    for (r, ents), (key, move, who, shape, x, y) in zip(stamps, stamp_spots()):
+        full = []
+        for ent in ents:
+            rows = [row + [0] * (8 - len(row)) for row in ent] + [[0] * 8] * (6 - len(ent))
+            full.append(rows)
+        A("    {%d, %d, %d, %d, %d, %d, {%s}},   // %s" % (r[0], r[1], r[2], r[3], x, y, ", ".join(arr2(f) for f in full), key))
+    A("};")
+    A("// the Leader's name (FONT_SMALL), or ??? until then: centre x and top y, in window pixels")
+    A("static const u8 sOrchidCardStampNameX[OCARD_NUM_STAMPS] = {%s};" % ", ".join(str(x + STAMP_W // 2 - ox) for x, y in STAMP_SPOTS))
+    A("static const u8 sOrchidCardStampNameY[OCARD_NUM_STAMPS] = {%s};" % ", ".join(str(y + STAMP_H + 1 - oy) for x, y in STAMP_SPOTS))
+    A("")
     A("#endif // GUARD_DATA_TRAINER_CARD_ORCHID_H")
     with open(HEADER, "w") as f:
         f.write("\n".join(L) + "\n")
@@ -385,10 +494,13 @@ def main():
     sevii, ns = export_badges("badges_sevii.png", nb)
     export_socket()
     pics = pic_positions()
+    stamps, nst = export_stamps()
+    export_stamp_ink()
+    export_stamper()
     export_pal()
-    write_header(bg, badges, nb, sevii, ns, pics)
-    print("BG0: %d art tiles (+4 grid = %d); stars rect %s; badges %d + %d tiles; pic offsets %s"
-          % (bg["n_art"], bg["n_tiles"], bg["pip_rect"], nb, ns, pics))
+    write_header(bg, badges, nb, sevii, ns, pics, stamps, nst)
+    print("BG0: %d art tiles (+4 grid = %d); stars rect %s; badges %d + %d tiles; pic offsets %s; stamps %d tiles from 0x%X"
+          % (bg["n_art"], bg["n_tiles"], bg["pip_rect"], nb, ns, pics, nst, STAMP_BASE))
 
 
 if __name__ == "__main__":

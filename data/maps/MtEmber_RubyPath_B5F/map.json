@@ -5,7 +5,7 @@
   "music": "MUS_RG_SEVII_CAVE",
   "region_map_section": "MAPSEC_MT_EMBER",
   "requires_flash": false,
-  "weather": "WEATHER_NONE",
+  "weather": "WEATHER_FOG_HORIZONTAL",
   "map_type": "MAP_TYPE_UNDERGROUND",
   "allow_cycling": true,
   "allow_escaping": true,
@@ -21,6 +21,13 @@
       "y": 7,
       "elevation": 3,
       "dest_map": "MAP_MT_EMBER_RUBY_PATH_B4F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_MT_EMBER_MAGMA_PASS",
       "dest_warp_id": "0"
     }
   ],

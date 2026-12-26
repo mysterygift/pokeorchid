@@ -2560,6 +2560,7 @@ gCryTable::
 	cry Cry_Mawlusc
 	cry Cry_Lumewt
 	cry Cry_Gyrewt
+	cry Cry_Merapura
 .endif @ P_FAMILY_PECHARUNT
 .endif @ P_CRIES_ENABLED
 
@@ -5125,5 +5126,6 @@ gCryTable_Reverse::
 	cry_reverse Cry_Mawlusc
 	cry_reverse Cry_Lumewt
 	cry_reverse Cry_Gyrewt
+	cry_reverse Cry_Merapura
 .endif @ P_FAMILY_PECHARUNT
 .endif @ P_CRIES_ENABLED

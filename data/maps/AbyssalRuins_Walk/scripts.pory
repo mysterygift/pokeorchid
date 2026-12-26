@@ -1,0 +1,31 @@
+// The Walk: one way across the floor, as the plaque spells it. Off it, a current sweeps you back (src/abyssal_ruins.c)
+mapscripts AbyssalRuins_Walk_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(AbyssalRuins_Scatter)
+    }
+}
+
+script AbyssalRuins_Walk_EventScript_Plaque {
+    lockall
+    msgbox(format("There's writing on the stone, in raised dots."))
+    braillemsgbox(AbyssalRuins_Braille_Walk)
+    releaseall
+}
+
+script AbyssalRuins_Walk_EventScript_Current {
+    lockall
+    msgbox(format("A current catches you and carries you back!"))
+    closemessage
+    warpsilent(MAP_ABYSSAL_RUINS_WALK, 9, 13)
+    waitstate
+    releaseall
+}
+
+raw `
+AbyssalRuins_Braille_Walk:
+	brailleformat 0, 0, 0, 0, 0, 0
+	.braille "UP THREE. LEFT TWO.\n"
+	.braille "UP FOUR. RIGHT FIVE.\n"
+	.braille "UP TWO. LEFT THREE.\n"
+	.braille "UP ONE.$"
+`

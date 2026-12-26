@@ -1,5 +1,6 @@
 #include "global.h"
 #include "desalination_plant.h"
+#include "kantu_cave.h"
 #include "palette.h"
 #include "util.h"
 #include "decompress.h"
@@ -932,6 +933,8 @@ void TimeMixPalettes(u32 palettes, u16 *src, u16 *dst, struct BlendSettings *ble
     u32 glowing;
 
     if (!palettes)
+        return;
+    if (KantuCave_MixLight(palettes, src, dst)) // Orchid: Kantu Cave's Spring has a light of its own
         return;
 
     // Orchid: the ones that light the room are copied as they are

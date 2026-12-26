@@ -581,3 +581,67 @@
         .levelUpLearnset = sGyrewtLevelUpLearnset,
         .teachableLearnset = sGyrewtTeachableLearnset,
     },
+
+    // The lion of the sea, at the top of the Tiksi Temple once Team Torrent is finished.
+    // Design by Boncielart; the sprites are a stand-in (dev_scripts/merapura). No follower sprite yet.
+    [SPECIES_MERAPURA] =
+    {
+        .baseHP        = 100,
+        .baseAttack    = 125,
+        .baseDefense   = 115,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 80,
+        .baseSpDefense = 105,
+        .types = MON_TYPES(TYPE_WATER, TYPE_STEEL),
+        .catchRate = 3,
+        .expYield = 300,
+        .evYield_Attack = 2,
+        .evYield_Defense = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_INTIMIDATE, ABILITY_NONE, ABILITY_STORM_DRAIN },
+        .bodyColor = BODY_COLOR_WHITE,
+        .speciesName = _("Merapura"),
+        .cryId = CRY_MERAPURA,
+        .natDexNum = NATIONAL_DEX_MERAPURA,
+        .categoryName = _("Lion Fish"),
+        .height = 30,
+        .weight = 3800,
+        .description = COMPOUND_STRING(
+            "Ancient Tosa worshipped it as a herald\n"
+            "of good fishing harvests. It is said to\n"
+            "surface from the deep only once every\n"
+            "500 years. Then the nets come up full."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 614,
+        .trainerOffset = 13,
+        .frontPic = gMonFrontPic_Merapura,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 1),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .backPic = gMonBackPic_Merapura,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHAKE_GLOW_BLUE,
+        .palette = gMonPalette_Merapura,
+        .shinyPalette = gMonShinyPalette_Merapura,
+        .iconSprite = gMonIcon_Merapura,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 11, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Merapura)
+        .levelUpLearnset = sMerapuraLevelUpLearnset,
+        .teachableLearnset = sMerapuraTeachableLearnset,
+        .isSubLegendary = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+    },
