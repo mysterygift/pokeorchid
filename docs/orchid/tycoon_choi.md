@@ -95,5 +95,5 @@ The owner asked for Choi to be cold and quiet, like Giovanni or Cyrus: charming 
   something inside it moves: the foreman hurries it off.
 - **Bakri** (`FLAG_CHOI_BAKRI_TALKED`) is the one Choi ruined: the bank called in his mother's loan, his brother lost his job, his wife left, and nobody at the port will hire him. After C2 he's asking questions.
 - **The script** has no "carrot" left in it. `CHOI_STORY_CARROTS` is `CHOI_STORY_CRATE`, and the hold's sign script is `ChoiStory_EventScript_HoldCrates`.
-- **His battle picture** still holds a carrot. Two versions without it are mocked up in `dev_scripts/g8_tycoons/mockups/`, waiting for the owner's pick; nothing is installed.
+- **His battle picture** holds up a gold token with Meridian Lines' star instead of the carrot: V2 of the two mockups in `dev_scripts/g8_tycoons/mockups/`, the owner's pick ("V2 for Choi's battle pic"), installed over `graphics/trainers/front_pics/big_boss.png` on 26 December. Only Choi's two trainers use that picture.
 - Tested headless: `dev_scripts/g8_tycoons/play.py` (tests `crates` and `c1`).
