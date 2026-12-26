@@ -351,3 +351,18 @@ bobbing. Level-up is the 3x2 grid (+N, then totals); the vanilla level-up banner
 the dock wrap at 158 px (`IsOrchidYesNoQuestion`). Move names fall back small -> narrow -> narrower (every name a
 player can get fits; Z-Moves and G-Max don't, and neither is obtainable). Removed with it: the round-3 tray art and
 `export_battle.py`, the level-up banner, the vanilla "Move Info" prompt sprite. ROM: -13,312 bytes against U1a.
+
+**U1c party as built** (`export_party_bw2.py`, records `mock_battle_bw2.party_row` / `party_lead` for the
+positions and checks its own game emulation against the mockup pixel for pixel): rows are the player's battle
+strip (26 rows on a 27 pitch, open on the right), leads the big slot with the HP numbers on a navy lip. Strips
+don't sit on the tile grid, so every slot is its own window with its own palette (3-8), leads on BG1 and rows
+alternating BG0 / BG1 so no two windows share a tile; the lip is a separate BG0 window over the lead (palette 9).
+BG1 moved to char base 2, BG3 (weave) to char base 3. States are palette swaps (normal, gold selected, light
+blue moving, grey partner); the player-gender themes are gone. Status is the S1 pill from U1a after the name
+(a lead whose name is too wide puts it after the Lv); TM / evolution words are plain text (grey NOT ABLE).
+Popups use a 9-slice BW2 white frame (tile 0x4F). The switch slide buffers each slot's window and lip on
+whichever BG it is on (`OrchidSlide*`); the multi showcase slides the partner's slots in the same way, tile by
+tile, instead of scrolling BG2 (tested in the North Face battle beside Haru, `g10_tiksi/play.py` b11). Row HP bars are 38 px (`PARTY_ROW_BAR_W`) so "999/999" clears them;
+the mockup checks that worst case. Removed with it: round 3's `orchid_slots/buttons/grid.png`, `export_party.py`,
+`mock_party.py`, `anim_party.py`, `mock_party_fixes.py`, the vanilla party background, Poké Ball sprites and
+slot tilemaps, and 52 unused vanilla tables. ROM: +9,760 bytes against U1b (the summary half is still to come).

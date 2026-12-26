@@ -20,10 +20,17 @@ import os
 from PIL import Image
 from kit import *
 import windows as Wn
-import export_party as EP
+import export_party_bw2 as EP
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 REMAP = {TRANSPARENT: 0, WHITE: 1, INK: 2, PANEL_SHADE: 3, ACCENT_DARK: 13, ACCENT: 14, ACCENT_LIGHT: 15}
+
+
+def save_indexed(im, path, pal):
+    flat = [c for rgb in pal for c in rgb]
+    out = im.copy()
+    out.putpalette(flat + [0] * (768 - len(flat)))
+    out.save(path, transparency=0)
 
 
 def window_palette():
@@ -43,7 +50,7 @@ def export(frame, name):
             assert v in REMAP, "unexpected frame colour role %d" % v
             op[x, y] = REMAP[v]
     path = os.path.join(ROOT, "graphics", "text_window", name)
-    EP.save_indexed(out, path, window_palette())
+    save_indexed(out, path, window_palette())
     print("wrote", path)
 
 

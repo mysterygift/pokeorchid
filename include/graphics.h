@@ -1874,8 +1874,9 @@ extern const u16 gOrchidLineup_Pal[];
 extern const u32 gOrchidLineupBalls_Gfx[];
 // Orchid UI: party
 extern const u32 gOrchidPartySlots_Gfx[];
-extern const u32 gOrchidPartyButtons_Gfx[];
-extern const u32 gOrchidPartyGrid_Gfx[];
+extern const u32 gOrchidPartyBg1_Gfx[];
+extern const u32 gOrchidPartyFrame_Gfx[];
+extern const u32 gOrchidPartyWeave_Gfx[];
 // Orchid UI: YES/NO window
 extern const u32 gOrchidYesNoFrame_Gfx[];
 extern const u32 gOrchidYesNoFrameBand_Gfx[];
@@ -2035,9 +2036,6 @@ extern const u16 gIntroFlygon_Pal[];
 extern const u32 gIntroFlygon_Gfx[];
 
 // party menu graphics
-extern const u32 gPartyMenuBg_Gfx[];
-extern const u32 gPartyMenuBg_Tilemap[];
-extern const u16 gPartyMenuBg_Pal[];
 
 // berry pics
 extern const u32 gBerryPic_Cheri[];
@@ -3468,10 +3466,7 @@ extern const u8 gTradeCursor_Gfx[];
 extern const u16 gTradeCursor_Pal[];
 
 // Party menu
-extern const u32 gPartyMenuPokeball_Gfx[];
-extern const u32 gPartyMenuPokeballSmall_Gfx[];
 extern const u16 gStatusPal_Icons[];
-extern const u16 gPartyMenuPokeball_Pal[];
 extern const u16 gStatusPal_Icons[];
 
 // Roulette

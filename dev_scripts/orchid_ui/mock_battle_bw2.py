@@ -367,7 +367,8 @@ def hp_bar(lay, x, y, mon, w=48):
     lay.rect(x, y, x + w + 1, y + 4, INK)
     lay.rect(x + 1, y + 1, x + w, y + 3, TROUGH)
     lay.hline(x + 1, x + w, y + 1, TROUGH_HI)
-    lvl, n = hp_level(mon.hp, mon.maxhp, w)
+    lvl, _ = hp_level(mon.hp, mon.maxhp)          # colour from the 48-px scale (GetHPBarLevel)
+    _, n = hp_level(mon.hp, mon.maxhp, w)
     if n:
         lay.rect(x + 1, y + 1, x + n, y + 3, HP[lvl][1])
         lay.hline(x + 1, x + n, y + 1, HP[lvl][0])
@@ -1058,6 +1059,10 @@ def place_icon(out, mon, x_left, it, ib, mask, who, open_edges="", centre=True):
     return x + bx1
 
 
+PARTY_ROW_BAR_W = 38   # narrower than the battle bar so "999/999" clears it (U1c)
+HP_WORST = "999/999"
+
+
 def party_row(out, lay, y0, mon, selected, status_style, i):
     """A party row = the player's battle strip: 26 rows, pointed left end, open on the right,
     icon inside, name / pill / Lv over HP tag / bar / numbers, centred as a group."""
@@ -1091,7 +1096,11 @@ def party_row(out, lay, y0, mon, selected, status_style, i):
         text(lay, W - 5 - twidth(s), ry - dt, s, INK, SHADE)
     bar_x = nx + 13
     with grab() as pbar:
-        hp_bar(lay, bar_x, ry + ((db - dt + 1) - BAR_H) // 2, mon)
+        hp_bar(lay, bar_x, ry + ((db - dt + 1) - BAR_H) // 2, mon, PARTY_ROW_BAR_W)
+    # the widest numbers a mon can show must clear the bar too, not just this mon's
+    wx = W - 5 - twidth(HP_WORST)
+    pworst = {(x, y) for x in range(wx, W - 5) for y in range(ry, ry + db - dt + 1)}
+    apart(who + ": bar / widest numbers", pbar, pworst)
     with grab() as ptag:
         hp_tag(lay, bar_x - 3, ry + ((db - dt + 1) - TAG_H) // 2, st, "status" if status_style == "S3" else "gold")
     grp = pname | plv | ppill | pnum | pbar | ptag
