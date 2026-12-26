@@ -19,6 +19,7 @@ TelokTown_EventScript_ReadySternCall:
 	return
 
 TelokTown_OnFrame:
+	map_script_2 VAR_TELOK_TOWN_STATE, 4, TelokTown_EventScript_PalmStationCall
 	map_script_2 VAR_TIKSI_STORY, 1, TelokTown_EventScript_SternCall
 	.2byte 0
 
@@ -183,4 +184,27 @@ script TelokTown_EventScript_SternCall {
 
 text TelokTown_Text_SternCall {
     format("STERN: {PLAYER}? Captain Stern here, of the Elite Four. I hope the new Champion is rested.\pThe League has found something in Wavebreak Town, and I'd rather not say what over the phone.\pMeet me on the old dock there. Bring your strongest team.", 168)
+}
+
+// Leaving Palm Labs after the briefing (VAR_TELOK_TOWN_STATE 4), Palm rings with his first job:
+// the station guard at Tosa Port Station and the Koffing in the Railway Tunnels. State 5 = call made.
+// A save that already started the tunnels skips the call.
+script TelokTown_EventScript_PalmStationCall {
+    if (var(VAR_RAILWAY_TUNNELS_STATE) != 0) {
+        setvar(VAR_TELOK_TOWN_STATE, 5)
+        end
+    }
+    lockall
+    delay(40)
+    playse(SE_POKENAV_CALL)
+    waitse
+    pokenavcall(TelokTown_Text_PalmStationCall)
+    waitmessage
+    closemessage
+    setvar(VAR_TELOK_TOWN_STATE, 5)
+    releaseall
+}
+
+text TelokTown_Text_PalmStationCall {
+    format("PALM: {PLAYER}? It's Palm. Sorry, you've barely left the lab!\pI've a job for you on your way to Timah. The station guard at Tosa Port Station has a problem with some errant Koffing.\pCould you call in and give him a hand? I've told him you're coming.", 168)
 }

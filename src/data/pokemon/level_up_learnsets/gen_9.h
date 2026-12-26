@@ -2428,9 +2428,9 @@ static const struct LevelUpMove sDewgongLevelUpLearnset[] = {
 #if P_FAMILY_GRIMER
 static const struct LevelUpMove sGrimerLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_POUND),
-    LEVEL_UP_MOVE( 1, MOVE_POISON_GAS),
     LEVEL_UP_MOVE( 4, MOVE_HARDEN),
     LEVEL_UP_MOVE( 7, MOVE_MUD_SLAP),
+    LEVEL_UP_MOVE(10, MOVE_POISON_GAS), // Orchid: was 1
     LEVEL_UP_MOVE(12, MOVE_DISABLE),
     LEVEL_UP_MOVE(15, MOVE_SLUDGE),
     LEVEL_UP_MOVE(18, MOVE_MUD_SHOT),
@@ -3085,9 +3085,9 @@ static const struct LevelUpMove sLickilickyLevelUpLearnset[] = {
 #if P_FAMILY_KOFFING
 static const struct LevelUpMove sKoffingLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_POISON_GAS),
     LEVEL_UP_MOVE( 4, MOVE_SMOG),
     LEVEL_UP_MOVE( 8, MOVE_SMOKESCREEN),
+    LEVEL_UP_MOVE(10, MOVE_POISON_GAS), // Orchid: was 1
     LEVEL_UP_MOVE(12, MOVE_CLEAR_SMOG),
     LEVEL_UP_MOVE(16, MOVE_ASSURANCE),
     LEVEL_UP_MOVE(20, MOVE_SLUDGE),
@@ -10708,10 +10708,10 @@ static const struct LevelUpMove sPuruglyLevelUpLearnset[] = {
 #if P_FAMILY_STUNKY
 static const struct LevelUpMove sStunkyLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
-    LEVEL_UP_MOVE( 1, MOVE_POISON_GAS),
     LEVEL_UP_MOVE( 3, MOVE_FEINT),
     LEVEL_UP_MOVE( 6, MOVE_SMOKESCREEN),
     LEVEL_UP_MOVE( 9, MOVE_ACID_SPRAY),
+    LEVEL_UP_MOVE(10, MOVE_POISON_GAS), // Orchid: was 1
     LEVEL_UP_MOVE(12, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(15, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(18, MOVE_BITE),
@@ -13131,11 +13131,11 @@ static const struct LevelUpMove sArcheopsLevelUpLearnset[] = {
 #if P_FAMILY_TRUBBISH
 static const struct LevelUpMove sTrubbishLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_POUND),
-    LEVEL_UP_MOVE( 1, MOVE_POISON_GAS),
     LEVEL_UP_MOVE( 3, MOVE_RECYCLE),
-    LEVEL_UP_MOVE( 6, MOVE_ACID_SPRAY),
     LEVEL_UP_MOVE( 9, MOVE_AMNESIA),
+    LEVEL_UP_MOVE(10, MOVE_POISON_GAS), // Orchid: was 1
     LEVEL_UP_MOVE(12, MOVE_CLEAR_SMOG),
+    LEVEL_UP_MOVE(15, MOVE_ACID_SPRAY), // Orchid: was 6
     LEVEL_UP_MOVE(15, MOVE_TOXIC_SPIKES),
     LEVEL_UP_MOVE(18, MOVE_SLUDGE),
     LEVEL_UP_MOVE(21, MOVE_STOCKPILE),
