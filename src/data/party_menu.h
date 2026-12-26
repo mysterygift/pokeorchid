@@ -38,40 +38,19 @@ static const struct BgTemplate sPartyMenuBgTemplates[] =
     },
 };
 
+// Orchid (U1i): one kind of slot, the P3 card; positions come from party_menu_orchid.h, not these rects
 static const struct PartyMenuBoxInfoRects sPartyBoxInfoRects[] =
 {
-    [PARTY_BOX_LEFT_COLUMN] =
+    [PARTY_BOX_CARD] =
     {
-        BlitBitmapToPartyWindow_LeftColumn,
-        {
-            //The below are the x, y, width, and height for each of the following info
-            24, 11, 40, 13, // Nickname
-            32, 20, 32,  8, // Level
-            64, 20,  8,  8, // Gender
-            38, 37, 24,  8, // HP
-            53, 37, 24,  8, // Max HP
-            24, 35, 48,  3  // HP bar
-        },
-        12, 34, 64, 16      // Description text (e.g. NO USE)
-    },
-    [PARTY_BOX_RIGHT_COLUMN] =
-    {
-        BlitBitmapToPartyWindow_RightColumn,
-        {
-             // See above comment
-             22,  3, 40, 13, // Nickname
-             30, 12, 32,  8, // Level
-             62, 12,  8,  8, // Gender
-            102, 12, 24,  8, // HP
-            117, 12, 24,  8, // Max HP
-             88, 10, 48,  3  // HP bar
-        },
-        77, 4, 64, 16        // Description text
+        BlitBitmapToPartyWindow_Card,
+        {0},
+        0, 0, 0, 0
     },
 };
 
 
-// Orchid (U1c): the slot window templates are generated, see party_menu_orchid.h
+// Orchid (U1i): the card window template is generated, see party_menu_orchid.h
 
 static const struct WindowTemplate sDefaultPartyMsgWindowTemplate =
 {
