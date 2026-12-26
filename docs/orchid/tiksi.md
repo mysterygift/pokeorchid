@@ -716,7 +716,8 @@ Check before rerunning a phase installer on the maps G10 touched (Route 401, Mt.
 Drake Base Camp, Ube City, the West Face, Rimba Wood, Route 403, the Mural Hall, the Lodge and the Temple): their
 scripts and objects were edited by hand. The Ines and Peak scenes run on arrival (ON_FRAME with a position check),
 because a door warp walks the player off the square a coord event would sit on. Regigigas was added afterwards, in the
-Temple hall (Lv 78, `FLAG_CAUGHT_REGIGIGAS`); see "As built in G10".
+Temple hall (Lv 78, `FLAG_CAUGHT_REGIGIGAS`), and the five giants now come back until caught (`FLAG_CAUGHT_REGI*`); see
+"As built in G10". `dev_scripts/tiksi_maps/gen_tiksi_maps.py` is out of date for the giants' chambers: don't rerun it.
 
 ## Smaller questions
 
