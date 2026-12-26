@@ -39,6 +39,7 @@
 #include "constants/orchid_ui.h"
 #include "data/battle_orchid_ui.h"
 #include "data/battle_orchid_hb.h"
+#include "data/battle_popup_bw2.h"
 
 static void UpdateStatusIconInHealthbox(u8);
 
@@ -1902,13 +1903,6 @@ u8 GetHPBarLevel(s16 hp, s16 maxhp)
 #define ABILITY_POP_UP_POS_X_SLIDE 128
 #define ABILITY_POP_UP_POS_X_SPEED 4
 
-#define ABILITY_POP_UP_WIN_WIDTH   10
-#define ABILITY_POP_UP_STR_WIDTH   (ABILITY_POP_UP_WIN_WIDTH * 8)
-
-#define ABILITY_POP_UP_PLAYER_LEFT_WIN_W    6
-#define ABILITY_POP_UP_PLAYER_RIGHT_WIN_W   4
-#define ABILITY_POP_UP_OPPONENT_LEFT_WIN_W  7
-#define ABILITY_POP_UP_OPPONENT_RIGHT_WIN_W 3
 
 #define ABILITY_POP_UP_WAIT_FRAMES 48
 
@@ -1918,22 +1912,6 @@ u8 GetHPBarLevel(s16 hp, s16 maxhp)
 #define sIsPlayerSide   data[3]
 #define sBattlerId      data[4]
 #define sIsMain         data[5]
-
-static const union TextColor sBattlerTextColor =
-{
-    .background = 0,
-    .foreground = 7,
-    .shadow = 1,
-    .accent = 0,
-};
-
-static const union TextColor sAbilityTextColor =
-{
-    .background = 0,
-    .foreground = 9,
-    .shadow = 1,
-    .accent = 0,
-};
 
 enum
 {
@@ -1953,13 +1931,7 @@ enum
     TAG_LAST_BALL_WINDOW,
 };
 
-static const u32 sAbilityPopUpGfx[] = INCGFX_U32("graphics/battle_interface/ability_pop_up.png", ".4bpp", "-mwidth 8 -mheight 4");
 static const u16 sAbilityPopUpPalette[] = INCGFX_U16("graphics/battle_interface/ability_pop_up.pal", ".gbapal");
-
-static const struct SpriteSheet sSpriteSheet_AbilityPopUp =
-{
-    sAbilityPopUpGfx, sizeof(sAbilityPopUpGfx), TAG_ABILITY_POP_UP
-};
 
 static const struct SpritePalette sSpritePalette_AbilityPopUp =
 {
@@ -1986,100 +1958,160 @@ static const struct SpriteTemplate sSpriteTemplate_AbilityPopUp =
 static const s16 sAbilityPopUpCoordsDoubles[MAX_BATTLERS_COUNT][2] =
 {
     { 24, 80}, // Player left
-    {178, 19}, // Opponent left
+    {OPU_FOE_X + 32, 19}, // Opponent left
     { 24, 97}, // Player right
-    {178, 36}, // Opponent right
+    {OPU_FOE_X + 32, 36}, // Opponent right
 };
 
 static const s16 sAbilityPopUpCoordsSingles[MAX_BATTLERS_COUNT][2] =
 {
     { 24, 97}, // Player
-    {178, 57}, // Opponent
+    {OPU_FOE_X + 32, 57}, // Opponent
 };
 
-static void PrintOnAbilityPopUp(const u8 *str, u32 spriteId1, u32 spriteId2, u32 x, u32 y, bool32 isName)
+// Orchid U1k, P1 Navy tab (dev_scripts/orchid_ui/mock_popup_bw2.py, export_popup_bw2.py): a navy plate whose
+// pointed end follows the longer line, the name in white over the Ability / item in gold. The player's runs in
+// from the left screen edge, the foe's from the right. Drawn whole in a canvas (plate, then text), then copied
+// into the battler's two 64x32 sprites, so a new Ability (UpdateAbilityPopup) just draws it again.
+#define OPU_ART_W 128 // 2 x 64x32 sprites side by side
+
+static const struct WindowTemplate sOrchidPopUpCanvasTemplate =
 {
-    s16 data1[8];
-    s16 data2[8];
-    for (u32 i = 0; i < 8; i++)
+    .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = OPU_ART_W / 8, .height = 4, .paletteNum = 0, .baseBlock = 0,
+};
+
+// The plate's columns on row y, in the 128 px art.
+static void OrchidPopUp_Span(bool32 isPlayer, s32 tip, s32 y, s32 *a, s32 *b)
+{
+    if (isPlayer)
     {
-        data1[i] = gSprites[spriteId1].data[i];
-        data2[i] = gSprites[spriteId2].data[i];
-    }
-
-    u32 font = GetFontIdToFit(str, FONT_SMALL, 0, ABILITY_POP_UP_STR_WIDTH);
-
-    u8 ids[2] = {spriteId1, spriteId2};
-    const u32 *spriteSrcs[2] = {&sAbilityPopUpGfx[0], &sAbilityPopUpGfx[256]};
-    SetupSpritesForTextPrinting(ids, spriteSrcs, 2, 1);
-
-    if (isName)
-    {
-        AddSpriteTextPrinterParameterized6(spriteId1, font, x, y, 0, 0, sBattlerTextColor, TEXT_SKIP_DRAW, str);
+        *a = 0;
+        *b = tip - sOpuInset[y];
     }
     else
     {
-        FillSpriteRectSprite(spriteId1, x, y, ABILITY_POP_UP_STR_WIDTH, 16);
-        AddSpriteTextPrinterParameterized6(spriteId1, font, x, y, 0, 0, sAbilityTextColor, TEXT_SKIP_DRAW, str);
-    }
-
-    for (u32 i = 0; i < 8; i++)
-    {
-        gSprites[spriteId1].data[i] = data1[i];
-        gSprites[spriteId2].data[i] = data2[i];
+        *a = tip + sOpuInset[y];
+        *b = OPU_ART_W - 1;
     }
 }
 
-static void PrintBattlerOnAbilityPopUp(enum BattlerId battler, u8 spriteId1, u8 spriteId2)
+static bool32 OrchidPopUp_Inside(bool32 isPlayer, s32 tip, s32 x, s32 y)
 {
-    u32 totalChar = 0, lastChar;
-    struct Pokemon *illusionMon = GetIllusionMonPtr(battler);
+    s32 a, b;
 
-    if (illusionMon != NULL)
-        GetMonData(illusionMon, MON_DATA_NICKNAME, gStringVar1);
+    if (y < 0 || y >= OPU_H || x < 0 || x >= OPU_ART_W)
+        return FALSE;
+    OrchidPopUp_Span(isPlayer, tip, y, &a, &b);
+    return x >= a && x <= b;
+}
+
+static bool32 OrchidPopUp_Edge(bool32 isPlayer, s32 tip, s32 x, s32 y)
+{
+    return OrchidPopUp_Inside(isPlayer, tip, x, y)
+        && (!OrchidPopUp_Inside(isPlayer, tip, x + 1, y) || !OrchidPopUp_Inside(isPlayer, tip, x - 1, y)
+         || !OrchidPopUp_Inside(isPlayer, tip, x, y + 1) || !OrchidPopUp_Inside(isPlayer, tip, x, y - 1));
+}
+
+static void OrchidPopUp_SetPixel(u8 *tiles, s32 x, s32 y, u32 color)
+{
+    u8 *px = tiles + ((y / 8) * (OPU_ART_W / 8) + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2;
+
+    if (x & 1)
+        *px = (*px & 0x0F) | (color << 4);
     else
-        GetMonData(GetBattlerMon(battler), MON_DATA_NICKNAME, gStringVar1);
+        *px = (*px & 0xF0) | color;
+}
 
+// Gen 3 shading, as mock_battle_bw2.fill: ink outline, light inside the top / left, dark inside the bottom / right.
+static u32 OrchidPopUp_Role(bool32 isPlayer, s32 tip, s32 x, s32 y)
+{
+    if (OrchidPopUp_Edge(isPlayer, tip, x, y))
+        return OPU_C_INK;
+    if (OrchidPopUp_Edge(isPlayer, tip, x, y - 1) || OrchidPopUp_Edge(isPlayer, tip, x - 1, y))
+        return OPU_C_NAVY_LIGHT;
+    if (OrchidPopUp_Edge(isPlayer, tip, x, y + 1) || OrchidPopUp_Edge(isPlayer, tip, x + 1, y))
+        return OPU_C_NAVY_DARK;
+    return OPU_C_NAVY;
+}
+
+static bool32 OrchidPopUp_Draw(enum BattlerId battler, const u8 *what, u32 tileTag)
+{
+    static const u8 sNameColors[3] = {TEXT_COLOR_TRANSPARENT, OPU_C_WHITE, OPU_C_INK};
+    static const u8 sWhatColors[3] = {TEXT_COLOR_TRANSPARENT, OPU_C_GOLD, OPU_C_INK};
+    struct Pokemon *illusionMon = GetIllusionMonPtr(battler);
+    bool32 isPlayer = IsOnPlayerSide(battler);
+    u32 nameFont, whatFont, totalChar = 0, lastChar, k, r, c;
+    s32 tw, w, tip, textX, x, y, a, b;
+    struct SpriteSheet sheet;
+    u8 canvas, *tiles, *dst;
+
+    // the name as the game had it: "Blaziken's", "Gyarados'"
+    GetMonData(illusionMon != NULL ? illusionMon : GetBattlerMon(battler), MON_DATA_NICKNAME, gStringVar1);
     while (gStringVar1[totalChar] != EOS)
         totalChar++;
-
-    lastChar = gStringVar1[totalChar - 1];
+    lastChar = totalChar ? gStringVar1[totalChar - 1] : EOS;
     StringAppend(gStringVar1, COMPOUND_STRING("'"));
     if (lastChar != CHAR_S && lastChar != CHAR_s)
         StringAppend(gStringVar1, COMPOUND_STRING("s"));
 
-    u32 x;
-    u32 y = 0;
-    if (IsOnPlayerSide(battler))
-        x = 16;
+    nameFont = GetFontIdToFit(gStringVar1, FONT_SMALL, 0, OPU_STR_W);
+    whatFont = GetFontIdToFit(what, FONT_SMALL, 0, OPU_STR_W);
+    tw = max(GetStringWidth(nameFont, gStringVar1, 0), GetStringWidth(whatFont, what, 0));
+    w = OPU_PAD + tw + OPU_PAD + OPU_POINT;
+    if (isPlayer)
+    {
+        tip = w - 1 - OPU_PLAYER_X;                  // art x of the point; the straight end runs off-screen
+        textX = -OPU_PLAYER_X + OPU_PAD;
+    }
     else
-        x = 8;
+    {
+        tip = DISPLAY_WIDTH - w - OPU_FOE_X;
+        if (tip < 0)
+            tip = 0;
+        textX = tip + OPU_POINT + OPU_PAD;
+    }
 
-    PrintOnAbilityPopUp(gStringVar1, spriteId1, spriteId2, x, y, TRUE);
-}
+    canvas = AddWindow(&sOrchidPopUpCanvasTemplate);
+    if (canvas == WINDOW_NONE)
+        return FALSE;
+    FillWindowPixelBuffer(canvas, PIXEL_FILL(0));
+    tiles = gWindows[canvas].tileData;
+    for (y = 0; y < OPU_H; y++)
+    {
+        OrchidPopUp_Span(isPlayer, tip, y, &a, &b);
+        for (x = a; x <= b; x++)
+        {
+            // away from the ends and the top / bottom rows a pixel is plain face
+            if (y >= 2 && y < OPU_H - 2 && x > a + OPU_POINT + 2 && x < b - OPU_POINT - 2)
+                OrchidPopUp_SetPixel(tiles, x, y, OPU_C_NAVY);
+            else
+                OrchidPopUp_SetPixel(tiles, x, y, OrchidPopUp_Role(isPlayer, tip, x, y));
+        }
+    }
+    AddTextPrinterParameterized4(canvas, nameFont, textX, OPU_NAME_Y, 0, 0, sNameColors, TEXT_SKIP_DRAW, gStringVar1);
+    AddTextPrinterParameterized4(canvas, whatFont, textX, OPU_WHAT_Y, 0, 0, sWhatColors, TEXT_SKIP_DRAW, what);
 
-static void PrintAbilityOnAbilityPopUp(enum Ability ability, u8 spriteId1, u8 spriteId2)
-{
-    u32 x;
-    u32 y = 12;
-    if (IsOnPlayerSide(gSprites[spriteId1].sBattlerId))
-        x = 16;
-    else
-        x = 8;
-
-    PrintOnAbilityPopUp(gAbilitiesInfo[ability].name, spriteId1, spriteId2, x, y, FALSE);
-}
-
-static void PrintItemOnItemPopUp(enum Item item, u8 spriteId1, u8 spriteId2)
-{
-    u32 x;
-    u32 y = 12;
-    if (IsOnPlayerSide(gSprites[spriteId1].sBattlerId))
-        x = 16;
-    else
-        x = 8;
-
-    PrintOnAbilityPopUp(GetItemName(item), spriteId1, spriteId2, x, y, FALSE);
+    // canvas tiles run 16 to a row; each 64x32 sprite wants its own 8 x 4 block
+    if (IndexOfSpriteTileTag(tileTag) == 0xFF)
+    {
+        sheet.data = tiles;
+        sheet.size = OPU_ART_W / 8 * 4 * TILE_SIZE_4BPP;
+        sheet.tag = tileTag;
+        LoadSpriteSheet(&sheet);
+    }
+    if (IndexOfSpriteTileTag(tileTag) == 0xFF)
+    {
+        RemoveWindow(canvas);
+        return FALSE; // no room in OBJ VRAM: no pop-up (the battle text still says it)
+    }
+    dst = (u8 *)(OBJ_VRAM0) + GetSpriteTileStartByTag(tileTag) * TILE_SIZE_4BPP;
+    for (k = 0; k < 2; k++)
+        for (r = 0; r < 4; r++)
+            for (c = 0; c < 8; c++)
+                CpuCopy32(tiles + (r * (OPU_ART_W / 8) + k * 8 + c) * TILE_SIZE_4BPP,
+                          dst + (k * 32 + r * 8 + c) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
+    RemoveWindow(canvas);
+    return TRUE;
 }
 
 bool32 IsAnyAbilityPopUpActive(void)
@@ -2116,11 +2148,11 @@ void CreateAbilityPopUp(enum BattlerId battler, enum Ability ability, bool32 isD
         LoadSpritePalette(&sSpritePalette_AbilityPopUp);
 
     tileTag = (TAG_ABILITY_POP_UP_PLAYER1 + battler);
-    if (IndexOfSpriteTileTag(tileTag) == 0xFF)
+    if (!OrchidPopUp_Draw(battler, gAbilitiesInfo[ability].name, tileTag))
     {
-        struct SpriteSheet sheet = sSpriteSheet_AbilityPopUp;
-        sheet.tag = tileTag;
-        LoadSpriteSheet(&sheet);
+        if (!IsAnyAbilityPopUpActive())
+            FreeSpritePaletteByTag(TAG_ABILITY_POP_UP);
+        return;
     }
 
     coords = isDoubleBattle ? sAbilityPopUpCoordsDoubles : sAbilityPopUpCoordsSingles;
@@ -2153,16 +2185,14 @@ void CreateAbilityPopUp(enum BattlerId battler, enum Ability ability, bool32 isD
     gSprites[spriteIds[0]].sBattlerId = battler;
     gSprites[spriteIds[1]].sBattlerId = battler;
 
-    PrintBattlerOnAbilityPopUp(battler, spriteIds[0], spriteIds[1]);
-    PrintAbilityOnAbilityPopUp(ability, spriteIds[0], spriteIds[1]);
 }
 
 void UpdateAbilityPopup(enum BattlerId battler)
 {
-    u8 *spriteIds = gBattleStruct->abilityPopUpSpriteIds[battler];
     enum Ability ability = (gBattleScripting.abilityPopupOverwrite) ? gBattleScripting.abilityPopupOverwrite
                                                            : gBattleMons[battler].ability;
-    PrintAbilityOnAbilityPopUp(ability, spriteIds[0], spriteIds[1]);
+    if (gBattleStruct->battlerState[battler].activeAbilityPopUps)
+        OrchidPopUp_Draw(battler, gAbilitiesInfo[ability].name, TAG_ABILITY_POP_UP_PLAYER1 + battler);
 }
 
 static void SpriteCb_AbilityPopUp(struct Sprite *sprite)
@@ -2274,11 +2304,11 @@ void CreateItemPopUp(enum BattlerId battler)
         LoadSpritePalette(&sSpritePalette_AbilityPopUp);
 
     tileTag = (TAG_ABILITY_POP_UP_PLAYER1 + battler);
-    if (IndexOfSpriteTileTag(tileTag) == 0xFF)
+    if (!OrchidPopUp_Draw(battler, GetItemName(gLastUsedItem), tileTag))
     {
-        struct SpriteSheet sheet = sSpriteSheet_AbilityPopUp;
-        sheet.tag = tileTag;
-        LoadSpriteSheet(&sheet);
+        if (!IsAnyAbilityPopUpActive())
+            FreeSpritePaletteByTag(TAG_ABILITY_POP_UP);
+        return;
     }
 
     coords = IsDoubleBattle() ? sAbilityPopUpCoordsDoubles : sAbilityPopUpCoordsSingles;
@@ -2311,8 +2341,6 @@ void CreateItemPopUp(enum BattlerId battler)
     gSprites[spriteIds[0]].sBattlerId = battler;
     gSprites[spriteIds[1]].sBattlerId = battler;
 
-    PrintBattlerOnAbilityPopUp(battler, spriteIds[0], spriteIds[1]);
-    PrintItemOnItemPopUp(gLastUsedItem, spriteIds[0], spriteIds[1]);
 }
 
 void FreeAbilityPopUpGfx(void)

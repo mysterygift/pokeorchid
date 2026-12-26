@@ -516,3 +516,15 @@ top holding the white R key (centred, 5 px each side), and gold cycle arrows by 
 while R is held. Same 32x64 sprite and placement as before; its colours sit in the ability pop-up palette's
 free indices 8-15 (roles as ArrowsChangeColorLastBallCycle reads them). The L-button and no-cycle variants
 are deleted (an #error guards the config). ROM: unchanged.
+
+**U1k Ability / held-item pop-up as built (P1 Navy tab, picked 2026-12-26)** (`mock_popup_bw2.py`,
+`export_popup_bw2.py`): when an Ability or a held item (a Berry, an Orb, a Gem, White Herb...) takes effect, the
+battler's side shows a navy plate with the name in white ("Blaziken's") over the Ability or item in gold. The
+player's runs in from the left screen edge, the foe's from the right; the pointed end follows the longer line
+(5 px from the straight end and the point, 6 px point), so short names give a short plate. Both lines are
+centred in their tier on one text box (rows 2-12, apostrophes to descender shadows). battle_interface.c draws
+the plate and text in a canvas and copies it into the battler's two 64x32 sprites (OrchidPopUp_Draw), so
+UpdateAbilityPopup redraws it whole; if OBJ VRAM is full there is no pop-up (the battle text still says it).
+Colours are the pop-up palette's indices 1-7 (8-15 stay the R box's). The old white/grey art, its make rule
+and the sprite text printing are deleted. Tested headless: Berry (singles, doubles), foe Ability (singles,
+doubles); pixel-identical to the mock. ROM: -1,376 B.
