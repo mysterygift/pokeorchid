@@ -4581,11 +4581,13 @@ static bool8 RockClimb_WaitStopRockClimb(struct Task *task, struct ObjectEvent *
         UnlockPlayerFieldControls();
         if (!sClimbingChain)
             DestroySprite(&gSprites[objectEvent->fieldEffectSpriteId]);
-        sClimbingChain = FALSE;
         FieldEffectActiveListRemove(FLDEFF_USE_ROCK_CLIMB);
         objectEvent->triggerGroundEffectsOnMove = TRUE; // e.g. if dismount on grass
         DestroyTask(FindTaskIdByFunc(Task_UseRockClimb));
         ClimbRace_OnClimbEnd(); // Orchid G11: topping out stops the race's clock
+        if (sClimbingChain)
+            ScriptContext_Enable(); // Orchid: a chain is climbed from ChallengersTrail_EventScript_Chain, waiting at waitstate
+        sClimbingChain = FALSE;
     }
 
     return FALSE;
