@@ -10,6 +10,9 @@ The puzzle: two rivers of lava cross the cave. Push a boulder (Strength) into th
 stone. The near river is one square wide; the far one is two, so it takes two boulders in one line. Push one wrong and it is stuck;
 walk out and back in and everything is as it was. The nudge (a Hiker at the door): "Every boulder has one place it belongs."
 
+B1F, the deep chamber (the owner asked for Heatran there, 26 Dec): a hole in the dig drops to a lake of lava with Heatran on its island.
+Proposed: Lv 72, awake once Faba is beaten (FLAG_HOLON_FABA_DEFEATED), caught once (FLAG_CAUGHT_HEATRAN, today Mt. Drake B1F's).
+
 usage: .venv/bin/python -B dev_scripts/g15_holon/mockups/volcano.py [check]
 """
 import os, sys
@@ -116,11 +119,57 @@ def build(v=2, state='start', filled=()):
             i = 0 if not lava(x - 1, y) else 2 if not lava(x + 1, y) else 1
             ids[y][x] = (0x365, 0x366, 0x367)[i]; col[y][x] = (1, 0)
             if rows[y + 1][x] == '.': ids[y + 1][x] = (0x360, 0x361, 0x362)[i]
+    ids[DOWN_AT[1]][DOWN_AT[0]] = sk['down']
     k = {i: d.add('sunk%d' % i, LAVA_FLAT, sunk(v, top_slots(d, (0x365, 0x366, 0x367)[i])).rows(), 6) for i in range(3)}
     for x, y in filled:
         i = 0 if not lava(x - 1, y) else 2 if not lava(x + 1, y) else 1
         ids[y][x] = k[i]; col[y][x] = (0, 3)
     return ids, col, d, room
+
+
+# ---------------------------------------------------------------- the deep chamber, B1F: Heatran (the owner, 26 Dec)
+# Down a hole in the dig (DOWN_AT on 1F), you come up a ladder at the chamber's foot. A ring of rock round a lake of lava, sunk
+# below the floor as gTileset_Cave's water is; a causeway runs out to the island where Heatran stands.
+DEEP = '''
+####################
+####################
+####################
+####~~~~~~~~~~~~####
+###~~~~......~~~~###
+###~~~~......~~~~###
+###~~~~......~~~~###
+###~~~~~....~~~~~###
+###~~~~~....~~~~~###
+###~~~~~....~~~~~###
+###.............,###
+###,,...........,###
+###.....,,.......###
+#######......#######
+#######......#######
+####################
+####################'''.strip().split('\n')
+DOWN_AT = (5, 3)                                                           # on 1F, in the dig
+UP_AT = (9, 13)                                                            # on B1F, where you arrive
+HEATRAN_AT = (9, 5)                                                        # faced from (9, 6)
+HEATRAN_LEVEL = 72
+
+
+def deep(v=2):
+    d = C.Derived(pals={6: {}})
+    sk = lava_skin(d)
+    room = C.Room('\n'.join(DEEP), sk, seed=9); room.scatter = 1; room.deadly = 1
+    ids, col = room.cells()
+    ids[UP_AT[1]][UP_AT[0]] = sk['up']
+    col[HEATRAN_AT[1]][HEATRAN_AT[0]] = (1, 0)
+    return ids, col, d, room
+
+
+def deep_walk():
+    """from the ladder: Heatran can be faced from the square below it, and the ladder can always be got back to"""
+    ids, col, d, room = deep()
+    seen = room.reach(col, UP_AT)
+    hx, hy = HEATRAN_AT
+    return (hx, hy + 1) in seen, len(seen)
 
 
 def pic(ids, d, people=()):
@@ -217,6 +266,7 @@ def check():
     print('%s: fewest pushes %s, states %d, states locked in (no way back to the door, even pushing) %d' % (NAME, r[0], r[1], r[2]))
     print('  pushes:', ' '.join('%s%s' % (b, {(0, -1): 'n', (0, 1): 's', (1, 0): 'e', (-1, 0): 'w'}[dd]) for b, dd in r[3]))
     print('  dead ends (walk out and in to start again): %d; near-river squares where a stepping stone still lets you on: %s' % (solve.dead, columns()))
+    print('  deep chamber (Heatran faced from below it, squares reached from the ladder):', deep_walk())
     return r
 
 

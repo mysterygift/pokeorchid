@@ -209,8 +209,8 @@ def sheet_art():
 
 def sheet_volcano():
     import volcano as VO
-    s = K.Sheet('G15  The volcano\'s dungeon: a SUGGESTION', 'the owner asked for a path up the volcano to a dungeon (26 Dec); neither the plan nor the cards '
-                'name one, so this is G15\'s proposal: its name, story, puzzle and reward are all open. Game scale x3', W)
+    s = K.Sheet('G15  The volcano\'s dungeon: a SUGGESTION, with Heatran at its heart', 'the owner asked for a path up the volcano to a dungeon, and Heatran in its '
+                'depths (26 Dec); neither the plan nor the cards name a dungeon, so its name, story, puzzle and reward are G15\'s proposal. Game scale x3', W)
     fo = F.picture('clear', s=2)[0]
     s.row([K.frame(crop(fo, 66, 0, 89, 25, 2), 'the way up, from the road to the cave mouth (D)')],
           ['From the road below the volcano: through a gap in the trees, up three flights of steps, along the top terrace to the cave mouth. Checked by '
@@ -234,6 +234,24 @@ def sheet_volcano():
     for i, (ids_, d_) in enumerate(((s1[0], s1[2]), (s2[0], s2[2]))): pair.paste(K.scale(VO.pic([[ids_[fy][fx]]], d_), 6), (i * (16 * 6 + 24), 0))
     s.row([K.frame(pair, 'the sunk boulder, V1 and V2')], ['The one new piece: a boulder sunk in the lava, crusted dark where it meets it, a crack glowing. '
                                                        'Drawn in gTileset_Cave\'s own palette 06, over the cave\'s lava, with the river\'s bank behind it.'])
+    # the deep chamber: Heatran (the owner, 26 Dec)
+    dd = VO.deep(); reach_h, _ = VO.deep_walk()
+    dp = K.scale(VO.pic(dd[0], dd[2], [(VO.HEATRAN_AT[0], VO.HEATRAN_AT[1], 'heatran'), (VO.UP_AT[0], VO.UP_AT[1] - 1, 'player')]), 3)
+    s.head('Deep in the volcano: Heatran (the owner, 26 Dec)  %s B1F, 20 x 17, the same tileset' % VO.NAME)
+    s.row([K.frame(dp, 'B1F: a lake of lava, a causeway out to Heatran')],
+          ['Past the stepping stones, a hole in the dig\'s floor (the ladder on 1F, left of the dig) drops to the volcano\'s heart: a ring of rock round a lake '
+           'of lava, sunk below the floor as the cave\'s water is, and a causeway to the island where Heatran stands. Checked: it can be faced from the square below it, '
+           'and the ladder is always there to go back up.'])
+    s.cols([('Proposed: the battle', 'Heatran Lv %d, a Legendary battle like the others: caught, it\'s gone for good (FLAG_CAUGHT_HEATRAN, already in the game); '
+             'beaten or run from, it sinks back into the rock and stands there again the next time you come down.' % VO.HEATRAN_LEVEL),
+            ('Proposed: when it wakes', 'After Faba (FLAG_HOLON_FABA_DEFEATED, which G16 keeps setting). While his tower drains the Power Spots the volcano is cold at its heart '
+             'and the island is bare, with two great footprints sunk in the rock; once the tower stops, the heat comes back and so does Heatran. The cave itself, its puzzle and '
+             'its fossil are open from your first day on Holon.'),
+            ('For the owner: Heatran is already on Mt. Drake', 'Tiksi phase 10 put Heatran (Lv 72) in Mt. Drake B1F, the vents, as that phase\'s own suggestion. One Heatran '
+             'should live in one place. Proposed: it moves here, and Mt. Drake B1F keeps its vents, Trainers and items (one Trainer\'s line about "something in the middle '
+             'that the fire walks round" changes). Or it stays on Mt. Drake and the volcano\'s heart holds something else.'),
+            ('Who builds it', 'G15, with the rest of Ashfall Cave: the encounter is one script on its own map, gated on a flag that is already set today (debug: '
+             '"Toggle Faba beaten"), so it needs nothing from G16 but that flag. Moving it off Mt. Drake is part of the same step. No new step after G16 is needed.')], 15)
     bud = __import__('caves').budget(a[2])
     assert cols == [5], cols
     s.text('Checked by volcano.py check: %d states the player can bring about; from %d of them the dig can no longer be reached (walk out and in again and the '

@@ -54,4 +54,10 @@ def page():
         ('2. How big', 'One room is drawn. Should it be one room, or several floors (the puzzle growing a boulder at a time)?'),
         ('3. Building the boulders', 'Emerald has no tile that swallows a boulder: a boulder pushed onto lava needs a small script or a new behaviour. Fine to add?'),
     ], 15))
+    out.append(('cols', [
+        ('4. Heatran (the owner: "at the depth of the volcano you can fight Heatran")', 'Drawn on B1F. Proposed: Lv 72, awake after Faba (FLAG_HOLON_FABA_DEFEATED), '
+         'caught once (FLAG_CAUGHT_HEATRAN), back each visit if beaten or run from. Built by G15.'),
+        ('5. Heatran on Mt. Drake', 'Tiksi phase 10 already put Heatran (Lv 72) in Mt. Drake B1F. Move it to Holon (proposed), or keep it there and give the volcano\'s heart something else?'),
+        ('', ''),
+    ], 15))
     return out
