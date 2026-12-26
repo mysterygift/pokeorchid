@@ -1,0 +1,189 @@
+// Orchid G13: the Unown, Cynthia and the Alph Key (docs/orchid/g13_unown.md, story_plan.md section 8).
+//   FLAG_UNOWN_CALL            the Tanoby research team rang, and the call cut off (src/tanoby_delta.c UnownStory_Update)
+//   FLAG_UNOWN_CYNTHIA_JOINED  Cynthia left the Battle Café for Tanoby Ruins
+//   FLAG_UNOWN_*_AWAKE         a chamber has woken: the player owns every one of its letters (party and PC)
+//   FLAG_RECEIVED_ALPH_KEY     the ring of Unown in the Heart left the Alph Key; Cynthia goes back to the café
+//   FLAG_TANOBY_DELTA_UNSEALED the Key has sunk the five slabs at Tanoby Delta (TanobyDelta/scripts.pory)
+// The call waits for FLAG_HOLON_FABA_DEFEATED (Faba, Holon Research Tower 2F; G16), FLAG_CYNTHIA_BEATEN_AT_LAKE (she's
+// only at the café after Holon Lake) and FLAG_SEVII_TANOBY_OPEN (Seven Island's doors). Debug: Flags & Vars, last
+// item, "Toggle Faba beaten".
+
+// ---- The call ----
+
+script UnownStory_EventScript_Call {
+    lockall
+    delay(30)
+    playse(SE_POKENAV_CALL)
+    waitse
+    pokenavcall(UnownStory_Text_Call)
+    waitmessage
+    closemessage
+    playse(SE_PIN)
+    msgbox(format("…The line went dead."))
+    setflag(FLAG_UNOWN_CALL)
+    releaseall
+    end
+}
+
+text UnownStory_Text_Call {
+    format("…Hello? Is this {PLAYER}? This is the research team at Tanoby Ruins, on Seven Island!\pSomething's wrong with the Unown. They're all moving at once, and our energy readings are off the charts.\pWe need somebody who knows Unown. Somebody said Sinnoh's Champion is in Tosa. Could you… … …kshhh…", 168)
+}
+
+// ---- The Battle Café (from Common_EventScript_CynthiaCafe) ----
+
+script UnownStory_EventScript_CafeCynthia {
+    msgbox(format("Oh, {PLAYER}. Sorry, I was miles away. It's a book about the old ruins out in the Sevii Islands."))
+    msgbox(format("You told Cynthia about the call from Seven Island.\p…\pCynthia put her book down."))
+    msgbox(format("The Unown? All of them, at once?\pUnown don't do anything all at once. Not unless something is calling them.\pI'll meet you at Tanoby Ruins. I'd like to see this with my own eyes."))
+    closemessage
+    setflag(FLAG_UNOWN_CYNTHIA_JOINED)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(VAR_LAST_TALKED)
+    setflag(FLAG_HIDE_CHANGU_CAFE_CYNTHIA)
+    playse(SE_EXIT)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    release
+    end
+}
+
+// ---- Tanoby Ruins, outside ----
+
+// From SevenIsland_TanobyRuins's ON_TRANSITION: FLAG_TEMP_12 hides the researcher, FLAG_TEMP_13 hides Cynthia
+script UnownStory_EventScript_RuinsTransition {
+    if (!flag(FLAG_UNOWN_CALL)) {
+        setflag(FLAG_TEMP_12)
+    }
+    special(Tanoby_CountAwake)
+    if (!flag(FLAG_UNOWN_CYNTHIA_JOINED) || flag(FLAG_RECEIVED_ALPH_KEY) || var(VAR_RESULT) != 0) {
+        setflag(FLAG_TEMP_13)
+    }
+    return
+}
+
+script UnownStory_EventScript_Researcher {
+    lock
+    faceplayer
+    if (flag(FLAG_RECEIVED_ALPH_KEY)) {
+        msgbox(format("The readings dropped to nothing, all at once. Not a flicker since.\pThe Unown are still in there, mind. They just seem… settled."))
+    } elif (flag(FLAG_UNOWN_CYNTHIA_JOINED)) {
+        msgbox(format("The readings jump every time somebody catches an Unown in there. I wish I knew what they were measuring."))
+    } else {
+        msgbox(format("You got our call? Sorry it cut out. The Unown went past the aerial, and every set we had went dead.\pWe're no good with Unown. We study the stone."))
+    }
+    release
+}
+
+script UnownStory_EventScript_RuinsCynthia {
+    lock
+    faceplayer
+    msgbox(format("Cynthia: Seven chambers in a row, and the story runs east to west. Edna told me.\pThe Unown in each one are different. I'd start by catching a few, and see what the walls make of it."))
+    release
+}
+
+// ---- The chambers ----
+
+// From each chamber's ON_TRANSITION: FLAG_TEMP_12 hides that chamber's Cynthia
+script UnownStory_EventScript_ChamberTransition {
+    if (!flag(FLAG_UNOWN_CYNTHIA_JOINED) || flag(FLAG_RECEIVED_ALPH_KEY)) {
+        setflag(FLAG_TEMP_12)
+    }
+    return
+}
+
+// From ON_RESUME (on entry, and after every battle): VAR_TEMP_1 = 1 runs the chamber's waking from its frame table
+script UnownStory_EventScript_ChamberResume {
+    special(Tanoby_CheckWake)
+    if (var(VAR_RESULT) == TRUE) {
+        setvar(VAR_TEMP_1, 1)
+    }
+    return
+}
+
+// VAR_0x8004 = Cynthia's local id in this chamber, VAR_0x8006 = TRUE in Viapois (the last chamber, over the Heart)
+script UnownStory_EventScript_Wake {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    delay(16)
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    waitmoncry
+    special(Tanoby_SetAwake)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    special(Tanoby_DrawChamber)
+    special(DrawWholeMapView)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    playse(SE_M_DETECT)
+    waitse
+    msgbox(format("Every niche in the back wall is alight. Tablets have come up out of the stone, one for each of the Unown that live in here."))
+    applymovement(VAR_0x8004, Common_Movement_FacePlayer)
+    waitmovement(0)
+    special(Tanoby_CountAwake)
+    switch (var(VAR_RESULT)) {
+        case 1: msgbox(UnownStory_Text_Talk1)
+        case 2: msgbox(UnownStory_Text_Talk2)
+        case 3: msgbox(UnownStory_Text_Talk3)
+        case 4: msgbox(UnownStory_Text_Talk4)
+        case 5: msgbox(UnownStory_Text_Talk5)
+        case 6: msgbox(UnownStory_Text_Talk6)
+        default:
+            if (var(VAR_0x8006) == TRUE) {
+                msgbox(UnownStory_Text_Talk7Here)
+            } else {
+                msgbox(UnownStory_Text_Talk7)
+            }
+    }
+    releaseall
+    end
+}
+
+text UnownStory_Text_Talk1 {
+    format("Cynthia: …There. Did you see it? The whole room took a breath.\pIn Johto there's a ruin called Alph, with walls covered in these shapes. People spent a hundred years reading them as words.\pI spent a summer there once, copying them out by torchlight. I never did work out who they were written for.")
+}
+
+text UnownStory_Text_Talk2 {
+    format("Cynthia: Solaceon, in Sinnoh, has a ruin under a quiet little town. I got lost in it for a whole afternoon when I was small.\pEvery room had Unown in it, and every room had different ones. I thought they were following me. Now I think they were showing me round.")
+}
+
+text UnownStory_Text_Talk3 {
+    format("Cynthia: There's an old story from Johto. A lonely child, and the Unown taking what she wished for and making it real. Crystal walls, and a whole house to wait in.\pIt wasn't a kind gift. Wishes aren't always.\pI used to think it was only a story. Rooms like this one make me less sure.")
+}
+
+text UnownStory_Text_Talk4 {
+    format("Cynthia: My grandmother lives in Celestic Town. She says the Unown are older than writing, and people learned their letters by copying them, not the other way round.\pI've spent half my life trying to prove her wrong. I haven't managed it yet.")
+}
+
+text UnownStory_Text_Talk5 {
+    format("Cynthia: You get used to the quiet in places like this. Then, after a few years, you notice that it isn't quiet at all.\pListen. They're humming. All seven rooms, I think, a little out of step.")
+}
+
+text UnownStory_Text_Talk6 {
+    format("Cynthia: Sinnoh's oldest story is about the one who was there before everything else. It shaped the world, and then it went to sleep.\pWherever that story is carved, there are Unown nearby. I've never once found it without them.\pOne chamber to go.")
+}
+
+text UnownStory_Text_Talk7 {
+    format("Cynthia: That's all seven. Feel that? It's coming from the west end, from the last chamber.\pSomething down there has opened.")
+}
+
+text UnownStory_Text_Talk7Here {
+    format("Cynthia: That's all seven. And look, {PLAYER}. The middle slab. It's gone down into the floor.\pThere are steps under it.")
+}
+
+// Talking to Cynthia in a chamber: VAR_0x8004 = her local id. One nudge, no more
+script UnownStory_EventScript_ChamberCynthia {
+    lock
+    faceplayer
+    special(Tanoby_CountAwake)
+    if (var(VAR_RESULT) == 7) {
+        msgbox(format("Cynthia: The last chamber, at the west end. Whatever's waiting, it's waiting for us."))
+    } elif (var(VAR_0x8005) == TRUE) {
+        msgbox(format("Cynthia: This one's awake. I'd like to stay and copy out the tablets, but the others are waiting."))
+    } else {
+        special(Tanoby_ChamberLetters)
+        if (var(VAR_RESULT) == 0) {
+            msgbox(format("Cynthia: The niches are dark. The Unown in here are the ones to ask."))
+        } else {
+            msgbox(format("Cynthia: Some of the niches are lit now. Each kind of Unown in this room has a light of its own, I think."))
+        }
+    }
+    release
+}

@@ -639,6 +639,7 @@ gStdScripts_End::
 	.include "data/maps/SevenIsland_TanobyRuins_RixyChamber/scripts.inc" @ sevii-maps
 	.include "data/maps/SevenIsland_TanobyRuins_ScufibChamber/scripts.inc" @ sevii-maps
 	.include "data/maps/SevenIsland_TanobyRuins_ViapoisChamber/scripts.inc" @ sevii-maps
+	.include "data/maps/SevenIsland_TanobyRuins_Heart/scripts.inc" @ sevii-maps (G13)
 	.include "data/maps/SevenIsland_TanobyRuins_WeepthChamber/scripts.inc" @ sevii-maps
 	.include "data/maps/SeviiSeaRouteA/scripts.inc" @ sevii-maps
 	.include "data/maps/SeviiSeaRouteB/scripts.inc" @ sevii-maps
@@ -827,6 +828,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/orchid_cafe.inc"
 	.include "data/scripts/vending_machine.inc"
 	.include "data/scripts/cynthia.inc"
+	.include "data/scripts/unown_story.inc"
 	.include "data/scripts/obtain_item.inc"
 	.include "data/scripts/record_mix.inc"
 	.include "data/scripts/pc.inc"

@@ -352,9 +352,9 @@
 #define FLAG_ADDED_MATCH_CALL_TO_POKENAV     0x130
 #define FLAG_REGISTERED_STEVEN_POKENAV       0x131
 #define FLAG_ENABLE_NORMAN_MATCH_CALL        0x132
-#define FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN 0x133 // FREE - vanilla: Set after you follow Steven to the entrance of the Cave of Origin.
-#define FLAG_MET_ARCHIE_SOOTOPOLIS           0x134 // FREE
-#define FLAG_MET_MAXIE_SOOTOPOLIS            0x135 // FREE
+#define FLAG_UNOWN_VIAPOIS_AWAKE             0x133 // Orchid G13: Viapois Chamber has woken (Z and !) (was FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN)
+#define FLAG_RECEIVED_ALPH_KEY               0x134 // Orchid G13: the ring of Unown in the Heart left the Alph Key (was FLAG_MET_ARCHIE_SOOTOPOLIS)
+#define FLAG_TANOBY_DELTA_UNSEALED           0x135 // Orchid G13: the Alph Key has sunk the five slabs at Tanoby Delta (was FLAG_MET_MAXIE_SOOTOPOLIS)
 #define FLAG_MET_SCOTT_RUSTBORO              0x136 // FREE
 #define FLAG_WALLACE_GOES_TO_SKY_PILLAR      0x137 // FREE - vanilla: Set after speaking to Wallace within the Cave of Origin.
 #define FLAG_RECEIVED_HM_WATERFALL           0x138
@@ -1014,14 +1014,14 @@
 #define FLAG_HIDE_RUSTBORO_CITY_DEVON_CORP_3F_EMPLOYEE              0x3B5 // FREE
 #define FLAG_HIDE_SS_TIDAL_CORRIDOR_MR_BRINEY                       0x3B6
 #define FLAG_HIDE_SS_TIDAL_ROOMS_SNATCH_GIVER                       0x3B7 // FREE
-#define FLAG_RECEIVED_SHOAL_SALT_1                                  0x3B8 // FREE
-#define FLAG_RECEIVED_SHOAL_SALT_2                                  0x3B9 // FREE
-#define FLAG_RECEIVED_SHOAL_SALT_3                                  0x3BA // FREE
-#define FLAG_RECEIVED_SHOAL_SALT_4                                  0x3BB // FREE
-#define FLAG_RECEIVED_SHOAL_SHELL_1                                 0x3BC // FREE
-#define FLAG_RECEIVED_SHOAL_SHELL_2                                 0x3BD // FREE
-#define FLAG_RECEIVED_SHOAL_SHELL_3                                 0x3BE // FREE
-#define FLAG_RECEIVED_SHOAL_SHELL_4                                 0x3BF // FREE
+#define FLAG_UNOWN_CALL                                             0x3B8 // Orchid G13: the Tanoby research team rang and the call cut off (was FLAG_RECEIVED_SHOAL_SALT_1)
+#define FLAG_UNOWN_CYNTHIA_JOINED                                   0x3B9 // Orchid G13: Cynthia left the Battle Cafe for Tanoby Ruins (was FLAG_RECEIVED_SHOAL_SALT_2)
+#define FLAG_UNOWN_MONEAN_AWAKE                                     0x3BA // Orchid G13: Monean Chamber has woken (A and ?) (was FLAG_RECEIVED_SHOAL_SALT_3)
+#define FLAG_UNOWN_LIPTOO_AWAKE                                     0x3BB // Orchid G13: Liptoo Chamber has woken (CDHOU) (was FLAG_RECEIVED_SHOAL_SALT_4)
+#define FLAG_UNOWN_WEEPTH_AWAKE                                     0x3BC // Orchid G13: Weepth Chamber has woken (NSEI) (was FLAG_RECEIVED_SHOAL_SHELL_1)
+#define FLAG_UNOWN_DILFORD_AWAKE                                    0x3BD // Orchid G13: Dilford Chamber has woken (PLJRQ) (was FLAG_RECEIVED_SHOAL_SHELL_2)
+#define FLAG_UNOWN_SCUFIB_AWAKE                                     0x3BE // Orchid G13: Scufib Chamber has woken (YTGFK) (was FLAG_RECEIVED_SHOAL_SHELL_3)
+#define FLAG_UNOWN_RIXY_AWAKE                                       0x3BF // Orchid G13: Rixy Chamber has woken (VWXMB) (was FLAG_RECEIVED_SHOAL_SHELL_4)
 #define FLAG_HIDE_ROUTE_111_SECRET_POWER_MAN                        0x3C0 // FREE
 #define FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION                       0x3C1
 #define FLAG_HIDE_LILYCOVE_DEPARTMENT_STORE_ROOFTOP_SALE_WOMAN      0x3C2 // FREE
