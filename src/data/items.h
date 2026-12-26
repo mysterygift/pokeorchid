@@ -14541,7 +14541,7 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldKey,
     },
 
-    [ITEM_ALPH_KEY] = // Orchid G13: was Key to Room 1, which nobody gives. Its icon too, for now (dev_scripts/g13_unown, option A)
+    [ITEM_ALPH_KEY] = // Orchid G13: was Key to Room 1, which nobody gives. The icon is a stone key with the Unown eye (option B, V2)
     {
         .name = ITEM_NAME("Alph Key"),
         .pluralName = ITEM_PLURAL_NAME("Alph Keys"),
@@ -14554,8 +14554,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_KeyToRoom1,
-        .iconPalette = gItemIconPalette_Key,
+        .iconPic = gItemIcon_AlphKey,
+        .iconPalette = gItemIconPalette_AlphKey,
     },
 
     [ITEM_KEY_TO_ROOM_2] =
