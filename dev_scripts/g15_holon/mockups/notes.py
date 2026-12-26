@@ -57,7 +57,7 @@ def page():
          'Every landmark, puzzle and weather path is round 3\'s, moved whole (g15_1_forest.png).'),
         ('Moved squares', 'Stern\'s landing SW (5,28), Stern (3,28), ship (1,28); the gatehouse NE (76,26); the way north NE (22,0); the volcano cave NE (77,8).'),
     ], 15))
-    out.append(('head', 'The owner\'s round 4 answers (26 December), as drawn'))
+    out.append(('head', 'The owner\'s round 4 answers (26 December), as drawn; the five floors approved by the owner'))
     out.append(('cols', [
         ('1. No Fossil Pokemon', 'None live in Ashfall Cave. Its wild Pokemon are proposed as Slugma, Magcargo, Numel and Torkoal. The fossil at the B3F dig stays as an '
          'item for Eight Island\'s Lab unless the owner says otherwise.'),

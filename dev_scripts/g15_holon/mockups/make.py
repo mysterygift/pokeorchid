@@ -238,7 +238,7 @@ def sheet_volcano():
         for p_, c_ in arrows: K.arrow(im_, p_, 3, col=c_)
         return im_, room_
     sizes = {n: (fl(n)[1].w, fl(n)[1].h) for n, _ in VO.FLOORS}
-    s.head('%s: five floors down to the volcano\'s heart (the owner, 26 Dec: several floors, bigger winding rooms, black round them)' % VO.NAME)
+    s.head('%s: five floors down to the volcano\'s heart (the owner, 26 Dec: several floors, bigger winding rooms, black round them; layout approved)' % VO.NAME)
     s.text('All on gTileset_General + one copy of gTileset_Cave (brown rock, the cave\'s own lava). ' + '; '.join('%s %d x %d, %s' % (n, *sizes[n], t) for n, t in VO.FLOORS) +
            '. Each room\'s rock fades into the cave\'s own black (vanilla\'s fill, no new tile), so the floors read as winding caves, not boxes. '
            'Wild Pokemon (proposed, no Fossil Pokemon, the owner): Slugma, Magcargo, Numel, Torkoal on the rough ground.', 16, col=K.MUTED)
