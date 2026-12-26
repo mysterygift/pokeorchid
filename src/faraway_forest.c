@@ -4,6 +4,7 @@
 #include "faraway_forest.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
+#include "fieldmap.h"
 #include "overworld.h"
 #include "pokemon.h"
 #include "random.h"

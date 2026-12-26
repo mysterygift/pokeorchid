@@ -21,12 +21,12 @@ struct HiddenGrotto
     u16 map;                // MAP_* of the grotto
     s8 x0, y0, x1, y1;      // the squares that open it (a span; a single square has x0 == x1, y0 == y1)
     u16 destMap;            // MAP_* you arrive on
-    s8 destX, destY;        // where you arrive; you keep facing the way you faced the grotto
+    s8 destX, destY;        // where you arrive (facing south, as after any warp, unless the map's ON_WARP_INTO_MAP turns you)
     u16 flag;               // must be set before the grotto opens (0: always open); until then A does nothing, as at any tree
     const u8 *text;         // NULL: the default question
 };
 
-static const u8 sText_HiddenGrotto_Default[] = _("There's a pathway between the two trees...\nshould you press through it?");
+static const u8 sText_HiddenGrotto_Default[] = _("There's a pathway between the two trees…\nshould you press through it?");
 
 static const struct HiddenGrotto sHiddenGrottos[] =
 {
@@ -72,7 +72,7 @@ void HiddenGrotto_BufferText(void)
     StringExpandPlaceholders(gStringVar4, g->text != NULL ? g->text : sText_HiddenGrotto_Default);
 }
 
-// special: through the grotto, facing on the way you faced it
+// special: through the grotto (on foot or on a bike, as you were)
 void HiddenGrotto_Warp(void)
 {
     const struct HiddenGrotto *g = &sHiddenGrottos[sCurrentGrotto];

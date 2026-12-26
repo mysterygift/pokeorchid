@@ -4,6 +4,15 @@ mapscripts HolonFarawayForest_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         special(FarawayForest_OnTransition)
     }
+    // you come in from the grotto (or back after a wrong pick) facing into the forest
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_4, 0: FarawayForest_EventScript_FaceNorth
+    ]
+}
+
+script FarawayForest_EventScript_FaceNorth {
+    turnobject(LOCALID_PLAYER, DIR_NORTH)
+    setvar(VAR_TEMP_4, 1)
 }
 
 script FarawayForest_EventScript_Gathering {

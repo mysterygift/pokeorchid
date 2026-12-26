@@ -589,6 +589,7 @@ gStdScripts_End::
 	.include "data/maps/AshfallCave_B2F/scripts.inc" @ holon-maps (G15)
 	.include "data/maps/AshfallCave_B3F/scripts.inc" @ holon-maps (G15)
 	.include "data/maps/AshfallCave_B4F/scripts.inc" @ holon-maps (G15)
+	.include "data/maps/HolonFarawayForest/scripts.inc" @ Orchid G18
 	.include "data/maps/OneIsland/scripts.inc" @ sevii-maps
 	.include "data/maps/TwoIsland/scripts.inc" @ sevii-maps
 	.include "data/maps/ThreeIsland/scripts.inc" @ sevii-maps
