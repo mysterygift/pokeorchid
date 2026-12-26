@@ -1667,14 +1667,6 @@ const u32 gBattleAnimBgImage_Swamp[] = INCGFX_U32("graphics/battle_anims/backgro
 const u16 gBattleAnimBGPalette_Swamp[] = INCGFX_U16("graphics/battle_anims/backgrounds/swampswizzle.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_Swamp[] = INCGFX_U32("graphics/battle_anims/backgrounds/swampswizzle.bin", ".smolTM");
 
-const u32 gPartyMenuBg_Gfx[] = INCGFX_U32("graphics/party_menu/bg.png", ".4bpp.smol", "-num_tiles 62 -Wnum_tiles");
-const u16 gPartyMenuBg_Pal[] = INCGFX_U16("graphics/party_menu/bg.png", ".gbapal");
-const u32 gPartyMenuBg_Tilemap[] = INCGFX_U32("graphics/party_menu/bg.bin", ".smolTM");
-
-const u32 gPartyMenuPokeball_Gfx[] = INCGFX_U32("graphics/party_menu/pokeball.png", ".4bpp.smol");
-const u32 gPartyMenuPokeballSmall_Gfx[] = INCGFX_U32("graphics/party_menu/pokeball_small.png", ".4bpp.smol"); //unused
-const u16 gPartyMenuPokeball_Pal[] = INCGFX_U16("graphics/party_menu/pokeball.png", ".gbapal");
-
 const u32 gStatusGfx_Icons[] = INCGFX_U32("graphics/interface/status_icons.png", ".4bpp.smol");
 const u16 gStatusPal_Icons[] = INCGFX_U16("graphics/interface/status_icons.png", ".gbapal");
 
@@ -1748,9 +1740,10 @@ const u32 gOrchidLineupBars_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid
 const u16 gOrchidLineup_Pal[] = INCGFX_U16("graphics/battle_interface/orchid_lineup_bars.png", ".gbapal");
 const u32 gOrchidLineupBalls_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_lineup_balls.png", ".4bpp");
 // Orchid UI: party (dev_scripts/orchid_ui/export_party.py)
-const u32 gOrchidPartySlots_Gfx[] = INCGFX_U32("graphics/party_menu/orchid_slots.png", ".4bpp");
-const u32 gOrchidPartyButtons_Gfx[] = INCGFX_U32("graphics/party_menu/orchid_buttons.png", ".4bpp");
-const u32 gOrchidPartyGrid_Gfx[] = INCGFX_U32("graphics/party_menu/orchid_grid.png", ".4bpp");
+const u32 gOrchidPartySlots_Gfx[] = INCGFX_U32("graphics/party_menu/orchid_bw2_slots.png", ".4bpp");
+const u32 gOrchidPartyBg1_Gfx[] = INCGFX_U32("graphics/party_menu/orchid_bw2_bg1.png", ".4bpp");
+const u32 gOrchidPartyFrame_Gfx[] = INCGFX_U32("graphics/party_menu/orchid_bw2_frame.png", ".4bpp");
+const u32 gOrchidPartyWeave_Gfx[] = INCGFX_U32("graphics/party_menu/orchid_bw2_weave.png", ".4bpp");
 // Orchid UI: YES/NO window (dev_scripts/orchid_ui/export_yesno.py)
 const u32 gOrchidYesNoFrame_Gfx[] = INCGFX_U32("graphics/text_window/orchid_yesno.png", ".4bpp");
 const u32 gOrchidYesNoFrameBand_Gfx[] = INCGFX_U32("graphics/text_window/orchid_yesno_band.png", ".4bpp");
