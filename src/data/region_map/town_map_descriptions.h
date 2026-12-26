@@ -118,6 +118,7 @@ static const u8 *const sTownMapDescriptions[MAPSEC_COUNT] =
     [MAPSEC_RESEARCH_TOWER] = COMPOUND_STRING("A tower where scientists study Holon's\nPower Spots and Delta Species. Visitors\nmay only go in as far as the ground floor."), // Voyages, Research Tower
     [MAPSEC_MIRAGE_FOREST] = COMPOUND_STRING("A forest west of Holon Village, where the\nship comes in. Its paths twist so much that\nthey seem to move."), // Voyages, Mirage Forest
     [MAPSEC_HOLON_LAKE] = COMPOUND_STRING("A lake south of Holon Village, ringed by\ncarved stone pillars that hum. Two stone\ndomes on its shore have long been sealed."), // Voyages, Holon Lake
+    [MAPSEC_ASHFALL_CAVE] = COMPOUND_STRING("A cave inside the volcano at the far end of\nMirage Forest. Its lower floors run hot, and\nlava glows in the deepest rooms."), // Voyages, Ashfall Cave
     [MAPSEC_FULLMOON_ISLAND] = COMPOUND_STRING("A quiet island far out at sea, reached by\nboat from Wavebreak Town. It is said to be\nat its most beautiful under a full moon."), // Voyages, Fullmoon Island
     [MAPSEC_NEWMOON_ISLAND] = COMPOUND_STRING("A dark island far out at sea, reached by\nboat from Wavebreak Town. A shadowy\nforest covers most of it."), // Voyages, Newmoon Island
 };

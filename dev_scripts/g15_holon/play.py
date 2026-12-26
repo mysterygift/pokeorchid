@@ -60,7 +60,7 @@ ITEMS = {m.group(1): int(m.group(2)) for m in re.finditer(r"(ITEM_\w+) = (\d+),"
 log = ES.log
 g = ES.Game(sys.argv[1])
 e = g.e
-TESTS = sys.argv[2:] or ["forest", "gates", "lake", "crystal", "hollow", "drake", "village", "previews", "ashfall"]   # ashfall last: it ends in Heatran's battle
+TESTS = sys.argv[2:] or ["forest", "gates", "lake", "crystal", "hollow", "drake", "village", "previews", "townmap", "ashfall"]   # ashfall last: it ends in Heatran's battle
 
 
 def setflag(name, on=True):
@@ -540,6 +540,41 @@ def t_previews():
         g.idle()
         go(folder, warp)
         log(not before and seen2() >> bit & 1, "%s: preview shown and marked seen (bit %d of mapPreviewsSeen2, shot at %s)" % (folder, bit, shot))
+
+
+def t_townmap():
+    """Ashfall Cave has its own spot on the Holon map, cell (16, 11), two east of Mirage Forest and joined to it by a route
+    line. As in vanilla caves, the cursor starts where the player came in (Mirage Forest); RIGHT twice reaches the cave."""
+    go("HolonMirageForest_East", 0)                   # on the cave mouth: step off and back in, so the way out is recorded
+    walk("HolonMirageForest_East", (77, 9), live=True)
+    for _ in range(6):
+        if here("AshfallCave_1F"):
+            break
+        e.press("UP", hold=8, after=60)
+    for _ in range(40):
+        if here("AshfallCave_1F") and (e.r32(e.sym("gMain") + 4) & ~1) == e.sym("CB2_Overworld") & ~1 and not g.busy():
+            break
+        e.frames(10)
+    log(here("AshfallCave_1F"), "walked into Ashfall Cave from Mirage Forest: %s" % (g.pos(),))
+    e.write(e.sym("gMain") + 4, struct.pack("<I", e.sym("CB2_OpenFlyMap") | 1))
+    e.frames(240)
+    ids = [m["id"] for m in json.load(open("src/data/region_map/region_map_sections.json"))["map_sections"]]
+    rm = e.r32(e.sym("sRegionMap"))
+    at = lambda: (struct.unpack("<H", e.read(rm, 2))[0], struct.unpack("<H", e.read(rm + 0x54, 2))[0],
+                  struct.unpack("<H", e.read(rm + 0x56, 2))[0])
+    sec, cx, cy = at()
+    log(sec == ids.index("MAPSEC_MIRAGE_FOREST"), "the cursor starts on the way in, Mirage Forest: %s at (%d, %d)" % (ids[sec], cx, cy))
+    e.press("RIGHT", after=40); e.press("RIGHT", after=60)
+    sec, cx, cy = at()
+    g.shot("townmap_ashfall")
+    log(sec == ids.index("MAPSEC_ASHFALL_CAVE") and (cx, cy) == (16 + 1, 11 + 2),
+        "two to the right is Ashfall Cave's own spot: %s at (%d, %d)" % (ids[sec], cx, cy))
+    e.press("B", after=120)
+    for _ in range(20):
+        if (e.r32(e.sym("gMain") + 4) & ~1) == e.sym("CB2_Overworld") & ~1:
+            break
+        e.press("B", after=40)
+    g.wait(30)
 
 
 def t_drake():

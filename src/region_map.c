@@ -378,7 +378,7 @@ static const u16 ALIGNED(4) sRegionMapHolon_Pal[] = INCGFX_U16("graphics/pokenav
 static const u32 sRegionMapHolon_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_holon.png", ".8bpp.smol", "-num_tiles 255 -Wnum_tiles");
 static const u32 sRegionMapHolon_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_holon.bin", ".smolTM");
 static const u16 ALIGNED(4) sPokedexAreaMapHolon_Pal[] = INCGFX_U16("graphics/pokedex/region_map_holon.pal", ".gbapal");
-static const u32 sPokedexAreaMapHolon_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_holon.png", ".8bpp.smol", "-num_tiles 256 -Wnum_tiles");
+static const u32 sPokedexAreaMapHolon_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_holon.png", ".8bpp.smol", "-num_tiles 255 -Wnum_tiles");
 // Newmoon + Fullmoon share one map: the Gen 4 Sinnoh map redrawn Gen 3-style, under Eon's intro clouds
 // (dev_scripts/voyages/regionmap/sinnoh_moons.py).
 static const u16 ALIGNED(4) sRegionMapSinnoh_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_sinnoh.pal", ".gbapal");

@@ -129,15 +129,17 @@ static const struct OrchidMapTube sOrchidMapTubes_Eon[] =
 static const struct OrchidMapNode sOrchidMapNodes_Holon[] =
 {
     { 10,  9, FALSE, MAPSEC_HOLON_VILLAGE,        0x012 },
-    { 14, 11, TRUE,  MAPSEC_MIRAGE_FOREST,        0x020 },
+    { 14, 11, TRUE,  MAPSEC_MIRAGE_FOREST,        0x810 },
     {  8,  1, TRUE,  MAPSEC_RESEARCH_TOWER,       0x820 },
     {  2, 13, TRUE,  MAPSEC_HOLON_LAKE,           0x41E },
+    { 16, 11, TRUE,  MAPSEC_ASHFALL_CAVE,         0x01E },
 };
 
 static const u32 sOrchidMapComponents_Holon[] =
 {
     0x0000D, // MAPSEC_HOLON_LAKE, MAPSEC_HOLON_VILLAGE, MAPSEC_RESEARCH_TOWER
     0x00003, // MAPSEC_HOLON_VILLAGE, MAPSEC_MIRAGE_FOREST
+    0x00012, // MAPSEC_ASHFALL_CAVE, MAPSEC_MIRAGE_FOREST
 };
 
 static const struct OrchidMapTube sOrchidMapTubes_Holon[] =
@@ -158,6 +160,7 @@ static const struct OrchidMapTube sOrchidMapTubes_Holon[] =
     {  8, 10, FALSE, 0, 0x014 },
     { 14, 10, FALSE, 1, 0x014 },
     {  8, 11, FALSE, 0, 0x014 },
+    { 15, 11, FALSE, 2, 0x011 },
     {  8, 12, FALSE, 0, 0x014 },
     {  3, 13, FALSE, 0, 0x011 },
     {  4, 13, FALSE, 0, 0x011 },
@@ -166,8 +169,8 @@ static const struct OrchidMapTube sOrchidMapTubes_Holon[] =
     {  7, 13, FALSE, 0, 0x011 },
     {  8, 13, FALSE, 0, 0x01A },
 };
-#define ORCHID_V2_NODES_Holon 4
-#define ORCHID_V2_TUBES_Holon 23
+#define ORCHID_V2_NODES_Holon 5
+#define ORCHID_V2_TUBES_Holon 24
 
 static const struct OrchidMapNode sOrchidMapNodes_Sinnoh[] =
 {
