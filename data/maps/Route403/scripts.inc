@@ -122,6 +122,42 @@ Route403_EventScript_Isidor::
 	return
 
 
+Route403_EventScript_Arguing::
+# 138 "data/maps/Route403/scripts.pory"
+	lockall
+# 139 "data/maps/Route403/scripts.pory"
+	applymovement LOCALID_ROUTE403_GRUNT_M, Route403_EventScript_Arguing_Movement_0
+# 140 "data/maps/Route403/scripts.pory"
+	applymovement LOCALID_ROUTE403_GRUNT_F, Route403_EventScript_Arguing_Movement_1
+# 141 "data/maps/Route403/scripts.pory"
+	waitmovement 0
+# 142 "data/maps/Route403/scripts.pory"
+	msgbox Route403_EventScript_Arguing_Text_0
+# 143 "data/maps/Route403/scripts.pory"
+	msgbox Route403_EventScript_Arguing_Text_1
+# 144 "data/maps/Route403/scripts.pory"
+	msgbox Route403_EventScript_Arguing_Text_2
+# 145 "data/maps/Route403/scripts.pory"
+	msgbox Route403_EventScript_Arguing_Text_3
+# 146 "data/maps/Route403/scripts.pory"
+	closemessage
+# 147 "data/maps/Route403/scripts.pory"
+	applymovement LOCALID_ROUTE403_GRUNT_F, Route403_EventScript_Arguing_Movement_2
+# 148 "data/maps/Route403/scripts.pory"
+	waitmovement 0
+# 149 "data/maps/Route403/scripts.pory"
+	msgbox Route403_EventScript_Arguing_Text_4
+# 150 "data/maps/Route403/scripts.pory"
+	closemessage
+# 151 "data/maps/Route403/scripts.pory"
+	applymovement LOCALID_ROUTE403_GRUNT_F, Route403_EventScript_Arguing_Movement_1
+# 152 "data/maps/Route403/scripts.pory"
+	waitmovement 0
+# 153 "data/maps/Route403/scripts.pory"
+	releaseall
+	return
+
+
 # 38 "data/maps/Route403/scripts.pory"
 Route403_EventScript_Guardian_Movement_0:
 # 38 "data/maps/Route403/scripts.pory"
@@ -139,6 +175,24 @@ Route403_EventScript_Guardian_Movement_1:
 # 40 "data/maps/Route403/scripts.pory"
 	walk_right
 # 40 "data/maps/Route403/scripts.pory"
+	face_down
+	step_end
+
+# 139 "data/maps/Route403/scripts.pory"
+Route403_EventScript_Arguing_Movement_0:
+# 139 "data/maps/Route403/scripts.pory"
+	face_right
+	step_end
+
+# 140 "data/maps/Route403/scripts.pory"
+Route403_EventScript_Arguing_Movement_1:
+# 140 "data/maps/Route403/scripts.pory"
+	face_left
+	step_end
+
+# 147 "data/maps/Route403/scripts.pory"
+Route403_EventScript_Arguing_Movement_2:
+# 147 "data/maps/Route403/scripts.pory"
 	face_down
 	step_end
 
@@ -180,6 +234,34 @@ Route403_EventScript_Guardian_Text_3:
 # 34 "data/maps/Route403/scripts.pory"
 	.string "I've stood here forty years and never\n"
 	.string "stepped aside. Go on, Outsider.$"
+
+Route403_EventScript_Arguing_Text_0:
+# 142 "data/maps/Route403/scripts.pory"
+	.string "Grunt: Look at it! Sand! Miles of it!\p"
+	.string "I joined Torrent to protect the sea.\n"
+	.string "That's what it said. Protect the sea.\l"
+	.string "And he's got me digging about in a\l"
+	.string "desert.$"
+
+Route403_EventScript_Arguing_Text_1:
+# 143 "data/maps/Route403/scripts.pory"
+	.string "Grunt: Keep your voice down. The boss\n"
+	.string "knows what he's doing.$"
+
+Route403_EventScript_Arguing_Text_2:
+# 144 "data/maps/Route403/scripts.pory"
+	.string "Grunt: Does he? Then why won't he say?\n"
+	.string "Ask him what the sea gets out of a hole\l"
+	.string "in the sand. Go on. Ask him.$"
+
+Route403_EventScript_Arguing_Text_3:
+# 145 "data/maps/Route403/scripts.pory"
+	.string "Grunt: …$"
+
+Route403_EventScript_Arguing_Text_4:
+# 149 "data/maps/Route403/scripts.pory"
+	.string "Grunt: And YOU can stop listening,\n"
+	.string "{PLAYER}. This is a private argument.$"
 
 Route403_Text_GuardianDefeat::
 # 47 "data/maps/Route403/scripts.pory"

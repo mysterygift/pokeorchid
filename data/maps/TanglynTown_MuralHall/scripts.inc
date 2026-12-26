@@ -114,54 +114,54 @@ TanglynTown_MuralHall_EventScript_SeenAll_11:
 
 
 TanglynTown_MuralHall_EventScript_Mural6::
-# 55 "data/maps/TanglynTown_MuralHall/scripts.pory"
-	lockall
 # 56 "data/maps/TanglynTown_MuralHall/scripts.pory"
+	lockall
+# 57 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	goto_if_set FLAG_TEAM_TORRENT_FINISHED, TanglynTown_MuralHall_EventScript_Mural6_2
-# 59 "data/maps/TanglynTown_MuralHall/scripts.pory"
+# 60 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	msgbox TanglynTown_MuralHall_EventScript_Mural6_Text_1
 TanglynTown_MuralHall_EventScript_Mural6_1:
-# 61 "data/maps/TanglynTown_MuralHall/scripts.pory"
+# 62 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	releaseall
 	return
 
 TanglynTown_MuralHall_EventScript_Mural6_2:
-# 57 "data/maps/TanglynTown_MuralHall/scripts.pory"
+# 58 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	msgbox TanglynTown_MuralHall_EventScript_Mural6_Text_0
 	goto TanglynTown_MuralHall_EventScript_Mural6_1
 
 
 TanglynTown_MuralHall_EventScript_Maren::
-# 65 "data/maps/TanglynTown_MuralHall/scripts.pory"
-	lock
 # 66 "data/maps/TanglynTown_MuralHall/scripts.pory"
-	faceplayer
+	lock
 # 67 "data/maps/TanglynTown_MuralHall/scripts.pory"
-	msgbox TanglynTown_MuralHall_EventScript_Maren_Text_0
+	faceplayer
 # 68 "data/maps/TanglynTown_MuralHall/scripts.pory"
+	msgbox TanglynTown_MuralHall_EventScript_Maren_Text_0
+# 69 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	goto_if_set FLAG_TEAM_TORRENT_FINISHED, TanglynTown_MuralHall_EventScript_Maren_2
-# 70 "data/maps/TanglynTown_MuralHall/scripts.pory"
-	goto_if_set FLAG_TIKSI_SAW_MURALS, TanglynTown_MuralHall_EventScript_Maren_3
+# 72 "data/maps/TanglynTown_MuralHall/scripts.pory"
+	msgbox TanglynTown_MuralHall_EventScript_Maren_Text_2
 # 73 "data/maps/TanglynTown_MuralHall/scripts.pory"
-	msgbox TanglynTown_MuralHall_EventScript_Maren_Text_3
+	goto_if_unset FLAG_TIKSI_SAW_MURALS, TanglynTown_MuralHall_EventScript_Maren_5
 TanglynTown_MuralHall_EventScript_Maren_1:
-# 75 "data/maps/TanglynTown_MuralHall/scripts.pory"
+# 77 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	release
 	return
 
 TanglynTown_MuralHall_EventScript_Maren_2:
-# 69 "data/maps/TanglynTown_MuralHall/scripts.pory"
+# 70 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	msgbox TanglynTown_MuralHall_EventScript_Maren_Text_1
 	goto TanglynTown_MuralHall_EventScript_Maren_1
 
-TanglynTown_MuralHall_EventScript_Maren_3:
-# 71 "data/maps/TanglynTown_MuralHall/scripts.pory"
-	msgbox TanglynTown_MuralHall_EventScript_Maren_Text_2
+TanglynTown_MuralHall_EventScript_Maren_5:
+# 74 "data/maps/TanglynTown_MuralHall/scripts.pory"
+	msgbox TanglynTown_MuralHall_EventScript_Maren_Text_3
 	goto TanglynTown_MuralHall_EventScript_Maren_1
 
 
 TanglynTown_MuralHall_EventScript_Girl::
-# 79 "data/maps/TanglynTown_MuralHall/scripts.pory"
+# 81 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	msgbox TanglynTown_MuralHall_EventScript_Girl_Text_0, MSGBOX_NPC
 	return
 
@@ -223,28 +223,33 @@ TanglynTown_MuralHall_EventScript_SeenAll_Text_0:
 	.string "It must want somebody who's met them.$"
 
 TanglynTown_MuralHall_EventScript_Mural6_Text_0:
-# 57 "data/maps/TanglynTown_MuralHall/scripts.pory"
-	.string "The white has been cleaned off. Three\n"
-	.string "lakes, seen from above, each with one\l"
-	.string "small island.\p"
+# 58 "data/maps/TanglynTown_MuralHall/scripts.pory"
+	.string "The white has been cleaned off. Behind\n"
+	.string "it is a sixth giant, far bigger than the\l"
+	.string "other five, with ropes of stone wound\l"
+	.string "round its arms. Its eyes are shut.\p"
+	.string "Under its feet are three lakes, seen\n"
+	.string "from above, each with one small island.\p"
 	.string "A red ring round the first, by a city\n"
 	.string "with trees all round it. A gold one round\l"
 	.string "the second, under a long cliff. A blue\l"
 	.string "one round the third, out on a point, with\l"
 	.string "the sea on three sides.\p"
 	.string "Somebody small is floating over each of\n"
-	.string "them, and all three have their eyes\l"
-	.string "shut.$"
+	.string "them, and all three have their eyes shut\l"
+	.string "too.$"
 
 TanglynTown_MuralHall_EventScript_Mural6_Text_1:
-# 59 "data/maps/TanglynTown_MuralHall/scripts.pory"
+# 60 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	.string "This one has been painted over, quickly,\n"
-	.string "by somebody in a hurry. Three rings show\l"
-	.string "through the white. One red, one blue,\l"
-	.string "one gold.$"
+	.string "by somebody in a hurry.\p"
+	.string "A shape shows through the white, far\n"
+	.string "bigger than any of the five, with its\l"
+	.string "arms spread wide. Three rings show at\l"
+	.string "its feet. One red, one blue, one gold.$"
 
 TanglynTown_MuralHall_EventScript_Maren_Text_0:
-# 67 "data/maps/TanglynTown_MuralHall/scripts.pory"
+# 68 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	.string "Maren: You've met two of the giants,\n"
 	.string "Outsider. Then you've a right to see\l"
 	.string "them all.\p"
@@ -258,7 +263,7 @@ TanglynTown_MuralHall_EventScript_Maren_Text_0:
 	.string "the stair began.$"
 
 TanglynTown_MuralHall_EventScript_Maren_Text_1:
-# 69 "data/maps/TanglynTown_MuralHall/scripts.pory"
+# 70 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	.string "Maren: The sixth one's clean, Outsider!\n"
 	.string "The night the storm stopped, the white\l"
 	.string "came off in my hands. All of it.\p"
@@ -269,20 +274,31 @@ TanglynTown_MuralHall_EventScript_Maren_Text_1:
 	.string "I'd go at once, if I were you.$"
 
 TanglynTown_MuralHall_EventScript_Maren_Text_2:
-# 71 "data/maps/TanglynTown_MuralHall/scripts.pory"
-	.string "Maren: The sixth? It was like that when\n"
-	.string "my grandmother got here. I've started\l"
-	.string "to clean one corner. It's slow. There's\l"
-	.string "water behind it, I think. Three lots of\l"
-	.string "water.$"
+# 72 "data/maps/TanglynTown_MuralHall/scripts.pory"
+	.string "Maren: And the big one at the top,\n"
+	.string "above the five? That's the king of the\l"
+	.string "giants. It was here before them. It\l"
+	.string "made them.\p"
+	.string "When the land was in pieces, the king\n"
+	.string "pulled it together with ropes of stone,\l"
+	.string "and lay down under it to hold it still.\l"
+	.string "The five were set to sleep round it, to\l"
+	.string "keep it company.\p"
+	.string "The old saying goes like this. If all\n"
+	.string "five wake together, the king wakes. And\l"
+	.string "when the king wakes, the land moves\l"
+	.string "again.\p"
+	.string "Somebody painted over it, a long time\n"
+	.string "ago. I've always thought they were\l"
+	.string "afraid of somebody reading it.$"
 
 TanglynTown_MuralHall_EventScript_Maren_Text_3:
-# 73 "data/maps/TanglynTown_MuralHall/scripts.pory"
+# 74 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	.string "Maren: Look at each of the five, and\n"
 	.string "take your time. Nobody ever does.$"
 
 TanglynTown_MuralHall_EventScript_Girl_Text_0:
-# 79 "data/maps/TanglynTown_MuralHall/scripts.pory"
+# 81 "data/maps/TanglynTown_MuralHall/scripts.pory"
 	.string "I like the one with the rings best,\n"
 	.string "because nobody can tell me I'm wrong\l"
 	.string "about it, Outsider.$"

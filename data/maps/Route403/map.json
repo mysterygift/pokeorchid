@@ -168,6 +168,34 @@
       "trainer_sight_or_berry_tree_id": "ITEM_MAX_ELIXIR",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE403_MAX_ELIXIR"
+    },
+    {
+      "local_id": "LOCALID_ROUTE403_GRUNT_M",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "x": 13,
+      "y": 72,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route403_EventScript_Arguing",
+      "flag": "FLAG_TEAM_TORRENT_FINISHED"
+    },
+    {
+      "local_id": "LOCALID_ROUTE403_GRUNT_F",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
+      "x": 14,
+      "y": 72,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route403_EventScript_Arguing",
+      "flag": "FLAG_TEAM_TORRENT_FINISHED"
     }
   ],
   "warp_events": [

@@ -35,8 +35,8 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_HOLON_SAILOR",
-      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "local_id": "LOCALID_HOLON_STERN",
+      "graphics_id": "OBJ_EVENT_GFX_DRAKE",
       "x": 3,
       "y": 36,
       "elevation": 4,
@@ -45,7 +45,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Voyage_EventScript_Sailor",
+      "script": "SternHolon_EventScript_Jetty",
       "flag": "0"
     },
     {

@@ -59,7 +59,16 @@ script SnowboundLodge_EventScript_Impostor {
     removeobject(LOCALID_LODGE_IMPOSTOR)
     fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("He ran out into the snow, still in the suit."))
+    call(SnowboundLodge_EventScript_Pass)
     release
+}
+
+// G10, beat 11: the impostor's Torrent pass gets the player past the guards at Mt. Drake's North Face, with Haru
+script SnowboundLodge_EventScript_Pass {
+    if (!flag(FLAG_TIKSI_TORRENT_PASS)) {
+        msgbox(format("Something fell out of his pocket on the way. A card on a cord.\pTeam Torrent's mark is on the front, and on the back: “Let this one up. M.”\p{PLAYER} picked up the Torrent pass."))
+        setflag(FLAG_TIKSI_TORRENT_PASS)
+    }
 }
 
 text SnowboundLodge_Text_ImpostorDefeat {
@@ -74,7 +83,8 @@ script SnowboundLodge_EventScript_President {
         release
         end
     }
-    msgbox(format("Thank you, Outsider. They took me off the boat in March, and I've been kept here ever since.\pThey needed my name on the orders. Years ago Silph built a signal set for the mines. It sends a call through solid rock, so the diggers can talk through a mountain.\pTeam Torrent wanted one, with the cable to run it. They made me sign for it, and sent him to Ube in my suit to see it delivered.\pI can't think what anybody wants with a signal through rock on top of Mt. Drake. I don't like it.\pI'm going home. Come up to the top floor when you're in Ube. I'll make the tea properly."))
+    call(SnowboundLodge_EventScript_Pass)
+    msgbox(format("Thank you, Outsider. They took me off the boat in March, and I've been kept here ever since.\pThey needed my name on the orders. Years ago Silph built a signal set for the mines. It sends a call through solid rock, so the diggers can talk through a mountain.\pTeam Torrent wanted one, with the cable to run it. They made me sign for it, and sent him to Ube in my suit to see it delivered.\pI can't think what anybody wants with a signal through rock on top of Mt. Drake. I don't like it.\pThat pass will get you up the mountain, I should think. They showed it to me often enough.\pI'm going home. Come up to the top floor when you're in Ube. I'll make the tea properly."))
     closemessage
     fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_EXIT)

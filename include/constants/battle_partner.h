@@ -8,6 +8,7 @@
 #define PARTNER_BRAM 3
 #define PARTNER_MELATI 4
 #define PARTNER_HARU_DESALINATION 5
-#define PARTNER_COUNT 6
+#define PARTNER_HARU_TIKSI 6 // G10: Haru beside the player at the North Face cave
+#define PARTNER_COUNT 7
 
 #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H

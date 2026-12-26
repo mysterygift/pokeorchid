@@ -492,6 +492,8 @@ enum
     OBJ_EVENT_GFX_MATT,           // Orchid: Matt, Team Torrent's leader (dev_scripts/matt_sprite/overworld.py)
     OBJ_EVENT_GFX_MARLIN_PALLET,  // Orchid: a pallet of water drums in Marlin Co.'s Unit 2, pushed like a boulder (dev_scripts/water_plant/w7_sprites.py)
     OBJ_EVENT_GFX_LINDEN,         // Orchid: Linden, the Head Gardener (dev_scripts/battle_garden/linden.py)
+    OBJ_EVENT_GFX_SIGNAL_MACHINE, // Orchid G10: Silph's signal set at the Tiksi Temple pool, running (dev_scripts/g10_tiksi/machine.py, V1)
+    OBJ_EVENT_GFX_SIGNAL_MACHINE_DEAD, // Orchid G10: and with its cable pulled
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -735,6 +737,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_MATT                    0x1177 // Orchid: Matt, Team Torrent's leader (dev_scripts/matt_sprite/overworld.py)
 #define OBJ_EVENT_PAL_TAG_MARLIN_PALLET           0x117A // Orchid: Marlin Co.'s pallets of water drums (dev_scripts/water_plant/w7_sprites.py)
 #define OBJ_EVENT_PAL_TAG_LINDEN                  0x1179 // Orchid: Linden, the Head Gardener (dev_scripts/battle_garden/linden.py)
+#define OBJ_EVENT_PAL_TAG_SIGNAL_MACHINE          0x117B // Orchid G10: Silph's signal set at the Tiksi Temple (dev_scripts/g10_tiksi/machine.py)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

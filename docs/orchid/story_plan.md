@@ -318,6 +318,23 @@ further Matt goes, the less she can follow him. She tells him it isn't what he (
 **Changes to what's built (X9):** the netted pool and "the lion of the sea" go, and Matt's reason changes. Regigigas could
 be met later at the Temple, once you have all five giants with you.
 
+### As built in G10 (26 December 2026)
+
+Scripts in the Tiksi maps; proof `dev_scripts/g10_tiksi/play.py` (every beat in order, then Merapura and the floors
+afterwards). The owner hasn't played it.
+- **Beats 1 to 16** are all in. Ines (Gavani's Guardian) tells beat 3 when you come out of Gavani Path after the giant.
+  Maren (now a woman) keeps the Mural Hall, and the sixth mural is painted over. Rimba's cages are crates.
+- **The Torrent pass is a flag,** not a key item. The impostor drops it at the Lodge. Haru then leaves Base Camp and
+  meets you at the North Face cave, where you and he battle the two guards together (three Pokémon each, as at
+  Ferrum Shrine). After that the 2F pocket opens with the Sneasler climb.
+- **Shelly** is on the West Face above Ferrum Shrine until you talk to her. Rimba needs that talk first, and the Peak
+  needs Rimba.
+- **The Temple** has Silph's signal machine (V1, Silph's set, the owner's pick). Matt's reason is Regigigas. The pool
+  isn't netted any more, but Merapura rises from it exactly as before once Matt is gone; the text only hints at it
+  ("something in the pool turned over once").
+- **Not built: Regigigas.** Proposed: met at the Temple hall once you have all five giants in your party, behind the
+  machine's empty place.
+
 ### Where the false President goes (decided: the Snowbound Lodge)
 
 Beat 11, above.
@@ -468,6 +485,17 @@ which ties in with Eight Island's Lab.
    kept apart from the troubles of the world and protected by an energy that wells up from its Power Spots. He has kept
    it secret for thirty years. He sails you there himself from Wavebreak, because the old sailor's boat now waits for the
    Sevii Arc.
+
+**As built in G14 (26 December 2026):**
+- **Beats 1 and 2** happen together, the first time you sail home from Furong after Matt, or at Wavebreak's dock if you
+  came back another way. Stern looks at your lead Pokémon, then takes you straight to his house: **Corral City's House
+  2**, where the sailor lodger lives. `FLAG_STERN_INVITED`.
+- **Beat 3:** he unrolls the map. He found it at seventeen in an old sea chest, and a typhoon later took him through
+  the reefs it shows (matching Pak's story, if you've heard it). He names Holon and the Power Spots, and leaves for his
+  ship. `FLAG_VOYAGE_HOLON`.
+- **Wavebreak:** Stern now asks Tiksi, Holon or Not now. Holon needs the Import License; without it he sends you to
+  City Hall. At Mirage Forest's jetty Stern (in place of the old sailor) takes you home.
+- **No password:** `DELTA` is gone from the old sailor's voyages. In P1 Stern tells of the island but keeps its name.
 
 **This changes Tycoon Pak's first part (P1),** which is built: Delta Pokémon are sold in Tosa there, and Holon's word comes
 from Stern at the end of it. P1 needs a new middle with no Delta Pokémon in it. Pak's link to Holon stays, as the money
@@ -683,11 +711,11 @@ White Rock is Mossdeep's small white rock, recoloured, in a nook.
 | **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings. **Built 25 December**, Ranger corners and the wall's photos too (see "Built: G7" in section 1), proven headless (`dev_scripts/g7_palm_quests/play.py`, 71 checks); the owner hasn't played it | W7 for the findings wall |
 | **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening. **Built 25 December** (see section 5), played headless; the owner hasn't played it | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |
-| **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten | G9 |
+| **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten. **Built 26 December** (see "As built in G10" in section 6), proven headless (`dev_scripts/g10_tiksi/play.py`); the owner hasn't played it, and the new teams are untested for balance | G9 |
 | **G11** | Tiksi's climbing race. **Built 25 December** (see "Good days in Tiksi"), played in the emulator; the owner hasn't raced it yet | Nothing |
 | **G12** | Tanoby Delta's tiles and sprites | The tile session's mockups |
 | **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then. **Scripting built 25 December** (`g13_unown.md`); art in mockups | G12, and Holon (G16) |
-| **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 |
+| **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship. **Built 26 December** (see "As built in G14" in section 9), proven headless with G10's play.py (beats b18 to b20); the owner hasn't played it | G10 |
 | **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
 | **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
 | **G17** | Jirachi: the White Rock and the Wish Tag, on the mountain G19 builds. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms. **Built 26 December** (section 10) | G19 (Mt. Batok up to the summit), G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |

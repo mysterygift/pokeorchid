@@ -98,6 +98,15 @@ script WavebreakTown_EventScript_Stern {
             call(ChoiTiksi_EventScript_NightmareAgain)
         }
     }
+    // G14: after Matt, Stern takes the player home to Corral City (if they didn't sail back with him), then sails
+    // to Holon as well as Tiksi (data/scripts/stern_holon.pory)
+    call(SternHolon_EventScript_InviteDue)
+    if (var(VAR_RESULT) == TRUE) {
+        goto(SternHolon_EventScript_Invite)
+    }
+    if (flag(FLAG_VOYAGE_HOLON)) {
+        goto(SternHolon_EventScript_WhereTo)
+    }
     msgbox(format("She still floats, and I know the course. Shall we sail for Tiksi?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == NO) {
         msgbox(format("Take your time. I'll see to her engine."))

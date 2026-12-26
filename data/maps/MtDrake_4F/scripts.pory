@@ -29,11 +29,11 @@ script MtDrake_4F_EventScript_Grunt10 {
 }
 
 text MtDrake_4F_Text_Grunt10Intro {
-    format("Stop right there! Brine said nobody goes up while the boss is fishing.")
+    format("Stop right there! Brine said nobody goes up while the boss is working.")
 }
 
 text MtDrake_4F_Text_Grunt10Defeat {
-    format("Fishing. Did I say fishing?")
+    format("Working on what? Don't ask me. Nobody tells me anything.")
 }
 
 text MtDrake_4F_Text_Grunt10Post {
@@ -46,7 +46,7 @@ script MtDrake_4F_EventScript_Brine {
 }
 
 text MtDrake_4F_Text_BrineIntro {
-    format("Brine: {PLAYER}. Shelly had a page on you. She thought this was all about trees.\pI do the accounts, so I know what it's about. I get paid when the net comes up. Not before.")
+    format("Brine: {PLAYER}. Shelly went past me an hour ago. I let her. I'm not paid to stop Shelly.\pI'm paid to stop you. I do the accounts: cable, chain, a Silph machine and a President's signature. I know what all of it cost.\pI don't ask what it's for. That's why I'm still here.")
 }
 
 text MtDrake_4F_Text_BrineDefeat {
@@ -55,4 +55,9 @@ text MtDrake_4F_Text_BrineDefeat {
 
 text MtDrake_4F_Text_BrinePost {
     format("Brine: Go on up. He's expecting you. He's been expecting you since you set foot in Tiksi.\pAsk him who woke the giants. Then ask yourself.")
+}
+
+// G10, beat 13: this one sat down an hour ago
+script MtDrake_4F_EventScript_SatDown {
+    msgbox(format("We sat down. Brine came past and wrote our names in his book. Let him.\pShelly went up to talk to the boss. She hasn't come back down."), MSGBOX_NPC)
 }

@@ -1,23 +1,28 @@
-// The top of the Tiksi Temple, and the end of Team Torrent. Matt has something in a net in the pool. Beating Matt sets FLAG_TEAM_TORRENT_FINISHED
-// (the Juran casino, the League's scouts and the Battle Park's gatehouse read it) and FLAG_SYS_TIKSI_STORY_CLEAR (the Trainer Card's star).
-// What's in the pool is only drawn, as a shape under the net: it's Merapura, the lion of the sea. It tears free and goes
-// down to the sea. From the next visit on it's back in the pool (FLAG_TEMP_13), until it's caught (FLAG_CAUGHT_MERAPURA).
-// Beaten or run from, it sinks away and is back the next time the player comes up.
+// G10 (story_plan.md, Tiksi beats 15 and 16): the top of the Tiksi Temple, and the end of Team Torrent. Matt has set up Silph's
+// signal machine at the pool, whose water goes down through the mountain to the sea. Its call wakes the five giants, and he
+// means them to wake the king under the land. Beating Matt sets FLAG_TEAM_TORRENT_FINISHED (the Juran casino, the League's
+// scouts and the Battle Park's gatehouse read it) and FLAG_SYS_TIKSI_STORY_CLEAR (the Trainer Card's star). Then the player
+// pulls the cable, as Shelly said (MtDrake_Peak), and the machine dies.
+// The machine is LOCALID_TEMPLE_MACHINE, running, then LOCALID_TEMPLE_MACHINE_DEAD (FLAG_TEMP_15). Both are a stand-in sprite
+// until the owner picks one (dev_scripts/g10_tiksi/machine.py).
+// Merapura (X11): when the sea comes back, something turns over in the pool. From the next visit on it's there (FLAG_TEMP_13),
+// until it's caught (FLAG_CAUGHT_MERAPURA). Beaten or run from, it sinks away and is back the next time the player comes up.
 mapscripts TiksiTemple_Hall_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_TEMP_11) // Haru
         setflag(FLAG_TEMP_12) // the two officers
+        setflag(FLAG_TEMP_14) // Shelly
         if (flag(FLAG_SYS_TIKSI_STORY_CLEAR)) {
             setvar(VAR_TEMP_1, 1) // no more scene on the steps
             if (!flag(FLAG_CAUGHT_MERAPURA)) {
-                setflag(FLAG_TEMP_13) // Merapura is back in the pool this visit
+                setflag(FLAG_TEMP_13) // Merapura is in the pool this visit
             }
+        } else {
+            setflag(FLAG_TEMP_15) // the dead machine
         }
     }
     MAP_SCRIPT_ON_LOAD {
-        if (flag(FLAG_SYS_TIKSI_STORY_CLEAR)) {
-            call(TiksiTemple_Hall_EventScript_EmptyPool)
-        }
+        call(TiksiTemple_Hall_EventScript_EmptyPool)
     }
 }
 
@@ -52,40 +57,72 @@ script TiksiTemple_Hall_EventScript_Matt {
     goto(TiksiTemple_Hall_EventScript_MattScene)
 }
 
+// The machine, before Matt. Never reached (the steps' scene comes first), but just in case.
+script TiksiTemple_Hall_EventScript_Machine {
+    msgbox(format("A Silph machine, humming. Its cable runs over the edge and down into the water."), MSGBOX_SIGN)
+}
+
+script TiksiTemple_Hall_EventScript_MachineDead {
+    msgbox(format("Silph's machine, cold and quiet. Its cable lies in a heap where you pulled it out."), MSGBOX_SIGN)
+}
+
 // The player is on the top step, below Matt.
 script TiksiTemple_Hall_EventScript_MattScene {
     setvar(VAR_TEMP_1, 1)
     applymovement(LOCALID_PLAYER, moves(walk_up))
     waitmovement(0)
-    msgbox(format("Matt: Look at it. It doesn't fight. It just waits."))
+    msgbox(format("A low hum comes from the machine. Five notes, the same five, over and over."))
+    msgbox(format("Matt: Hear that? They've been answering since you woke the last one."))
     closemessage
     delay(20)
     applymovement(LOCALID_TEMPLE_MATT, moves(face_down, delay_16))
     waitmovement(0)
     playbgm(MUS_ENCOUNTER_AQUA, FALSE)
-    msgbox(format("Matt: So. {PLAYER}. All the way from Tosa to the top of the world.\pFive giants, and a Guardian at every door. They'd never have opened for me. For you, they did.\pSo I let you get on with it. Every giant you woke shook the sea. And every time it shook, THIS came a little closer, to see why."))
-    msgbox(format("Matt: It was lying in the mouth of Tosa's harbour before there was a harbour. The lion of the sea. And now it's in my net.\pWhoever keeps it keeps the harbour. Every ship, every crate, every cage. I'll never have to smuggle anything again. They'll ask ME.\pArchie wanted to save the sea. I only want to own it. Out of my way, {PLAYER}."))
+    msgbox(format("Matt: So. {PLAYER}. All the way from Tosa to the top of the world.\pFive giants, and a Guardian at every door. They'd never have opened for me. They opened for you. So I let you wake them, one after another, and I counted."))
+    msgbox(format("Matt: Do you know what lies under Tiksi? Under Tosa, under all of it?\pThe one who made the giants. The king, who dragged the land together with ropes of stone before there was a single person to stand on it.\pWhen all five call, the king wakes. And what it pulled together, it can pull apart."))
+    closemessage
+    playse(SE_M_EARTHQUAKE)
+    call(TiksiTemple_Hall_EventScript_Shake)
+    msgbox(format("The whole mountain shook. Far below, the sea was drawing back from the shore."))
+    msgbox(format("Matt: I've read every page Hisui left behind. It was better then. The land belonged to the Pokémon, and people kept to the edges of it, and were afraid, and were right to be.\pLook what we've done since. Every coast is a harbour. Every forest is a timber yard. Every Pokémon is a price on a crate. I should know. I sold half of them."))
+    msgbox(format("Matt: People are a sickness on the Pokémon's world, {PLAYER}. Me as well. I'm not asking to be spared.\pLet the land go under. Let something new come up out of the sea, with no roads on it, no boats, no us. Only them.\pArchie wanted to give the sea back to the Pokémon. I'm giving them everything. Out of my way."))
     closemessage
     trainerbattle_no_intro(TRAINER_MATT_TEMPLE, TiksiTemple_Hall_Text_MattDefeat)
     setflag(FLAG_TEAM_TORRENT_FINISHED)
     setflag(FLAG_SYS_TIKSI_STORY_CLEAR)
-    msgbox(format("Matt: It makes no difference! That net is steel. Nobody can cut it. Nobody can even lift…"))
+    msgbox(format("Matt: It makes no difference. Beat me all you like. The machine doesn't need me any more. It'll call until the king answers."))
     closemessage
-    playse(SE_M_ROCK_THROW)
-    call(TiksiTemple_Hall_EventScript_Shake)
-    applymovement(LOCALID_TEMPLE_MATT, moves(face_up, delay_16 * 2))
-    waitmovement(0)
-    playse(SE_M_DIVE)
-    call(TiksiTemple_Hall_EventScript_Shake)
-    call(TiksiTemple_Hall_EventScript_EmptyPool)
-    special(DrawWholeMapView)
-    delay(40)
-    msgbox(format("The net tore from one end to the other.\pSomething huge turned over, once, and went down through the mountain to the sea."))
-    msgbox(format("Matt: …No. No, no, no. Come BACK!"))
-    closemessage
+    call(TiksiTemple_Hall_EventScript_PullCable)
     call(TiksiTemple_Hall_EventScript_Arrest)
+    call(TiksiTemple_Hall_EventScript_Shelly)
     call(TiksiTemple_Hall_EventScript_Haru2)
     releaseall
+}
+
+// What Shelly told the player on the Peak
+script TiksiTemple_Hall_EventScript_PullCable {
+    applymovement(LOCALID_PLAYER, moves(walk_right * 2, face_up))
+    waitmovement(0)
+    msgbox(format("{PLAYER} took hold of the cable where it went into the box, as Shelly said, and pulled."))
+    closemessage
+    playse(SE_M_SELF_DESTRUCT)
+    call(TiksiTemple_Hall_EventScript_Shake)
+    removeobject(LOCALID_TEMPLE_MACHINE)
+    clearflag(FLAG_TEMP_15)
+    addobject(LOCALID_TEMPLE_MACHINE_DEAD)
+    delay(40)
+    msgbox(format("The machine gave a crack and went quiet.\pThe five notes stopped. The mountain gave one long shudder, and was still."))
+    playse(SE_M_SURF)
+    delay(30)
+    msgbox(format("Far below, the sea came rushing back.\pSomething in the pool turned over once, huge and slow, and sank away again."))
+    applymovement(LOCALID_TEMPLE_MATT, moves(face_right))
+    waitmovement(0)
+    msgbox(format("Matt: …It was so close. I could feel it breathing."))
+    closemessage
+}
+
+text TiksiTemple_Hall_Text_MattDefeat {
+    format("Matt: Tosa. It's always somebody from Tosa.")
 }
 
 // On the steps, once a visit: a nudge that something's in the pool.
@@ -104,7 +141,7 @@ script TiksiTemple_Hall_EventScript_PoolNudge {
 script TiksiTemple_Hall_EventScript_Pool {
     lockall
     if (!flag(FLAG_TEMP_13)) {
-        msgbox(format("The torn net lies on the bottom of the pool."))
+        msgbox(format("The water is dark and very deep. Somewhere far below, you can hear the sea."))
         closemessage
         releaseall
         end
@@ -131,10 +168,6 @@ script TiksiTemple_Hall_EventScript_Pool {
     releaseall
 }
 
-text TiksiTemple_Hall_Text_MattDefeat {
-    format("Matt: Tosa. It's always somebody from Tosa.")
-}
-
 script TiksiTemple_Hall_EventScript_Shake {
     setvar(VAR_0x8004, 2)
     setvar(VAR_0x8005, 1)
@@ -144,25 +177,36 @@ script TiksiTemple_Hall_EventScript_Shake {
     waitstate
 }
 
-// Haru and two officers come up the steps and take Matt away.
+// Haru and two officers come up the steps with Shelly, and take Matt away.
 script TiksiTemple_Hall_EventScript_Arrest {
     clearflag(FLAG_TEMP_11)
     clearflag(FLAG_TEMP_12)
+    clearflag(FLAG_TEMP_14)
     addobject(LOCALID_TEMPLE_HARU)
     addobject(LOCALID_TEMPLE_OFFICER_1)
     addobject(LOCALID_TEMPLE_OFFICER_2)
+    addobject(LOCALID_TEMPLE_SHELLY)
     playse(SE_PIN)
-    applymovement(LOCALID_PLAYER, moves(emote_exclamation_mark, face_down, delay_16 * 2, walk_left, face_down))
+    applymovement(LOCALID_PLAYER, moves(emote_exclamation_mark, face_down))
     waitmovement(0)
-    applymovement(LOCALID_TEMPLE_HARU, moves(walk_up * 6, walk_right, walk_up, face_left))
+    applymovement(LOCALID_TEMPLE_HARU, moves(walk_up * 6, walk_right, walk_up, face_right))
     applymovement(LOCALID_TEMPLE_OFFICER_1, moves(walk_up * 7, walk_right, walk_up))
     applymovement(LOCALID_TEMPLE_OFFICER_2, moves(delay_16 * 2, walk_up * 7, walk_left, face_up))
+    applymovement(LOCALID_TEMPLE_SHELLY, moves(delay_16 * 4, walk_up * 9, face_right))
     applymovement(LOCALID_TEMPLE_MATT, moves(delay_16 * 6, face_down))
-    waitmovement(LOCALID_TEMPLE_OFFICER_2)
-    msgbox(format("Haru: {PLAYER}! That stair! Half of it isn't even THERE!\pIt's all right. I brought some people."))
+    waitmovement(LOCALID_TEMPLE_SHELLY)
+    applymovement(LOCALID_PLAYER, moves(face_left))
+    waitmovement(0)
+    msgbox(format("Haru: {PLAYER}! That stair! Half of it isn't even THERE!\pWe came up round the north side, and found Shelly on the Peak. It's all right. I brought some people."))
     msgbox(format("Officer: Matt, of Team Torrent? Tosa and Tiksi have both signed this one. We don't believe that's ever happened before.\pYou're under arrest. Mind the step."))
-    msgbox(format("Matt: Take me, then. It won't stop. The ships are paid for, and there's a man who pays for them.\pSomebody always takes over the books."))
+    msgbox(format("Matt: Take me, then. It's still down there, asleep. Somebody else will come looking for it, one day.\pAnd ask who paid for the boats. They were never mine."))
     closemessage
+    applymovement(LOCALID_TEMPLE_MATT, moves(face_left))
+    waitmovement(0)
+    msgbox(format("Matt: Shelly."))
+    msgbox(format("Shelly: Don't. You don't get to say my name like that any more."))
+    closemessage
+    applymovement(LOCALID_TEMPLE_MATT, moves(face_down))
     applymovement(LOCALID_TEMPLE_OFFICER_2, moves(walk_down * 8))
     applymovement(LOCALID_TEMPLE_OFFICER_1, moves(walk_down * 8))
     applymovement(LOCALID_TEMPLE_MATT, moves(walk_down * 8))
@@ -172,16 +216,23 @@ script TiksiTemple_Hall_EventScript_Arrest {
     removeobject(LOCALID_TEMPLE_MATT)
 }
 
-script TiksiTemple_Hall_EventScript_Haru2 {
+// Beat 16: Shelly gives the police her statement, and won't go down the mountain as one of Torrent
+script TiksiTemple_Hall_EventScript_Shelly {
     fadedefaultbgm
-    applymovement(LOCALID_TEMPLE_HARU, moves(walk_up, delay_16 * 3))
+    applymovement(LOCALID_TEMPLE_SHELLY, moves(walk_right))
     waitmovement(0)
-    applymovement(LOCALID_PLAYER, moves(face_right))
-    waitmovement(0)
-    msgbox(format("Haru: …Was that it, just now? The lion of the sea?\pI ran all the way up here to see it. I thought I'd want to catch it. And I don't. It's gone home. That's better."))
+    msgbox(format("Shelly: The officers have my statement. All of it. The boats, the crates, the cable, the President in the lodge. They wrote down every word.\pThey asked if I was coming down with the rest of Torrent. I said no. I'm not going down this mountain as one of his.\pThe ones who walked out with me are waiting at the bottom. There are Pokémon in crates all over Tiksi that nobody came back for. Somebody has to look after them.\pIt's going to be us. We're not Team Torrent any more. I don't know what we are yet."))
+    msgbox(format("Shelly: Oh, and the officers found these on the two at the foot of the stair. My Pokémon. All of them.\pYou'd have brought them down for me. I know you would. Don't tell anyone I said thank you, {PLAYER}."))
     closemessage
-    applymovement(LOCALID_TEMPLE_HARU, moves(walk_down, face_left))
+    applymovement(LOCALID_TEMPLE_SHELLY, moves(walk_left, walk_down * 9))
     waitmovement(0)
+    removeobject(LOCALID_TEMPLE_SHELLY)
+}
+
+script TiksiTemple_Hall_EventScript_Haru2 {
+    applymovement(LOCALID_PLAYER, moves(face_left))
+    waitmovement(0)
+    msgbox(format("Haru: The whole mountain was shaking, all the way up. Then it just stopped, and the sea came back in. Was that you?\pThe king of the giants. Imagine meeting it. I'd have wanted to catch it, once. Now I'd like it to sleep."))
     msgbox(format("Haru: I've caught so many Pokémon, {PLAYER}. Do you know what I want now? Somebody to battle. Somebody really good. The best there is!\pAnd I can't be the only one. So I'm going to open the Battle Park, on Pokétopia. It's built. It's been sitting there with its doors shut, because nobody could say who it was for.\pWell, it's for US. The strongest Trainers anywhere, every single day. You'd better come!"))
     msgbox(format("Haru: You needn't rush home, though. Stern's keeping the ship at Furong Village, and it can sail in daylight now. There must be plenty of Tiksi you haven't seen.\pI'm going back down to the boat. Do you want to walk with me?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
@@ -200,7 +251,7 @@ script TiksiTemple_Hall_EventScript_Haru2 {
     removeobject(LOCALID_TEMPLE_HARU)
 }
 
-// The pool with the net torn and nothing in it (dev_scripts/tiksi/temple.py, pool_without). The water can't be surfed on.
+// The pool, plain (dev_scripts/tiksi/temple.py, pool_without: the map itself still has the old net drawn). The water can't be surfed on.
 raw `
 TiksiTemple_Hall_EventScript_EmptyPool::
 	setmetatile 9, 7, 0x3C6, TRUE

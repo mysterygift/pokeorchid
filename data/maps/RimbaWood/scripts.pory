@@ -8,6 +8,12 @@ mapscripts RimbaWood_MapScripts {
         } elif (flag(FLAG_RIMBA_WOOD_MET_MELATI)) {
             setobjectxyperm(LOCALID_RIMBA_MELATI, 20, 31)
         }
+        // G10, beat 10: after Ferrum, Shelly and the grunts who walked out on Matt are opening Torrent's crates in the clearing
+        // up the west path. FLAG_TEMP_1 hides them and the crates, FLAG_TEMP_2 the grunt who comes for them.
+        setflag(FLAG_TEMP_2)
+        if (!flag(FLAG_TIKSI_SHELLY_FERRUM) || flag(FLAG_TIKSI_SHELLY_RIMBA) || flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            setflag(FLAG_TEMP_1)
+        }
     }
 }
 
@@ -201,4 +207,68 @@ text RimbaWood_Text_ThoraPost {
 
 text RimbaWood_Text_ThoraNeedTwo {
     format("Come back with two that can stand, Outsider. Fair is fair.")
+}
+
+// G10, beat 10: the crates Torrent left in the wood, with Pokémon in them
+script RimbaWood_EventScript_Crate {
+    msgbox(format("A wooden crate with air holes in the lid. Something inside shifts about when you come near."), MSGBOX_SIGN)
+}
+
+script RimbaWood_EventScript_Shelly {
+    lockall
+    applymovement(LOCALID_RIMBA_SHELLY, moves(face_down))
+    waitmovement(0)
+    msgbox(format("Shelly: Oh. It's you, {PLAYER}. Don't just stand there.\pThese are Torrent's. Pokémon caught all over Tiksi, shut in crates and left in the wood until the boats come. Sometimes the boats are a week late.\pWe're not carrying them any more. We're letting them go."))
+    msgbox(format("Grunt: We walked out on him last night, {PLAYER}. Four of us. Shelly came with us.\pOr we came with her. I'm still not sure which."))
+    closemessage
+    playse(SE_PIN)
+    clearflag(FLAG_TEMP_2)
+    addobject(LOCALID_RIMBA_LOYAL_GRUNT)
+    applymovement(LOCALID_RIMBA_LOYAL_GRUNT, moves(walk_right * 3))
+    waitmovement(0)
+    applymovement(LOCALID_RIMBA_SHELLY, moves(face_left))
+    applymovement(LOCALID_RIMBA_LEFT_GRUNT_1, moves(face_left))
+    applymovement(LOCALID_RIMBA_LEFT_GRUNT_2, moves(face_left))
+    applymovement(LOCALID_PLAYER, moves(face_left))
+    waitmovement(0)
+    msgbox(format("Grunt: Shelly! There you are.\pThe boss knows you've gone. He says bring you back, and bring the crates. Every one of them."))
+    msgbox(format("Shelly: Then he can come down off his mountain and fetch them himself."))
+    msgbox(format("Grunt: And who's this? {PLAYER}? From Tosa?\pGet out of the way. This is Torrent business!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_TORRENT_RIMBA, RimbaWood_Text_LoyalGruntDefeat)
+    msgbox(format("Grunt: He'll hear about this. All of it. Every name."))
+    closemessage
+    applymovement(LOCALID_RIMBA_LOYAL_GRUNT, moves(walk_fast_left * 3))
+    waitmovement(0)
+    removeobject(LOCALID_RIMBA_LOYAL_GRUNT)
+    msgbox(format("Shelly: Let him tell. Come on, lids off. All of them."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_RIMBA_CRATE_1)
+    removeobject(LOCALID_RIMBA_CRATE_2)
+    removeobject(LOCALID_RIMBA_CRATE_3)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    playmoncry(SPECIES_NUZLEAF, CRY_MODE_NORMAL)
+    waitmoncry
+    playmoncry(SPECIES_COMBEE, CRY_MODE_NORMAL)
+    waitmoncry
+    msgbox(format("The Pokémon scrambled out of the crates and away into the trees."))
+    applymovement(LOCALID_RIMBA_SHELLY, moves(face_down))
+    waitmovement(0)
+    msgbox(format("Shelly: There. Go on. Go home.\p…\pThis isn't what he wanted."))
+    closemessage
+    delay(20)
+    msgbox(format("Shelly: Thanks, {PLAYER}. Now go away. I'd hate for anyone to see me being nice to you."))
+    closemessage
+    setflag(FLAG_TIKSI_SHELLY_RIMBA)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_RIMBA_SHELLY)
+    removeobject(LOCALID_RIMBA_LEFT_GRUNT_1)
+    removeobject(LOCALID_RIMBA_LEFT_GRUNT_2)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+}
+
+text RimbaWood_Text_LoyalGruntDefeat {
+    format("You'd let them go? Every one of those is money!")
 }

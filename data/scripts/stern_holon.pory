@@ -1,0 +1,125 @@
+// Orchid G14: Holon, finding it (docs/orchid/story_plan.md, section 9, "How you find it").
+// 1. After Matt, Stern sees one of your Pokémon and thinks of one with the wrong colours and the wrong type.
+// 2. Tiksi has earned his trust: he takes you home to Corral City (CorralCity_House2). FLAG_STERN_INVITED.
+// 3. There he shows you his old map of Holon. FLAG_VOYAGE_HOLON. From then on he sails you there himself from
+//    Wavebreak Town, and back again from Mirage Forest's jetty. No password, and the old sailor doesn't go there.
+
+// VAR_RESULT = TRUE once Matt is beaten and Stern hasn't taken the player home yet
+script SternHolon_EventScript_InviteDue {
+    if (flag(FLAG_TEAM_TORRENT_FINISHED) && !flag(FLAG_STERN_INVITED)) {
+        setvar(VAR_RESULT, TRUE)
+    } else {
+        setvar(VAR_RESULT, FALSE)
+    }
+    return
+}
+
+// Beat 1: he looks at the player's lead Pokémon
+script SternHolon_EventScript_Delta {
+    setvar(VAR_0x8004, 0)
+    special(ScriptGetPartyMonSpecies)
+    if (var(VAR_RESULT) == SPECIES_EGG || var(VAR_RESULT) == SPECIES_NONE) {
+        msgbox(format("Captain Stern was watching your Pokémon, and not saying anything."))
+    } else {
+        bufferspeciesname(STR_VAR_1, VAR_RESULT)
+        msgbox(format("Captain Stern was watching your {STR_VAR_1}, and not saying anything."))
+    }
+    msgbox(format("Stern: I saw one like that once. A long way from anywhere.\pIt was the wrong colours all over. And it wasn't the type it ought to have been, not by a long way.\p…Never mind. Old sailors see things."))
+    return
+}
+
+// Beat 2, from Furong Village's pier on the way home, or Wavebreak's dock if the player came back another way.
+// Ends the script: the player is taken to Stern's house, where CorralCity_House2 goes on with beat 3.
+script SternHolon_EventScript_Invite {
+    call(SternHolon_EventScript_Delta)
+    msgbox(format("Stern: Thirty years I've kept something to myself, {PLAYER}. I'd made up my mind I'd take it with me.\pThen you went and sorted out Tiksi. That changes things.\pI've a house in Corral City. We'll put in there, if you don't mind the detour. There's something I want you to see."))
+    closemessage
+    setflag(FLAG_STERN_INVITED)
+    playse(SE_SHIP)
+    fadescreen(FADE_TO_BLACK)
+    delay(60)
+    warpsilent(MAP_CORRAL_CITY_HOUSE2, 4, 6)
+    waitstate
+    releaseall
+    end
+}
+
+// Beat 3, at home: the ancient map (CorralCity_House2's ON_FRAME)
+script SternHolon_EventScript_Map {
+    setvar(VAR_TEMP_1, 0)
+    msgbox(format("Stern: Don't mind the mess. I'm hardly ever here. The ship's more of a home than this is."))
+    closemessage
+    msgbox(format("Captain Stern took a tube down from the shelf, and unrolled an old map on the table.\pThe paper was soft with age. It showed an island nobody had ever put on a chart, ringed with forest and a line of reefs."))
+    msgbox(format("Stern: I found this when I was seventeen, a cabin boy, in the lining of a sea chest I'd bought off a dead man's crew. Nobody would tell me how old it was. Older than any of them."))
+    if (var(VAR_PAK_STORY) >= PAK_STORY_HOLON) {
+        msgbox(format("Stern: Nobody believed in it, me least of all. Then came the typhoon I told you about. When we put in, the reefs were the ones on this map, every one."))
+    } else {
+        msgbox(format("Stern: Nobody believed in it, me least of all. Then a typhoon blew us off course for six days, and when we put in, the reefs were the ones on this map, every one.\pThe island grew its own food and minded its own business. They mended our mast and fed us, and asked only one thing: that we'd never bring anybody back."))
+    }
+    msgbox(format("Stern: The place is called Holon.\pIt's kept itself apart from the troubles of the world for longer than anybody knows. There's an energy that wells up out of the ground there, from places they call Power Spots, and it keeps the island to itself.\pThe Pokémon there are different, {PLAYER}. Wrong colours. Wrong types. Like the one I was telling you about."))
+    msgbox(format("Stern: I promised them I'd never bring anybody, and I've told nobody in thirty years. I knew what people would do: go there with nets, and sell what they caught.\pBut I trust you. I think they'd make an exception for somebody who looks after things."))
+    msgbox(format("Stern: I'll take you myself. It's no trip for the old sailor's little boat, and I'm the only one who knows the reefs.\pCome and find me at the ship in Wavebreak Town whenever you're ready."))
+    setflag(FLAG_VOYAGE_HOLON)
+    closemessage
+    applymovement(LOCALID_PLAYER, moves(face_right))
+    applymovement(LOCALID_CORRAL_STERN, moves(walk_right, walk_down, walk_down, walk_down))
+    waitmovement(0)
+    playse(SE_EXIT)
+    removeobject(LOCALID_CORRAL_STERN)
+    return
+}
+
+// Wavebreak's dock, once Stern has shown the map: Tiksi, or Holon. Ends the script.
+script SternHolon_EventScript_WhereTo {
+    message(format("Stern: Where to, {PLAYER}?"))
+    waitmessage
+    dynmultichoice(18, 6, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "Tiksi", "Holon", "Not now")
+    switch (var(VAR_RESULT)) {
+        case 0:
+            msgbox(format("Then come aboard. Mind the third plank."))
+            closemessage
+            playse(SE_SHIP)
+            fadescreen(FADE_TO_BLACK)
+            delay(60)
+            warpsilent(MAP_FURONG_VILLAGE, 22, 11)
+            waitstate
+        case 1:
+            checkitem(ITEM_IMPORT_LICENSE)
+            if (var(VAR_RESULT) == FALSE) {
+                msgbox(format("Stern: Holon's not Tosa, {PLAYER}. Anything you catch there can't come home with you without an Import License.\pThe Permit desk at Changu City Hall gives them out. Fetch yours, and we'll go."))
+                releaseall
+                end
+            }
+            msgbox(format("Stern: Holon it is. Keep your eyes on the water. There's a gap in the reefs, and I'm the only one who knows it."))
+            closemessage
+            playse(SE_SHIP)
+            fadescreen(FADE_TO_BLACK)
+            delay(90)
+            warpsilent(MAP_HOLON_MIRAGE_FOREST, 5, 36)
+            waitstate
+        default:
+            msgbox(format("Take your time. I'll see to her engine."))
+    }
+    releaseall
+    end
+}
+
+// Mirage Forest's jetty: Stern waits with the ship, and takes the player home
+script SternHolon_EventScript_Jetty {
+    lock
+    faceplayer
+    msgbox(format("Stern: It hasn't changed a bit. Except for that tower.\pSail back to Wavebreak Town?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("I'll wait. I've waited thirty years. Another hour won't hurt."))
+        release
+        end
+    }
+    msgbox(format("Back to Tosa it is."))
+    closemessage
+    playse(SE_SHIP)
+    fadescreen(FADE_TO_BLACK)
+    delay(90)
+    warpsilent(MAP_WAVEBREAK_TOWN, 5, 29)
+    waitstate
+    release
+}

@@ -72,7 +72,7 @@
 #define FLAG_HIDE_COLD_STORAGE_HARU              0x2A // Cold Storage: Haru is gone once the player has left after the multi battle
 #define FLAG_VOYAGE_EON      0x2B // Orchid voyages: passcode SOULDEW unlocked Eon Island
 #define FLAG_VOYAGE_SEVII    0x2C // Orchid voyages: passcode SEAGALLOP unlocked the Sevii Islands
-#define FLAG_VOYAGE_HOLON    0x2D // Orchid voyages: passcode DELTA unlocked Holon
+#define FLAG_VOYAGE_HOLON    0x2D // Orchid G14: Stern has shown the player his map of Holon, and sails there from Wavebreak
 #define FLAG_VOYAGE_NEWMOON 0x2E // Orchid voyages: passcode NIGHTMARE unlocked Newmoon Island
 #define FLAG_VOYAGE_FULLMOON 0x2F // Orchid voyages: passcode LUNARWING unlocked Fullmoon Island
 #define FLAG_TRAIN_UNLOCK_JURAN_CITY         0x30
@@ -288,7 +288,7 @@
 #define FLAG_USED_ROOM_2_KEY                 0xF1 // FREE
 #define FLAG_USED_ROOM_4_KEY                 0xF2 // FREE
 #define FLAG_RECEIVED_BLACK_BELT_BATOK       0xF3 // Mt. Batok: Meru gave the Black Belt at the summit (was FLAG_USED_ROOM_6_KEY)
-#define FLAG_MET_PROF_COZMO                  0xF4 // FREE
+#define FLAG_STERN_INVITED                   0xF4 // Orchid G14: after Matt, Stern has taken the player home to Corral City (was FLAG_MET_PROF_COZMO)
 #define FLAG_RECEIVED_WAILMER_DOLL           0xF5 // FREE
 #define FLAG_RECEIVED_CHESTO_BERRY_ROUTE_104 0xF6 // FREE
 #define FLAG_DEFEATED_SS_TIDAL_TRAINERS      0xF7 // FREE
@@ -785,7 +785,7 @@
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_RIVAL_BEDROOM          0x2D2
 #define FLAG_HIDE_MATT_SHIP_MATT                                   0x2D3 // Orchid W7: Matt on the ship's bridge, gone once beaten (was FLAG_HIDE_ROUTE_103_RIVAL)
 #define FLAG_HIDE_INKA_GYM_GUIDE                                    0x2D4 // Orchid W7: the Guide steps aside from Frea's door once Matt is beaten (was FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE)
-#define FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT                        0x2D5 // FREE
+#define FLAG_HIDE_ROUTE401_CRATE_GRUNTS                             0x2D5 // G10: the two grunts at the crates on Route 401 have gone north (was FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT)
 #define FLAG_HIDE_PETALBURG_CITY_WALLY                              0x2D6
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_INVISIBLE_NINJA_BOY   0x2D7
 #define FLAG_KANTU_COURTNEY_GOODBYE                                 0x2D8 // Orchid: Courtney has said goodbye at the visitor centre and walked out, W6c (was FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM)
@@ -795,11 +795,11 @@
 #define FLAG_HIDE_LILYCOVE_FAN_CLUB_INTERVIEWER                     0x2DA
 #define FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT                          0x2DB
 #define FLAG_HIDE_RUSTBORO_CITY_DEVON_EMPLOYEE_1                    0x2DC
-#define FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE_ASLEEP              0x2DD // FREE
+#define FLAG_TIKSI_INES_TOLD                                        0x2DD // G10: Ines has told the player what her family was told about the giants (was FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE_ASLEEP)
 #define FLAG_HIDE_PLAYERS_HOUSE_DAD                                 0x2DE
 #define FLAG_HIDE_TOSA_PORT_BRENDANS_HOUSE_RIVAL_SIBLING      0x2DF
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_RIVAL_SIBLING          0x2E0
-#define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_MAGMA_NOTE             0x2E1 // FREE
+#define FLAG_TIKSI_HARU_CALLED                                      0x2E1 // G10: Haru rang after Ube, and is coming to Drake Base Camp (was FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_MAGMA_NOTE)
 #define FLAG_HIDE_ROUTE_104_MR_BRINEY                               0x2E2
 #define FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY                           0x2E3
 #define FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN                            0x2E4
@@ -815,7 +815,7 @@
 #define FLAG_HIDE_SOUTH_TOSA_RESERVE_ZIGZAGOON                               0x2EE // FREE
 #define FLAG_HIDE_VICTORY_ROAD_EXIT_WALLY                           0x2EF
 #define FLAG_HIDE_TOSA_PORT_MOM_OUTSIDE                       0x2F0
-#define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN              0x2F1 // FREE
+#define FLAG_TIKSI_TORRENT_PASS                                     0x2F1 // G10: the impostor dropped his Torrent pass at the Snowbound Lodge (was FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN)
 #define FLAG_HIDE_TOSA_PORT_PLAYERS_HOUSE_VIGOROTH_1          0x2F2
 #define FLAG_HIDE_TOSA_PORT_PLAYERS_HOUSE_VIGOROTH_2          0x2F3
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_TEAM_MAGMA          0x2F4
@@ -830,14 +830,14 @@
 #define FLAG_HIDE_MAUVILLE_CITY_SCOTT                               0x2FD
 #define FLAG_HIDE_VERDANTURF_TOWN_SCOTT                             0x2FE
 #define FLAG_HIDE_FALLARBOR_TOWN_BATTLE_TENT_SCOTT                  0x2FF
-#define FLAG_HIDE_ROUTE_111_VICTOR_WINSTRATE                        0x300 // FREE
+#define FLAG_TIKSI_SHELLY_FERRUM                                    0x300 // G10: Shelly has talked to the player above Ferrum Shrine (was FLAG_HIDE_ROUTE_111_VICTOR_WINSTRATE)
 #define FLAG_HIDE_ROUTE_111_VICTORIA_WINSTRATE                      0x301
 #define FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE                          0x302
 #define FLAG_HIDE_ROUTE_111_VICKY_WINSTRATE                         0x303
-#define FLAG_HIDE_PETALBURG_GYM_NORMAN                              0x304 // FREE
+#define FLAG_TIKSI_SHELLY_RIMBA                                     0x304 // G10: Shelly and the grunts who walked out have let Rimba Wood's Pokemon go (was FLAG_HIDE_PETALBURG_GYM_NORMAN)
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA                           0x305 // FREE
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_CONTEST_ATTENDANT_1         0x306
-#define FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR                           0x307 // FREE
+#define FLAG_TIKSI_SHELLY_PEAK                                      0x307 // G10: Shelly has told the player on the Peak how the signal machine works (was FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR)
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_1                          0x308
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_2                          0x309
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_3                          0x30A

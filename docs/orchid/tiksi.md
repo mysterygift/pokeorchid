@@ -709,6 +709,14 @@ The maps are drawn by `chamber.py`, `hidden.py`, `vents.py`, `lakes.py` and `tun
 6. The Guardians' rematches give the usual prize money and no items.
 7. The levels: 68 to 73 for new Trainers (Idunn, on Route 410, is 61 and 62), and 70 to 80 for what can be caught.
 
+### What G10 did (26 December 2026)
+
+The story from `story_plan.md` section 6 (Matt, Shelly and the giants), over phases 1 to 10. See "As built in G10" there.
+Check before rerunning a phase installer on the maps G10 touched (Route 401, Mt. Drake 1F, 2F, 4F, the North Face, the Peak,
+Drake Base Camp, Ube City, the West Face, Rimba Wood, Route 403, the Mural Hall, the Lodge and the Temple): their
+scripts and objects were edited by hand. The Ines and Peak scenes run on arrival (ON_FRAME with a position check),
+because a door warp walks the player off the square a coord event would sit on.
+
 ## Smaller questions
 
 1. **Do worn, carved stones count as man-made inside the shrines?** The plan has none inside, only natural rock, and keeps carvings for outdoors, the Tiksi Temple and Tanoby.
