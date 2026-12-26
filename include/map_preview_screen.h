@@ -72,6 +72,7 @@ enum MapPreviewScreenId
     MPS_HOLON_LAKE,
     MPS_ASHFALL_CAVE,
     MPS_FARAWAY_FOREST,
+    MPS_EIGHT_ISLAND,
     MPS_COUNT
 };
 

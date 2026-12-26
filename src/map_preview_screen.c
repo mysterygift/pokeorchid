@@ -206,6 +206,9 @@ static const u8 sAshfallCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_previe
 static const u8 sFarawayForestMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/faraway_forest/tiles.png", ".gbapal");
 static const u8 sFarawayForestMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/faraway_forest/tiles.png", ".4bpp.smol");
 static const u8 sFarawayForestMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/faraway_forest/tilemap.bin.smolTM");
+static const u8 sEightIslandMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/eight_island/tiles.png", ".gbapal");
+static const u8 sEightIslandMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/eight_island/tiles.png", ".4bpp.smol");
+static const u8 sEightIslandMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/eight_island/tilemap.bin.smolTM");
 
 // Orchid's own previews. The pictures come from dev_scripts/map_previews (install.py). The FRLG ones are kept, out of
 // the ROM, in graphics/map_preview/frlg_originals.
@@ -596,6 +599,12 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .tilemapptr = sFarawayForestMapPreviewTilemap,
         .palptr = sFarawayForestMapPreviewPalette
     },
+    [MPS_EIGHT_ISLAND] = {      // the island only: its sea floor keeps the island's place without showing it, and the ruins have their own
+        .mapsec = MAPSEC_EIGHT_ISLAND,
+        .tilesptr = sEightIslandMapPreviewTiles,
+        .tilemapptr = sEightIslandMapPreviewTilemap,
+        .palptr = sEightIslandMapPreviewPalette
+    },
 };
 
 static const struct WindowTemplate sMapNameWindow = {
@@ -670,6 +679,8 @@ static u32 GetMapPreviewId(u32 mapGroup, u32 mapNum)
             return MPS_DESALINATION_PLANT;
         return VarGet(VAR_WATER_PLANT_STATE) >= WATER_PLANT_OPEN ? MPS_DESALINATION_REBUILT : MPS_COUNT;
     case MAP_FRIGO_CAVE_EXTERIOR: // its preview waits for the cave
+        return MPS_COUNT;
+    case MAP_UNDERWATER_EIGHT_ISLAND: // the sea floor between the island and the ruins: no picture of its own (see IsMapPartOfAnyPreviewArea)
         return MPS_COUNT;
     case MAP_SEVII_LAB: // under the strait, which is a sea route's map section
     case MAP_SEVII_LAB_MACHINE:
@@ -769,9 +780,12 @@ bool32 MapPreview_GetPicture(u32 id, const void **tiles, const void **tilemap, c
     return TRUE;
 }
 
-// In a house or a gatehouse the player hasn't left the area yet
+// In a house or a gatehouse the player hasn't left the area yet. Nor on Eight Island's sea floor, so diving there and
+// coming back up shows nothing, while coming up from the ruins shows the island.
 static bool32 IsMapPartOfAnyPreviewArea(u32 mapGroup, u32 mapNum)
 {
+    if (((mapGroup << 8) | mapNum) == MAP_UNDERWATER_EIGHT_ISLAND)
+        return TRUE;
     return GetMapPreviewId(mapGroup, mapNum) == MPS_COUNT
         && Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->mapType == MAP_TYPE_INDOOR;
 }
