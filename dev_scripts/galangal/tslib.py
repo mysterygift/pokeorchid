@@ -213,3 +213,18 @@ def wet_metatiles(primary='gTileset_General'):
         for v in struct.unpack('<%dH' % (len(b) // 2), b):
             if (v & 1023) < 512: tally[v & 1023][(v >> 10 & 3, v >> 12)] += 1
     return {m for m, c in tally.items() if c.most_common(1)[0][0] == (0, 1)}
+
+
+def _set(*names): return {MB[n] for n in names if n in MB}
+NORTH_BLOCKED = _set('MB_IMPASSABLE_NORTH', 'MB_IMPASSABLE_NORTHEAST', 'MB_IMPASSABLE_NORTHWEST', 'MB_IMPASSABLE_SOUTH_AND_NORTH', 'MB_BEAM_ACROSS', 'MB_BEAM_ACROSS_WINDY')
+SOUTH_BLOCKED = _set('MB_IMPASSABLE_SOUTH', 'MB_IMPASSABLE_SOUTHEAST', 'MB_IMPASSABLE_SOUTHWEST', 'MB_IMPASSABLE_SOUTH_AND_NORTH', 'MB_BEAM_ACROSS', 'MB_BEAM_ACROSS_WINDY')
+EAST_BLOCKED = _set('MB_IMPASSABLE_EAST', 'MB_IMPASSABLE_NORTHEAST', 'MB_IMPASSABLE_SOUTHEAST', 'MB_IMPASSABLE_WEST_AND_EAST', 'MB_SECRET_BASE_BREAKABLE_DOOR', 'MB_BEAM_UP_DOWN')
+WEST_BLOCKED = _set('MB_IMPASSABLE_WEST', 'MB_IMPASSABLE_NORTHWEST', 'MB_IMPASSABLE_SOUTHWEST', 'MB_IMPASSABLE_WEST_AND_EAST', 'MB_SECRET_BASE_BREAKABLE_DOOR', 'MB_BEAM_UP_DOWN')
+
+
+def blocked(dx, dy, frm, to):
+    """event_object_movement.c's directional check: the square you leave and the one you enter, by behaviour"""
+    if dy > 0: return frm in SOUTH_BLOCKED or to in NORTH_BLOCKED
+    if dy < 0: return frm in NORTH_BLOCKED or to in SOUTH_BLOCKED
+    if dx < 0: return frm in WEST_BLOCKED or to in EAST_BLOCKED
+    return frm in EAST_BLOCKED or to in WEST_BLOCKED

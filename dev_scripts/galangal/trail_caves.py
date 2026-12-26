@@ -1,6 +1,6 @@
 """Challenger's Trail, the three caves, in gTileset_Cave's shapes (dev_scripts/tiksi/mock_dungeon.py draws them).
 
-1F  from Challenger Gate to the foot of the cliff. Two ways to its far end: up two galleries; a Strength boulder hides a side room.
+1F  from Challenger Gate to the foot of the cliff: a bridge, a corridor by a pool, the long way round; a Strength boulder hides a side room.
 2F  inside the mountain, from the cliff's L3 to its L4: two galleries, each a step higher; Rock Smash rocks hide two side rooms.
 3F  from the top of the cliff (L7) to Victory Village: the longest, two levels winding round a chasm-like pit of water.
 '#' rock, '.' floor, '+' raised floor, 's' steps up, '~' water, 'R' boulder, 'r' smashable rock, 'e' way out.
@@ -21,55 +21,61 @@ class Room:
     def rows(s): return [''.join(r) for r in s.g]
 
 
+# In gTileset_Cave a raised floor's north edge blocks the way north (MB_IMPASSABLE_NORTH) and its other edges are drops: raised
+# ground is entered and left only by steps from the floor south of it, set in the rock row under its face. So the way north is always low corridors, and raised
+# floors are bridges (up one flight, over a rock wall, down another) or galleries with a find and nothing behind them.
+
 def floor1():
-    """from Challenger Gate (south-west) to the cliff foot (north-east). Up two galleries, each left by its back edge, past a deep pool
-    below the last hall; a Strength boulder hides a side room"""
+    """from Challenger Gate (south-west) to the cliff foot (north-east): over a bridge, up a corridor by a pool, west along a
+    hall under a gallery, up the west side and back east along the top. A Strength boulder hides a side room"""
     r = Room(48, 44); P = r.put
-    P('.', 3, 33, 11, 41); P('e', 6, 42)                        # in from Challenger Gate
-    P('.', 11, 38, 33, 40)                                      # the low corridor east
-    P('+', 20, 28, 30, 36); P('s', 25, 37)                      # gallery 1, steps up from the corridor
-    P('.', 10, 22, 30, 27)                                      # the hall behind it
-    P('.', 3, 20, 7, 30); P('.', 8, 24, 9, 24); P('R', 9, 24)   # side room west, behind a boulder
-    P('+', 10, 12, 26, 20); P('s', 12, 21)                      # gallery 2, steps up from the hall
-    P('.', 10, 9, 33, 11)                                       # the high corridor east, behind gallery 2
-    P('.', 31, 34, 45, 40); P('~', 34, 20, 44, 33)              # the pool, under the low corridor's end
-    P('.', 34, 14, 44, 19); P('.', 37, 12, 39, 13)              # the hall below the way out
-    P('.', 33, 9, 39, 11); P('.', 36, 3, 45, 8); P('e', 41, 2)  # the way out, north to the cliff
-    r.pins = [(17, 39, 't', 'Hiker, Lv 49'), (24, 31, 't', 'Ace Trainer, Lv 50'), (16, 24, 't', 'Black Belt, Lv 50'),
-              (4, 25, 'o', 'Full Heal (behind the boulder)'), (24, 14, 'o', 'Max Repel'), (44, 39, 'i', 'Ultra Ball (hidden)')]
+    P('.', 3, 31, 11, 41); P('e', 6, 42)                        # in from Challenger Gate
+    P('+', 3, 24, 24, 29); P('s', 7, 30); P('s', 20, 30)        # the bridge, over the rock between the first two rooms
+    P('.', 15, 31, 27, 41); P('.', 15, 37, 33, 41)              # the second room, and the corridor east out of it
+    P('.', 30, 16, 33, 41)                                      # up the corridor by the pool
+    P('.', 34, 18, 45, 36); P('~', 36, 20, 44, 34)              # the pool and its shore
+    P('.', 8, 11, 33, 15)                                       # west along the hall
+    P('+', 12, 7, 33, 9); P('s', 20, 10)                        # the gallery over the hall: a find and nothing behind it
+    P('.', 3, 12, 6, 20); P('.', 7, 14); P('R', 7, 14)          # side room west, behind a boulder
+    P('.', 8, 3, 11, 10)                                        # up the west side
+    P('.', 8, 3, 45, 6); P('e', 41, 2)                          # back east along the top, out to the cliff foot
+    r.pins = [(17, 39, 't', 'Hiker, Lv 49'), (16, 26, 't', 'Ace Trainer, Lv 50 (on the bridge)'), (26, 13, 't', 'Black Belt, Lv 50'),
+              (4, 19, 'o', 'Full Heal (behind the boulder)'), (30, 8, 'o', 'Max Repel (the gallery)'), (45, 35, 'i', 'Ultra Ball (hidden, the pool)')]
     return r
 
 
 def floor2():
-    """from the lower cliff (L3, south-west) to the upper cliff (L4, north). Up a gallery from the first corridor, along the hall
-    behind it, up the west gallery and along the top; a side room past smashable rocks"""
+    """from the cliff's L3 (south-west) to its L4 (north). A bridge, a corridor, a gallery, the hall west and the top corridor east;
+    Rock Smash rocks hide two side rooms"""
     r = Room(46, 40); P = r.put
-    P('.', 3, 30, 10, 37); P('e', 6, 38)                        # in from the lower cliff
-    P('.', 10, 33, 34, 36); P('.', 35, 34, 41, 35); P('r', 35, 34); P('r', 35, 35); P('.', 39, 26, 42, 33)   # first corridor; rocks hide a nook
-    P('+', 20, 22, 34, 31); P('s', 26, 32)                      # gallery 1
-    P('.', 4, 17, 34, 21)                                       # the hall behind it
-    P('.', 35, 19, 37, 19); P('r', 36, 19); P('.', 38, 15, 43, 23)   # side room east, past a rock
-    P('+', 4, 5, 12, 15); P('s', 8, 16)                         # the west gallery
-    P('.', 4, 2, 37, 4)                                         # along the top to the way out
-    P('e', 34, 1)
-    r.pins = [(16, 35, 't', 'Ace Trainer, Lv 51'), (28, 26, 't', 'Expert, Lv 52'), (14, 19, 't', 'Psychic, Lv 52'),
-              (41, 19, 'o', 'PP Up (the side room)'), (6, 7, 'o', 'Full Restore'), (40, 27, 'i', 'Max Elixir (hidden, past the rocks)')]
+    P('.', 3, 30, 10, 37); P('e', 6, 38)                        # in from the cliff
+    P('+', 3, 23, 20, 28); P('s', 6, 29); P('s', 17, 29)        # the bridge
+    P('.', 14, 30, 34, 37); P('.', 22, 29, 30, 29)              # the corridor east
+    P('.', 35, 34, 41, 35); P('r', 35, 34); P('r', 35, 35); P('.', 39, 26, 42, 33)   # a nook past two rocks
+    P('+', 21, 18, 30, 27); P('s', 26, 28)                      # a gallery off the corridor
+    P('.', 31, 14, 34, 29)                                      # up the corridor beside it
+    P('.', 35, 19, 37, 19); P('r', 36, 19); P('.', 38, 15, 43, 23)   # a side room past a rock
+    P('.', 8, 11, 34, 13)                                       # the hall west
+    P('+', 8, 5, 30, 9); P('s', 12, 10)                         # a gallery over the hall
+    P('.', 4, 2, 7, 13)                                         # up the west side
+    P('.', 4, 2, 37, 4); P('e', 34, 1)                          # the top corridor east, out to L4
+    r.pins = [(16, 35, 't', 'Ace Trainer, Lv 51'), (28, 24, 't', 'Expert, Lv 52 (the gallery)'), (20, 12, 't', 'Psychic, Lv 52'),
+              (41, 19, 'o', 'PP Up (the side room)'), (10, 7, 'o', 'Full Restore (the gallery)'), (40, 27, 'i', 'Max Elixir (hidden, past the rocks)')]
     return r
 
 
 def floor3():
-    """from the top of the cliff (L7, south) to Victory Village (north-east): round the pit, up the high way west and north; an east
-    gallery reached only from the top holds a find"""
+    """from the top of the cliff (L7, south) to Victory Village (north-east): round the pit, up the west side, along the top to the
+    last hall. A gallery above the pit's east shore holds a find"""
     r = Room(46, 40); P = r.put
     P('.', 8, 30, 14, 37); P('e', 11, 38)                       # in from the top of the cliff
     P('.', 4, 22, 33, 31); P('~', 14, 24, 31, 29)                # the pit and its shores
-    P('+', 4, 8, 11, 20); P('s', 7, 21)                         # the high way, north from the pit's west shore
-    P('+', 4, 6, 26, 9)                         # ...and east along the top
-    P('.', 4, 3, 26, 5)                                         # behind it
+    P('.', 4, 6, 7, 21)                                         # up the west side
+    P('.', 4, 3, 26, 5)                                         # along the top
     P('.', 27, 2, 41, 9); P('e', 39, 1)                         # the last hall and the way out
-    P('+', 34, 10, 40, 21)                                      # east gallery, entered from the last hall
-    r.pins = [(10, 29, 't', 'Dragon Tamer, Lv 53'), (6, 14, 't', 'Ace Trainer, Lv 54'), (32, 5, 't', 'Expert, Lv 55'),
-              (25, 4, 'o', 'Max Revive'), (37, 20, 'o', 'Rare Candy (east gallery)'), (20, 31, 'i', 'Full Restore (hidden)')]
+    P('.', 32, 23, 40, 24); P('+', 34, 11, 40, 21); P('s', 37, 22)   # the east gallery, up from the pit's east shore
+    r.pins = [(10, 30, 't', 'Dragon Tamer, Lv 53'), (6, 14, 't', 'Ace Trainer, Lv 54'), (32, 5, 't', 'Expert, Lv 55'),
+              (25, 4, 'o', 'Max Revive'), (37, 13, 'o', 'Rare Candy (the east gallery)'), (20, 31, 'i', 'Full Restore (hidden)')]
     return r
 
 

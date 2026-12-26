@@ -34,8 +34,8 @@ ChallengersTrail_1F_EventScript_Route1::
 
 ChallengersTrail_1F_EventScript_Gopal_Text_0:
 # 5 "data/maps/ChallengersTrail_1F/scripts.pory"
-	.string "Look up. The galleries go higher the\n"
-	.string "further in you get.$"
+	.string "Up on that bridge you can see the whole\n"
+	.string "cave. Down here you just walk.$"
 
 ChallengersTrail_1F_EventScript_Marcus_Text_0:
 # 19 "data/maps/ChallengersTrail_1F/scripts.pory"
@@ -44,8 +44,9 @@ ChallengersTrail_1F_EventScript_Marcus_Text_0:
 
 ChallengersTrail_1F_EventScript_Hafiz_Text_0:
 # 33 "data/maps/ChallengersTrail_1F/scripts.pory"
-	.string "That boulder by the wall wasn't always\n"
-	.string "there. Something's behind it.$"
+	.string "That boulder at the end of the hall\n"
+	.string "wasn't always there. Something's behind\l"
+	.string "it.$"
 
 ChallengersTrail_1F_EventScript_Route1_Text_0:
 # 48 "data/maps/ChallengersTrail_1F/scripts.pory"

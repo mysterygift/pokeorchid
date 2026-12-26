@@ -106,15 +106,43 @@ def write_layout(lid, rows, secondary=None, border=None):
     if border: tslib.write_bin(bpath, border)
 
 
+CAVE_DOOR = 0x20C                                  # the middle of the brown doorway in the north wall
+
+
+def cave_door():
+    """gTileset_Cave's doorway was only drawn: nothing walked into it (the Tiksi caves make it a door in their own copies, cavern.py).
+    The Trail's three ways north go through it, so it becomes MB_NON_ANIMATED_DOOR here too. No other map has a warp on it"""
+    f = os.path.join(tslib.ROOT, 'data/tilesets/secondary/cave/metatile_attributes.bin'); b = bytearray(open(f, 'rb').read())
+    i = (CAVE_DOOR - 512) * 2; v = b[i] | b[i + 1] << 8; n = v & 0xff00 | tslib.MB['MB_NON_ANIMATED_DOOR']
+    if n != v: b[i], b[i + 1] = n & 0xff, n >> 8; open(f, 'wb').write(b); print('gTileset_Cave %#x: behaviour %#x -> %#x' % (CAVE_DOOR, v & 0xff, n & 0xff))
+
+
+def game_reach(ids, col, start, solid=()):
+    """the squares the player can walk to from start by the game's rules: collision, the cave's one-way edges"""
+    P, S = tslib.general(), tslib.Set('secondary/cave'); beh = lambda m: (P if m < 512 else S).meta(m)[1] & 0xFF
+    H, W = len(ids), len(ids[0]); seen = {start}; q = [start]
+    while q:
+        x, y = q.pop()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            a, b = x + dx, y + dy
+            if not (0 <= a < W and 0 <= b < H) or (a, b) in seen or col[b][a][0] or (a, b) in solid: continue
+            if tslib.blocked(dx, dy, beh(ids[y][x] & 1023), beh(ids[b][a] & 1023)): continue
+            seen.add((a, b)); q.append((a, b))
+    return seen
+
+
 if __name__ == '__main__':
     c, s, out, warps = cliff()
     print('cliff: tiles %d, metatiles %d, mouths %s' % (len(s.tiles), len(s.mt), warps))
     cv = caves()
     for n, (r, room, ids, col, doors, mats, objs) in cv.items():
-        start = mats[0]
-        seen = room.reach(col, start)
-        lost = [d for d in doors if (d[0], d[1] + 1) not in seen and d not in seen]
-        print(n, 'doors', doors, 'mats', mats, 'boulders/rocks', len(objs), 'doors unreached', lost)
+        rocks = {(x, y) for x, y, _ in objs}
+        up = game_reach(ids, col, mats[0]); down = game_reach(ids, col, doors[0])
+        near = lambda S, x, y: any(p in S for p in ((x, y), (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+        print(n, 'door from the mat:', doors[0] in up, ' mat from the door:', mats[0] in down,
+              ' without moving rocks:', doors[0] in game_reach(ids, col, mats[0], rocks),
+              ' pins unreached:', [p[3] for p in r.pins if not near(up, p[0], p[1])],
+              ' behind rocks:', [p[3] for p in r.pins if not near(game_reach(ids, col, mats[0], rocks), p[0], p[1])])
     if '--write' in sys.argv:
         s.write(REL)
         tslib.register('ChallengersCliff', REL, "Challenger's Trail's cliff: chains V3 down General's rock faces, climbed by ChallengersTrail_EventScript_Chain. "
@@ -125,4 +153,5 @@ if __name__ == '__main__':
             write_layout(lid, [[[ids[y][x], col[y][x][0], col[y][x][1]] for x in range(len(ids[0]))] for y in range(len(ids))])
             render(n, ids, os.path.join(HERE, 'mockups', 'check_trail_%s.png' % n[-2:]), 'gTileset_Cave')
         render('cliff', [[m for m, _, _ in r] for r in out], os.path.join(HERE, 'mockups', 'check_trail_cliff.png'), 'gTileset_ChallengersCliff')
+        cave_door()
         print('wrote')

@@ -2,7 +2,7 @@ mapscripts ChallengersTrail_3F_MapScripts {}
 
 script ChallengersTrail_3F_EventScript_ZhiHao {
     trainerbattle_single(TRAINER_ZHI_HAO_TRAIL, ChallengersTrail_3F_Text_ZhiHaoIntro, ChallengersTrail_3F_Text_ZhiHaoDefeat)
-    msgbox(format("The high way goes round the pit. Don't fall in."), MSGBOX_AUTOCLOSE)
+    msgbox(format("The way on goes round the pit. Don't fall in."), MSGBOX_AUTOCLOSE)
     end
 }
 

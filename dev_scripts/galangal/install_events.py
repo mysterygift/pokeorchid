@@ -73,7 +73,7 @@ TRAINERS = [
     (CL, 'DARIUS', 'Darius', 'ace_m', 21, 31, 'E', 4, 20, [('Aggron', 53), ('Excadrill', 53), ('Druddigon', 53)],
      "You came through the mountain? Then you've earned a proper battle.", "That's the kind of team that reaches the top.",
      "The League bolted those chains in years ago. They're rusty, but they hold."),
-    (CL, 'NUR', 'Nur', 'battle_girl', 16, 22, 'W', 3, 20, [('Lucario', 54), ('Hawlucha', 54)],
+    (CL, 'NUR', 'Nur', 'battle_girl', 22, 23, 'N', 2, 20, [('Lucario', 54), ('Hawlucha', 54)],
      "This ledge is barely a foot wide. One wrong step and you're off!", "I kept my footing, at least.",
      "Mind that little ledge over the chain. Someone dropped something up there."),
     (CL, 'CELESTE', 'Celeste', 'ace_f', 19, 14, 'E', 4, 20, [('Gardevoir', 54), ('Mawile', 54), ('Altaria', 54)],
@@ -82,25 +82,25 @@ TRAINERS = [
     # the caves
     (C1, 'GOPAL', 'Gopal', 'hiker', 17, 39, 'W', 4, 20, [('Golem', 49), ('Steelix', 49)],
      "Every Badge in Tosa, eh? The Trail doesn't care!", "Ha! Maybe it does.",
-     "Look up. The galleries go higher the further in you get."),
-    (C1, 'MARCUS', 'Marcus', 'ace_m', 24, 31, 'S', 4, 20, [('Aggron', 50), ('Gabite', 50), ('Klinklang', 50)],
+     "Up on that bridge you can see the whole cave. Down here you just walk."),
+    (C1, 'MARCUS', 'Marcus', 'ace_m', 16, 26, 'S', 4, 20, [('Aggron', 50), ('Gabite', 50), ('Klinklang', 50)],
      "Only the best get to the top. Prove it.", "All right, you've proved it.",
      "This is just the start. The cliff outside is worse."),
-    (C1, 'HAFIZ', 'Hafiz', 'black_belt', 16, 24, 'E', 4, 20, [('Machamp', 50), ('Hariyama', 50)],
+    (C1, 'HAFIZ', 'Hafiz', 'black_belt', 26, 13, 'W', 4, 20, [('Machamp', 50), ('Hariyama', 50)],
      "Hup! My Pokémon could move boulders!", "Hup... no...",
-     "That boulder by the wall wasn't always there. Something's behind it."),
+     "That boulder at the end of the hall wasn't always there. Something's behind it."),
     (C2, 'SHIRIN', 'Shirin', 'ace_f', 16, 35, 'W', 4, 20, [('Shelgon', 51), ('Fraxure', 51), ('Mawile', 51)],
      "Inside the mountain now. No turning back.", "You're tougher than you look.",
      "The way out is right at the top. Keep climbing."),
-    (C2, 'ONG', 'Ong', 'expert_f', 28, 26, 'S', 4, 20, [('Medicham', 52), ('Dusclops', 52), ('Sableye', 52)],
+    (C2, 'ONG', 'Ong', 'expert_f', 28, 24, 'S', 4, 20, [('Medicham', 52), ('Dusclops', 52), ('Sableye', 52)],
      "I've walked this mountain for forty years. Have you a minute?", "Forty years, and still learning.",
      "Some of these walls crumble. A Pokémon could smash right through."),
-    (C2, 'ARJUN', 'Arjun', 'psychic_m', 14, 19, 'E', 4, 20, [('Swoobat', 52), ('Gardevoir', 52), ('Bronzong', 52)],
+    (C2, 'ARJUN', 'Arjun', 'psychic_m', 20, 12, 'E', 4, 20, [('Swoobat', 52), ('Gardevoir', 52), ('Bronzong', 52)],
      "I saw you coming. I saw you losing, too.", "I didn't see that.",
      "My visions aren't always right. Clearly."),
-    (C3, 'ZHI_HAO', 'Zhi Hao', 'dragon_tamer', 10, 29, 'S', 4, 20, [('Druddigon', 53), ('Haxorus', 53), ('Garchomp', 53)],
+    (C3, 'ZHI_HAO', 'Zhi Hao', 'dragon_tamer', 10, 30, 'S', 4, 20, [('Druddigon', 53), ('Haxorus', 53), ('Garchomp', 53)],
      "Dragons live at the top of this mountain. So do I.", "My dragons bow to you.",
-     "The high way goes round the pit. Don't fall in."),
+     "The way on goes round the pit. Don't fall in."),
     (C3, 'RIZAL', 'Rizal', 'ace_m', 6, 14, 'S', 4, 20, [('Excadrill', 54), ('Aggron', 54), ('Zweilous', 54)],
      "The League's close. Can you smell it?", "You'll do well up there.",
      "One more hall. Then it's Victory Village."),
@@ -114,11 +114,11 @@ FINDS = [
     (F, 2, 31, 'o', 'BIG_ROOT'), (F, 3, 3, 'o', 'REVIVAL_HERB'), (F, 52, 6, 'o', 'ENERGY_ROOT'), (F, 27, 21, 'o', 'ENERGY_ROOT'),
     (F, 16, 44, 'o', 'HEAL_POWDER'), (F, 11, 10, 'o', 'REVIVAL_HERB'), (F, 46, 38, 'o', 'ENERGY_POWDER'),
     (CL, 20, 18, 'o', 'RARE_CANDY'), (CL, 35, 14, 'o', 'MAX_REVIVE'), (CL, 36, 43, 'o', 'FULL_RESTORE'),
-    (C1, 4, 25, 'o', 'FULL_HEAL'), (C1, 24, 14, 'o', 'MAX_REPEL'), (C2, 41, 19, 'o', 'PP_UP'), (C2, 6, 7, 'o', 'FULL_RESTORE'),
-    (C3, 25, 4, 'o', 'MAX_REVIVE'), (C3, 37, 20, 'o', 'RARE_CANDY'),
+    (C1, 4, 19, 'o', 'FULL_HEAL'), (C1, 30, 8, 'o', 'MAX_REPEL'), (C2, 41, 19, 'o', 'PP_UP'), (C2, 10, 7, 'o', 'FULL_RESTORE'),
+    (C3, 25, 4, 'o', 'MAX_REVIVE'), (C3, 37, 13, 'o', 'RARE_CANDY'),
     (F, 14, 11, 'i', 'HEAL_POWDER'), (F, 6, 33, 'i', 'BIG_ROOT'), (F, 31, 26, 'i', 'ENERGY_ROOT'),
     (CL, 4, 59, 'i', 'MAX_ETHER'), (CL, 35, 31, 'i', 'REVIVE'),
-    (C1, 44, 39, 'i', 'ULTRA_BALL'), (C2, 40, 27, 'i', 'MAX_ELIXIR'), (C3, 20, 31, 'i', 'FULL_RESTORE'),
+    (C1, 45, 35, 'i', 'ULTRA_BALL'), (C2, 40, 27, 'i', 'MAX_ELIXIR'), (C3, 20, 31, 'i', 'FULL_RESTORE'),
 ]
 FLAGNAME = {F: 'GALANGAL_FOREST', CL: 'CHALLENGERS_TRAIL_CLIFFS', C1: 'CHALLENGERS_TRAIL_1F', C2: 'CHALLENGERS_TRAIL_2F', C3: 'CHALLENGERS_TRAIL_3F'}
 PLACE = {F: 'Galangal Forest', CL: "Challenger's Trail cliff", C1: "Challenger's Trail 1F", C2: "Challenger's Trail 2F", C3: "Challenger's Trail 3F"}
@@ -137,7 +137,7 @@ WARPS = {F: [(55, 42, 'MAP_ROUTE305', 0), (55, 43, 'MAP_ROUTE305', 1), (0, 4, 'M
          C3: [(39, 1, 'MAP_POKEMON_LEAGUE', 2), (11, 37, 'MAP_CHALLENGERS_TRAIL_CLIFFS', 3)],
          CL: [(5, 66, 'MAP_CHALLENGERS_TRAIL_1F', 1), (5, 41, 'MAP_CHALLENGERS_TRAIL_2F', 0), (34, 29, 'MAP_CHALLENGERS_TRAIL_2F', 1),
               (33, 4, 'MAP_CHALLENGERS_TRAIL_3F', 1)]}
-ROCKS = {C1: [(9, 24, 'R')], C2: [(36, 19, 'r'), (35, 34, 'r'), (35, 35, 'r')]}
+ROCKS = {C1: [(7, 14, 'R')], C2: [(36, 19, 'r'), (35, 34, 'r'), (35, 35, 'r')]}
 
 
 def cells(m):

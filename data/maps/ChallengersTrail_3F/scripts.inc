@@ -34,7 +34,7 @@ ChallengersTrail_3F_EventScript_Route1::
 
 ChallengersTrail_3F_EventScript_ZhiHao_Text_0:
 # 5 "data/maps/ChallengersTrail_3F/scripts.pory"
-	.string "The high way goes round the pit. Don't\n"
+	.string "The way on goes round the pit. Don't\n"
 	.string "fall in.$"
 
 ChallengersTrail_3F_EventScript_Rizal_Text_0:
