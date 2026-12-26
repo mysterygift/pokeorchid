@@ -9,7 +9,7 @@
 How the rooms are built (gTileset_EliteFour): every room draws the same floor, court and pit-rim tiles in its own
 palette (07-10, nothing else uses them), and each room's pits are filled, in the bottom layer, with a few tiles only
 that room uses. So a room is rethemed by new colours in its palette and new pixels in its own pit tiles: no new
-tiles, no metatile or map changes. In each palette only slots 4 and 9-12 belong to the pit tiles alone; the others
+tiles and no map changes (room 1's own pit metatiles are rearranged so its wisps don't stand in rows). In each palette only slots 4 and 9-12 belong to the pit tiles alone; the others
 draw the floor, the court lines, the rims and the walls, and are recoloured to the theme. The pit art may use any
 colour in the palette. Each pit tile repeats on its own 8 px grid (the maps put them next to each other in many
 orders), so its edges always meet.
@@ -189,6 +189,43 @@ def room3():
 
 ART = {"07": room1, "08": room2, "09": room3}
 
+# Room 1's pits, metatile by metatile (bottom layer TL, TR, BL, BR; None keeps the entry as it is). Vanilla repeated
+# one tile down each column, which stood the wisps in a row; these spread them out. Every one of these metatiles is
+# used only in Siya's room (cols 0-1 and 11-12, rows 5-9; col 12 repeats col 0's metatiles). Slabs are never
+# mirrored: their lit edge must stay top and left. 865 is the small wisp, 897 the tall one.
+ROOM1_PITS = {
+    0x21D: (897, 864, 881, 880),        # (0,5) and (12,5)
+    0x225: (880, 881, 864, 865),        # (0,6) and (12,6)
+    0x23F: (865, 864, 880, 881),        # (0,7) and (12,7)
+    0x22D: (864, 880, 881, 897),        # (0,8) and (12,8)
+    0x23D: (880, 865, None, None),      # (0,9) and (12,9): the rim's foot below
+    0x21E: (881, 880, 864, 881),        # (1,5)
+    0x226: (865, 864, 881, 880),        # (1,6)
+    0x23A: (880, 881, 864, 880),        # (1,7)
+    0x22E: (881, 864, 897, 880),        # (1,8)
+    0x236: (864, 880, None, None),      # (1,9)
+    0x21F: (864, 897, 880, 881),        # (11,5)
+    0x227: (864, 880, 881, 864),        # (11,6) and (11,7): no wisp, or two would stack
+    0x22F: (880, 865, 864, 881),        # (11,8)
+    0x237: (881, 880, None, None),      # (11,9)
+    0x235: (881, 864, None, None),      # (12,9)
+}
+
+
+def lay_room1_pits(mt):
+    """Rewrite room 1's pit metatiles' bottom layers (palette 07, no flips)."""
+    import struct
+    mt = bytearray(mt)
+    for m, tiles in ROOM1_PITS.items():
+        i = m - 0x200
+        for k, t in enumerate(tiles):
+            if t is None:
+                continue
+            old = struct.unpack_from("<H", mt, i * 16 + k * 2)[0]
+            assert old >> 12 == 7 and (old & 0x3FF) in THEMES["07"]["tiles"], (hex(m), k, hex(old))
+            struct.pack_into("<H", mt, i * 16 + k * 2, (7 << 12) | t)
+    return bytes(mt)
+
 
 # ------------------------------------------------------------------ files
 def rgb(hx):
@@ -231,6 +268,9 @@ if __name__ == "__main__":
     pals = apply(im)
     if write:
         im.save(os.path.join(TS, "tiles.png"))
+        mp = os.path.join(TS, "metatiles.bin")
+        laid = lay_room1_pits(open(mp, "rb").read())
+        open(mp, "wb").write(laid)
         for n, cols in pals.items():
             write_pal(n, cols)
         print("wrote tiles.png and palettes", ", ".join(sorted(pals)))

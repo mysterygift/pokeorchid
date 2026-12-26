@@ -1,7 +1,8 @@
 """Headless proof for the new Regi battle transitions: walk up to each Regi, talk, and watch the transition task.
 For each it checks which transition task runs, that BG palette 15 holds that transition's colours, and that the BG0
 tilemap is that transition's own; it saves a shot when the dots have settled and one as the circle closes, then runs.
-Regidrago and Regieleki too; Regirock (vanilla) is checked as well, so its transition is shown unchanged.
+Regidrago and Regieleki too; Regirock, Regice and Registeel (vanilla) are checked as well. In each chamber it
+also checks the giant is drawn with its follower sprite (OBJ_EVENT_GFX_SPECIES), not Emerald's old one, so its transition is shown unchanged.
 
 Uses dev_scripts/g10_tiksi/play.py's set-up and helpers (boot, warp, party, walk, talk_to) by running its top half.
 Build a harness ROM in an APFS clone (dev_scripts/mgba_headless/harness_build.sh, or patch src/main.c only), then:
@@ -122,6 +123,24 @@ def run_away(tag):
     return False
 
 
+def gfx_at(x, y):
+    """graphicsId of the object event standing on (x, y)"""
+    base = e.sym("gObjectEvents")
+    for i in range(16):
+        b = e.read(base + i * 0x24, 0x24)
+        if b[0] & 1 and b[8] < 100 and struct.unpack("<hh", b[0x10:0x14]) == (x + 7, y + 7):
+            return struct.unpack_from("<H", b, 0x04)[0]
+    return None
+
+
+def follower_sprite(folder, n, x, y):
+    """the giant is drawn with its follower sprite (OBJ_EVENT_GFX_SPECIES), not Emerald's old one"""
+    want = C["SPECIES_REGI" + n] + (1 << 14)
+    got = gfx_at(x, y)
+    g.shot(folder + "_sprite")
+    log(got == want, "%s: Regi%s uses its follower sprite (graphicsId 0x%X, want 0x%X)" % (folder, n.lower(), got or 0, want))
+
+
 def regi(folder, n, task, name):
     setflag(F("FLAG_DEFEATED_REGI" + n), False)
     setflag(F("FLAG_CAUGHT_REGI" + n), False)
@@ -129,6 +148,7 @@ def regi(folder, n, task, name):
     x, y = ns["regi_square"](folder)
     ok = ns["walk"](folder, (x, y + 1))
     log(ok and ns["obj_at"](x, y), "%s: in front of Regi%s" % (folder, n.lower()))
+    follower_sprite(folder, n, x, y)
     e.press("UP", hold=3, after=10)
     e.press("A", after=4)
     for _ in range(40):                          # the cry and its wait, then the battle starts
@@ -155,7 +175,7 @@ def gigas():
     log(run_away("TiksiTemple_Hall"), "TiksiTemple_Hall: ran from Regigigas, back on the field")
 
 
-ONLY = os.environ.get("ONLY", "gigas,drago,eleki,rock").split(",")
+ONLY = os.environ.get("ONLY", "gigas,drago,eleki,rock,ice,steel").split(",")
 if "gigas" in ONLY:
     gigas()
 if "drago" in ONLY:
@@ -164,4 +184,8 @@ if "eleki" in ONLY:
     regi("GavaniPath", "ELEKI", "Task_Regieleki", "regieleki")
 if "rock" in ONLY:
     regi("RegolisShrine", "ROCK", "Task_Regirock", "regirock")
+if "ice" in ONLY:
+    regi("FrigoCave", "CE", "Task_Regice", "regice")
+if "steel" in ONLY:
+    regi("FerrumShrine", "STEEL", "Task_Registeel", "registeel")
 print("\n%d of %d passed" % (sum(ok for ok, _ in ES.RESULTS), len(ES.RESULTS)))

@@ -59,13 +59,13 @@ TOWNS = {
 
 CAVES = {
     "regolis_shrine": dict(folder="RegolisShrine", const="REGOLIS_SHRINE", mapsec="MAPSEC_REGOLIS_SHRINE",
-                           species="REGIROCK", gfx="OBJ_EVENT_GFX_REGIROCK", hide="FLAG_HIDE_REGIROCK",
+                           species="REGIROCK", gfx="OBJ_EVENT_GFX_SPECIES(REGIROCK)", hide="FLAG_HIDE_REGIROCK",
                            defeated="FLAG_DEFEATED_REGIROCK", caught="FLAG_CAUGHT_REGIROCK", exit_to="DRAKE_BASE_CAMP"),
     "frigo_cave": dict(folder="FrigoCave", const="FRIGO_CAVE", mapsec="MAPSEC_FRIGO_CAVE",
-                       species="REGICE", gfx="OBJ_EVENT_GFX_REGICE", hide="FLAG_HIDE_REGICE",
+                       species="REGICE", gfx="OBJ_EVENT_GFX_SPECIES(REGICE)", hide="FLAG_HIDE_REGICE",
                        defeated="FLAG_DEFEATED_REGICE", caught="FLAG_CAUGHT_REGICE", exit_to="TANGLYN_TOWN"),
     "ferrum_shrine": dict(folder="FerrumShrine", const="FERRUM_SHRINE", mapsec="MAPSEC_FERRUM_SHRINE",
-                          species="REGISTEEL", gfx="OBJ_EVENT_GFX_REGISTEEL", hide="FLAG_HIDE_REGISTEEL",
+                          species="REGISTEEL", gfx="OBJ_EVENT_GFX_SPECIES(REGISTEEL)", hide="FLAG_HIDE_REGISTEEL",
                           defeated="FLAG_DEFEATED_REGISTEEL", caught="FLAG_CAUGHT_REGISTEEL", exit_to="DRAKE_BASE_CAMP"),
     "gavani_path": dict(folder="GavaniPath", const="GAVANI_PATH", mapsec="MAPSEC_GAVANI_PATH",
                         species="REGIELEKI", gfx="OBJ_EVENT_GFX_SPECIES(REGIELEKI)", hide="FLAG_HIDE_REGIELEKI",
