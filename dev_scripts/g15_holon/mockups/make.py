@@ -234,24 +234,42 @@ def sheet_volcano():
     for i, (ids_, d_) in enumerate(((s1[0], s1[2]), (s2[0], s2[2]))): pair.paste(K.scale(VO.pic([[ids_[fy][fx]]], d_), 6), (i * (16 * 6 + 24), 0))
     s.row([K.frame(pair, 'the sunk boulder, V1 and V2')], ['The one new piece: a boulder sunk in the lava, crusted dark where it meets it, a crack glowing. '
                                                        'Drawn in gTileset_Cave\'s own palette 06, over the cave\'s lava, with the river\'s bank behind it.'])
-    # the deep chamber: Heatran (the owner, 26 Dec)
-    dd = VO.deep(); reach_h, _ = VO.deep_walk()
-    dp = K.scale(VO.pic(dd[0], dd[2], [(VO.HEATRAN_AT[0], VO.HEATRAN_AT[1], 'heatran'), (VO.UP_AT[0], VO.UP_AT[1] - 1, 'player')]), 3)
-    s.head('Deep in the volcano: Heatran (the owner, 26 Dec)  %s B1F, 20 x 17, the same tileset' % VO.NAME)
-    s.row([K.frame(dp, 'B1F: a lake of lava, a causeway out to Heatran')],
-          ['Past the stepping stones, a hole in the dig\'s floor (the ladder on 1F, left of the dig) drops to the volcano\'s heart: a ring of rock round a lake '
-           'of lava, sunk below the floor as the cave\'s water is, and a causeway to the island where Heatran stands. Checked: it can be faced from the square below it, '
-           'and the ladder is always there to go back up.'])
-    s.cols([('Proposed: the battle', 'Heatran Lv %d, a Legendary battle like the others: caught, it\'s gone for good (FLAG_CAUGHT_HEATRAN, already in the game); '
-             'beaten or run from, it sinks back into the rock and stands there again the next time you come down.' % VO.HEATRAN_LEVEL),
-            ('Proposed: when it wakes', 'After Faba (FLAG_HOLON_FABA_DEFEATED, which G16 keeps setting). While his tower drains the Power Spots the volcano is cold at its heart '
-             'and the island is bare, with two great footprints sunk in the rock; once the tower stops, the heat comes back and so does Heatran. The cave itself, its puzzle and '
-             'its fossil are open from your first day on Holon.'),
-            ('For the owner: Heatran is already on Mt. Drake', 'Tiksi phase 10 put Heatran (Lv 72) in Mt. Drake B1F, the vents, as that phase\'s own suggestion. One Heatran '
-             'should live in one place. Proposed: it moves here, and Mt. Drake B1F keeps its vents, Trainers and items (one Trainer\'s line about "something in the middle '
-             'that the fire walks round" changes). Or it stays on Mt. Drake and the volcano\'s heart holds something else.'),
-            ('Who builds it', 'G15, with the rest of Ashfall Cave: the encounter is one script on its own map, gated on a flag that is already set today (debug: '
-             '"Toggle Faba beaten"), so it needs nothing from G16 but that flag. Moving it off Mt. Drake is part of the same step. No new step after G16 is needed.')], 15)
+    # the deep chamber: Heatran, woken by the Magma Stone (the owner, 26 Dec)
+    reach_h, _ = VO.deep_walk(); hx, hy = VO.HEATRAN_AT
+    bare = VO.deep(2); bp = K.scale(VO.pic(bare[0], bare[2], [(hx, hy + 2, 'player')]), 3)
+    risen = K.scale(VO.pic(bare[0], bare[2], [(hx, hy, 'heatran'), (hx, hy + 2, 'player')]), 3)
+    s.head('Deep in the volcano: Heatran and the Magma Stone (the owner, 26 Dec)  %s B1F, 20 x 17, the same tileset' % VO.NAME)
+    s.row([K.frame(bp, 'B1F as you find it: two footprints on the island'), K.frame(risen, 'with the Magma Stone: Heatran rises onto them')],
+          ['Past the stepping stones, a hole in the dig\'s floor (the ladder on 1F, left of the dig) drops to the volcano\'s heart: a lake of lava and a causeway '
+           'out to an island with two great footprints sunk in it. Without the stone, A on them says: "%s" That is the one nudge.' % VO.FOOTPRINT_TEXT,
+           'Holding the Magma Stone, A on the footprints: "%s" Heatran rises onto them and battles (Lv %d). Checked: the footprints can be faced from the square '
+           'below them, and the ladder is always there to go back up.' % (VO.STONE_TEXT, VO.HEATRAN_LEVEL)])
+    s.head('Mt. Drake B1F: the Magma Stone where Heatran stands today (gTileset_General + gTileset_DrakeVents, unchanged)')
+    s.row([K.frame(K.scale(VO.drake(False), 3), 'today: Heatran on the top island'), K.frame(K.scale(VO.drake(True), 3), 'proposed: the Magma Stone in its place')],
+          ['Today Heatran (Lv 72) stands at (19,4), asleep until Matt is beaten, as Tiksi phase 10 left it.',
+           'Heatran leaves Mt. Drake; the Magma Stone lies at (19,4), taken with A (one flag, claimed from the free list). Hroar\'s line on the middle island, '
+           '"something in the middle that the fire walks round", now points at it. Only the Heatran object and its script change; the vents, Trainers and items stay.'])
+    st = Image.new('RGBA', (16 * 6 * 2 + 24, 16 * 6), K.BG)
+    for i in (1, 2): st.paste(K.scale(VO.stone_ow(i), 6), ((i - 1) * (16 * 6 + 24), 0), K.scale(VO.stone_ow(i), 6))
+    ic = Image.new('RGBA', (24 * 4 * 2 + 24, 24 * 4), K.BG)
+    for i in (1, 2): ic.paste(K.scale(VO.stone_icon(i), 4), ((i - 1) * (24 * 4 + 24), 0), K.scale(VO.stone_icon(i), 4))
+    fp = Image.new('RGBA', (16 * 6 * 2 + 24, 16 * 6), K.BG)
+    for i in (1, 2):
+        dd = VO.deep(i); fp.paste(K.scale(VO.pic([[dd[0][hy][hx]]], dd[2]), 6), ((i - 1) * (16 * 6 + 24), 0))
+    s.row([K.frame(fp, 'the footprints, V1 and V2'), K.frame(st, 'the stone on the floor, V1 and V2'), K.frame(ic, 'its Bag icon, V1 and V2')],
+          ['One new metatile on B1F, in gTileset_Cave\'s palette 06: two clawed prints, the hollow\'s top in shadow, its far lip lit.',
+           'An object 16 x 16 with its own palette, as the Holon sphere has: dark crust, the molten heart showing through its cracks.',
+           'The Meteorite\'s own icon recoloured, its veins glowing (V2 adds a white-hot heart). No new drawing.'])
+    s.cols([('The item', '%s, id %d (%s). Key item, Bag icon as above: "A stone that holds the heat of a volcano\'s heart. It is never cold to the touch." '
+             'G13\'s 739, G17\'s 737 and G8\'s 732 are untouched.' % (VO.STONE_ITEM[0], VO.STONE_ITEM[1], VO.STONE_ITEM[2])),
+            ('The battle', 'Heatran Lv %d, a Legendary battle like the others. Caught: FLAG_CAUGHT_HEATRAN (carried over from Mt. Drake), and the island keeps only its '
+             'footprints. Beaten or run from: it sinks back into the rock, and rises again the next time you hold the stone at the footprints. The stone is kept, '
+             'not used up.' % VO.HEATRAN_LEVEL),
+            ('The trigger: the stone alone', 'The Faba-beaten wake is dropped. The stone already waits on Matt (Mt. Drake B1F opens only after him), and Faba\'s '
+             'story has nothing to do with the volcano, so a second lock would only send players back for no reason. The cave, puzzle and fossil are open '
+             'from your first day on Holon.'),
+            ('Who builds it', 'G15 builds the volcano and, in the same commit, the Mt. Drake change: Heatran\'s object and script out, the stone and its flag in, '
+             'the item added, so there is never a game with no Heatran or two of them. The G10/G14 session (it owns Tiksi) has been told.')], 15)
     bud = __import__('caves').budget(a[2])
     assert cols == [5], cols
     s.text('Checked by volcano.py check: %d states the player can bring about; from %d of them the dig can no longer be reached (walk out and in again and the '

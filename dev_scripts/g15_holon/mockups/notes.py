@@ -55,9 +55,10 @@ def page():
         ('3. Building the boulders', 'Emerald has no tile that swallows a boulder: a boulder pushed onto lava needs a small script or a new behaviour. Fine to add?'),
     ], 15))
     out.append(('cols', [
-        ('4. Heatran (the owner: "at the depth of the volcano you can fight Heatran")', 'Drawn on B1F. Proposed: Lv 72, awake after Faba (FLAG_HOLON_FABA_DEFEATED), '
-         'caught once (FLAG_CAUGHT_HEATRAN), back each visit if beaten or run from. Built by G15.'),
-        ('5. Heatran on Mt. Drake', 'Tiksi phase 10 already put Heatran (Lv 72) in Mt. Drake B1F. Move it to Holon (proposed), or keep it there and give the volcano\'s heart something else?'),
+        ('4. Heatran and the Magma Stone (the owner, 26 Dec)', 'Heatran moves to Ashfall Cave B1F. The Magma Stone (ITEM_MAGMA_STONE, 740, was Key to Room 2) '
+         'lies on Mt. Drake B1F where Heatran stands today; held at the B1F footprints it wakes Heatran (Lv 72). Caught once (FLAG_CAUGHT_HEATRAN), back each '
+         'visit if beaten or run from. No Faba wake. G15 builds both sides in one commit.'),
+        ('5. To check', 'Lv 72, the item name and its text, the footprints\' nudge, and that the stone is kept after the battle.'),
         ('', ''),
     ], 15))
     return out

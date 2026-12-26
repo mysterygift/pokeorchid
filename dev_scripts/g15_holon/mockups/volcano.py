@@ -10,8 +10,9 @@ The puzzle: two rivers of lava cross the cave. Push a boulder (Strength) into th
 stone. The near river is one square wide; the far one is two, so it takes two boulders in one line. Push one wrong and it is stuck;
 walk out and back in and everything is as it was. The nudge (a Hiker at the door): "Every boulder has one place it belongs."
 
-B1F, the deep chamber (the owner asked for Heatran there, 26 Dec): a hole in the dig drops to a lake of lava with Heatran on its island.
-Proposed: Lv 72, awake once Faba is beaten (FLAG_HOLON_FABA_DEFEATED), caught once (FLAG_CAUGHT_HEATRAN, today Mt. Drake B1F's).
+B1F, the deep chamber (the owner asked for Heatran there, 26 Dec): a hole in the dig drops to a lake of lava, and an island with two
+great footprints. The owner (26 Dec): the Magma Stone is found on Mt. Drake B1F, where Heatran stands today; bring it to the footprints
+and Heatran rises (Lv 72). Caught once (FLAG_CAUGHT_HEATRAN, carried over); beaten or run from, it rises again the next time.
 
 usage: .venv/bin/python -B dev_scripts/g15_holon/mockups/volcano.py [check]
 """
@@ -150,26 +151,102 @@ DEEP = '''
 ####################'''.strip().split('\n')
 DOWN_AT = (5, 3)                                                           # on 1F, in the dig
 UP_AT = (9, 13)                                                            # on B1F, where you arrive
-HEATRAN_AT = (9, 5)                                                        # faced from (9, 6)
+HEATRAN_AT = (9, 5)                                                        # the footprints; faced from (9, 6)
 HEATRAN_LEVEL = 72
+# the Magma Stone (the owner, 26 Dec): found on Mt. Drake B1F where Heatran stands today; held at the footprints, it wakes Heatran
+STONE_ITEM = ('ITEM_MAGMA_STONE', 740, 'was Key to Room 2, which nothing gives')
+DRAKE_STONE_AT = (19, 4)
+FOOTPRINT_TEXT = "Two huge footprints, sunk deep in the rock. They're cold, as if they were waiting for something hot."
+STONE_TEXT = 'The Magma Stone is burning in your Bag! The footprints start to glow...'
 
 
-def deep(v=2):
+def footprints(v):
+    """two great prints sunk in the island's rock, in palette 06 (3 lit, 5-6 shade, 7 dark): the hollow's top lip in shadow, its bottom lip lit"""
+    p = Pix(16, 16)
+    for cx in (4, 12):
+        if v == 1:
+            p.d.ellipse((cx - 3, 5, cx + 2, 13), fill=7); continue
+        for y in range(16):
+            for x in range(16):
+                e = ell(cx, 9.5, 3.1, 4.4, x + .5, y + .5)
+                if e > 1: continue
+                ly = (y + .5 - 9.5) / 4.4
+                p.px(x, y, 7 if ly < -.2 else 6 if ly < .45 else 5)
+                if e > .62 and ly > .5: p.px(x, y, 3)                    # the far lip, catching the light
+        for dx in (-2, 0, 2):                                            # three claws, pressed in ahead of the print
+            p.px(int(cx + dx), 3, 7); p.px(int(cx + dx), 4, 7 if dx else 6)
+    return p
+
+
+STONE_PAL = [(0, 0, 0), (56, 32, 32), (88, 48, 40), (128, 72, 56), (168, 104, 80), (216, 88, 24), (248, 144, 32), (248, 208, 88), (248, 248, 184)]
+
+
+def stone_ow(v):
+    """the Magma Stone lying on Mt. Drake's floor: an object 16 x 16 in its own palette (STONE_PAL)"""
+    p = Pix(16, 16)
+    if v == 1:
+        p.d.ellipse((1, 4, 14, 15), fill=1); p.d.ellipse((2, 5, 13, 14), fill=3); p.d.ellipse((6, 8, 9, 11), fill=6)
+        return p.rgba(STONE_PAL)
+    for y in range(16):
+        for x in range(16):
+            e = ell(8, 10, 6.8, 5.6, x + .5, y + .5)
+            if e > 1: continue
+            lx, ly = (x + .5 - 8) / 6.8, (y + .5 - 10) / 5.6
+            s_ = lx * .45 + ly * .9
+            p.px(x, y, 1 if e > .8 and s_ > .1 else 4 if s_ < -.45 else 3 if s_ < .25 else 2)
+    for x, y, c in ((7, 7, 6), (8, 8, 7), (8, 9, 8), (9, 9, 8), (7, 9, 7), (10, 9, 7), (8, 10, 7), (9, 10, 7), (10, 10, 6), (6, 10, 6), (5, 10, 5),
+                    (11, 11, 6), (12, 12, 5), (4, 11, 5), (3, 12, 5), (7, 11, 6), (8, 12, 5), (8, 13, 5), (6, 8, 5), (11, 8, 5), (12, 7, 5)):
+        p.px(x, y, c)                                                    # the molten heart showing through cracks in the crust
+    p.px(4, 7, 4); p.px(5, 6, 4); p.px(6, 6, 4); p.px(3, 8, 4)
+    return p.rgba(STONE_PAL)
+
+
+def stone_icon(v):
+    """the Bag's icon: the Meteorite's own icon recoloured, its purple veins glowing (V2 adds a white-hot heart)"""
+    im = Image.open(K.D('graphics', 'items', 'icons', 'meteorite.png')); s = im.load()
+    ramp = {1: (40, 24, 24), 3: (72, 40, 32), 2: (112, 64, 48), 8: (144, 88, 64), 4: (184, 120, 88), 5: (224, 96, 24), 6: (248, 152, 40), 7: (248, 216, 96)}
+    o = Image.new('RGBA', im.size, (0, 0, 0, 0)); q = o.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            if s[x, y]: q[x, y] = ramp[s[x, y]] + (255,)
+    if v == 2:
+        for x, y in ((11, 9), (12, 9), (11, 10), (12, 8), (10, 13), (11, 13)):
+            if s[x, y] in (6, 7): q[x, y] = (248, 248, 184, 255)
+    return o
+
+
+def deep(v=2, state='bare'):
+    """state: bare (the footprints, cold), risen (the stone held: Heatran stands on them)"""
     d = C.Derived(pals={6: {}})
     sk = lava_skin(d)
     room = C.Room('\n'.join(DEEP), sk, seed=9); room.scatter = 1; room.deadly = 1
     ids, col = room.cells()
     ids[UP_AT[1]][UP_AT[0]] = sk['up']
-    col[HEATRAN_AT[1]][HEATRAN_AT[0]] = (1, 0)
+    hx, hy = HEATRAN_AT
+    ids[hy][hx] = d.add('footprints', ids[hy][hx], footprints(v).rows(), 6)
+    col[hy][hx] = (1, 0)
     return ids, col, d, room
 
 
 def deep_walk():
-    """from the ladder: Heatran can be faced from the square below it, and the ladder can always be got back to"""
+    """from the ladder: the footprints (and Heatran) can be faced from the square below them, and the ladder can always be got back to"""
     ids, col, d, room = deep()
     seen = room.reach(col, UP_AT)
     hx, hy = HEATRAN_AT
     return (hx, hy + 1) in seen, len(seen)
+
+
+def drake(stone, v=2):
+    """Mt. Drake B1F's middle, today (Heatran on the top island) and proposed (the Magma Stone in its place)"""
+    pair = K.hr.pair_of('gTileset_General', 'gTileset_DrakeVents')
+    im = K.hr.render('MtDrake_B1F', pair=pair, objects=False)[0]
+    m, *_ = K.hr.load('MtDrake_B1F')
+    gfx = {'OBJ_EVENT_GFX_WOMAN_5': 'woman', 'OBJ_EVENT_GFX_BLACK_BELT': 'black_belt', 'OBJ_EVENT_GFX_EXPERT_F': 'expert_f', 'OBJ_EVENT_GFX_ITEM_BALL': 'ball'}
+    for o in m['object_events']:
+        if o['graphics_id'] in gfx: K.hr.put(im, K.sprite(gfx[o['graphics_id']]), o['x'], o['y'])
+    x, y = DRAKE_STONE_AT
+    K.hr.put(im, stone_ow(v) if stone else K.sprite('heatran'), x, y)
+    return im.crop((10 * 16, 0, 29 * 16, 16 * 16))
 
 
 def pic(ids, d, people=()):
