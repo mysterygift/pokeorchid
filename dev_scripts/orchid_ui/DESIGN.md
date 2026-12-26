@@ -496,3 +496,16 @@ each is stored as rows (`sOsvRows4` / `sOsvRows3`: one colour up to two end pixe
 canvas that becomes six 64x32 OBJs in their own copy of `start_obj.pal` (the name colour in SPARE_A). Removed
 with it: the purple card (`save_card.png`, `system_ext.save_card`, `export_system.export_card`, the
 `OSM_CARD_*` numbers, the std save window). `mock_system.render_save` now draws SV2. ROM: -3,552 bytes.
+
+**U1i party screen as built (P3 staggered cards, picked 2026-12-26)** (`export_party_bw2.py`, renders
+`mock_save_party_bw2.card(..., "P3")`; the check rebuilds the cards from the exported art and positions and
+compares them with the mockup, and spacing-checks the no-HP card with every description word): six 117x36 cards
+with pointed ends, two columns, the right column 18 px lower, so the slots read 0-5 down the screen in a zigzag.
+UP / DOWN still step one slot; LEFT / RIGHT hop across the pair. Built with a 2 px gap (mocked 3) and the top row
+at y 1, so the bottom-right card clears the message box frame (y 133). The same six places serve singles,
+doubles (the top two are the battlers), multi and the showcase; switching slides each card off its own side.
+Card rows alternate BG0 / BG1 (cards in a column share a tile row). TM / evolution / contest descriptions sit
+in place of the HP numbers, right-aligned, in a narrower small font if they would come within 3 px of the Lv
+(Lv100 + DON'T HAVE). Removed with it: the lead art, the lead's navy HP lip windows and palette, the three
+per-layout window tables, the left / right column info rects, `IsLeadPartyBox`, the pill-after-Lv fallback,
+and `mock_battle_bw2.party_lead` / `party_row` / `party_screen`. ROM: -10,816 bytes.

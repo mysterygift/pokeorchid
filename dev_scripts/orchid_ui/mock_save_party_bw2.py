@@ -170,15 +170,44 @@ def raised(lay, m, selected):
         fill(lay, m, WHITE, INK, WHITE, PANEL)
 
 
-P3_W, P3_H, P3_GX, P3_GY, P3_DROP, P3_POINT = 117, 36, 2, 3, 18, 6
+# P3 (owner's pick 2026-12-26). Built with a 2 px gap and the top row a pixel higher than first mocked, so the
+# bottom-right card clears the party message box (its frame starts at y 133) by 2 px.
+P3_W, P3_H, P3_GX, P3_GY, P3_DROP, P3_POINT, P3_X0, P3_Y0 = 117, 36, 2, 2, 18, 6, 2, 1
+
+
+def p3_xy(k):
+    """Top-left of card k: left column 0 / 2 / 4, right column 1 / 3 / 5 half a card lower."""
+    return P3_X0 + (k % 2) * (P3_W + P3_GX), P3_Y0 + (k // 2) * (P3_H + P3_GY) + (k % 2) * P3_DROP
+
+
+def p3_mask(x0, y0):
+    return poly_mask(x0, x0 + P3_W - 1, y0, y0 + P3_H - 1, left=P3_POINT, right=P3_POINT, left_dir="<",
+                     right_dir=">")
+
+
+def p3_geom():
+    """Positions inside a card, from its top-left: the icon, then name (+ pill) / HP tag and bar / Lv and
+    numbers, centred as a group. desc: where the word goes when the HP row is hidden (in place of the numbers)."""
+    t, b, d = FONT_BOX[("small", False)]
+    dt, db = DIGIT_BOX[("small", False)]
+    nx, xr = 38, P3_W - 1 - 9
+    l1, l3 = d - t + 1, db - dt + 1
+    gh = l1 + 2 + TAG_H + 2 + l3
+    gy = centre_y(1, P3_H - 2, 0, gh - 1)
+    ry = gy + l1 + 2
+    y3 = ry + TAG_H + 2
+    return dict(icon_x=7, icon_t=2, icon_b=P3_H - 3, name_x=nx, name_y=gy - t, gy=gy, gh=gh, l1=l1,
+                pill_dx=3, pill_y=centre_y(gy, gy + l1 - 1, 0, PILL_H - 1) + 1,
+                tag_xr=nx + 10, tag_y=ry, bar_x=nx + 13, bar_y=ry + 1, bar_w=xr - nx - 13 - 1,
+                lv_x=nx, lv_y=centre_y(y3, y3 + l3 - 1, dt, db), hp_r=xr, hp_y=centre_y(y3, y3 + l3 - 1, dt, db),
+                y3=y3, l3=l3, desc_r=xr, desc_y=caps_y(y3, y3 + l3 - 1))
 
 
 def card(out, lay, k, mon, selected, style="P1"):
     if style == "P3":       # staggered: the right column sits half a card lower; pointed ends
-        x0 = CARD_X0 + (k % 2) * (P3_W + P3_GX)
-        y0 = CARD_Y0 + (k // 2) * (P3_H + P3_GY) + (k % 2) * P3_DROP
+        x0, y0 = p3_xy(k)
         x1, y1 = x0 + P3_W - 1, y0 + P3_H - 1
-        m = poly_mask(x0, x1, y0, y1, left=P3_POINT, right=P3_POINT, left_dir="<", right_dir=">")
+        m = p3_mask(x0, y0)
         ix, nx0, xr0 = 7, 38, 9
     else:
         x0 = CARD_X0 + (k % 2) * (CARD_W + CARD_GX)
@@ -335,7 +364,6 @@ def main(out):
         "save_sv1_nodex": save_field(sv1, [r for r in SAVE_ROWS if r[0] != "POKéDEX"]),
         "save_sv2": save_field(sv2),
         "save_sv2_nodex": save_field(sv2, [r for r in SAVE_ROWS if r[0] != "POKéDEX"]),
-        "party_now": B.party_screen(1),
         "party_p1": party_p1(1),
         "party_p2": party_p2(1),
         "party_p3": party_p3(1),
