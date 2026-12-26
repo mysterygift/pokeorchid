@@ -641,8 +641,9 @@ TosaGateway_EventScript_GuardApproach_Text_0:
 
 TosaGateway_EventScript_Escort_Text_0:
 # 162 "data/maps/TosaPort_Station/scripts.pory"
-	.string "Guard: The professor rang ahead to say\n"
-	.string "you'd be catching the metro to Timah.$"
+	.string "Guard: The professor rang to say you'd\n"
+	.string "be coming. You'll be wanting the metro\l"
+	.string "to Timah, I expect.$"
 
 TosaGateway_EventScript_Escort_Text_1:
 # 163 "data/maps/TosaPort_Station/scripts.pory"

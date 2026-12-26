@@ -159,7 +159,7 @@ script TosaGateway_EventScript_GuardApproach {
 // The guard asks for help, then walks the player through the gates and down to the platform.
 script TosaGateway_EventScript_Escort {
     lockall
-    msgbox(format("Guard: The professor rang ahead to say you'd be catching the metro to Timah."), MSGBOX_DEFAULT)
+    msgbox(format("Guard: The professor rang to say you'd be coming. You'll be wanting the metro to Timah, I expect."), MSGBOX_DEFAULT)
     msgbox(format("Guard: That's the problem, I'm afraid. Wild Koffing have filled the lower tunnels with smog, and none of our maintenance crew can get near them."), MSGBOX_DEFAULT)
     msgbox(format("Guard: Your Pokémon could handle a bit of smog, though. If you clear those Koffing out, I'll make sure you're on the first train to Timah."), MSGBOX_DEFAULT)
     msgbox(format("Guard: Follow me, I'll let you through the gates and show you the way down."), MSGBOX_DEFAULT)
