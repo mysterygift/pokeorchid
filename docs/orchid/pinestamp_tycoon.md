@@ -250,7 +250,7 @@ ranch with the Sevii Arc, finishing one unlocks bonus content. The Sevii Arc its
 
 | Side quest | Where | Unlocks | Password for the sailor in Wavebreak Town |
 |---|---|---|---|
-| **Tycoon Pak**, the banker, with Captain Stern | Hiding at a resort on Pokétopia | **Holon**, then **Villa de Pula** for beating him | `DELTA` for Holon |
+| **Tycoon Pak**, the banker, with Captain Stern | Hiding at a resort on Pokétopia | **Holon**, then **Villa de Pula** for beating him | None: Stern sails the player to Holon himself (G14; `DELTA` until then) |
 | **Tycoon Choi**, part one | Tosa | **Eon Island** | `SOULDEW` |
 | **Tycoon Choi**, part two | Tiksi, after Matt and Team Torrent are beaten on top of Mt. Drake | **Newmoon and Fullmoon Islands** | `NIGHTMARE` and `LUNARWING` |
 
@@ -300,8 +300,8 @@ What's already in the game to build on:
 Suggestions, not decided:
 
 - **Pak's side quest in two parts, like Choi's,** with Holon between them:
-  1. **With Stern:** somebody is selling Delta Pokémon in Tosa. Stern knows where they come from, and wants to know who. When the trail runs out he gives the player `DELTA`, the word he used to
-     sail there.
+  1. **With Stern:** somebody is selling Delta Pokémon in Tosa. Stern knows where they come from, and wants to know who. When the trail runs out he tells of the island but keeps its name; after Matt he
+     shows the player his map in Corral City and sails them there himself (G14; until then he gave the word `DELTA`).
   2. **After Holon, and after Choi:** beaten, Faba leaves behind the papers for the research tower. The same name is paying for that and for the Battle Park, so the player goes to find Pak at
      the resort.
 - **Haru may not know.** Haru could have taken Pak's money for the Battle Park without knowing whose it was. Nothing Haru says at the League contradicts that.

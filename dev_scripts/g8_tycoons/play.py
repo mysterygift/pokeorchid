@@ -537,6 +537,8 @@ def _():
 
 @test("p1")
 def _():
+    setflag("FLAG_SYS_GAME_CLEAR")      # as test c1 leaves them, so that p1 also runs alone: Stern only calls the Champion,
+    farm("casino", 6)                   # once Lee's gone and the casino's reopened
     var("VAR_PAK_STORY", 0)
     go("JuranCity", 1, scene=True)
     t, _ = play()
@@ -573,6 +575,7 @@ def _():
     var("VAR_PAK_STORY", 5)             # PAK_STORY_HOLON
     setflag("FLAG_HOLON_FABA_DEFEATED")
     setflag("FLAG_SYS_GAME_CLEAR")      # already set by test c1, in a full run: Stern's only at the dock after the League
+    setflag("FLAG_TYCOON_CHOI_FINISHED")  # and by test c2: Pak's last battle waits for Choi
     ok = go("WavebreakTown", 5)
     ok = walk("WavebreakTown", (6, 28)) and ok      # beside Captain Stern, at (5, 28)
     t, _ = talk("LEFT", no_on=("sail for Tiksi",))
