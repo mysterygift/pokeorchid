@@ -1613,6 +1613,15 @@ static const struct SpriteFrameImage sPicTable_MarlinPallet[] = {
     obj_frame_tiles(gObjectEventPic_MarlinPallet),
 };
 
+// Orchid G10: the signal set's two frames, running and dead
+static const struct SpriteFrameImage sPicTable_SignalMachine[] = {
+    overworld_frame(gObjectEventPic_SignalMachine, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_SignalMachineDead[] = {
+    overworld_frame(gObjectEventPic_SignalMachine, 4, 4, 1),
+};
+
 static const struct SpriteFrameImage sPicTable_Linden[] = {
     overworld_ascending_frames(gObjectEventPic_Linden, 2, 4),
 };

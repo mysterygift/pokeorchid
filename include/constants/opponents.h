@@ -262,9 +262,9 @@
 #define TRAINER_CHERYL                      236  // Resort boardwalk (was TRAINER_WILLIAM)
 #define TRAINER_HUI_XIN                     237  // Resort boardwalk (was TRAINER_JOSHUA)
 #define TRAINER_CAMERON_1                   238
-#define TRAINER_CAMERON_2                   239 // FREE
-#define TRAINER_CAMERON_3                   240 // FREE
-#define TRAINER_CAMERON_4                   241 // FREE
+#define TRAINER_TORRENT_NORTH_1             239 // G10: Torrent guard at the North Face cave, beside Haru (was TRAINER_CAMERON_2)
+#define TRAINER_TORRENT_NORTH_2             240 // G10: the other North Face guard (was TRAINER_CAMERON_3)
+#define TRAINER_TORRENT_RIMBA               241 // G10: the grunt still loyal to Matt in Rimba Wood (was TRAINER_CAMERON_4)
 #define TRAINER_CAMERON_5                   242 // FREE
 #define TRAINER_SULAIMAN                    243  // Resort boardwalk (was TRAINER_JACLYN)
 #define TRAINER_HANNAH                      244

@@ -318,6 +318,23 @@ further Matt goes, the less she can follow him. She tells him it isn't what he (
 **Changes to what's built (X9):** the netted pool and "the lion of the sea" go, and Matt's reason changes. Regigigas could
 be met later at the Temple, once you have all five giants with you.
 
+### As built in G10 (26 December 2026)
+
+Scripts in the Tiksi maps; proof `dev_scripts/g10_tiksi/play.py` (every beat in order, then Merapura and the floors
+afterwards). The owner hasn't played it.
+- **Beats 1 to 16** are all in. Ines (Gavani's Guardian) tells beat 3 when you come out of Gavani Path after the giant.
+  Maren (now a woman) keeps the Mural Hall, and the sixth mural is painted over. Rimba's cages are crates.
+- **The Torrent pass is a flag,** not a key item. The impostor drops it at the Lodge. Haru then leaves Base Camp and
+  meets you at the North Face cave, where you and he battle the two guards together (three Pokémon each, as at
+  Ferrum Shrine). After that the 2F pocket opens with the Sneasler climb.
+- **Shelly** is on the West Face above Ferrum Shrine until you talk to her. Rimba needs that talk first, and the Peak
+  needs Rimba.
+- **The Temple** has Silph's signal machine (V1, Silph's set, the owner's pick). Matt's reason is Regigigas. The pool
+  isn't netted any more, but Merapura rises from it exactly as before once Matt is gone; the text only hints at it
+  ("something in the pool turned over once").
+- **Not built: Regigigas.** Proposed: met at the Temple hall once you have all five giants in your party, behind the
+  machine's empty place.
+
 ### Where the false President goes (decided: the Snowbound Lodge)
 
 Beat 11, above.
@@ -657,7 +674,7 @@ White Rock is Mossdeep's small white rock, recoloured, in a nook.
 | **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings. **Built 25 December**, Ranger corners and the wall's photos too (see "Built: G7" in section 1), proven headless (`dev_scripts/g7_palm_quests/play.py`, 71 checks); the owner hasn't played it | W7 for the findings wall |
 | **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening. **Built 25 December** (see section 5), played headless; the owner hasn't played it | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |
-| **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten | G9 |
+| **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten. **Built 26 December** (see "As built in G10" in section 6), proven headless (`dev_scripts/g10_tiksi/play.py`); the owner hasn't played it, and the new teams are untested for balance | G9 |
 | **G11** | Tiksi's climbing race. **Built 25 December** (see "Good days in Tiksi"), played in the emulator; the owner hasn't raced it yet | Nothing |
 | **G12** | Tanoby Delta's tiles and sprites | The tile session's mockups |
 | **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then. **Scripting built 25 December** (`g13_unown.md`); art in mockups | G12, and Holon (G16) |

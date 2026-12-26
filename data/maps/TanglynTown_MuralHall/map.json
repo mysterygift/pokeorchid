@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_MURAL_HALL_MAREN",
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
       "x": 3,
       "y": 10,
       "elevation": 3,

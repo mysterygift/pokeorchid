@@ -435,6 +435,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cassia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Matt; // Orchid
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MarlinPallet; // Orchid
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Linden;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SignalMachine; // Orchid G10
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SignalMachineDead;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PurpleMochi;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tractor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wagon;
@@ -915,6 +917,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MATT] = &gObjectEventGraphicsInfo_Matt, // Orchid: Team Torrent's leader
     [OBJ_EVENT_GFX_MARLIN_PALLET] = &gObjectEventGraphicsInfo_MarlinPallet, // Orchid: Marlin Co.'s Unit 2
     [OBJ_EVENT_GFX_LINDEN] = &gObjectEventGraphicsInfo_Linden,
+    [OBJ_EVENT_GFX_SIGNAL_MACHINE] = &gObjectEventGraphicsInfo_SignalMachine, // Orchid G10: the Tiksi Temple
+    [OBJ_EVENT_GFX_SIGNAL_MACHINE_DEAD] = &gObjectEventGraphicsInfo_SignalMachineDead,
     [OBJ_EVENT_GFX_PURPLE_MOCHI] = &gObjectEventGraphicsInfo_PurpleMochi,
     [OBJ_EVENT_GFX_TRACTOR] = &gObjectEventGraphicsInfo_Tractor,
     [OBJ_EVENT_GFX_WAGON] = &gObjectEventGraphicsInfo_Wagon,

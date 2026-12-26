@@ -121,40 +121,57 @@ SnowboundLodge_EventScript_Impostor::
 # 61 "data/maps/SnowboundLodge/scripts.pory"
 	msgbox SnowboundLodge_EventScript_Impostor_Text_2
 # 62 "data/maps/SnowboundLodge/scripts.pory"
+	call SnowboundLodge_EventScript_Pass
+# 63 "data/maps/SnowboundLodge/scripts.pory"
 	release
+	return
+
+
+SnowboundLodge_EventScript_Pass::
+# 68 "data/maps/SnowboundLodge/scripts.pory"
+	goto_if_unset FLAG_TIKSI_TORRENT_PASS, SnowboundLodge_EventScript_Pass_1
+	return
+
+SnowboundLodge_EventScript_Pass_1:
+# 69 "data/maps/SnowboundLodge/scripts.pory"
+	msgbox SnowboundLodge_EventScript_Pass_Text_0
+# 70 "data/maps/SnowboundLodge/scripts.pory"
+	setflag FLAG_TIKSI_TORRENT_PASS
 	return
 
 
 SnowboundLodge_EventScript_President::
-# 70 "data/maps/SnowboundLodge/scripts.pory"
+# 79 "data/maps/SnowboundLodge/scripts.pory"
 	lock
-# 71 "data/maps/SnowboundLodge/scripts.pory"
+# 80 "data/maps/SnowboundLodge/scripts.pory"
 	faceplayer
-# 72 "data/maps/SnowboundLodge/scripts.pory"
+# 81 "data/maps/SnowboundLodge/scripts.pory"
 	checktrainerflag TRAINER_SILPH_IMPOSTOR_LODGE
 	goto_if 0, SnowboundLodge_EventScript_President_2
-# 77 "data/maps/SnowboundLodge/scripts.pory"
+# 86 "data/maps/SnowboundLodge/scripts.pory"
+	call SnowboundLodge_EventScript_Pass
+# 87 "data/maps/SnowboundLodge/scripts.pory"
 	msgbox SnowboundLodge_EventScript_President_Text_1
-# 78 "data/maps/SnowboundLodge/scripts.pory"
+# 88 "data/maps/SnowboundLodge/scripts.pory"
 	closemessage
-# 79 "data/maps/SnowboundLodge/scripts.pory"
+# 89 "data/maps/SnowboundLodge/scripts.pory"
 	fadescreenswapbuffers FADE_TO_BLACK
-# 80 "data/maps/SnowboundLodge/scripts.pory"
+# 90 "data/maps/SnowboundLodge/scripts.pory"
 	playse SE_EXIT
-# 81 "data/maps/SnowboundLodge/scripts.pory"
+# 91 "data/maps/SnowboundLodge/scripts.pory"
 	removeobject LOCALID_LODGE_PRESIDENT
-# 82 "data/maps/SnowboundLodge/scripts.pory"
+# 92 "data/maps/SnowboundLodge/scripts.pory"
 	setflag FLAG_LODGE_PRESIDENT_FREED
-# 83 "data/maps/SnowboundLodge/scripts.pory"
+# 93 "data/maps/SnowboundLodge/scripts.pory"
 	fadescreenswapbuffers FADE_FROM_BLACK
-# 84 "data/maps/SnowboundLodge/scripts.pory"
+# 94 "data/maps/SnowboundLodge/scripts.pory"
 	release
 	return
 
 SnowboundLodge_EventScript_President_2:
-# 73 "data/maps/SnowboundLodge/scripts.pory"
+# 82 "data/maps/SnowboundLodge/scripts.pory"
 	msgbox SnowboundLodge_EventScript_President_Text_0
-# 74 "data/maps/SnowboundLodge/scripts.pory"
+# 83 "data/maps/SnowboundLodge/scripts.pory"
 	release
 	end
 
@@ -226,8 +243,16 @@ SnowboundLodge_EventScript_Impostor_Text_2:
 	.string "He ran out into the snow, still in the\n"
 	.string "suit.$"
 
+SnowboundLodge_EventScript_Pass_Text_0:
+# 69 "data/maps/SnowboundLodge/scripts.pory"
+	.string "Something fell out of his pocket on the\n"
+	.string "way. A card on a cord.\p"
+	.string "Team Torrent's mark is on the front, and\n"
+	.string "on the back: “Let this one up. M.”\p"
+	.string "{PLAYER} picked up the Torrent pass.$"
+
 SnowboundLodge_EventScript_President_Text_0:
-# 73 "data/maps/SnowboundLodge/scripts.pory"
+# 82 "data/maps/SnowboundLodge/scripts.pory"
 	.string "Don't listen to him. I'm Harlan, the\n"
 	.string "President of Silph. The real one. He's\l"
 	.string "been wearing my suit since March.\p"
@@ -235,7 +260,7 @@ SnowboundLodge_EventScript_President_Text_0:
 	.string "stopped trying to explain.$"
 
 SnowboundLodge_EventScript_President_Text_1:
-# 77 "data/maps/SnowboundLodge/scripts.pory"
+# 87 "data/maps/SnowboundLodge/scripts.pory"
 	.string "Thank you, Outsider. They took me off\n"
 	.string "the boat in March, and I've been kept\l"
 	.string "here ever since.\p"
@@ -251,11 +276,14 @@ SnowboundLodge_EventScript_President_Text_1:
 	.string "I can't think what anybody wants with a\n"
 	.string "signal through rock on top of Mt. Drake.\l"
 	.string "I don't like it.\p"
+	.string "That pass will get you up the mountain,\n"
+	.string "I should think. They showed it to me\l"
+	.string "often enough.\p"
 	.string "I'm going home. Come up to the top floor\n"
 	.string "when you're in Ube. I'll make the tea\l"
 	.string "properly.$"
 
 SnowboundLodge_Text_ImpostorDefeat::
-# 65 "data/maps/SnowboundLodge/scripts.pory"
+# 74 "data/maps/SnowboundLodge/scripts.pory"
 	.string "Fine! Have him back! All he talks about\n"
 	.string "is Porygon.$"

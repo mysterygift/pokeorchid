@@ -4,7 +4,25 @@ mapscripts MtDrake_Peak_MapScripts {
         if (defeated(TRAINER_GUARDIAN_DRAKE)) {
             setobjectxyperm(LOCALID_DRAKE_GUARDIAN, 20, 6)
         }
+        // G10, beat 14: Shelly, left here without her Pokémon, stops the player on the way out of 4F
+        if (!flag(FLAG_TIKSI_SHELLY_PEAK) && !flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            setvar(VAR_TEMP_1, 1)
+        }
     }
+    // The door from 4F walks the player out onto (8,26), so this runs on arrival, not on a step
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: MtDrake_Peak_EventScript_ShellyArrive
+    ]
+}
+
+// Only off the stairs from 4F, at the door, where the scene's walk starts
+script MtDrake_Peak_EventScript_ShellyArrive {
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) == 8 && var(VAR_0x8005) == 26) {
+        goto(MtDrake_Peak_EventScript_ShellyScene)
+    }
+    setvar(VAR_TEMP_1, 0)
+    end
 }
 
 script MtDrake_Peak_EventScript_Sign {
@@ -47,4 +65,39 @@ script MtDrake_Peak_EventScript_Guardian {
 
 text MtDrake_Peak_Text_GuardianDefeat {
     format("In all my years… nobody from over the water has ever stood where you're standing.")
+}
+
+// G10, beat 14: Shelly went up ahead to stop Matt. She tells the player how the signal machine works.
+script MtDrake_Peak_EventScript_ShellyScene {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    applymovement(LOCALID_PEAK_SHELLY, moves(face_left))
+    waitmovement(0)
+    msgbox(format("Shelly: {PLAYER}. Over here."))
+    closemessage
+    applymovement(LOCALID_PLAYER, moves(walk_right * 2))
+    waitmovement(0)
+    call(MtDrake_Peak_EventScript_ShellyTells)
+    releaseall
+}
+
+script MtDrake_Peak_EventScript_Shelly {
+    lock
+    faceplayer
+    if (flag(FLAG_TIKSI_SHELLY_PEAK)) {
+        msgbox(format("Shelly: The cable, {PLAYER}. Where it goes into the water. Pull it out of the box.\pAnd if you see my Pokémon up there, I'd like them back."))
+        release
+        end
+    }
+    call(MtDrake_Peak_EventScript_ShellyTells)
+    release
+}
+
+script MtDrake_Peak_EventScript_ShellyTells {
+    msgbox(format("Shelly: Don't look at me like that. I'm fine. I'm cold, that's all.\pI came up ahead of you. I thought if anybody could talk him down, it was me. I've known him longer than anybody left in Torrent.\pI found him at the top, with the machine. And I said it to his face. That this was never what he wanted."))
+    msgbox(format("Shelly: He didn't shout. He never shouts. He said, “Take her Pokémon,” and they did. Two of his own, holding my arms, while he watched.\pThen they walked me down here and left me."))
+    msgbox(format("Shelly: Listen, because I'm only saying this once.\pSilph's machine sends a call down into the rock. The same five notes, over and over, one for each giant. While it calls, they answer. While they answer, the king under them wakes a little more.\pThe call goes down one cable, into the water and through the mountain. Pull that cable out of the box, and it's just a box."))
+    msgbox(format("Shelly: Go on. I'd go myself, but I'd only be in the way without my Pokémon.\pAnd {PLAYER}… if you see them up there, I'd like them back."))
+    closemessage
+    setflag(FLAG_TIKSI_SHELLY_PEAK)
 }

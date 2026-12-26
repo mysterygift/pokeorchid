@@ -52,9 +52,10 @@ TiksiTemple_Stair_EventScript_Alric_Text_0:
 	.string "The water up there is still again,\n"
 	.string "Outsider. I went to look. I shouldn't\l"
 	.string "have, at my age.\p"
-	.string "The giants are awake, and the mountain\n"
-	.string "still stands. My grandmother was wrong\l"
-	.string "about that. I'd like to have told her.\p"
+	.string "The giants are awake, and the king\n"
+	.string "sleeps on. My grandmother said that\l"
+	.string "could never be. I'd like to have told\l"
+	.string "her.\p"
 	.string "Let me see to your Pokémon.$"
 
 TiksiTemple_Stair_EventScript_Alric_Text_1:
@@ -62,18 +63,19 @@ TiksiTemple_Stair_EventScript_Alric_Text_1:
 	.string "Five giants, Outsider. All five. I never\n"
 	.string "thought I'd see this stair again. It was\l"
 	.string "here before Tiksi had a name.\p"
-	.string "They went up it with ropes and a net. I\n"
-	.string "let them. I thought the last giant would\l"
-	.string "stop them, and they simply waited for\l"
-	.string "you to open the way.$"
+	.string "They went up it with cable on their\n"
+	.string "backs, and a box that hums. I let them. I\l"
+	.string "thought the last giant would stop them,\l"
+	.string "and they simply waited for you to open\l"
+	.string "the way.$"
 
 TiksiTemple_Stair_EventScript_Alric_Text_2:
 # 15 "data/maps/TiksiTemple_Stair/scripts.pory"
 	.string "There. I'm too old for the rest of it.\n"
 	.string "The stair is broken, so you'll have to\l"
 	.string "climb.\p"
-	.string "Whatever they've caught up there, it\n"
-	.string "doesn't belong in a net.$"
+	.string "Can you hear it? Five notes, over and\n"
+	.string "over. The mountain doesn't like it.$"
 
 TiksiTemple_Stair_EventScript_Heal_Text_0:
 # 26 "data/maps/TiksiTemple_Stair/scripts.pory"

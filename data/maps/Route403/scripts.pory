@@ -132,3 +132,23 @@ text Route403_Text_IsidorDefeat {
 text Route403_Text_IsidorPost {
     format("East is the way out, over Route 404. North is the shrine. Tomas won't let you by for asking nicely.")
 }
+
+// G10, beat 7: the first crack in Team Torrent. Two grunts arguing in the sand.
+script Route403_EventScript_Arguing {
+    lockall
+    applymovement(LOCALID_ROUTE403_GRUNT_M, moves(face_right))
+    applymovement(LOCALID_ROUTE403_GRUNT_F, moves(face_left))
+    waitmovement(0)
+    msgbox(format("Grunt: Look at it! Sand! Miles of it!\pI joined Torrent to protect the sea. That's what it said. Protect the sea. And he's got me digging about in a desert."))
+    msgbox(format("Grunt: Keep your voice down. The boss knows what he's doing."))
+    msgbox(format("Grunt: Does he? Then why won't he say? Ask him what the sea gets out of a hole in the sand. Go on. Ask him."))
+    msgbox(format("Grunt: …"))
+    closemessage
+    applymovement(LOCALID_ROUTE403_GRUNT_F, moves(face_down))
+    waitmovement(0)
+    msgbox(format("Grunt: And YOU can stop listening, {PLAYER}. This is a private argument."))
+    closemessage
+    applymovement(LOCALID_ROUTE403_GRUNT_F, moves(face_left))
+    waitmovement(0)
+    releaseall
+}
