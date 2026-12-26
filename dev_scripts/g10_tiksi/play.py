@@ -1,6 +1,7 @@
 """G10 headless proof: Matt, Shelly and the giants (story_plan.md, section 6, Tiksi beats 1 to 16), in the order the
 player meets them; then G14 (section 9, "How you find it"): Stern's invitation, his map, and his voyages to Holon and back; then Regigigas in the Temple hall (b21), with five party Pokemon turned into the
-giants by hand and a Master Ball put in the bag; then each of the five giants beaten, met again, and caught (b22).
+giants by hand and a Master Ball put in the bag; then each of the five giants beaten, met again, and caught (b22); then
+Regolis Shrine room 1 and Frigo Cave room 2 played in the game as their checkers (dev_scripts/tiksi/regolis.py, frigo.py) answer them (b23, b24).
 FROM=n starts at the n-th beat, ONLY=b3,b14 runs only those (the skipped beats' flags are set). Build a harness ROM in an APFS clone (see dev_scripts/g9_silph_office/play.py), then with the Pillow venv:
 
     G10_ROOT=<built clone> <venv python> dev_scripts/g10_tiksi/play.py <dir>/h
@@ -59,7 +60,7 @@ FLAGS = ["FLAG_HIDE_ROUTE401_CRATE_GRUNTS", "FLAG_TIKSI_INES_TOLD", "FLAG_TIKSI_
          "FLAG_DEFEATED_REGIDRAGO", "FLAG_TIKSI_LENT_SNEASLER", "FLAG_UBE_SILPH_IMPOSTOR_FLED", "FLAG_LODGE_PRESIDENT_FREED",
          "FLAG_TIKSI_SAW_MURALS", "FLAG_SYS_POKEDEX_GET", "FLAG_STERN_INVITED", "FLAG_VOYAGE_HOLON", "FLAG_SYS_GAME_CLEAR",
          "FLAG_CAUGHT_REGIGIGAS"] + ["FLAG_%s_REGI%s" % (k, n) for k in ("CAUGHT", "HIDE") for n in ("ROCK", "CE", "STEEL", "ELEKI", "DRAGO")]
-TRAINERS = ["TRAINER_GUARDIAN_GAVANI", "TRAINER_GUARDIAN_FERRUM", "TRAINER_GUARDIAN_REGOLIS", "TRAINER_GUARDIAN_FRIGO",
+TRAINERS = ["TRAINER_BODIL", "TRAINER_ROLF", "TRAINER_GUARDIAN_GAVANI", "TRAINER_GUARDIAN_FERRUM", "TRAINER_GUARDIAN_REGOLIS", "TRAINER_GUARDIAN_FRIGO",
             "TRAINER_GUARDIAN_DRAKE", "TRAINER_TORRENT_DRAKE_1", "TRAINER_TORRENT_DRAKE_2", "TRAINER_TORRENT_DRAKE_3",
             "TRAINER_TORRENT_DRAKE_4", "TRAINER_TORRENT_DRAKE_5", "TRAINER_TORRENT_DRAKE_9", "TRAINER_TORRENT_DRAKE_10",
             "TRAINER_BRINE", "TRAINER_SILPH_IMPOSTOR_UBE", "TRAINER_SILPH_IMPOSTOR_LODGE", "TRAINER_TORRENT_NORTH_1",
@@ -933,7 +934,134 @@ def b22():
             "caught: never comes back%s" % (" and the way stays open" if n == "DRAGO" else ""))
 
 
-BEATS = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b14, b15, b17, b18, b19, b20, b21, b22]
+# ---------------------------------------------------------------- the puzzle rooms, as their checkers answer them (26 Dec 2026)
+DIR = {(0, -1): "UP", (0, 1): "DOWN", (-1, 0): "LEFT", (1, 0): "RIGHT"}
+
+
+def settle(n=40):
+    """wait for the player to stop: sliding, pushing, the sand moving"""
+    last, same = None, 0
+    for _ in range(n * 4):
+        e.frames(6)
+        p = at()
+        same = same + 1 if p == last and not locked() else 0
+        last = p
+        if same >= 4:
+            return p
+    return last
+
+
+def bfs(ground, a, b):
+    """the steps from a to b over ground"""
+    prev, q = {a: None}, [a]
+    while q:
+        c = q.pop(0)
+        if c == b:
+            break
+        for d in DIR:
+            n = (c[0] + d[0], c[1] + d[1])
+            if n in ground and n not in prev:
+                prev[n] = (c, d)
+                q.append(n)
+    if b not in prev:
+        return None
+    out = []
+    while prev[b]:
+        b, d = prev[b]
+        out.append(d)
+    return out[::-1]
+
+
+def b23():
+    """Regolis Shrine room 1, walked in the game: the checker's answer, push by push, then out by the far door"""
+    sys.path.insert(0, os.path.join(WT, "dev_scripts", "tiksi"))
+    import regolis
+    floor, still, balls, cracks, dunes, b, out, goal, soft = regolis.installed_room(1)
+    z = regolis.Maze(floor, still, cracks, dunes, b, out, goal, soft)
+    pushes, answer, states, safe = z.solve(200000)
+    setvar("VAR_REPEL_STEP_COUNT", 250)
+    setflag(T("TRAINER_BODIL"))                       # beaten, so he doesn't walk over
+    ok = warp("RegolisShrine_Room1", 0) and at() == out
+    stones = set(b)
+    for p, to, turned in answer:
+        d = (to[0] - p[0], to[1] - p[1])
+        me = (p[0] - d[0], p[1] - d[1])
+        way = bfs(z.walls(frozenset(stones))[1] - stones, at(), me)
+        for step in way or []:
+            g.step(DIR[step])
+            settle()
+        g.step(DIR[d])
+        settle()
+        stones = stones - {p} | {to}
+        ok = ok and way is not None and obj_at(*to) and at() == me       # the game leaves you where you pushed from
+        if not ok:
+            log(False, "push %s -> %s: at %s, boulder there %s" % (p, to, at(), obj_at(*to)))
+            g.shot("23_regolis_stuck")
+            break
+    way = bfs(z.walls(frozenset(stones))[1] - stones, at(), goal) if ok else None
+    for step in way or []:
+        g.step(DIR[step])
+        settle()
+    g.shot("23_regolis_door")
+    drive("regolis_door", lambda: True)                # the room's last square: the sand runs out for good
+    ran_out = said("last of the sand runs out")
+    g.step("UP")
+    settle()
+    e.frames(120)
+    g.idle()
+    log(ok and way is not None and ran_out and here("RegolisShrine_Room2"),
+        "Regolis room 1: the checker's %d pushes work in the game, the sand runs out, and the far door opens on room 2 (%s)" % (pushes, where()))
+
+
+def b24():
+    """Frigo Cave room 2, walked in the game: each pool cracked as its checker answers it, then out by the far door"""
+    sys.path.insert(0, os.path.join(WT, "dev_scripts", "tiksi"))
+    import frigo
+    floor, ice, thin, still, balls, start, goal, gates = frigo.installed_room(2)
+    setvar("VAR_REPEL_STEP_COUNT", 250)
+    setflag(T("TRAINER_ROLF"))
+    ok = warp("FrigoCave_Room2", 0) and at() == start
+    f = set(floor) - set(still) - set(balls)
+    hard = set()
+
+    def go(z, moves):
+        good = True
+        for m in moves:
+            d = {"U": (0, -1), "D": (0, 1), "L": (-1, 0), "R": (1, 0)}[m]
+            here0 = settle()
+            want = z.move(here0, d, frozenset())[0]
+            g.step(DIR[d])
+            got = settle()
+            if got == here0 != want:                  # a press lost while something on the map finished (a gate sinking): once more
+                g.step(DIR[d])
+                got = settle()
+            if got != want:
+                log(False, "Frigo: %s from a slide should stop at %s, stopped at %s (%s)" % (m, want, got, where()))
+                g.shot("24_frigo_stuck")
+                return False
+        return good
+    for k in sorted(set(thin.values())):
+        pool = {p for p, q in thin.items() if q == k}
+        other = {p for p, q in thin.items() if q < k} | {p for p, q in gates.items() if q < k}
+        z = frigo.Slide(f | other, ice, pool)
+        back = frigo.Slide(f | other, ice).solve(at(), start)       # to the room's start, over what has set
+        ok = ok and back is not None and go(frigo.Slide(f | other, ice), back[1])
+        moves = z.solve(start, goal)[1]
+        ok = ok and go(z, moves)
+        hard |= pool
+        log(ok and here("FrigoCave_Room2"), "pool %d: %d moves, every square cracked without falling through" % (k, len(moves)))
+        e.frames(60)
+    z = frigo.Slide(f | set(thin) | set(gates), ice)
+    moves = z.solve(at(), goal)[1] if ok else ""
+    ok = ok and go(z, moves)
+    g.step("UP")
+    settle()
+    e.frames(120)
+    g.idle()
+    log(ok and here("FrigoCave_Room3"), "Frigo room 2: through both pools and out by the far door (%s)" % where())
+
+
+BEATS = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b14, b15, b17, b18, b19, b20, b21, b22, b23, b24]
 # what a skipped beat leaves behind
 SKIP = {b2: ["FLAG_HIDE_ROUTE401_CRATE_GRUNTS"], b3: ["FLAG_DEFEATED_REGIELEKI", "FLAG_TIKSI_INES_TOLD"],
         b5: ["FLAG_UBE_SILPH_IMPOSTOR_FLED", "FLAG_TIKSI_HARU_CALLED"],

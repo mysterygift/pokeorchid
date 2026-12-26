@@ -47,6 +47,7 @@
 #include "m4a.h"
 #include "map_name_popup.h"
 #include "map_preview_screen.h"
+#include "town_map_preview.h"
 #include "match_call.h"
 #include "menu.h"
 #include "metatile_behavior.h"
@@ -630,6 +631,7 @@ void ApplyCurrentWarp(void)
     sFixedDiveWarp = sDummyWarpData;
     sFixedHoleWarp = sDummyWarpData;
     MapPreview_OnChangeMap();
+    TownMap_RecordCurrentVisit();
 }
 
 static void ClearDiveAndHoleWarps(void)
@@ -693,6 +695,7 @@ static void LoadSaveblockMapHeader(void)
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     gMapHeader.mapLayout = GetMapLayout(gSaveBlock1Ptr->mapLayoutId);
     MapPreview_OnContinue();
+    TownMap_RecordCurrentVisit();
 }
 
 static void SetPlayerCoordsFromWarp(void)

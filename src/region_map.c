@@ -162,6 +162,7 @@ static const u8 sRegionMapPlayerIcon_RedGfx[] = INCGFX_U8("graphics/pokenav/regi
 static const u16 sRegionMapPlayerIcon_LeafPal[] = INCGFX_U16("graphics/pokenav/region_map/leaf_icon.pal", ".gbapal");
 static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/region_map/leaf_icon.png", ".4bpp");
 
+#include "town_map_preview.h"
 #include "data/region_map/region_map_layout.h"
 #include "data/region_map/region_map_layout_kanto.h"
 #include "data/region_map/region_map_layout_sevii123.h"
@@ -2945,7 +2946,15 @@ static bool32 OrchidMapPlaceVisited(mapsec_u16_t mapSecId)
         return TRUE;
     if (MapPreview_HasSeenMapSec(mapSecId))   // most landmarks: the preview screen remembers the first visit
         return TRUE;
+    if (TownMap_HasVisitBit(mapSecId))   // any place, since the Town Map previews (town_map_preview.c)
+        return TRUE;
     return GetMapsecType(mapSecId) == MAPSECTYPE_CITY_CANFLY || mapSecId == gMapHeader.regionMapSectionId;
+}
+
+// For the Town Map's panel: only places the player has been to show their picture and description
+bool32 RegionMap_IsOrchidPlaceVisited(u32 mapSecId)
+{
+    return OrchidMapPlaceVisited(mapSecId);
 }
 
 void RegionMap_LoadOrchidMapV2(bool32 fly)

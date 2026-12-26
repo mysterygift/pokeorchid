@@ -180,6 +180,13 @@ class Derived:
             if any(map(any, q)): hi[i] = s.tile(q) | pal << 12
         s.metas.append(tuple(lo + hi)); s.at.append(behaviour | (0 if over else 0x1000)); s.names[name] = 511 + len(s.metas); return s.names[name]
 
+    def installed(s, folder):
+        """the names as the installed secondary tileset `folder` numbers them. The pieces come after the cave's metatiles,
+        so once gTileset_Cave has grown (G19 added one), they sit further on here than in the game: a check reads the
+        installed maps, so it needs the installed numbers (the cave's own numbers don't move)"""
+        shift = len(s.metas) - len(tsio.Tileset('secondary/' + folder).metatiles)
+        return {k: v - shift for k, v in s.names.items()}
+
     def copy(s, name, m, behaviour):
         s.metas.append(s.metas[m - 512]); s.at.append(s.at[m - 512] & 0xff00 | behaviour); s.names[name] = 511 + len(s.metas); return s.names[name]
 
