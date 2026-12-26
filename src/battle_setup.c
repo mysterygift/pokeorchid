@@ -701,6 +701,12 @@ void StartRegiBattle(void)
     case SPECIES_REGIGIGAS:
         transitionId = B_TRANSITION_REGIGIGAS;
         break;
+    case SPECIES_REGIDRAGO:
+        transitionId = B_TRANSITION_REGIDRAGO;
+        break;
+    case SPECIES_REGIELEKI:
+        transitionId = B_TRANSITION_REGIELEKI;
+        break;
     default:
         transitionId = B_TRANSITION_GRID_SQUARES;
         break;

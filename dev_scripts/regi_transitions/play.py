@@ -1,7 +1,7 @@
 """Headless proof for the new Regi battle transitions: walk up to each Regi, talk, and watch the transition task.
 For each it checks which transition task runs, that BG palette 15 holds that transition's colours, and that the BG0
 tilemap is that transition's own; it saves a shot when the dots have settled and one as the circle closes, then runs.
-Regirock (vanilla) is checked too, so its transition is shown unchanged.
+Regidrago and Regieleki too; Regirock (vanilla) is checked as well, so its transition is shown unchanged.
 
 Uses dev_scripts/g10_tiksi/play.py's set-up and helpers (boot, warp, party, walk, talk_to) by running its top half.
 Build a harness ROM in an APFS clone (dev_scripts/mgba_headless/harness_build.sh, or patch src/main.c only), then:
@@ -60,7 +60,7 @@ def file_map(name):
     return list(struct.unpack("<640H", open(os.path.join(BT, name + ".bin"), "rb").read()[:1280]))
 
 
-TASKS = ["Task_Regigigas", "Task_Regirock", "Task_Regice", "Task_Registeel", "Task_GridSquares"]
+TASKS = ["Task_Regigigas", "Task_Regidrago", "Task_Regieleki", "Task_Regirock", "Task_Regice", "Task_Registeel", "Task_GridSquares"]
 
 
 def transition_task():
@@ -109,6 +109,9 @@ def run_away(tag):
     for _ in range(300):
         if ns["overworld"]() and not ns["locked"]():
             return up
+        if ns["in_battle"]():                    # keep your Pokemon topped up while runs fail (Regieleki is fast)
+            b = e.sym("gBattleMons")
+            e.w16(b + ns["HP"], e.r16(b + ns["MAXHP"]))
         if ns["in_battle"]() and ns["action_menu"]():
             e.w8("gActionSelectionCursor", 3)
             e.frames(4)
@@ -152,9 +155,13 @@ def gigas():
     log(run_away("TiksiTemple_Hall"), "TiksiTemple_Hall: ran from Regigigas, back on the field")
 
 
-ONLY = os.environ.get("ONLY", "gigas,rock").split(",")
+ONLY = os.environ.get("ONLY", "gigas,drago,eleki,rock").split(",")
 if "gigas" in ONLY:
     gigas()
+if "drago" in ONLY:
+    regi("MtDrakeSummit", "DRAGO", "Task_Regidrago", "regidrago")
+if "eleki" in ONLY:
+    regi("GavaniPath", "ELEKI", "Task_Regieleki", "regieleki")
 if "rock" in ONLY:
     regi("RegolisShrine", "ROCK", "Task_Regirock", "regirock")
 print("\n%d of %d passed" % (sum(ok for ok, _ in ES.RESULTS), len(ES.RESULTS)))

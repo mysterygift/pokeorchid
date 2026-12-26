@@ -1,5 +1,6 @@
 """Write the picked Regi transition designs (from mockups.py) as game graphics:
-graphics/battle_transitions/<name>.png (4bpp tileset, cut from the picture, flips reused),
+graphics/battle_transitions/<name>.png (4bpp tileset, cut from the picture, flips reused; none for a design on
+vanilla's 32px grid, which uses regis.png's dot as Regirock/Regice/Registeel do),
 <name>.bin (32x32 tilemap, palette 15) and <name>.pal (colours 10 rim, 11 ring, 12 fill, like vanilla's).
 
 Dry run by default (writes to the scratch folder given by --out, or mockups/install_check/);
@@ -17,7 +18,27 @@ import mockups as M  # noqa: E402
 # owner's picks: transition file name -> mockup design
 PICKS = {
     "regigigas": "regigigas_green_v1",  # 2026-12-26
+    "regidrago": "regidrago_v2",        # 2026-12-26
+    "regieleki": "regieleki_v2",        # 2026-12-26
 }
+
+
+def regis_tiles():
+    """vanilla's graphics/battle_transitions/regis.png as a list of 64 tiles"""
+    im = Image.open(os.path.join(M.BT, "regis.png"))
+    px = im.load()
+    return [tuple(px[(n % 16) * 8 + x, (n // 16) * 8 + y] for y in range(8) for x in range(8)) for n in range(64)]
+
+
+def grid_map(dots):
+    """designs on vanilla's grid (32px dots, whole tiles): a tilemap onto regis.png's dot, tiles 1-4, 17-20, 33-36, 49-52"""
+    tmap = [0] * 1024
+    for tx, ty, size, _ in dots:
+        for r in range(4):
+            for c in range(4):
+                assert tmap[(ty + r) * 32 + tx + c] == 0, "dots overlap"
+                tmap[(ty + r) * 32 + tx + c] = (1 + c + 16 * r) | (15 << 12)
+    return tmap
 
 
 def picture(dots, shift):
@@ -55,7 +76,11 @@ def write(name, design, out):
     dots = M.DESIGNS[design]
     rim, ring, fill = dots[0][3]
     assert all(d[3] == (rim, ring, fill) for d in dots), "one colour ramp per transition"
-    tiles, tmap = cut(picture(dots, M.SHIFT.get(design, 0)))
+    grid = all(d[2] == 4 for d in dots) and not M.SHIFT.get(design)
+    if grid:   # vanilla's own dot tiles, like Regirock/Regice/Registeel: only a tilemap and a palette
+        tiles, tmap = regis_tiles(), grid_map(dots)
+    else:
+        tiles, tmap = cut(picture(dots, M.SHIFT.get(design, 0)))
     pal = [(0, 0, 0)] * 16
     pal[10], pal[11], pal[12] = rim, ring, fill
     w = 16
@@ -67,7 +92,8 @@ def write(name, design, out):
         for y in range(8):
             for x in range(8):
                 px[(i % w) * 8 + x, (i // w) * 8 + y] = t[y * 8 + x]
-    im.save(os.path.join(out, name + ".png"))
+    if not grid:
+        im.save(os.path.join(out, name + ".png"))
     open(os.path.join(out, name + ".bin"), "wb").write(struct.pack("<1024H", *tmap))
     with open(os.path.join(out, name + ".pal"), "w", newline="") as f:
         f.write("JASC-PAL\r\n0100\r\n16\r\n" + "".join("%d %d %d\r\n" % c for c in pal))
@@ -84,7 +110,8 @@ def write(name, design, out):
                     bp[(i % 32) * 8 + x, (i // 32) * 8 + y] = pal[v] + (255,)
     ref = M.bg0(dots, M.SHIFT.get(design, 0))
     same = list(back.get_flattened_data()) == [p if p[3] else (0, 0, 0, 0) for p in ref.get_flattened_data()]
-    print(f"{name}: {len(tiles)} tiles ({len(tiles) * 32} bytes raw), redraw matches mockup: {same}")
+    print(f"{name}: " + ("regis.png's dot" if grid else f"{len(tiles)} tiles ({len(tiles) * 32} bytes raw)")
+          + f", redraw matches mockup: {same}")
     return same
 
 

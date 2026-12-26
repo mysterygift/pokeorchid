@@ -115,6 +115,8 @@ static void Task_Aqua(u8);
 static void Task_Magma(u8);
 static void Task_Holon(u8);
 static void Task_Regigigas(u8);
+static void Task_Regidrago(u8);
+static void Task_Regieleki(u8);
 static void Task_Regice(u8);
 static void Task_Registeel(u8);
 static void Task_Regirock(u8);
@@ -163,6 +165,8 @@ static bool8 Holon_Init(struct Task *);
 static bool8 Holon_SetGfx(struct Task *);
 static bool8 Regigigas_Init(struct Task *);
 static bool8 Regigigas_SetGfx(struct Task *);
+static bool8 Regidrago_SetGfx(struct Task *);
+static bool8 Regieleki_SetGfx(struct Task *);
 static bool8 Magma_Init(struct Task *);
 static bool8 Magma_SetGfx(struct Task *);
 static bool8 FramesCountdown(struct Task *);
@@ -327,6 +331,11 @@ static const u32 sRegirock_Tilemap[] = INCBIN_U32("graphics/battle_transitions/r
 static const u32 sRegigigas_Tileset[] = INCGFX_U32("graphics/battle_transitions/regigigas.png", ".4bpp.smol");
 static const u32 sRegigigas_Tilemap[] = INCGFX_U32("graphics/battle_transitions/regigigas.bin", ".smolTM");
 static const u16 sRegigigas_Palette[] = INCGFX_U16("graphics/battle_transitions/regigigas.pal", ".gbapal");
+// Orchid: Regidrago's and Regieleki's dots sit on vanilla's grid, so they use sRegis_Tileset like the vanilla three.
+static const u32 sRegidrago_Tilemap[] = INCGFX_U32("graphics/battle_transitions/regidrago.bin", ".smolTM");
+static const u16 sRegidrago_Palette[] = INCGFX_U16("graphics/battle_transitions/regidrago.pal", ".gbapal");
+static const u32 sRegieleki_Tilemap[] = INCGFX_U32("graphics/battle_transitions/regieleki.bin", ".smolTM");
+static const u16 sRegieleki_Palette[] = INCGFX_U16("graphics/battle_transitions/regieleki.pal", ".gbapal");
 static const u16 sUnused_Palette[] = INCGFX_U16("graphics/battle_transitions/unused.pal", ".gbapal");
 static const u32 sKyogre_Tileset[] = INCGFX_U32("graphics/battle_transitions/kyogre.png", ".4bpp.smol");
 static const u32 sKyogre_Tilemap[] = INCGFX_U32("graphics/battle_transitions/kyogre.bin", ".smolTM");
@@ -399,6 +408,8 @@ static const TaskFunc sTasks_Main[B_TRANSITION_COUNT] =
     [B_TRANSITION_FRONTIER_CIRCLES_SYMMETRIC_SPIRAL_IN_SEQ] = Task_FrontierCirclesSymmetricSpiralInSeq,
     [B_TRANSITION_HOLON] = Task_Holon,
     [B_TRANSITION_REGIGIGAS] = Task_Regigigas,
+    [B_TRANSITION_REGIDRAGO] = Task_Regidrago,
+    [B_TRANSITION_REGIELEKI] = Task_Regieleki,
 };
 
 static const TransitionStateFunc sTaskHandlers[] =
@@ -505,6 +516,26 @@ static const TransitionStateFunc sRegigigas_Funcs[] =
 {
     Regigigas_Init,
     Regigigas_SetGfx,
+    PatternWeave_Blend1,
+    PatternWeave_Blend2,
+    PatternWeave_FinishAppear,
+    PatternWeave_CircularMask
+};
+
+static const TransitionStateFunc sRegidrago_Funcs[] =
+{
+    Regi_Init,
+    Regidrago_SetGfx,
+    PatternWeave_Blend1,
+    PatternWeave_Blend2,
+    PatternWeave_FinishAppear,
+    PatternWeave_CircularMask
+};
+
+static const TransitionStateFunc sRegieleki_Funcs[] =
+{
+    Regi_Init,
+    Regieleki_SetGfx,
     PatternWeave_Blend1,
     PatternWeave_Blend2,
     PatternWeave_FinishAppear,
@@ -1395,6 +1426,16 @@ static void Task_Regigigas(u8 taskId)
     while (sRegigigas_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
 }
 
+static void Task_Regidrago(u8 taskId)
+{
+    while (sRegidrago_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static void Task_Regieleki(u8 taskId)
+{
+    while (sRegieleki_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
 static void Task_Kyogre(u8 taskId)
 {
     while (sKyogre_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
@@ -1614,6 +1655,32 @@ static bool8 Regigigas_SetGfx(struct Task *task)
     GetBg0TilesDst(&tilemap, &tileset);
     LoadPalette(sRegigigas_Palette, BG_PLTT_ID(15), sizeof(sRegigigas_Palette));
     DecompressDataWithHeaderVram(sRegigigas_Tilemap, tilemap);
+    SetSinWave((s16*)gScanlineEffectRegBuffers[0], 0, task->tSinIndex, 132, task->tAmplitude, DISPLAY_HEIGHT);
+
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 Regidrago_SetGfx(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    LoadPalette(sRegidrago_Palette, BG_PLTT_ID(15), sizeof(sRegidrago_Palette));
+    DecompressDataWithHeaderVram(sRegidrago_Tilemap, tilemap);
+    SetSinWave((s16*)gScanlineEffectRegBuffers[0], 0, task->tSinIndex, 132, task->tAmplitude, DISPLAY_HEIGHT);
+
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 Regieleki_SetGfx(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    LoadPalette(sRegieleki_Palette, BG_PLTT_ID(15), sizeof(sRegieleki_Palette));
+    DecompressDataWithHeaderVram(sRegieleki_Tilemap, tilemap);
     SetSinWave((s16*)gScanlineEffectRegBuffers[0], 0, task->tSinIndex, 132, task->tAmplitude, DISPLAY_HEIGHT);
 
     task->tState++;
