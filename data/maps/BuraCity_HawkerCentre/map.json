@@ -54,6 +54,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_BURA_HAWKER_AUNTIE",
       "graphics_id": "OBJ_EVENT_GFX_HAWKER_F",
       "x": 15,
       "y": 2,
@@ -63,7 +64,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HawkerCentreTest_EventScript_ChickenRice",
+      "script": "BuraCity_HawkerCentre_EventScript_Auntie",
       "flag": "0"
     },
     {
@@ -142,7 +143,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HawkerCentreTest_EventScript_Diner2",
-      "flag": "0"
+      "flag": "FLAG_TEMP_1"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GIRL_1",
@@ -194,7 +195,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HawkerCentreTest_EventScript_Diner6",
-      "flag": "0"
+      "flag": "FLAG_TEMP_1"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_LASS",
@@ -208,6 +209,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HawkerCentreTest_EventScript_Queue",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_BURA_HAWKER_LEE",
+      "graphics_id": "OBJ_EVENT_GFX_HOTELIER",
+      "x": 15,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "BuraCity_HawkerCentre_EventScript_Lee",
+      "flag": "FLAG_TEMP_2"
     }
   ],
   "warp_events": [

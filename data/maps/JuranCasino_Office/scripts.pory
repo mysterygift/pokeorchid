@@ -24,11 +24,11 @@ script JuranCasino_Office_EventScript_ChoiLeaves {
     setvar(VAR_TEMP_1, 0)
     delay(20)
     buffertrainername(STR_VAR_1, TRAINER_TYCOON_CHOI)
-    msgbox(format("TYCOON {STR_VAR_1}: …and if anybody asks, I was never here. I was in Telok, buying carrots."))
+    msgbox(format("TYCOON {STR_VAR_1}: …And if anybody asks, Lee, I was never here. I was in Telok all evening, seeing about a ship."))
     closemessage
     applymovement(LOCALID_JURAN_CASINO_CHOI, moves(walk_down * 4, face_left))
     waitmovement(0)
-    msgbox(format("TYCOON {STR_VAR_1}: Ah. The farmer.\pYou grow a decent carrot. (Crunch.)"))
+    msgbox(format("TYCOON {STR_VAR_1}: …\pSo you're the one. Lee said you'd be trouble. Lee says a great many things.\pGood evening."))
     closemessage
     applymovement(LOCALID_JURAN_CASINO_CHOI, moves(walk_down))
     waitmovement(0)
@@ -53,6 +53,10 @@ script JuranCasino_Office_EventScript_Desk {
         end
     }
     copyvar(VAR_0x8009, VAR_0x8005)
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_RESULT) == ALLOTMENT_ACT_NONE) {
+        goto(JuranCasino_Office_EventScript_Stranger)
+    }
     buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
     msgbox(format("TYCOON {STR_VAR_1}: There you are! Pinestamp's finest. I'd offer you a seat, but I'm afraid my staff have all just resigned."))
     msgbox(format("TYCOON {STR_VAR_1}: Do you know what you were worth to me? I had it worked out. It's all in a little book somewhere."))
@@ -75,6 +79,26 @@ script JuranCasino_Office_EventScript_Desk {
         default:
             msgbox(format("TYCOON {STR_VAR_1}: You never did sign anything. It's very hard to win against somebody who doesn't want what you're selling."))
     }
+    goto(JuranCasino_Office_EventScript_Police)
+}
+
+// G8: the way in that doesn't need the farm. The player has never met him at Pinestamp's market, only, perhaps, at City Hall's dinner
+script(local) JuranCasino_Office_EventScript_Stranger {
+    buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
+    if (flag(FLAG_CITY_HALL_KEY_CARD)) {
+        msgbox(format("TYCOON {STR_VAR_1}: There you are! The guest from City Hall. I'd offer you a seat, but I'm afraid my staff have all just resigned."))
+    } else {
+        msgbox(format("TYCOON {STR_VAR_1}: There you are! I'd offer you a seat, but I'm afraid my staff have all just resigned."))
+    }
+    msgbox(format("TYCOON {STR_VAR_1}: Do you know, you aren't in my little book at all? Not as a grower, not as a partner, not even as a nuisance.\pSomebody drops a card at a charity dinner, and in you walk. That's the trouble with doors. Anybody can use them."))
+    msgbox(format("TYCOON {STR_VAR_1}: It isn't personal. Pinestamp's only a car park that hasn't been built yet, and the Reserve is a golf course. The plans are in the next room. You've seen them.\pNo guards, no partners. Just the two of us, and what's on the table. Shall we?"))
+    trainerbattle_no_intro(TRAINER_JURAN_CASINO_LEE, JuranCasino_Office_Text_TycoonDefeat)
+    buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
+    msgbox(format("TYCOON {STR_VAR_1}: Beaten by somebody who never wanted a thing from me. That's the hardest sort to do business with."))
+    goto(JuranCasino_Office_EventScript_Police)
+}
+
+script(local) JuranCasino_Office_EventScript_Police {
     closemessage
     playse(SE_DOOR)
     delay(40)

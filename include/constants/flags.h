@@ -505,11 +505,11 @@
 #define FLAG_DEFEATED_REGISTEEL              0x1BD
 #define FLAG_DEFEATED_KYOGRE                 0x1BE
 #define FLAG_DEFEATED_GROUDON                0x1BF
-#define FLAG_DEFEATED_RAYQUAZA               0x1C0 // FREE
-#define FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE 0x1C1 // FREE
-#define FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE 0x1C2 // FREE
-#define FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE 0x1C3 // FREE
-#define FLAG_DEFEATED_ELECTRODE_1_AQUA_HIDEOUT 0x1C4 // FREE
+#define FLAG_CHOI_BAKRI_TALKED               0x1C0 // Orchid G8: the deckhand who lost Choi's crate has told the player what became of him (was FLAG_DEFEATED_RAYQUAZA)
+#define FLAG_TOSA_PORT_CHOI_CRATES           0x1C1 // Orchid G8: the crate that moved, on the quay at Tosa Port (was FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE)
+#define FLAG_BURA_LEE_HAWKER_SCENE           0x1C2 // Orchid G8: Tycoon Lee has tried to buy Bura's hawker centre from his mother (was FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE)
+#define FLAG_TIMAH_BANK_UMBRELLA             0x1C3 // Orchid G8: the man from the bank has lent the player his umbrella in Timah City (was FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE)
+#define FLAG_TIMAH_BANK_UMBRELLA_BILL        0x1C4 // Orchid G8: and the bill for it has caught up with the player (was FLAG_DEFEATED_ELECTRODE_1_AQUA_HIDEOUT)
 #define FLAG_DEFEATED_ELECTRODE_2_AQUA_HIDEOUT 0x1C5 // FREE
 #define FLAG_DEFEATED_SUDOWOODO              0x1C6
 #define FLAG_DEFEATED_MEW                    0x1C7
@@ -543,7 +543,7 @@
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_POKE_BALL    0x1E0 // Railway Tunnels B1F item ball (south hall) (was FLAG_UNUSED_0x1E0)
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_SUPER_POTION 0x1E1 // Railway Tunnels B1F item ball (north-west pocket, needs Surf) (was FLAG_UNUSED_0x1E1)
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_ETHER        0x1E2 // Railway Tunnels B1F item ball (south pocket, needs Surf) (was FLAG_UNUSED_0x1E2)
-#define FLAG_PAK_STORY_RECEIVED_KRABBY       0x1E3 // Orchid: Captain Stern has handed over the Delta Krabby (was FLAG_UNUSED_0x1E3)
+#define FLAG_UNUSED_0x1E3                    0x1E3 // FREE - Orchid: was FLAG_PAK_STORY_RECEIVED_KRABBY, until G8 took the Delta Krabby out of Pak's part one
 
 // Mystery Gift Flags (Unknown)
 #define FLAG_MYSTERY_GIFT_DONE               0x1E4

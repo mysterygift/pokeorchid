@@ -353,7 +353,7 @@ PalmTrain_EventScript_Ride_4:
 
 PalmTrain_EventScript_Ride_7:
 # 163 "data/scripts/palm_train.pory"
-	call PalmTrain_EventScript_AboutCarrots
+	call PalmTrain_EventScript_AboutChoisShip
 	goto PalmTrain_EventScript_Ride_6
 
 PalmTrain_EventScript_Ride_10:
@@ -496,19 +496,19 @@ PalmTrain_EventScript_AboutPinestamp_5:
 	goto PalmTrain_EventScript_AboutPinestamp_4
 
 
-PalmTrain_EventScript_AboutCarrots:
+PalmTrain_EventScript_AboutChoisShip:
 # 250 "data/scripts/palm_train.pory"
 	compare VAR_CHOI_STORY, CHOI_STORY_CHART
-	goto_if_ge PalmTrain_EventScript_AboutCarrots_2
-PalmTrain_EventScript_AboutCarrots_1:
+	goto_if_ge PalmTrain_EventScript_AboutChoisShip_2
+PalmTrain_EventScript_AboutChoisShip_1:
 	return
 
-PalmTrain_EventScript_AboutCarrots_2:
+PalmTrain_EventScript_AboutChoisShip_2:
 # 251 "data/scripts/palm_train.pory"
-	msgbox PalmTrain_EventScript_AboutCarrots_Text_0
+	msgbox PalmTrain_EventScript_AboutChoisShip_Text_0
 # 252 "data/scripts/palm_train.pory"
 	addvar VAR_TEMP_3, 1
-	goto PalmTrain_EventScript_AboutCarrots_1
+	goto PalmTrain_EventScript_AboutChoisShip_1
 
 
 PalmTrain_EventScript_PlaceAtCorral::
@@ -913,11 +913,12 @@ PalmTrain_EventScript_AboutPinestamp_Text_1:
 	.string "for his allotment. He didn't say that it\l"
 	.string "was you!$"
 
-PalmTrain_EventScript_AboutCarrots_Text_0:
+PalmTrain_EventScript_AboutChoisShip_Text_0:
 # 251 "data/scripts/palm_train.pory"
-	.string "Oh, and you can buy carrots in Telok\n"
-	.string "Town again. Nobody will tell me why. They\l"
-	.string "only say to ask you.$"
+	.string "Oh, and there's a ship at Tosa Port\n"
+	.string "that's carrying rice again, with a star\l"
+	.string "sanded off her bow. Nobody will tell me\l"
+	.string "why. They only say to ask you.$"
 
 PalmTrain_EventScript_Goodbye_Text_0:
 # 273 "data/scripts/palm_train.pory"

@@ -235,6 +235,25 @@ his ship, and a team that suits him in place of the carrot eaters. The farm's ow
 | The Industrial Park | Pak | His bank's name is on Marlin Co.'s loan (agreed with the water plant session: Marlin Co. is Torrent's front) |
 | City Hall, after Larry | All three | The evening, with the key card |
 
+**What G8 built (25 December; proven in the headless emulator, `dev_scripts/g8_tycoons/play.py`).** Choices made for the
+owner, each easy to change:
+
+- **Choi's company is Meridian Lines,** a gold star with four points like a compass. His ships are the Meridian Star (C1)
+  and the Meridian Dusk (C2). The trail is crates with the star: a silk net in Telok, empty crates with air holes in the
+  hold, empty crates washing up in Tiksi. The man whose life is in pieces is **Bakri**, the deckhand who lost the crate,
+  sitting in Telok after C1. Choi's teams are dark and dragon types, topping out at 74 as before. His battle picture
+  still holds a carrot: two versions without it are mocked up (`dev_scripts/g8_tycoons/mockups/`), not installed.
+- **P1's middle is magnets and cable** bought in Tosa and shipped to Holon, the parts for the tower. The sellers' pets
+  are Probopass, Sylveon and Magnezone; Soren is a Scientist, so Holon isn't named early; the Krabby gift is gone and its
+  flag is free. **Receipts** is one key item in Letter's old id (732). P1 still ends with `DELTA`, as G14 isn't built.
+- **Pak's bank is the Tosa Mercantile Bank.** Its loan is in Marlin Co.'s files (Unit 1's office); its man lends the
+  umbrella in Timah City after Hana; Pak hands over the umbrella's bill at City Hall's dinner (¥10, interest ¥140).
+- **Lee** is at his mother's stall while the casino is still shut, once. Tosa Port's moving crate plays once, before C1.
+- **The evening:** each Tycoon is at the dinner until his story's done; their lines know the water story and what the
+  player has seen of them. **With no farm,** the card opens the side door, Lee in the office has never met the player,
+  the airport farewell has its own line, and Lee never turns up at Pinestamp's market afterwards. Nothing in the casino's
+  back rooms asks about the farm. Pinestamp's pitch and festival become reachable once Lee's gone, farm or not.
+
 ## 6. Tiksi (decided)
 
 ### What Matt wants
@@ -636,7 +655,7 @@ White Rock is Mossdeep's small white rock, recoloured, in a nook.
 | **G4** | Bura's library: flavour text and a trade | Mockups |
 | **G6** | Rematches: the eight Leaders, the Elite Four and Haru. **Built 25 December** (`dev_scripts/g6_rematches/`): once you are Champion, each Leader offers a battle, YES or NO, once a day, as in Sevii (S12). Their teams are Lv. 67 to 70, in the old Hoenn Leaders' second slots. After the first Hall of Fame the Elite Four (Lv. 69 to 73) and Haru (72 to 75) greet you differently and use stronger teams. Proven to start in the emulator, and not before the title. Not judged: how hard the battles are | Nothing |
 | **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings. **Built 25 December**, Ranger corners and the wall's photos too (see "Built: G7" in section 1), proven headless (`dev_scripts/g7_palm_quests/play.py`, 71 checks); the owner hasn't played it | W7 for the findings wall |
-| **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening | G3. Agreed with W7 about Marlin Co. |
+| **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening. **Built 25 December** (see section 5), played headless; the owner hasn't played it | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |
 | **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten | G9 |
 | **G11** | Tiksi's climbing race. **Built 25 December** (see "Good days in Tiksi"), played in the emulator; the owner hasn't raced it yet | Nothing |

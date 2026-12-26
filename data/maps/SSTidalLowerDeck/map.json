@@ -137,7 +137,7 @@
       "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     },
     {
       "type": "sign",
@@ -145,7 +145,7 @@
       "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     },
     {
       "type": "sign",
@@ -153,7 +153,7 @@
       "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     },
     {
       "type": "sign",
@@ -161,7 +161,7 @@
       "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     },
     {
       "type": "sign",
@@ -169,7 +169,7 @@
       "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     },
     {
       "type": "sign",
@@ -177,7 +177,7 @@
       "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     },
     {
       "type": "sign",
@@ -185,7 +185,7 @@
       "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     },
     {
       "type": "sign",
@@ -193,7 +193,7 @@
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     },
     {
       "type": "sign",
@@ -201,7 +201,7 @@
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     },
     {
       "type": "sign",
@@ -209,7 +209,7 @@
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     },
     {
       "type": "sign",
@@ -217,7 +217,7 @@
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     },
     {
       "type": "sign",
@@ -225,7 +225,7 @@
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     },
     {
       "type": "sign",
@@ -233,7 +233,7 @@
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "ChoiStory_EventScript_HoldCarrots"
+      "script": "ChoiStory_EventScript_HoldCrates"
     }
   ]
 }
