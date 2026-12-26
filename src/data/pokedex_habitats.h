@@ -3,11 +3,11 @@
 #ifndef GUARD_DATA_POKEDEX_HABITATS_H
 #define GUARD_DATA_POKEDEX_HABITATS_H
 
-#define HAB_MAP_FRAME_TILES 75
-#define HAB_MAP_SHEET_TILES 109
-#define HAB_OVERLAY_TILE_BASE 75   // + 0 empty, 1 dim, 2+mask rim, 18+mask glow (mask N1 E2 S4 W8)
+#define HAB_MAP_FRAME_TILES 76
+#define HAB_MAP_SHEET_TILES 110
+#define HAB_OVERLAY_TILE_BASE 76   // + 0 empty, 1 dim, 2+mask rim, 18+mask glow (mask N1 E2 S4 W8)
 #define HAB_OVERLAY_PAL 3
-#define HAB_ROUTE_TILES 11
+#define HAB_ROUTE_TILES 10
 #define HAB_GRID_X 8
 #define HAB_GRID_Y 16
 #define HAB_COLS 28

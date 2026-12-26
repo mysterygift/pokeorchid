@@ -31,6 +31,27 @@ def ensure_device_theme():
     THEMES.setdefault("dex_red", DEVICE_RED)
 
 
+# Habitats in the BW2 look (U1 follow-up, 2026-12-26): the accent roles become the navy of the BW2 screens
+# (ink, panel, shade and gold are the same in both), the grid goes navy, and the header and tray get the gold
+# rule the BW2 rails and docks have. Registered here as dex_red is, so kit.py stays as it is.
+HAB_THEME = "bw2"
+THEMES.setdefault(HAB_THEME, [(24, 32, 56), (40, 48, 88), (80, 96, 144), (152, 168, 208)])
+HAB_GRID_PAL = [(0, 0, 0), (24, 32, 56), (32, 40, 72), (56, 72, 112)]   # -, base, minor, major
+
+
+def hab_header(cv, x0=0, x1=239):
+    """The navy rail: header_band in the BW2 theme with a gold rule over its ink line."""
+    header_band(cv, x0, x1, round_left=False)
+    cv.hline(x0, x1, 14, SELECT_DARK)
+
+
+def hab_tray(cv, y0):
+    """The bottom tray as a BW2 dock top: gold rule, ink line, then the panel (no stitched seam)."""
+    tray(cv, y0, seam=False)
+    cv.hline(0, 239, y0, SELECT_DARK)
+    cv.hline(0, 239, y0 + 1, INK)
+
+
 def dex_palette(theme="orchid"):
     return palette(theme, spare_a=BALL_RED)
 

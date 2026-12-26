@@ -446,8 +446,10 @@ square hole (WIN0). CRY's waveform window shows through the scope hole, and its 
 silhouettes take INK and NAVY_LIGHT from the UI palette. The post-catch page's NEW tab and title are in the
 art and no longer pulse (the mock is still). Search has one map per cursor (rows 0-3, SEARCH, CANCEL):
 chevrons are bitmaps blitted into the text window, type icons are sprites, and an empty slot says ANY.
-Habitats stays round 3 (`ODex_FillGrid`, `gOrchidDexScreen_Pal`, `gOrchidDexBall_Gfx`; `export_dex.py`
-now writes only those). Removed: `pokedex_orchid.h`, the round-3 dex sheets and tilemaps, row, thumb,
+Habitats keeps its round-3 layout (`ODex_FillGrid`, `gOrchidDexScreen_Pal`, `gOrchidDexBall_Gfx`; `export_dex.py`
+now writes only those) but was restyled to match afterwards (2026-12-26, no mock round): `dex_ext.HAB_THEME`
+("bw2") turns the accent roles navy, `HAB_GRID_PAL` makes the grid navy, and `hab_header` / `hab_tray` add the
+gold rule the BW2 rails and docks have and drop the stitched seam. The layout is unchanged. Removed: `pokedex_orchid.h`, the round-3 dex sheets and tilemaps, row, thumb,
 needle and scope art, `anim_dex.py`, `postcatch_dex.py`, the arrow sprite field, and 14 vanilla dex
 graphics nothing used (menu, list, info, cry, size and search maps and sheets, start-menu maps). `mock_dex.py`
 stays: Habitats, the Tosa map tools and the SIZE mock use it. ROM: +2,912 bytes on U1e (the vanilla cleanup

@@ -356,12 +356,12 @@ def draw_map_frame(cv, region="tosa", n_tabs=2):
     """BG1 art of the map screen (also exported to the ROM by export_habitats.py). Tab pills are drawn
     in the normal palette; the selected one is a palette-1 (gold) swap of its cells."""
     ox, oy = PLATE[region]
-    D.header_band(cv, 0, W - 1, round_left=False)
+    D.hab_header(cv)
     rounded_box(cv, 2, 17, 236, 118, 4, TRANSPARENT, INK, ACCENT_DARK, ACCENT_LIGHT)
     for y in range(16, 136):
         for x in (0, 1, 238, 239):
             cv.set(x, y, ACCENT)
-    D.tray(cv, 136)
+    D.hab_tray(cv, 136)
     x, y, w, h = EM.NAME_PILL
     rounded_box(cv, x, y, w, h, 4, PANEL, INK, WHITE, PANEL_SHADE)
     rounded_box(cv, ox, oy, PLATE_W, PLATE_H, 4, PANEL, INK, WHITE, PANEL_SHADE)
@@ -381,7 +381,7 @@ def render_map(region="tosa", hover_id="MAPSEC_ROUTE_311", tabs=("TOSA", "TIKSI"
     hover = next(a for a in tags.placed() if a.id == hover_id)
     zone = ZONE_OF.get(hover_id, "NORTH") if region == "tosa" else None
     out = map_layer(region, zone, hover, glow, tags)
-    pal = D.dex_palette("orchid")
+    pal = D.dex_palette(D.HAB_THEME)
     sel = D.selected(pal)
     tab_sel = 0 if region == "tosa" else 1
     ox, oy = PLATE[region]
@@ -389,17 +389,17 @@ def render_map(region="tosa", hover_id="MAPSEC_ROUTE_311", tabs=("TOSA", "TIKSI"
     tx, ty, tw, th = TIME_CHIP
 
     # BG1 frame
-    art = new_sheet(W, H, "orchid", spare_a=D.BALL_RED)
+    art = new_sheet(W, H, D.HAB_THEME, spare_a=D.BALL_RED)
     draw_map_frame(Canvas(art), region, len(tabs))
     out.alpha_composite(KX.sheet_rgba(art, pal))
     if len(tabs) > 1:
         x, y = tab_cells(len(tabs))[tab_sel]
-        t = new_sheet(W, H, "orchid")
+        t = new_sheet(W, H, D.HAB_THEME)
         D.tab_pill(Canvas(t), x, y, TAB_W)
         out.alpha_composite(KX.sheet_rgba(t, sel))
 
     # BG0 text + small OBJ pictograms
-    txt = new_sheet(W, H, "orchid", spare_a=D.BALL_RED)
+    txt = new_sheet(W, H, D.HAB_THEME, spare_a=D.BALL_RED)
     tc = Canvas(txt)
     if len(tabs) > 1:
         for k, ((x, y), lab) in enumerate(zip(tab_cells(len(tabs)), tabs)):
@@ -430,7 +430,7 @@ def render_map(region="tosa", hover_id="MAPSEC_ROUTE_311", tabs=("TOSA", "TIKSI"
     out.alpha_composite(KX.sheet_rgba(txt, pal))
 
     # OBJ: badge on every habitat where everything (day + night) is catalogued (colour ball) / captured (grey)
-    obj = new_sheet(W, H, "orchid", spare_a=D.BALL_RED)
+    obj = new_sheet(W, H, D.HAB_THEME, spare_a=D.BALL_RED)
     oc = Canvas(obj)
     for a in tags.placed():
         sp = species_of(a.id)
@@ -484,16 +484,16 @@ def render_route(sec, cursor=(0, 0), time="day", frame=0, grid_scroll=0, top=0, 
     padlock, no icons. rare_q: unseen rare species show a "?" instead of their silhouette."""
     tags = tags or RT.Tags(region="tosa")
     area = next(a for a in tags.placed() if a.id == sec)
-    pal = D.dex_palette("orchid")
+    pal = D.dex_palette(D.HAB_THEME)
     sel = D.selected(pal)
-    out = KX.grid_frame(grid_scroll)
+    out = KX.grid_frame(grid_scroll, pal=D.HAB_GRID_PAL)
     rows = route_rows(sec, time)
     vis = list(enumerate(rows))[top:top + ROWS_VISIBLE]
     ry = lambda r: ROW_Y0 + (r - top) * ROW_PITCH
 
-    art = new_sheet(W, H, "orchid", spare_a=D.BALL_RED)
+    art = new_sheet(W, H, D.HAB_THEME, spare_a=D.BALL_RED)
     cv = Canvas(art)
-    D.header_band(cv, 0, W - 1, round_left=False)
+    D.hab_header(cv)
     sx, sy, sw, sh = SEG
     rounded_box(cv, sx, sy, sw, sh, 4, PANEL, INK, WHITE, PANEL_SHADE)
     cv.vline(sx + sw // 2, sy + 1, sy + sh - 2, INK)
@@ -507,10 +507,10 @@ def render_route(sec, cursor=(0, 0), time="day", frame=0, grid_scroll=0, top=0, 
                     rounded_box(cv, SLOT_X0 + k * SLOT_PITCH, y0 + WELL_DY, SLOT_W, WELL_H, 3, PANEL_DARK, INK, PANEL_SHADE, PANEL_DARK)
                 else:
                     D.well(cv, SLOT_X0 + k * SLOT_PITCH, y0 + WELL_DY, SLOT_W, WELL_H)
-    D.tray(cv, TRAY_Y)
+    D.hab_tray(cv, TRAY_Y)
     out.alpha_composite(KX.sheet_rgba(art, pal))
     # gold palette swaps: selected well + selected half of the time toggle
-    g = new_sheet(W, H, "orchid")
+    g = new_sheet(W, H, D.HAB_THEME)
     gc = Canvas(g)
     r, k = cursor
     rounded_box(gc, SLOT_X0 + k * SLOT_PITCH, ry(r) + WELL_DY, SLOT_W, WELL_H, 3, SELECT, INK, SELECT_LIGHT, SELECT_DARK)
@@ -518,7 +518,7 @@ def render_route(sec, cursor=(0, 0), time="day", frame=0, grid_scroll=0, top=0, 
     rounded_box(gc, *half, 4, SELECT, INK, SELECT_LIGHT, SELECT_DARK)
     out.alpha_composite(KX.sheet_rgba(g, sel))
 
-    txt = new_sheet(W, H, "orchid", spare_a=D.BALL_RED)
+    txt = new_sheet(W, H, D.HAB_THEME, spare_a=D.BALL_RED)
     tc = Canvas(txt)
     title = area.name
     tw = text_width(title)
@@ -576,17 +576,17 @@ def render_route(sec, cursor=(0, 0), time="day", frame=0, grid_scroll=0, top=0, 
             f = frame if st2 in ("captured", "catalogued") or ((r2, k2) == (r, k) and st2 != "unseen") else 0
             x0, y0 = SLOT_X0 + k2 * SLOT_PITCH, ry(r2) + WELL_DY
             if m2 in locked:
-                lk = new_sheet(W, H, "orchid")
+                lk = new_sheet(W, H, D.HAB_THEME)
                 stamp_rows(Canvas(lk), x0 + SLOT_W // 2 - 2, y0 + WELL_H // 2 - 3, LOCK, {"k": INK_SOFT})
                 out.alpha_composite(KX.sheet_rgba(lk, pal))
                 continue
             if rare_q and st2 == "unseen" and is_rare(sec, time, m2, sp2):
-                qm = new_sheet(W, H, "orchid")
+                qm = new_sheet(W, H, D.HAB_THEME)
                 stamp_rows(Canvas(qm), x0 + SLOT_W // 2 - 4, y0 + WELL_H // 2 - 4, QMARK, {"k": INK})
                 out.alpha_composite(KX.sheet_rgba(qm, pal))
                 continue
             out.alpha_composite(icon(sp2, st2, f), (x0, y0 + WELL_H - 30))
-            b = new_sheet(W, H, "orchid", spare_a=D.BALL_RED)
+            b = new_sheet(W, H, D.HAB_THEME, spare_a=D.BALL_RED)
             bc = Canvas(b)
             badge(bc, x0 + SLOT_W - 10, y0 + WELL_H - 10, st2)
             out.alpha_composite(KX.sheet_rgba(b, pal))
@@ -617,11 +617,11 @@ def render_entry_states(species="WOOPER"):
                 draw_text(tc, MD.DESC_X, MD.DESC_Y, sp["desc"], INK, PANEL_SHADE, line_h=MD.DESC_PITCH)
         im = MD.render_entry(entry_index=0, body=body if st != "seen" else None)
         if st == "captured":           # name-pill ball goes grey until the second capture
-            g = new_sheet(W, H, "orchid")
+            g = new_sheet(W, H, D.HAB_THEME)
             gc = Canvas(g)
             rounded_box(gc, MD.E_X + MD.E_W - 16, MD.E_NAME_Y + 2, 10, 10, 0, PANEL, PANEL, PANEL, PANEL)
             grey_ball(gc, MD.E_X + MD.E_W - 15, MD.E_NAME_Y + 3)
-            im.alpha_composite(KX.sheet_rgba(g, D.dex_palette("orchid")))
+            im.alpha_composite(KX.sheet_rgba(g, D.dex_palette(D.HAB_THEME)))
         out.append(im)
     return out
 

@@ -55,10 +55,10 @@ def cells(tm):
 
 def export():
     os.makedirs(OUT, exist_ok=True)
-    pal = D.dex_palette("orchid")
+    pal = D.dex_palette(D.HAB_THEME)
     sel = D.selected(pal)
-    write_jasc(os.path.join(OUT, "screen.pal"), pad16(pal) + pad16(sel) + pad16(GRID_PAL))
-    ball = M.sheet("orchid").crop((0, 0, 8, 8))
+    write_jasc(os.path.join(OUT, "screen.pal"), pad16(pal) + pad16(sel) + pad16(D.HAB_GRID_PAL))
+    ball = M.sheet(D.HAB_THEME).crop((0, 0, 8, 8))
     D.caught_ball(Canvas(ball), 0, 0)
     save_indexed(ball, os.path.join(OUT, "ball.png"), pal)
 
