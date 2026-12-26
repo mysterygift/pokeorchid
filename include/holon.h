@@ -10,5 +10,6 @@ void Holon_SetSphereGlow(struct ScriptContext *ctx);
 u8 Holon_LoadSpherePalette(void);
 struct MapLayout;
 void Holon_LoadHealedRingsPalette(const struct MapLayout *mapLayout, bool8 skipFaded);
+void Holon_TowerRefresh(struct ScriptContext *ctx);
 
 #endif // GUARD_HOLON_H

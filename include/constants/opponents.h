@@ -127,7 +127,7 @@
 #define TRAINER_ASHFALL_KADE                101 // Orchid G15: Ashfall Cave B2F (was TRAINER_BROOKE_2)
 #define TRAINER_ASHFALL_GORRAN              102 // Orchid G15: Ashfall Cave B2F (was TRAINER_BROOKE_3)
 #define TRAINER_ASHFALL_SELA                103 // Orchid G15: Ashfall Cave B2F (was TRAINER_BROOKE_4)
-#define TRAINER_BROOKE_5                    104 // FREE
+#define TRAINER_HOLON_IVO                  104 // Orchid G16: Holon Research Tower 2F, by machine B (was TRAINER_BROOKE_5)
 #define TRAINER_SEVII_BRANDON                105
 #define TRAINER_SEVII_CLIFFORD               106
 #define TRAINER_HOLON_FABA                  107
