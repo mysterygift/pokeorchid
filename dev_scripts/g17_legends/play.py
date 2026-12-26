@@ -289,11 +289,12 @@ def t_jirachi(g):
 
 
 def to_ruin_valley(g):
-    """into Ruin Valley by the crack (warp 1; warp 0 is the Dotted Hole, with the scientist in front), then out into the
-    valley among the boulders, so the way back in is walked"""
+    """into Ruin Valley by the crack (warp 1; warp 0 is the Dotted Hole, with the scientist in front), and a step down
+    into the Sun Stone corner. The corner is behind Strength boulders, as in FRLG; reach.py covers the way there."""
     g.go('SixIsland_RuinValley', 1)
     g.idle()
-    g.walk('SixIsland_RuinValley', (36, 28))
+    g.e.press('DOWN', hold=16, after=30)
+    g.idle()
 
 
 def open_crack(g):
@@ -360,16 +361,33 @@ def route(start, goal, rock):
                 q.append((n, p + [name]))
 
 
-def touch(g, rock, long_way=False):
-    """walk to a square next to the triangle (the nearest, or the long way round), face it, A"""
+LIMITS = [4, 8, 8, 8, 4, 4, 4, 6, 3, 3]        # sStoneMaxStepCounts: the steps allowed to reach each next square
+
+
+def sides(rock):
+    return [((rock[0] - dx, rock[1] - dy), name) for (dx, dy), name in P19.D.items()]
+
+
+def plan(start):
+    """the side to touch each square from: the shortest walk that keeps every step limit (start: where you stand)"""
+    S = C.SPOTS
+    best = {sq: (len(p), [sq]) for sq, _ in sides(S[0]) for p in [route(start, sq, S[0])] if p is not None}
+    for i in range(1, len(S)):
+        nxt = {}
+        for here, (cost, path) in best.items():
+            for sq, _ in sides(S[i]):
+                p = route(here, sq, S[i])
+                if p is not None and len(p) <= LIMITS[i - 1] and (sq not in nxt or cost + len(p) < nxt[sq][0]):
+                    nxt[sq] = (cost + len(p), path + [sq])
+        best = nxt
+    return min(best.values())[1]
+
+
+def touch(g, rock, side, long_way=False):
+    """walk to side (a square next to the triangle), face it, A; the steps walked"""
     x, y, _ = g.where()
-    best = None
-    for (dx, dy), name in P19.D.items():
-        sq = (rock[0] - dx, rock[1] - dy)
-        p = route((x, y), sq, rock)
-        if p is not None and (best is None or len(p) < len(best[0])):
-            best = (p, name)
-    p, face = best
+    p = route((x, y), side, rock)
+    face = P19.D[(rock[0] - side[0], rock[1] - side[1])]
     if long_way:                                             # out to a corner and back: far over any step limit
         p = route((x, y), (6, 7), rock) + route((6, 7), (x, y), rock) + p
     for d in p:
@@ -406,21 +424,24 @@ def t_crater(g):
     o = g.objects()
     log(o.get(1, (0, 0))[:2] == C.SPOTS[0] and not any(k in o for k in (2, 3, 4, 5)), 'the triangle waits at %s, no Deoxys' % (C.SPOTS[0],))
     VAR_LEVEL = 0x4035
-    touch(g, C.SPOTS[0])
+    sides_ = plan(g.where()[:2])
+    touch(g, C.SPOTS[0], sides_[0])
     log(g.var(VAR_LEVEL) == 1 and g.objects()[1][:2] == C.SPOTS[1], 'first touch: it moves to %s' % (g.objects()[1][:2],))
-    n = touch(g, C.SPOTS[1], long_way=True)
+    n = touch(g, C.SPOTS[1], sides(C.SPOTS[1])[0][0], long_way=True)
     log(g.var(VAR_LEVEL) == 0, 'the long way round (%d steps): it goes back to the start (level %d)' % (n, g.var(VAR_LEVEL)))
     g.wait(200)
+    sides_ = plan(g.where()[:2])
     for i in range(10):
-        n = touch(g, C.SPOTS[i])
+        n = touch(g, C.SPOTS[i], sides_[i])
         lvl = g.var(VAR_LEVEL)
         if i < 9:
-            ok = lvl == i + 1 and g.objects()[1][:2] == C.SPOTS[i + 1]
-            log(ok, 'touch %d (%d steps): level %d, at %s' % (i + 1, n, lvl, g.objects()[1][:2]))
+            ok = lvl == i + 1 and g.objects()[1][:2] == C.SPOTS[i + 1] and (i == 0 or n <= LIMITS[i - 1])
+            log(ok, 'touch %d (%d steps, %s allowed): level %d, at %s' % (i + 1, n, LIMITS[i - 1] if i else 'any', lvl,
+                                                                          g.objects()[1][:2]))
             if not ok:
                 g.shot('g17_puzzle_fail')
                 return
-    n = touch(g, C.SPOTS[10])
+    n = touch(g, C.SPOTS[10], sides_[10])
     g.shot('g17_puzzle_broken')
     log(g.flag(SYS + 0x74), 'the eleventh touch breaks it (FLAG_DEOXYS_ROCK_COMPLETE)')
     form_battle(g, 'DEOXYS_ATTACK', True)
