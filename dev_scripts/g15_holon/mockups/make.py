@@ -104,8 +104,8 @@ def sheet_forest():
              'rows 28-29. The gatehouse door is NE (76,26); the hidden way to the Faraway Forest NE (22,0); the volcano\'s cave mouth NE (77,8). The Strange Cave '
              'joins NW (16,10) to NW (52,18).'),
             ('Cost', 'No new tiles or metatiles: every piece is round 3\'s, in gTileset_Holon. Block data %d bytes more than today\'s map, and about %d for three '
-             'map headers, borders, events, scripts and the connections: about %.0f KiB in all, under 3%% of the 1.2 MiB left. The four maps share one map section, '
-             'and Holon has no map preview, so no preview slot is needed. The weather var is read on all four; only NW (the lagoon) and NE (the gully, the mirage '
+             'map headers, borders, events, scripts and the connections: about %.0f KiB in all, under 3%% of the 1.2 MiB left. The four maps share one map section; '
+             'the owner: the new forest maps get no preview, so no slot is needed. The weather var is read on all four; only NW (the lagoon) and NE (the gully, the mirage '
              'band) swap squares.' % (bl, ot, (bl + ot) / 1024))], 15)
     s.head('What each weather opens, the volcano and the hidden way (crops of the same forest)')
     s.row([K.frame(crop(pics['sun'], 122, 8, 141, 27, 2), 'sun: the mirage band thins to grass'), K.frame(crop(pics['rain'], 90, 0, 108, 31, 2), 'rain: the gully floods, the way north'),
@@ -280,8 +280,9 @@ def sheet_volcano():
           ['One new metatile on B1F, in gTileset_Cave\'s palette 06: two clawed prints, the hollow\'s top in shadow, its far lip lit.',
            'An object 16 x 16 with its own palette, as the Holon sphere has: dark crust, the molten heart showing through its cracks.',
            'The Meteorite\'s own icon recoloured, its veins glowing (V2 adds a white-hot heart). No new drawing.'])
-    s.cols([('The item (proposed)', '%s, id %d (%s). Key item, Bag icon as above: "A stone that holds the heat of a volcano\'s heart. It is never cold to the touch." '
-             'G13\'s 739, G17\'s 737 and G8\'s 732 are untouched.' % (VO.STONE_ITEM[0], VO.STONE_ITEM[1], VO.STONE_ITEM[2])),
+    s.cols([('The item (the owner: kept, warm to the touch)', '%s, id %d (%s, proposed). Key item, kept after Heatran (not used up). Bag text, the owner\'s '
+             '"%s", cut to the Bag\'s box (3 lines, 21 letters at most, as the game\'s longest): "%s". G13\'s 739, G17\'s 737 and G8\'s 732 are untouched.'
+             % (VO.STONE_ITEM[0], VO.STONE_ITEM[1], VO.STONE_ITEM[2], VO.BAG_TEXT_OWNER, ' / '.join(VO.BAG_TEXT))),
             ('The battle (the owner: Lv 75, comes back)', 'Heatran Lv %d, as Merapura and Deoxys\'s Normal Form; a Legendary battle like the others. Caught: FLAG_CAUGHT_HEATRAN (carried over from Mt. Drake), and the island keeps only its '
              'footprints. Beaten or run from: it sinks back into the rock, and rises again the next time you hold the stone at the footprints. The stone is kept, '
              'not used up.' % VO.HEATRAN_LEVEL),

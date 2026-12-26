@@ -67,7 +67,9 @@ def page():
         ('4. Heatran and the Magma Stone (the owner\'s picks, 26 Dec)', 'Heatran moves to Ashfall Cave B1F. The Magma Stone (ITEM_MAGMA_STONE, 740, was Key to Room 2) '
          'lies on Mt. Drake B1F where Heatran stands today; held at the B1F footprints it wakes Heatran (Lv 75). Caught once (FLAG_CAUGHT_HEATRAN), back each '
          'visit if beaten or run from. The stone only, no Faba wake. Stone art V2. G15 builds both sides in one commit.'),
-        ('5. Still to check', 'The item\'s name and Bag text, its id (740, was Key to Room 2), the footprints\' nudge, and that the stone is kept after the battle.'),
+        ('5. Settled and still to check', 'Settled (the owner): the stone is kept after Heatran, and its Bag text is the owner\'s, cut to fit: "Found deep in Mt. / Drake. Warm '
+         'to the / touch, as if burning." (the full sentence is 101 letters; the box takes about 63). The new forest maps get no preview. Still to check: the '
+         'item\'s name, its id (740, was Key to Room 2), the footprints\' nudge.'),
         ('', ''),
     ], 15))
     return out

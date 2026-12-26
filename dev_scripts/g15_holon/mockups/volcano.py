@@ -178,6 +178,8 @@ HEATRAN_LEVEL = 75                                                         # the
 STONE_ITEM = ('ITEM_MAGMA_STONE', 740, 'was Key to Room 2, which nothing gives')
 DRAKE_STONE_AT = (19, 4)
 FOOTPRINT_TEXT = "Two huge footprints, sunk deep in the rock. They're cold, as if they were waiting for something hot."
+BAG_TEXT_OWNER = 'A stone found deep in Mt. Drake. It is warm to the touch, as if something is still burning inside it.'
+BAG_TEXT = ['Found deep in Mt.', 'Drake. Warm to the', 'touch, as if burning.']    # the Bag's box: 3 lines, 21 letters at most (the owner's, cut to fit)
 STONE_TEXT = 'The Magma Stone is burning in your Bag! The footprints start to glow...'
 
 
