@@ -509,3 +509,10 @@ in place of the HP numbers, right-aligned, in a narrower small font if they woul
 (Lv100 + DON'T HAVE). Removed with it: the lead art, the lead's navy HP lip windows and palette, the three
 per-layout window tables, the left / right column info rects, `IsLeadPartyBox`, the pill-after-Lv fallback,
 and `mock_battle_bw2.party_lead` / `party_row` / `party_screen`. ROM: -10,816 bytes.
+
+**U1j last-used-Ball box as built (V2 gold tab, picked 2026-12-26)** (`export_lastball_bw2.py`): the R box beside
+the battle menu in wild battles is a navy card with an ink outline and 2 px corner cuts, a gold tab across the
+top holding the white R key (centred, 5 px each side), and gold cycle arrows by the Ball's foot that show only
+while R is held. Same 32x64 sprite and placement as before; its colours sit in the ability pop-up palette's
+free indices 8-15 (roles as ArrowsChangeColorLastBallCycle reads them). The L-button and no-cycle variants
+are deleted (an #error guards the config). ROM: unchanged.
