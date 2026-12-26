@@ -38,7 +38,7 @@ import export_dex as XD
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 P = lambda *p: os.path.join(ROOT, *p)
-OUT = P("graphics", "pokedex", "orchid")
+OUT = P("graphics", "pokedex", "orchid")  # the folder keeps its round-3 name
 W, H = 240, 160
 ZONES = ["NORTH", "EAST", "SOUTH", "WEST"]           # zone ids 1-4 (0 = none / sea)
 OVERLAY_PAL = 3
@@ -66,7 +66,7 @@ def seed_tag_zones():
 
 # ------------------------------------------------------------------ art
 def sheet():
-    return MH.new_sheet(W, H, "orchid", spare_a=D.BALL_RED)
+    return MH.new_sheet(W, H, D.HAB_THEME, spare_a=D.BALL_RED)
 
 
 def overlay_tiles():
@@ -87,7 +87,7 @@ def overlay_tiles():
 
 
 def export_map_sheet():
-    pal = D.dex_palette("orchid")
+    pal = D.dex_palette(D.HAB_THEME)
     frames = {}
     for key, region, n in (("tosa1", "tosa", 1), ("tosa2", "tosa", 2), ("tiksi2", "tiksi", 2)):
         im = sheet()
@@ -110,11 +110,11 @@ def export_map_sheet():
 
 
 def export_route_sheet():
-    pal = D.dex_palette("orchid")
+    pal = D.dex_palette(D.HAB_THEME)
     im = sheet()
     cv = Canvas(im)
-    D.header_band(cv, 0, W - 1, round_left=False)
-    D.tray(cv, MH.TRAY_Y)
+    D.hab_header(cv)
+    D.hab_tray(cv, MH.TRAY_Y)
     tiles, tm = to_tiles(im, base=XD.BASE)
     XD.save_indexed(tiles_to_image(tiles, im), os.path.join(OUT, "habitats_route.png"), pal)
     write_tilemap(os.path.join(OUT, "habitats_route.bin"), XD.cells(tm))
@@ -123,9 +123,9 @@ def export_route_sheet():
 
 def bitmap(name, w, h, fn):
     """Draw fn(Canvas) on a w x h kit sheet (w, h multiples of 8) and save it for INCGFX .4bpp."""
-    im = MH.new_sheet(w, h, "orchid", spare_a=D.BALL_RED)
+    im = MH.new_sheet(w, h, D.HAB_THEME, spare_a=D.BALL_RED)
     fn(Canvas(im))
-    XD.save_indexed(im, os.path.join(OUT, "hab_%s.png" % name), D.dex_palette("orchid"))
+    XD.save_indexed(im, os.path.join(OUT, "hab_%s.png" % name), D.dex_palette(D.HAB_THEME))
 
 
 def export_bitmaps():

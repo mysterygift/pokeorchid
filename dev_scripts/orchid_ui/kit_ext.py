@@ -44,13 +44,13 @@ def blank():
     return Image.new("RGBA", (W, H), (0, 0, 0, 0))
 
 
-def grid_frame(scroll=0, w=W, h=H):
+def grid_frame(scroll=0, w=W, h=H, pal=GRID_PAL):
     """BG3 scrolling grid (diagonal down-right), as an opaque RGBA frame."""
     out = Image.new("RGBA", (w, h))
     px = out.load()
     for y in range(h):
         for x in range(w):
-            px[x, y] = GRID_PAL[grid_index(x - scroll, y - scroll)] + (255,)
+            px[x, y] = pal[grid_index(x - scroll, y - scroll)] + (255,)
     return out
 
 
