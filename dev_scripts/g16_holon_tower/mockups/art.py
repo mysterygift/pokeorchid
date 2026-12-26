@@ -326,3 +326,60 @@ def collector(v2=True):
             p, v = big[1][y][x]
             if p == 8 and v in (12, 15): big[1][y][x] = (8, 2 if v == 12 else 3)
     return big
+
+
+# ---------------------------------------------------------------- round 2: the Power Plant basement's floor cables, adapted
+# The owner (26 Dec): "Find existing cable tiles in the rom that you can adapt". The reactor room of PowerPlant_Basement
+# (gTileset_PowerPlantBasement, Orchid's own) has a fat floor cable: straights, straights with a joint band, four bends, and a
+# grille where it dives into the floor. Same shapes, pixel for pixel; only the colours change: its dark floor becomes the
+# lab's floor, its red ramp the Holon glow (palette 10's free entries 5, 6, 8, 13: the four that a switched-off cable rewrites),
+# its navy outline a coloured sel-out (lit side the floor's mid grey, shaded side the slot dark), the band and grille the
+# lab's own greys.
+BASE = hr.pair_of('gTileset_PowerPlantBasement', 'gTileset_PowerPlantBasement2')
+SRC = {'h': 0x030, 'hb': 0x031, 'v': 0x0D4, 'vb': 0x0E9, 'es': 0x0C7, 'ws': 0x0D3, 'wn': 0x0EA, 'en': 0x0EB, 'g': 0x02F}
+RAMP = {(205, 65, 82): 5, (222, 106, 98): 6, (238, 148, 115): 8, (255, 189, 131): 13}
+METAL = {(106, 123, 123): 7, (131, 131, 139): 1, (164, 172, 222): 3, (222, 222, 222): 9, (213, 222, 246): 4}
+OUTLINE = (32, 32, 48)
+LIT2 = {5: (40, 104, 192), 6: (72, 168, 232), 8: (136, 216, 248), 13: (216, 248, 248)}
+DEAD2 = {5: (82, 82, 100), 6: (106, 106, 123), 8: (131, 131, 148), 13: (156, 156, 172)}
+
+
+def _src_rgb(n):
+    from PIL import Image
+    im = Image.new('RGBA', (16, 16)); BASE.draw(im, n, 0, 0)
+    return [[im.getpixel((x, y))[:3] for x in range(16)] for y in range(16)]
+
+
+_FLOOR_SRC = None
+
+
+def cable2(kind, v2=True):
+    """a basement cable piece, recoloured onto the lab floor (palette 10)"""
+    global _FLOOR_SRC
+    if _FLOOR_SRC is None: _FLOOR_SRC = {c for r in _src_rgb(0x010) for c in r}
+    s = _src_rgb(SRC[kind]); g = floor()
+    body = lambda x, y: 0 <= x < 16 and 0 <= y < 16 and (s[y][x] in RAMP or s[y][x] in METAL)     # noqa: E731
+    for y in range(16):
+        for x in range(16):
+            c = s[y][x]
+            if c in _FLOOR_SRC:
+                if kind == 'g': g[y][x] = {(72, 72, 96): 11, (88, 88, 112): 10, (104, 104, 128): 7}[c]   # the grate's own dark
+                continue
+            if c in RAMP: g[y][x] = RAMP[c]
+            elif c in METAL: g[y][x] = METAL[c]
+            elif c == OUTLINE:
+                # sel-out: the cable lies above or to the left of this pixel -> its shaded side (dark), else its lit side (mid)
+                shaded = body(x, y - 1) or body(x - 1, y)
+                g[y][x] = 11 if (shaded or not v2) else 7
+    if v2:                                                                    # a 1 px floor shadow right and below the outline
+        for y in range(16):
+            for x in range(16):
+                if s[y][x] in _FLOOR_SRC and ((y and s[y - 1][x] == OUTLINE) or (x and s[y][x - 1] == OUTLINE)):
+                    g[y][x] = {9: 3, 3: 1, 1: 1}.get(g[y][x], g[y][x])
+    return g
+
+
+def cable2_pal(lit=True):
+    p = lab_pal(10)
+    for k, v in {**(LIT2 if lit else DEAD2), **SLOT}.items(): p[k] = v
+    return p

@@ -104,6 +104,7 @@ class Floor:
             if sides == {'w', 'e'}: k = 'h'
             elif sides == {'n', 's'}: k = 'v'
             else: k = ('w' if 'w' in sides else 'e') + ('s' if 's' in sides else 'n')
+            if k in ('h', 'v') and i % 3 == 2: k += 'b'                       # a joint band every third cell, as in the basement
             self.c[x, y] = ('cab', k, seg)
 
     def machine(self, x, y, name):
@@ -120,7 +121,7 @@ class Floor:
         if isinstance(spec, int): return None
         k = spec[0]
         if k == 'cab':
-            return grid_img(A.channel(spec[1], self.v2), A.cable_pal(self.lit[spec[2]])), True
+            return grid_img(A.cable2(spec[1], True), A.cable2_pal(self.lit[spec[2]])), True
         if k == 'riser':
             return grid_img(A.riser(spec[1], self.v2), A.cable_pal(self.lit[spec[2]])), True
         if k == 'mach':
@@ -210,7 +211,9 @@ def floor2(v2, off=()):
     f.put(1, 1, 0x290); f.put(2, 1, 0x291); f.put(1, 0, 0x288); f.put(2, 0, 0x289)   # the big screen behind Faba
     f.collector(2, 3)
     f.machine(9, 5, 'C'); f.machine(15, 9, 'A'); f.machine(3, 9, 'B')
-    f.put(11, 6, ('riser', 'w', 3)); f.put(17, 10, ('riser', 'w', 2)); f.put(2, 10, ('riser', 'e', 1))
+    # each pillar's cable comes up through a grate and bends into its machine
+    for (x, y, k, seg) in ((11, 6, 'ws', 3), (17, 10, 'ws', 2), (2, 10, 'es', 1)):
+        f.put(x, y, ('cab', k, seg)); f.put(x, y + 1, ('cab', 'g', seg))
     # B -> A along the south wall, A -> C up the middle, C -> the collector
     f.cable([(4, 11), (4, 12)] + [(x, 12) for x in range(5, 15)] + [(15, 12), (15, 11)], 1)
     f.cable([(x, 10) for x in range(14, 10, -1)] + [(10, 10), (10, 9), (10, 8), (10, 7)], 2)
@@ -228,7 +231,7 @@ def floor2(v2, off=()):
     rs = 'people/holon_researcher'
     f.people += [(3, 5, face('people/faba', 'up' if 'C' not in off else 'down')),
                  (12, 7, face(rs, 'left')), (13, 11, face(rs, 'right')), (6, 9, face('people/scientist_1', 'down')),
-                 (15, 3, face('people/scientist_2', 'down')), (18, 7, face('people/expert_m', 'left'))]
+                 (15, 3, face('people/scientist_2', 'down')), (18, 7, face('people/expert_f', 'left'))]
     who = {(): (17, 3, 'down'), ('B',): (4, 11, 'up'), ('B', 'A'): (15, 11, 'up'), ('B', 'A', 'C'): (9, 7, 'up')}[tuple(off)]
     f.people.append((who[0], who[1], PLAYER(who[2])))
     f.pins = [(9, 4, 'C'), (15, 8, 'A'), (3, 8, 'B'), (3, 2, 'F'), (12, 7, '1'), (13, 11, '2'), (6, 9, '3'), (15, 3, 'n')]
@@ -292,8 +295,7 @@ def counts(v2=True):
                 if _key(q) in seen: continue
                 seen.update(_flips(q)); n += 1
         out[group] = (n, metas)
-    add('cables (6 shapes, used in 3 palettes)', [A.channel(k, v2) for k in ('h', 'v', 'ws', 'es', 'wn', 'en')], 16)
-    add('risers (one each side)', [A.riser('e', v2), A.riser('w', v2)], 3)
+    add('cables (the basement\'s 9 shapes, in 3 palettes)', [A.cable2(k, True) for k in A.SRC], 21)
     on, off = A.machine(False, v2), A.machine(True, v2)
     top_off = [[[v for _, v in r[x:x + 16]] for r in off[1][y:y + 16]] for y in (0, 16) for x in (0, 16)]
     add('machine on the grey floor, and switched off', top_off, 8)
@@ -312,102 +314,73 @@ def floors2(v2):
 
 
 NOTES = [
-    ('1F, the gallery', 'Four Delta displays, each a figurine on a plinth (the Pokémon\'s own follower sprite in its Delta colours, so 0 tiles): '
-     '1 Pikachu (Steel), 2 Flygon (Grass/Steel), 3 Metagross (Electric/Steel), 4 Kabuto (Electric), brought back from a Holon Fossil. '
-     'Three boards on the back wall reuse Silph\'s wall pieces: a the chart of the tower\'s field, b the map of Holon, c Holon Energy FF, GL and WP. '
-     'Plates and boards read in English when you press A; what is drawn is the invented script.\n\n'
-     'The lore, on the boards: "The tower\'s field wakes a power sleeping in the Pokémon nearby, and their types change. Fully grown ones sometimes '
-     'take on Steel as well." The fossil squares this with the caves\' legend: the Power Spot\'s energy left that power in Holon\'s Pokémon long ago, '
-     'and the tower\'s field wakes it. (Owner to check.)'),
-    ('The Researcher on the stairs (R)', 'She stands on the foot of the stairs from your first visit: "Sorry. Upstairs is Faba\'s floor, and nobody goes up '
-     'without his say. Not even me, these days."\n\nOnce the hollow\'s cable is seen (FLAG_HOLON_HOLLOW_CABLE_FOUND, G15): "You\'ve been down under the '
-     'east dome? A cable, coming up here? So that\'s where his power comes from. He told us it came out of the air. Go on up." She steps aside, for good.'),
-    ('2F, the machines (the puzzle)', 'Three round machines, each fed by one pillar\'s cable up through a hatch beside it. Cables under the glass floor '
-     'join them in a chain: B feeds A, A feeds C, and C feeds Faba\'s collector, the sphere on its stand (F).\n\n'
-     'A machine\'s switch won\'t move while power is still coming into it down a cable. So the one to start with is the one that only sends power on: B, '
-     'the furthest from the stairs. C, in the middle, which you reach first, is the last. Solution: B, A, C. Each goes dark, and so does the cable it '
-     'feeds, so the next is plain to see.\n\nNever traps you: nothing turns back on, nothing walls you in, and leaving the floor keeps what you did. '
-     'The only hint, from the scientist by the stairs (n): "Faba had the cables laid under glass, so we could admire them. Each one carries power from '
-     'one machine into the next." The switch itself says: "It won\'t move while power is still coming in down a cable."'),
-    ('Faba\'s staff and Faba', 'Each machine\'s front is in one staff member\'s sight: 1 Tobias at C, 2 Kenji at A (both as today), 3 a new Holon Scientist '
-     'at B (a // FREE trainer slot).\n\nWhen C goes dark the sphere dims, Faba turns round and walks over: the battle (his team as today). Lost: '
-     'you wake at the Pokémon Centre, the machines stay off, and Faba waits by the sphere; talk to him to battle again. Won: '
-     'FLAG_HOLON_FABA_DEFEATED and FLAG_HOLON_POWER_SPOTS_HEALED, as today. Then he gets away: his Hypno Teleports him out. '
-     'The head of research: "Teleported... He could be anywhere by now." (Sevii, as the Sevii story has it.)'),
-    ('Afterwards', 'The fields green again: FLAG_HOLON_POWER_SPOTS_HEALED already swaps the drained palette back in the village and at the lake '
-     '(src/holon.c), and the farmers\' lines already change. Both caves stay open: their flags are never cleared. Cynthia: today she battles at the lake '
-     'from the start. Proposed: before Faba she only talks ("Something is pulling at this lake. I\'ll wait until it quiets down."), after Faba her battle '
-     'runs as now, still setting FLAG_CYNTHIA_BEATEN_AT_LAKE. The Eevee gift and Pak\'s papers stay as they are.'),
-    ('State, flags, slots', 'One var, VAR_GIFT_UNUSED_4 (never read, as G15 took 1-3) -> VAR_HOLON_TOWER: 0 the stairs shut, 1 open, 2-4 the machines '
-     'off in order. No new flags. One trainer slot from the // FREE marks. Both check_free.py scripts run at install.'),
-    ('Space', 'New art: %d tiles in gTileset_Lab\'s free slots (shared by Lab, HolonLab and SilphCoTiksi; nothing else changes), %d metatiles in '
-     'gTileset_HolonLab. 1F moves off Route 119\'s Weather Institute layout onto its own on gTileset_HolonLab (that layout has no other user, so it can go). '
-     'Estimate: tiles about 2.6 KB at most before compression, metatiles 0.8 KB, layouts +0.6 KB, scripts and text about 5 KB, C under 0.5 KB: '
-     'about 9 KB in all, under 1%% of the 1 MB left.'),
-    ('For the owner to pick', '1. V1 or V2 for each piece (cables, risers, dark dome, collector, plinths).\n2. The four Delta figurines.\n'
-     '3. Faba gets away by Teleport.\n4. Cynthia waits for Faba.\n5. 2F grows from 11 to 14 rows.\n6. The head of research is "her" in the game\'s text '
-     'but uses the Expert M sprite: switch to Expert F?\n7. The fossil reading of the lore.'),
+    ('The owner\'s picks (26 Dec)', 'Cables: adapted from the Power Plant basement\'s reactor cables (this round). Everything else: V2. '
+     'The four Delta figurines stay; pressing A on one: "It\'s a model of a Delta Pokémon. It\'s eerily realistic!" Faba gets away by Teleport. '
+     'Cynthia keeps her lake battle as it is (no wait for Faba). 2F grows to 14 rows. The head of research uses the Expert F sprite. '
+     'The lore reading stands: the Power Spot left a sleeping power in Holon\'s Pokémon long ago, and the tower\'s field wakes it.'),
+    ('The cables, round 2', 'Source: PowerPlant_Basement\'s reactor room (gTileset_PowerPlantBasement, metatiles 0x030, 0x031, 0x0D4, 0x0E9, 0x0C7, '
+     '0x0D3, 0x0EA, 0x0EB and the grate 0x02F). Same shapes, pixel for pixel: a fat cable with joint bands, four bends, and the grate where it '
+     'goes into the floor. Recoloured: the dark floor becomes the lab\'s floor, the red ramp the Holon glow (switched off: greys), the navy '
+     'outline a sel-out (soft grey on the lit side, dark on the shaded side) with a 1 px floor shadow, the band and grate the lab\'s greys. '
+     'Each pillar\'s cable now comes up out of a grate and bends into its machine, so the riser is two of the same pieces, not new art.'),
+    ('Space, round 2', 'New art: %d tiles in gTileset_Lab\'s free slots, %d metatiles in gTileset_HolonLab. Still no new palette: the cables '
+     'use entries 5, 6, 8 and 13 of palettes 10, 11 and 12 (nothing draws with them today). About 9 KB in all with scripts, under 1%% of what is left.'),
+    ('Unchanged from round 1', 'The puzzle (B, then A, then C; the switch won\'t move while power is still coming in down a cable), the one nudge, '
+     'the staff (Tobias, Kenji, a new Holon Scientist), Faba walking over when C goes dark, a rematch by talking to him after a loss, '
+     'VAR_GIFT_UNUSED_4 as VAR_HOLON_TOWER, one // FREE trainer slot, no new flags. Round 1\'s sheets are kept in rounds/r1.'),
 ]
 
 
 def notes(tot_t, tot_m):
-    sh = K.Sheet('G16  Notes: the story, the puzzle, flags and space', 'Mockups only: nothing installed')
-    rows = [NOTES[i:i + 2] for i in range(0, len(NOTES), 2)]
-    for r in rows:
+    sh = K.Sheet('G16  Round 2 notes', 'Mockups only: nothing installed')
+    for r in [NOTES[i:i + 2] for i in range(0, len(NOTES), 2)]:
         sh.cols([(h, t % (tot_t, tot_m) if '%d' in t else t) for h, t in r], size=16)
     sh.save(os.path.join(HERE, 'g16_4_notes.png'))
 
 
+def floors2(v2):
+    return [floor2(v2, o) for o in ((), ('B',), ('B', 'A'), ('B', 'A', 'C'))]
+
+
+def big(b):
+    h, w = len(b[0]), len(b[0][0]); im = Image.new('RGBA', (w, h))
+    for y in range(0, h, 16):
+        for x in range(0, w, 16): im.paste(layered_img(b, x, y), (x, y))
+    return im
+
+
 if __name__ == '__main__':
-    H1 = 'The Researcher (R) on the stairs, before and after the hollow\'s cable. 1-4: the Delta displays. a-c: Silph\'s wall pieces as boards'
-    # 1F
-    sh = K.Sheet('G16  Holon Research Tower, 1F: the gallery', 'V1 first pass, V2 perspective, shading and colour pass. 3x, the player for scale. 20 x 13, as today')
-    for v2 in (False, True):
-        f = floor1(v2); im = render(f)
-        sh.head('V%d' % (2 if v2 else 1))
-        sh.row([pinned(im, f, 3), K.frame(im, '1x')], [H1 if v2 else 'Flat plinths, letters on a light plate.', ''])
-    f = floor1(True, 'after'); sh.head('V2, after the hollow: she steps aside'); sh.row([pinned(render(f), f, 2)], ['2x'])
+    H1 = 'R: the Researcher on the stairs (she steps aside once the hollow\'s cable is seen). 1-4: the Delta models. a-c: Silph\'s wall pieces as boards'
+    sh = K.Sheet('G16  Holon Research Tower, 1F: the gallery (V2, as picked)', '3x and 1x, the player for scale. 20 x 13, as today')
+    f = floor1(True); im = render(f); sh.row([pinned(im, f, 3), K.frame(im, '1x')], [H1, ''])
+    f = floor1(True, 'after'); sh.head('After the hollow: she steps aside'); sh.row([pinned(render(f), f, 2)], ['2x'])
     sh.save(os.path.join(HERE, 'g16_1_floor1.png'))
-    # 2F
-    sh = K.Sheet('G16  Holon Research Tower, 2F: Faba\'s floor', 'V1 then V2, 3x. 20 x 14 (today 20 x 11). C, A, B: the machines. F: Faba at his collector', width=2060)
-    for v2 in (False, True):
-        f = floor2(v2); im = render(f)
-        sh.head('V%d, all three running' % (2 if v2 else 1))
-        sh.row([pinned(im, f, 3), K.frame(im, '1x')])
-    sh.head('V2, switching them off (2x)')
+
+    sh = K.Sheet('G16  Holon Research Tower, 2F: the basement\'s cables, adapted', '3x and 1x. 20 x 14. C, A, B: the machines; F: Faba at the sphere; 1-3 his staff; n the nudge', width=2060)
+    f = floor2(True); im = render(f); sh.row([pinned(im, f, 3), K.frame(im, '1x')])
+    sh.head('Switching them off (2x)')
     fs = floors2(True)
-    sh.row([K.scale(render(f), 2) for f in fs[1:]], ['1. B off: its dome goes dark, and so does the cable it feeds into A',
-                                                     '2. Then A: its cable into C goes dark', '3. Then C: the collector\'s sphere dims. Faba turns round'])
+    sh.row([K.scale(render(f), 2) for f in fs[1:]], ['1. B off: its dome, its pillar\'s cable and the cable into A go dark',
+                                                     '2. Then A: its cable into C goes dark', '3. Then C: the sphere dims and Faba turns round'])
     sh.save(os.path.join(HERE, 'g16_2_floor2.png'))
-    # pieces
-    sh = K.Sheet('G16  New pieces, V1 and V2 (6x)', 'Beside the lab\'s own floor and round machine. Counts are V2\'s, merged with flips and with every Lab and Building tile')
-    def strip(v2):
-        P = A.cable_pal(True); D = A.cable_pal(False)
-        cells = [grid_img(A.channel(k, v2), P) for k in ('h', 'v', 'ws', 'es', 'wn', 'en')] + [grid_img(A.channel('h', v2), D), grid_img(A.channel('v', v2), D)]
-        cells += [grid_img(A.riser('e', v2), P), grid_img(A.riser('w', v2), P), grid_img(A.riser('e', v2), D)]
-        row = Image.new('RGBA', (len(cells) * 18, 16), (60, 66, 62, 255))
-        for i, c in enumerate(cells): row.paste(c, (i * 18, 0))
-        return K.scale(row, 6)
-    def big(b):
-        h, w = len(b[0]), len(b[0][0]); im = Image.new('RGBA', (w, h))
-        for y in range(0, h, 16):
-            for x in range(0, w, 16): im.paste(layered_img(b, x, y), (x, y))
-        return im
-    def things(v2):
-        ims = [big(A.machine(False, False)), big(A.machine(False, v2)), big(A.machine(True, v2)), big(A.collector(v2))]
-        f = Floor(3, 2, v2); f.plinth(0, 0, 'tkmh'); pl = f.render()
-        ims.append(pl)
-        x = 0; row = Image.new('RGBA', (sum(i.width + 4 for i in ims), 32), (60, 66, 62, 255))
-        for i in ims: row.paste(i, (x, 0)); x += i.width + 4
-        return K.scale(row, 6)
-    for v2 in (False, True):
-        sh.head('V%d' % (2 if v2 else 1))
-        sh.pic(strip(v2), 'Cables in the floor: straight, the four bends, then switched off. The risers: a pillar\'s cable up through a hatch, into the machine beside it, and dark.')
-        sh.pic(things(v2), 'The lab\'s round machine as it is; on the grey floor; switched off; Faba\'s collector (the machine made three wide, its dome out, for the sphere); a display plinth.')
+
+    sh = K.Sheet('G16  The cables: the Power Plant basement\'s, adapted (6x)', 'Top: the basement as it is. Then on the lab floor, running. Then switched off')
+    def row(ims, gap=2):
+        out = Image.new('RGBA', (sum(i.width + gap for i in ims), max(i.height for i in ims)), (60, 66, 62, 255)); x = 0
+        for i in ims: out.paste(i, (x, 0)); x += i.width + gap
+        return out
+    src = []
+    for k in A.SRC:
+        t = Image.new('RGBA', (16, 16)); A.BASE.draw(t, A.SRC[k], 0, 0); src.append(t)
+    sh.pic(K.scale(row(src), 6), 'PowerPlant_Basement: straight, straight with a band, upright, upright with a band, the four bends, the grate.')
+    sh.pic(K.scale(row([grid_img(A.cable2(k), A.cable2_pal(True)) for k in A.SRC]), 6), 'Adapted, running: the Holon glow, the lab floor, a soft sel-out and a 1 px floor shadow.')
+    sh.pic(K.scale(row([grid_img(A.cable2(k), A.cable2_pal(False)) for k in A.SRC]), 6), 'Switched off: the same tiles, four colours rewritten.')
+    ims = [big(A.machine(False, True)), big(A.machine(True, True)), big(A.collector(True))]
+    f = Floor(3, 2, True); f.plinth(0, 0, 'tkmh'); ims.append(f.render())
+    sh.pic(K.scale(row(ims, 4), 4), 'The V2 pieces, as picked: the round machine on the grey floor, switched off; Faba\'s collector; a display plinth.')
     c = counts(True); tot_t = sum(v[0] for v in c.values()); tot_m = sum(v[1] for v in c.values())
-    sh.cols([('New tiles (V2)', '\n'.join('%s: %d' % (k, v[0]) for k, v in c.items()) + '\nTotal: %d of gTileset_Lab\'s 214 free slots' % tot_t),
-             ('New metatiles', '\n'.join('%s: %d' % (k, v[1]) for k, v in c.items()) + '\nTotal: %d, in gTileset_HolonLab (159 now, room for 512)' % tot_m),
-             ('Palettes', 'No new palette for the art. The three cables are the same tiles in palettes 10, 11 and 12 (11 and 12 are unused today). Palette 10 gets 5 colours in entries nothing draws with. Switching a machine off rewrites its cable\'s 3 colours: no tiles or metatiles change at run time. The dark domes are palette 8\'s own greys.')])
+    sh.cols([('New tiles', '\n'.join('%s: %d' % (k, v[0]) for k, v in c.items()) + '\nTotal: %d of gTileset_Lab\'s 214 free slots' % tot_t),
+             ('New metatiles', '\n'.join('%s: %d' % (k, v[1]) for k, v in c.items()) + '\nTotal: %d, in gTileset_HolonLab (159 now)' % tot_m)])
     sh.save(os.path.join(HERE, 'g16_3_pieces.png'))
-    print(c, tot_t, tot_m)
     notes(tot_t, tot_m)
+    print(c, tot_t, tot_m)
