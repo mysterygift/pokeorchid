@@ -143,19 +143,9 @@ enum {
 };
 
 enum {
-    TAG_POKEBALL = 1200,
-    TAG_POKEBALL_SMALL,
-    TAG_STATUS_ICONS,
+    TAG_STATUS_ICONS = 1202,
     TAG_ORCHID_STATUS,
 };
-
-// Orchid party menu BG palettes (see dev_scripts/orchid_ui/export_party.py).
-// Slot windows keep their template palettes 3-8.
-#define ORCHID_PAL_BUTTON          1
-#define ORCHID_PAL_BUTTON_SELECTED 2
-#define ORCHID_PAL_GRID            11
-#define ORCHID_PAL_FRAME           13
-#define ORCHID_FRAME_TILE          0x4F
 
 #define TAG_HELD_ITEM 55120
 
@@ -222,6 +212,7 @@ struct PartyMenuBox
     u8 palState:4;       // ORCHID_SLOT_*
     u8 nameGender:2;     // ORCHID_NAME_*
     u8 hpLevel:2;        // 0 green, 1 yellow, 2 red
+    u8 pillOnLv:1;       // a lead whose name leaves no room: the status pill follows the Lv
 };
 
 // EWRAM vars
@@ -233,14 +224,20 @@ static EWRAM_DATA u8 *sPartyBgTilemapBuffer = NULL;
 EWRAM_DATA bool8 gPartyMenuUseExitCallback = 0;
 EWRAM_DATA u8 gSelectedMonPartyId = 0;
 EWRAM_DATA MainCallback gPostMenuFieldCallback = NULL;
-static EWRAM_DATA u16 *sSlot1TilemapBuffer = 0; // for switching party slots
-static EWRAM_DATA u16 *sSlot2TilemapBuffer = 0; //
+// Orchid: switching slides each slot's window and, for a lead, its lip window (any BG) -- see OrchidSlide*.
+// The multi showcase slides the partner's three slots in the same way (slots 0-2 of this table).
+struct OrchidSlidePart { u16 *buffer; u8 windowId; };
+static EWRAM_DATA struct OrchidSlidePart sOrchidSlideParts[MULTI_PARTY_SIZE][2] = {0};
 EWRAM_DATA u8 gSelectedOrderFromParty[MAX_FRONTIER_PARTY_SIZE] = {0};
 static EWRAM_DATA enum Item sPartyMenuItemId = 0;
 EWRAM_DATA u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2] = {0}; // bits 0-3 are the current pos of Slot 1, 4-7 are Slot 2, and so on
 static EWRAM_DATA u8 sInitialLevel = 0;
 static EWRAM_DATA u8 sFinalLevel = 0;
-static EWRAM_DATA u8 sOrchidGridScrollTimer = 0;
+// Orchid (U1c): each layout's slot art offsets and the leads' lip windows (party_menu_orchid.h)
+static EWRAM_DATA const struct OrchidSlotPlace *sOrchidSlotPlaces = NULL;
+static EWRAM_DATA u8 sOrchidLipWindowId[PARTY_SIZE] = {0};
+static EWRAM_DATA u8 sOrchidLipDX[PARTY_SIZE] = {0};
+static EWRAM_DATA u8 sOrchidLipDY[PARTY_SIZE] = {0};
 
 // IWRAM common
 COMMON_DATA void (*gItemUseCB)(u8, TaskFunc) = NULL;
@@ -287,7 +284,6 @@ static bool8 IsMonAllowedInMinigame(u8);
 static void DisplayPartyPokemonDataToTeachMove(u8, enum Move);
 static enum CanMoveBeLearned CanTeachMove(struct Pokemon *, enum Move);
 static void DisplayPartyPokemonBarDetail(u8, const u8 *, u8, const u8 *);
-static void DisplayPartyPokemonBarDetailToFit(u8 windowId, const u8 *str, u8 color, const u8 *align, u32 width);
 static void DisplayPartyPokemonLevel(u8, struct PartyMenuBox *);
 static void DisplayPartyPokemonGender(u8, enum Species, u8 *, struct PartyMenuBox *);
 static void DisplayPartyPokemonHP(u16 hp, u16 maxHp, struct PartyMenuBox *menuBox);
@@ -354,6 +350,12 @@ static void Task_HandleSelectionMenuInput(u8);
 static void CB2_ShowPokemonSummaryScreen(void);
 static void UpdatePartyToBattleOrder(void);
 static void SlidePartyMenuBoxOneStep(u8);
+static void OrchidSlideBegin(u32 which, u32 slot);
+static void OrchidSlideRecapture(u32 which);
+static void OrchidSlideEnd(u32 which);
+static void OrchidSlideStep(u32 which, s16 offset, s16 dir);
+static void OrchidPutSlotTilemap(u32 slot, bool32 put);
+static bool32 IsLeadPartyBox(struct PartyMenuBox *menuBox);
 static void Task_SlideSelectedSlotsOffscreen(u8);
 static void SwitchPartyMon(void);
 static void Task_SlideSelectedSlotsOnscreen(u8);
@@ -617,12 +619,6 @@ static void RefreshPartyMenu(void) //Refreshes the party menu without restarting
 
 static void CB2_UpdatePartyMenu(void)
 {
-    // Orchid: scroll the grid backdrop (BG3) diagonally down-right, 1px every 4 frames
-    if ((++sOrchidGridScrollTimer & 3) == 0)
-    {
-        ChangeBgX(3, 1 << 8, BG_COORD_SUB);
-        ChangeBgY(3, 1 << 8, BG_COORD_SUB);
-    }
     RunTasks();
     AnimateSprites();
     BuildOamBuffer();
@@ -922,52 +918,44 @@ static bool8 AllocPartyMenuBg(void)
     return TRUE;
 }
 
-static bool32 OrchidUseFemaleTheme(void)
-{
-    return gSaveBlock2Ptr->playerGender != MALE;
-}
-
-// BG3's map: the 2x2 grid tile block (TL, TR, BL, BR) repeated over the whole 32x32 screen.
-// Written straight to VRAM once during setup; BG3 only scrolls afterwards (CB2_UpdatePartyMenu).
+// BG3's map: the one weave tile over the whole 32x32 screen, written straight to VRAM once.
 static void OrchidFillGridMap(void)
 {
     u16 *map = (u16 *)BG_SCREEN_ADDR(27);
-    u32 x, y;
+    u32 i;
 
-    for (y = 0; y < 32; y++)
-    {
-        for (x = 0; x < 32; x++)
-            map[y * 32 + x] = ((x & 1) + (y & 1) * 2) | (ORCHID_PAL_GRID << 12);
-    }
+    for (i = 0; i < 32 * 32; i++)
+        map[i] = ORCHID_PAL_GRID << 12;
 }
 
-// Orchid: the party menu's art is BG1 buttons (CANCEL / CONFIRM pills), slot art blitted into the
-// BG0 windows straight from ROM (gOrchidPartySlots_Gfx) and the BG3 grid. The old patterned bg is gone.
+// Orchid (U1c, export_party_bw2.py): BG1 holds the CANCEL / CONFIRM tabs (and half the slot windows, char base 2),
+// the slot art is blitted into the slot windows from orchid_bw2_slots.png, BG3 is the navy weave.
 static bool8 AllocPartyMenuBgGfx(void)
 {
     static const u16 sBlack = RGB_BLACK;
-    u32 theme = OrchidUseFemaleTheme();
 
     switch (sPartyMenuInternal->data[0])
     {
     case 0:
-        LoadBgTiles(1, gOrchidPartyButtons_Gfx, ORCHID_BUTTON_NUM_TILES * TILE_SIZE_4BPP, 0);
-        LoadBgTiles(3, gOrchidPartyGrid_Gfx, 4 * TILE_SIZE_4BPP, 0);
+        LoadBgTiles(1, gOrchidPartyBg1_Gfx, ORCHID_BG1_NUM_TILES * TILE_SIZE_4BPP, 0);
+        LoadBgTiles(3, gOrchidPartyWeave_Gfx, TILE_SIZE_4BPP, 0);
         sPartyMenuInternal->data[0]++;
         break;
     case 1:
         if (!IsDma3ManagerBusyWithBgCopy())
         {
-            CopyToBgTilemapBufferRect_ChangePalette(1, sOrchidCancelButton, 24, 17, 6, 2, ORCHID_PAL_BUTTON);
+            CopyToBgTilemapBufferRect_ChangePalette(1, sOrchidTabCancel, ORCHID_TAB_CANCEL_LEFT, ORCHID_TAB_CANCEL_TOP,
+                                                    ORCHID_TAB_CANCEL_W, ORCHID_TAB_CANCEL_H, ORCHID_PAL_BUTTON);
             OrchidFillGridMap();
             sPartyMenuInternal->data[0]++;
         }
         break;
     case 2:
         LoadPalette(&sBlack, BG_PLTT_ID(0), PLTT_SIZEOF(1));
-        LoadPalette(sOrchidButtonPals[theme][0], BG_PLTT_ID(ORCHID_PAL_BUTTON), PLTT_SIZE_4BPP);
-        LoadPalette(sOrchidButtonPals[theme][1], BG_PLTT_ID(ORCHID_PAL_BUTTON_SELECTED), PLTT_SIZE_4BPP);
+        LoadPalette(sOrchidButtonPals[0], BG_PLTT_ID(ORCHID_PAL_BUTTON), PLTT_SIZE_4BPP);
+        LoadPalette(sOrchidButtonPals[1], BG_PLTT_ID(ORCHID_PAL_BUTTON_SELECTED), PLTT_SIZE_4BPP);
         LoadPalette(sOrchidGridPal, BG_PLTT_ID(ORCHID_PAL_GRID), PLTT_SIZE_4BPP);
+        LoadPalette(sOrchidLipPal, BG_PLTT_ID(ORCHID_PAL_LIP), PLTT_SIZE_4BPP);
         sPartyMenuInternal->data[0]++;
         break;
     default:
@@ -995,12 +983,23 @@ static void InitPartyMenuBoxes(enum PartyMenuLayout layout)
     LoadPartyMenuBoxes(layout);
 }
 
-// Orchid: sprite coords follow the slot art, so they're derived from each slot's window
-// (works for every layout): icon on the dais, held item on the icon, status tag in the slot.
+// Orchid: the screen position of a slot's art (its window's corner + the art offset in the window)
+static u32 OrchidSlotArtX(u32 slot)
+{
+    return GetWindowAttribute(slot, WINDOW_TILEMAP_LEFT) * 8 + sOrchidSlotPlaces[slot].dx;
+}
+
+static u32 OrchidSlotArtY(u32 slot)
+{
+    return GetWindowAttribute(slot, WINDOW_TILEMAP_TOP) * 8 + sOrchidSlotPlaces[slot].dy;
+}
+
+// Orchid: sprite coords follow the slot art (works for every layout): icon at the strip's left end, held item
+// on the icon. The status pill's coords (4, 5) are set when the name is printed (it follows the name).
 static void SetPartyMenuBoxSpriteCoords(struct PartyMenuBox *menuBox, bool32 lead)
 {
-    u32 x = GetWindowAttribute(menuBox->windowId, WINDOW_TILEMAP_LEFT) * 8;
-    u32 y = GetWindowAttribute(menuBox->windowId, WINDOW_TILEMAP_TOP) * 8;
+    u32 x = OrchidSlotArtX(menuBox->windowId);
+    u32 y = OrchidSlotArtY(menuBox->windowId);
 
     if (lead)
     {
@@ -1008,17 +1007,17 @@ static void SetPartyMenuBoxSpriteCoords(struct PartyMenuBox *menuBox, bool32 lea
         menuBox->coords[1] = y + ORCHID_LEAD_ICON_Y;
         menuBox->coords[2] = x + ORCHID_LEAD_HOLD_X;
         menuBox->coords[3] = y + ORCHID_LEAD_HOLD_Y;
-        menuBox->coords[4] = x + ORCHID_LEAD_STATUS_X;
-        menuBox->coords[5] = y + ORCHID_LEAD_STATUS_Y;
+        menuBox->coords[4] = x + ORCHID_LEAD_NAME_X + 16;
+        menuBox->coords[5] = y + ORCHID_LEAD_PILL_Y + 8;
     }
     else
     {
-        menuBox->coords[0] = x + ORCHID_WIDE_ICON_X;
-        menuBox->coords[1] = y + ORCHID_WIDE_ICON_Y;
-        menuBox->coords[2] = x + ORCHID_WIDE_HOLD_X;
-        menuBox->coords[3] = y + ORCHID_WIDE_HOLD_Y;
-        menuBox->coords[4] = x + ORCHID_WIDE_STATUS_X;
-        menuBox->coords[5] = y + ORCHID_WIDE_STATUS_Y;
+        menuBox->coords[0] = x + ORCHID_ROW_ICON_X;
+        menuBox->coords[1] = y + ORCHID_ROW_ICON_Y;
+        menuBox->coords[2] = x + ORCHID_ROW_HOLD_X;
+        menuBox->coords[3] = y + ORCHID_ROW_HOLD_Y;
+        menuBox->coords[4] = x + ORCHID_ROW_NAME_X + 16;
+        menuBox->coords[5] = y + ORCHID_ROW_PILL_Y + 8;
     }
     menuBox->coords[6] = menuBox->coords[0];
     menuBox->coords[7] = menuBox->coords[1];
@@ -1064,8 +1063,7 @@ static void RenderPartyMenuBox(u8 slot)
         else
             LoadPartyBoxPalette(&sPartyMenuBoxes[slot], PARTY_PAL_MULTI_ALT);
         CopyWindowToVram(sPartyMenuBoxes[slot].windowId, COPYWIN_GFX);
-        PutWindowTilemap(sPartyMenuBoxes[slot].windowId);
-        ScheduleBgCopyTilemapToVram(2);
+        OrchidPutSlotTilemap(slot, TRUE);
     }
     else if (gPartyMenu.menuType == PARTY_MENU_TYPE_MULTI_SHOWCASE && slot >= MULTI_PARTY_SIZE)
     {
@@ -1075,8 +1073,7 @@ static void RenderPartyMenuBox(u8 slot)
         else
             LoadPartyBoxPalette(&sPartyMenuBoxes[slot], PARTY_PAL_MULTI_ALT);
         CopyWindowToVram(sPartyMenuBoxes[slot].windowId, COPYWIN_GFX);
-        PutWindowTilemap(sPartyMenuBoxes[slot].windowId);
-        ScheduleBgCopyTilemapToVram(2);
+        OrchidPutSlotTilemap(slot, TRUE);
     }
     else if (gPartiesCount[B_TRAINER_PLAYER] != 0)
     {
@@ -1108,8 +1105,7 @@ static void RenderPartyMenuBox(u8 slot)
             else
                 AnimatePartySlot(slot, 0);
         }
-        PutWindowTilemap(sPartyMenuBoxes[slot].windowId);
-        ScheduleBgCopyTilemapToVram(0);
+        OrchidPutSlotTilemap(slot, TRUE);
     }
 }
 
@@ -1367,7 +1363,8 @@ static void CreateCancelConfirmPokeballSprites(void)
      || gPartyMenu.menuType == PARTY_MENU_TYPE_MULTI_FULL_SHOWCASE)
     {
         // The showcase has no Cancel/Confirm buttons
-        FillBgTilemapBufferRect(1, 0, 24, 16, 6, 4, 0);
+        FillBgTilemapBufferRect(1, 0, ORCHID_TAB_CONFIRM_LEFT, ORCHID_TAB_CONFIRM_TOP, ORCHID_TAB_CONFIRM_W,
+                                ORCHID_TAB_CANCELLOW_TOP + ORCHID_TAB_CANCELLOW_H - ORCHID_TAB_CONFIRM_TOP, 0);
         ScheduleBgCopyTilemapToVram(1);
     }
     else
@@ -1392,11 +1389,14 @@ void AnimatePartySlot(u8 slot, u8 animNum)
         }
         return;
     case PARTY_SIZE: // Confirm
-        SetBgTilemapPalette(1, 24, 16, 6, 2, pal);
+        SetBgTilemapPalette(1, ORCHID_TAB_CONFIRM_LEFT, ORCHID_TAB_CONFIRM_TOP, ORCHID_TAB_CONFIRM_W, ORCHID_TAB_CONFIRM_H, pal);
         break;
     case PARTY_SIZE + 1: // Cancel
-        // The position of the Cancel button changes if Confirm is present
-        SetBgTilemapPalette(1, 24, sPartyMenuInternal->chooseHalf ? 18 : 17, 6, 2, pal);
+        // The position of the Cancel tab changes if Confirm is present
+        if (sPartyMenuInternal->chooseHalf)
+            SetBgTilemapPalette(1, ORCHID_TAB_CANCELLOW_LEFT, ORCHID_TAB_CANCELLOW_TOP, ORCHID_TAB_CANCELLOW_W, ORCHID_TAB_CANCELLOW_H, pal);
+        else
+            SetBgTilemapPalette(1, ORCHID_TAB_CANCEL_LEFT, ORCHID_TAB_CANCEL_TOP, ORCHID_TAB_CANCEL_W, ORCHID_TAB_CANCEL_H, pal);
         break;
     }
     ScheduleBgCopyTilemapToVram(1);
@@ -1440,9 +1440,12 @@ static bool8 PartyBoxPal_ParnterOrDisqualifiedInArena(u8 slot)
 
 static void DrawCancelConfirmButtons(void)
 {
-    FillBgTilemapBufferRect(1, 0, 24, 16, 6, 4, 0);
-    CopyToBgTilemapBufferRect_ChangePalette(1, sOrchidConfirmButton, 24, 16, 6, 2, ORCHID_PAL_BUTTON);
-    CopyToBgTilemapBufferRect_ChangePalette(1, sOrchidCancelButtonLow, 24, 18, 6, 2, ORCHID_PAL_BUTTON);
+    FillBgTilemapBufferRect(1, 0, ORCHID_TAB_CONFIRM_LEFT, ORCHID_TAB_CONFIRM_TOP, ORCHID_TAB_CONFIRM_W,
+                            ORCHID_TAB_CANCELLOW_TOP + ORCHID_TAB_CANCELLOW_H - ORCHID_TAB_CONFIRM_TOP, 0);
+    CopyToBgTilemapBufferRect_ChangePalette(1, sOrchidTabConfirm, ORCHID_TAB_CONFIRM_LEFT, ORCHID_TAB_CONFIRM_TOP,
+                                            ORCHID_TAB_CONFIRM_W, ORCHID_TAB_CONFIRM_H, ORCHID_PAL_BUTTON);
+    CopyToBgTilemapBufferRect_ChangePalette(1, sOrchidTabCancelLow, ORCHID_TAB_CANCELLOW_LEFT, ORCHID_TAB_CANCELLOW_TOP,
+                                            ORCHID_TAB_CANCELLOW_W, ORCHID_TAB_CANCELLOW_H, ORCHID_PAL_BUTTON);
     ScheduleBgCopyTilemapToVram(1);
 }
 
@@ -2394,20 +2397,39 @@ static enum CanMoveBeLearned CanTeachMove(struct Pokemon *mon, enum Move move)
 
 static void InitPartyMenuWindows(enum PartyMenuLayout layout)
 {
+    const struct OrchidLipWindow *lips;
+    u32 i, numLips;
+
     switch (layout)
     {
     case PARTY_LAYOUT_MULTI_SHOWCASE:
         InitWindows(sShowcaseMultiPartyMenuWindowTemplate);
+        sOrchidSlotPlaces = sShowcaseMultiPartySlotPlaces;
+        lips = sShowcaseMultiPartyLips;
+        numLips = ARRAY_COUNT(sShowcaseMultiPartyLips);
         break;
     case PARTY_LAYOUT_DOUBLE:
-        InitWindows(sDoublePartyMenuWindowTemplate);
-        break;
     case PARTY_LAYOUT_MULTI:
-        InitWindows(sMultiPartyMenuWindowTemplate);
+        InitWindows(sDoublePartyMenuWindowTemplate);
+        sOrchidSlotPlaces = sDoublePartySlotPlaces;
+        lips = sDoublePartyLips;
+        numLips = ARRAY_COUNT(sDoublePartyLips);
         break;
     default: // Singles and full-party multibattle menus
         InitWindows(sSinglePartyMenuWindowTemplate);
+        sOrchidSlotPlaces = sSinglePartySlotPlaces;
+        lips = sSinglePartyLips;
+        numLips = ARRAY_COUNT(sSinglePartyLips);
         break;
+    }
+    // Orchid: the leads' navy HP lips are windows of their own on BG0, over the lead (BG1)
+    for (i = 0; i < PARTY_SIZE; i++)
+        sOrchidLipWindowId[i] = WINDOW_NONE;
+    for (i = 0; i < numLips; i++)
+    {
+        sOrchidLipWindowId[lips[i].slot] = AddWindow(&lips[i].tmpl);
+        sOrchidLipDX[lips[i].slot] = lips[i].dx;
+        sOrchidLipDY[lips[i].slot] = lips[i].dy;
     }
     LoadPartyMenuWindows();
 }
@@ -2417,81 +2439,110 @@ static void LoadPartyMenuWindows(void)
     u32 i;
     DeactivateAllTextPrinters();
     for (i = 0; i < PARTY_SIZE; i++)
+    {
         FillWindowPixelBuffer(i, PIXEL_FILL(0));
-    // Orchid: the player's FRAME type + Orchid text colours for every popup
-    LoadUserWindowBorderGfxOnBg(0, ORCHID_FRAME_TILE, BG_PLTT_ID(ORCHID_PAL_FRAME));
+        if (sOrchidLipWindowId[i] != WINDOW_NONE)
+            FillWindowPixelBuffer(sOrchidLipWindowId[i], PIXEL_FILL(0));
+    }
+    // Orchid: every popup gets the BW2 white box (orchid_bw2_frame.png) and the Orchid text colours
+    LoadBgTiles(0, gOrchidPartyFrame_Gfx, 9 * TILE_SIZE_4BPP, ORCHID_FRAME_TILE);
+    LoadPalette(sOrchidFramePal, BG_PLTT_ID(ORCHID_PAL_FRAME), PLTT_SIZE_4BPP);
     LoadPalette(sOrchidMenuTextPal, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
     LoadPalette(sOrchidMenuTextPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
 }
 
-// Orchid: the CANCEL / CONFIRM labels are baked into the BG1 button art (orchid_buttons.png),
+// Orchid: the CANCEL / CONFIRM labels are baked into the BG1 tab art (orchid_bw2_bg1.png),
 // so no label windows are needed.
 static void CreateCancelConfirmWindows(bool8 chooseHalf)
 {
 }
 
-// ---------------------------------------------------------------- Orchid slot drawing
-// Text colours, as indices into a slot window's palette (kit roles, see party_menu_orchid.h).
-static const u8 sOrchidTextInk[3] = {TEXT_COLOR_TRANSPARENT, ORCHID_COL_INK, ORCHID_COL_PANEL_SHADE};
+// ---------------------------------------------------------------- Orchid slot drawing (U1c)
+// Text colours, as indices into a slot window's palette (party_menu_orchid.h).
+static const u8 sOrchidTextInk[3] = {TEXT_COLOR_TRANSPARENT, ORCHID_COL_INK, ORCHID_COL_SHADE};
 static const u8 sOrchidTextName[3] = {TEXT_COLOR_TRANSPARENT, ORCHID_COL_NAME_FG, ORCHID_COL_NAME_SH};
-static const u8 sOrchidTextTagAble[3] = {TEXT_COLOR_TRANSPARENT, ORCHID_COL_WHITE, ORCHID_COL_ACCENT_DARK};
-static const u8 sOrchidTextTagNotAble[3] = {TEXT_COLOR_TRANSPARENT, ORCHID_COL_WHITE, ORCHID_COL_INK_SOFT};
+static const u8 sOrchidTextNotAble[3] = {TEXT_COLOR_TRANSPARENT, ORCHID_COL_TROUGH, ORCHID_COL_SHADE};
+static const u8 sOrchidTextLip[3] = {TEXT_COLOR_TRANSPARENT, ORCHID_LIP_COL_WHITE, ORCHID_LIP_COL_INK};
 
 static bool32 IsLeadPartyBox(struct PartyMenuBox *menuBox)
 {
     return menuBox->infoRects == &sPartyBoxInfoRects[PARTY_BOX_LEFT_COLUMN];
 }
 
-// Copies slot art tiles straight into a window's tile buffer. Unlike BlitBitmapToWindow this
-// overwrites transparent pixels too, so a redraw always starts from clean art.
-static void CopySlotArtToPartyWindow(u8 windowId, const u8 *tilemap, u8 mapWidth, u8 x, u8 y, u8 width, u8 height)
+// Clears a slot window and blits one of the slot art bitmaps at the slot's art offset.
+static void OrchidBlitSlotArt(u8 windowId, u32 artY, u32 width, u32 height)
 {
-    const u8 *src = (const u8 *)gOrchidPartySlots_Gfx;
-    u8 *dst = gWindows[windowId].tileData;
-    u32 winWidth = gWindows[windowId].window.width;
-    u32 i, j;
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
+    BlitBitmapRectToWindow(windowId, (const u8 *)gOrchidPartySlots_Gfx, 0, artY, ORCHID_SHEET_W, ORCHID_SHEET_H,
+                           sOrchidSlotPlaces[windowId].dx, sOrchidSlotPlaces[windowId].dy, width, height);
+}
 
-    for (i = 0; i < height; i++)
+// The lead's navy HP lip (its own window, drawn over the lead)
+static void OrchidDrawLip(u32 slot, bool32 show)
+{
+    u8 lip = sOrchidLipWindowId[slot];
+
+    if (lip == WINDOW_NONE)
+        return;
+    FillWindowPixelBuffer(lip, PIXEL_FILL(0));
+    if (show)
+        BlitBitmapRectToWindow(lip, (const u8 *)gOrchidPartySlots_Gfx, 0, ORCHID_ART_LIP_Y, ORCHID_SHEET_W, ORCHID_SHEET_H,
+                               sOrchidLipDX[slot], sOrchidLipDY[slot], ORCHID_LIP_W, ORCHID_LIP_H);
+    CopyWindowToVram(lip, COPYWIN_GFX);
+}
+
+// Puts (or clears) a slot's window tilemap together with its lip, on whichever BG each lives
+static void OrchidPutSlotTilemap(u32 slot, bool32 put)
+{
+    u8 lip = sOrchidLipWindowId[slot];
+
+    if (put)
     {
-        for (j = 0; j < width; j++)
-            CpuCopy32(&src[tilemap[(y + i) * mapWidth + x + j] * TILE_SIZE_4BPP], &dst[((y + i) * winWidth + x + j) * TILE_SIZE_4BPP], TILE_SIZE_4BPP);
+        PutWindowTilemap(slot);
+        if (lip != WINDOW_NONE)
+            PutWindowTilemap(lip);
     }
+    else
+    {
+        ClearWindowTilemap(slot);
+        if (lip != WINDOW_NONE)
+            ClearWindowTilemap(lip);
+    }
+    ScheduleBgCopyTilemapToVram(0);
+    ScheduleBgCopyTilemapToVram(1);
 }
 
 static void BlitBitmapToPartyWindow_LeftColumn(u8 windowId, u8 x, u8 y, u8 width, u8 height, bool8 hideHP)
 {
-    if (width == 0 && height == 0)
-    {
-        width = 10;
-        height = 7;
-    }
-    CopySlotArtToPartyWindow(windowId, sOrchidSlotLead[hideHP ? 1 : 0], 10, x, y, width, height);
+    OrchidBlitSlotArt(windowId, hideHP ? ORCHID_ART_LEAD_NOHP_Y : ORCHID_ART_LEAD_Y, ORCHID_LEAD_W, ORCHID_LEAD_H);
+    OrchidDrawLip(windowId, !hideHP);
 }
 
 static void BlitBitmapToPartyWindow_RightColumn(u8 windowId, u8 x, u8 y, u8 width, u8 height, bool8 hideHP)
 {
-    if (width == 0 && height == 0)
-    {
-        width = 18;
-        height = 3;
-    }
-    CopySlotArtToPartyWindow(windowId, sOrchidSlotWide[hideHP ? 1 : 0], 18, x, y, width, height);
+    OrchidBlitSlotArt(windowId, hideHP ? ORCHID_ART_ROW_NOHP_Y : ORCHID_ART_ROW_Y, ORCHID_ROW_W, ORCHID_ROW_H);
 }
 
-// Empty slot: the window is cleared so the grid backdrop shows through.
+// Empty slot: the window is cleared so the weave backdrop shows through.
 static void DrawEmptySlot(u8 windowId)
 {
     FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
+    OrchidDrawLip(windowId, FALSE);
 }
 
-// Builds the slot window's palette: the state palette (normal / gold / moving / fainted / partner,
-// in the player's gender theme) with the name colour for the mon's gender, plus the HP bar ramp.
+// Builds the slot window's palette: the state roles (normal / gold / moving / fainted / partner), the name
+// colours for the mon's gender, and the HP bar ramp.
 static void ApplyPartyBoxPalette(struct PartyMenuBox *menuBox)
 {
     u16 pal[16];
     u32 palNum = GetWindowAttribute(menuBox->windowId, WINDOW_PALETTE_NUM);
 
-    CpuCopy16(sOrchidSlotPals[OrchidUseFemaleTheme()][menuBox->palState][menuBox->nameGender], pal, sizeof(pal));
+    CpuCopy16(sOrchidSlotBasePal, pal, sizeof(pal));
+    pal[ORCHID_COL_FACE] = sOrchidSlotStates[menuBox->palState][0];
+    pal[ORCHID_COL_FACE_SH] = sOrchidSlotStates[menuBox->palState][1];
+    pal[ORCHID_COL_RIM] = sOrchidSlotStates[menuBox->palState][2];
+    pal[ORCHID_COL_NAME_FG] = sOrchidSlotNames[menuBox->nameGender][0];
+    pal[ORCHID_COL_NAME_SH] = sOrchidSlotNames[menuBox->nameGender][1];
     pal[ORCHID_COL_HP_LIGHT] = sOrchidHpRamps[menuBox->hpLevel][0];
     pal[ORCHID_COL_HP_DARK] = sOrchidHpRamps[menuBox->hpLevel][1];
     LoadPalette(pal, BG_PLTT_ID(palNum), PLTT_SIZE_4BPP);
@@ -2522,19 +2573,49 @@ static void DisplayPartyPokemonBarDetail(u8 windowId, const u8 *str, u8 color, c
     AddTextPrinterParameterized3(windowId, FONT_SMALL, align[0], align[1], sOrchidTextInk, 0, str);
 }
 
-// Nickname in the gender colour (palette entries NAME_FG / NAME_SH); no ♂/♀ glyph.
-static void DisplayPartyPokemonBarDetailToFit(u8 windowId, const u8 *str, u8 color, const u8 *align, u32 width)
+static bool32 OrchidSlotShowsPill(struct PartyMenuBox *menuBox)
 {
-    AddTextPrinterParameterized3(windowId, GetFontIdToFit(str, FONT_SMALL, 0, width), align[0], align[1], sOrchidTextName, 0, str);
+    return menuBox->statusSpriteId != SPRITE_NONE && !gSprites[menuBox->statusSpriteId].invisible;
+}
+
+// The S1 pill sits after the name (x, y = its top-left inside the slot window)
+static void OrchidPlacePill(struct PartyMenuBox *menuBox, s32 x, s32 y)
+{
+    menuBox->coords[4] = GetWindowAttribute(menuBox->windowId, WINDOW_TILEMAP_LEFT) * 8 + x + 16;
+    menuBox->coords[5] = GetWindowAttribute(menuBox->windowId, WINDOW_TILEMAP_TOP) * 8 + y + 8;
+    if (menuBox->statusSpriteId != SPRITE_NONE)
+    {
+        gSprites[menuBox->statusSpriteId].x = menuBox->coords[4];
+        gSprites[menuBox->statusSpriteId].y = menuBox->coords[5];
+    }
 }
 
 static void PrintPartyMonName(struct PartyMenuBox *menuBox, const u8 *name)
 {
-    u8 align[2];
+    u32 slot = menuBox->windowId;
+    bool32 lead = IsLeadPartyBox(menuBox);
+    bool32 pill = OrchidSlotShowsPill(menuBox);
+    s32 x = sOrchidSlotPlaces[slot].dx + (lead ? ORCHID_LEAD_NAME_X : ORCHID_ROW_NAME_X);
+    s32 y = sOrchidSlotPlaces[slot].dy + (lead ? ORCHID_LEAD_NAME_Y : ORCHID_ROW_NAME_Y);
+    u32 width = lead ? ORCHID_LEAD_NAME_MAX : ORCHID_ROW_NAME_MAX;
+    u32 fontId, nameWidth;
 
-    align[0] = IsLeadPartyBox(menuBox) ? ORCHID_LEAD_NAME_X : ORCHID_WIDE_NAME_X;
-    align[1] = IsLeadPartyBox(menuBox) ? ORCHID_LEAD_NAME_Y : ORCHID_WIDE_NAME_Y;
-    DisplayPartyPokemonBarDetailToFit(menuBox->windowId, name, 0, align, 50);
+    if (pill)
+        width = lead ? ORCHID_LEAD_NAME_MAX_PILL : ORCHID_ROW_NAME_MAX_PILL;
+    fontId = GetFontIdToFit(name, FONT_SMALL, 0, width);
+    nameWidth = GetStringWidth(fontId, name, 0);
+    // A lead whose name leaves no room for the pill keeps its widest font and moves the pill after the Lv
+    menuBox->pillOnLv = FALSE;
+    if (pill && lead && nameWidth > ORCHID_LEAD_NAME_MAX_PILL)
+    {
+        fontId = GetFontIdToFit(name, FONT_SMALL, 0, ORCHID_LEAD_NAME_MAX);
+        nameWidth = GetStringWidth(fontId, name, 0);
+        menuBox->pillOnLv = TRUE;
+    }
+    AddTextPrinterParameterized3(slot, fontId, x, y, sOrchidTextName, 0, name);
+    if (!menuBox->pillOnLv)
+        OrchidPlacePill(menuBox, x + nameWidth + (lead ? ORCHID_LEAD_PILL_DX : ORCHID_ROW_PILL_DX),
+                        sOrchidSlotPlaces[slot].dy + (lead ? ORCHID_LEAD_PILL_Y : ORCHID_ROW_PILL_Y));
 }
 
 // Full redraw of a mon's slot (art + all text). Orchid replaces vanilla's partial tile re-blits with this.
@@ -2569,7 +2650,7 @@ static void DisplayPartyPokemonNickname(struct Pokemon *mon, struct PartyMenuBox
     }
 }
 
-// Orchid: Lv is always shown (the status tag is its own sprite, it no longer replaces the level).
+// Orchid: Lv is always shown (the status pill is its own sprite, it no longer replaces the level).
 static void DisplayPartyPokemonLevelCheck(struct Pokemon *mon, struct PartyMenuBox *menuBox, u8 c)
 {
     if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE)
@@ -2583,14 +2664,20 @@ static void DisplayPartyPokemonLevelCheck(struct Pokemon *mon, struct PartyMenuB
 
 static void DisplayPartyPokemonLevel(u8 level, struct PartyMenuBox *menuBox)
 {
+    u32 slot = menuBox->windowId;
+    bool32 lead = IsLeadPartyBox(menuBox);
     u8 align[2];
+    u32 width;
 
-    align[0] = IsLeadPartyBox(menuBox) ? ORCHID_LEAD_LV_X : ORCHID_WIDE_LV_X;
-    align[1] = IsLeadPartyBox(menuBox) ? ORCHID_LEAD_LV_Y : ORCHID_WIDE_LV_Y;
     ConvertIntToDecimalStringN(gStringVar2, level, STR_CONV_MODE_LEFT_ALIGN, 3);
     StringCopy(gStringVar1, gText_LevelSymbol);
     StringAppend(gStringVar1, gStringVar2);
-    DisplayPartyPokemonBarDetail(menuBox->windowId, gStringVar1, 0, align);
+    width = GetStringWidth(FONT_SMALL, gStringVar1, 0);
+    align[0] = sOrchidSlotPlaces[slot].dx + (lead ? ORCHID_LEAD_LV_X : ORCHID_ROW_LV_R - width);
+    align[1] = sOrchidSlotPlaces[slot].dy + (lead ? ORCHID_LEAD_LV_Y : ORCHID_ROW_LV_Y);
+    DisplayPartyPokemonBarDetail(slot, gStringVar1, 0, align);
+    if (lead && menuBox->pillOnLv)
+        OrchidPlacePill(menuBox, align[0] + width + ORCHID_LEAD_PILL_DX, align[1] + ORCHID_LEAD_PILL_Y - ORCHID_LEAD_NAME_Y);
 }
 
 static void DisplayPartyPokemonGenderNidoranCheck(struct Pokemon *mon, struct PartyMenuBox *menuBox, u8 c)
@@ -2626,41 +2713,32 @@ static void DisplayPartyPokemonHPCheck(struct Pokemon *mon, struct PartyMenuBox 
     }
 }
 
-// HP reads "hp/maxhp", right-aligned to the slot's HP edge with digit-wide padding (ROM style " 29/ 35"),
-// in FONT_SMALL_NARROWER so 3-digit HP keeps clear of the HP tag.
-static void PrintPartyHPText(struct PartyMenuBox *menuBox, const u8 *str, const u8 *align)
-{
-    AddTextPrinterParameterized3(menuBox->windowId, FONT_SMALL_NARROWER, align[0], align[1], sOrchidTextInk, 0, str);
-}
-
-static s32 GetPartyHPTextLeft(u16 maxhp, struct PartyMenuBox *menuBox, u32 *digits)
-{
-    s32 right = IsLeadPartyBox(menuBox) ? ORCHID_LEAD_HPNUM_R : ORCHID_WIDE_HPNUM_R;
-
-    *digits = (maxhp >= 1000) ? 4 : 3;
-    return right - (2 * (*digits) * ORCHID_HP_DIGIT_W + ORCHID_HP_SLASH_W);
-}
-
-static void PrintPartyHPNumber(struct PartyMenuBox *menuBox, u16 value, s32 fieldLeft, u32 digits)
-{
-    u8 align[2];
-
-    ConvertIntToDecimalStringN(gStringVar1, value, STR_CONV_MODE_LEFT_ALIGN, digits);
-    align[0] = fieldLeft + (digits - StringLength(gStringVar1)) * ORCHID_HP_DIGIT_W;
-    align[1] = IsLeadPartyBox(menuBox) ? ORCHID_LEAD_HPNUM_Y : ORCHID_WIDE_HPNUM_Y;
-    PrintPartyHPText(menuBox, gStringVar1, align);
-}
-
+// HP reads "hp/maxhp" right-aligned: on a row at the strip's right end, on a lead on its navy lip
 static void DisplayPartyPokemonHP(u16 hp, u16 maxhp, struct PartyMenuBox *menuBox)
 {
-    u32 digits;
-    s32 left = GetPartyHPTextLeft(maxhp, menuBox, &digits);
-    u8 align[2];
+    u32 slot = menuBox->windowId;
+    u32 width;
 
-    PrintPartyHPNumber(menuBox, hp, left, digits);
-    align[0] = left + digits * ORCHID_HP_DIGIT_W;
-    align[1] = IsLeadPartyBox(menuBox) ? ORCHID_LEAD_HPNUM_Y : ORCHID_WIDE_HPNUM_Y;
-    PrintPartyHPText(menuBox, gText_Slash, align);
+    ConvertIntToDecimalStringN(gStringVar1, hp, STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringAppend(gStringVar1, gText_Slash);
+    ConvertIntToDecimalStringN(gStringVar2, maxhp, STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringAppend(gStringVar1, gStringVar2);
+    width = GetStringWidth(FONT_SMALL, gStringVar1, 0);
+    if (IsLeadPartyBox(menuBox))
+    {
+        u8 lip = sOrchidLipWindowId[slot];
+
+        if (lip == WINDOW_NONE)
+            return;
+        AddTextPrinterParameterized3(lip, FONT_SMALL, sOrchidLipDX[slot] + ORCHID_LEAD_HP_R - ORCHID_LIP_X - width,
+                                     sOrchidLipDY[slot] + ORCHID_LEAD_HP_Y - ORCHID_LIP_Y, sOrchidTextLip, 0, gStringVar1);
+        CopyWindowToVram(lip, COPYWIN_GFX);
+    }
+    else
+    {
+        AddTextPrinterParameterized3(slot, FONT_SMALL, sOrchidSlotPlaces[slot].dx + ORCHID_ROW_HP_R - width,
+                                     sOrchidSlotPlaces[slot].dy + ORCHID_ROW_HP_Y, sOrchidTextInk, 0, gStringVar1);
+    }
 }
 
 static void DisplayPartyPokemonMaxHPCheck(struct Pokemon *mon, struct PartyMenuBox *menuBox, u8 c)
@@ -2674,12 +2752,9 @@ static void DisplayPartyPokemonMaxHPCheck(struct Pokemon *mon, struct PartyMenuB
     }
 }
 
+// Orchid: the max HP is printed with the HP ("hp/maxhp" as one right-aligned string)
 static void DisplayPartyPokemonMaxHP(u16 maxhp, struct PartyMenuBox *menuBox)
 {
-    u32 digits;
-    s32 left = GetPartyHPTextLeft(maxhp, menuBox, &digits);
-
-    PrintPartyHPNumber(menuBox, maxhp, left + digits * ORCHID_HP_DIGIT_W + ORCHID_HP_SLASH_W, digits);
 }
 
 static void DisplayPartyPokemonHPBarCheck(struct Pokemon *mon, struct PartyMenuBox *menuBox)
@@ -2688,14 +2763,15 @@ static void DisplayPartyPokemonHPBarCheck(struct Pokemon *mon, struct PartyMenuB
         DisplayPartyPokemonHPBar(GetMonData(mon, MON_DATA_HP), GetMonData(mon, MON_DATA_MAX_HP), menuBox);
 }
 
-// The bar's ink outline and trough are slot art; only the fill is drawn here (light top row, dark body).
+// The bar's ink outline is slot art; the trough and the fill are drawn here (light top row, dark body).
 // The bar colours are palette entries HP_LIGHT / HP_DARK, swapped green / yellow / red.
 static void DisplayPartyPokemonHPBar(u16 hp, u16 maxhp, struct PartyMenuBox *menuBox)
 {
+    u32 slot = menuBox->windowId;
     bool32 lead = IsLeadPartyBox(menuBox);
-    s32 x = (lead ? ORCHID_LEAD_BAR_X : ORCHID_WIDE_BAR_X) + 1;
-    s32 y = (lead ? ORCHID_LEAD_BAR_Y : ORCHID_WIDE_BAR_Y) + 1;
-    s32 width = lead ? ORCHID_LEAD_BAR_W : ORCHID_WIDE_BAR_W;
+    s32 x = sOrchidSlotPlaces[slot].dx + (lead ? ORCHID_LEAD_BAR_X : ORCHID_ROW_BAR_X) + 1;
+    s32 y = sOrchidSlotPlaces[slot].dy + (lead ? ORCHID_LEAD_BAR_Y : ORCHID_ROW_BAR_Y) + 1;
+    s32 w = lead ? ORCHID_LEAD_BAR_W : ORCHID_ROW_BAR_W;
     s32 fill = 0;
 
     switch (GetHPBarLevel(hp, maxhp))
@@ -2714,28 +2790,24 @@ static void DisplayPartyPokemonHPBar(u16 hp, u16 maxhp, struct PartyMenuBox *men
     ApplyPartyBoxPalette(menuBox);
 
     if (maxhp != 0)
-    {
-        fill = (hp * width * 2 + maxhp) / (maxhp * 2);
-        if (fill == 0 && hp != 0)
-            fill = 1;
-        if (fill > width)
-            fill = width;
-    }
-    FillWindowPixelRect(menuBox->windowId, PIXEL_FILL(ORCHID_COL_PANEL_DARK), x, y, width, 3);
+        fill = GetScaledHPFraction(hp, maxhp, w);
+    FillWindowPixelRect(slot, PIXEL_FILL(ORCHID_COL_TROUGH), x, y, w, 3);
+    FillWindowPixelRect(slot, PIXEL_FILL(ORCHID_COL_TROUGH_HI), x, y, w, 1);
     if (fill != 0)
     {
-        FillWindowPixelRect(menuBox->windowId, PIXEL_FILL(ORCHID_COL_HP_DARK), x, y, fill, 3);
-        FillWindowPixelRect(menuBox->windowId, PIXEL_FILL(ORCHID_COL_HP_LIGHT), x, y, fill, 1);
+        FillWindowPixelRect(slot, PIXEL_FILL(ORCHID_COL_HP_DARK), x, y, fill, 3);
+        FillWindowPixelRect(slot, PIXEL_FILL(ORCHID_COL_HP_LIGHT), x, y, fill, 1);
     }
-    CopyWindowToVram(menuBox->windowId, COPYWIN_GFX);
+    CopyWindowToVram(slot, COPYWIN_GFX);
 }
 
-// Description mode (TM / evolution stone / contest / battle entry ...): the HP row becomes a tag,
-// accent for ABLE-like results and grey for NOT ABLE-like ones.
+// Description mode (TM / evolution stone / contest / battle entry ...): the HP row gives way to a word,
+// ink for ABLE-like results and grey for NOT ABLE-like ones.
 static void DrawPartyBoxDescriptionTag(u8 stringID, struct PartyMenuBox *menuBox)
 {
+    u32 slot = menuBox->windowId;
     const u8 *str = sDescriptionStringTable[stringID];
-    bool32 able;
+    const u8 *colors = sOrchidTextInk;
     s32 width, x, y;
 
     switch (stringID)
@@ -2745,34 +2817,29 @@ static void DrawPartyBoxDescriptionTag(u8 stringID, struct PartyMenuBox *menuBox
     case PARTYBOX_DESC_NOT_ABLE_2:
     case PARTYBOX_DESC_LEARNED:
     case PARTYBOX_DESC_DONT_HAVE:
-        able = FALSE;
+        colors = sOrchidTextNotAble;
         break;
     default:
-        able = TRUE;
         break;
     }
-    // The tags drop Gen 3's "!" (ABLE! / NOT ABLE!)
+    // Orchid drops Gen 3's "!" (ABLE! / NOT ABLE!)
     if (stringID == PARTYBOX_DESC_ABLE_2)
         str = gText_Able;
     else if (stringID == PARTYBOX_DESC_NOT_ABLE_2)
         str = gText_NotAble;
 
-    width = GetStringWidth(FONT_SMALL, str, 0) + ORCHID_TAG_PAD;
+    width = GetStringWidth(FONT_SMALL, str, 0);
     if (IsLeadPartyBox(menuBox))
     {
-        x = ORCHID_LEAD_TAG_CX - width / 2;
-        y = ORCHID_LEAD_TAG_Y;
+        x = sOrchidSlotPlaces[slot].dx + ORCHID_LEAD_DESC_CX - width / 2;
+        y = sOrchidSlotPlaces[slot].dy + ORCHID_LEAD_DESC_Y;
     }
     else
     {
-        x = ORCHID_WIDE_TAG_R - width;
-        y = ORCHID_WIDE_TAG_Y;
+        x = sOrchidSlotPlaces[slot].dx + ORCHID_ROW_HP_R - width;
+        y = sOrchidSlotPlaces[slot].dy + ORCHID_ROW_HP_Y;
     }
-    if (able)
-        OrchidDrawRoundedBox(menuBox->windowId, x, y, width, ORCHID_TAG_H, 3, ORCHID_COL_ACCENT, ORCHID_COL_INK, ORCHID_COL_ACCENT_LIGHT, ORCHID_COL_ACCENT_DARK);
-    else
-        OrchidDrawRoundedBox(menuBox->windowId, x, y, width, ORCHID_TAG_H, 3, ORCHID_COL_PANEL_DARK, ORCHID_COL_INK, ORCHID_COL_PANEL_SHADE, ORCHID_COL_INK_SOFT);
-    AddTextPrinterParameterized3(menuBox->windowId, FONT_SMALL, x + 5, y - 2, able ? sOrchidTextTagAble : sOrchidTextTagNotAble, 0, str);
+    AddTextPrinterParameterized3(slot, FONT_SMALL, x, y, colors, 0, str);
 }
 
 static void DisplayPartyPokemonDescriptionText(u8 stringID, struct PartyMenuBox *menuBox, u8 c)
@@ -3328,7 +3395,7 @@ static void SwitchSelectedMons(u8 taskId)
         tSlot1Width = GetWindowAttribute(windowIds[0], WINDOW_WIDTH);
         tSlot1Height = GetWindowAttribute(windowIds[0], WINDOW_HEIGHT);
         tSlot1Offset = 0;
-        if (tSlot1Width == 10)
+        if (IsLeadPartyBox(&sPartyMenuBoxes[gPartyMenu.slotId]))
             tSlot1SlideDir = -1;
         else
             tSlot1SlideDir = 1;
@@ -3338,16 +3405,12 @@ static void SwitchSelectedMons(u8 taskId)
         tSlot2Width = GetWindowAttribute(windowIds[1], WINDOW_WIDTH);
         tSlot2Height = GetWindowAttribute(windowIds[1], WINDOW_HEIGHT);
         tSlot2Offset = 0;
-        if (tSlot2Width == 10)
+        if (IsLeadPartyBox(&sPartyMenuBoxes[gPartyMenu.slotId2]))
             tSlot2SlideDir = -1;
         else
             tSlot2SlideDir = 1;
-        sSlot1TilemapBuffer = Alloc(tSlot1Width * (tSlot1Height << 1));
-        sSlot2TilemapBuffer = Alloc(tSlot2Width * (tSlot2Height << 1));
-        CopyToBufferFromBgTilemap(0, sSlot1TilemapBuffer, tSlot1Left, tSlot1Top, tSlot1Width, tSlot1Height);
-        CopyToBufferFromBgTilemap(0, sSlot2TilemapBuffer, tSlot2Left, tSlot2Top, tSlot2Width, tSlot2Height);
-        ClearWindowTilemap(windowIds[0]);
-        ClearWindowTilemap(windowIds[1]);
+        OrchidSlideBegin(0, gPartyMenu.slotId);
+        OrchidSlideBegin(1, gPartyMenu.slotId2);
         gPartyMenu.action = PARTY_ACTION_SWITCHING;
         AnimatePartySlot(gPartyMenu.slotId, 1);
         AnimatePartySlot(gPartyMenu.slotId2, 1);
@@ -3383,15 +3446,95 @@ static bool8 TryMovePartySlot(s16 x, s16 width, u8 *leftMove, u8 *newX, u8 *newW
     return TRUE;
 }
 
-static void MoveAndBufferPartySlot(const void *rectSrc, s16 x, s16 y, s16 width, s16 height, s16 dir)
+static void MoveAndBufferPartySlot(u8 bg, const void *rectSrc, s16 x, s16 y, s16 width, s16 height, s16 dir)
 {
     u8 srcX, newX, newWidth;
 
     if (TryMovePartySlot(x, width, &srcX, &newX, &newWidth))
     {
-        FillBgTilemapBufferRect_Palette0(0, 0, newX, y, newWidth, height);
+        FillBgTilemapBufferRect_Palette0(bg, 0, newX, y, newWidth, height);
         if (TryMovePartySlot(x + dir, width, &srcX, &newX, &newWidth))
-            CopyRectToBgTilemapBufferRect(0, rectSrc, srcX, 0, width, height, newX, y, newWidth, height, 17, 0, 0);
+            CopyRectToBgTilemapBufferRect(bg, rectSrc, srcX, 0, width, height, newX, y, newWidth, height, 17, 0, 0);
+    }
+}
+
+// Copies a window's tilemap (as it stands on its BG) into a slide buffer
+static void OrchidSlideCapture(struct OrchidSlidePart *part)
+{
+    u8 w = part->windowId;
+
+    CopyToBufferFromBgTilemap(GetWindowAttribute(w, WINDOW_BG), part->buffer, GetWindowAttribute(w, WINDOW_TILEMAP_LEFT),
+                              GetWindowAttribute(w, WINDOW_TILEMAP_TOP), GetWindowAttribute(w, WINDOW_WIDTH),
+                              GetWindowAttribute(w, WINDOW_HEIGHT));
+}
+
+// Buffers the slot (window + lip) and takes it off the BGs; the slide then draws the buffers
+static void OrchidSlideBegin(u32 which, u32 slot)
+{
+    u8 wins[2] = {sPartyMenuBoxes[slot].windowId, sOrchidLipWindowId[slot]};
+    u32 i;
+
+    for (i = 0; i < 2; i++)
+    {
+        struct OrchidSlidePart *part = &sOrchidSlideParts[which][i];
+
+        part->windowId = wins[i];
+        part->buffer = NULL;
+        if (wins[i] == WINDOW_NONE)
+            continue;
+        part->buffer = Alloc(GetWindowAttribute(wins[i], WINDOW_WIDTH) * (GetWindowAttribute(wins[i], WINDOW_HEIGHT) << 1));
+        OrchidSlideCapture(part);
+        ClearWindowTilemap(wins[i]);
+    }
+}
+
+// After the swap: the redrawn slot goes back into the buffers (put, copied, taken off again)
+static void OrchidSlideRecapture(u32 which)
+{
+    u32 i;
+
+    for (i = 0; i < 2; i++)
+    {
+        struct OrchidSlidePart *part = &sOrchidSlideParts[which][i];
+
+        if (part->buffer == NULL)
+            continue;
+        PutWindowTilemap(part->windowId);
+        OrchidSlideCapture(part);
+        ClearWindowTilemap(part->windowId);
+    }
+}
+
+static void OrchidSlideStep(u32 which, s16 offset, s16 dir)
+{
+    u32 i;
+
+    for (i = 0; i < 2; i++)
+    {
+        struct OrchidSlidePart *part = &sOrchidSlideParts[which][i];
+        u8 w = part->windowId;
+
+        if (part->buffer == NULL)
+            continue;
+        MoveAndBufferPartySlot(GetWindowAttribute(w, WINDOW_BG), part->buffer, GetWindowAttribute(w, WINDOW_TILEMAP_LEFT) + offset,
+                               GetWindowAttribute(w, WINDOW_TILEMAP_TOP), GetWindowAttribute(w, WINDOW_WIDTH),
+                               GetWindowAttribute(w, WINDOW_HEIGHT), dir);
+    }
+}
+
+static void OrchidSlideEnd(u32 which)
+{
+    u32 i;
+
+    for (i = 0; i < 2; i++)
+    {
+        struct OrchidSlidePart *part = &sOrchidSlideParts[which][i];
+
+        if (part->buffer == NULL)
+            continue;
+        PutWindowTilemap(part->windowId);
+        Free(part->buffer);
+        part->buffer = NULL;
     }
 }
 
@@ -3421,10 +3564,11 @@ static void SlidePartyMenuBoxOneStep(u8 taskId)
     s16 *data = gTasks[taskId].data;
 
     if (tSlot1SlideDir != 0)
-        MoveAndBufferPartySlot(sSlot1TilemapBuffer, tSlot1Left + tSlot1Offset, tSlot1Top, tSlot1Width, tSlot1Height, tSlot1SlideDir);
+        OrchidSlideStep(0, tSlot1Offset, tSlot1SlideDir);
     if (tSlot2SlideDir != 0)
-        MoveAndBufferPartySlot(sSlot2TilemapBuffer, tSlot2Left + tSlot2Offset, tSlot2Top, tSlot2Width, tSlot2Height, tSlot2SlideDir);
+        OrchidSlideStep(1, tSlot2Offset, tSlot2SlideDir);
     ScheduleBgCopyTilemapToVram(0);
+    ScheduleBgCopyTilemapToVram(1);
 }
 
 static void Task_SlideSelectedSlotsOffscreen(u8 taskId)
@@ -3447,12 +3591,8 @@ static void Task_SlideSelectedSlotsOffscreen(u8 taskId)
         SwitchPartyMon();
         DisplayPartyPokemonData(gPartyMenu.slotId);
         DisplayPartyPokemonData(gPartyMenu.slotId2);
-        PutWindowTilemap(sPartyMenuBoxes[gPartyMenu.slotId].windowId);
-        PutWindowTilemap(sPartyMenuBoxes[gPartyMenu.slotId2].windowId);
-        CopyToBufferFromBgTilemap(0, sSlot1TilemapBuffer, tSlot1Left, tSlot1Top, tSlot1Width, tSlot1Height);
-        CopyToBufferFromBgTilemap(0, sSlot2TilemapBuffer, tSlot2Left, tSlot2Top, tSlot2Width, tSlot2Height);
-        ClearWindowTilemap(sPartyMenuBoxes[gPartyMenu.slotId].windowId);
-        ClearWindowTilemap(sPartyMenuBoxes[gPartyMenu.slotId2].windowId);
+        OrchidSlideRecapture(0);
+        OrchidSlideRecapture(1);
         gTasks[taskId].func = Task_SlideSelectedSlotsOnscreen;
     }
 }
@@ -3467,11 +3607,10 @@ static void Task_SlideSelectedSlotsOnscreen(u8 taskId)
     // Both slots have slid back onscreen
     if (tSlot1SlideDir == 0 && tSlot2SlideDir == 0)
     {
-        PutWindowTilemap(sPartyMenuBoxes[gPartyMenu.slotId].windowId);
-        PutWindowTilemap(sPartyMenuBoxes[gPartyMenu.slotId2].windowId);
+        OrchidSlideEnd(0);
+        OrchidSlideEnd(1);
         ScheduleBgCopyTilemapToVram(0);
-        Free(sSlot1TilemapBuffer);
-        Free(sSlot2TilemapBuffer);
+        ScheduleBgCopyTilemapToVram(1);
         FinishTwoMonAction(taskId);
     }
     // Continue sliding
@@ -4698,26 +4837,6 @@ static void CreatePartyMonPokeballSprite(struct Pokemon *mon, struct PartyMenuBo
 static void CreatePartyMonPokeballSpriteParameterized(enum Species species, struct PartyMenuBox *menuBox)
 {
     menuBox->pokeballSpriteId = SPRITE_NONE;
-}
-
-// Might explain the large blank section in gPartyMenuPokeballSmall_Gfx
-// At the very least this is how the unused anim cmds for sSpriteAnimTable_MenuPokeballSmall were meant to be accessed
-static void UNUSED SpriteCB_BounceConfirmCancelButton(u8 spriteId, u8 spriteId2, u8 animNum)
-{
-    if (animNum == 0)
-    {
-        StartSpriteAnim(&gSprites[spriteId], 2);
-        StartSpriteAnim(&gSprites[spriteId2], 4);
-        gSprites[spriteId].y2 = 0;
-        gSprites[spriteId2].y2 = 0;
-    }
-    else
-    {
-        StartSpriteAnim(&gSprites[spriteId], 3);
-        StartSpriteAnim(&gSprites[spriteId2], 5);
-        gSprites[spriteId].y2 = -4;
-        gSprites[spriteId2].y2 = 4;
-    }
 }
 
 // Orchid: the Poké Ball sprites are gone; this loads the shared status pictogram sheet instead.
@@ -8090,12 +8209,19 @@ void ShowPartyMenuToShowcaseMultiBattleParty(void)
 
 #define tXPos  data[0]
 
+// Orchid: the partner's slots are windows on BG0 / BG1 next to the player's, so they slide in tile by tile
+// (from 32 tiles right, like the vanilla BG2 scroll) instead of scrolling a BG of their own.
 static void Task_InitMultiPartnerPartySlideIn(u8 taskId)
 {
+    u32 i;
+
     // The first slide step also sets the sprites offscreen
     gTasks[taskId].tXPos = 256;
+    for (i = 0; i < MULTI_PARTY_SIZE; i++)
+        OrchidSlideBegin(i, MULTI_PARTY_SIZE + i);
+    ScheduleBgCopyTilemapToVram(0);
+    ScheduleBgCopyTilemapToVram(1);
     SlideMultiPartyMenuBoxSpritesOneStep(taskId);
-    ChangeBgX(2, 0x10000, BG_COORD_SET);
     gTasks[taskId].func = Task_MultiPartnerPartySlideIn;
 }
 
@@ -8106,10 +8232,14 @@ static void Task_MultiPartnerPartySlideIn(u8 taskId)
 
     if (!gPaletteFade.active)
     {
+        for (i = 0; i < MULTI_PARTY_SIZE; i++)
+            OrchidSlideStep(i, tXPos / 8, -1);
         tXPos -= 8;
         SlideMultiPartyMenuBoxSpritesOneStep(taskId);
         if (tXPos == 0)
         {
+            for (i = 0; i < MULTI_PARTY_SIZE; i++)
+                OrchidSlideEnd(i);
             for (i = MULTI_PARTY_SIZE; i < PARTY_SIZE; i++)
             {
                 if (gMultiPartnerParty[i - MULTI_PARTY_SIZE].species != SPECIES_NONE)
@@ -8185,7 +8315,8 @@ static void SlideMultiPartyMenuBoxSpritesOneStep(u8 taskId)
             MoveMultiPartyMenuBoxSprite(sPartyMenuBoxes[i].statusSpriteId, tXPos - 8);
         }
     }
-    ChangeBgX(2, 0x800, BG_COORD_ADD);
+    ScheduleBgCopyTilemapToVram(0);
+    ScheduleBgCopyTilemapToVram(1);
 }
 
 #undef tXpos
