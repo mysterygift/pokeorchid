@@ -1,12 +1,13 @@
-"""G15 mockup: Mirage Forest, fleshed out (72 x 60, gTileset_General_Holon + gTileset_Holon, as today).
+"""G15 mockup: Mirage Forest, fleshed out (90 x 60, gTileset_General_Holon + gTileset_Holon, as today).
 
 The paths really shift. Holon's Castform, at the Adventurer's camp by the landing, takes the form you ask for and the forest's weather
 follows it (kept in a var, so the forest stays as you left it until you ask again):
   sun    a band of the forest's trees is a mirage: in strong sun it isn't there, and the way north-east opens (bare hills, the dead
          trees, the Giant Stump, the volcano's foot)
   rain   the dry gully fills; Surf up it to the Power Tree. Dry, its steps are ledges you can only jump down
-  hail   the lagoon's broken pack ice freezes into one sheet; walk over it to the Cursed Shrine (a cave: the Strange Cave, lit yellow,
+  hail   the lagoon's broken pack ice freezes into one sheet with rocks in it; slide past them to the Cursed Shrine (a cave: the Strange Cave, lit yellow,
          which comes out at the Power Spot, the deepest clearing, with a ledge back down to the trail)
+The volcano in the north-east has steps up its face to a cave mouth, the way into Ashfall Cave (volcano.py, a suggestion).
 Every weather-gated place has a ledge or a way back that works in any weather, and the trail from the landing to the village is open
 in all of them, so nobody is ever shut in.
 
@@ -49,7 +50,8 @@ def layout(weather='clear', v=3):
     g.rect(29, 20, 40, 29, '.')
     # ---- the north-west: a lagoon full of broken pack ice, and the Cursed Shrine on its far shore. Trees close its west and east
     # sides, so the only way to the far shore is over the ice
-    g.rect(6, 7, 20, 17, '~'); g.rect(5, 18, 21, 20, 's'); g.rect(6, 5, 20, 6, 's'); g.rect(5, 1, 21, 4, '.')
+    # the north shore is trees but for one square under the shrine, so the only landing is there (the ice puzzle, below)
+    g.rect(6, 7, 20, 17, '~'); g.rect(5, 18, 21, 20, 's'); g.rect(12, 5, 12, 6, '.'); g.rect(5, 1, 21, 4, '.')
     g.rect(13, 21, 14, 37, 'p'); g.rect(12, 21, 15, 21, 's')
     # ---- the Power Spot, deep in the forest: reached only through the Strange Cave; a ledge takes you back down to the trail
     g.blob(28, 12, 6, 5, '.'); g.rect(26, 17, 27, 19, '.')
@@ -72,13 +74,21 @@ def layout(weather='clear', v=3):
     lv = [C.prof((0, -1), (58, 5), (62, 6), (72, 12), (74, 16), (76, 19), (86, 18)),
           C.prof((0, -1), (63, 3), (68, 4), (72, 9), (74, 13), (77, 16), (86, 15)),
           C.prof((0, -1), (67, 1), (70, 2), (73, 7), (75, 10), (78, 13), (87, 12)),
-          C.prof((0, -1), (71, 1), (74, 5), (76, 8), (79, 10), (87, 9)),
+          C.prof((0, -1), (71, 1), (74, 5), (76, 8), (79, 10), (86, 8)),       # x86 on: a two-row face for the cave mouth
           C.prof((0, -1), (75, 3), (77, 7), (88, 7))]
     m = C.M(H, lv, ids)
+    # the way up (the owner, 26 Dec): three flights of steps in General's rock, one up each face, to a cave mouth high on the
+    # volcano, the way into the dungeon (G15's suggestion). The summit and its crater stay out of reach
+    for s in VOLCANO_STAIRS: C.stairs(m, *s)
+    dx_, dy_ = VOLCANO_CAVE; m.over[dx_, dy_ - 1] = 0x9F; m.over[dx_, dy_] = 0xA7
     vol = m.build()
+    steps = {(x, y) for x0, x1, y0, y1 in VOLCANO_STAIRS for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
     for y in range(H):
         for x in range(W):
-            if m.at(x, y) > 0: ids[y][x] = vol[y][x]; col[y][x] = K.SOLID
+            if m.at(x, y) > 0:
+                ids[y][x] = vol[y][x]
+                col[y][x] = K.WALK if (x, y) in steps or (x, y) == VOLCANO_CAVE or (m.kind(x, y) != 'c' and m.at(x, y) < 5) else K.SOLID
+    for x in range(VOLCANO_STAIRS[0][0], VOLCANO_STAIRS[0][1] + 1): ids[20][x] = K.GRASS; col[20][x] = K.WALK     # a gap in the trees at its foot
     cr = Pc['crater']; cx, cy = 78, 0
     for y in range(0, 7):                                   # the summit: Mt. Chimney's ash-dusted rock round the crater
         for x in range(76, 90):
@@ -96,6 +106,9 @@ def layout(weather='clear', v=3):
                 else: ids[y][x] = Pc['ice']['pack'][(x * 3 + y) % 2]; col[y][x] = K.SOLID
     for x, y in ((9, 9), (15, 12), (11, 15)):
         if weather != 'hail': ids[y][x] = Pc['ice']['floe'][0]; ids[y][x + 1] = Pc['ice']['floe'][1]
+    # the rocks frozen into the lagoon (the owner, 26 Dec): in hail you slide until a rock, the trees or a shore stops you, and the
+    # one landing on the north shore is under the shrine. The straight run up to it is blocked; seven slides get you there
+    for x, y in ICE_ROCKS: ids[y][x] = Pc['ice_rock']; col[y][x] = K.SOLID
     # gully: dry with ledges, or full in the rain
     for y in range(12, 30):
         for x in range(40, 43):
@@ -133,6 +146,7 @@ def layout(weather='clear', v=3):
         for x in range(27, 32): ids[y][x] = 0x71 if (x, y) not in ((27, 11), (31, 11), (27, 14), (31, 14)) else ids[y][x]
     tags.append((29, 12, '5', 'Power Spot'))
     tags.append((VOLCANO_TOP[0], VOLCANO_TOP[1], '6', 'volcano'))
+    tags.append((VOLCANO_CAVE[0] - 1, VOLCANO_CAVE[1], 'D', 'the volcano dungeon (suggestion)'))
     # the gatehouse to the village: Timah City's, at the east edge, its door in its west end on the road
     gx, gy = W - 4, 26 - Pc['gate_door'][1]
     st(gx, gy, Pc['gate']); col[26][gx] = K.WALK
@@ -158,7 +172,7 @@ def layout(weather='clear', v=3):
                (31, 27, 'researcher'), (44, 10, 'researcher'), (63, 17, 'hiker'), (38, 50, 'fisherman'), (30, 44, 'picnicker'),
                (47, 34, 'bug_catcher'), (20, 25, 'camper')]
     people += [(23, 49, 'ball'), (68, 11, 'ball'), (27, 17, 'ball'), (11, 3, 'ball')]
-    tags += [(17, 40, 'A', 'camp'), (41, 21, 'R', 'rain'), (57, 22, 'S', 'sun'), (13, 12, 'H', 'hail'), (2, 43, 'L', 'landing'),
+    tags += [(17, 40, 'A', 'camp'), (41, 21, 'R', 'rain'), (57, 22, 'S', 'sun'), (9, 16, 'H', 'hail'), (2, 43, 'L', 'landing'),
              (GATE[0][0] - 1, GATE[0][1] - 1, 'V', 'village')]
     return ids, col, people, tags, S
 
@@ -177,7 +191,7 @@ def pieces_smoke():
 
 
 TAGCOL = {'7': (255, 196, 90), '1': (255, 196, 90), '2': (255, 196, 90), '3': (255, 196, 90), '4': (255, 196, 90), '5': (255, 196, 90), '6': (255, 196, 90),
-          'A': (140, 220, 255), 'R': (120, 170, 255), 'S': (255, 230, 90), 'H': (220, 240, 255), 'L': (160, 255, 160), 'V': (160, 255, 160), 'F': (240, 150, 255)}
+          'A': (140, 220, 255), 'R': (120, 170, 255), 'S': (255, 230, 90), 'H': (220, 240, 255), 'L': (160, 255, 160), 'V': (160, 255, 160), 'F': (240, 150, 255), 'D': (255, 140, 90)}
 
 
 def picture(weather='clear', s=2, v=3, tags=True):
@@ -191,10 +205,14 @@ def picture(weather='clear', s=2, v=3, tags=True):
 
 
 LANDING = (5, 44)
+VOLCANO_STAIRS = [(80, 81, 19, 19), (83, 84, 16, 16), (79, 80, 13, 13)]           # x0, x1, y0, y1: ground to the first terrace, then up two more
+VOLCANO_CAVE = (87, 8)                                                                # the dungeon's door, in the top terrace's two-row face
+ICE_ROCKS = [(6, 11), (11, 12), (12, 13), (16, 13), (16, 15), (17, 10)]
+ICE_WAY = [(7, 18), (7, 7), (6, 7), (6, 10), (16, 10), (16, 12), (12, 12), (12, 6)]   # the shortest way: up, left, down, right, down, left, up
 GATE = [(86, 26)]                                                  # set by layout(): the gatehouse's door
 HIDDEN = (46, 0)                                                   # the hidden way north (G18)
 PLACES = {'Power Tree': (42, 9), 'Giant Stump': (62, 16), 'Cursed Shrine': (12, 5), 'Power Spot': (29, 12),
-          'coral beach': (30, 50), 'camp': (16, 41), 'the way north (G18)': (46, 1)}
+          'coral beach': (30, 50), 'camp': (16, 41), 'the way north (G18)': (46, 1), 'volcano cave': (87, 8)}
 LINKS = {(12, 4): (24, 11), (24, 10): (12, 5)}                    # the Strange Cave: in at the Cursed Shrine's door, out at the Power Spot's
 
 

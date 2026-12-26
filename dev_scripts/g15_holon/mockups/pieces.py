@@ -56,6 +56,10 @@ def build(v=3, greens=True):
     S.palette(12, ice_palette(), 'pack ice (Tiksi Snow 08) + coral')
     sn = SNOW(); im = {8: 12}
     P['ice'] = {k: (tuple(S.copy(sn, m, im, 'ice') for m in vv) if isinstance(vv, tuple) else S.copy(sn, vv, im, 'ice')) for k, vv in ICE.items()}
+    # a rock frozen into the lagoon: the ice sheet with Holon's small rock (its top layer) on it, no new tiles. The same square in
+    # every weather, so the weather swap leaves the rocks alone
+    sh, rk = S.pair.meta(P['ice']['sheet']), S.pair.meta(K.ROCKS['small'])
+    P['ice_rock'] = S._meta(list(sh[:4]) + list(rk[4:]), 0x1000, 'ice', 'rock in the ice')
     P['stump'] = S.piece('stump', A.giant_stump(w).rgba(A.H7), 7, under=K.GRASS, group='Giant Stump')
     P['tree'] = S.piece('tree', A.power_tree(v).rgba(A.H7), 7, under=K.GRASS, group='Power Tree')
     P['dead'] = [S.piece('dead%d' % k, A.dead_tree(v, k).rgba(A.H7), 7, under=K.GRASS, group='dead trees') for k in (1, 2)]

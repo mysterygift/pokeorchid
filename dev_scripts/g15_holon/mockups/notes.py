@@ -40,10 +40,18 @@ def page():
         ('Holon Village', 'Grey stone-brick houses, V2 paving. Its own tileset, joined to the forest and the lake by gatehouses.'),
         ('Holon Lake and gTileset_Holon', 'Three pillars, tuned strongest first. The old Fortree tiles are dropped.'),
     ], 15))
+    out.append(('head', 'The owner\'s answers (26 December), as drawn'))
+    out.append(('cols', [
+        ('1. The way north', 'Fine as it is: behind the Power Tree, reached in rain.'),
+        ('2. The lagoon', 'Rocks in the ice make the slide a puzzle: six rocks, one landing under the shrine, seven slides. Its own solution, one nudge, '
+         'and nobody can be stuck on the ice (forest.py check). The rocks are Holon\'s small rock over the ice sheet: no new tiles, the same square in every weather.'),
+        ('3. The volcano', 'A path up to a dungeon: three flights of steps to a cave mouth under the summit (g15_7_volcano.png). Nothing named a dungeon there, '
+         'so Ashfall Cave, its lava-and-boulder puzzle and its fossil dig are G15\'s suggestion.'),
+    ], 15))
     out.append(('head', 'Still open'))
     out.append(('cols', [
-        ('1. When the way north can be reached', 'The gap is behind the Power Tree, so you reach it in rain (Surf up the gully). Fine, or should it be reachable in any weather?'),
-        ('2. The lagoon in hail', 'You slide straight across from shore to shore. Leave it like that, or put a few rocks in the ice so the slide becomes a small puzzle?'),
-        ('3. The volcano', 'A backdrop you can\'t climb. Leave it like that, or open a path up for a later phase?'),
+        ('1. The dungeon itself', 'Ashfall Cave, as suggested: its name, the Fossil Pokemon in it, and the fossil at the dig for Eight Island\'s Lab. Or something else inside the volcano?'),
+        ('2. How big', 'One room is drawn. Should it be one room, or several floors (the puzzle growing a boulder at a time)?'),
+        ('3. Building the boulders', 'Emerald has no tile that swallows a boulder: a boulder pushed onto lava needs a small script or a new behaviour. Fine to add?'),
     ], 15))
     return out

@@ -66,7 +66,7 @@ P = {
     'old_woman': lambda: pic('people/old_woman'), 'ruin_maniac': lambda: pic('people/ruin_maniac'), 'cooltrainer_m': lambda: pic('people/cooltrainer_m'),
     'fisherman': lambda: pic('people/fisherman'), 'swimmer': lambda: pic('people/swimmer_m_water'), 'black_belt': lambda: pic('people/black_belt'),
     'psychic_f': lambda: pic('people/psychic_f'), 'beauty': lambda: pic('people/beauty'), 'bug_catcher': lambda: pic('people/bug_catcher'),
-    'ball': lambda: pic('misc/ball_poke', 0, 16, 16), 'rock': lambda: pic('misc/breakable_rock', 0, 16, 16), 'boulder': lambda: pic('misc/pushable_boulder', 0, 16, 16),
+    'ball': lambda: pic('misc/ball_poke', 0, 16, 32), 'rock': lambda: pic('misc/breakable_rock', 0, 16, 16), 'boulder': lambda: pic('misc/pushable_boulder', 0, 16, 16),
     'boat': lambda: pic('misc/mr_brineys_boat', 0, 32, 32), 'sphere': lambda: pic('misc/holon_sphere', 0, 32, 32),
     'castform': lambda: mon('castform'), 'cynthia': lambda: pic('people/cynthia'),
 }

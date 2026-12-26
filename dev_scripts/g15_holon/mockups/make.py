@@ -8,7 +8,9 @@
   g15_3_lake.png         Holon Lake: dim, tuned, both domes open
   g15_4_caves.png        the crystal cave, the dragons' hollow, the Strange Cave
   g15_5_art.png          every new piece: V1, V2, and V3 (the detail pass) for the dead trees and the Power Tree
-  g15_6_notes.png        tilesets, budgets, what the mockups lean on, and the owner's choices"""
+  g15_6_notes.png        tilesets, budgets, what the mockups lean on, and the owner's choices
+  g15_7_volcano.png      the way up the volcano, and the dungeon inside it (a suggestion)
+  rounds/r1, rounds/r2   the earlier rounds' sheets, kept for comparison"""
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from PIL import Image, ImageDraw
@@ -34,7 +36,7 @@ def route():
     fo = F.picture('clear', s=1)[0]; vi = V.picture(s=1)[0]; la = L.picture('tuned', s=1)
     th = lambda im, k: im.resize((im.width // k, im.height // k), Image.BILINEAR)        # noqa: E731
     fo, vi, la = th(fo, 3), th(vi, 3), th(la, 3)
-    cw, ch = W - 80, 1160
+    cw, ch = W - 80, 1260
     im = Image.new('RGB', (cw, ch), K.BG); d = ImageDraw.Draw(im); f = K.font(20, True); fs = K.font(16)
     fx, fy = 20, 60; vx, vy = fx + fo.width + 200, 20; lx, ly = vx, vy + vi.height + 150
     im.paste(fo, (fx, fy)); im.paste(vi, (vx, vy)); im.paste(la, (lx, ly))
@@ -60,6 +62,7 @@ def route():
     boxes = [('crystal cave', 'under the west dome; opens when the three pillars are tuned', (120, 200, 255)),
              ("dragons' hollow", "under the east dome; opens when the crystal cave's beam crosses the lake", (255, 150, 120)),
              ('Strange Cave', "inside the forest: in at the Cursed Shrine (4), out by the Power Spot (7); reached by sliding over the frozen lagoon in hail", (240, 210, 90)),
+             ('Ashfall Cave (a suggestion)', 'inside the volcano: up the steps on its face to the cave mouth (D); lava, boulders and an old fossil dig', (255, 140, 90)),
              ('Faraway Forest (G18)', 'a hidden gap between the trees on the forest\'s north edge, behind the Power Tree (F); shut until G16 is done', (230, 140, 230))]
     for i, (t, s_, col) in enumerate(boxes):
         y = by + i * 92; d.rounded_rectangle((bx, y, bx + 560, y + 80), 10, fill=(255, 255, 255), outline=col, width=4)
@@ -67,7 +70,7 @@ def route():
     ky = fy + fo.height + 140
     for i, (t, s_) in enumerate([('clear', 'the camp, the coral beach, the village'), ('sun (S)', 'the mirage band of trees fades: the Giant Stump (3) and the dead trees'),
                                  ('rain (R)', 'the gully floods: Surf up it to the Power Tree (2) and the hidden way north (F)'),
-                                 ('hail (H)', 'the lagoon freezes: slide to the Cursed Shrine (4), the Strange Cave and the Power Spot (5)')]):
+                                 ('hail (H)', 'the lagoon freezes: slide past its rocks to the Cursed Shrine (4), the Strange Cave and the Power Spot (5)')]):
         d.text((fx, ky + i * 48), t, font=K.font(17, True), fill=K.INK); K.paragraph(d, fx + 90, ky + i * 48, s_, fs, fo.width - 90, K.MUTED, 1.25)
     return im
 
@@ -83,19 +86,25 @@ def sheet_forest():
     s = K.Sheet('G15  Mirage Forest', '90 x 60, gTileset_General_Holon + gTileset_Holon. Game scale x2 (the player is the boy on the trail). The paths shift with the weather. '
                 'Dead trees and the Power Tree in their detail pass (V3)', FW)
     pics = {w: F.picture(w, s=2)[0] for w in ('clear', 'sun', 'rain', 'hail')}
+    hail_way = pics['hail'].copy(); K.arrow(hail_way, F.ICE_WAY, 2)
     s.pic(pics['clear'], '2 Power Tree  3 Giant Stump  4 Cursed Shrine  5 Power Spot  6 the volcano\'s crater  7 Strange Cave way out  '
           'A the Adventurer\'s camp (he and his Castform teach you the weather)  L the landing  V the gatehouse to the village  S R H where sun, rain and hail open a way  '
-          'F the hidden way into the Faraway Forest (dashed). The Lasting Flame is gone; its clearing stays.')
+          'F the hidden way into the Faraway Forest (dashed)  D the way into the volcano\'s dungeon (a suggestion). The Lasting Flame is gone; its clearing stays.')
     s.head('What each weather opens, the volcano and the hidden way (crops of the same map)')
     s.row([K.frame(crop(pics['sun'], 52, 8, 71, 27, 2), 'sun: the mirage band thins to grass'), K.frame(crop(pics['rain'], 34, 0, 52, 31, 2), 'rain: the gully floods, the way north'),
-           K.frame(crop(pics['hail'], 4, 0, 23, 21, 2), 'hail: the lagoon freezes; you slide')],
+           K.frame(crop(hail_way, 4, 0, 23, 21, 2), 'hail: slide past the rocks to the shrine')],
           ['The trees at S are a mirage: in sun they are grass and the NE corner opens, with the Giant Stump and the dead trees.',
            'Dry, the gully is three ledges you can only jump down. In rain it fills and you Surf up it to the Power Tree. Behind the tree, '
            'one gap in the north edge\'s trees (dashed) is the way into the Faraway Forest: their tops are drawn over it, so it looks like the rest.',
-           'The lagoon is pack ice you cannot cross. In hail it freezes to a sheet: step on and you slide until the far shore stops you.'], gap=30)
-    s.row([K.frame(crop(pics['clear'], 56, 0, 89, 29, 2), 'the volcano, after Mt. Chimney')],
+           'In hail the lagoon freezes, with six rocks frozen into it. You slide until a rock, the trees or a shore stops you, and the north shore is trees '
+           'but for one square under the shrine. The run straight up to it is blocked; the way (yellow) is seven slides: up, left, down, right, down, left, up. '
+           'Nobody can be stuck on the ice: from every place you stop you can slide back to the south shore. The nudge (the Adventurer, when you ask for hail): '
+           '"Out on the ice, start from the shrine and work back."'], gap=30)
+    s.row([K.frame(crop(pics['clear'], 56, 0, 89, 29, 2), 'the volcano, after Mt. Chimney, and the way up')],
           ['General\'s mountain rock in terraces (free: primary tiles), climbing to the north-east corner, with Mt. Chimney\'s own crater of lava copied from vanilla '
-           'Lavaridge on the summit. It runs off the map to the north and east, so it reads as one big mountain. No smoke. You can\'t climb it. '
+           'Lavaridge on the summit. It runs off the map to the north and east, so it reads as one big mountain. No smoke. '
+           'The way up (the owner, 26 Dec): a gap in the trees at its foot, then three flights of General\'s stone steps, one up each face, to a cave mouth '
+           '(General\'s own, D) in the two-row face just under the summit: the way into the dungeon (g15_7_volcano.png). The summit and its crater stay out of reach. '
            'The gatehouse to the village is Timah City\'s, its door in its west end on the road.'])
     s.text('Checked by forest.py check: in every weather the gatehouse is reached from the landing and nobody can be shut in anywhere (ice slid as the game slides it); '
            'each gate opens only in its own weather. Ledges are jumped south only. The Strange Cave joins the Cursed Shrine\'s door to the Power Spot\'s mound.', 16, col=K.MUTED)
@@ -198,6 +207,43 @@ def sheet_art():
     s.save(OUT('g15_5_art.png'))
 
 
+def sheet_volcano():
+    import volcano as VO
+    s = K.Sheet('G15  The volcano\'s dungeon: a SUGGESTION', 'the owner asked for a path up the volcano to a dungeon (26 Dec); neither the plan nor the cards '
+                'name one, so this is G15\'s proposal: its name, story, puzzle and reward are all open. Game scale x3', W)
+    fo = F.picture('clear', s=2)[0]
+    s.row([K.frame(crop(fo, 66, 0, 89, 25, 2), 'the way up, from the road to the cave mouth (D)')],
+          ['From the road below the volcano: through a gap in the trees, up three flights of steps, along the top terrace to the cave mouth. Checked by '
+           'forest.py check: reached in every weather, and nobody is shut in.'])
+    r = VO.solve(VO.ROWS, VO.BOULDERS, VO.ENTRANCE, VO.GOAL_ROW); dead = VO.solve.dead
+    paths, filled = VO.trails(r[3]); cols = VO.columns()
+    a = VO.build(2); b = VO.build(2, filled=filled)
+    st = K.scale(VO.pic(a[0], a[2], [(x, y, 'boulder') for x, y in VO.BOULDERS] + [(7, 12, 'player'), (VO.FOSSIL[0], VO.FOSSIL[1], 'ball')]), 3)
+    for p, col in zip(paths, ((255, 230, 90), (120, 220, 255))): K.arrow(st, p, 3, col=col)
+    so = K.scale(VO.pic(b[0], b[2], [(7, 3, 'player'), (VO.FOSSIL[0], VO.FOSSIL[1], 'ball')]), 3)
+    s.head('%s  16 x 16, gTileset_General + its own copy of gTileset_Cave (brown rock, the cave\'s own lava)' % VO.NAME)
+    s.row([K.frame(st, 'as you find it: the way, yellow then blue'), K.frame(so, 'solved: two stepping stones')],
+          ['Two rivers of lava. Push a boulder (Strength) into the lava and it sinks, leaving its top as a stepping stone. Only one square of the near river '
+           'will do: the far west one, the only place from which the second boulder can still be worked up into the far river. The first boulder starts at '
+           'the other end, and a rock in the way means it goes along, up, along and in (yellow). Then the second goes right twice and up twice (blue). '
+           '%d pushes.' % r[0],
+           'At the end, an old dig in the ash: a fossil for Eight Island\'s Lab (the cards put Fossil Pokemon in Mirage Forest). Fossil Pokemon live in '
+           'the cave. A Hiker at the door gives the nudge: "Every boulder has one place it belongs."'], gap=40)
+    s1 = VO.build(1, filled=filled); s2 = VO.build(2, filled=filled); fx, fy = filled[0]
+    pair = Image.new('RGB', (16 * 6 * 2 + 24, 16 * 6), K.BG)
+    for i, (ids_, d_) in enumerate(((s1[0], s1[2]), (s2[0], s2[2]))): pair.paste(K.scale(VO.pic([[ids_[fy][fx]]], d_), 6), (i * (16 * 6 + 24), 0))
+    s.row([K.frame(pair, 'the sunk boulder, V1 and V2')], ['The one new piece: a boulder sunk in the lava, crusted dark where it meets it, a crack glowing. '
+                                                       'Drawn in gTileset_Cave\'s own palette 06, over the cave\'s lava, with the river\'s bank behind it.'])
+    bud = __import__('caves').budget(a[2])
+    assert cols == [5], cols
+    s.text('Checked by volcano.py check: %d states the player can bring about; from %d of them the dig can no longer be reached (walk out and in again and the '
+           'cave is as it was), and from none is the way out lost, even by pushing: a sunk boulder\'s top takes no other boulder, so a stepping stone is never blocked. '
+           'Budget: %d tiles (%d free), %d metatiles (%d free), %d new (the lava banks and the sunk boulder). '
+           'To build it, a boulder pushed onto lava needs a script that removes it and sets the stepping stone (Emerald has no such tile).'
+           % (r[1], dead, bud['tiles'], bud['tiles_free'], bud['metas'], bud['metas_free'], bud['new_metas']), 16, col=K.MUTED)
+    s.save(OUT('g15_7_volcano.png'))
+
+
 NOTES = None                                                     # filled in from notes.py
 
 
@@ -210,5 +256,5 @@ def sheet_notes():
 
 
 if __name__ == '__main__':
-    which = sys.argv[1:] or ['route', 'forest', 'village', 'lake', 'caves', 'art', 'notes']
+    which = sys.argv[1:] or ['route', 'forest', 'village', 'lake', 'caves', 'art', 'volcano', 'notes']
     for w in which: globals()['sheet_' + w]()

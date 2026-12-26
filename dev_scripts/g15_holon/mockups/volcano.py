@@ -1,0 +1,224 @@
+"""G15 mockup, a SUGGESTION (the owner asked for a path up the volcano to a dungeon, 26 Dec; neither the plan nor the cards name one):
+Ashfall Cave, inside Mirage Forest's volcano. Fossil Pokemon live in it, among the ash that kept them (the cards put Fossil Pokemon in
+Mirage Forest), and at its end is an old dig with a fossil for Eight Island's Lab.
+
+The cave is General + its own copy of gTileset_Cave, drawn with dev_scripts/tiksi/cavern.py like the other caves, in the brown rock
+with gTileset_Cave's own lava. Lava edges are the water edges' rims over the lava's bottom layer (no new tiles); the only new piece is
+a boulder sunk in the lava.
+
+The puzzle: two rivers of lava cross the cave. Push a boulder (Strength) into the lava and it sinks, leaving its top as a stepping
+stone. The near river is one square wide; the far one is two, so it takes two boulders in one line. Push one wrong and it is stuck;
+walk out and back in and everything is as it was. The nudge (a Hiker at the door): "Every boulder has one place it belongs."
+
+usage: .venv/bin/python -B dev_scripts/g15_holon/mockups/volcano.py [check]
+"""
+import os, sys
+from collections import deque
+from PIL import Image
+import kit as K
+sys.path.insert(0, os.path.join(K.ROOT, 'dev_scripts', 'tiksi'))
+import cavern as C                                                         # noqa: E402
+from art import Pix, ell                                                   # noqa: E402
+
+NAME = 'Ashfall Cave'
+ROWS = '''
+################
+################
+#####......#####
+#####......#####
+#####~~~~~~#####
+####.#......####
+####......#.####
+####..#....#####
+#####~~~~~~#####
+#####.......####
+####........####
+####..#.....####
+######...#######
+######...#######
+################
+################'''.strip().split('\n')
+BOULDERS = [(10, 10), (5, 6)]                                              # one in the first room, one past the near river
+ENTRANCE = (7, 13)                                                         # the way in from the volcano, at the foot
+GOAL_ROW = 3                                                               # the dig: rows 2-3
+FOSSIL = (10, 3)
+D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+# gTileset_Cave's brown rock round lava: the water edges' rims (their top layers) over the lava's bottom layer
+LAVA_FLAT, LAVA_BOTTOM = 0x35F, 0x360
+
+
+def sunk(v, rim=None):
+    """a boulder sunk in the lava, its top showing, crusted; in gTileset_Cave's palette 06 (2-5 tan to brown, 6-7 dark, 10 red).
+    rim: the river's bank (its top layer, 16 x 16 slots of 06) drawn behind it, so the bank runs on unbroken"""
+    p = Pix(16, 16)
+    if rim:
+        for y in range(16):
+            for x in range(16):
+                if rim[y][x]: p.px(x, y, rim[y][x])
+    if v == 1:
+        p.d.ellipse((2, 4, 13, 14), fill=4); return p
+    for y in range(16):
+        for x in range(16):
+            e = ell(8, 10, 6.5, 5, x + .5, y + .5)
+            if e <= 1:
+                lx, ly = (x - 8) / 6.5, (y - 10) / 5
+                s_ = lx * .5 + ly * .8
+                p.px(x, y, 3 if s_ < -.55 else 4 if s_ < 0 else 5 if s_ < .5 else 6)
+            elif e <= 1.3: p.px(x, y, 7)                                  # where it meets the lava: a dark crust
+    for x, y in ((6, 9), (7, 10), (8, 10), (9, 11), (10, 11), (8, 11), (5, 12), (6, 13)): p.px(x, y, 11)     # a crack, the lava's glow in it
+    for x, y in ((7, 10), (9, 11)): p.px(x, y, 10)
+    p.px(6, 7, 2); p.px(7, 6, 2); p.px(8, 6, 2)
+    return p
+
+
+def top_slots(d, m):
+    """a cave metatile's top layer as 16 x 16 slots of its palette"""
+    o = [[0] * 16 for _ in range(16)]
+    for i, e in enumerate(d.metas[m - 512][4:]):
+        n = e & 1023
+        if not e or n < 512: continue
+        t = d.tiles[n - 512]
+        for y in range(8):
+            for x in range(8):
+                c = t[7 - y if e & 2048 else y][7 - x if e & 1024 else x]
+                if c: o[(i >> 1) * 8 + y][(i & 1) * 8 + x] = c
+    return o
+
+
+def lava_skin(d):
+    """a skin for cavern.Room: brown rock, lava for '~'"""
+    sk = dict(C.SKIN['brown'])
+    bot = list(d.metas[LAVA_BOTTOM - 512][:4])
+    def over(m, name):
+        top = list(d.metas[m - 512][4:]); d.metas.append(tuple(bot + top)); d.at.append(0x1000); d.names[name] = 511 + len(d.metas); return d.names[name]
+    sk['wet'] = LAVA_FLAT
+    sk['ww'], sk['we'] = over(sk['ww'], 'lava_w'), over(sk['we'], 'lava_e')
+    sk['wn'] = (0x360, 0x361, 0x362)                                       # the cave's own
+    sk['ws'] = tuple(over(m, 'lava_s%d' % i) for i, m in enumerate(sk['ws']))
+    C.SKIN['lava'] = sk; C.EXITS['lava'] = C.EXITS['brown']                # its way out is the brown rock's
+    return sk
+
+
+def build(v=2, state='start', filled=()):
+    d = C.Derived(pals={6: {}})
+    sk = lava_skin(d)
+    rows = ROWS
+    # the lava lies level with the floor, as in Magma Hideout (sunk to the floor's height, so no bank stands between it and you)
+    room = C.Room('\n'.join(r.replace('~', '.') for r in rows), sk, seed=6); room.scatter = 1
+    room.mat(*ENTRANCE)
+    ids, col = room.cells()
+    # each river: gTileset_Cave's own lava banks, the lava's upper bank on the river's squares (0x365-0x367) and its lower bank on
+    # the floor's squares below it (0x360-0x362), so the lava reads as a sunken band with a rim on both sides
+    lava = lambda x, y: 0 <= y < len(rows) and 0 <= x < len(rows[0]) and rows[y][x] == '~'     # noqa: E731
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c != '~': continue
+            i = 0 if not lava(x - 1, y) else 2 if not lava(x + 1, y) else 1
+            ids[y][x] = (0x365, 0x366, 0x367)[i]; col[y][x] = (1, 0)
+            if rows[y + 1][x] == '.': ids[y + 1][x] = (0x360, 0x361, 0x362)[i]
+    k = {i: d.add('sunk%d' % i, LAVA_FLAT, sunk(v, top_slots(d, (0x365, 0x366, 0x367)[i])).rows(), 6) for i in range(3)}
+    for x, y in filled:
+        i = 0 if not lava(x - 1, y) else 2 if not lava(x + 1, y) else 1
+        ids[y][x] = k[i]; col[y][x] = (0, 3)
+    return ids, col, d, room
+
+
+def pic(ids, d, people=()):
+    vw = d.view(); h, w = len(ids), len(ids[0]); im = Image.new('RGBA', (w * 16, h * 16), (0, 0, 0, 255))
+    for y in range(h):
+        for x in range(w): a = vw.img(ids[y][x] & 1023); im.paste(a, (x * 16, y * 16), a)
+    for x, y, s in people: K.hr.put(im, K.sprite(s), x, y)
+    return im
+
+
+# ---------------------------------------------------------------- the puzzle's check
+def solve(rows, boulders, start, goal_row, limit=2_000_000):
+    """breadth first over (where the player can walk, boulders, lava left). -> fewest pushes to reach goal_row, states, states from
+    which the way out can't be walked to, the pushes of the shortest solution"""
+    H, W = len(rows), len(rows[0])
+    lava0 = frozenset((x, y) for y in range(H) for x in range(W) if rows[y][x] == '~')
+    def floor(x, y, lava): return 0 <= x < W and 0 <= y < H and rows[y][x] != '#' and (x, y) not in lava
+    def region(p, bs, lava):
+        seen = {p}; q = [p]
+        while q:
+            x, y = q.pop()
+            for dx, dy in D4:
+                n = (x + dx, y + dy)
+                if n not in seen and floor(*n, lava) and n not in bs: seen.add(n); q.append(n)
+        return seen
+    s0 = (min(region(start, frozenset(boulders), lava0)), frozenset(boulders), lava0)
+    prev = {s0: None}; q = deque([s0]); best = None; home = set(); back = {}
+    while q:
+        st = q.popleft(); p, bs, lava = st
+        reg = region(p, bs, lava)
+        if start in reg: home.add(st)
+        if any(c[1] <= goal_row for c in reg):
+            if best is None: best = st
+            continue
+        for (bx, by) in bs:
+            for dx, dy in D4:
+                if (bx - dx, by - dy) not in reg: continue
+                t = (bx + dx, by + dy)
+                if not (0 <= t[0] < W and 0 <= t[1] < H) or rows[t[1]][t[0]] == '#' or t in bs or (rows[t[1]][t[0]] == '~' and t not in lava): continue   # a sunk boulder's top won't take another
+                nb = set(bs); nb.discard((bx, by)); nl = lava
+                if t in lava: nl = lava - {t}
+                else: nb.add(t)
+                nb = frozenset(nb); s = (min(region((bx, by), nb, nl)), nb, nl)
+                back.setdefault(s, []).append(st)
+                if s not in prev:
+                    prev[s] = (st, (bx, by), (dx, dy)); q.append(s)
+                    if len(prev) > limit: return None
+    # locked in: states from which no pushing gets you back to the way out (walking out and in again resets the cave, so only
+    # those count). Once at the dig you are past the puzzle, and its way back is the stepping stones
+    ok, q2 = set(home), list(home)
+    while q2:
+        c = q2.pop()
+        for p_ in back.get(c, ()):
+            if p_ not in ok: ok.add(p_); q2.append(p_)
+    locked = [k for k in prev if k not in ok and not any(c[1] <= goal_row for c in region(*k[:1], k[1], k[2]))]
+    cut = len(locked); solve.locked = locked
+    # dead ends: states the dig can't be reached from (walk out and back in to start again)
+    win = {k for k in prev if any(c[1] <= goal_row for c in region(*k[:1], k[1], k[2]))}; q3 = list(win)
+    while q3:
+        c = q3.pop()
+        for p_ in back.get(c, ()):
+            if p_ not in win: win.add(p_); q3.append(p_)
+    solve.dead = len(prev) - len(win)
+    way = []; s = best
+    while s is not None and prev[s] is not None: way.append(prev[s][1:]); s = prev[s][0]
+    return (len(way) if best else None), len(prev), cut, way[::-1]
+
+
+def trails(way):
+    """the shortest way's pushes as each boulder's path, and the lava squares it fills"""
+    paths, filled = {}, []
+    for (bx, by), (dx, dy) in way:
+        k = next((k for k, p in paths.items() if p[-1] == (bx, by)), None)
+        if k is None: k = (bx, by); paths[k] = [(bx, by)]
+        paths[k].append((bx + dx, by + dy))
+    for k, p in paths.items():
+        if ROWS[p[-1][1]][p[-1][0]] == '~': filled.append(p[-1])
+    return list(paths.values()), filled
+
+
+def columns():
+    """the near river's squares where a stepping stone still lets the second boulder reach the far river"""
+    out = []
+    for x in range(len(ROWS[0])):
+        if ROWS[8][x] != '~': continue
+        g = [list(r) for r in ROWS]; g[8][x] = '.'
+        r = solve([''.join(q) for q in g], BOULDERS[1:], ENTRANCE, GOAL_ROW)
+        if r and r[0]: out.append(x)
+    return out
+
+
+def check():
+    r = solve(ROWS, BOULDERS, ENTRANCE, GOAL_ROW)
+    print('%s: fewest pushes %s, states %d, states locked in (no way back to the door, even pushing) %d' % (NAME, r[0], r[1], r[2]))
+    print('  pushes:', ' '.join('%s%s' % (b, {(0, -1): 'n', (0, 1): 's', (1, 0): 'e', (-1, 0): 'w'}[dd]) for b, dd in r[3]))
+    print('  dead ends (walk out and in to start again): %d; near-river squares where a stepping stone still lets you on: %s' % (solve.dead, columns()))
+    return r
+
+
+if __name__ == '__main__' and 'check' in sys.argv:
+    check(); sys.exit()
