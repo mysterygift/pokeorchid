@@ -775,13 +775,20 @@ def write_header(h):
     # BG0 tile numbers for the windows, packed after the static tiles. BG0 tiles 0x200+ share VRAM with
     # BG1/BG2 (the level-up box at BG1 0x100 = BG0 0x300, battle animations): only windows that are never
     # on screen with those go there (moves, Move Info), as in vanilla.
+    # Tiles that must stay blank: after the intro (BattleIntroSlideEnd) BG1 and BG2 share BG0's char base,
+    # and `monbg` (MoveBattlerSpriteToBG) fills BG1's whole map with tile 0xFF: a window there paints the
+    # screen over the battle background in every move that starts with monbg (Tackle, Leer...).
+    # Before the intro they sit on char base 1, where their tile 0 is BG0 tile 0x200.
+    BLANK = (0x0FF, 0x200)
     base = (h["n_static"] + 0xF) & ~0xF
-    L_ += ["", "// BG0 window tiles"]
+    assert base <= 0x0FF, "static tray tiles reach BG0 tile 0xFF, BG1's blank fill tile"
+    L_ += ["", "// BG0 window tiles (0xFF and 0x200 stay blank: BG1/BG2's empty tiles)"]
     for nm, (x, y, w, hh) in rects:
         if nm == "LEVELUP":
             continue
-        if base <= 0x200 < base + w * hh:
-            base = 0x201      # BG0 tile 0x200 is BG1/BG2's tile 0: their empty cells, it stays blank
+        for t in BLANK:
+            if base <= t < base + w * hh:
+                base = t + 1
         L_.append("#define ORCHID_BASE_%-9s 0x%03X" % (nm, base))
         base += w * hh
     assert base <= 0x3BC, "BG0 windows run into B_WIN_OAK_OLD_MAN (0x3BC): 0x%X" % base
