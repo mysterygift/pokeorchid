@@ -269,7 +269,9 @@ def t_down(g):
 
 def t_dbg(g):
     """one leg on its own, for looking into a failure (GAL_DEBUG=1 logs each battle); not part of the proof"""
-    g.warpto('ChallengersTrail_Cliffs', 0); g.idle(); print('    at', g.pos()); run(g, ROUTE_UP[1:2], 'dbg')
+    g.warpto(os.environ.get('GAL_DBG_MAP', 'ChallengersTrail_2F'), int(os.environ.get('GAL_DBG_WARP', 1))); g.idle(); print('    at', g.pos())
+    leg = os.environ.get('GAL_DBG_LEGS', 'down:2:'); r, a, b = leg.split(':'); R = ROUTE_UP if r == 'up' else ROUTE_DOWN
+    run(g, R[int(a or 0):int(b) if b else None], 'dbg')
 
 
 TESTS = dict(dbg=t_dbg, forest=t_forest, ama=t_ama, guard=t_guard, up=t_up, down=t_down)
