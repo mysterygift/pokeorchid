@@ -1,0 +1,9 @@
+mapscripts TosaPort_House4_MapScripts {}
+
+script TosaPort_House4_EventScript_Npc1 {
+    msgbox(format("I work the boats. Ships put in here from all over, so you'll hear every accent going down at the jetty."), MSGBOX_NPC)
+}
+
+script TosaPort_House4_EventScript_Npc2 {
+    msgbox(format("Pokémon grow fond of Trainers who look after them. Keep yours healthy and take it everywhere, and it'll show."), MSGBOX_NPC)
+}

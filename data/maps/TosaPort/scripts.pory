@@ -7,7 +7,7 @@ TosaPort_MapScripts::
 
 @ The end of Tycoon Choi's story, part one
 TosaPort_OnFrame:
-	map_script_2 VAR_TEMP_2, 1, TosaPort_EventScript_Arrival
+	map_script_2 VAR_TEMP_4, 1, TosaPort_EventScript_Arrival
 	map_script_2 VAR_TEMP_1, 1, ChoiStory_EventScript_Jetty
 	.2byte 0
 
@@ -24,14 +24,14 @@ TosaPort_OnTransition:
 
 @ After object events exist; RunScriptImmediately — use only instant cmds (turnobject is OK).
 TosaPort_OnWarp:
-	map_script_2 VAR_TEMP_2, 1, TosaPort_EventScript_ArrivalHidePlayer
+	map_script_2 VAR_TEMP_4, 1, TosaPort_EventScript_ArrivalHidePlayer
 	map_script_2 VAR_TEMP_0, 0, TosaPort_EventScript_WarpFaceNorthIfNoMon
 	.2byte 0
 
 @ The new game's intro (src/orchid_intro.c) ends out at sea, so the player arrives inside the docked Seagallop and
 @ hops out onto the dock in front of it (dev_scripts/new_intro/arrive.py).
 TosaPort_EventScript_SetArrival::
-	setvar VAR_TEMP_2, 1
+	setvar VAR_TEMP_4, 1
 	return
 
 TosaPort_EventScript_ArrivalHidePlayer::
@@ -47,7 +47,7 @@ TosaPort_EventScript_Arrival::
 	delay 16
 	turnobject LOCALID_PLAYER, DIR_SOUTH
 	delay 8
-	setvar VAR_TEMP_2, 0
+	setvar VAR_TEMP_4, 0
 	releaseall
 	end
 
@@ -219,9 +219,15 @@ script TosaPort_PassAide {
 	showobjectat(LOCALID_PASS_AIDE, MAP_TOSA_PORT)
 	applymovement(LOCALID_PLAYER, moves(emote_question_mark face_down))
 	playSE(SE_M_METRONOME)
-	applymovement(LOCALID_PASS_AIDE, moves(
-		walk_fast_up * 5
-	))
+	// the trigger covers the tiles in front of all three station doors: the aide comes up below whichever one the player is on
+	getplayerxy(VAR_0x8004, VAR_0x8005)
+	if (var(VAR_0x8004) == 10) {
+		applymovement(LOCALID_PASS_AIDE, moves(walk_fast_up * 4 walk_fast_left walk_fast_up))
+	} elif (var(VAR_0x8004) == 12) {
+		applymovement(LOCALID_PASS_AIDE, moves(walk_fast_up * 4 walk_fast_right walk_fast_up))
+	} else {
+		applymovement(LOCALID_PASS_AIDE, moves(walk_fast_up * 5))
+	}
 	waitmovement(0)
 	msgbox(format("I...I need to give you this as well."))
 	giveitem(ITEM_TOSA_PASS)
@@ -234,9 +240,16 @@ script TosaPort_PassAide {
 	msgbox(format("One more thing, if you haven't already I recommend you check out the markets here in the port. There's all sorts of supplies a trainer might need."))
 	msgbox(format("Anyway, that's all from me. You better get going, I wouldn't want to keep the Professor waiting!"))
 	closemessage
-	applymovement(LOCALID_PASS_AIDE, moves(walk_fast_down * 5))
+	if (var(VAR_0x8004) == 10) {
+		applymovement(LOCALID_PASS_AIDE, moves(walk_fast_down walk_fast_right walk_fast_down * 4))
+	} elif (var(VAR_0x8004) == 12) {
+		applymovement(LOCALID_PASS_AIDE, moves(walk_fast_down walk_fast_left walk_fast_down * 4))
+	} else {
+		applymovement(LOCALID_PASS_AIDE, moves(walk_fast_down * 5))
+	}
 	waitmovement(0)
-	hideobjectat(LOCALID_PASS_AIDE, MAP_TOSA_PORT)
+	// removeobject, not hideobjectat: hiding left an invisible aide standing on the pavement
+	removeobject(LOCALID_PASS_AIDE)
 	setflag(FLAG_RECEIVED_TOSA_PASS)
 	setflag(FLAG_HIDE_PASS_AIDE)
 	setvar(VAR_TOSA_PORT_STATE, 2)

@@ -1,0 +1,9 @@
+mapscripts TosaPort_House1_MapScripts {}
+
+script TosaPort_House1_EventScript_Npc1 {
+    msgbox(format("When I was a boy, Tosa Port was three jetties and a fish market. Now there are ships in from Hoenn every morning."), MSGBOX_NPC)
+}
+
+script TosaPort_House1_EventScript_Npc2 {
+    msgbox(format("A Pokémon that's fainted can't battle again until it's been healed. Any Pokémon Centre will see to it for free."), MSGBOX_NPC)
+}

@@ -428,6 +428,34 @@
       "elevation": 0,
       "dest_map": "MAP_TOSA_PORT_STATION",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 5,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_TOSA_PORT_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_TOSA_PORT_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_TOSA_PORT_HOUSE3",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 23,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_TOSA_PORT_HOUSE4",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
@@ -452,6 +480,24 @@
     {
       "type": "trigger",
       "x": 11,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_TOSA_PORT_STATE",
+      "var_value": "1",
+      "script": "TosaPort_PassAide"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_TOSA_PORT_STATE",
+      "var_value": "1",
+      "script": "TosaPort_PassAide"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
       "y": 8,
       "elevation": 0,
       "var": "VAR_TOSA_PORT_STATE",

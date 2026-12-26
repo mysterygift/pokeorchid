@@ -1,0 +1,9 @@
+mapscripts TosaPort_House3_MapScripts {}
+
+script TosaPort_House3_EventScript_Npc1 {
+    msgbox(format("Wild Pokémon are easier to catch once they've been worn down. If you can put one to sleep, even better."), MSGBOX_NPC)
+}
+
+script TosaPort_House3_EventScript_Npc2 {
+    msgbox(format("It's hot here all year round. On the worst afternoons, even the Pokémon nap in the shade."), MSGBOX_NPC)
+}

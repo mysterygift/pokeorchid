@@ -36,6 +36,7 @@ import kit_ext as K
 import battle_ext as BX
 from gamefont import _font, _charmap, text_width
 import gamefont as _GF
+_GF._FONTS.setdefault("small_narrow", ("latin_small_narrow.png", "gFontSmallNarrowLatinGlyphWidths"))
 _GF._FONTS.setdefault("small_narrower", ("latin_small_narrower.png", "gFontSmallNarrowerLatinGlyphWidths"))
 from kit import snap
 
@@ -1093,116 +1094,11 @@ def place_icon(out, mon, x_left, it, ib, mask, who, open_edges="", centre=True):
     return x + bx1
 
 
-PARTY_ROW_BAR_W = 38   # narrower than the battle bar so "999/999" clears it (U1c)
+PARTY_ROW_BAR_W = 38   # narrower than the battle bar so "999/999" clears it (the summary's HP bar)
 HP_WORST = "999/999"
 
 
-def party_row(out, lay, y0, mon, selected, status_style, i):
-    """A party row = the player's battle strip: 26 rows, pointed left end, open on the right,
-    icon inside, name / pill / Lv over HP tag / bar / numbers, centred as a group."""
-    x0, x1, h = 104, W, 26
-    y1 = y0 + h - 1
-    m = pm(x0, x1, y0, y1, left=7, left_dir="<")
-    face, sh, ink = (GOLD_LIGHT, GOLD, GOLD_DARK) if selected else (WHITE, PANEL, INK)
-    fill(lay, m, face, ink, WHITE, sh, open_edges="r")
-    who = "party row %d" % i
-    st = mon.status or ("fnt" if mon.hp <= 0 else None)
-    place_icon(out, mon, x0 + 10, y0 + 1, y1 - 1, m, who, "r")
-    t, b, d = FONT_BOX[("small", False)]
-    dt, db = DIGIT_BOX[("small", False)]
-    top_h = max(PILL_H, d - t + 2)          # pill, or caps + descender with the pill's centre
-    gh = top_h + 1 + (db - dt + 1)
-    gy = centre_y(y0 + 1, y1 - 1, 0, gh - 1)
-    ny = gy + (PILL_H - (b - t + 1)) // 2 + 1 - t       # caps centred on the pill rows
-    nx = x0 + 40
-    with grab() as pname:
-        end = name_text(lay, nx, ny, mon, False)
-    with grab() as plv:
-        lvx = W - 5 - twidth(lv_str(mon))
-        text(lay, lvx, ny, lv_str(mon), INK, SHADE)
-    ppill = set()
-    if st and status_style == "S1":
-        with grab() as ppill:
-            status_pill(lay, end + 3, gy, st)
-    ry = gy + top_h + 1                     # second row: numbers' digit box starts here
-    s = "%d/%d" % (mon.hp, mon.maxhp)
-    with grab() as pnum:
-        text(lay, W - 5 - twidth(s), ry - dt, s, INK, SHADE)
-    bar_x = nx + 13
-    with grab() as pbar:
-        hp_bar(lay, bar_x, ry + ((db - dt + 1) - BAR_H) // 2, mon, PARTY_ROW_BAR_W)
-    # the widest numbers a mon can show must clear the bar too, not just this mon's
-    wx = W - 5 - twidth(HP_WORST)
-    pworst = {(x, y) for x in range(wx, W - 5) for y in range(ry, ry + db - dt + 1)}
-    apart(who + ": bar / widest numbers", pbar, pworst)
-    with grab() as ptag:
-        hp_tag(lay, bar_x - 3, ry + ((db - dt + 1) - TAG_H) // 2, st, "status" if status_style == "S3" else "gold")
-    grp = pname | plv | ppill | pnum | pbar | ptag
-    chk(who + ": text group", m, grp, (gy, gy + gh - 1), "r")
-    apart(who + ": name / pill / Lv / numbers / bar / tag", pname, plv, ppill, pnum, pbar, ptag)
-    if st and status_style == "S2":
-        status_chip(lay, x0 - CHIP - 1, (y0 + y1) // 2 - CHIP // 2 + 1, st)
-
-
-def party_lead(out, lay, mon, selected, status_style):
-    """The lead's big slot: an upper zone (icon, name over Lv), the HP row, and the numbers on
-    a navy lip inside the slot, stacked and centred as one group."""
-    x0, y0, x1, y1 = 2, 18, 98, 76
-    m = rrect(x0, x1, y0, y1, 8) if ROUND_UI else poly_mask(x0, x1, y0, y1, right=7, right_dir=">")
-    face, sh, ink = (GOLD_LIGHT, GOLD, GOLD_DARK) if selected else (WHITE, PANEL, INK)
-    fill(lay, m, face, ink, WHITE, sh)
-    who = "party lead"
-    st = mon.status or ("fnt" if mon.hp <= 0 else None)
-    Z1, G, LIP = 24, 3, 13
-    gh = Z1 + G + TAG_H + G + LIP
-    g0 = centre_y(y0 + 1, y1 - 1, 0, gh - 1)
-    allp = set()
-    with grab() as pi:
-        place_icon(out, mon, x0 + 5, g0, g0 + Z1 - 1, m, who, centre=False)
-    allp |= pi
-    t, b, d = FONT_BOX[("small", False)]
-    th = 2 * (d - t + 1) + 1
-    ty0 = centre_y(g0, g0 + Z1 - 1, 0, th - 1)
-    with grab() as g1:
-        end = name_text(lay, x0 + 39, ty0 - t, mon, False)
-        text(lay, x0 + 39, ty0 + (d - t + 2) - t, lv_str(mon), INK, SHADE)
-        if st and status_style == "S1":
-            status_pill(lay, end + 3, ty0 - 1, st)
-    chk(who + ": name + Lv in its zone", m, g1, centre=False)
-    ry = g0 + Z1 + G
-    with grab() as g2:
-        hp_bar(lay, x0 + 30, ry + 1, mon)
-        hp_tag(lay, x0 + 27, ry, st, "status" if status_style == "S3" else "gold")
-    chk(who + ": HP row", m, g2, centre=False)
-    ly = ry + TAG_H + G
-    lip = pm(x0 + 34, x1 - 10, ly, ly + LIP - 1, left=5, left_dir="\\")
-    fill(lay, lip, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
-    s = "%d/%d" % (mon.hp, mon.maxhp)
-    it, ib = interior_rows(lip, x1 - 20)
-    with grab() as pn:
-        text(lay, x1 - 15 - twidth(s), digits_y(it, ib), s, WHITE, INK)
-    chk(who + ": numbers in lip", lip, pn)
-    chk(who + ": whole group centred", m, allp | g1 | g2 | lip, (g0, g0 + gh - 1))
-    apart(who + ": icon / name / HP row / lip", pi, g1, g2, lip)
-
-
-def party_screen(cursor=0, status_style="S1", rnd=False):
-    global ROUND_UI
-    ROUND_UI = rnd
-    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-    bg = L()
-    weave(bg)
-    out.alpha_composite(bg.im)
-    ui = L()
-    icons = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    party_lead(icons, ui, PARTY[0], cursor == 0, status_style)
-    for i, mon in enumerate(PARTY[1:]):
-        party_row(icons, ui, 1 + i * 27, mon, cursor == i + 1, status_style, i + 1)
-    mb = msg_box(ui, 2, 174, 137, 158, ["Choose a POKéMON."], "party prompt")
-    hint_tab(ui, 180, 142, "B", "CANCEL", 237, who="party CANCEL")
-    out.alpha_composite(ui.im)
-    out.alpha_composite(icons)
-    return out.convert("RGB")
+# The party screen is mock_save_party_bw2.card (P3, U1i); the U1c lead + strips were removed with it.
 
 
 MOVE_INFO = {  # category, power, accuracy, description (two lines)
@@ -2239,11 +2135,8 @@ def main(out):
     up(frame("V4", "S1", mode="action", menu="A", cursor=2)).save(os.path.join(out, "v4_menu_A_2.png"))
     up(frame("V4", "S1", mode="action", menu="B", cursor=0)).save(os.path.join(out, "v4_menu_B_0.png"))
     up(frame("V4", "S1", mode="moves", cursor=1)).save(os.path.join(out, "v4_moves_1.png"))
-    for st in ("S1", "S2", "S3"):
-        up(party_screen(1, st)).save(os.path.join(out, "party_%s.png" % st))
     up(summary_moves(1)).save(os.path.join(out, "summary_moves.png"))
     up(summary_moves(0)).save(os.path.join(out, "summary_moves_special.png"))
-    up(party_screen(1, "S1", rnd=True)).save(os.path.join(out, "v4_party_S1.png"))
     up(summary_moves(1, rnd=True)).save(os.path.join(out, "v4_summary_moves.png"))
     up(tab_sheet(), 4).save(os.path.join(out, "tabs.png"))
     for pg in ("INFO", "SKILLS"):
