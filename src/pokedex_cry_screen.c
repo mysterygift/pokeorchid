@@ -67,10 +67,10 @@ static EWRAM_DATA struct PokedexCryScreen *sDexCryScreen = NULL;
 static EWRAM_DATA u8 *sCryWaveformWindowTiledata = NULL;
 static EWRAM_DATA struct PokedexCryMeterNeedle *sCryMeterNeedle = NULL;
 
-// Orchid UI: kit-coloured needle and scope (dev_scripts/orchid_ui/export_dex.py); the vanilla
+// Orchid UI: kit-coloured needle and scope (dev_scripts/orchid_ui/export_dex_bw2.py); the vanilla
 // cry_meter_needle.png / cry_screen_bg.png stay in the repo unused.
-static const u16 sCryMeterNeedle_Pal[] = INCGFX_U16("graphics/pokedex/orchid/needle.png", ".gbapal");
-static const u8 sCryMeterNeedle_Gfx[] = INCGFX_U8("graphics/pokedex/orchid/needle.png", ".4bpp");
+static const u16 sCryMeterNeedle_Pal[] = INCGFX_U16("graphics/pokedex/bw2/needle.png", ".gbapal");
+static const u8 sCryMeterNeedle_Gfx[] = INCGFX_U8("graphics/pokedex/bw2/needle.png", ".4bpp");
 
 static const u16 sCryMeter_Tilemap[] = INCBIN_U16("graphics/pokedex/cry_meter_map.bin"); // Unused
 static const u16 sCryMeter_Pal[] = INCGFX_U16("graphics/pokedex/cry_meter.png", ".gbapal");
@@ -161,8 +161,8 @@ static const u16 sWaveformOffsets[][72] =
     }
 };
 
-static const u16 sCryScreenBg_Pal[] = INCGFX_U16("graphics/pokedex/orchid/scope_bg.png", ".gbapal");
-static const u8 sCryScreenBg_Gfx[] = INCGFX_U8("graphics/pokedex/orchid/scope_bg.png", ".4bpp");
+static const u16 sCryScreenBg_Pal[] = INCGFX_U16("graphics/pokedex/bw2/scope_bg.png", ".gbapal");
+static const u8 sCryScreenBg_Gfx[] = INCGFX_U8("graphics/pokedex/bw2/scope_bg.png", ".4bpp");
 
 static const u8 sWaveformTileDataNybbleMasks[] = {0xF0, 0x0F};
 

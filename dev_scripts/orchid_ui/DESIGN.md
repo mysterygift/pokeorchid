@@ -423,3 +423,27 @@ hand cursor, display frame, party menu, close box button, chooser popup, item in
 palette) and all the wallpapers with their build rules (`wallpapers.h` keeps the enum and Walda's two counts), the
 storage-menu and wallpaper entries in `graphics.c`, and `voyages/delta/ui_mocks.py`. ROM: +8,672 bytes (the
 cleanup took off 1,312).
+
+**U1f Pokédex as built** (`export_dex_bw2.py`, renders `mock_pcdex_bw2`'s Pokédex pages into four sheets: list,
+entry (INFO, AREA, post-catch), other (CRY, SIZE) and search; `--check DIR` rebuilds all 15 pages from the
+sheets and tilemaps and compares them with the mockup). Layout numbers come from `src/data/pokedex_bw2.h`.
+The list is a 16 x 32 tile ring window on BG2. Each row is drawn in a scratch window, from the white or gold
+row piece plus number, name and ball, then copied into the ring at `(entry * 17) & 0xFF`. Only the touched
+tile rows are uploaded, and BG2VOFS scrolls it. Rows sit 17 px apart, so they share tile rows: the gold row is
+its own piece (reprint old and new), not a palette swap. BG1 under the rows is the weave, and BG3 art covers
+it everywhere except the list hole. A flashes the gold face (UI colour 15, used only by the row piece). The
+tab rail is in the art in four variants: TOSA/NATIONAL either way round, TOSA alone, and RESULTS. The mock's
+TIKSI tab became NATIONAL (the game's modes). Pictures are centred on their drawn pixels (bounding box from
+the sprite's frame image, as in the PC). Unseen species show neither picture nor types. Every caught
+Pokémon gets the colour ball (the old "catalogued" flag is gone). Entry tabs are one tilemap each with the
+tab bar and chevrons baked in, so the arrow sprites are gone. The AREA map shows through the well's
+square hole (WIN0). CRY's waveform window shows through the scope hole, and its hint is in the art. SIZE's
+silhouettes take INK and NAVY_LIGHT from the UI palette. The post-catch page's NEW tab and title are in the
+art and no longer pulse (the mock is still). Search has one map per cursor (rows 0-3, SEARCH, CANCEL):
+chevrons are bitmaps blitted into the text window, type icons are sprites, and an empty slot says ANY.
+Habitats stays round 3 (`ODex_FillGrid`, `gOrchidDexScreen_Pal`, `gOrchidDexBall_Gfx`; `export_dex.py`
+now writes only those). Removed: `pokedex_orchid.h`, the round-3 dex sheets and tilemaps, row, thumb,
+needle and scope art, `anim_dex.py`, `postcatch_dex.py`, the arrow sprite field, and 14 vanilla dex
+graphics nothing used (menu, list, info, cry, size and search maps and sheets, start-menu maps). `mock_dex.py`
+stays: Habitats, the Tosa map tools and the SIZE mock use it. ROM: +2,912 bytes on U1e (the vanilla cleanup
+took off 5,728).
