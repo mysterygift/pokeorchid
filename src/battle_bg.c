@@ -162,14 +162,14 @@ const struct BgTemplate gBattleBgTemplates[] =
 
 static const struct WindowTemplate sStandardBattleWindowTemplates[] =
 {
-    [B_WIN_MSG] = {
+    [B_WIN_MSG] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 2,
-        .tilemapTop = 15,
-        .width = 26,
-        .height = 4,
-        .paletteNum = 0,
-        .baseBlock = 0x0090,
+        .tilemapLeft = ORCHID_MSG_WIN_X,
+        .tilemapTop = ORCHID_MSG_WIN_Y,
+        .width = ORCHID_MSG_WIN_W,
+        .height = ORCHID_MSG_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MSG,
     },
     [B_WIN_ACTION_PROMPT] = { // Orchid UI
         .bg = 0,
@@ -178,7 +178,7 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] =
         .width = ORCHID_PROMPT_WIN_W,
         .height = ORCHID_PROMPT_WIN_H,
         .paletteNum = ORCHID_TRAY_BG_PAL,
-        .baseBlock = 0x01c0,
+        .baseBlock = ORCHID_BASE_PROMPT,
     },
     [B_WIN_ACTION_MENU] = { // Orchid UI
         .bg = 0,
@@ -187,43 +187,43 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] =
         .width = ORCHID_ACTION_WIN_W,
         .height = ORCHID_ACTION_WIN_H,
         .paletteNum = ORCHID_TRAY_BG_PAL,
-        .baseBlock = 0x0110,
+        .baseBlock = ORCHID_BASE_ACTION,
     },
     [B_WIN_MOVE_NAME_1] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 0,
-        .tilemapTop = 40 + 14,
-        .width = 15,
-        .height = 3,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x0164,
+        .tilemapLeft = ORCHID_MOVE1_WIN_X,
+        .tilemapTop = 40 + ORCHID_MOVE1_WIN_Y,
+        .width = ORCHID_MOVE1_WIN_W,
+        .height = ORCHID_MOVE1_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVE1,
     },
     [B_WIN_MOVE_NAME_2] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 15,
-        .tilemapTop = 40 + 14,
-        .width = 15,
-        .height = 3,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x0191,
+        .tilemapLeft = ORCHID_MOVE2_WIN_X,
+        .tilemapTop = 40 + ORCHID_MOVE2_WIN_Y,
+        .width = ORCHID_MOVE2_WIN_W,
+        .height = ORCHID_MOVE2_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVE2,
     },
     [B_WIN_MOVE_NAME_3] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 0,
-        .tilemapTop = 40 + 17,
-        .width = 15,
-        .height = 3,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x022B,
+        .tilemapLeft = ORCHID_MOVE3_WIN_X,
+        .tilemapTop = 40 + ORCHID_MOVE3_WIN_Y,
+        .width = ORCHID_MOVE3_WIN_W,
+        .height = ORCHID_MOVE3_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVE3,
     },
     [B_WIN_MOVE_NAME_4] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 15,
-        .tilemapTop = 40 + 17,
-        .width = 15,
-        .height = 3,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x0258,
+        .tilemapLeft = ORCHID_MOVE4_WIN_X,
+        .tilemapTop = 40 + ORCHID_MOVE4_WIN_Y,
+        .width = ORCHID_MOVE4_WIN_W,
+        .height = ORCHID_MOVE4_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVE4,
     },
     [B_WIN_PP] = {
         .bg = 0,
@@ -252,14 +252,14 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] =
         .paletteNum = 5,
         .baseBlock = 0x0298,
     },
-    [B_WIN_MOVE_TYPE] = {
+    [B_WIN_MOVE_TYPE] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 21,
-        .tilemapTop = 57,
-        .width = 8,
-        .height = 2,
-        .paletteNum = 5,
-        .baseBlock = 0x02a0,
+        .tilemapLeft = ORCHID_MI_NAME_WIN_X,
+        .tilemapTop = 40 + ORCHID_MI_NAME_WIN_Y,
+        .width = ORCHID_MI_NAME_WIN_W,
+        .height = ORCHID_MI_NAME_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MI_NAME,
     },
     [B_WIN_SWITCH_PROMPT] = {
         .bg = 0,
@@ -277,15 +277,15 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] =
         .width = ORCHID_YESNO_WIN_W,
         .height = ORCHID_YESNO_WIN_H,
         .paletteNum = ORCHID_TRAY_BG_PAL,
-        .baseBlock = 0x0100,
+        .baseBlock = ORCHID_BASE_YESNO,
     },
-    [B_WIN_LEVEL_UP_BOX] = {
+    [B_WIN_LEVEL_UP_BOX] = { // Orchid UI
         .bg = 1,
-        .tilemapLeft = 19,
-        .tilemapTop = 8,
-        .width = 10,
-        .height = 11,
-        .paletteNum = 5,
+        .tilemapLeft = ORCHID_LEVELUP_WIN_X,
+        .tilemapTop = ORCHID_LEVELUP_WIN_Y,
+        .width = ORCHID_LEVELUP_WIN_W,
+        .height = ORCHID_LEVELUP_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
         .baseBlock = 0x0100,
     },
     [B_WIN_LEVEL_UP_BANNER] = {
@@ -378,14 +378,14 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] =
         .paletteNum = 0,
         .baseBlock = 0x00b0,
     },
-    [B_WIN_MOVE_DESCRIPTION] = { // Orchid UI: Move Info panel over the move pills
+    [B_WIN_MOVE_DESCRIPTION] = { // Orchid UI
         .bg = 0,
         .tilemapLeft = ORCHID_MOVEINFO_WIN_X,
         .tilemapTop = 40 + ORCHID_MOVEINFO_WIN_Y,
         .width = ORCHID_MOVEINFO_WIN_W,
         .height = ORCHID_MOVEINFO_WIN_H,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x0285,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVEINFO,
     },
     [B_CATCH_OR_NOT] = {
         .bg = 0,
@@ -401,14 +401,14 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] =
 
 static const struct WindowTemplate sKantoTutorialBattleWindowTemplates[] =
 {
-    [B_WIN_MSG] = {
+    [B_WIN_MSG] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 2,
-        .tilemapTop = 15,
-        .width = 26,
-        .height = 4,
-        .paletteNum = 0,
-        .baseBlock = 0x0090,
+        .tilemapLeft = ORCHID_MSG_WIN_X,
+        .tilemapTop = ORCHID_MSG_WIN_Y,
+        .width = ORCHID_MSG_WIN_W,
+        .height = ORCHID_MSG_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MSG,
     },
     [B_WIN_ACTION_PROMPT] = { // Orchid UI
         .bg = 0,
@@ -417,7 +417,7 @@ static const struct WindowTemplate sKantoTutorialBattleWindowTemplates[] =
         .width = ORCHID_PROMPT_WIN_W,
         .height = ORCHID_PROMPT_WIN_H,
         .paletteNum = ORCHID_TRAY_BG_PAL,
-        .baseBlock = 0x01c0,
+        .baseBlock = ORCHID_BASE_PROMPT,
     },
     [B_WIN_ACTION_MENU] = { // Orchid UI
         .bg = 0,
@@ -426,43 +426,43 @@ static const struct WindowTemplate sKantoTutorialBattleWindowTemplates[] =
         .width = ORCHID_ACTION_WIN_W,
         .height = ORCHID_ACTION_WIN_H,
         .paletteNum = ORCHID_TRAY_BG_PAL,
-        .baseBlock = 0x0110,
+        .baseBlock = ORCHID_BASE_ACTION,
     },
     [B_WIN_MOVE_NAME_1] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 0,
-        .tilemapTop = 40 + 14,
-        .width = 15,
-        .height = 3,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x0164,
+        .tilemapLeft = ORCHID_MOVE1_WIN_X,
+        .tilemapTop = 40 + ORCHID_MOVE1_WIN_Y,
+        .width = ORCHID_MOVE1_WIN_W,
+        .height = ORCHID_MOVE1_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVE1,
     },
     [B_WIN_MOVE_NAME_2] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 15,
-        .tilemapTop = 40 + 14,
-        .width = 15,
-        .height = 3,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x0191,
+        .tilemapLeft = ORCHID_MOVE2_WIN_X,
+        .tilemapTop = 40 + ORCHID_MOVE2_WIN_Y,
+        .width = ORCHID_MOVE2_WIN_W,
+        .height = ORCHID_MOVE2_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVE2,
     },
     [B_WIN_MOVE_NAME_3] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 0,
-        .tilemapTop = 40 + 17,
-        .width = 15,
-        .height = 3,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x022B,
+        .tilemapLeft = ORCHID_MOVE3_WIN_X,
+        .tilemapTop = 40 + ORCHID_MOVE3_WIN_Y,
+        .width = ORCHID_MOVE3_WIN_W,
+        .height = ORCHID_MOVE3_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVE3,
     },
     [B_WIN_MOVE_NAME_4] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 15,
-        .tilemapTop = 40 + 17,
-        .width = 15,
-        .height = 3,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x0258,
+        .tilemapLeft = ORCHID_MOVE4_WIN_X,
+        .tilemapTop = 40 + ORCHID_MOVE4_WIN_Y,
+        .width = ORCHID_MOVE4_WIN_W,
+        .height = ORCHID_MOVE4_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVE4,
     },
     [B_WIN_PP] = {
         .bg = 0,
@@ -491,14 +491,14 @@ static const struct WindowTemplate sKantoTutorialBattleWindowTemplates[] =
         .paletteNum = 5,
         .baseBlock = 0x0298,
     },
-    [B_WIN_MOVE_TYPE] = {
+    [B_WIN_MOVE_TYPE] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 21,
-        .tilemapTop = 57,
-        .width = 8,
-        .height = 2,
-        .paletteNum = 5,
-        .baseBlock = 0x02a0,
+        .tilemapLeft = ORCHID_MI_NAME_WIN_X,
+        .tilemapTop = 40 + ORCHID_MI_NAME_WIN_Y,
+        .width = ORCHID_MI_NAME_WIN_W,
+        .height = ORCHID_MI_NAME_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MI_NAME,
     },
     [B_WIN_SWITCH_PROMPT] = {
         .bg = 0,
@@ -516,15 +516,15 @@ static const struct WindowTemplate sKantoTutorialBattleWindowTemplates[] =
         .width = ORCHID_YESNO_WIN_W,
         .height = ORCHID_YESNO_WIN_H,
         .paletteNum = ORCHID_TRAY_BG_PAL,
-        .baseBlock = 0x0100,
+        .baseBlock = ORCHID_BASE_YESNO,
     },
-    [B_WIN_LEVEL_UP_BOX] = {
+    [B_WIN_LEVEL_UP_BOX] = { // Orchid UI
         .bg = 1,
-        .tilemapLeft = 19,
-        .tilemapTop = 8,
-        .width = 10,
-        .height = 11,
-        .paletteNum = 5,
+        .tilemapLeft = ORCHID_LEVELUP_WIN_X,
+        .tilemapTop = ORCHID_LEVELUP_WIN_Y,
+        .width = ORCHID_LEVELUP_WIN_W,
+        .height = ORCHID_LEVELUP_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
         .baseBlock = 0x0100,
     },
     [B_WIN_LEVEL_UP_BANNER] = {
@@ -617,14 +617,14 @@ static const struct WindowTemplate sKantoTutorialBattleWindowTemplates[] =
         .paletteNum = 0,
         .baseBlock = 0x00b0,
     },
-    [B_WIN_MOVE_DESCRIPTION] = { // Orchid UI: Move Info panel over the move pills
+    [B_WIN_MOVE_DESCRIPTION] = { // Orchid UI
         .bg = 0,
         .tilemapLeft = ORCHID_MOVEINFO_WIN_X,
         .tilemapTop = 40 + ORCHID_MOVEINFO_WIN_Y,
         .width = ORCHID_MOVEINFO_WIN_W,
         .height = ORCHID_MOVEINFO_WIN_H,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x0285,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVEINFO,
     },
     [B_WIN_OAK_OLD_MAN] = {
         .bg = 0,
@@ -640,14 +640,14 @@ static const struct WindowTemplate sKantoTutorialBattleWindowTemplates[] =
 
 static const struct WindowTemplate sBattleArenaWindowTemplates[] =
 {
-    [B_WIN_MSG] = {
+    [B_WIN_MSG] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 2,
-        .tilemapTop = 15,
-        .width = 26,
-        .height = 4,
-        .paletteNum = 0,
-        .baseBlock = 0x0090,
+        .tilemapLeft = ORCHID_MSG_WIN_X,
+        .tilemapTop = ORCHID_MSG_WIN_Y,
+        .width = ORCHID_MSG_WIN_W,
+        .height = ORCHID_MSG_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MSG,
     },
     [B_WIN_ACTION_PROMPT] = { // Orchid UI
         .bg = 0,
@@ -656,7 +656,7 @@ static const struct WindowTemplate sBattleArenaWindowTemplates[] =
         .width = ORCHID_PROMPT_WIN_W,
         .height = ORCHID_PROMPT_WIN_H,
         .paletteNum = ORCHID_TRAY_BG_PAL,
-        .baseBlock = 0x01c0,
+        .baseBlock = ORCHID_BASE_PROMPT,
     },
     [B_WIN_ACTION_MENU] = { // Orchid UI
         .bg = 0,
@@ -665,43 +665,43 @@ static const struct WindowTemplate sBattleArenaWindowTemplates[] =
         .width = ORCHID_ACTION_WIN_W,
         .height = ORCHID_ACTION_WIN_H,
         .paletteNum = ORCHID_TRAY_BG_PAL,
-        .baseBlock = 0x0110,
+        .baseBlock = ORCHID_BASE_ACTION,
     },
     [B_WIN_MOVE_NAME_1] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 0,
-        .tilemapTop = 40 + 14,
-        .width = 15,
-        .height = 3,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x0164,
+        .tilemapLeft = ORCHID_MOVE1_WIN_X,
+        .tilemapTop = 40 + ORCHID_MOVE1_WIN_Y,
+        .width = ORCHID_MOVE1_WIN_W,
+        .height = ORCHID_MOVE1_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVE1,
     },
     [B_WIN_MOVE_NAME_2] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 15,
-        .tilemapTop = 40 + 14,
-        .width = 15,
-        .height = 3,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x0191,
+        .tilemapLeft = ORCHID_MOVE2_WIN_X,
+        .tilemapTop = 40 + ORCHID_MOVE2_WIN_Y,
+        .width = ORCHID_MOVE2_WIN_W,
+        .height = ORCHID_MOVE2_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVE2,
     },
     [B_WIN_MOVE_NAME_3] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 0,
-        .tilemapTop = 40 + 17,
-        .width = 15,
-        .height = 3,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x022B,
+        .tilemapLeft = ORCHID_MOVE3_WIN_X,
+        .tilemapTop = 40 + ORCHID_MOVE3_WIN_Y,
+        .width = ORCHID_MOVE3_WIN_W,
+        .height = ORCHID_MOVE3_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVE3,
     },
     [B_WIN_MOVE_NAME_4] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 15,
-        .tilemapTop = 40 + 17,
-        .width = 15,
-        .height = 3,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x0258,
+        .tilemapLeft = ORCHID_MOVE4_WIN_X,
+        .tilemapTop = 40 + ORCHID_MOVE4_WIN_Y,
+        .width = ORCHID_MOVE4_WIN_W,
+        .height = ORCHID_MOVE4_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVE4,
     },
     [B_WIN_PP] = {
         .bg = 0,
@@ -730,14 +730,14 @@ static const struct WindowTemplate sBattleArenaWindowTemplates[] =
         .paletteNum = 5,
         .baseBlock = 0x0298,
     },
-    [B_WIN_MOVE_TYPE] = {
+    [B_WIN_MOVE_TYPE] = { // Orchid UI
         .bg = 0,
-        .tilemapLeft = 21,
-        .tilemapTop = 57,
-        .width = 8,
-        .height = 2,
-        .paletteNum = 5,
-        .baseBlock = 0x02a0,
+        .tilemapLeft = ORCHID_MI_NAME_WIN_X,
+        .tilemapTop = 40 + ORCHID_MI_NAME_WIN_Y,
+        .width = ORCHID_MI_NAME_WIN_W,
+        .height = ORCHID_MI_NAME_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MI_NAME,
     },
     [B_WIN_SWITCH_PROMPT] = {
         .bg = 0,
@@ -755,15 +755,15 @@ static const struct WindowTemplate sBattleArenaWindowTemplates[] =
         .width = ORCHID_YESNO_WIN_W,
         .height = ORCHID_YESNO_WIN_H,
         .paletteNum = ORCHID_TRAY_BG_PAL,
-        .baseBlock = 0x0100,
+        .baseBlock = ORCHID_BASE_YESNO,
     },
-    [B_WIN_LEVEL_UP_BOX] = {
+    [B_WIN_LEVEL_UP_BOX] = { // Orchid UI
         .bg = 1,
-        .tilemapLeft = 19,
-        .tilemapTop = 8,
-        .width = 10,
-        .height = 11,
-        .paletteNum = 5,
+        .tilemapLeft = ORCHID_LEVELUP_WIN_X,
+        .tilemapTop = ORCHID_LEVELUP_WIN_Y,
+        .width = ORCHID_LEVELUP_WIN_W,
+        .height = ORCHID_LEVELUP_WIN_H,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
         .baseBlock = 0x0100,
     },
     [B_WIN_LEVEL_UP_BANNER] = {
@@ -847,14 +847,14 @@ static const struct WindowTemplate sBattleArenaWindowTemplates[] =
         .paletteNum = ORCHID_TRAY_BG_PAL,
         .baseBlock = 0x0090,
     },
-    [B_WIN_MOVE_DESCRIPTION] = { // Orchid UI: Move Info panel over the move pills
+    [B_WIN_MOVE_DESCRIPTION] = { // Orchid UI
         .bg = 0,
         .tilemapLeft = ORCHID_MOVEINFO_WIN_X,
         .tilemapTop = 40 + ORCHID_MOVEINFO_WIN_Y,
         .width = ORCHID_MOVEINFO_WIN_W,
         .height = ORCHID_MOVEINFO_WIN_H,
-        .paletteNum = ORCHID_MOVES_BG_PAL,
-        .baseBlock = 0x0285,
+        .paletteNum = ORCHID_TRAY_BG_PAL,
+        .baseBlock = ORCHID_BASE_MOVEINFO,
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -1098,6 +1098,96 @@ void InitBattleBgsVideo(void)
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJWIN_ON | DISPCNT_WIN0_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
 }
 
+// ---------------------------------------------------------------------------------------------
+// Orchid UI, U1b: windows drawn from the tray's tile pool (dev_scripts/orchid_ui/export_tray_bw2.py).
+// cells[] = pool tile | BG palette << 12, one per window cell in reading order.
+// ---------------------------------------------------------------------------------------------
+void OrchidSetWindowCellPalettes(u32 windowId, const u16 *cells)
+{
+    const struct WindowTemplate *t = &gWindows[windowId].window;
+    u16 *map = GetBgTilemapBuffer(t->bg);
+    u32 x, y;
+
+    if (map == NULL || t->bg != 0)
+        return;
+    for (y = 0; y < t->height; y++)
+    {
+        for (x = 0; x < t->width; x++)
+        {
+            u16 *e = &map[(t->tilemapTop + y) * 32 + t->tilemapLeft + x];
+            *e = (*e & 0x0FFF) | (cells[y * t->width + x] & 0xF000);
+        }
+    }
+}
+
+// The button and gold-strip palettes go in slots of their own: 8..11 belong to the battlers
+void OrchidLoadTrayExtPalettes(void)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sOrchidTrayExtSlots); i++)
+        LoadPalette(&gOrchidBattleTrayExt_Pal[i * 16], BG_PLTT_ID(sOrchidTrayExtSlots[i]), PLTT_SIZE_4BPP);
+}
+
+void OrchidFillPoolWindow(u32 windowId, const u16 *cells)
+{
+    const struct WindowTemplate *t = &gWindows[windowId].window;
+    u8 *dst = gWindows[windowId].tileData;
+    u32 i;
+
+    for (i = 0; i < t->width * t->height; i++)
+        CpuCopy32(&gOrchidBattleTrayPool_Gfx[(cells[i] & 0xFFF) * (TILE_SIZE_4BPP / 4)], dst + i * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
+}
+
+void OrchidDrawPoolWindow(u32 windowId, const u16 *cells)
+{
+    OrchidFillPoolWindow(windowId, cells);
+    PutWindowTilemap(windowId);
+    OrchidSetWindowCellPalettes(windowId, cells);
+}
+
+// The message box and the action prompt: white text windows whose bottom pixel row is the box's
+// panel shade. The game fills them white, so the shade is put back after every fill and scroll.
+static bool32 OrchidIsTrayTextWindow(u32 windowId)
+{
+    const struct WindowTemplate *t;
+
+    if (windowId > B_WIN_ACTION_PROMPT)
+        return FALSE;
+    t = &gWindows[windowId].window;
+    return t->bg == 0 && t->height == ORCHID_MSG_WIN_H && t->tilemapLeft == ORCHID_MSG_WIN_X
+        && ((t->baseBlock == ORCHID_BASE_MSG && t->tilemapTop == ORCHID_MSG_WIN_Y)
+         || (t->baseBlock == ORCHID_BASE_PROMPT && t->tilemapTop == 20 + ORCHID_PROMPT_WIN_Y));
+}
+
+void OrchidTrayTextShade(u32 windowId)
+{
+    if (OrchidIsTrayTextWindow(windowId))
+        FillWindowPixelRect(windowId, PIXEL_FILL(ORCHID_COL_PANEL), 0, ORCHID_MSG_WIN_H * 8 - 1,
+                            gWindows[windowId].window.width * 8, 1);
+}
+
+void OrchidTrayTextScrolled(u32 windowId, u32 distance)
+{
+    if (distance == 0 || distance >= ORCHID_MSG_WIN_H * 8 || !OrchidIsTrayTextWindow(windowId))
+        return;
+    // the shade row went up with the text: white it out and draw it back at the bottom
+    FillWindowPixelRect(windowId, PIXEL_FILL(ORCHID_COL_WHITE), 0, ORCHID_MSG_WIN_H * 8 - 1 - distance,
+                        gWindows[windowId].window.width * 8, 1);
+    OrchidTrayTextShade(windowId);
+}
+
+// "More text" arrow: a gold arrow in the message box's rail (page 0 tiles), pulsing between two
+// shades instead of bobbing (the rail has no room to move it). frame 0 takes it away.
+bool32 OrchidTrayDownArrow(u32 windowId, u32 frame)
+{
+    if (windowId != B_WIN_MSG || !OrchidIsTrayTextWindow(windowId))
+        return FALSE;
+    CopyToBgTilemapBufferRect(0, sOrchidArrowTiles[frame], ORCHID_ARROW_X, ORCHID_ARROW_Y, ORCHID_ARROW_W, ORCHID_ARROW_H);
+    CopyBgTilemapBufferToVram(0);
+    return TRUE;
+}
+
 void LoadBattleMenuWindowGfx(void)
 {
     LoadUserWindowBorderGfx(2, 0x12, BG_PLTT_ID(1));
@@ -1124,11 +1214,12 @@ void DrawMainBattleBackground(void)
 
 void LoadBattleTextboxAndBackground(void)
 {
-    // Orchid UI: black grid tray + panels (dev_scripts/orchid_ui/export_battle.py)
+    // Orchid UI: BW2 tray (dev_scripts/orchid_ui/export_tray_bw2.py)
     DecompressDataWithHeaderVram(gOrchidBattleTray_Gfx, (void *)(BG_CHAR_ADDR(0)));
     CopyToBgTilemapBuffer(0, gOrchidBattleTray_Tilemap, 0, 0);
     CopyBgTilemapBufferToVram(0);
     LoadPalette(gOrchidBattleTray_Pal, BG_PLTT_ID(ORCHID_TRAY_BG_PAL), PLTT_SIZE_4BPP);
+    OrchidLoadTrayExtPalettes();
     LoadBattleMenuWindowGfx();
     if (B_TERRAIN_BG_CHANGE == TRUE)
         DrawTerrainTypeBattleBackground();
@@ -1469,6 +1560,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
         break;
     case 2:
         LoadPalette(gOrchidBattleTray_Pal, BG_PLTT_ID(ORCHID_TRAY_BG_PAL), PLTT_SIZE_4BPP);
+        OrchidLoadTrayExtPalettes();
         break;
     case 3:
         DecompressDataWithHeaderVram(GetBattleBackgroundTileset(GetBattleEnvironmentOverride()), (void *)(BG_CHAR_ADDR(2)));

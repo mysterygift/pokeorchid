@@ -51,6 +51,7 @@
 #include "graphics.h"
 #include "decompress.h"
 #include "malloc.h"
+#include "battle_bg.h"
 #include "data/battle_orchid_ui.h"
 
 static void PlayerHandleLoadMonSprite(enum BattlerId battler);
@@ -250,28 +251,23 @@ enum
 };
 
 // ---------------------------------------------------------------------------------------------
-// Orchid UI: action menu / move select (dev_scripts/orchid_ui/export_battle.py).
-// Every panel is a window blitted from its normal / selected panel art, then text is drawn
-// on top; the gold face is the cursor. Icon fields and type icons are OBJ that only show
-// while their BG0 page is on screen and remove themselves when it goes away.
+// Orchid UI, U1b: action menu A, Safari menu and move select (dev_scripts/orchid_ui/export_tray_bw2.py;
+// mockups in mock_battle_bw2.py). Each menu is a window drawn from the tray's tile pool, labels
+// included (OrchidDrawPoolWindow). The selected move strip is the same art under a gold palette.
+// Type icons and the Move Info category tag are OBJ that only show while the move page is up.
 // ---------------------------------------------------------------------------------------------
-#define ORCHID_PAGE_ACTION  DISPLAY_HEIGHT
-#define ORCHID_PAGE_MOVES   (DISPLAY_HEIGHT * 2)
+#define ORCHID_PAGE_MOVES     (DISPLAY_HEIGHT * 2)
+#define B_WIN_ORCHID_MI_NAME  B_WIN_MOVE_TYPE // Move Info: the move's name in the header tab
+#define TAG_ORCHID_CATEGORY   0xD74A
 
 static EWRAM_DATA u8 sOrchidMoveBattler = 0;
+static EWRAM_DATA u8 sOrchidMoveSel = 0;      // the gold strip, 0xFF = none
 static EWRAM_DATA u8 sOrchidTypeIconIds[MAX_MON_MOVES] = {0};
-static EWRAM_DATA u8 sOrchidMoveInfoSlot = 0; // 1 + move slot whose Move Info panel is open, 0 = closed
+static EWRAM_DATA u8 sOrchidMoveInfoSlot = 0; // 1 + move slot whose Move Info is open, 0 = closed
+static EWRAM_DATA u8 sOrchidActionRowCursor = 0; // menu A: the row item DOWN goes back to (0 = BAG)
 static void OrchidCloseMoveInfo(void);
 
 static const u8 sOrchidTextColors[3] = {0, ORCHID_COL_INK, ORCHID_COL_SHADE};
-static const u8 *const sOrchidActionLabels[] =
-{
-    COMPOUND_STRING("FIGHT"), COMPOUND_STRING("BAG"), COMPOUND_STRING("POKéMON"), COMPOUND_STRING("RUN"),
-};
-static const u8 *const sOrchidSafariLabels[] =
-{
-    COMPOUND_STRING("BALL"), COMPOUND_STRING("BLOCK"), COMPOUND_STRING("GO NEAR"), COMPOUND_STRING("RUN"),
-};
 
 #define sIconPage   data[0]
 #define sIconArmed  data[1]
@@ -279,26 +275,24 @@ static const u8 *const sOrchidSafariLabels[] =
 #define sIconSlot   data[3] // type icons: move slot (0..3)
 
 static void SpriteCB_OrchidPageIcon(struct Sprite *sprite);
-static void OrchidDrawMovePill(enum BattlerId battler, u32 slot, bool32 selected);
+static void SpriteCB_OrchidCategoryTag(struct Sprite *sprite);
+static void OrchidDrawMoveStrip(enum BattlerId battler, u32 slot);
 
-static const struct OamData sOamData_OrchidIcon32x32 = { .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 0 };
 static const struct OamData sOamData_OrchidIcon16x16 = { .shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 0 };
 static const struct OamData sOamData_OrchidIcon32x16 = { .shape = SPRITE_SHAPE(32x16), .size = SPRITE_SIZE(32x16), .priority = 0 };
 
-static const struct SpriteTemplate sOrchidFightIconTemplate =
-{
-    .tileTag = TAG_ORCHID_ACTION_TILE, .paletteTag = TAG_ORCHID_ACTION_PAL, .oam = &sOamData_OrchidIcon32x32,
-    .anims = gDummySpriteAnimTable, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCB_OrchidPageIcon,
-};
-static const struct SpriteTemplate sOrchidSideIconTemplate =
-{
-    .tileTag = TAG_ORCHID_ACTION_TILE, .paletteTag = TAG_ORCHID_ACTION_PAL, .oam = &sOamData_OrchidIcon16x16,
-    .anims = gDummySpriteAnimTable, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCB_OrchidPageIcon,
-};
 static const struct SpriteTemplate sOrchidTypeIconTemplate =
 {
     .tileTag = TAG_ORCHID_TYPE_TILE, .paletteTag = TAG_NONE, .oam = &sOamData_OrchidIcon32x16,
     .anims = gDummySpriteAnimTable, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCB_OrchidPageIcon,
+};
+// the summary screen's own category tags (graphics/summary_screen/orchid/category_tags.png)
+static const struct SpriteSheet sOrchidCategorySheet = {gOrchidSummaryCategory_Gfx, 3 * 16 * 16 / 2, TAG_ORCHID_CATEGORY};
+static const struct SpritePalette sOrchidCategoryPal = {gOrchidSummaryCategory_Pal, TAG_ORCHID_CATEGORY};
+static const struct SpriteTemplate sOrchidCategoryTemplate =
+{
+    .tileTag = TAG_ORCHID_CATEGORY, .paletteTag = TAG_ORCHID_CATEGORY, .oam = &sOamData_OrchidIcon16x16,
+    .anims = gDummySpriteAnimTable, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCB_OrchidCategoryTag,
 };
 
 static void SpriteCB_OrchidPageIcon(struct Sprite *sprite)
@@ -307,39 +301,29 @@ static void SpriteCB_OrchidPageIcon(struct Sprite *sprite)
     {
         sprite->invisible = FALSE;
         sprite->sIconArmed = TRUE;
-        if (sprite->template == &sOrchidTypeIconTemplate)
+        // Move Info covers the strips: only the described move's icon shows, in its header tab
+        if (sOrchidMoveInfoSlot == 0)
         {
-            // Move Info covers the pills: only the described move's icon shows, in its header
-            if (sOrchidMoveInfoSlot == 0)
-            {
-                sprite->x2 = sprite->y2 = 0;
-            }
-            else if (sprite->sIconSlot + 1 == sOrchidMoveInfoSlot)
-            {
-                sprite->x2 = ORCHID_MI_TYPE_X - (sOrchidMovePillScreen[sprite->sIconSlot][0] + ORCHID_MOVE_ICON_DX);
-                sprite->y2 = ORCHID_MI_TYPE_Y - (sOrchidMovePillScreen[sprite->sIconSlot][1] + ORCHID_MOVE_ICON_DY);
-            }
-            else
-            {
-                sprite->invisible = TRUE;
-            }
+            sprite->x2 = sprite->y2 = 0;
+        }
+        else if (sprite->sIconSlot + 1 == sOrchidMoveInfoSlot)
+        {
+            sprite->x2 = ORCHID_MI_TYPE_X - sOrchidMoveIconXY[sprite->sIconSlot][0];
+            sprite->y2 = ORCHID_MI_TYPE_Y - sOrchidMoveIconXY[sprite->sIconSlot][1];
+        }
+        else
+        {
+            sprite->invisible = TRUE;
         }
     }
     else if (sprite->sIconArmed)
     {
         if (sprite->sIconOwner)
         {
-            FreeSpriteTilesByTag(sprite->template->tileTag);
-            if (sprite->template->tileTag == TAG_ORCHID_ACTION_TILE)
-            {
-                FreeSpritePaletteByTag(TAG_ORCHID_ACTION_PAL);
-            }
-            else
-            {
-                FreeSpritePaletteByTag(TAG_ORCHID_TYPE_PAL_0);
-                FreeSpritePaletteByTag(TAG_ORCHID_TYPE_PAL_0 + 1);
-                FreeSpritePaletteByTag(TAG_ORCHID_TYPE_PAL_0 + 2);
-            }
+            FreeSpriteTilesByTag(TAG_ORCHID_TYPE_TILE);
+            FreeSpritePaletteByTag(TAG_ORCHID_TYPE_PAL_0);
+            FreeSpritePaletteByTag(TAG_ORCHID_TYPE_PAL_0 + 1);
+            FreeSpritePaletteByTag(TAG_ORCHID_TYPE_PAL_0 + 2);
         }
         DestroySprite(sprite);
     }
@@ -349,75 +333,62 @@ static void SpriteCB_OrchidPageIcon(struct Sprite *sprite)
     }
 }
 
-static void OrchidCreateActionIcons(void)
+static void OrchidDestroyCategoryTag(void)
 {
-    struct SpriteSheet sheet;
-    struct SpritePalette pal = {gOrchidActionIcons_Pal, TAG_ORCHID_ACTION_PAL};
-    u8 buffer[(16 + 3 * 4) * TILE_SIZE_4BPP];
-    u32 i, base;
-    u8 spriteId;
-
-    if (GetSpriteTileStartByTag(TAG_ORCHID_ACTION_TILE) != 0xFFFF)
-        return;
-
-    // Safari battles get their own pictograms (Poké Ball / PokéBlock / footprints / RUN)
-    if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
+    if (gCategoryIconSpriteId != 0xFF)
     {
-        memcpy(buffer, gOrchidActionSafariBall_Gfx, 16 * TILE_SIZE_4BPP);
-        memcpy(buffer + 16 * TILE_SIZE_4BPP, gOrchidActionSafariSide_Gfx, 12 * TILE_SIZE_4BPP);
+        DestroySprite(&gSprites[gCategoryIconSpriteId]);
+        gCategoryIconSpriteId = 0xFF;
     }
-    else
-    {
-        memcpy(buffer, gOrchidActionFight_Gfx, 16 * TILE_SIZE_4BPP);
-        memcpy(buffer + 16 * TILE_SIZE_4BPP, gOrchidActionSide_Gfx, 12 * TILE_SIZE_4BPP);
-    }
-    sheet.data = buffer;
-    sheet.size = sizeof(buffer);
-    sheet.tag = TAG_ORCHID_ACTION_TILE;
-    LoadSpriteSheet(&sheet);
-    LoadSpritePalette(&pal);
-    base = GetSpriteTileStartByTag(TAG_ORCHID_ACTION_TILE);
+    FreeSpriteTilesByTag(TAG_ORCHID_CATEGORY);
+    FreeSpritePaletteByTag(TAG_ORCHID_CATEGORY);
+}
 
-    spriteId = CreateSprite(&sOrchidFightIconTemplate, ORCHID_FIGHT_ICON_X, ORCHID_FIGHT_ICON_Y, 0);
-    gSprites[spriteId].sIconPage = ORCHID_PAGE_ACTION;
-    gSprites[spriteId].sIconOwner = TRUE;
-    gSprites[spriteId].invisible = TRUE;
-    for (i = 0; i < 3; i++)
-    {
-        spriteId = CreateSprite(&sOrchidSideIconTemplate, ORCHID_SIDE_ICON_X, sOrchidSideIconY[i], 0);
-        gSprites[spriteId].oam.tileNum = base + 16 + i * 4;
-        gSprites[spriteId].sIconPage = ORCHID_PAGE_ACTION;
-        gSprites[spriteId].invisible = TRUE;
-    }
+static void SpriteCB_OrchidCategoryTag(struct Sprite *sprite)
+{
+    if (sOrchidMoveInfoSlot == 0 || gBattle_BG0_Y != ORCHID_PAGE_MOVES)
+        OrchidDestroyCategoryTag();
 }
 
 static void OrchidDrawActionMenu(u8 cursor)
 {
-    const u8 *const *labels = (gBattleTypeFlags & BATTLE_TYPE_SAFARI) ? sOrchidSafariLabels : sOrchidActionLabels;
-    u32 size = ORCHID_ACTION_WIN_W * ORCHID_ACTION_WIN_H * TILE_SIZE_4BPP;
-    u32 i, x;
-
-    CopyToWindowPixelBuffer(B_WIN_ACTION_MENU, (const u8 *)gOrchidActionPanels_Gfx + cursor * size, size, 0);
-    x = ORCHID_FIGHT_LABEL_CX - 22 + (44 - GetStringWidth(FONT_NORMAL, labels[0], 0)) / 2 + 1;
-    AddTextPrinterParameterized4(B_WIN_ACTION_MENU, FONT_NORMAL, x, ORCHID_FIGHT_LABEL_Y, 0, 0, sOrchidTextColors, TEXT_SKIP_DRAW, labels[0]);
-    for (i = 0; i < 3; i++)
-        AddTextPrinterParameterized4(B_WIN_ACTION_MENU, FONT_NARROW, ORCHID_SIDE_LABEL_X, sOrchidSideLabelY[i], 0, 0, sOrchidTextColors, TEXT_SKIP_DRAW, labels[i + 1]);
-    PutWindowTilemap(B_WIN_ACTION_MENU);
+    if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
+        OrchidDrawPoolWindow(B_WIN_ACTION_MENU, sOrchidSafariCells[cursor & 3]);
+    else
+        OrchidDrawPoolWindow(B_WIN_ACTION_MENU, sOrchidActionCells[cursor & 3]);
     CopyWindowToVram(B_WIN_ACTION_MENU, COPYWIN_FULL);
-    OrchidCreateActionIcons();
 }
 
-// FIGHT (0) is the big button; BAG (1) / POKéMON (2) / RUN (3) form the right column.
+// Menu A: FIGHT (0) across the top, BAG (1) / RUN (3) / POKéMON (2) in a row under it; DOWN from
+// FIGHT goes back to the row item last left. Safari: BALL (0) / POKéBLOCK (1) over GO NEAR (2) / RUN (3).
 u32 OrchidActionCursorMove(u32 cursor)
 {
-    if (JOY_NEW(DPAD_LEFT))
-        return 0;
-    if (JOY_NEW(DPAD_RIGHT))
-        return cursor == 0 ? 1 : cursor;
+    static const u8 sRow[] = {1, 3, 2};
+    u32 i;
+
+    if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
+    {
+        if ((JOY_NEW(DPAD_LEFT) && (cursor & 1)) || (JOY_NEW(DPAD_RIGHT) && !(cursor & 1)))
+            return cursor ^ 1;
+        if ((JOY_NEW(DPAD_UP) && (cursor & 2)) || (JOY_NEW(DPAD_DOWN) && !(cursor & 2)))
+            return cursor ^ 2;
+        return cursor;
+    }
+    if (cursor == 0)
+        return JOY_NEW(DPAD_DOWN) ? sRow[sOrchidActionRowCursor % ARRAY_COUNT(sRow)] : 0;
+    for (i = 0; i < ARRAY_COUNT(sRow) && sRow[i] != cursor; i++)
+        ;
+    if (i == ARRAY_COUNT(sRow))
+        return cursor;
     if (JOY_NEW(DPAD_UP))
-        return cursor >= 2 ? cursor - 1 : cursor;
-    if (JOY_NEW(DPAD_DOWN))
-        return (cursor >= 1 && cursor < 3) ? cursor + 1 : cursor;
+    {
+        sOrchidActionRowCursor = i;
+        return 0;
+    }
+    if (JOY_NEW(DPAD_LEFT) && i > 0)
+        return sRow[i - 1];
+    if (JOY_NEW(DPAD_RIGHT) && i < ARRAY_COUNT(sRow) - 1)
+        return sRow[i + 1];
     return cursor;
 }
 
@@ -448,8 +419,7 @@ static void OrchidSetTypeIconsTo(const enum Type slotTypes[MAX_MON_MOVES])
         if (create)
         {
             sOrchidTypeIconIds[i] = CreateSprite(&sOrchidTypeIconTemplate,
-                                                 sOrchidMovePillScreen[i][0] + ORCHID_MOVE_ICON_DX + 16,
-                                                 sOrchidMovePillScreen[i][1] + ORCHID_MOVE_ICON_DY + 8, 0);
+                                                 sOrchidMoveIconXY[i][0] + 16, sOrchidMoveIconXY[i][1] + 8, 0);
             gSprites[sOrchidTypeIconIds[i]].sIconPage = ORCHID_PAGE_MOVES;
             gSprites[sOrchidTypeIconIds[i]].sIconOwner = (i == 0);
             gSprites[sOrchidTypeIconIds[i]].sIconSlot = i;
@@ -490,117 +460,137 @@ static void OrchidSetTypeIcons(enum BattlerId battler)
     OrchidSetTypeIconsTo(types);
 }
 
-// Ink PP notch in the pill's bottom edge with "PP cur/max" in the text_pp colours. With a type
-// effectiveness mark the notch grows 10 px to the left and the mark sits in gold before "PP".
-static void OrchidDrawPPNotch(u32 win, s32 ox, s32 oy, bool32 selected, u32 cur, u32 max, const u8 *mark)
+// The gold strip: its cells take the selected palette, and an upper strip's bottom outline (in the
+// tile row it shares with the lower strips) the palette that lights only that outline.
+static void OrchidApplyMoveSelection(u32 sel)
 {
-    static const u8 sPPLabel[] = _("PP");
-    static const u8 sPPSpace[] = _("PP ");
-    static const u8 sPPColorIds[] = {ORCHID_COL_PP_YELLOW, ORCHID_COL_PP_ORANGE, ORCHID_COL_PP_RED, ORCHID_COL_WHITE};
-    u8 text[16], *ptr;
-    u8 colors[3] = {0, ORCHID_COL_PANEL_DARK, 0};
-    u32 face = selected ? ORCHID_COL_SELECT : ORCHID_COL_PANEL;
-    s32 tw, px, nx0, nx1;
+    u16 *map = GetBgTilemapBuffer(0);
+    u32 x, y;
 
-
-    ptr = ConvertIntToDecimalStringN(text, cur, STR_CONV_MODE_LEFT_ALIGN, 2);
-    *ptr++ = CHAR_SLASH;
-    ConvertIntToDecimalStringN(ptr, max, STR_CONV_MODE_LEFT_ALIGN, 2);
-    tw = GetStringWidth(FONT_SMALL, sPPSpace, 0) + GetStringWidth(FONT_SMALL, text, 0);
-    px = ox + ORCHID_MOVE_W - 9 - tw;
-    nx0 = px - 4 - (mark != NULL ? 10 : 0);
-    nx1 = ox + ORCHID_MOVE_W - 5;
-    // top corners rounded off with the face colour
-    FillWindowPixelRect(win, ORCHID_COL_INK, nx0, oy + 12, nx1 - nx0 + 1, ORCHID_MOVE_H - 12);
-    FillWindowPixelRect(win, face, nx0, oy + 12, 1, 1);
-    FillWindowPixelRect(win, face, nx1, oy + 12, 1, 1);
-    AddTextPrinterParameterized4(win, FONT_SMALL, px, oy + 9, 0, 0, colors, TEXT_SKIP_DRAW, sPPLabel);
-    colors[1] = sPPColorIds[GetCurrentPPToMaxPPState(cur, max) & 3];
-    AddTextPrinterParameterized4(win, FONT_SMALL, px + GetStringWidth(FONT_SMALL, sPPSpace, 0), oy + 9, 0, 0, colors, TEXT_SKIP_DRAW, text);
-    if (mark != NULL)
+    sOrchidMoveSel = sel;
+    if (sOrchidMoveInfoSlot != 0) // Move Info covers the strips
+        return;
+    for (y = ORCHID_MOVE1_WIN_Y; y < ORCHID_MOVE3_WIN_Y + ORCHID_MOVE3_WIN_H; y++)
+        for (x = 0; x < ORCHID_MOVEINFO_WIN_W; x++)
+            map[(40 + y) * 32 + x] &= 0x0FFF;
+    if (sel < MAX_MON_MOVES)
     {
-        colors[1] = ORCHID_COL_SELECT_LIGHT;
-        AddTextPrinterParameterized4(win, FONT_SMALL, nx0 + 3, oy + 9, 0, 0, colors, TEXT_SKIP_DRAW, mark);
+        const u8 *r = sOrchidMoveSelRect[sel], *u = sOrchidMoveUpSelRect[sel];
+
+        for (y = r[1]; y < r[1] + r[3]; y++)
+            for (x = r[0]; x < r[0] + r[2]; x++)
+                map[(40 + y) * 32 + x] |= ORCHID_SEL_BG_PAL << 12;
+        for (y = u[1]; y < u[1] + u[3]; y++)
+            for (x = u[0]; x < u[0] + u[2]; x++)
+                map[(40 + y) * 32 + x] = (map[(40 + y) * 32 + x] & 0x0FFF) | (ORCHID_UPSEL_BG_PAL << 12);
     }
+    CopyBgTilemapBufferToVram(0);
 }
 
-// Z-Move view (battle_z_move.c): the Z-Move on the first, gold pill with its type icon and PP 1/1,
-// its power / Z-effect on the pill under it, the other two pills empty.
+// The widest of small, narrow and narrower that fits: every move a player can get fits narrower
+static u32 OrchidNameFont(const u8 *name, u32 maxWidth)
+{
+    if (GetStringWidth(FONT_SMALL, name, 0) <= maxWidth)
+        return FONT_SMALL;
+    if (GetStringWidth(FONT_NARROW, name, 0) <= maxWidth)
+        return FONT_NARROW;
+    return FONT_NARROWER;
+}
+
+// One strip's art plus its text: the name (small, narrower when long) over "PP cur/max" on the right,
+// and the type effectiveness mark (B_SHOW_EFFECTIVENESS) at the start of the PP row.
+static void OrchidDrawStripText(u32 slot, const u8 *name, bool32 showPP, u32 cur, u32 max, const u8 *mark)
+{
+    static const u8 sPPLabel[] = _("PP");
+    static const u8 sPPColorIds[] = {ORCHID_COL_PP_RED, ORCHID_COL_PP_ORANGE, ORCHID_COL_PP_YELLOW, ORCHID_COL_INK};
+    u32 win = B_WIN_MOVE_NAME_1 + slot;
+    u8 text[8], colors[3] = {0, ORCHID_COL_INK, ORCHID_COL_SHADE}, *ptr;
+    s32 x;
+
+    OrchidFillPoolWindow(win, sOrchidMoveCells[slot]); // tiles only: the tilemap keeps the gold strip
+    if (name != NULL && *name != EOS)
+    {
+        u32 fontId = OrchidNameFont(name, ORCHID_MOVE_NAME_MAX);
+        AddTextPrinterParameterized4(win, fontId, sOrchidMoveNameXY[slot][0], sOrchidMoveNameXY[slot][1], 0, 0,
+                                     sOrchidTextColors, TEXT_SKIP_DRAW, name);
+    }
+    if (showPP)
+    {
+        ptr = ConvertIntToDecimalStringN(text, cur, STR_CONV_MODE_LEFT_ALIGN, 2);
+        *ptr++ = CHAR_SLASH;
+        ConvertIntToDecimalStringN(ptr, max, STR_CONV_MODE_LEFT_ALIGN, 2);
+        x = sOrchidMovePPRightY[slot][0] - GetStringWidth(FONT_SMALL, text, 0);
+        colors[1] = (cur == 0) ? sPPColorIds[0] : (cur <= max / 4) ? sPPColorIds[1] : (cur <= max / 2) ? sPPColorIds[2] : sPPColorIds[3];
+        AddTextPrinterParameterized4(win, FONT_SMALL, x, sOrchidMovePPRightY[slot][1], 0, 0, colors, TEXT_SKIP_DRAW, text);
+        colors[1] = ORCHID_COL_INK_SOFT;
+        colors[2] = 0;
+        AddTextPrinterParameterized4(win, FONT_SMALL, x - 4 - GetStringWidth(FONT_SMALL, sPPLabel, 0), sOrchidMovePPRightY[slot][1],
+                                     0, 0, colors, TEXT_SKIP_DRAW, sPPLabel);
+        if (mark != NULL)
+        {
+            colors[1] = ORCHID_COL_NAVY;
+            colors[2] = ORCHID_COL_SHADE;
+            AddTextPrinterParameterized4(win, FONT_SMALL, sOrchidMoveNameXY[slot][0], sOrchidMovePPRightY[slot][1],
+                                         0, 0, colors, TEXT_SKIP_DRAW, mark);
+        }
+    }
+    CopyWindowToVram(win, COPYWIN_GFX);
+}
+
+// Z-Move view (battle_z_move.c): the Z-Move on the first, gold strip with its type icon and PP 1/1,
+// its power / Z-effect on the strip under it, the other two strips empty.
 void OrchidDisplayZMove(enum BattlerId battler, enum Move zmove, const u8 *name, const u8 *info)
 {
     enum Type types[MAX_MON_MOVES] = {GetBattleMoveType(zmove), TYPE_NONE, TYPE_NONE, TYPE_NONE};
-    u32 size = 15 * 3 * TILE_SIZE_4BPP;
+    bool32 showPP = (gBattleResources->bufferA[battler][2] != TRUE);
     u32 i;
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        u32 win = B_WIN_MOVE_NAME_1 + i;
-        s32 ox = sOrchidMovePillOrigin[i][0], oy = sOrchidMovePillOrigin[i][1];
-        const u8 *text = (i == 0) ? name : (i == 2 ? info : NULL);
-
-        CopyToWindowPixelBuffer(win, (const u8 *)gOrchidMovePanels_Gfx + (i * 2 + (i == 0 ? 1 : 0)) * size, size, 0);
-        if (text != NULL && *text != EOS)
-        {
-            u32 fontId = GetStringWidth(FONT_NORMAL, text, 0) <= ORCHID_MOVE_W - ORCHID_MOVE_NAME_DX - 4 ? FONT_NORMAL : FONT_NARROW;
-            AddTextPrinterParameterized4(win, fontId, ox + ORCHID_MOVE_NAME_DX, oy + ORCHID_MOVE_NAME_DY, 0, 0, sOrchidTextColors, TEXT_SKIP_DRAW, text);
-        }
-        if (i == 0 && gBattleResources->bufferA[battler][2] != TRUE)
-            OrchidDrawPPNotch(win, ox, oy, TRUE, 1, 1, NULL);
-        PutWindowTilemap(win);
-        CopyWindowToVram(win, COPYWIN_FULL);
+        OrchidDrawStripText(i, i == 0 ? name : (i == 2 ? info : NULL), i == 0 && showPP, 1, 1, NULL);
+        PutWindowTilemap(B_WIN_MOVE_NAME_1 + i);
     }
+    OrchidApplyMoveSelection(0);
     OrchidSetTypeIconsTo(types);
 }
 
-static void OrchidDrawMovePill(enum BattlerId battler, u32 slot, bool32 selected)
+static void OrchidDrawMoveStrip(enum BattlerId battler, u32 slot)
 {
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
-    u32 win = B_WIN_MOVE_NAME_1 + slot;
-    u32 size = 15 * 3 * TILE_SIZE_4BPP;
-    s32 ox = sOrchidMovePillOrigin[slot][0], oy = sOrchidMovePillOrigin[slot][1];
     enum Move move = moveInfo->moves[slot];
+    const u8 *name = NULL, *mark = NULL;
 
-    CopyToWindowPixelBuffer(win, (const u8 *)gOrchidMovePanels_Gfx + (slot * 2 + (selected ? 1 : 0)) * size, size, 0);
     if (move != MOVE_NONE)
     {
-        const u8 *name;
-        u32 fontId;
+        static const u8 sMarkStar[] = _("{STAR}");
+        static const u8 sMarkDot[] = _("{CIRCLE_DOT}");
+        static const u8 sMarkTri[] = _("{TRIANGLE}");
+        static const u8 sMarkTriDown[] = _("{TRIANGLE_UPSIDE_DOWN}");
+        static const u8 sMarkX[] = _("{BIG_MULT_X}");
+        static const u8 sMarkCircle[] = _("{CIRCLE_HOLLOW}");
 
         if (IsGimmickSelected(battler, GIMMICK_DYNAMAX) || GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
             name = GetMoveName(GetMaxMove(battler, move));
         else
             name = GetMoveName(move);
-        fontId = GetStringWidth(FONT_NORMAL, name, 0) <= ORCHID_MOVE_NAME_MAX ? FONT_NORMAL : FONT_NARROW;
-        AddTextPrinterParameterized4(win, fontId, ox + ORCHID_MOVE_NAME_DX, oy + ORCHID_MOVE_NAME_DY, 0, 0, sOrchidTextColors, TEXT_SKIP_DRAW, name);
 
-        if (gBattleResources->bufferA[battler][2] != TRUE) // PP numbers shown
+        // type effectiveness mark on every damaging move's strip
+        if (B_SHOW_EFFECTIVENESS && !IsBattleMoveStatus(move))
         {
-            static const u8 sMarkStar[] = _("{STAR}");
-            static const u8 sMarkDot[] = _("{CIRCLE_DOT}");
-            static const u8 sMarkTri[] = _("{TRIANGLE}");
-            static const u8 sMarkTriDown[] = _("{TRIANGLE_UPSIDE_DOWN}");
-            static const u8 sMarkX[] = _("{BIG_MULT_X}");
-            static const u8 sMarkCircle[] = _("{CIRCLE_HOLLOW}");
-            const u8 *mark = NULL;
-
-            // type effectiveness mark (B_SHOW_EFFECTIVENESS) on every damaging move's pill
-            if (B_SHOW_EFFECTIVENESS && !IsBattleMoveStatus(move))
+            switch (OrchidMoveEffectiveness(battler, move))
             {
-                switch (OrchidMoveEffectiveness(battler, move))
-                {
-                case EFFECTIVENESS_EXTREMELY_EFFECTIVE: mark = sMarkStar; break;
-                case EFFECTIVENESS_SUPER_EFFECTIVE:     mark = sMarkDot; break;
-                case EFFECTIVENESS_NOT_VERY_EFFECTIVE:  mark = sMarkTri; break;
-                case EFFECTIVENESS_MOSTLY_INEFFECTIVE:  mark = sMarkTriDown; break;
-                case EFFECTIVENESS_NO_EFFECT:           mark = sMarkX; break;
-                case EFFECTIVENESS_NORMAL:              mark = sMarkCircle; break;
-                default: break;
-                }
+            case EFFECTIVENESS_EXTREMELY_EFFECTIVE: mark = sMarkStar; break;
+            case EFFECTIVENESS_SUPER_EFFECTIVE:     mark = sMarkDot; break;
+            case EFFECTIVENESS_NOT_VERY_EFFECTIVE:  mark = sMarkTri; break;
+            case EFFECTIVENESS_MOSTLY_INEFFECTIVE:  mark = sMarkTriDown; break;
+            case EFFECTIVENESS_NO_EFFECT:           mark = sMarkX; break;
+            case EFFECTIVENESS_NORMAL:              mark = sMarkCircle; break;
+            default: break;
             }
-            OrchidDrawPPNotch(win, ox, oy, selected, moveInfo->currentPP[slot], moveInfo->maxPP[slot], mark);
         }
     }
-    CopyWindowToVram(win, COPYWIN_GFX); // tilemap is put once in MoveSelectionDisplayMoveNames
+    OrchidDrawStripText(slot, name, move != MOVE_NONE && gBattleResources->bufferA[battler][2] != TRUE,
+                        moveInfo->currentPP[slot], moveInfo->maxPP[slot], mark);
 }
 
 static void HandleInputChooseAction(enum BattlerId battler)
@@ -803,7 +793,6 @@ void HandleInputChooseTarget(enum BattlerId battler)
         {
             MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
         }
-        TryToAddMoveInfoWindow();
         DoBounceEffect(battler, BOUNCE_HEALTHBOX, 7, 1);
         DoBounceEffect(battler, BOUNCE_MON, 7, 1);
         EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
@@ -1030,7 +1019,6 @@ void HandleInputChooseMove(enum BattlerId battler)
 
     if (JOY_NEW(A_BUTTON) && !gBattleStruct->descriptionSubmenu)
     {
-        TryToHideMoveInfoWindow();
         PlaySE(SE_SELECT);
 
         enum MoveTarget moveTarget = GetBattlerMoveSelectionTargetType(battler, moveInfo->moves[gMoveSelectionCursor[battler]]);
@@ -1137,8 +1125,7 @@ void HandleInputChooseMove(enum BattlerId battler)
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, 0xFFFF);
             HideGimmickTriggerSprite();
             BtlController_Complete(battler);
-            TryToHideMoveInfoWindow();
-        }
+            }
     }
     else if (JOY_NEW(DPAD_LEFT) && !gBattleStruct->zmove.viewing)
     {
@@ -1227,13 +1214,7 @@ void HandleInputChooseMove(enum BattlerId battler)
         if (JOY_NEW(B_MOVE_DESCRIPTION_BUTTON) || JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
         {
             gBattleStruct->descriptionSubmenu = FALSE;
-            if (gCategoryIconSpriteId != 0xFF)
-            {
-                DestroySprite(&gSprites[gCategoryIconSpriteId]);
-                gCategoryIconSpriteId = 0xFF;
-            }
-
-            OrchidCloseMoveInfo();
+            OrchidCloseMoveInfo(); // also takes the category tag away
             PlaySE(SE_SELECT);
             if (B_SHOW_EFFECTIVENESS)
                 MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
@@ -1998,19 +1979,18 @@ static void MoveSelectionDisplayMoveNames(enum BattlerId battler)
     s32 i;
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
 
-    // Orchid UI: every move is a two-line pill (name, type icon, PP notch); the selected one is gold
+    // Orchid UI: every move is a strip (type icon, name, PP); the selected one turns gold
     sOrchidMoveBattler = battler;
     sOrchidMoveInfoSlot = 0;
-    LoadPalette(gOrchidBattleTrayMoves_Pal, BG_PLTT_ID(ORCHID_MOVES_BG_PAL), PLTT_SIZE_4BPP);
     gNumberOfMovesToChoose = 0;
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        OrchidDrawMovePill(battler, i, FALSE);
+        OrchidDrawMoveStrip(battler, i);
         PutWindowTilemap(B_WIN_MOVE_NAME_1 + i);
         if (moveInfo->moves[i] != MOVE_NONE)
             gNumberOfMovesToChoose++;
     }
-    CopyBgTilemapBufferToVram(0);
+    OrchidApplyMoveSelection(sOrchidMoveSel);
     OrchidSetTypeIcons(battler);
 }
 
@@ -2076,69 +2056,15 @@ static void TryMoveSelectionDisplayMoveDescription(enum BattlerId battler)
         MoveSelectionDisplayMoveDescription(battler);
 }
 
-// Orchid UI: Move Info opens inside the tray. One panel window (dark header strip with the type
-// icon, name, category icon and gold PWR / ACC values; light body with the description at a
-// 14 px pitch) covers the four pills; closing it puts the pill windows back.
-static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
+// Orchid UI: Move Info opens inside the tray (U1b). The header tab (type icon, name) takes the hint
+// tabs' place; the panel under it has the category tag, POWER / ACC. and the description. Closing
+// puts the strips and the hint tabs back.
+static u32 OrchidWrapDescription(const u8 *text, u32 fontId)
 {
-    static const u8 sPwr[] = _("PWR");
-    static const u8 sAcc[] = _("ACC");
-    static const u8 sDash[] = _("-");
-    static const u8 sNameColors[3] = {0, ORCHID_COL_WHITE, ORCHID_COL_INK};
-    static const u8 sValueColors[3] = {0, ORCHID_COL_SELECT_LIGHT, ORCHID_COL_SELECT_DARK};
-    static const u8 sLabelColors[3] = {0, ORCHID_COL_PANEL_DARK, 0};
-    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct*)(&gBattleResources->bufferA[battler][4]);
-    enum Move move = moveInfo->moves[gMoveSelectionCursor[battler]];
-    u16 pwr = GetMovePower(move);
-    u16 acc = GetMoveAccuracy(move);
-    enum DamageCategory cat = GetBattleMoveCategory(move);
-    u32 win = B_WIN_MOVE_DESCRIPTION;
-    u8 value[8];
-    const u8 *text;
-    const u8 *labels[2] = {sAcc, sPwr};
-    u16 values[2];
-    s32 x, i, vw, lw;
-    u8 *end;
+    u8 *end = StringCopy(gDisplayedStringBattle, text);
+    u32 i, lines = 1;
 
-    if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX))
-    {
-        // status moves become Max Guard, which has no power ("-" like any status move)
-        pwr = IsBattleMoveStatus(move) ? 0 : GetMaxMovePower(move, move);
-        move = GetMaxMove(battler, move);
-        acc = 0;
-    }
-    else if (gBattleStruct->zmove.viewing && !IsBattleMoveStatus(move)
-             && GetUsableZMove(battler, move) != MOVE_NONE)
-    {
-        // the Z view describes the Z-Move it shows (status Z-Moves keep the base move)
-        pwr = GetZMovePower(move);
-        move = GetUsableZMove(battler, move);
-        acc = 0;
-    }
-    values[0] = acc;
-    values[1] = pwr;
-
-    CopyToWindowPixelBuffer(win, gOrchidMoveInfoPanel_Gfx, ORCHID_MOVEINFO_WIN_W * ORCHID_MOVEINFO_WIN_H * TILE_SIZE_4BPP, 0);
-    AddTextPrinterParameterized4(win, FONT_NORMAL, ORCHID_MI_NAME_X, ORCHID_MI_NAME_Y, 0, 0, sNameColors, TEXT_SKIP_DRAW, GetMoveName(move));
-
-    // ACC then PWR, right to left: grey label + gold value ("-" like vanilla when < 2)
-    x = ORCHID_MI_VALUES_RIGHT;
-    for (i = 0; i < 2; i++)
-    {
-        if (values[i] < 2)
-            StringCopy(value, sDash);
-        else
-            ConvertIntToDecimalStringN(value, values[i], STR_CONV_MODE_LEFT_ALIGN, 3);
-        vw = GetStringWidth(FONT_SMALL, value, 0);
-        AddTextPrinterParameterized4(win, FONT_SMALL, x - vw, ORCHID_MI_VALUES_Y, 0, 0, sValueColors, TEXT_SKIP_DRAW, value);
-        lw = GetStringWidth(FONT_SMALL, labels[i], 0) + GetStringWidth(FONT_SMALL, gText_Space2, 0);
-        AddTextPrinterParameterized4(win, FONT_SMALL, x - vw - lw, ORCHID_MI_VALUES_Y, 0, 0, sLabelColors, TEXT_SKIP_DRAW, labels[i]);
-        x -= vw + lw + ORCHID_MI_VALUE_GAP;
-    }
-
-    // description re-wrapped to the panel (the data has line breaks for narrower boxes)
-    text = GetMoveDescription(move);
-    end = StringCopy(gDisplayedStringBattle, text);
+    // re-wrapped to the panel (the data has line breaks for narrower boxes)
     for (i = 0; gDisplayedStringBattle + i < end; i++)
     {
         if (gDisplayedStringBattle[i] != CHAR_NEWLINE)
@@ -2155,43 +2081,125 @@ static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
             gDisplayedStringBattle[i] = CHAR_SPACE;
         }
     }
-    BreakStringAutomatic(gDisplayedStringBattle, ORCHID_MI_DESC_W, 2, FONT_NORMAL, HIDE_SCROLL_PROMPT);
-    // FONT_NORMAL advances 16 px per line; -2 gives the 14 px pitch (the u8 wraps)
-    AddTextPrinterParameterized4(win, FONT_NORMAL, ORCHID_MI_DESC_X, ORCHID_MI_DESC_Y, 0, (u8)-2, sOrchidTextColors, TEXT_SKIP_DRAW, gDisplayedStringBattle);
-
-    PutWindowTilemap(win);
-    CopyWindowToVram(win, COPYWIN_FULL);
-
-    if (gCategoryIconSpriteId == 0xFF)
-        gCategoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 0, 0, 0);
-    gSprites[gCategoryIconSpriteId].x = x - 14 + 8; // 16x16, centred; ends 6 px before "PWR"
-    gSprites[gCategoryIconSpriteId].y = ORCHID_MI_CAT_Y + 8;
-    StartSpriteAnim(&gSprites[gCategoryIconSpriteId], cat);
-
-    sOrchidMoveInfoSlot = gMoveSelectionCursor[battler] + 1;
+    BreakStringAutomatic(gDisplayedStringBattle, ORCHID_MI_DESC_W, 3, fontId, HIDE_SCROLL_PROMPT);
+    for (i = 0; gDisplayedStringBattle[i] != EOS; i++)
+    {
+        if (gDisplayedStringBattle[i] == CHAR_NEWLINE || gDisplayedStringBattle[i] == CHAR_PROMPT_SCROLL
+         || gDisplayedStringBattle[i] == CHAR_PROMPT_CLEAR)
+        {
+            gDisplayedStringBattle[i] = CHAR_NEWLINE; // never wait for a button in here
+            lines++;
+        }
+    }
+    return lines;
 }
 
-// Put the move pills back over the Move Info panel.
+static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
+{
+    static const u8 sDash[] = _("-");
+    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct*)(&gBattleResources->bufferA[battler][4]);
+    u32 slot = gMoveSelectionCursor[battler];
+    enum Move move = moveInfo->moves[slot];
+    u16 pwr = GetMovePower(move);
+    u16 acc = GetMoveAccuracy(move);
+    enum DamageCategory cat = GetBattleMoveCategory(move);
+    const u8 *name;
+    u8 value[8];
+    u16 values[2];
+    u32 i, fontId, lines;
+
+    if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX))
+    {
+        // status moves become Max Guard, which has no power ("-" like any status move)
+        pwr = IsBattleMoveStatus(move) ? 0 : GetMaxMovePower(move, move);
+        move = GetMaxMove(battler, move);
+        acc = 0;
+    }
+    else if (gBattleStruct->zmove.viewing && !IsBattleMoveStatus(move)
+             && GetUsableZMove(battler, move) != MOVE_NONE)
+    {
+        // the Z view describes the Z-Move it shows (status Z-Moves keep the base move)
+        pwr = GetZMovePower(move);
+        move = GetUsableZMove(battler, move);
+        acc = 0;
+    }
+    values[0] = pwr;
+    values[1] = acc;
+
+    sOrchidMoveInfoSlot = slot + 1;
+    CopyToBgTilemapBufferRect(0, sOrchidMiTabTiles[1], 0, 40 + 11, 14, 3);
+    OrchidDrawPoolWindow(B_WIN_ORCHID_MI_NAME, sOrchidMiNameCells);
+    name = GetMoveName(move);
+    fontId = OrchidNameFont(name, ORCHID_MI_NAME_MAX);
+    AddTextPrinterParameterized4(B_WIN_ORCHID_MI_NAME, fontId, ORCHID_MI_NAME_X, ORCHID_MI_NAME_Y, 0, 0,
+                                 sOrchidTextColors, TEXT_SKIP_DRAW, name);
+    CopyWindowToVram(B_WIN_ORCHID_MI_NAME, COPYWIN_GFX);
+
+    OrchidDrawPoolWindow(B_WIN_MOVE_DESCRIPTION, sOrchidMoveInfoCells);
+    for (i = 0; i < 2; i++)
+    {
+        if (values[i] < 2)
+            StringCopy(value, sDash);
+        else
+            ConvertIntToDecimalStringN(value, values[i], STR_CONV_MODE_LEFT_ALIGN, 3);
+        AddTextPrinterParameterized4(B_WIN_MOVE_DESCRIPTION, FONT_SMALL, ORCHID_MI_VALUE_RIGHT - GetStringWidth(FONT_SMALL, value, 0),
+                                     i == 0 ? ORCHID_MI_POWER_Y : ORCHID_MI_ACC_Y, 0, 0, sOrchidTextColors, TEXT_SKIP_DRAW, value);
+    }
+
+    // two lines at FONT_NORMAL, else FONT_NARROW; the few that still need three go 13 px apart
+    fontId = FONT_NORMAL;
+    lines = OrchidWrapDescription(GetMoveDescription(move), fontId);
+    if (lines > 2)
+    {
+        fontId = FONT_NARROW;
+        lines = OrchidWrapDescription(GetMoveDescription(move), fontId);
+    }
+    if (lines > 2)
+        AddTextPrinterParameterized4(B_WIN_MOVE_DESCRIPTION, fontId, ORCHID_MI_DESC_X, ORCHID_MI_DESC3_Y, 0, (u8)-3,
+                                     sOrchidTextColors, TEXT_SKIP_DRAW, gDisplayedStringBattle);
+    else
+        AddTextPrinterParameterized4(B_WIN_MOVE_DESCRIPTION, fontId, ORCHID_MI_DESC_X, ORCHID_MI_DESC_Y, 0, 0,
+                                     sOrchidTextColors, TEXT_SKIP_DRAW, gDisplayedStringBattle);
+    CopyWindowToVram(B_WIN_MOVE_DESCRIPTION, COPYWIN_FULL);
+
+    // the category tag, 16x16, left of the POWER / ACC. labels
+    if (gCategoryIconSpriteId == 0xFF)
+    {
+        if (GetSpriteTileStartByTag(TAG_ORCHID_CATEGORY) == 0xFFFF)
+            LoadSpriteSheet(&sOrchidCategorySheet);
+        LoadSpritePalette(&sOrchidCategoryPal);
+        gCategoryIconSpriteId = CreateSprite(&sOrchidCategoryTemplate, ORCHID_MI_CAT_X + 8, ORCHID_MI_CAT_Y + 8, 0);
+    }
+    if (gCategoryIconSpriteId != MAX_SPRITES)
+        gSprites[gCategoryIconSpriteId].oam.tileNum = GetSpriteTileStartByTag(TAG_ORCHID_CATEGORY)
+                                                   + (cat == DAMAGE_CATEGORY_NONE ? 0 : cat - DAMAGE_CATEGORY_PHYSICAL) * 4; // physical, special, status
+    else
+        gCategoryIconSpriteId = 0xFF;
+}
+
+// Put the strips and the hint tabs back over Move Info.
 static void OrchidCloseMoveInfo(void)
 {
     u32 i;
 
+    sOrchidMoveInfoSlot = 0;
+    OrchidDestroyCategoryTag();
+    CopyToBgTilemapBufferRect(0, sOrchidMiTabTiles[0], 0, 40 + 11, 14, 3);
     for (i = 0; i < MAX_MON_MOVES; i++)
         PutWindowTilemap(B_WIN_MOVE_NAME_1 + i);
-    CopyBgTilemapBufferToVram(0);
-    sOrchidMoveInfoSlot = 0;
+    OrchidApplyMoveSelection(sOrchidMoveSel);
 }
 
 void MoveSelectionCreateCursorAt(u8 cursorPosition, u8 baseTileNum)
 {
     if (cursorPosition < MAX_MON_MOVES)
-        OrchidDrawMovePill(sOrchidMoveBattler, cursorPosition, TRUE);
+        OrchidApplyMoveSelection(cursorPosition);
 }
 
 void MoveSelectionDestroyCursorAt(u8 cursorPosition)
 {
-    if (cursorPosition < MAX_MON_MOVES)
-        OrchidDrawMovePill(sOrchidMoveBattler, cursorPosition, FALSE);
+    if (cursorPosition == sOrchidMoveSel)
+        OrchidApplyMoveSelection(0xFF);
 }
 
 void ActionSelectionCreateCursorAt(u8 cursorPosition, u8 baseTileNum)
@@ -2201,7 +2209,7 @@ void ActionSelectionCreateCursorAt(u8 cursorPosition, u8 baseTileNum)
 
 void ActionSelectionDestroyCursorAt(u8 cursorPosition)
 {
-    // nothing to erase: ActionSelectionCreateCursorAt redraws the whole button panel
+    // nothing to erase: ActionSelectionCreateCursorAt redraws the whole menu
 }
 
 void CB2_SetUpReshowBattleScreenAfterMenu(void)
@@ -2474,7 +2482,6 @@ void PlayerHandleChooseMove(enum BattlerId battler)
 
         InitMoveSelectionsVarsAndStrings(battler);
         gBattleStruct->gimmick.playerSelect = FALSE;
-        TryToAddMoveInfoWindow();
 
         AssignUsableZMoves(battler, moveInfo->moves);
         gBattleStruct->zmove.viable = (gBattleStruct->zmove.possibleZMoves[battler] & (1u << gMoveSelectionCursor[battler])) != 0;
@@ -2801,12 +2808,12 @@ static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum Bat
 {
     u32 i;
 
-    // Orchid UI: every pill carries its own mark (OrchidDrawMovePill works it out), so redraw them
-    // all when the target may have changed. The Z view owns the pills, also while its target is
+    // Orchid UI: every strip carries its own mark (OrchidDrawMoveStrip works it out), so redraw them
+    // all when the target may have changed. The Z view owns the strips, also while its target is
     // picked (viewing is cleared by then).
     if (gBattleStruct->zmove.viewing
         || (gBattleStruct->gimmick.playerSelect && gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE))
         return;
     for (i = 0; i < gNumberOfMovesToChoose && i < MAX_MON_MOVES; i++)
-        OrchidDrawMovePill(battler, i, i == gMoveSelectionCursor[battler]);
+        OrchidDrawMoveStrip(battler, i);
 }

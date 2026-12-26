@@ -24,12 +24,16 @@ from mock_battle_bw2 import (INK, WHITE, PANEL, SHADE, NAVY, NAVY_DARK, NAVY_LIG
                              centre_y, caps_y, edge_of, up)
 
 LOOK = "T1"
+BUILD = False                    # True: T2 in the in-game geometry (T2_BUILD)
 PITCH = 16                       # normal font line pitch
 
 
-def arrow(lay, x, y, col, dark):
-    """Gen 3's 'more text' arrow, pointing down: 7 wide, 4 tall (light face, dark underside)."""
-    rows = ("xxxxxxx", ".xxxxx.", "..xxx..", "...x...")
+ARROWS = {4: ("xxxxxxx", ".xxxxx.", "..xxx..", "...x..."), 3: ("xxxxx", ".xxx.", "..x.."), 2: ("xxxxx", ".xxx.")}
+
+
+def arrow(lay, x, y, col, dark, h=4):
+    """Gen 3's 'more text' arrow, pointing down (light face, dark underside and right edge)."""
+    rows = ARROWS[h]
     for j, r in enumerate(rows):
         last = r.rindex("x")
         for i, ch in enumerate(r):
@@ -39,16 +43,24 @@ def arrow(lay, x, y, col, dark):
 
 ARROW_W, ARROW_H = 7, 4
 
+# T2 as built (U1b): the battle text window is 4 tiles at rows 15-18 (y 120-151) and is cleared to
+# solid white, so the white tier must cover those rows and two lines start at the window top.
+# Box 117..158 (2 tray rows above, 1 below), white tier to the seam, a navy rail under it.
+T2_BUILD = dict(top=117, seam=152, pitch=13, arrow_h=3)
 
-def text_block(lay, x, it, ib, lines, fg, sh):
-    """Lines in the normal font centred as a group in rows it..ib; returns (points, (top, bottom))."""
+
+def text_block(lay, x, it, ib, lines, fg, sh, pitch=None, y=None):
+    """Lines in the normal font centred as a group in rows it..ib (or from cell top y); returns
+    (points, (top, bottom), y)."""
     t, b, d = FONT_BOX[("normal", False)]
-    n = len(lines)
-    y = centre_y(it, ib, t, (n - 1) * PITCH + d)
+    n = max(1, len(lines))
+    pitch = pitch or PITCH
+    if y is None:
+        y = centre_y(it, ib, t, (n - 1) * pitch + d)
     with grab() as pts:
         for i, line in enumerate(lines):
-            text(lay, x, y + i * PITCH, line, fg, sh, font="normal")
-    return pts, (y + t, y + (n - 1) * PITCH + d), y
+            text(lay, x, y + i * pitch, line, fg, sh, font="normal")
+    return pts, (y + t, y + (n - 1) * pitch + d), y
 
 
 def msg_box(lay, x0, x1, y0, y1, lines, who="message", more=False):
@@ -66,9 +78,12 @@ def msg_box(lay, x0, x1, y0, y1, lines, who="message", more=False):
             apart("T1 %s text / arrow" % who, pts, pa)
         return m
     if LOOK == "T2":
+        g = T2_BUILD if BUILD else None
+        if g:
+            y0 = g["top"]
         rail_h = 9                                   # navy rail rows (incl. its outline)
         whole = poly_mask(x0, x1, y0, y1, right=6, right_dir="/")
-        seam = y1 - rail_h + 1
+        seam = g["seam"] if g else y1 - rail_h + 1
         upper = {p for p in whole if p[1] <= seam}
         lower = {p for p in whole if p[1] >= seam}
         fill(lay, upper, WHITE, INK, WHITE, PANEL)
@@ -76,14 +91,18 @@ def msg_box(lay, x0, x1, y0, y1, lines, who="message", more=False):
         for (x, y) in whole:
             if y == seam:
                 lay.set(x, y, INK)
-        pts, rows, _ = text_block(lay, x0 + 8, y0 + 1, seam - 1, lines, INK, SHADE)
-        chk("T2 %s text" % who, upper, pts, rows)
+        if lines:
+            pts, rows, _ = text_block(lay, x0 + 8, y0 + 1, seam - 1, lines, INK, SHADE,
+                                      pitch=g["pitch"] if g else None, y=120 if g else None)
+            chk("T2 %s text" % who, upper, pts, rows)
         if more:
+            ah = g["arrow_h"] if g else ARROW_H
+            aw = len(ARROWS[ah][0])
             inner = lower - edge_of(lower)
             xs = [x for (x, y) in inner]
-            ay = centre_y(seam + 1, y1 - 1, 0, ARROW_H - 1)
+            ay = centre_y(seam + 1, y1 - 1, 0, ah - 1)
             with grab() as pa:
-                arrow(lay, max(xs) - 6 - ARROW_W + 1, ay, GOLD, GOLD_DARK)
+                arrow(lay, max(xs) - 6 - aw + 1, ay, GOLD, GOLD_DARK, ah)
             chk("T2 %s arrow in rail" % who, lower, pa)
         return whole
     # T3 navy

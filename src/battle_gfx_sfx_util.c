@@ -694,7 +694,6 @@ bool8 BattleLoadAllHealthBoxesGfx(u8 state)
     {
         LoadSpritePalette(&gSpritePalette_EnemyShadow);
         LoadOrchidHealthboxGfx();
-        CategoryIcons_LoadSpritesGfx();
     }
     if (state < 2)
         return FALSE;

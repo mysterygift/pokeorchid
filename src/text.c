@@ -15,6 +15,7 @@
 #include "string_util.h"
 #include "text.h"
 #include "window.h"
+#include "battle_bg.h"
 #include "constants/songs.h"
 #include "constants/speaker_names.h"
 
@@ -1208,6 +1209,12 @@ void TextPrinterDrawDownArrow(struct TextPrinter *textPrinter)
         {
             textPrinter->utilityCounter--;
         }
+        else if (OrchidTrayDownArrow(textPrinter->printerTemplate.windowId, 1 + ((textPrinter->downArrowYPosIdx >> 1) & 1)))
+        {
+            // Orchid UI: the battle message box keeps its arrow in the rail under the text
+            textPrinter->utilityCounter = 8 * GetPlayerTextSpeedModifier();
+            textPrinter->downArrowYPosIdx++;
+        }
         else
         {
             FillWindowPixelRect(
@@ -1250,6 +1257,8 @@ void TextPrinterDrawDownArrow(struct TextPrinter *textPrinter)
 
 void TextPrinterClearDownArrow(struct TextPrinter *textPrinter)
 {
+    if (OrchidTrayDownArrow(textPrinter->printerTemplate.windowId, 0))
+        return;
     FillWindowPixelRect(
         textPrinter->printerTemplate.windowId,
         textPrinter->printerTemplate.color.background << 4 | textPrinter->printerTemplate.color.background,
@@ -1685,11 +1694,13 @@ static u16 RenderText(struct TextPrinter *textPrinter)
             if (textPrinter->scrollDistance < scrollSpeed)
             {
                 ScrollWindow(textPrinter->printerTemplate.windowId, 0, textPrinter->scrollDistance, PIXEL_FILL(textPrinter->printerTemplate.color.background));
+                OrchidTrayTextScrolled(textPrinter->printerTemplate.windowId, textPrinter->scrollDistance);
                 textPrinter->scrollDistance = 0;
             }
             else
             {
                 ScrollWindow(textPrinter->printerTemplate.windowId, 0, scrollSpeed, PIXEL_FILL(textPrinter->printerTemplate.color.background));
+                OrchidTrayTextScrolled(textPrinter->printerTemplate.windowId, scrollSpeed);
                 textPrinter->scrollDistance -= scrollSpeed;
             }
 
