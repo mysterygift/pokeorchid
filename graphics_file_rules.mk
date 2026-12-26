@@ -54,9 +54,6 @@ $(UNUSEDGFXDIR)/redyellowgreen_frame.bin: $(UNUSEDGFXDIR)/red_frame.bin \
                                           $(UNUSEDGFXDIR)/blank_frame.bin
 	@cat $^ >$@
 
-$(BATINTGFXDIR)/ability_pop_up.4bpp: %.4bpp: %.png
-	$(GFX) $< $@ -mwidth 8 -mheight 4
-
 $(JPCONTESTGFXDIR)/composite_1.4bpp: $(JPCONTESTGFXDIR)/frame_1.4bpp \
                                      $(JPCONTESTGFXDIR)/floor.4bpp \
                                      $(JPCONTESTGFXDIR)/frame_2.4bpp \
