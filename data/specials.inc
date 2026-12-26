@@ -674,6 +674,12 @@ gSpecials::
 	def_special FrigoCave_SetIce
 	def_special Tanoby_CheckWord
 	def_special Tanoby_CountLetters
+	def_special Tanoby_ChamberLetters
+	def_special Tanoby_CheckWake
+	def_special Tanoby_SetAwake
+	def_special Tanoby_CountAwake
+	def_special Tanoby_DrawChamber
+	def_special Tanoby_DrawHeartLight
 	@ Orchid: Cassia's table at the Juran City casino (src/tarot.c)
 	def_special Tarot_StartRun
 	def_special Tarot_EndRun
@@ -692,3 +698,9 @@ gSpecials::
 	def_special PalmQuests_CountHeard
 	def_special PalmQuests_IsHeard
 	def_special PalmQuests_IsBackFromTiksi
+	def_special PalmQuests_CornerOpen
+	def_special PalmQuests_DrawWall
+	def_special PalmQuests_ShowWallPhotos
+	def_special NightSafari_DrawFeeders
+	def_special NightSafari_GetFeederInFront
+	def_special NightSafari_StockFeeder

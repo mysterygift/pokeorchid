@@ -1,0 +1,138 @@
+// Mt. Batok (G19, plan A): UpperFace. Built by dev_scripts/g19_batok/plan_a (stage.py draws the map, install.py the events).
+mapscripts MtBatok_UpperFace_MapScripts {
+    // G17: Jirachi (FLAG_TEMP_11) is only out during its scene at the White Rock
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_11)
+    }
+}
+
+// --- G19: dev_scripts/g19_batok/plan_a/install.py (generated) ---
+
+script MtBatok_UpperFace_EventScript_Faridah {
+    trainerbattle_single(TRAINER_FARIDAH, MtBatok_UpperFace_Text_FaridahIntro, MtBatok_UpperFace_Text_FaridahDefeat)
+    msgbox(format("Go on, the summit's just ahead."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_UpperFace_Text_FaridahIntro {
+    format("The top of Batok! Almost. One more battle.")
+}
+
+text MtBatok_UpperFace_Text_FaridahDefeat {
+    format("You've earned the view.")
+}
+
+script MtBatok_UpperFace_EventScript_Shanti {
+    trainerbattle_single(TRAINER_SHANTI, MtBatok_UpperFace_Text_ShantiIntro, MtBatok_UpperFace_Text_ShantiDefeat)
+    msgbox(format("Have you seen the white rock? People make wishes there."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_UpperFace_Text_ShantiIntro {
+    format("Last shelf before the top. Last chance to stop you!")
+}
+
+text MtBatok_UpperFace_Text_ShantiDefeat {
+    format("No stopping you, then.")
+}
+
+script MtBatok_UpperFace_EventScript_Goh {
+    trainerbattle_single(TRAINER_GOH_BATOK, MtBatok_UpperFace_Text_GohIntro, MtBatok_UpperFace_Text_GohDefeat)
+    msgbox(format("The summit is just past the last stairs."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_UpperFace_Text_GohIntro {
+    format("Few people make it this high. Show me why you did.")
+}
+
+text MtBatok_UpperFace_Text_GohDefeat {
+    format("Now I know why.")
+}
+
+script MtBatok_UpperFace_EventScript_Zainal {
+    trainerbattle_single(TRAINER_ZAINAL, MtBatok_UpperFace_Text_ZainalIntro, MtBatok_UpperFace_Text_ZainalDefeat)
+    msgbox(format("There's a quiet spot at the east end of the top shelf."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_UpperFace_Text_ZainalIntro {
+    format("Rangers patrol all the way to the summit. Ready?")
+}
+
+text MtBatok_UpperFace_Text_ZainalDefeat {
+    format("Ready, and then some.")
+}
+
+script MtBatok_UpperFace_EventScript_Rajan {
+    trainerbattle_single(TRAINER_RAJAN_BATOK, MtBatok_UpperFace_Text_RajanIntro, MtBatok_UpperFace_Text_RajanDefeat)
+    msgbox(format("The path ducks into the rock twice more."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_UpperFace_Text_RajanIntro {
+    format("Thin air up here! Breathe deep and battle!")
+}
+
+text MtBatok_UpperFace_Text_RajanDefeat {
+    format("Out of breath. You?")
+}
+
+// The White Rock (G19). G17: bring the Wish Tag and Jirachi comes. It comes back every time until it's caught.
+// (Edited by hand: never rerun dev_scripts/g19_batok/plan_a/install.py --write, which would put the old sign back.)
+script MtBatok_UpperFace_EventScript_WhiteRock {
+    lockall
+    if (flag(FLAG_CAUGHT_JIRACHI) || !checkitem(ITEM_WISH_TAG)) {
+        msgbox(format("A small white rock, smooth and oddly warm to the touch."))
+        releaseall
+        end
+    }
+    msgbox(format("A small white rock, smooth and oddly warm to the touch.\pThe Wish Tag is fluttering, though there's no wind. Tie it to the rock?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        releaseall
+        end
+    }
+    closemessage
+    playse(SE_M_HEAL_BELL)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    waitse
+    delay(20)
+    addobject(LOCALID_BATOK_JIRACHI)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8005) == 9) {
+        // you're standing just above the rock: it stops a square higher, in front of you
+        applymovement(LOCALID_BATOK_JIRACHI, MtBatok_UpperFace_Movement_JirachiDown5)
+    } else {
+        applymovement(LOCALID_BATOK_JIRACHI, MtBatok_UpperFace_Movement_JirachiDown6)
+    }
+    waitmovement(0)
+    delay(20)
+    playmoncry(SPECIES_JIRACHI, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_JIRACHI, 70)
+    special(BattleSetup_StartLegendaryBattle)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_JIRACHI)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_BATOK_JIRACHI)
+    setflag(FLAG_TEMP_11)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (!flag(FLAG_CAUGHT_JIRACHI)) {
+        msgbox(format("Jirachi floated up into the sky. The Wish Tag blew loose and fluttered back to you."))
+    }
+    releaseall
+}
+
+movement MtBatok_UpperFace_Movement_JirachiDown6 {
+    walk_slow_down * 6
+}
+
+movement MtBatok_UpperFace_Movement_JirachiDown5 {
+    walk_slow_down * 5
+}
+// --- end G19 ---

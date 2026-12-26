@@ -1,0 +1,14 @@
+{
+  "MtBatok_LowerFace": {
+    "weather": "WEATHER_SUNNY",
+    "music": "MUS_MT_CHIMNEY"
+  },
+  "MtBatok_UpperFace": {
+    "weather": "WEATHER_SUNNY_CLOUDS",
+    "music": "MUS_MT_CHIMNEY"
+  },
+  "MtBatok_Summit": {
+    "weather": "WEATHER_SUNNY_CLOUDS",
+    "music": "MUS_MT_CHIMNEY"
+  }
+}

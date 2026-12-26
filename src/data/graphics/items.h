@@ -1922,6 +1922,10 @@ const u32 gItemIcon_StorageKey[] = INCGFX_U32("graphics/items/icons/storage_key.
 const u32 gItemIcon_KeyToRoom1[] = INCGFX_U32("graphics/items/icons/key_to_room_1.png", ".4bpp.smol");
 const u16 gItemIconPalette_Key[] = INCGFX_U16("graphics/items/icon_palettes/key.pal", ".gbapal");
 
+// Orchid G13: the Alph Key, an old stone key with the Unown eye in its bow (dev_scripts/g13_unown/art.py key_icon, V2)
+const u32 gItemIcon_AlphKey[] = INCGFX_U32("graphics/items/icons/alph_key.png", ".4bpp.smol");
+const u16 gItemIconPalette_AlphKey[] = INCGFX_U16("graphics/items/icon_palettes/alph_key.pal", ".gbapal");
+
 const u32 gItemIcon_KeyToRoom2[] = INCGFX_U32("graphics/items/icons/key_to_room_2.png", ".4bpp.smol");
 
 const u32 gItemIcon_KeyToRoom4[] = INCGFX_U32("graphics/items/icons/key_to_room_4.png", ".4bpp.smol");

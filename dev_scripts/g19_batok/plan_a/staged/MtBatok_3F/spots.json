@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "x": 21,
+      "y": 8
+    },
+    {
+      "x": 15,
+      "y": 18
+    },
+    {
+      "x": 3,
+      "y": 23
+    }
+  ],
+  "hidden_items": [
+    {
+      "x": 33,
+      "y": 4
+    }
+  ],
+  "trainers": [
+    {
+      "x": 30,
+      "y": 6,
+      "sprite": "people/hiker"
+    },
+    {
+      "x": 6,
+      "y": 20,
+      "sprite": "people/camper"
+    },
+    {
+      "x": 24,
+      "y": 23,
+      "sprite": "people/black_belt"
+    }
+  ],
+  "people": [],
+  "strength_boulders": [],
+  "white_rock": [],
+  "note": "Trainer count, who is at the summit, items and wild tables are still open with the owner: these are the mockup's spots."
+}

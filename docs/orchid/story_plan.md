@@ -60,8 +60,8 @@ the owner to check:
   Surf; let loose after Matt in the control tower.
 - **Parcels:** tunnels a Leaf Stone, pond a Prism Scale (and the King's Rock when it opens), warning a Scope Lens, farm a
   Miracle Seed, sea a Mystic Water, let loose an Ability Capsule.
-- **Nudges:** the old man in Tosa Port, the Moongrove marsh (Feebas), Pinestamp's market days, the diver on the Pokétopia
-  Coast Road. Place changes: the Tosa Rail worker in the tunnels (fans and clean lamps), the scientist at the North
+- **Nudges:** the old man in Tosa Port, the Moongrove marsh (Feebas), the Rangers' meadow (it was Pinestamp's market days
+  until the meadow was built), the diver on the Pokétopia Coast Road. Place changes: the Tosa Rail worker in the tunnels (fans and clean lamps), the scientist at the North
   Reserve ponds (the Poliwag sing again).
 - **The farm** counts Seng's harvest lesson or Deng's first ranch hatchling; Palm hears it by phone, not in person.
 - **The Railway Tunnels' wild table:** Toxel and Galarian Weezing were 1% each; two Koffing slots became Toxel (Lv 8-10)
@@ -69,8 +69,20 @@ the owner to check:
 - **One catch per species, by Pokédex number:** a Kanto Rattata or Weezing caught anywhere counts for the tunnels.
 - **Levels:** the Absol is Lv 30, the Stunfisk Lv 42.
 - **The evening** is a fade and "That evening..." when you walk in, so nobody waits for the real clock.
-- **Not built (needs a map, so mockups first):** B, a Ranger opening a closed corner of a reserve. The findings wall has
-  no pictures yet: it reads as a sign on the bare right half of the centre's back wall.
+- **Ranger corners (V2 of the mockups, 25 December; `dev_scripts/g7_palm_quests/install_corners.py`, already run).** Two
+  clearings cut into existing woods, no new tiles: the frogs' hollow in the North Tosa Reserve (cells 4-15, rows 89-97, all
+  six of its layouts) opens with the pond finding, and the meadow in the South Tosa Reserve (32-45, 39-47) with the farm
+  finding. A Ranger stands in each gap until then and steps aside when you speak to them (or already stands aside when
+  you arrive). Each corner has its own wild table, the map's next one in `wild_encounters.json`, picked by
+  `PalmQuests_InCorner()` in `GetCurrentMapWildMonHeaderId`: the hollow has Shelmet and Karrablast (found nowhere else in
+  Tosa), Poliwag, Politoed in the water; the meadow has released farm Pokémon, Wooloo and Dubwool, Mareep, Smoliv, Skiddo,
+  Miltank. Never rerun the installer: it refuses once the woods are gone.
+- **Findings wall (V2, with each Pokémon a still sprite in its own colours; `install_wall.py`).** Six pinned photo cards
+  over cells 12-20 of the back wall, one for each finding heard; until then, a pin hole. The cards are tiles in the wall's
+  palette, with a backdrop colour behind a window left open in the top layer; the Pokémon (Koffing, Politoed, Absol,
+  Combee for the farm, Corsola, Galarian Stunfisk) are plain sprites, not objects (the room is near the limit of 16), made
+  by the map's ON_RESUME. The two pot plants under the wall went. Sprite palettes: at worst 15 of 16 (all 14 people,
+  the player, a follower, field effects and six photos), proven headless with every one of the 64 sets of findings.
 
 **What they give you (decided 18 December: a mix of A and B)**
 
@@ -223,6 +235,25 @@ his ship, and a team that suits him in place of the carrot eaters. The farm's ow
 | The Industrial Park | Pak | His bank's name is on Marlin Co.'s loan (agreed with the water plant session: Marlin Co. is Torrent's front) |
 | City Hall, after Larry | All three | The evening, with the key card |
 
+**What G8 built (25 December; proven in the headless emulator, `dev_scripts/g8_tycoons/play.py`).** Choices made for the
+owner, each easy to change:
+
+- **Choi's company is Meridian Lines,** a gold star with four points like a compass. His ships are the Meridian Star (C1)
+  and the Meridian Dusk (C2). The trail is crates with the star: a silk net in Telok, empty crates with air holes in the
+  hold, empty crates washing up in Tiksi. The man whose life is in pieces is **Bakri**, the deckhand who lost the crate,
+  sitting in Telok after C1. Choi's teams are dark and dragon types, topping out at 74 as before. His battle picture
+  still holds a carrot: two versions without it are mocked up (`dev_scripts/g8_tycoons/mockups/`), not installed.
+- **P1's middle is magnets and cable** bought in Tosa and shipped to Holon, the parts for the tower. The sellers' pets
+  are Probopass, Sylveon and Magnezone; Soren is a Scientist, so Holon isn't named early; the Krabby gift is gone and its
+  flag is free. **Receipts** is one key item in Letter's old id (732). Since G14, P1 ends without a word: Stern names Holon at his house, after Matt.
+- **Pak's bank is the Tosa Mercantile Bank.** Its loan is in Marlin Co.'s files (Unit 1's office); its man lends the
+  umbrella in Timah City after Hana; Pak hands over the umbrella's bill at City Hall's dinner (¥10, interest ¥140).
+- **Lee** is at his mother's stall while the casino is still shut, once. Tosa Port's moving crate plays once, before C1.
+- **The evening:** each Tycoon is at the dinner until his story's done; their lines know the water story and what the
+  player has seen of them. **With no farm,** the card opens the side door, Lee in the office has never met the player,
+  the airport farewell has its own line, and Lee never turns up at Pinestamp's market afterwards. Nothing in the casino's
+  back rooms asks about the farm. Pinestamp's pitch and festival become reachable once Lee's gone, farm or not.
+
 ## 6. Tiksi (decided)
 
 ### What Matt wants
@@ -286,6 +317,23 @@ further Matt goes, the less she can follow him. She tells him it isn't what he (
 
 **Changes to what's built (X9):** the netted pool and "the lion of the sea" go, and Matt's reason changes. Regigigas could
 be met later at the Temple, once you have all five giants with you.
+
+### As built in G10 (26 December 2026)
+
+Scripts in the Tiksi maps; proof `dev_scripts/g10_tiksi/play.py` (every beat in order, then Merapura and the floors
+afterwards). The owner hasn't played it.
+- **Beats 1 to 16** are all in. Ines (Gavani's Guardian) tells beat 3 when you come out of Gavani Path after the giant.
+  Maren (now a woman) keeps the Mural Hall, and the sixth mural is painted over. Rimba's cages are crates.
+- **The Torrent pass is a flag,** not a key item. The impostor drops it at the Lodge. Haru then leaves Base Camp and
+  meets you at the North Face cave, where you and he battle the two guards together (three Pokémon each, as at
+  Ferrum Shrine). After that the 2F pocket opens with the Sneasler climb.
+- **Shelly** is on the West Face above Ferrum Shrine until you talk to her. Rimba needs that talk first, and the Peak
+  needs Rimba.
+- **The Temple** has Silph's signal machine (V1, Silph's set, the owner's pick). Matt's reason is Regigigas. The pool
+  isn't netted any more, but Merapura rises from it exactly as before once Matt is gone; the text only hints at it
+  ("something in the pool turned over once").
+- **Not built: Regigigas.** Proposed: met at the Temple hall once you have all five giants in your party, behind the
+  machine's empty place.
 
 ### Where the false President goes (decided: the Snowbound Lodge)
 
@@ -372,6 +420,12 @@ It opens once Faba is beaten in Holon. **The owner's story (18 December):**
 **For the builders:** the item list has no free numbers, so the Alph Key is either a flag that the scenes and the Delta's
 door check, or it takes the place of a key item that nothing gives. The library's Unown book is just flavour now.
 
+**Built (G13, 25 December), scripting only; the new art waits for the owner's picks.** See `g13_unown.md`. The call waits
+for `FLAG_HOLON_FABA_DEFEATED` (already set by Faba's battle; **G16 keeps setting it**), `FLAG_CYNTHIA_BEATEN_AT_LAKE`
+(she's at the café only after Holon Lake) and Seven Island's open chambers. Each chamber wakes once the player owns all
+of its letters; all seven open the Heart under Viapois, where the ring leaves the Alph Key (`ITEM_ALPH_KEY`, in the place
+of the Key to Room 1). Tanoby Delta's five doors stay sealed until it.
+
 ## 9. Holon (decided in outline, 18 December)
 
 **The owner's notes:** Holon's story should lean on the Holon of the Pokémon Trading Card Game. No Delta Pokémon are seen
@@ -431,6 +485,17 @@ which ties in with Eight Island's Lab.
    kept apart from the troubles of the world and protected by an energy that wells up from its Power Spots. He has kept
    it secret for thirty years. He sails you there himself from Wavebreak, because the old sailor's boat now waits for the
    Sevii Arc.
+
+**As built in G14 (26 December 2026):**
+- **Beats 1 and 2** happen together, the first time you sail home from Furong after Matt, or at Wavebreak's dock if you
+  came back another way. Stern looks at your lead Pokémon, then takes you straight to his house: **Corral City's House
+  2**, where the sailor lodger lives. `FLAG_STERN_INVITED`.
+- **Beat 3:** he unrolls the map. He found it at seventeen in an old sea chest, and a typhoon later took him through
+  the reefs it shows (matching Pak's story, if you've heard it). He names Holon and the Power Spots, and leaves for his
+  ship. `FLAG_VOYAGE_HOLON`.
+- **Wavebreak:** Stern now asks Tiksi, Holon or Not now. Holon needs the Import License; without it he sends you to
+  City Hall. At Mirage Forest's jetty Stern (in place of the old sailor) takes you home.
+- **No password:** `DELTA` is gone from the old sailor's voyages. In P1 Stern tells of the island but keeps its name.
 
 **This changes Tycoon Pak's first part (P1),** which is built: Delta Pokémon are sold in Tosa there, and Holon's word comes
 from Stern at the end of it. P1 needs a new middle with no Delta Pokémon in it. Pak's link to Holon stays, as the money
@@ -498,6 +563,32 @@ back the same way.
 **Item ids:** the Wish Tag needs one, and there are none free, so it takes the place of an unused vanilla key item (like
 the Import License and the receipt in section 9).
 
+**Built (G17, 26 December; branch `claude/g17-jirachi-deoxys`, proved headless, the owner hasn't played it):**
+- **The Wish Tag** is item 737 (was the Scanner), with the Cleanse Tag's picture in the Spell Tag's colours. The old woman
+  raking gravel on the Boardwalk (41, 27) gives it once all three are gone for good, by G8's checks: Lee has flown (the Juran
+  casino's state is GONE or later), Choi is finished (`FLAG_TYCOON_CHOI_FINISHED`) and Pak's last battle is won
+  (`TRAINER_PAK_LAST`). After that she only says where the White
+  Rock is.
+- **Jirachi:** at the White Rock (Upper Face, 30, 10) with the Tag, yes to "Tie it to the rock?" turns the screen white,
+  and Jirachi floats down six squares and battles at Lv 70. If you run, or it faints, it floats away and the Tag blows
+  back to you; it comes again each time until caught.
+- **The meteorite falls** the first time you are on Six Island or in Ruin Valley after the Sevii arc ends
+  (`FLAG_SEVII_ARC_FINISHED`): a streak of light, a crash and a shake. Ruin Valley's south-east dead end (the Sun Stone
+  corner, behind Strength boulders as in FireRed) splits open at (42, 30) into its own small map,
+  `SixIsland_MeteorCrater` (26 x 24). The meteorite at the bottom is the owner's pick, **V2, rounded**
+  (`dev_scripts/g17_legends/install.py`, mockups in `dev_scripts/g17_legends/mockups/`).
+- **The triangle** stands on Birth Island's eleven squares (moved two west), with Birth Island's own step limits.
+  Walking too far sends it back to the start. On the last touch it breaks and the Attack Form comes down.
+- **Four battles:** Attack, Defense and Speed at Lv 72 refuse every Poké Ball (`FLAG_WILD_NO_CATCHING`, claimed for
+  `WE_FLAG_NO_CATCHING`). The Normal Form at Lv 75 can be caught. **Choices for the owner to change:** a form you beat
+  changes into the next and waits (so you can heal); a form you run from or lose to stays the same; the Normal Form comes
+  back on every visit until caught.
+- **Flags:** 0x14F Wish Tag received, 0x150 Jirachi caught, 0x151 no catching, 0x139 the meteorite fell, 0x137/0x136
+  Attack/Defense beaten, 0x11E Speed beaten, 0x11D Deoxys caught. The objects use temp flags. No item-ball flags.
+- **Tests:** `dev_scripts/g17_legends/play.py` (tag, jirachi, fall, fall_rv, crater: 59 checks, all pass). Never rerun
+  G19's `install.py --write`, and don't rerun G17's `install.py --write` after Porymap edits to the crater or Ruin Valley:
+  it rewrites both maps. What it packed into the Sevii tileset is in `dev_scripts/g17_legends/installed.json`.
+
 ## 11. Mew in the Faraway Forest (G18, decided, 25 December)
 
 **The owner's words:** "there's also a mew encounter that should happen in [Holon] – in the Faraway Forest", and, asked
@@ -558,8 +649,56 @@ summit", and "this phase should flesh out the interiors of the mt maps properly 
 tiles of Mt. Chimney, Meteor Falls and Kantu Peak before drawing anything new; any new tile gets its V1 and V2 passes. Long
 routes stay long. The player is never locked in: every water room and dead end has a way back out on foot.
 
-**To settle with the owner:** how many new floors and outside maps (four to six in all is a guess), what's at the summit
-besides the view, and whether the summit has a Trainer worth climbing for.
+**Settled with the owner (25 December):** plan A, six new maps; the five caves re-laid as drawn; every Trainer spot filled;
+Meru at the summit; the east side's wild Pokémon at Lv 32-42; the water species, weather and music as on the sheet; the
+White Rock is Mossdeep's small white rock, recoloured, in a nook.
+
+**What was built (25 December, G19).** Mockups, staging and install scripts are in `dev_scripts/g19_batok/`
+(`plan_a/INSTALL.md` has the details).
+
+- **Six new maps** in a map group of their own (`gMapGroup_MtBatok`; group 8 is full), all on `gTileset_General` +
+  `gTileset_Cave`:
+
+  | Map | Size | Joins |
+  |---|---|---|
+  | `MtBatok_East_3F` | 40 × 30 | East 2F's new ladder, the Lower Face |
+  | `MtBatok_LowerFace` | 36 × 44 | East 3F, East 4F (outside: pools and short falls down the face) |
+  | `MtBatok_East_4F` | 30 × 24 | the Lower Face, the Upper Face |
+  | `MtBatok_UpperFace` | 32 × 40 | East 4F, two tunnels through the Crevice, the Summit over its top edge |
+  | `MtBatok_Crevice` | 28 × 14 | two short tunnels between the Upper Face's shelves |
+  | `MtBatok_Summit` | 28 × 22 | the Upper Face |
+
+- **The five old caves re-laid** as real caves, every old warp on its old square. East 2F has a new ladder up at (35, 3),
+  behind two Strength boulders, so the climb starts behind G2's rock Pokémon, which stay where they are. So does the
+  Strength hiker.
+- **34 Trainers**, in mountain classes with Tosa names and no rematches:
+  - west side Lv 12-16, east side 32-35, the climb 34-39;
+  - **Meru** at the summit: a one-off sparring battle with a mountain team at Lv 40-42, none of the Gym's species, Meru's
+    own sprite.
+  - Meru's scene is the coordinating session's suggestion, not yet the owner's: Meru talks, battles, gives a Black Belt
+    once, then talks about Faber's pools. Change it in `data/maps/MtBatok_Summit/scripts.pory`.
+- **Items:** 33 item balls and 8 hidden items, some in the water rooms.
+- **Water passages:** pools and falls open side rooms by Surf, and by Waterfall where a stream drops, on 1F, 2F, 3F,
+  East 1F, 2F, 3F and both Faces. The main way up needs only Strength.
+- **Wild Pokémon:**
+  - the west side's land tables are unchanged;
+  - the east side rises from Lv 32 to 42, today's families kept and evolved where the levels have passed them;
+  - Surf and fishing tables on every map with water.
+- **Weather and music:** sunny on the Lower Face, sun and clouds on the Upper Face and the Summit, all three with Mt.
+  Chimney's music. The caves keep Mt. Pyre's.
+- **The White Rock:** Mossdeep's small white rock, recoloured, in a nook at the east end of the Upper Face's top shelf,
+  (30, 10). For now it only says what it is; Jirachi and the Wish Tag are G17's.
+- **Old saves:** a save made in one of the five old placeholder caves can stand the player in what is now rock or water.
+  Such a save continues at that cave's first warp instead. Saves made since carry `FLAG_BATOK_RELAID_SEEN` and load
+  where they were made.
+- **Tested headless (mGBA)** with `plan_a/play.py`:
+  - from Route 302, Route 307 and Faber Town to the Summit;
+  - every Surf and Waterfall side room, in and back out;
+  - the White Rock;
+  - four Trainers' battles and Meru's;
+  - three old saves from inside the old caves, and a new save.
+  - `no_traps.py` finds no trap on any of the eleven maps, with Surf or on foot.
+- **Not yet:** the owner hasn't played it, so battle difficulty is untested by hand.
 
 ## Order of building
 
@@ -569,19 +708,19 @@ besides the view, and whether the summit has a Trainer worth climbing for.
 | **G3** | City Hall, mostly for world building, the evening with the key card, and the Import License for the Champion | Mockups |
 | **G4** | Bura's library: flavour text and a trade | Mockups |
 | **G6** | Rematches: the eight Leaders, the Elite Four and Haru. **Built 25 December** (`dev_scripts/g6_rematches/`): once you are Champion, each Leader offers a battle, YES or NO, once a day, as in Sevii (S12). Their teams are Lv. 67 to 70, in the old Hoenn Leaders' second slots. After the first Hall of Fame the Elite Four (Lv. 69 to 73) and Haru (72 to 75) greet you differently and use stronger teams. Proven to start in the emulator, and not before the title. Not judged: how hard the battles are | Nothing |
-| **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings. **Built 25 December** without the Ranger areas (see "Built: G7" in section 1), proven headless (`dev_scripts/g7_palm_quests/play.py`, 44 checks); the owner hasn't played it | W7 for the findings wall |
-| **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening | G3. Agreed with W7 about Marlin Co. |
+| **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings. **Built 25 December**, Ranger corners and the wall's photos too (see "Built: G7" in section 1), proven headless (`dev_scripts/g7_palm_quests/play.py`, 71 checks); the owner hasn't played it | W7 for the findings wall |
+| **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening. **Built 25 December** (see section 5), played headless; the owner hasn't played it | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |
-| **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten | G9 |
+| **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten. **Built 26 December** (see "As built in G10" in section 6), proven headless (`dev_scripts/g10_tiksi/play.py`); the owner hasn't played it, and the new teams are untested for balance | G9 |
 | **G11** | Tiksi's climbing race. **Built 25 December** (see "Good days in Tiksi"), played in the emulator; the owner hasn't raced it yet | Nothing |
 | **G12** | Tanoby Delta's tiles and sprites | The tile session's mockups |
-| **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then | G12, and Holon (G16) |
-| **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 |
+| **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then. **Scripting built 25 December** (`g13_unown.md`); art in mockups | G12, and Holon (G16) |
+| **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship. **Built 26 December** (see "As built in G14" in section 9), proven headless with G10's play.py (beats b18 to b20); the owner hasn't played it | G10 |
 | **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
 | **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
-| **G17** | Jirachi: the White Rock and the Wish Tag, on the mountain G19 builds. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms | G19 (Mt. Batok up to the summit), G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |
+| **G17** | Jirachi: the White Rock and the Wish Tag, on the mountain G19 builds. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms. **Built 26 December** (section 10) | G19 (Mt. Batok up to the summit), G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |
 | **G18** | Mew in the Faraway Forest: a new map deep in Mirage Forest, Mew transforming into one of the forest's Pokémon, the search for the real one (a wrong pick reshuffles them and sends you back to the entrance), and the battle | G15 (Mirage Forest fleshed out), and mockups of the Faraway Forest |
-| **G19** | Mt. Batok all the way up: new floors and outside maps past Faber Town to the summit, the White Rock's fork, every Mt. Batok cave fleshed out, and water passages by Surf and Waterfall | Mockups of the new floors, the outside and the summit. Before G17 |
+| **G19** | Mt. Batok all the way up: new floors and outside maps past Faber Town to the summit, the White Rock's fork, every Mt. Batok cave fleshed out, and water passages by Surf and Waterfall. **Built 25 December** (section 12) | Nothing. Before G17 |
 
 ## To check while building
 

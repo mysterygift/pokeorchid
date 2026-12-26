@@ -738,6 +738,150 @@ PalmQuests_EventScript_Stunfisk_3:
 	goto PalmQuests_EventScript_Stunfisk_1
 
 
+PalmQuests_EventScript_PlaceHollowRanger::
+# 421 "data/scripts/palm_quests.pory"
+	setvar VAR_0x8004, PALM_QUEST_POND
+# 422 "data/scripts/palm_quests.pory"
+	special PalmQuests_CornerOpen
+# 423 "data/scripts/palm_quests.pory"
+	compare VAR_RESULT, TRUE
+	goto_if_eq PalmQuests_EventScript_PlaceHollowRanger_2
+PalmQuests_EventScript_PlaceHollowRanger_1:
+	return
+
+PalmQuests_EventScript_PlaceHollowRanger_2:
+# 424 "data/scripts/palm_quests.pory"
+	setobjectxyperm LOCALID_NTR_HOLLOW_RANGER, 18, 91
+# 425 "data/scripts/palm_quests.pory"
+	setobjectmovementtype LOCALID_NTR_HOLLOW_RANGER, MOVEMENT_TYPE_FACE_DOWN
+	goto PalmQuests_EventScript_PlaceHollowRanger_1
+
+
+PalmQuests_EventScript_PlaceMeadowRanger::
+# 431 "data/scripts/palm_quests.pory"
+	setvar VAR_0x8004, PALM_QUEST_FARM
+# 432 "data/scripts/palm_quests.pory"
+	special PalmQuests_CornerOpen
+# 433 "data/scripts/palm_quests.pory"
+	compare VAR_RESULT, TRUE
+	goto_if_eq PalmQuests_EventScript_PlaceMeadowRanger_2
+PalmQuests_EventScript_PlaceMeadowRanger_1:
+	end
+
+PalmQuests_EventScript_PlaceMeadowRanger_2:
+# 434 "data/scripts/palm_quests.pory"
+	setobjectxyperm LOCALID_SOUTH_TOSA_MEADOW_RANGER, 48, 43
+# 435 "data/scripts/palm_quests.pory"
+	setobjectmovementtype LOCALID_SOUTH_TOSA_MEADOW_RANGER, MOVEMENT_TYPE_FACE_DOWN
+	goto PalmQuests_EventScript_PlaceMeadowRanger_1
+
+
+PalmQuests_EventScript_HollowRanger::
+# 441 "data/scripts/palm_quests.pory"
+	lock
+# 442 "data/scripts/palm_quests.pory"
+	faceplayer
+# 443 "data/scripts/palm_quests.pory"
+	setvar VAR_0x8004, PALM_QUEST_POND
+# 444 "data/scripts/palm_quests.pory"
+	special PalmQuests_CornerOpen
+# 445 "data/scripts/palm_quests.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq PalmQuests_EventScript_HollowRanger_2
+# 450 "data/scripts/palm_quests.pory"
+	msgbox PalmQuests_EventScript_HollowRanger_Text_1
+# 451 "data/scripts/palm_quests.pory"
+	getobjectxy LOCALID_NTR_HOLLOW_RANGER, CURRENT_POSITION, VAR_0x8005, VAR_0x8006
+# 452 "data/scripts/palm_quests.pory"
+	compare VAR_0x8005, 17
+	goto_if_eq PalmQuests_EventScript_HollowRanger_6
+PalmQuests_EventScript_HollowRanger_4:
+# 460 "data/scripts/palm_quests.pory"
+	release
+	end
+
+PalmQuests_EventScript_HollowRanger_2:
+# 446 "data/scripts/palm_quests.pory"
+	msgbox PalmQuests_EventScript_HollowRanger_Text_0
+# 447 "data/scripts/palm_quests.pory"
+	release
+	end
+
+PalmQuests_EventScript_HollowRanger_5:
+# 453 "data/scripts/palm_quests.pory"
+	fadescreenswapbuffers FADE_TO_BLACK
+# 454 "data/scripts/palm_quests.pory"
+	setobjectxyperm LOCALID_NTR_HOLLOW_RANGER, 18, 91
+# 455 "data/scripts/palm_quests.pory"
+	setobjectxy LOCALID_NTR_HOLLOW_RANGER, 18, 91
+# 456 "data/scripts/palm_quests.pory"
+	turnobject LOCALID_NTR_HOLLOW_RANGER, DIR_SOUTH
+# 457 "data/scripts/palm_quests.pory"
+	setobjectmovementtype LOCALID_NTR_HOLLOW_RANGER, MOVEMENT_TYPE_FACE_DOWN
+# 458 "data/scripts/palm_quests.pory"
+	fadescreenswapbuffers FADE_FROM_BLACK
+	goto PalmQuests_EventScript_HollowRanger_4
+
+PalmQuests_EventScript_HollowRanger_6:
+# 452 "data/scripts/palm_quests.pory"
+	compare VAR_0x8006, 92
+	goto_if_eq PalmQuests_EventScript_HollowRanger_5
+	goto PalmQuests_EventScript_HollowRanger_4
+
+
+PalmQuests_EventScript_MeadowRanger::
+# 465 "data/scripts/palm_quests.pory"
+	lock
+# 466 "data/scripts/palm_quests.pory"
+	faceplayer
+# 467 "data/scripts/palm_quests.pory"
+	setvar VAR_0x8004, PALM_QUEST_FARM
+# 468 "data/scripts/palm_quests.pory"
+	special PalmQuests_CornerOpen
+# 469 "data/scripts/palm_quests.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq PalmQuests_EventScript_MeadowRanger_2
+# 474 "data/scripts/palm_quests.pory"
+	msgbox PalmQuests_EventScript_MeadowRanger_Text_1
+# 475 "data/scripts/palm_quests.pory"
+	getobjectxy LOCALID_SOUTH_TOSA_MEADOW_RANGER, CURRENT_POSITION, VAR_0x8005, VAR_0x8006
+# 476 "data/scripts/palm_quests.pory"
+	compare VAR_0x8005, 47
+	goto_if_eq PalmQuests_EventScript_MeadowRanger_6
+PalmQuests_EventScript_MeadowRanger_4:
+# 484 "data/scripts/palm_quests.pory"
+	release
+	end
+
+PalmQuests_EventScript_MeadowRanger_2:
+# 470 "data/scripts/palm_quests.pory"
+	msgbox PalmQuests_EventScript_MeadowRanger_Text_0
+# 471 "data/scripts/palm_quests.pory"
+	release
+	end
+
+PalmQuests_EventScript_MeadowRanger_5:
+# 477 "data/scripts/palm_quests.pory"
+	fadescreenswapbuffers FADE_TO_BLACK
+# 478 "data/scripts/palm_quests.pory"
+	setobjectxyperm LOCALID_SOUTH_TOSA_MEADOW_RANGER, 48, 43
+# 479 "data/scripts/palm_quests.pory"
+	setobjectxy LOCALID_SOUTH_TOSA_MEADOW_RANGER, 48, 43
+# 480 "data/scripts/palm_quests.pory"
+	turnobject LOCALID_SOUTH_TOSA_MEADOW_RANGER, DIR_SOUTH
+# 481 "data/scripts/palm_quests.pory"
+	setobjectmovementtype LOCALID_SOUTH_TOSA_MEADOW_RANGER, MOVEMENT_TYPE_FACE_DOWN
+# 482 "data/scripts/palm_quests.pory"
+	fadescreenswapbuffers FADE_FROM_BLACK
+	goto PalmQuests_EventScript_MeadowRanger_4
+
+PalmQuests_EventScript_MeadowRanger_6:
+# 476 "data/scripts/palm_quests.pory"
+	compare VAR_0x8006, 44
+	goto_if_eq PalmQuests_EventScript_MeadowRanger_5
+	goto PalmQuests_EventScript_MeadowRanger_4
+
+
 # 206 "data/scripts/palm_quests.pory"
 PalmQuests_EventScript_Evening_Movement_0:
 # 206 "data/scripts/palm_quests.pory"
@@ -939,6 +1083,33 @@ PalmQuests_EventScript_Stunfisk_Text_2:
 	.string "The Stunfisk wriggled off into the mud.\n"
 	.string "It won't go far.$"
 
+PalmQuests_EventScript_HollowRanger_Text_0:
+# 446 "data/scripts/palm_quests.pory"
+	.string "This hollow's shut for now. We think its\n"
+	.string "pond is sick.\p"
+	.string "Professor Palm's been looking into the\n"
+	.string "frogs. If they're well, we'll open it.$"
+
+PalmQuests_EventScript_HollowRanger_Text_1:
+# 450 "data/scripts/palm_quests.pory"
+	.string "The frogs are singing in there again, so\n"
+	.string "the hollow's open.\p"
+	.string "There are Pokémon in it you won't find\n"
+	.string "anywhere else in Tosa.$"
+
+PalmQuests_EventScript_MeadowRanger_Text_0:
+# 470 "data/scripts/palm_quests.pory"
+	.string "We'd like to let farm Pokémon go in this\n"
+	.string "meadow.\p"
+	.string "But can they manage in the wild?\n"
+	.string "Professor Palm's finding out.$"
+
+PalmQuests_EventScript_MeadowRanger_Text_1:
+# 474 "data/scripts/palm_quests.pory"
+	.string "The meadow's open! The Wooloo we let go\n"
+	.string "are doing fine, as long as nobody\l"
+	.string "chases them.$"
+
 PalmQuests_Text_IntroTunnels::
 # 129 "data/scripts/palm_quests.pory"
 	.string "PALM: {PLAYER}, it's Palm.\n"
@@ -1023,7 +1194,10 @@ PalmQuests_Text_FindPond::
 	.string "University tonight. And the\l"
 	.string "Moongrove fishers say\l"
 	.string "something lovely hides in the\l"
-	.string "marsh. This might help.$"
+	.string "marsh. This might help.\p"
+	.string "Oh, and the Rangers say the\n"
+	.string "frogs' hollow off the Reserve\l"
+	.string "path is open again.$"
 
 PalmQuests_Text_FindWarning::
 # 161 "data/scripts/palm_quests.pory"
@@ -1055,10 +1229,10 @@ PalmQuests_Text_FindFarm::
 	.string "closely with people. It's lovely\l"
 	.string "to see, but it's made life in the\l"
 	.string "wild harder for them.\p"
-	.string "Pinestamp's market runs on\n"
-	.string "Wednesdays and Saturdays, by\l"
-	.string "the way. Go and see what the\l"
-	.string "others grow.$"
+	.string "The Rangers want to try letting\n"
+	.string "some go in a meadow in the South\l"
+	.string "Reserve. Now they know what to\l"
+	.string "watch for, they're opening it.$"
 
 PalmQuests_Text_FindSea::
 # 173 "data/scripts/palm_quests.pory"

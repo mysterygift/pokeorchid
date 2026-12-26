@@ -5,14 +5,14 @@ script TiksiTemple_Stair_EventScript_Alric {
     lock
     faceplayer
     if (flag(FLAG_SYS_TIKSI_STORY_CLEAR)) {
-        msgbox(format("The water up there is still again, Outsider. I went to look. I shouldn't have, at my age.\pThe giants are awake, and the mountain still stands. My grandmother was wrong about that. I'd like to have told her.\pLet me see to your Pokémon."))
+        msgbox(format("The water up there is still again, Outsider. I went to look. I shouldn't have, at my age.\pThe giants are awake, and the king sleeps on. My grandmother said that could never be. I'd like to have told her.\pLet me see to your Pokémon."))
         call(TiksiTemple_Stair_EventScript_Heal)
         release
         end
     }
-    msgbox(format("Five giants, Outsider. All five. I never thought I'd see this stair again. It was here before Tiksi had a name.\pThey went up it with ropes and a net. I let them. I thought the last giant would stop them, and they simply waited for you to open the way."))
+    msgbox(format("Five giants, Outsider. All five. I never thought I'd see this stair again. It was here before Tiksi had a name.\pThey went up it with cable on their backs, and a box that hums. I let them. I thought the last giant would stop them, and they simply waited for you to open the way."))
     call(TiksiTemple_Stair_EventScript_Heal)
-    msgbox(format("There. I'm too old for the rest of it. The stair is broken, so you'll have to climb.\pWhatever they've caught up there, it doesn't belong in a net."))
+    msgbox(format("There. I'm too old for the rest of it. The stair is broken, so you'll have to climb.\pCan you hear it? Five notes, over and over. The mountain doesn't like it."))
     release
 }
 

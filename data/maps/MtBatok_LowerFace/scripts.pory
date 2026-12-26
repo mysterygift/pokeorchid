@@ -1,0 +1,65 @@
+// Mt. Batok (G19, plan A): LowerFace. Built by dev_scripts/g19_batok/plan_a (stage.py draws the map, install.py the events).
+mapscripts MtBatok_LowerFace_MapScripts {}
+
+// --- G19: dev_scripts/g19_batok/plan_a/install.py (generated) ---
+
+script MtBatok_LowerFace_EventScript_Daniel {
+    trainerbattle_single(TRAINER_DANIEL, MtBatok_LowerFace_Text_DanielIntro, MtBatok_LowerFace_Text_DanielDefeat)
+    msgbox(format("It's darker inside. Your eyes will adjust."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_LowerFace_Text_DanielIntro {
+    format("The cave above is the next stop. Through me first!")
+}
+
+text MtBatok_LowerFace_Text_DanielDefeat {
+    format("Through you go.")
+}
+
+script MtBatok_LowerFace_EventScript_Joanne {
+    trainerbattle_single(TRAINER_JOANNE, MtBatok_LowerFace_Text_JoanneIntro, MtBatok_LowerFace_Text_JoanneDefeat)
+    msgbox(format("Don't feed the wild Pokémon, they get bold."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_LowerFace_Text_JoanneIntro {
+    format("Rangers keep an eye on this slope. And on you!")
+}
+
+text MtBatok_LowerFace_Text_JoanneDefeat {
+    format("You can look after yourself.")
+}
+
+script MtBatok_LowerFace_EventScript_Irfan {
+    trainerbattle_single(TRAINER_IRFAN_BATOK, MtBatok_LowerFace_Text_IrfanIntro, MtBatok_LowerFace_Text_IrfanDefeat)
+    msgbox(format("The stream on the left falls all the way down."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_LowerFace_Text_IrfanIntro {
+    format("From up here you can see Faber Town! Battle!")
+}
+
+text MtBatok_LowerFace_Text_IrfanDefeat {
+    format("And now Faber Town saw me lose.")
+}
+
+script MtBatok_LowerFace_EventScript_Samy {
+    trainerbattle_single(TRAINER_SAMY, MtBatok_LowerFace_Text_SamyIntro, MtBatok_LowerFace_Text_SamyDefeat)
+    msgbox(format("Switchbacks all the way up. Mind the edges."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_LowerFace_Text_SamyIntro {
+    format("Daylight! First time out of the rock? Battle me!")
+}
+
+text MtBatok_LowerFace_Text_SamyDefeat {
+    format("Sun in my eyes. That's my excuse.")
+}
+
+script MtBatok_LowerFace_EventScript_Hiker {
+    msgbox(format("Out in the open at last! After all those tunnels, the wind feels wonderful.\pFrom here it's switchbacks most of the way. Then back into the rock for a bit."), MSGBOX_NPC)
+}
+// --- end G19 ---

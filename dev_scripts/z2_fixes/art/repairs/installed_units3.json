@@ -1,0 +1,33 @@
+{
+ "after": {
+  "data/tilesets/secondary/industrial_park_unit3/palettes/00.pal": "e7fec32eef41a79d6d45e7f5af9dc74717a1d40ce07aa7cef37eeb7edd47f579",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/01.pal": "c17687ece4bb432d345b43b4e806ebba741553b1ed83b0f46207ce537db5d25c",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/02.pal": "6a2609b1c79e8489ed11182eb075edf0e25d80b5b3b7912c0de20dc5da594eb9",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/03.pal": "1556f735bbb61b32d99e9feba63441c83cfc25ea11d5aaa7c99ac3be92cc7a19",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/04.pal": "e5b637954ffa70cd1598b3ceddb24adb242e2c774d2b039f2ff1ca0a196180d6",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/05.pal": "8356b54b4d39ed880b83f39c82b61699dd720e28eb2ebc2d80a4bd360d8720e2",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/06.pal": "0a74c7fd71b78a6447a564435bb17475043500039baa708038273fcbc5863d4f",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/07.pal": "8cb269fa96d31a3e8910e0212276f8500180928132e357a89deb05695ce434ab",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/08.pal": "87ecea1f104fbc4a41676256ef2eb053d042e9e6c3df4ce90e66916557e741ea",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/09.pal": "9d59522c8c86aac0eb4382cada18ac0a4e0a7c8f8d5d0c46ba79d8754e6b9b4e",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/10.pal": "991963773c4ec4c722a431ac1d42c93c6b57fcc63bbf1295814e205a86aa7934",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/11.pal": "a61c22362d6186ff9f1e00706d3afe8c3c61dc862582e7c05f0ea1facaf50ce7",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/12.pal": "127a175aa0544641dd3983f4032ff946cc897b4e3e31aaf68734430f8b1cee0a",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/13.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/14.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/industrial_park_unit3/palettes/15.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/industrial_park_unit3/tiles.png": "4dec2954bd5c311239ad12fa53971ba5ee3b9a57f557d705c43199b1ca715981",
+  "data/tilesets/secondary/industrial_park_unit3/metatiles.bin": "0605d6d9597a6438b6bcd69f081363de07a429ee0ef9eaac4ad624d75cb6d019",
+  "data/tilesets/secondary/industrial_park_unit3/metatile_attributes.bin": "4ceb8efe8ef8dae5d693ead40d9499c2dcb74fdd2b9813bc109d8528433fb702",
+  "data/tilesets/primary/general/palettes/00.pal": "e7fec32eef41a79d6d45e7f5af9dc74717a1d40ce07aa7cef37eeb7edd47f579",
+  "data/tilesets/primary/general/palettes/01.pal": "c17687ece4bb432d345b43b4e806ebba741553b1ed83b0f46207ce537db5d25c",
+  "data/tilesets/primary/general/palettes/02.pal": "6a2609b1c79e8489ed11182eb075edf0e25d80b5b3b7912c0de20dc5da594eb9",
+  "data/tilesets/primary/general/palettes/03.pal": "1556f735bbb61b32d99e9feba63441c83cfc25ea11d5aaa7c99ac3be92cc7a19",
+  "data/tilesets/primary/general/palettes/04.pal": "e5b637954ffa70cd1598b3ceddb24adb242e2c774d2b039f2ff1ca0a196180d6",
+  "data/tilesets/primary/general/palettes/05.pal": "8356b54b4d39ed880b83f39c82b61699dd720e28eb2ebc2d80a4bd360d8720e2",
+  "data/tilesets/primary/general/tiles.png": "c7c93bdaf5b853c323009f22205dd9d8ff32ca4ecf9a969c7ae65151a7489cb6",
+  "data/tilesets/primary/general/metatiles.bin": "554fd8aff05066c620a8f86e68de5e29c230e65426805051634e60ace37aaef3",
+  "data/tilesets/primary/general/metatile_attributes.bin": "bac736e96ed8f282a76ea3e640dd866745f6402e28ab9a2d5c59e1de09747649",
+  "data/layouts/IndustrialPark_Unit3/map.bin": "1a47958c3c14e2200426dee394e868089c1d96578d8fc8d6a930f93cbff8c02c"
+ }
+}

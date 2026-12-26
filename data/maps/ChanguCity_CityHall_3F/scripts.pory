@@ -2,39 +2,133 @@
 // After Larry's Badge there's a dinner for the water fund here, with the Tycoons among the guests. A casino patron leaves a
 // key card in the washroom: it opens the Juran casino's side door, a way in that doesn't need the farm (src/juran_casino.c).
 // Once the card is found the dinner is over, and the room is empty, as it is on other days.
+// G8 wrote the Tycoons' lines: in public all three are charming. Each stays away once he's gone from Tosa: Lee on his plane,
+// Choi under arrest, Pak after his last battle.
 //   FLAG_TEMP_1  hides the guests
 //   FLAG_TEMP_2  hides the key card
-// G8 rewrites the Tycoons' lines for the evening.
+//   FLAG_TEMP_3  hides Lee, FLAG_TEMP_4 Pak and FLAG_TEMP_5 Choi
 
 mapscripts ChanguCity_CityHall_3F_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         if (!flag(FLAG_BADGE07_GET) || flag(FLAG_CITY_HALL_KEY_CARD)) {
             setflag(FLAG_TEMP_1)
             setflag(FLAG_TEMP_2)
+            setflag(FLAG_TEMP_3)
+            setflag(FLAG_TEMP_4)
+            setflag(FLAG_TEMP_5)
+        } else {
+            call(ChanguCity_CityHall_3F_EventScript_PlaceTycoons)
         }
     }
+}
+
+// VAR_0x8004 = how many of the three are here
+script(local) ChanguCity_CityHall_3F_EventScript_PlaceTycoons {
+    setvar(VAR_0x8004, 3)
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_GONE) {
+        setflag(FLAG_TEMP_3)
+        subvar(VAR_0x8004, 1)
+    }
+    if (defeated(TRAINER_PAK_LAST)) {
+        setflag(FLAG_TEMP_4)
+        subvar(VAR_0x8004, 1)
+    }
+    if (flag(FLAG_TYCOON_CHOI_FINISHED)) {
+        setflag(FLAG_TEMP_5)
+        subvar(VAR_0x8004, 1)
+    }
+    return
 }
 
 // ---- The evening ----
 
 script ChanguCity_CityHall_3F_EventScript_Quek {
-    msgbox(format("Quek: Thank you for coming! Tosa's going to need every drop of water it can get.\pTonight pays for pumps, pipes, and a great many forms."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_OPEN) {
+        msgbox(format("Quek: Thank you for coming! The taps are running again, but the fund still has the wells to fill in.\pTonight pays for that, and for a great many forms."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Quek: Thank you for coming! Tosa's going to need every drop of water it can get.\pTonight pays for pumps, pipes, and a great many forms."), MSGBOX_NPC)
+    }
 }
 
+// Tycoon Lee, the hotelier. Friendly, generous, always closing a deal
 script ChanguCity_CityHall_3F_EventScript_Lee {
-    msgbox(format("Lee: Every hotel in Tosa needs water. I've bought a whole table, and I expect to be thanked for it."), MSGBOX_NPC)
+    lock
+    faceplayer
+    buffertrainername(STR_VAR_1, TRAINER_GRAND_TABLE)
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_OPENED) {
+        msgbox(format("{STR_VAR_1}: Lovely evening. Lovely.\pMy staff tell me somebody's been walking about in my back rooms. You wouldn't know anything about that. No. Of course you wouldn't."))
+        release
+        end
+    }
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_RESULT) >= ALLOTMENT_ACT_OFFER) {
+        msgbox(format("{STR_VAR_1}: Pinestamp's finest, in a jacket! Every hotel in Tosa buys its water by the tanker now.\pSo I've bought a whole table tonight, and I'd like a pump named after me. A small one will do. Near the front."))
+    } elif (flag(FLAG_BURA_LEE_HAWKER_SCENE)) {
+        msgbox(format("{STR_VAR_1}: The young one from my mother's stall! Every hotel in Tosa buys its water by the tanker now.\pSo I've bought a whole table tonight, and I'd like a pump named after me. My mother says I should have bought a bucket."))
+    } else {
+        msgbox(format("{STR_VAR_1}: {STR_VAR_1}, of the Grand Juran Hotel. Every hotel in Tosa buys its water by the tanker now.\pSo I've bought a whole table tonight, and I'd like a pump named after me. A small one will do. Near the front."))
+    }
+    if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_OPEN) {
+        msgbox(format("{STR_VAR_1}: The taps are running again, of course. So now it's only a party. I much prefer a party."))
+    }
+    release
+    end
 }
 
+// Tycoon Pak, the banker. Plain, polite, and keeps everybody's accounts
 script ChanguCity_CityHall_3F_EventScript_Pak {
-    msgbox(format("Pak: The fund keeps its account with my bank, naturally. I like to see a cheque written in person."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (defeated(TRAINER_TYCOON_PAK)) {
+        msgbox(format("Pak: We've met. In a counting room, I believe.\pLet's not mention it here. It's a charity dinner, and I've written a very large cheque."))
+    } else {
+        msgbox(format("Pak: The fund keeps its account with my bank, the Tosa Mercantile. Every pump, every pipe and every form goes through my books.\pWater is a very reliable business. People always come back for more."))
+    }
+    if (flag(FLAG_TIMAH_BANK_UMBRELLA) && !flag(FLAG_TIMAH_BANK_UMBRELLA_BILL)) {
+        msgbox(format("Pak: Oh, and Timah City. One of my clerks lent you an umbrella, I believe. I've brought the bill.\pIt's nothing personal. It's simply how money works."))
+        closemessage
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("“One umbrella, lent: ¥10. Interest: ¥140.”\nThere's a tiny abacus stamped in the corner."))
+        waitmessage
+        waitfanfare
+        waitbuttonpress
+        msgbox(format("Pak: Pay it whenever you like. I never forget a debt, and nor will you."))
+        setflag(FLAG_TIMAH_BANK_UMBRELLA_BILL)
+    }
+    release
+    end
 }
 
+// Tycoon Choi, the shipping magnate. Charming in public. In private, once the player has stopped his ship, the charm's very thin
 script ChanguCity_CityHall_3F_EventScript_Choi {
-    msgbox(format("Choi: When the taps run dry, ships bring the water. I came to see who's paying for them."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (var(VAR_CHOI_STORY) >= CHOI_STORY_CHART) {
+        msgbox(format("Choi: {PLAYER}! Everybody, this is the young Trainer who gave my old ship back to its captain. Wasn't that kind?"))
+        msgbox(format("Choi: …Smile. People are watching.\pI don't forget a face, and I don't forget what it cost me."))
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_OPEN) {
+        msgbox(format("Choi: Ah, the Trainer everybody's talking about! My ships carried Tosa's water while the plant was down. At cost, of course. A city should never go thirsty.\pYou must come and dine aboard one of them. I'll send a car."))
+    } else {
+        msgbox(format("Choi: Ah, the Trainer everybody's talking about! My ships have brought Tosa its water since the plant went. At cost, of course. A city should never go thirsty.\pYou must come and dine aboard one of them. I'll send a car."))
+    }
+    release
+    end
 }
 
 script ChanguCity_CityHall_3F_EventScript_GuestTable {
-    msgbox(format("Three Tycoons at one dinner! I've been trying to get a photo with one all night."), MSGBOX_NPC)
+    call(ChanguCity_CityHall_3F_EventScript_PlaceTycoons)
+    switch (var(VAR_0x8004)) {
+        case 3:
+            msgbox(format("Three Tycoons at one dinner! I've been trying to get a photo with one all night."), MSGBOX_NPC)
+        case 2:
+            msgbox(format("Two Tycoons at one dinner! I've been trying to get a photo with one all night."), MSGBOX_NPC)
+        case 1:
+            msgbox(format("There's a Tycoon at the next table! I've been trying to get a photo with him all night."), MSGBOX_NPC)
+        default:
+            msgbox(format("They said there'd be Tycoons tonight. I've looked under every table."), MSGBOX_NPC)
+    }
 }
 
 script ChanguCity_CityHall_3F_EventScript_GuestSpeech {

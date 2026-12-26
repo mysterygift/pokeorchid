@@ -47,6 +47,7 @@ u32 MapGridGetMetatileAttributeAt(s16 x, s16 y, u8 attributeType);
 u8 MapGridGetMetatileLayerTypeAt(s32 x, s32 y);
 u8 MapGridGetElevationAt(s32 x, s32 y);
 bool8 CameraMove(s32 x, s32 y);
+bool32 ConnectionStandIns_IsAtSeam(void);
 void SaveMapView(void);
 void SetCameraFocusCoords(u16 x, u16 y);
 void InitMap(void);

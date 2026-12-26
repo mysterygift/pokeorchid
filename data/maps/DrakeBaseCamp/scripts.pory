@@ -7,6 +7,7 @@ DrakeBaseCamp_OnTransition:
 	setflag FLAG_VISITED_DRAKE_BASE_CAMP
 	special ClimbRace_Cancel
 	call DrakeBaseCamp_EventScript_SetGuardian
+	call DrakeBaseCamp_EventScript_SetHaru
 	end
 
 DrakeBaseCamp_EventScript_Sign0::
@@ -210,4 +211,21 @@ text DrakeBaseCamp_Text_TomasDefeat {
 
 text DrakeBaseCamp_Text_AlricDefeat {
     format("So that's how.")
+}
+
+// G10, beat 8: Haru comes over after Ube (Haru's call, UbeCity) and waits here until the player has the impostor's Torrent pass.
+// Then he's at the cave on the North Face, just down the slope (MtDrake_NorthFace). FLAG_TEMP_13 hides him.
+script DrakeBaseCamp_EventScript_SetHaru {
+    setflag(FLAG_TEMP_13)
+    if ((flag(FLAG_TIKSI_HARU_CALLED) || flag(FLAG_UBE_SILPH_IMPOSTOR_FLED)) && !flag(FLAG_TIKSI_TORRENT_PASS) && !flag(FLAG_HIDE_DRAKE_NORTH_GUARD) && !flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        clearflag(FLAG_TEMP_13)
+    }
+}
+
+script DrakeBaseCamp_EventScript_Haru {
+    lock
+    faceplayer
+    msgbox(format("Haru: {PLAYER}! I came on the first boat. Well, the first one that would take me.\pSilph's name is all over Tosa. Cable, and a machine nobody will explain, all shipped north with Team Torrent standing over it.\pAnd now they've shut Mt. Drake. Two on the lake inside, two on the cave on the north face. They won't let a Champion past either. I asked nicely. Twice."))
+    msgbox(format("Haru: Silph's people say the man in the suit went out of the window, and north, into the snow.\pIf anybody's carrying a Torrent pass, it's him. Find it, and I'll meet you at the cave on the north face."))
+    release
 }

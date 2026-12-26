@@ -1,5 +1,31 @@
-mapscripts SevenIsland_TanobyRuins_RixyChamber_MapScripts {}
+// G13: once Cynthia has come, a niche lights for each of this chamber's letters the player owns, and the chamber wakes
+// when they own them all (src/tanoby_delta.c, data/scripts/unown_story.pory).
+mapscripts SevenIsland_TanobyRuins_RixyChamber_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        special(Tanoby_DrawChamber)
+    }
+    MAP_SCRIPT_ON_TRANSITION {
+        call(UnownStory_EventScript_ChamberTransition)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        call(UnownStory_EventScript_ChamberResume)
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: SevenIsland_TanobyRuins_RixyChamber_EventScript_Wake
+    ]
+}
 
 script SevenIsland_TanobyRuins_RixyChamber_EventScript_Wall {
     msgbox(format("There's a picture carved in the stone. The fire's back under its mountain, and the water's back under its sea.\pIn the space between, there are seven islands. Somebody has polished every one of them, again and again, with a thumb."), MSGBOX_SIGN)
+}
+
+script SevenIsland_TanobyRuins_RixyChamber_EventScript_Wake {
+    setvar(VAR_0x8004, LOCALID_RIXY_CYNTHIA)
+    setvar(VAR_0x8006, FALSE)
+    goto(UnownStory_EventScript_Wake)
+}
+
+script SevenIsland_TanobyRuins_RixyChamber_EventScript_Cynthia {
+    setvar(VAR_0x8004, LOCALID_RIXY_CYNTHIA)
+    goto(UnownStory_EventScript_ChamberCynthia)
 }

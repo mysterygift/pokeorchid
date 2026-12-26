@@ -548,77 +548,97 @@ ChanguAirport_EventScript_Farewell::
 # 310 "data/maps/ChanguAirport/scripts.pory"
 	waitmovement 0
 # 311 "data/maps/ChanguAirport/scripts.pory"
-	callnative JuranCasino_GetState
+	callnative Allotment_GetTycoon
 # 312 "data/maps/ChanguAirport/scripts.pory"
-	buffertrainername STR_VAR_1, TRAINER_JURAN_CASINO_LEE
+	copyvar VAR_0x8009, VAR_RESULT
 # 313 "data/maps/ChanguAirport/scripts.pory"
-	switch VAR_0x8005
+	callnative JuranCasino_GetState
 # 314 "data/maps/ChanguAirport/scripts.pory"
-	case ALLOTMENT_CONTRACT_SIGNED, ChanguAirport_EventScript_Farewell_3
-# 316 "data/maps/ChanguAirport/scripts.pory"
-	case ALLOTMENT_CONTRACT_ENDED, ChanguAirport_EventScript_Farewell_4
-# 319 "data/maps/ChanguAirport/scripts.pory"
-	msgbox ChanguAirport_EventScript_Farewell_Text_4
+	buffertrainername STR_VAR_1, TRAINER_JURAN_CASINO_LEE
+# 315 "data/maps/ChanguAirport/scripts.pory"
+	compare VAR_0x8009, ALLOTMENT_ACT_NONE
+	goto_if_eq ChanguAirport_EventScript_Farewell_2
 ChanguAirport_EventScript_Farewell_1:
-# 321 "data/maps/ChanguAirport/scripts.pory"
-	closemessage
+# 319 "data/maps/ChanguAirport/scripts.pory"
+	switch VAR_0x8005
+# 320 "data/maps/ChanguAirport/scripts.pory"
+	case ALLOTMENT_CONTRACT_SIGNED, ChanguAirport_EventScript_Farewell_6
 # 322 "data/maps/ChanguAirport/scripts.pory"
-	applymovement LOCALID_CHANGU_AIRPORT_LEE, ChanguAirport_EventScript_Farewell_Movement_1
-# 323 "data/maps/ChanguAirport/scripts.pory"
-	waitmovement 0
+	case ALLOTMENT_CONTRACT_ENDED, ChanguAirport_EventScript_Farewell_7
 # 324 "data/maps/ChanguAirport/scripts.pory"
-	msgbox ChanguAirport_EventScript_Farewell_Text_5
-# 325 "data/maps/ChanguAirport/scripts.pory"
-	closemessage
-# 326 "data/maps/ChanguAirport/scripts.pory"
-	applymovement LOCALID_CHANGU_AIRPORT_LEE, ChanguAirport_EventScript_Farewell_Movement_2
+	case 0xFF, ChanguAirport_EventScript_Farewell_8
 # 327 "data/maps/ChanguAirport/scripts.pory"
-	applymovement LOCALID_CHANGU_AIRPORT_OFFICER, ChanguAirport_EventScript_Farewell_Movement_3
-# 328 "data/maps/ChanguAirport/scripts.pory"
-	applymovement LOCALID_PLAYER, ChanguAirport_EventScript_Farewell_Movement_3
+	msgbox ChanguAirport_EventScript_Farewell_Text_5
+ChanguAirport_EventScript_Farewell_4:
 # 329 "data/maps/ChanguAirport/scripts.pory"
-	waitmovement 0
+	closemessage
 # 330 "data/maps/ChanguAirport/scripts.pory"
-	delay 30
+	applymovement LOCALID_CHANGU_AIRPORT_LEE, ChanguAirport_EventScript_Farewell_Movement_1
 # 331 "data/maps/ChanguAirport/scripts.pory"
-	setvar VAR_0x8004, LOCALID_CHANGU_AIRPORT_JET
+	waitmovement 0
 # 332 "data/maps/ChanguAirport/scripts.pory"
-	callnative JuranCasino_JetTakesOff
+	msgbox ChanguAirport_EventScript_Farewell_Text_6
 # 333 "data/maps/ChanguAirport/scripts.pory"
-	waitstate
+	closemessage
 # 334 "data/maps/ChanguAirport/scripts.pory"
-	delay 60
+	applymovement LOCALID_CHANGU_AIRPORT_LEE, ChanguAirport_EventScript_Farewell_Movement_2
 # 335 "data/maps/ChanguAirport/scripts.pory"
-	applymovement LOCALID_CHANGU_AIRPORT_OFFICER, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_CHANGU_AIRPORT_OFFICER, ChanguAirport_EventScript_Farewell_Movement_3
 # 336 "data/maps/ChanguAirport/scripts.pory"
-	applymovement LOCALID_PLAYER, ChanguAirport_EventScript_Farewell_Movement_4
+	applymovement LOCALID_PLAYER, ChanguAirport_EventScript_Farewell_Movement_3
 # 337 "data/maps/ChanguAirport/scripts.pory"
 	waitmovement 0
 # 338 "data/maps/ChanguAirport/scripts.pory"
-	msgbox ChanguAirport_EventScript_Farewell_Text_6
+	delay 30
 # 339 "data/maps/ChanguAirport/scripts.pory"
-	closemessage
+	setvar VAR_0x8004, LOCALID_CHANGU_AIRPORT_JET
 # 340 "data/maps/ChanguAirport/scripts.pory"
-	setvar VAR_0x8004, JURAN_CASINO_GONE
+	callnative JuranCasino_JetTakesOff
 # 341 "data/maps/ChanguAirport/scripts.pory"
-	callnative JuranCasino_SetState
+	waitstate
 # 342 "data/maps/ChanguAirport/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	delay 60
 # 343 "data/maps/ChanguAirport/scripts.pory"
-	warp MAP_JURAN_CITY, 9
+	applymovement LOCALID_CHANGU_AIRPORT_OFFICER, Common_Movement_WalkInPlaceFasterLeft
 # 344 "data/maps/ChanguAirport/scripts.pory"
+	applymovement LOCALID_PLAYER, ChanguAirport_EventScript_Farewell_Movement_4
+# 345 "data/maps/ChanguAirport/scripts.pory"
+	waitmovement 0
+# 346 "data/maps/ChanguAirport/scripts.pory"
+	msgbox ChanguAirport_EventScript_Farewell_Text_7
+# 347 "data/maps/ChanguAirport/scripts.pory"
+	closemessage
+# 348 "data/maps/ChanguAirport/scripts.pory"
+	setvar VAR_0x8004, JURAN_CASINO_GONE
+# 349 "data/maps/ChanguAirport/scripts.pory"
+	callnative JuranCasino_SetState
+# 350 "data/maps/ChanguAirport/scripts.pory"
+	fadescreen FADE_TO_BLACK
+# 351 "data/maps/ChanguAirport/scripts.pory"
+	warp MAP_JURAN_CITY, 9
+# 352 "data/maps/ChanguAirport/scripts.pory"
 	waitstate
 	end
 
-ChanguAirport_EventScript_Farewell_3:
-# 315 "data/maps/ChanguAirport/scripts.pory"
-	msgbox ChanguAirport_EventScript_Farewell_Text_2
+ChanguAirport_EventScript_Farewell_2:
+# 317 "data/maps/ChanguAirport/scripts.pory"
+	setvar VAR_0x8005, 0xFF
 	goto ChanguAirport_EventScript_Farewell_1
 
-ChanguAirport_EventScript_Farewell_4:
-# 317 "data/maps/ChanguAirport/scripts.pory"
+ChanguAirport_EventScript_Farewell_6:
+# 321 "data/maps/ChanguAirport/scripts.pory"
+	msgbox ChanguAirport_EventScript_Farewell_Text_2
+	goto ChanguAirport_EventScript_Farewell_4
+
+ChanguAirport_EventScript_Farewell_7:
+# 323 "data/maps/ChanguAirport/scripts.pory"
 	msgbox ChanguAirport_EventScript_Farewell_Text_3
-	goto ChanguAirport_EventScript_Farewell_1
+	goto ChanguAirport_EventScript_Farewell_4
+
+ChanguAirport_EventScript_Farewell_8:
+# 325 "data/maps/ChanguAirport/scripts.pory"
+	msgbox ChanguAirport_EventScript_Farewell_Text_4
+	goto ChanguAirport_EventScript_Farewell_4
 
 
 # 211 "data/maps/ChanguAirport/scripts.pory"
@@ -643,41 +663,41 @@ ChanguAirport_EventScript_Farewell_Movement_0:
 	face_left
 	step_end
 
-# 322 "data/maps/ChanguAirport/scripts.pory"
+# 330 "data/maps/ChanguAirport/scripts.pory"
 ChanguAirport_EventScript_Farewell_Movement_1:
-# 322 "data/maps/ChanguAirport/scripts.pory"
+# 330 "data/maps/ChanguAirport/scripts.pory"
 	face_up
-# 322 "data/maps/ChanguAirport/scripts.pory"
+# 330 "data/maps/ChanguAirport/scripts.pory"
 	delay_16
-# 322 "data/maps/ChanguAirport/scripts.pory"
+# 330 "data/maps/ChanguAirport/scripts.pory"
 	walk_slow_up
-# 322 "data/maps/ChanguAirport/scripts.pory"
+# 330 "data/maps/ChanguAirport/scripts.pory"
 	delay_16
-# 322 "data/maps/ChanguAirport/scripts.pory"
+# 330 "data/maps/ChanguAirport/scripts.pory"
 	delay_16
-# 322 "data/maps/ChanguAirport/scripts.pory"
+# 330 "data/maps/ChanguAirport/scripts.pory"
 	face_down
-# 322 "data/maps/ChanguAirport/scripts.pory"
+# 330 "data/maps/ChanguAirport/scripts.pory"
 	delay_16
 	step_end
 
-# 326 "data/maps/ChanguAirport/scripts.pory"
+# 334 "data/maps/ChanguAirport/scripts.pory"
 ChanguAirport_EventScript_Farewell_Movement_2:
-# 326 "data/maps/ChanguAirport/scripts.pory"
+# 334 "data/maps/ChanguAirport/scripts.pory"
 	walk_in_place_slow_up
-# 326 "data/maps/ChanguAirport/scripts.pory"
+# 334 "data/maps/ChanguAirport/scripts.pory"
 	set_invisible
 	step_end
 
-# 327 "data/maps/ChanguAirport/scripts.pory"
+# 335 "data/maps/ChanguAirport/scripts.pory"
 ChanguAirport_EventScript_Farewell_Movement_3:
-# 327 "data/maps/ChanguAirport/scripts.pory"
+# 335 "data/maps/ChanguAirport/scripts.pory"
 	face_up
 	step_end
 
-# 336 "data/maps/ChanguAirport/scripts.pory"
+# 344 "data/maps/ChanguAirport/scripts.pory"
 ChanguAirport_EventScript_Farewell_Movement_4:
-# 336 "data/maps/ChanguAirport/scripts.pory"
+# 344 "data/maps/ChanguAirport/scripts.pory"
 	face_right
 	step_end
 
@@ -910,7 +930,7 @@ ChanguAirport_EventScript_Farewell_Text_1:
 	.string "it. One way.$"
 
 ChanguAirport_EventScript_Farewell_Text_2:
-# 315 "data/maps/ChanguAirport/scripts.pory"
+# 321 "data/maps/ChanguAirport/scripts.pory"
 	.string "TYCOON {STR_VAR_1}: Keep your copy\n"
 	.string "of that contract, partner. It may be\l"
 	.string "worth something one day.\p"
@@ -918,26 +938,34 @@ ChanguAirport_EventScript_Farewell_Text_2:
 	.string "collected.$"
 
 ChanguAirport_EventScript_Farewell_Text_3:
-# 317 "data/maps/ChanguAirport/scripts.pory"
+# 323 "data/maps/ChanguAirport/scripts.pory"
 	.string "TYCOON {STR_VAR_1}: I never did\n"
 	.string "find all the pieces of that contract.\p"
 	.string "If you come across page four, do frame\n"
 	.string "it.$"
 
 ChanguAirport_EventScript_Farewell_Text_4:
-# 319 "data/maps/ChanguAirport/scripts.pory"
+# 325 "data/maps/ChanguAirport/scripts.pory"
+	.string "TYCOON {STR_VAR_1}: You never sold\n"
+	.string "me a thing, and you never bought a\l"
+	.string "thing. I don't believe I've met anybody\l"
+	.string "like you.\p"
+	.string "I didn't care for it.$"
+
+ChanguAirport_EventScript_Farewell_Text_5:
+# 327 "data/maps/ChanguAirport/scripts.pory"
 	.string "TYCOON {STR_VAR_1}: Not one carrot.\n"
 	.string "You might have sold me one, for old\l"
 	.string "times' sake.\p"
 	.string "I hear they're very good.$"
 
-ChanguAirport_EventScript_Farewell_Text_5:
-# 324 "data/maps/ChanguAirport/scripts.pory"
+ChanguAirport_EventScript_Farewell_Text_6:
+# 332 "data/maps/ChanguAirport/scripts.pory"
 	.string "TYCOON {STR_VAR_1}: I suppose\n"
 	.string "they'll want their car park back.$"
 
-ChanguAirport_EventScript_Farewell_Text_6:
-# 338 "data/maps/ChanguAirport/scripts.pory"
+ChanguAirport_EventScript_Farewell_Text_7:
+# 346 "data/maps/ChanguAirport/scripts.pory"
 	.string "OFFICER: And that's the last of him. The\n"
 	.string "Pokémon from the cages are on their way\l"
 	.string "home, too.\p"

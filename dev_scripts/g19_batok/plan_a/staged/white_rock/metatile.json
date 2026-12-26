@@ -1,0 +1,15 @@
+{
+  "metatile": "0x39e",
+  "tileset": "gTileset_Cave",
+  "palette": 12,
+  "bottom_layer": [
+    "0x2002",
+    "0x2003",
+    "0x2003",
+    "0x2002"
+  ],
+  "bottom_layer_note": "copied from General's grass, metatile 0x001, as Mossdeep's 0x300 does",
+  "top_layer": "the four 8x8 tiles of tiles.png, left to right, top to bottom, in palette 12, no flips",
+  "attributes": "0x1000 (behaviour 0, layer type covered), as Mossdeep 0x300",
+  "source": "gTileset_Mossdeep metatile 0x300, recoloured (V2, picked 25 Dec): dev_scripts/g19_batok/mockups/whiterock.py"
+}

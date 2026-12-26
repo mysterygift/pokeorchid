@@ -2,6 +2,7 @@
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
+#include "beams.h"
 #include "battle_util.h"
 #include "berry.h"
 #include "data.h"
@@ -592,6 +593,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Matt,                  OBJ_EVENT_PAL_TAG_MATT}, // Orchid: Team Torrent's leader
     {gObjectEventPal_MarlinPallet,          OBJ_EVENT_PAL_TAG_MARLIN_PALLET}, // Orchid: Marlin Co.'s pallets
     {gObjectEventPal_Linden,                OBJ_EVENT_PAL_TAG_LINDEN},
+    {gObjectEventPal_SignalMachine,         OBJ_EVENT_PAL_TAG_SIGNAL_MACHINE}, // Orchid G10: the Tiksi Temple
     {gObjectEventPal_PurpleMochi,           OBJ_EVENT_PAL_TAG_PURPLE_MOCHI},
     {gObjectEventPal_Tractor,               OBJ_EVENT_PAL_TAG_TRACTOR},
     {gObjectEventPal_Wagon,                 OBJ_EVENT_PAL_TAG_WAGON},
@@ -6589,8 +6591,15 @@ static bool8 IsCoordOutsideObjectEventMovementRange(struct ObjectEvent *objectEv
 
 bool8 IsMetatileDirectionallyImpassable(struct ObjectEvent *objectEvent, s16 x, s16 y, enum Direction direction)
 {
-    if (gOppositeDirectionBlockedMetatileFuncs[direction - 1](objectEvent->currentMetatileBehavior)
-        || gDirectionBlockedMetatileFuncs[direction - 1](MapGridGetMetatileBehaviorAt(x, y)))
+    u8 from = objectEvent->currentMetatileBehavior, to = MapGridGetMetatileBehaviorAt(x, y);
+
+    // Orchid: a narrow beam only blocks the way across it for someone up on it (src/beams.c)
+    if (Beams_IsPassingUnder(objectEvent, objectEvent->currentCoords.x, objectEvent->currentCoords.y))
+        from = MB_NORMAL;
+    if (Beams_IsPassingUnder(objectEvent, x, y))
+        to = MB_NORMAL;
+    if (gOppositeDirectionBlockedMetatileFuncs[direction - 1](from)
+        || gDirectionBlockedMetatileFuncs[direction - 1](to))
         return TRUE;
 
     return FALSE;

@@ -262,9 +262,9 @@
 #define TRAINER_CHERYL                      236  // Resort boardwalk (was TRAINER_WILLIAM)
 #define TRAINER_HUI_XIN                     237  // Resort boardwalk (was TRAINER_JOSHUA)
 #define TRAINER_CAMERON_1                   238
-#define TRAINER_CAMERON_2                   239 // FREE
-#define TRAINER_CAMERON_3                   240 // FREE
-#define TRAINER_CAMERON_4                   241 // FREE
+#define TRAINER_TORRENT_NORTH_1             239 // G10: Torrent guard at the North Face cave, beside Haru (was TRAINER_CAMERON_2)
+#define TRAINER_TORRENT_NORTH_2             240 // G10: the other North Face guard (was TRAINER_CAMERON_3)
+#define TRAINER_TORRENT_RIMBA               241 // G10: the grunt still loyal to Matt in Rimba Wood (was TRAINER_CAMERON_4)
 #define TRAINER_CAMERON_5                   242 // FREE
 #define TRAINER_SULAIMAN                    243  // Resort boardwalk (was TRAINER_JACLYN)
 #define TRAINER_HANNAH                      244
@@ -300,13 +300,13 @@
 #define TRAINER_AISYAH                      274  // Corral Gym (was TRAINER_TED)
 #define TRAINER_WEI_LUN                     275  // Corral Gym (was TRAINER_PAUL)
 #define TRAINER_JERRY_2                     276 // FREE
-#define TRAINER_JERRY_3                     277 // FREE
-#define TRAINER_JERRY_4                     278 // FREE
-#define TRAINER_JERRY_5                     279 // FREE
+#define TRAINER_RAHIM                       277 // Mt. Batok 1F (G19) (was TRAINER_JERRY_3)
+#define TRAINER_DARREN_BATOK                278 // Mt. Batok 1F (G19) (was TRAINER_JERRY_4)
+#define TRAINER_MEI_LING_BATOK              279 // Mt. Batok 1F (G19) (was TRAINER_JERRY_5)
 #define TRAINER_KAREN_1                     280
 #define TRAINER_KAVITHA                     281  // Corral Gym (was TRAINER_GEORGIA)
-#define TRAINER_KAREN_2                     282 // FREE
-#define TRAINER_KAREN_3                     283 // FREE
+#define TRAINER_RAVI_BATOK                  282 // Mt. Batok 2F (G19) (was TRAINER_KAREN_2)
+#define TRAINER_HOCK_SENG                   283 // Mt. Batok 2F (G19) (was TRAINER_KAREN_3)
 #define TRAINER_EMRYS                       284  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_KAREN_4)
 #define TRAINER_IOLO                        285  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_KAREN_5)
 #define TRAINER_GERALDINE                   286  // Resort boardwalk (was TRAINER_KATE_AND_JOY)
@@ -385,18 +385,18 @@
 #define TRAINER_FLORIAN                     359  // Silph Co., Ube City (was TRAINER_JASMINE)
 #define TRAINER_ELIN                        360  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_ABIGAIL_2)
 #define TRAINER_SEREN                       361  // Sevii: the sea between Six and Seven Island, the longer route (was TRAINER_ABIGAIL_3)
-#define TRAINER_ABIGAIL_4                   362 // FREE
-#define TRAINER_ABIGAIL_5                   363 // FREE
+#define TRAINER_AZMAN                       362 // Mt. Batok 2F (G19) (was TRAINER_ABIGAIL_4)
+#define TRAINER_PRIYA_BATOK                 363 // Mt. Batok 2F (G19) (was TRAINER_ABIGAIL_5)
 #define TRAINER_DYLAN_1                     364
-#define TRAINER_DYLAN_2                     365 // FREE
-#define TRAINER_DYLAN_3                     366 // FREE
-#define TRAINER_DYLAN_4                     367 // FREE
-#define TRAINER_DYLAN_5                     368 // FREE
+#define TRAINER_GOPAL                       365 // Mt. Batok 3F (G19) (was TRAINER_DYLAN_2)
+#define TRAINER_JUN_HAO_BATOK               366 // Mt. Batok 3F (G19) (was TRAINER_DYLAN_3)
+#define TRAINER_FAIZAL_BATOK                367 // Mt. Batok 3F (G19) (was TRAINER_DYLAN_4)
+#define TRAINER_ARIF                        368 // Mt. Batok East_1F (G19) (was TRAINER_DYLAN_5)
 #define TRAINER_MARIA_1                     369
-#define TRAINER_MARIA_2                     370 // FREE
-#define TRAINER_MARIA_3                     371 // FREE
-#define TRAINER_MARIA_4                     372 // FREE
-#define TRAINER_MARIA_5                     373 // FREE
+#define TRAINER_LIM_BATOK                   370 // Mt. Batok East_1F (G19) (was TRAINER_MARIA_2)
+#define TRAINER_SITI_BATOK                  371 // Mt. Batok East_1F (G19) (was TRAINER_MARIA_3)
+#define TRAINER_MUTHU_BATOK                 372 // Mt. Batok East_1F (G19) (was TRAINER_MARIA_4)
+#define TRAINER_TEO                         373 // Mt. Batok East_2F (G19) (was TRAINER_MARIA_5)
 #define TRAINER_LESTER                      374  // Battle Resort café (was TRAINER_CAMDEN)
 #define TRAINER_INGRID                      375  // Silph Co., Ube City (was TRAINER_DEMETRIUS)
 #define TRAINER_ISAIAH_1                    376
@@ -411,15 +411,15 @@
 #define TRAINER_XIU_WEN                     385  // Resort boardwalk (was TRAINER_TALIA)
 #define TRAINER_KATELYN_1                   386
 #define TRAINER_JUNAID                      387  // Resort boardwalk (was TRAINER_ALLISON)
-#define TRAINER_KATELYN_2                   388 // FREE
-#define TRAINER_KATELYN_3                   389 // FREE
-#define TRAINER_KATELYN_4                   390 // FREE
-#define TRAINER_KATELYN_5                   391 // FREE
+#define TRAINER_ISMAIL                      388 // Mt. Batok East_2F (G19) (was TRAINER_KATELYN_2)
+#define TRAINER_VIJAY                       389 // Mt. Batok East_2F (G19) (was TRAINER_KATELYN_3)
+#define TRAINER_BALA_BATOK                  390 // Mt. Batok East_3F (G19) (was TRAINER_KATELYN_4)
+#define TRAINER_WEI_MING_BATOK              391 // Mt. Batok East_3F (G19) (was TRAINER_KATELYN_5)
 #define TRAINER_NICOLAS_1                   392
-#define TRAINER_NICOLAS_2                   393 // FREE
-#define TRAINER_NICOLAS_3                   394 // FREE
-#define TRAINER_NICOLAS_4                   395 // FREE
-#define TRAINER_NICOLAS_5                   396 // FREE
+#define TRAINER_TAN_BATOK                   393 // Mt. Batok East_3F (G19) (was TRAINER_NICOLAS_2)
+#define TRAINER_NADIA                       394 // Mt. Batok East_3F (G19) (was TRAINER_NICOLAS_3)
+#define TRAINER_ROSNAH                      395 // Mt. Batok East_3F (G19) (was TRAINER_NICOLAS_4)
+#define TRAINER_SAMY                        396 // Mt. Batok LowerFace (G19) (was TRAINER_NICOLAS_5)
 #define TRAINER_WINSTON                     397  // Resort boardwalk (was TRAINER_AARON)
 #define TRAINER_OLD_SAILOR                  398  // Orchid: at the Pinestamp ranch, once it's finished and the player's Champion (was TRAINER_PERRY)
 #define TRAINER_BOON_KEE                    399  // Route 315 (was TRAINER_HUGH)
@@ -432,10 +432,10 @@
 #define TRAINER_ROBERT_1                    406
 #define TRAINER_ANNELIES                    407  // Route 315 (was TRAINER_BENNY)
 #define TRAINER_JEROEN                      408  // Route 315 (was TRAINER_CHESTER)
-#define TRAINER_ROBERT_2                    409 // FREE
-#define TRAINER_ROBERT_3                    410 // FREE
-#define TRAINER_ROBERT_4                    411 // FREE
-#define TRAINER_ROBERT_5                    412 // FREE
+#define TRAINER_IRFAN_BATOK                 409 // Mt. Batok LowerFace (G19) (was TRAINER_ROBERT_2)
+#define TRAINER_JOANNE                      410 // Mt. Batok LowerFace (G19) (was TRAINER_ROBERT_3)
+#define TRAINER_DANIEL                      411 // Mt. Batok LowerFace (G19) (was TRAINER_ROBERT_4)
+#define TRAINER_SURESH_BATOK                412 // Mt. Batok East_4F (G19) (was TRAINER_ROBERT_5)
 #define TRAINER_SELVAM                      413  // Route 315 (was TRAINER_ALEX)
 #define TRAINER_ZI_YANG                     414  // Route 315 (was TRAINER_BECK)
 #define TRAINER_GRUNT_ROUTE_315_1          415  // Route 315 (was TRAINER_YASU)
@@ -444,10 +444,10 @@
 #define TRAINER_GRUNT_DESALINATION_2       418  // Desalination Plant (was TRAINER_JANI)
 #define TRAINER_LAO_1                       419
 #define TRAINER_GRUNT_DESALINATION_3       420  // Desalination Plant (was TRAINER_LUNG)
-#define TRAINER_LAO_2                       421 // FREE
-#define TRAINER_LAO_3                       422 // FREE
-#define TRAINER_LAO_4                       423 // FREE
-#define TRAINER_LAO_5                       424 // FREE
+#define TRAINER_AH_KOW                      421 // Mt. Batok East_4F (G19) (was TRAINER_LAO_2)
+#define TRAINER_RAJAN_BATOK                 422 // Mt. Batok UpperFace (G19) (was TRAINER_LAO_3)
+#define TRAINER_ZAINAL                      423 // Mt. Batok UpperFace (G19) (was TRAINER_LAO_4)
+#define TRAINER_GOH_BATOK                   424 // Mt. Batok UpperFace (G19) (was TRAINER_LAO_5)
 #define TRAINER_NURUL                       425
 #define TRAINER_KITTISAK                    426
 #define TRAINER_CYNDY_1                     427
@@ -461,9 +461,9 @@
 #define TRAINER_GRUNT_DESALINATION_6       435  // Desalination Plant (was TRAINER_CLARISSA)
 #define TRAINER_GRUNT_DESALINATION_7       436  // Desalination Plant (was TRAINER_ANGELICA)
 #define TRAINER_HARU_CHAMPION_2             437 // G6 League rematch (was TRAINER_MADELINE_2)
-#define TRAINER_MADELINE_3                  438 // FREE
-#define TRAINER_MADELINE_4                  439 // FREE
-#define TRAINER_MADELINE_5                  440 // FREE
+#define TRAINER_SHANTI                      438 // Mt. Batok UpperFace (G19) (was TRAINER_MADELINE_3)
+#define TRAINER_FARIDAH                     439 // Mt. Batok UpperFace (G19) (was TRAINER_MADELINE_4)
+#define TRAINER_MERU_SUMMIT                 440 // Mt. Batok Summit (G19) (was TRAINER_MADELINE_5)
 #define TRAINER_GRUNT_DESALINATION_8       441  // Desalination Plant (was TRAINER_BEVERLY)
 #define TRAINER_GRUNT_DESALINATION_9       442  // Desalination Plant (was TRAINER_IMANI)
 #define TRAINER_MATT_DESALINATION          443  // Desalination Plant (was TRAINER_KYLA)

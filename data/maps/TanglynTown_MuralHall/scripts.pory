@@ -51,12 +51,13 @@ script TanglynTown_MuralHall_EventScript_SeenAll {
     end
 }
 
+// G10, beat 9: the sixth, above the five, is the king of the giants. Under its feet are the three lakes (phase 10).
 script TanglynTown_MuralHall_EventScript_Mural6 {
     lockall
     if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
-        msgbox(format("The white has been cleaned off. Three lakes, seen from above, each with one small island.\pA red ring round the first, by a city with trees all round it. A gold one round the second, under a long cliff. A blue one round the third, out on a point, with the sea on three sides.\pSomebody small is floating over each of them, and all three have their eyes shut."))
+        msgbox(format("The white has been cleaned off. Behind it is a sixth giant, far bigger than the other five, with ropes of stone wound round its arms. Its eyes are shut.\pUnder its feet are three lakes, seen from above, each with one small island.\pA red ring round the first, by a city with trees all round it. A gold one round the second, under a long cliff. A blue one round the third, out on a point, with the sea on three sides.\pSomebody small is floating over each of them, and all three have their eyes shut too."))
     } else {
-        msgbox(format("This one has been painted over, quickly, by somebody in a hurry. Three rings show through the white. One red, one blue, one gold."))
+        msgbox(format("This one has been painted over, quickly, by somebody in a hurry.\pA shape shows through the white, far bigger than any of the five, with its arms spread wide. Three rings show at its feet. One red, one blue, one gold."))
     }
     releaseall
 }
@@ -67,10 +68,11 @@ script TanglynTown_MuralHall_EventScript_Maren {
     msgbox(format("Maren: You've met two of the giants, Outsider. Then you've a right to see them all.\pFive giants, shut away in five places by the people who painted this. The walls say why. While even one sleeps, the top of the mountain stays shut.\pA man in blue came to see them last month. He didn't look at the paintings. He counted them, and he asked me where the stair began."))
     if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
         msgbox(format("Maren: The sixth one's clean, Outsider! The night the storm stopped, the white came off in my hands. All of it.\pThree lakes. They painted over them so that nobody would go and look. One by Ube City, one under the cliffs of Route 406, and one on the point on Route 408. I'd go at once, if I were you."))
-    } elif (flag(FLAG_TIKSI_SAW_MURALS)) {
-        msgbox(format("Maren: The sixth? It was like that when my grandmother got here. I've started to clean one corner. It's slow. There's water behind it, I think. Three lots of water."))
     } else {
-        msgbox(format("Maren: Look at each of the five, and take your time. Nobody ever does."))
+        msgbox(format("Maren: And the big one at the top, above the five? That's the king of the giants. It was here before them. It made them.\pWhen the land was in pieces, the king pulled it together with ropes of stone, and lay down under it to hold it still. The five were set to sleep round it, to keep it company.\pThe old saying goes like this. If all five wake together, the king wakes. And when the king wakes, the land moves again.\pSomebody painted over it, a long time ago. I've always thought they were afraid of somebody reading it."))
+        if (!flag(FLAG_TIKSI_SAW_MURALS)) {
+            msgbox(format("Maren: Look at each of the five, and take your time. Nobody ever does."))
+        }
     }
     release
 }

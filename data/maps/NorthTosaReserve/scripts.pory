@@ -2,6 +2,7 @@
 // (dev_scripts/water_plant/install_site.py), and people behind FLAG_TEMP_WATER_SITE_HIDE_1 to _7, set by src/water_plant.c
 mapscripts NorthTosaReserve_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        call(PalmQuests_EventScript_PlaceHollowRanger)
         switch (var(VAR_WATER_PLANT_STATE)) {
             case WATER_PLANT_APPROVED:
                 setmaplayoutindex(LAYOUT_NORTH_TOSA_RESERVE_PEGS)

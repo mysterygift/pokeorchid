@@ -45,45 +45,58 @@ Common_EventScript_CynthiaCafe::
 	lock
 # 37 "data/scripts/cynthia.pory"
 	faceplayer
-# 38 "data/scripts/cynthia.pory"
-	specialvar VAR_RESULT, IsCynthiaCafeRematchAvailable
 # 39 "data/scripts/cynthia.pory"
+	goto_if_set FLAG_UNOWN_CALL, Common_EventScript_CynthiaCafe_3
+Common_EventScript_CynthiaCafe_1:
+# 42 "data/scripts/cynthia.pory"
+	specialvar VAR_RESULT, IsCynthiaCafeRematchAvailable
+# 43 "data/scripts/cynthia.pory"
 	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_CynthiaCafe_2
-# 44 "data/scripts/cynthia.pory"
+	goto_if_eq Common_EventScript_CynthiaCafe_7
+# 48 "data/scripts/cynthia.pory"
 	msgbox Common_EventScript_CynthiaCafe_Text_1, MSGBOX_YESNO
-# 45 "data/scripts/cynthia.pory"
+# 49 "data/scripts/cynthia.pory"
 	compare VAR_RESULT, NO
-	goto_if_eq Common_EventScript_CynthiaCafe_5
-# 50 "data/scripts/cynthia.pory"
-	playbgm MUS_ORCHID_ENCOUNTER_CYNTHIA, FALSE
-# 51 "data/scripts/cynthia.pory"
-	msgbox Common_EventScript_CynthiaCafe_Text_3, MSGBOX_DEFAULT
-# 52 "data/scripts/cynthia.pory"
-	cleartrainerflag TRAINER_CYNTHIA_CAFE
-# 53 "data/scripts/cynthia.pory"
-	trainerbattle_no_intro TRAINER_CYNTHIA_CAFE, Common_EventScript_CynthiaCafe_Text_4
+	goto_if_eq Common_EventScript_CynthiaCafe_10
 # 54 "data/scripts/cynthia.pory"
-	special SetCynthiaCafeRematchDay
+	playbgm MUS_ORCHID_ENCOUNTER_CYNTHIA, FALSE
 # 55 "data/scripts/cynthia.pory"
-	msgbox Common_EventScript_CynthiaCafe_Text_0, MSGBOX_DEFAULT
+	msgbox Common_EventScript_CynthiaCafe_Text_3, MSGBOX_DEFAULT
 # 56 "data/scripts/cynthia.pory"
-	fadedefaultbgm
+	cleartrainerflag TRAINER_CYNTHIA_CAFE
 # 57 "data/scripts/cynthia.pory"
+	trainerbattle_no_intro TRAINER_CYNTHIA_CAFE, Common_EventScript_CynthiaCafe_Text_4
+# 58 "data/scripts/cynthia.pory"
+	special SetCynthiaCafeRematchDay
+# 59 "data/scripts/cynthia.pory"
+	msgbox Common_EventScript_CynthiaCafe_Text_0, MSGBOX_DEFAULT
+# 60 "data/scripts/cynthia.pory"
+	fadedefaultbgm
+# 61 "data/scripts/cynthia.pory"
 	release
 	end
 
 Common_EventScript_CynthiaCafe_2:
 # 40 "data/scripts/cynthia.pory"
+	goto UnownStory_EventScript_CafeCynthia
+	goto Common_EventScript_CynthiaCafe_1
+
+Common_EventScript_CynthiaCafe_3:
+# 39 "data/scripts/cynthia.pory"
+	goto_if_unset FLAG_UNOWN_CYNTHIA_JOINED, Common_EventScript_CynthiaCafe_2
+	goto Common_EventScript_CynthiaCafe_1
+
+Common_EventScript_CynthiaCafe_7:
+# 44 "data/scripts/cynthia.pory"
 	msgbox Common_EventScript_CynthiaCafe_Text_0, MSGBOX_DEFAULT
-# 41 "data/scripts/cynthia.pory"
+# 45 "data/scripts/cynthia.pory"
 	release
 	end
 
-Common_EventScript_CynthiaCafe_5:
-# 46 "data/scripts/cynthia.pory"
+Common_EventScript_CynthiaCafe_10:
+# 50 "data/scripts/cynthia.pory"
 	msgbox Common_EventScript_CynthiaCafe_Text_2, MSGBOX_DEFAULT
-# 47 "data/scripts/cynthia.pory"
+# 51 "data/scripts/cynthia.pory"
 	release
 	end
 
@@ -127,28 +140,28 @@ Common_EventScript_CynthiaHolonLake_Text_4:
 	.string "you'd like a rematch, come and find me.$"
 
 Common_EventScript_CynthiaCafe_Text_0:
-# 40 "data/scripts/cynthia.pory"
+# 44 "data/scripts/cynthia.pory"
 	.string "Splendid. I think I'll stay in Changu a\n"
 	.string "little longer.\p"
 	.string "Come back tomorrow, and we'll battle\n"
 	.string "again.$"
 
 Common_EventScript_CynthiaCafe_Text_1:
-# 44 "data/scripts/cynthia.pory"
+# 48 "data/scripts/cynthia.pory"
 	.string "Ah, it's you. The coffee here is\n"
 	.string "wonderful, but I was hoping you'd come\l"
 	.string "by.\p"
 	.string "Shall we have another battle?$"
 
 Common_EventScript_CynthiaCafe_Text_2:
-# 46 "data/scripts/cynthia.pory"
+# 50 "data/scripts/cynthia.pory"
 	.string "That's all right. I'll be here, enjoying\n"
 	.string "my coffee.$"
 
 Common_EventScript_CynthiaCafe_Text_3:
-# 51 "data/scripts/cynthia.pory"
+# 55 "data/scripts/cynthia.pory"
 	.string "Wonderful. Let's not hold back.$"
 
 Common_EventScript_CynthiaCafe_Text_4:
-# 53 "data/scripts/cynthia.pory"
+# 57 "data/scripts/cynthia.pory"
 	.string "Splendid… You've grown even stronger.$"

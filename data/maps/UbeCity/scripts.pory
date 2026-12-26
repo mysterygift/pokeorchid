@@ -1,11 +1,18 @@
 raw `
 UbeCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, UbeCity_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, UbeCity_OnFrame
 	.byte 0
 
 UbeCity_OnTransition:
 	setflag FLAG_VISITED_UBE_CITY
+	call UbeCity_EventScript_ArmHaruCall
 	end
+
+@ G10: Haru rings the first time the player is out in the street after the impostor has gone out of the window (story_plan.md, Haru).
+UbeCity_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, UbeCity_EventScript_HaruCall
+	.2byte 0
 
 UbeCity_EventScript_Sign0::
 	msgbox UbeCity_Text_Sign0, MSGBOX_SIGN
@@ -80,5 +87,23 @@ script UbeCity_EventScript_ToLakeRasa {
     lockall
     warp(MAP_LAKE_RASA, 38, 19)
     waitstate
+    releaseall
+}
+
+script UbeCity_EventScript_ArmHaruCall {
+    if (flag(FLAG_UBE_SILPH_IMPOSTOR_FLED) && !flag(FLAG_TIKSI_HARU_CALLED)) {
+        setvar(VAR_TEMP_1, 1)
+    }
+}
+
+script UbeCity_EventScript_HaruCall {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    setflag(FLAG_TIKSI_HARU_CALLED)
+    playse(SE_POKENAV_CALL)
+    waitse
+    pokenavcall(format("Haru: {PLAYER}? It's Haru! Are you still in Tiksi? Good. Listen.\pHaru: Silph's name keeps coming up in Tosa. Orders for cable, and for some machine of theirs, signed by their President and shipped north on Torrent's boats.\pHaru: And now Silph's own people say their President went out of a window? Right. That's it. I'm coming over on the next boat.\pHaru: Meet me at Drake Base Camp!"))
+    waitmessage
+    closemessage
     releaseall
 }

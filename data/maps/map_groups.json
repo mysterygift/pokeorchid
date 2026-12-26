@@ -28,7 +28,8 @@
     "gMapGroup_PowerPlant",
     "gMapGroup_SeviiLeague",
     "gMapGroup_MarlinCo",
-    "gMapGroup_BuraTVStudio"
+    "gMapGroup_BuraTVStudio",
+    "gMapGroup_MtBatok"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -230,7 +231,8 @@
     "TrainCarriage",
     "ChanguCity_CityHall_1F",
     "ChanguCity_CityHall_2F",
-    "ChanguCity_CityHall_3F"
+    "ChanguCity_CityHall_3F",
+    "BuraCity_Library"
   ],
   "gMapGroup_TosaRoutesAndInteriors": [
     "MoongroveCity_PokemonCenter_1F",
@@ -571,7 +573,9 @@
     "TwoIsland_JoyfulGameCorner",
     "TwoIsland_PokemonCenter_1F",
     "SeviiSeaRouteC2",
-    "SeviiSeaRouteD2"
+    "SeviiSeaRouteD2",
+    "SevenIsland_TanobyRuins_Heart",
+    "SixIsland_MeteorCrater"
   ],
   "gMapGroup_BattleSpire": [
     "BattleSpire_Floor01",
@@ -851,5 +855,13 @@
     "BuraCity_TVStudio_2F",
     "BuraCity_TVStudio_3F",
     "BuraCity_TVStudio_Lift"
+  ],
+  "gMapGroup_MtBatok": [
+    "MtBatok_East_3F",
+    "MtBatok_LowerFace",
+    "MtBatok_East_4F",
+    "MtBatok_UpperFace",
+    "MtBatok_Crevice",
+    "MtBatok_Summit"
   ]
 }

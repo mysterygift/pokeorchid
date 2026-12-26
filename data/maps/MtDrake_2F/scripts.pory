@@ -3,6 +3,12 @@ mapscripts MtDrake_2F_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_HIDE_DRAKE_NORTH_GUARD) // once the player has come up this way, the north face opens too
     }
+    // G10: Team Torrent has pulled the ladder up from the lake on 1F. Until Team Torrent is finished, the way in is the North Face.
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_HIDE_MT_DRAKE_1F_GRUNTS)) {
+            setmetatile(7, 26, METATILE_MtDrake_Floor, FALSE)
+        }
+    }
 }
 
 script MtDrake_2F_EventScript_Npc1 {
@@ -15,11 +21,11 @@ script MtDrake_2F_EventScript_Grunt3 {
 }
 
 text MtDrake_2F_Text_Grunt3Intro {
-    format("You got the ladder down? That ladder weighs more than I do!")
+    format("You came in past the guards on the north face? There were two of them on that door!")
 }
 
 text MtDrake_2F_Text_Grunt3Defeat {
-    format("I should have sat on it.")
+    format("There should have been three.")
 }
 
 text MtDrake_2F_Text_Grunt3Post {
@@ -58,4 +64,9 @@ text MtDrake_2F_Text_Grunt5Defeat {
 
 text MtDrake_2F_Text_Grunt5Post {
     format("Go up the falls. Everyone does. Nobody's come back down to say what's up there.")
+}
+
+// G10, beat 13: Team Torrent is coming apart. Some of them have sat down and won't climb any further.
+script MtDrake_2F_EventScript_SatDown {
+    msgbox(format("I'm not going any further, {PLAYER}. Nobody's said what we're carrying up there, and I've stopped asking.\pI joined to save the sea. There's no sea up a mountain."), MSGBOX_NPC)
 }

@@ -279,9 +279,17 @@ void JuranCasino_GetState(void)
 // VAR_0x8004 = JURAN_CASINO_*
 void JuranCasino_SetState(void)
 {
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
     JuranCasino_MoveTo(gSpecialVar_0x8004);
     if (gSpecialVar_0x8004 == JURAN_CASINO_GONE)
+    {
         FreeCagedPokemon();
+        // G8: a player who came in with the card from City Hall may have left him halfway through his business in Pinestamp.
+        // He's gone from Tosa for good, so he takes it with him. One who never met him there never will (Allotment_ComeToMarket)
+        if (farm->act != ALLOTMENT_ACT_NONE && farm->act != ALLOTMENT_ACT_OVER)
+            Allotment_BeatTycoon();
+    }
 }
 
 // The casino's doors in the city, wherever they are: the front one opens once it's an honest place, and the side one with the key card.

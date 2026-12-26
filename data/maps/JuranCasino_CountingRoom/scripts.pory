@@ -63,7 +63,8 @@ script JuranCasino_CountingRoom_EventScript_Shelly {
     waitmovement(0)
     msgbox(format("SHELLY: You. Of course it's you.\pI came for our money, and you walk in with half my grunts behind you, sitting on the floor."))
     if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
-        msgbox(format("SHELLY: There's no team to fight for any more. But these are still my people, and this is how they eat. So come on!"))
+        // G10: after Matt, Shelly and the grunts who walked out look after the Pokémon they let go in Rimba Wood
+        msgbox(format("SHELLY: There's no Team Torrent any more. But the Pokémon we let out of Rimba Wood still have to eat, and Pak pays well. So come on!"))
     } else {
         msgbox(format("SHELLY: Team Torrent doesn't come cheap, and we don't get paid if you get through that vault. So come on!"))
     }
@@ -79,7 +80,7 @@ script JuranCasino_CountingRoom_EventScript_Shelly {
     applymovement(LOCALID_JURAN_CASINO_SHELLY, Common_Movement_WalkInPlaceFasterDown)
     waitmovement(0)
     if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
-        msgbox(format("SHELLY: I told them it was only crates. Load the crates, take the money, don't ask.\pI should have asked. We had one good idea in the whole of Team Torrent, and it was leaving that forest alone."))
+        msgbox(format("SHELLY: We walked out on Matt because he wanted a world with no people in it. This one wants it with no Pokémon.\pWe opened those cages in Rimba Wood. I'm not helping anybody build new ones."))
     } else {
         msgbox(format("SHELLY: He told us it was hotels. Hotels!\pTeam Torrent wants Tosa given back to the Pokémon. All of it. And we've been carrying the bags for a man who's selling it by the square metre."))
     }

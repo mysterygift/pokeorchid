@@ -2,8 +2,14 @@
 
 Battles use the classic flat Gen 3 background (BG3, 4bpp tiles + 64x32 map,
 three palettes at BG palette 2-4). The Mode 7 "3D" floor and battle camera
-that used to sit on top of this were removed; the Orchid environments below
-remain as flat placeholders until proper background art is drawn.
+that used to sit on top of this were removed.
+
+**Places have their own pictures now.** Every outdoor place and cave with battles has a background drawn
+from its map (`dev_scripts/battle_backgrounds/`, table in `src/data/battle_backdrops.h`, picked by map, then by
+region map section). It is graphics only and wins over the environment's picture, map battle scenes included,
+except in link, recorded, secret base, Battle Club, debug-floor and test battles (Frontier rooms are indoor), for Groudon, Kyogre and
+Rayquaza, and on or under water. The Orchid environments below are what everything else shows: indoor maps,
+water battles, the open-sea routes and maps without a picture.
 
 ## Orchid environments
 
@@ -17,10 +23,10 @@ Each lives in `graphics/battle_environment/orchid_<name>/` as `tiles.png`,
 | Sand (beach) | `orchid_beach` |
 | Plain (HDB void deck) | `orchid_void_deck` |
 | Cave | `orchid_cave` |
-| Ruins | `orchid_ruins` |
+| Ruins | the cave's art (its own went when Tanoby Delta got its picture) |
 | Office | `orchid_office` |
-| Mall | `orchid_mall` |
-| Jungle | `orchid_jungle` |
+| Mall | the office's art (no map used its own) |
+| Jungle | the grass's art (no map used its own) |
 | Pond (lake) | `orchid_lake` |
 | Snow | `orchid_snow` (made by `dev_scripts/snow_tileset/snow_battle_bg.py`) |
 
@@ -46,8 +52,7 @@ scene, or `"battle_scene"` in `map.json`):
 | `MAP_BATTLE_SCENE_LAKE` | Pond (lake) |
 
 A location scene applies to every battle on the map (wild, trainer, surfing),
-for the graphics and for Secret Power / Nature Power / Camouflage. Gym leader,
-champion, Frontier and legendary battles keep their own backgrounds.
+for Secret Power / Nature Power / Camouflage, and for the graphics where the place has no picture of its own.
 
 ## Night
 

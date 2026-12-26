@@ -33,6 +33,19 @@ MtDrake_4F_EventScript_Brine::
 	return
 
 
+MtDrake_4F_EventScript_SatDown::
+# 62 "data/maps/MtDrake_4F/scripts.pory"
+	msgbox MtDrake_4F_EventScript_SatDown_Text_0, MSGBOX_NPC
+	return
+
+
+MtDrake_4F_EventScript_SatDown_Text_0:
+# 62 "data/maps/MtDrake_4F/scripts.pory"
+	.string "We sat down. Brine came past and wrote\n"
+	.string "our names in his book. Let him.\p"
+	.string "Shelly went up to talk to the boss. She\n"
+	.string "hasn't come back down.$"
+
 MtDrake_4F_Text_Grunt9Intro::
 # 14 "data/maps/MtDrake_4F/scripts.pory"
 	.string "How are you climbing that? We had to\n"
@@ -51,11 +64,12 @@ MtDrake_4F_Text_Grunt9Post::
 MtDrake_4F_Text_Grunt10Intro::
 # 31 "data/maps/MtDrake_4F/scripts.pory"
 	.string "Stop right there! Brine said nobody\n"
-	.string "goes up while the boss is fishing.$"
+	.string "goes up while the boss is working.$"
 
 MtDrake_4F_Text_Grunt10Defeat::
 # 35 "data/maps/MtDrake_4F/scripts.pory"
-	.string "Fishing. Did I say fishing?$"
+	.string "Working on what? Don't ask me. Nobody\n"
+	.string "tells me anything.$"
 
 MtDrake_4F_Text_Grunt10Post::
 # 39 "data/maps/MtDrake_4F/scripts.pory"
@@ -63,12 +77,15 @@ MtDrake_4F_Text_Grunt10Post::
 
 MtDrake_4F_Text_BrineIntro::
 # 48 "data/maps/MtDrake_4F/scripts.pory"
-	.string "Brine: {PLAYER}. Shelly had a page on\n"
-	.string "you. She thought this was all about\l"
-	.string "trees.\p"
-	.string "I do the accounts, so I know what it's\n"
-	.string "about. I get paid when the net comes up.\l"
-	.string "Not before.$"
+	.string "Brine: {PLAYER}. Shelly went past me\n"
+	.string "an hour ago. I let her. I'm not paid to\l"
+	.string "stop Shelly.\p"
+	.string "I'm paid to stop you. I do the accounts:\n"
+	.string "cable, chain, a Silph machine and a\l"
+	.string "President's signature. I know what all\l"
+	.string "of it cost.\p"
+	.string "I don't ask what it's for. That's why I'm\n"
+	.string "still here.$"
 
 MtDrake_4F_Text_BrineDefeat::
 # 52 "data/maps/MtDrake_4F/scripts.pory"

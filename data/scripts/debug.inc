@@ -340,7 +340,7 @@ Debug_EventScript_PakNextStep::
 	addvar VAR_PAK_STORY, 1
 	goto_if_le VAR_PAK_STORY, PAK_STORY_HOLON, Debug_EventScript_PakReceipts
 	setvar VAR_PAK_STORY, PAK_STORY_NONE
-	clearflag FLAG_PAK_STORY_RECEIVED_KRABBY
+	removeitem ITEM_RECEIPTS
 	cleartrainerflag TRAINER_PAK_STORY_DESMOND
 	cleartrainerflag TRAINER_PAK_STORY_PRISCILLA
 	cleartrainerflag TRAINER_PAK_STORY_LIM
@@ -350,6 +350,9 @@ Debug_EventScript_PakReceipts:
 	settrainerflag TRAINER_PAK_STORY_DESMOND
 	settrainerflag TRAINER_PAK_STORY_PRISCILLA
 	settrainerflag TRAINER_PAK_STORY_LIM
+	checkitem ITEM_RECEIPTS
+	goto_if_eq VAR_RESULT, TRUE, Debug_EventScript_PakSay
+	additem ITEM_RECEIPTS
 Debug_EventScript_PakSay:
 	buffernumberstring STR_VAR_1, VAR_PAK_STORY
 	msgbox Debug_Text_PakNextStep, MSGBOX_DEFAULT

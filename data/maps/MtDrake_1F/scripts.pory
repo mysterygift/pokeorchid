@@ -1,7 +1,9 @@
-// Team Torrent has pulled up the ladder on the island. It comes back, and they go, once four of Tiksi's Regis have been faced.
+// Team Torrent has pulled up the ladder on the island (G10, beat 4). Beaten, the two grunts still won't move: the way up is
+// the North Face's cave, with the impostor's pass and Haru (beat 11). The ladder comes back, and they go, once Team Torrent
+// is finished. Coming down 2F's ladder lands the player on the island, which they can swim off.
 mapscripts MtDrake_1F_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        if (flag(FLAG_DEFEATED_REGIELEKI) && flag(FLAG_DEFEATED_REGISTEEL) && flag(FLAG_DEFEATED_REGIROCK) && flag(FLAG_DEFEATED_REGICE)) {
+        if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
             setflag(FLAG_HIDE_MT_DRAKE_1F_GRUNTS)
         }
     }
@@ -57,7 +59,7 @@ text MtDrake_1F_Text_Grunt1Defeat {
 }
 
 text MtDrake_1F_Text_Grunt1Post {
-    format("Beat us all you like. The ladder's up, and it stays up until the giants are all awake. Boss's orders.\pWonder if the others are done at the Silph office in Ube yet.")
+    format("Beat us all you like. The ladder's up, and it stays up. Nobody goes up this way. Boss's orders.\pWonder if the others are done at the Silph office in Ube yet.")
 }
 
 script MtDrake_1F_EventScript_Grunt2 {

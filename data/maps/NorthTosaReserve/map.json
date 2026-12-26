@@ -232,6 +232,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
       "flag": "FLAG_TEMP_WATER_SITE_HIDE_7"
+    },
+    {
+      "local_id": "LOCALID_NTR_HOLLOW_RANGER",
+      "graphics_id": "OBJ_EVENT_GFX_POKEMON_RANGER_M",
+      "x": 17,
+      "y": 92,
+      "script": "PalmQuests_EventScript_HollowRanger",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "flag": "0"
     }
   ],
   "warp_events": [

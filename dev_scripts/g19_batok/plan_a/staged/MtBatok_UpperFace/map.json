@@ -1,0 +1,63 @@
+{
+  "id": "MAP_MT_BATOK_UPPER_FACE",
+  "name": "MtBatok_UpperFace",
+  "layout": "LAYOUT_MT_BATOK_UPPER_FACE",
+  "music": "MUS_MT_CHIMNEY",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MT_BATOK",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY_CLOUDS",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MT_BATOK_SUMMIT",
+      "offset": 0,
+      "direction": "up"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 29,
+      "elevation": 3,
+      "dest_map": "MAP_MT_BATOK_EAST_4F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 8,
+      "y": 22,
+      "elevation": 3,
+      "dest_map": "MAP_MT_BATOK_CREVICE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_MT_BATOK_CREVICE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 24,
+      "y": 16,
+      "elevation": 3,
+      "dest_map": "MAP_MT_BATOK_CREVICE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 20,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_MT_BATOK_CREVICE",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

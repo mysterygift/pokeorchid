@@ -247,6 +247,12 @@ gStdScripts_End::
 	.include "data/maps/MtBatok_3F/scripts.inc"
 	.include "data/maps/MtBatok_East_2F/scripts.inc"
 	.include "data/maps/MtBatok_East_1F/scripts.inc"
+	.include "data/maps/MtBatok_East_3F/scripts.inc"
+	.include "data/maps/MtBatok_LowerFace/scripts.inc"
+	.include "data/maps/MtBatok_East_4F/scripts.inc"
+	.include "data/maps/MtBatok_UpperFace/scripts.inc"
+	.include "data/maps/MtBatok_Crevice/scripts.inc"
+	.include "data/maps/MtBatok_Summit/scripts.inc"
 	.include "data/maps/ChallengersTrail_1F/scripts.inc"
 	.include "data/maps/ChallengersTrail_Cliffs/scripts.inc"
 	.include "data/maps/ChallengersTrail_2F/scripts.inc"
@@ -276,6 +282,7 @@ gStdScripts_End::
 	.include "data/maps/InkaCity_House3/scripts.inc"
 	.include "data/maps/InkaCity_House4/scripts.inc"
 	.include "data/maps/BuraCity_Gym/scripts.inc"
+	.include "data/maps/BuraCity_Library/scripts.inc"
 	.include "data/maps/BuraCity_House1/scripts.inc"
 	.include "data/maps/BuraCity_House2/scripts.inc"
 	.include "data/maps/JuranCity_House1/scripts.inc"
@@ -632,6 +639,7 @@ gStdScripts_End::
 	.include "data/maps/SevenIsland_TanobyRuins_RixyChamber/scripts.inc" @ sevii-maps
 	.include "data/maps/SevenIsland_TanobyRuins_ScufibChamber/scripts.inc" @ sevii-maps
 	.include "data/maps/SevenIsland_TanobyRuins_ViapoisChamber/scripts.inc" @ sevii-maps
+	.include "data/maps/SevenIsland_TanobyRuins_Heart/scripts.inc" @ sevii-maps (G13)
 	.include "data/maps/SevenIsland_TanobyRuins_WeepthChamber/scripts.inc" @ sevii-maps
 	.include "data/maps/SeviiSeaRouteA/scripts.inc" @ sevii-maps
 	.include "data/maps/SeviiSeaRouteB/scripts.inc" @ sevii-maps
@@ -820,6 +828,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/orchid_cafe.inc"
 	.include "data/scripts/vending_machine.inc"
 	.include "data/scripts/cynthia.inc"
+	.include "data/scripts/unown_story.inc"
 	.include "data/scripts/obtain_item.inc"
 	.include "data/scripts/record_mix.inc"
 	.include "data/scripts/pc.inc"
@@ -1489,6 +1498,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/cassia_table.inc"
 	.include "data/scripts/kitakami.inc"
 	.include "data/scripts/tycoon_pak.inc"
+	.include "data/scripts/stern_holon.inc"
 	.include "data/scripts/palm_train.inc"
 	.include "data/scripts/palm_quests.inc"
 	.include "data/scripts/tycoon_choi.inc"
@@ -1638,3 +1648,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/ChanguCity_CityHall_1F/scripts.inc"
 	.include "data/maps/ChanguCity_CityHall_2F/scripts.inc"
 	.include "data/maps/ChanguCity_CityHall_3F/scripts.inc"
+	.include "data/maps/SixIsland_MeteorCrater/scripts.inc"

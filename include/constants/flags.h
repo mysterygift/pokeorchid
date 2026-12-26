@@ -72,7 +72,7 @@
 #define FLAG_HIDE_COLD_STORAGE_HARU              0x2A // Cold Storage: Haru is gone once the player has left after the multi battle
 #define FLAG_VOYAGE_EON      0x2B // Orchid voyages: passcode SOULDEW unlocked Eon Island
 #define FLAG_VOYAGE_SEVII    0x2C // Orchid voyages: passcode SEAGALLOP unlocked the Sevii Islands
-#define FLAG_VOYAGE_HOLON    0x2D // Orchid voyages: passcode DELTA unlocked Holon
+#define FLAG_VOYAGE_HOLON    0x2D // Orchid G14: Stern has shown the player his map of Holon, and sails there from Wavebreak
 #define FLAG_VOYAGE_NEWMOON 0x2E // Orchid voyages: passcode NIGHTMARE unlocked Newmoon Island
 #define FLAG_VOYAGE_FULLMOON 0x2F // Orchid voyages: passcode LUNARWING unlocked Fullmoon Island
 #define FLAG_TRAIN_UNLOCK_JURAN_CITY         0x30
@@ -150,7 +150,7 @@
 #define FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE  0x70
 #define FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE 0x71 // FREE - vanilla: Unused Flag. Used in R/S to indicate whether player defeated or caught Groudon/Kyogre in Cave of Origin.
 #define FLAG_SCOTT_CALL_BATTLE_FRONTIER      0x72 // Used in order to activate a phone call from Scott, inviting the player to the SS Tidal.
-#define FLAG_RECEIVED_METEORITE              0x73 // FREE
+#define FLAG_BURA_LIBRARY_TRADE_DONE         0x73 // Orchid G4: the reader in the Bura library has traded her Natu (was FLAG_RECEIVED_METEORITE)
 #define FLAG_ADVENTURE_STARTED               0x74 // RECEIVED Pokédex.
 #define FLAG_DEFEATED_MAGMA_SPACE_CENTER     0x75 // Set when Team Magma is defeated at Mossdeep's Space Center.
 #define FLAG_MET_HIDDEN_POWER_GIVER          0x76 // FREE
@@ -287,8 +287,8 @@
 #define FLAG_USED_ROOM_1_KEY                 0xF0 // FREE
 #define FLAG_USED_ROOM_2_KEY                 0xF1 // FREE
 #define FLAG_USED_ROOM_4_KEY                 0xF2 // FREE
-#define FLAG_USED_ROOM_6_KEY                 0xF3 // FREE
-#define FLAG_MET_PROF_COZMO                  0xF4 // FREE
+#define FLAG_RECEIVED_BLACK_BELT_BATOK       0xF3 // Mt. Batok: Meru gave the Black Belt at the summit (was FLAG_USED_ROOM_6_KEY)
+#define FLAG_STERN_INVITED                   0xF4 // Orchid G14: after Matt, Stern has taken the player home to Corral City (was FLAG_MET_PROF_COZMO)
 #define FLAG_RECEIVED_WAILMER_DOLL           0xF5 // FREE
 #define FLAG_RECEIVED_CHESTO_BERRY_ROUTE_104 0xF6 // FREE
 #define FLAG_DEFEATED_SS_TIDAL_TRAINERS      0xF7 // FREE
@@ -330,8 +330,8 @@
 #define FLAG_MARLIN_UNIT1_DOOR       0x11A // Orchid W7: code 3 keyed in: Unit 3's fire door to Unit 1 is open (was FLAG_RECEIVED_CLEANSE_TAG)
 #define FLAG_MARLIN_SHIP_PAPERS      0x11B // Orchid W7: the foreman in Unit 1's office is beaten and the ship's papers are found (was FLAG_RECEIVED_FOCUS_BAND)
 #define FLAG_MARLIN_FRONT_OPEN       0x11C // Orchid W7: Unit 1's front shutter has been raised from inside, onto the Industrial Park (was FLAG_DECLINED_WALLY_BATTLE_MAUVILLE)
-#define FLAG_RECEIVED_DEVON_SCOPE            0x11D // FREE
-#define FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE  0x11E // FREE
+#define FLAG_CAUGHT_DEOXYS                   0x11D // Orchid G17: Normal Form caught. Until then it comes back to the crater (was FLAG_RECEIVED_DEVON_SCOPE)
+#define FLAG_DEOXYS_BEAT_SPEED               0x11E // Orchid G17: Speed Form beaten: Normal Form next, which can be caught (was FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE)
 #define FLAG_MET_DEVON_EMPLOYEE              0x11F // FREE
 #define FLAG_MET_RIVAL_RUSTBORO              0x120 // FREE
 #define FLAG_RECEIVED_SILK_SCARF             0x121 // FREE
@@ -352,13 +352,13 @@
 #define FLAG_ADDED_MATCH_CALL_TO_POKENAV     0x130
 #define FLAG_REGISTERED_STEVEN_POKENAV       0x131
 #define FLAG_ENABLE_NORMAN_MATCH_CALL        0x132
-#define FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN 0x133 // FREE - vanilla: Set after you follow Steven to the entrance of the Cave of Origin.
-#define FLAG_MET_ARCHIE_SOOTOPOLIS           0x134 // FREE
-#define FLAG_MET_MAXIE_SOOTOPOLIS            0x135 // FREE
-#define FLAG_MET_SCOTT_RUSTBORO              0x136 // FREE
-#define FLAG_WALLACE_GOES_TO_SKY_PILLAR      0x137 // FREE - vanilla: Set after speaking to Wallace within the Cave of Origin.
+#define FLAG_UNOWN_VIAPOIS_AWAKE             0x133 // Orchid G13: Viapois Chamber has woken (Z and !) (was FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN)
+#define FLAG_RECEIVED_ALPH_KEY               0x134 // Orchid G13: the ring of Unown in the Heart left the Alph Key (was FLAG_MET_ARCHIE_SOOTOPOLIS)
+#define FLAG_TANOBY_DELTA_UNSEALED           0x135 // Orchid G13: the Alph Key has sunk the five slabs at Tanoby Delta (was FLAG_MET_MAXIE_SOOTOPOLIS)
+#define FLAG_DEOXYS_BEAT_DEFENSE 0x136 // Orchid G17: Defense Form beaten: Speed next (was FLAG_MET_SCOTT_RUSTBORO)
+#define FLAG_DEOXYS_BEAT_ATTACK 0x137 // Orchid G17: Deoxys's Attack Form beaten in the crater: it comes back as Defense (was FLAG_WALLACE_GOES_TO_SKY_PILLAR)
 #define FLAG_RECEIVED_HM_WATERFALL           0x138
-#define FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS    0x139 // FREE
+#define FLAG_METEORITE_FELL 0x139 // Orchid G17: the meteorite has come down off Ruin Valley (after the Sevii arc): opens the crater (was FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS)
 #define FLAG_RECEIVED_AURORA_TICKET          0x13A
 #define FLAG_RECEIVED_MYSTIC_TICKET          0x13B
 #define FLAG_RECEIVED_OLD_SEA_MAP            0x13C
@@ -382,16 +382,16 @@
 #define NUM_WONDER_CARD_FLAGS                (1 + FLAG_WONDER_CARD_UNUSED_17 - FLAG_RECEIVED_AURORA_TICKET)
 
 #define FLAG_MIRAGE_TOWER_VISIBLE            0x14E
-#define FLAG_CHOSE_ROOT_FOSSIL               0x14F // FREE
-#define FLAG_CHOSE_CLAW_FOSSIL               0x150 // FREE
-#define FLAG_RECEIVED_POWDER_JAR             0x151 // FREE
+#define FLAG_RECEIVED_WISH_TAG 0x14F // Orchid G17: the old woman on the Boardwalk has given the Wish Tag (was FLAG_CHOSE_ROOT_FOSSIL)
+#define FLAG_CAUGHT_JIRACHI 0x150 // Orchid G17: caught at the White Rock. Until then it comes back whenever the Tag is shown (was FLAG_CHOSE_CLAW_FOSSIL)
+#define FLAG_WILD_NO_CATCHING 0x151 // Orchid G17: WE_FLAG_NO_CATCHING: Poke Balls refused, for Deoxys's first three Forms. Cleared after a whiteout too (was FLAG_RECEIVED_POWDER_JAR)
 
 #define FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER 0x152
 
 #define FLAG_MET_BATTLE_FRONTIER_BREEDER     0x153
 #define FLAG_MET_BATTLE_FRONTIER_MANIAC      0x154
 #define FLAG_ENTERED_CONTEST                 0x155
-#define FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN  0x156 // FREE
+#define FLAG_BATOK_RELAID_SEEN               0x156 // G19: set in Batok's five re-laid caves; a save there without it predates G19 (was FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN)
 #define FLAG_MET_BATTLE_FRONTIER_GAMBLER     0x157
 #define FLAG_ENABLE_MR_STONE_POKENAV         0x158
 #define FLAG_NURSE_MENTIONS_GOLD_CARD        0x159
@@ -505,11 +505,11 @@
 #define FLAG_DEFEATED_REGISTEEL              0x1BD
 #define FLAG_DEFEATED_KYOGRE                 0x1BE
 #define FLAG_DEFEATED_GROUDON                0x1BF
-#define FLAG_DEFEATED_RAYQUAZA               0x1C0 // FREE
-#define FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE 0x1C1 // FREE
-#define FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE 0x1C2 // FREE
-#define FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE 0x1C3 // FREE
-#define FLAG_DEFEATED_ELECTRODE_1_AQUA_HIDEOUT 0x1C4 // FREE
+#define FLAG_CHOI_BAKRI_TALKED               0x1C0 // Orchid G8: the deckhand who lost Choi's crate has told the player what became of him (was FLAG_DEFEATED_RAYQUAZA)
+#define FLAG_TOSA_PORT_CHOI_CRATES           0x1C1 // Orchid G8: the crate that moved, on the quay at Tosa Port (was FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE)
+#define FLAG_BURA_LEE_HAWKER_SCENE           0x1C2 // Orchid G8: Tycoon Lee has tried to buy Bura's hawker centre from his mother (was FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE)
+#define FLAG_TIMAH_BANK_UMBRELLA             0x1C3 // Orchid G8: the man from the bank has lent the player his umbrella in Timah City (was FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE)
+#define FLAG_TIMAH_BANK_UMBRELLA_BILL        0x1C4 // Orchid G8: and the bill for it has caught up with the player (was FLAG_DEFEATED_ELECTRODE_1_AQUA_HIDEOUT)
 #define FLAG_DEFEATED_ELECTRODE_2_AQUA_HIDEOUT 0x1C5 // FREE
 #define FLAG_DEFEATED_SUDOWOODO              0x1C6
 #define FLAG_DEFEATED_MEW                    0x1C7
@@ -543,7 +543,7 @@
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_POKE_BALL    0x1E0 // Railway Tunnels B1F item ball (south hall) (was FLAG_UNUSED_0x1E0)
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_SUPER_POTION 0x1E1 // Railway Tunnels B1F item ball (north-west pocket, needs Surf) (was FLAG_UNUSED_0x1E1)
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_ETHER        0x1E2 // Railway Tunnels B1F item ball (south pocket, needs Surf) (was FLAG_UNUSED_0x1E2)
-#define FLAG_PAK_STORY_RECEIVED_KRABBY       0x1E3 // Orchid: Captain Stern has handed over the Delta Krabby (was FLAG_UNUSED_0x1E3)
+#define FLAG_UNUSED_0x1E3                    0x1E3 // FREE - Orchid: was FLAG_PAK_STORY_RECEIVED_KRABBY, until G8 took the Delta Krabby out of Pak's part one
 
 // Mystery Gift Flags (Unknown)
 #define FLAG_MYSTERY_GIFT_DONE               0x1E4
@@ -785,7 +785,7 @@
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_RIVAL_BEDROOM          0x2D2
 #define FLAG_HIDE_MATT_SHIP_MATT                                   0x2D3 // Orchid W7: Matt on the ship's bridge, gone once beaten (was FLAG_HIDE_ROUTE_103_RIVAL)
 #define FLAG_HIDE_INKA_GYM_GUIDE                                    0x2D4 // Orchid W7: the Guide steps aside from Frea's door once Matt is beaten (was FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE)
-#define FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT                        0x2D5 // FREE
+#define FLAG_HIDE_ROUTE401_CRATE_GRUNTS                             0x2D5 // G10: the two grunts at the crates on Route 401 have gone north (was FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT)
 #define FLAG_HIDE_PETALBURG_CITY_WALLY                              0x2D6
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_INVISIBLE_NINJA_BOY   0x2D7
 #define FLAG_KANTU_COURTNEY_GOODBYE                                 0x2D8 // Orchid: Courtney has said goodbye at the visitor centre and walked out, W6c (was FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM)
@@ -795,11 +795,11 @@
 #define FLAG_HIDE_LILYCOVE_FAN_CLUB_INTERVIEWER                     0x2DA
 #define FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT                          0x2DB
 #define FLAG_HIDE_RUSTBORO_CITY_DEVON_EMPLOYEE_1                    0x2DC
-#define FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE_ASLEEP              0x2DD // FREE
+#define FLAG_TIKSI_INES_TOLD                                        0x2DD // G10: Ines has told the player what her family was told about the giants (was FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE_ASLEEP)
 #define FLAG_HIDE_PLAYERS_HOUSE_DAD                                 0x2DE
 #define FLAG_HIDE_TOSA_PORT_BRENDANS_HOUSE_RIVAL_SIBLING      0x2DF
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_RIVAL_SIBLING          0x2E0
-#define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_MAGMA_NOTE             0x2E1 // FREE
+#define FLAG_TIKSI_HARU_CALLED                                      0x2E1 // G10: Haru rang after Ube, and is coming to Drake Base Camp (was FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_MAGMA_NOTE)
 #define FLAG_HIDE_ROUTE_104_MR_BRINEY                               0x2E2
 #define FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY                           0x2E3
 #define FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN                            0x2E4
@@ -815,7 +815,7 @@
 #define FLAG_HIDE_SOUTH_TOSA_RESERVE_ZIGZAGOON                               0x2EE // FREE
 #define FLAG_HIDE_VICTORY_ROAD_EXIT_WALLY                           0x2EF
 #define FLAG_HIDE_TOSA_PORT_MOM_OUTSIDE                       0x2F0
-#define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN              0x2F1 // FREE
+#define FLAG_TIKSI_TORRENT_PASS                                     0x2F1 // G10: the impostor dropped his Torrent pass at the Snowbound Lodge (was FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN)
 #define FLAG_HIDE_TOSA_PORT_PLAYERS_HOUSE_VIGOROTH_1          0x2F2
 #define FLAG_HIDE_TOSA_PORT_PLAYERS_HOUSE_VIGOROTH_2          0x2F3
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_TEAM_MAGMA          0x2F4
@@ -830,14 +830,14 @@
 #define FLAG_HIDE_MAUVILLE_CITY_SCOTT                               0x2FD
 #define FLAG_HIDE_VERDANTURF_TOWN_SCOTT                             0x2FE
 #define FLAG_HIDE_FALLARBOR_TOWN_BATTLE_TENT_SCOTT                  0x2FF
-#define FLAG_HIDE_ROUTE_111_VICTOR_WINSTRATE                        0x300 // FREE
+#define FLAG_TIKSI_SHELLY_FERRUM                                    0x300 // G10: Shelly has talked to the player above Ferrum Shrine (was FLAG_HIDE_ROUTE_111_VICTOR_WINSTRATE)
 #define FLAG_HIDE_ROUTE_111_VICTORIA_WINSTRATE                      0x301
 #define FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE                          0x302
 #define FLAG_HIDE_ROUTE_111_VICKY_WINSTRATE                         0x303
-#define FLAG_HIDE_PETALBURG_GYM_NORMAN                              0x304 // FREE
+#define FLAG_TIKSI_SHELLY_RIMBA                                     0x304 // G10: Shelly and the grunts who walked out have let Rimba Wood's Pokemon go (was FLAG_HIDE_PETALBURG_GYM_NORMAN)
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA                           0x305 // FREE
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_CONTEST_ATTENDANT_1         0x306
-#define FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR                           0x307 // FREE
+#define FLAG_TIKSI_SHELLY_PEAK                                      0x307 // G10: Shelly has told the player on the Peak how the signal machine works (was FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR)
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_1                          0x308
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_2                          0x309
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_3                          0x30A
@@ -1014,14 +1014,14 @@
 #define FLAG_HIDE_RUSTBORO_CITY_DEVON_CORP_3F_EMPLOYEE              0x3B5 // FREE
 #define FLAG_HIDE_SS_TIDAL_CORRIDOR_MR_BRINEY                       0x3B6
 #define FLAG_HIDE_SS_TIDAL_ROOMS_SNATCH_GIVER                       0x3B7 // FREE
-#define FLAG_RECEIVED_SHOAL_SALT_1                                  0x3B8 // FREE
-#define FLAG_RECEIVED_SHOAL_SALT_2                                  0x3B9 // FREE
-#define FLAG_RECEIVED_SHOAL_SALT_3                                  0x3BA // FREE
-#define FLAG_RECEIVED_SHOAL_SALT_4                                  0x3BB // FREE
-#define FLAG_RECEIVED_SHOAL_SHELL_1                                 0x3BC // FREE
-#define FLAG_RECEIVED_SHOAL_SHELL_2                                 0x3BD // FREE
-#define FLAG_RECEIVED_SHOAL_SHELL_3                                 0x3BE // FREE
-#define FLAG_RECEIVED_SHOAL_SHELL_4                                 0x3BF // FREE
+#define FLAG_UNOWN_CALL                                             0x3B8 // Orchid G13: the Tanoby research team rang and the call cut off (was FLAG_RECEIVED_SHOAL_SALT_1)
+#define FLAG_UNOWN_CYNTHIA_JOINED                                   0x3B9 // Orchid G13: Cynthia left the Battle Cafe for Tanoby Ruins (was FLAG_RECEIVED_SHOAL_SALT_2)
+#define FLAG_UNOWN_MONEAN_AWAKE                                     0x3BA // Orchid G13: Monean Chamber has woken (A and ?) (was FLAG_RECEIVED_SHOAL_SALT_3)
+#define FLAG_UNOWN_LIPTOO_AWAKE                                     0x3BB // Orchid G13: Liptoo Chamber has woken (CDHOU) (was FLAG_RECEIVED_SHOAL_SALT_4)
+#define FLAG_UNOWN_WEEPTH_AWAKE                                     0x3BC // Orchid G13: Weepth Chamber has woken (NSEI) (was FLAG_RECEIVED_SHOAL_SHELL_1)
+#define FLAG_UNOWN_DILFORD_AWAKE                                    0x3BD // Orchid G13: Dilford Chamber has woken (PLJRQ) (was FLAG_RECEIVED_SHOAL_SHELL_2)
+#define FLAG_UNOWN_SCUFIB_AWAKE                                     0x3BE // Orchid G13: Scufib Chamber has woken (YTGFK) (was FLAG_RECEIVED_SHOAL_SHELL_3)
+#define FLAG_UNOWN_RIXY_AWAKE                                       0x3BF // Orchid G13: Rixy Chamber has woken (VWXMB) (was FLAG_RECEIVED_SHOAL_SHELL_4)
 #define FLAG_HIDE_ROUTE_111_SECRET_POWER_MAN                        0x3C0 // FREE
 #define FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION                       0x3C1
 #define FLAG_HIDE_LILYCOVE_DEPARTMENT_STORE_ROOFTOP_SALE_WOMAN      0x3C2 // FREE
@@ -1114,42 +1114,42 @@
 #define FLAG_ITEM_METEOR_FALLS_1F_1R_PP_UP                          0x417 // FREE
 #define FLAG_ITEM_RUSTURF_TUNNEL_POKE_BALL                          0x418 // FREE
 #define FLAG_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_MAX_ETHER         0x419 // Sevii (was FLAG_ITEM_RUSTURF_TUNNEL_MAX_ETHER)
-#define FLAG_ITEM_GRANITE_CAVE_1F_ESCAPE_ROPE                       0x41A // FREE
-#define FLAG_ITEM_GRANITE_CAVE_B1F_POKE_BALL                        0x41B // FREE
-#define FLAG_ITEM_MT_PYRE_5F_LAX_INCENSE                            0x41C // FREE
-#define FLAG_ITEM_GRANITE_CAVE_B2F_REPEL                            0x41D // FREE
-#define FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY                       0x41E // FREE
-#define FLAG_ITEM_PETALBURG_WOODS_X_ATTACK                          0x41F // FREE
-#define FLAG_ITEM_PETALBURG_WOODS_GREAT_BALL                        0x420 // FREE
-#define FLAG_ITEM_ROUTE_104_POKE_BALL                               0x421 // FREE
-#define FLAG_ITEM_PETALBURG_WOODS_ETHER                             0x422 // FREE
-#define FLAG_ITEM_MAGMA_HIDEOUT_3F_3R_ECAPE_ROPE                    0x423 // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_1_ORANGE_MAIL                  0x424 // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_HARBOR_MAIL                  0x425 // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_WAVE_MAIL                    0x426 // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_SHADOW_MAIL                  0x427 // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_WOOD_MAIL                    0x428 // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_4_MECH_MAIL                    0x429 // FREE
-#define FLAG_ITEM_ROUTE_124_YELLOW_SHARD                            0x42A // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_6_GLITTER_MAIL                 0x42B // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_7_TROPIC_MAIL                  0x42C // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_8_BEAD_MAIL                    0x42D // FREE
-#define FLAG_ITEM_JAGGED_PASS_BURN_HEAL                             0x42E // FREE
+#define FLAG_ITEM_MT_BATOK_1F_POTION                                0x41A // MtBatok_1F item ball (was FLAG_ITEM_GRANITE_CAVE_1F_ESCAPE_ROPE)
+#define FLAG_ITEM_MT_BATOK_1F_GREAT_BALL                            0x41B // MtBatok_1F item ball (was FLAG_ITEM_GRANITE_CAVE_B1F_POKE_BALL)
+#define FLAG_ITEM_MT_BATOK_1F_ESCAPE_ROPE                           0x41C // MtBatok_1F item ball (was FLAG_ITEM_MT_PYRE_5F_LAX_INCENSE)
+#define FLAG_ITEM_MT_BATOK_1F_HARD_STONE                            0x41D // MtBatok_1F item ball (was FLAG_ITEM_GRANITE_CAVE_B2F_REPEL)
+#define FLAG_HIDDEN_ITEM_MT_BATOK_1F_STARDUST                       0x41E // MtBatok_1F hidden item (was FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY)
+#define FLAG_ITEM_MT_BATOK_2F_SUPER_POTION                          0x41F // MtBatok_2F item ball (was FLAG_ITEM_PETALBURG_WOODS_X_ATTACK)
+#define FLAG_ITEM_MT_BATOK_2F_REPEL                                 0x420 // MtBatok_2F item ball (was FLAG_ITEM_PETALBURG_WOODS_GREAT_BALL)
+#define FLAG_ITEM_MT_BATOK_2F_X_ATTACK                              0x421 // MtBatok_2F item ball (was FLAG_ITEM_ROUTE_104_POKE_BALL)
+#define FLAG_ITEM_MT_BATOK_2F_EVERSTONE                             0x422 // MtBatok_2F item ball (was FLAG_ITEM_PETALBURG_WOODS_ETHER)
+#define FLAG_HIDDEN_ITEM_MT_BATOK_2F_SOFT_SAND                      0x423 // MtBatok_2F hidden item (was FLAG_ITEM_MAGMA_HIDEOUT_3F_3R_ECAPE_ROPE)
+#define FLAG_ITEM_MT_BATOK_3F_FULL_HEAL                             0x424 // MtBatok_3F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_1_ORANGE_MAIL)
+#define FLAG_ITEM_MT_BATOK_3F_SUPER_REPEL                           0x425 // MtBatok_3F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_HARBOR_MAIL)
+#define FLAG_ITEM_MT_BATOK_3F_MOON_STONE                            0x426 // MtBatok_3F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_WAVE_MAIL)
+#define FLAG_HIDDEN_ITEM_MT_BATOK_3F_ETHER                          0x427 // MtBatok_3F hidden item (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_SHADOW_MAIL)
+#define FLAG_ITEM_MT_BATOK_EAST_1F_ULTRA_BALL                       0x428 // MtBatok_East_1F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_WOOD_MAIL)
+#define FLAG_ITEM_MT_BATOK_EAST_1F_HYPER_POTION                     0x429 // MtBatok_East_1F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_4_MECH_MAIL)
+#define FLAG_ITEM_MT_BATOK_EAST_1F_PROTEIN                          0x42A // MtBatok_East_1F item ball (was FLAG_ITEM_ROUTE_124_YELLOW_SHARD)
+#define FLAG_HIDDEN_ITEM_MT_BATOK_EAST_1F_NUGGET                    0x42B // MtBatok_East_1F hidden item (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_6_GLITTER_MAIL)
+#define FLAG_ITEM_MT_BATOK_EAST_2F_REVIVE                           0x42C // MtBatok_East_2F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_7_TROPIC_MAIL)
+#define FLAG_ITEM_MT_BATOK_EAST_2F_MAX_REPEL                        0x42D // MtBatok_East_2F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_8_BEAD_MAIL)
+#define FLAG_ITEM_MT_BATOK_EAST_2F_IRON                             0x42E // MtBatok_East_2F item ball (was FLAG_ITEM_JAGGED_PASS_BURN_HEAL)
 #define FLAG_ITEM_SEVII_SEVEN_ISLAND_SEVAULT_CANYON_MAX_ELIXIR      0x42F // Sevii (was FLAG_ITEM_AQUA_HIDEOUT_B1F_MAX_ELIXIR)
-#define FLAG_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL                        0x430 // FREE
-#define FLAG_ITEM_MT_PYRE_EXTERIOR_MAX_POTION                       0x431 // FREE
-#define FLAG_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP                    0x432 // FREE
+#define FLAG_HIDDEN_ITEM_MT_BATOK_EAST_2F_STAR_PIECE                0x430 // MtBatok_East_2F hidden item (was FLAG_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL)
+#define FLAG_ITEM_MT_BATOK_EAST_3F_ULTRA_BALL                       0x431 // MtBatok_East_3F item ball (was FLAG_ITEM_MT_PYRE_EXTERIOR_MAX_POTION)
+#define FLAG_ITEM_MT_BATOK_EAST_3F_DAWN_STONE                       0x432 // MtBatok_East_3F item ball (was FLAG_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP)
 #define FLAG_ITEM_SEVII_FOUR_ISLAND_ICEFALL_CAVE_1F_ULTRA_BALL      0x433 // Sevii (was FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL)
-#define FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE                          0x434 // FREE
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_6_LUXURY_BALL    0x435 // FREE
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER        0x436 // FREE
-#define FLAG_ITEM_SCORCHED_SLAB_TM_SUNNY_DAY                        0x437 // FREE
-#define FLAG_ITEM_METEOR_FALLS_B1F_2R_TM_DRAGON_CLAW                0x438 // FREE
-#define FLAG_ITEM_SHOAL_CAVE_ENTRANCE_BIG_PEARL                     0x439 // FREE
-#define FLAG_ITEM_SHOAL_CAVE_INNER_ROOM_RARE_CANDY                  0x43A // FREE
-#define FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL                   0x43B // FREE
+#define FLAG_ITEM_MT_BATOK_EAST_3F_CARBOS                           0x434 // MtBatok_East_3F item ball (was FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE)
+#define FLAG_ITEM_MT_BATOK_EAST_3F_PP_UP                            0x435 // MtBatok_East_3F item ball (was FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_6_LUXURY_BALL)
+#define FLAG_ITEM_MT_BATOK_EAST_3F_REVIVE                           0x436 // MtBatok_East_3F item ball (was FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER)
+#define FLAG_HIDDEN_ITEM_MT_BATOK_EAST_3F_RARE_CANDY                0x437 // MtBatok_East_3F hidden item (was FLAG_ITEM_SCORCHED_SLAB_TM_SUNNY_DAY)
+#define FLAG_ITEM_MT_BATOK_LOWER_FACE_MAX_REPEL                     0x438 // MtBatok_LowerFace item ball (was FLAG_ITEM_METEOR_FALLS_B1F_2R_TM_DRAGON_CLAW)
+#define FLAG_ITEM_MT_BATOK_LOWER_FACE_SHARP_BEAK                    0x439 // MtBatok_LowerFace item ball (was FLAG_ITEM_SHOAL_CAVE_ENTRANCE_BIG_PEARL)
+#define FLAG_ITEM_MT_BATOK_LOWER_FACE_HP_UP                         0x43A // MtBatok_LowerFace item ball (was FLAG_ITEM_SHOAL_CAVE_INNER_ROOM_RARE_CANDY)
+#define FLAG_ITEM_MT_BATOK_EAST_4F_FIRE_STONE                       0x43B // MtBatok_East_4F item ball (was FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL)
 #define FLAG_ITEM_SEVII_SIX_ISLAND_WATER_PATH_ELIXIR                0x43C // Sevii (was FLAG_ITEM_VICTORY_ROAD_1F_MAX_ELIXIR)
-#define FLAG_ITEM_VICTORY_ROAD_1F_PP_UP                             0x43D // FREE
+#define FLAG_ITEM_MT_BATOK_EAST_4F_MAX_POTION                       0x43D // MtBatok_East_4F item ball (was FLAG_ITEM_VICTORY_ROAD_1F_PP_UP)
 #define FLAG_ITEM_SEVII_SEA_ROUTE_A_BIG_PEARL                       0x43E // Sevii (was FLAG_ITEM_VICTORY_ROAD_B1F_TM_PSYCHIC)
 #define FLAG_ITEM_SEVII_FOUR_ISLAND_ICEFALL_CAVE_B1F_FULL_RESTORE   0x43F // Sevii (was FLAG_ITEM_VICTORY_ROAD_B1F_FULL_RESTORE)
 #define FLAG_ITEM_SEVII_SEA_ROUTE_A_MIRACLE_SEED                    0x440 // Sevii (was FLAG_ITEM_VICTORY_ROAD_B2F_FULL_HEAL)
@@ -1173,9 +1173,9 @@
 #define FLAG_ITEM_SEVII_UNDERWATER_C2_MYSTIC_WATER                  0x452 // Sevii (was FLAG_ITEM_ROUTE_119_HYPER_POTION_2)
 #define FLAG_ITEM_SEVII_UNDERWATER_D2_DRAGON_SCALE                  0x453 // Sevii (was FLAG_ITEM_ROUTE_120_HYPER_POTION)
 #define FLAG_ITEM_SEVII_UNDERWATER_D_PP_UP                          0x454 // Sevii (was FLAG_ITEM_ROUTE_120_NEST_BALL)
-#define FLAG_ITEM_ROUTE_123_ELIXIR                                  0x455 // FREE
-#define FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE                        0x456 // FREE
-#define FLAG_ITEM_FIERY_PATH_FIRE_STONE                             0x457 // FREE
+#define FLAG_HIDDEN_ITEM_MT_BATOK_EAST_4F_STAR_PIECE                0x455 // MtBatok_East_4F hidden item (was FLAG_ITEM_ROUTE_123_ELIXIR)
+#define FLAG_ITEM_MT_BATOK_UPPER_FACE_FULL_RESTORE                  0x456 // MtBatok_UpperFace item ball (was FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE)
+#define FLAG_ITEM_MT_BATOK_UPPER_FACE_CALCIUM                       0x457 // MtBatok_UpperFace item ball (was FLAG_ITEM_FIERY_PATH_FIRE_STONE)
 #define FLAG_ITEM_EIGHT_ISLAND_BIG_PEARL                             0x458 // Eight Island (was FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL)
 #define FLAG_ITEM_EIGHT_ISLAND_PEARL                                 0x459 // Eight Island (was FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE)
 #define FLAG_ITEM_EIGHT_ISLAND_STAR_PIECE                            0x45A // Eight Island (was FLAG_ITEM_ROUTE_103_GUARD_SPEC)
@@ -1212,10 +1212,10 @@
 #define FLAG_UBE_SILPH_IMPOSTOR_FLED                                0x479 // G9: the false President went out of the 3F window (was FLAG_UNUSED_0x479)
 #define FLAG_ITEM_UNDERWATER_EIGHT_ISLAND_PEARL                      0x47A // Eight Island: the sea floor under the bay (was FLAG_ITEM_ROUTE_116_POTION)
 #define FLAG_ITEM_UNDERWATER_EIGHT_ISLAND_STARDUST                   0x47B // Eight Island: the sea floor under the bay (was FLAG_ITEM_ROUTE_119_ELIXIR_2)
-#define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C // FREE
-#define FLAG_ITEM_ROUTE_121_REVIVE                                  0x47D // FREE
-#define FLAG_ITEM_ROUTE_121_ZINC                                    0x47E // FREE
-#define FLAG_ITEM_MAGMA_HIDEOUT_1F_RARE_CANDY                       0x47F // FREE
+#define FLAG_ITEM_MT_BATOK_UPPER_FACE_MAX_REVIVE                    0x47C // MtBatok_UpperFace item ball (was FLAG_ITEM_ROUTE_120_REVIVE)
+#define FLAG_ITEM_MT_BATOK_CREVICE_MAX_ELIXIR                       0x47D // MtBatok_Crevice item ball (was FLAG_ITEM_ROUTE_121_REVIVE)
+#define FLAG_HIDDEN_ITEM_MT_BATOK_CREVICE_NUGGET                    0x47E // MtBatok_Crevice hidden item (was FLAG_ITEM_ROUTE_121_ZINC)
+#define FLAG_ITEM_MT_BATOK_SUMMIT_PP_MAX                            0x47F // MtBatok_Summit item ball (was FLAG_ITEM_MAGMA_HIDEOUT_1F_RARE_CANDY)
 #define FLAG_ITEM_ROUTE_123_PP_UP                                   0x480 // FREE
 #define FLAG_ITEM_ROUTE_123_REVIVAL_HERB                            0x481 // FREE
 #define FLAG_ITEM_ROUTE_125_BIG_PEARL                               0x482 // FREE

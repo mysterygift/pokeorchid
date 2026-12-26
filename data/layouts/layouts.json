@@ -7494,10 +7494,10 @@
     {
       "id": "LAYOUT_NIGHT_SAFARI_PLAZA",
       "name": "NightSafari_Plaza_Layout",
-      "width": 32,
-      "height": 26,
+      "width": 36,
+      "height": 28,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_NightSafari",
       "border_filepath": "data/layouts/NightSafari_Plaza/border.bin",
       "blockdata_filepath": "data/layouts/NightSafari_Plaza/map.bin",
       "layout_version": "emerald"
@@ -7505,10 +7505,10 @@
     {
       "id": "LAYOUT_NIGHT_SAFARI_RIVERBANK_TRAIL",
       "name": "NightSafari_RiverbankTrail_Layout",
-      "width": 36,
-      "height": 32,
+      "width": 44,
+      "height": 36,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_NightSafari",
       "border_filepath": "data/layouts/NightSafari_RiverbankTrail/border.bin",
       "blockdata_filepath": "data/layouts/NightSafari_RiverbankTrail/map.bin",
       "layout_version": "emerald"
@@ -7516,10 +7516,10 @@
     {
       "id": "LAYOUT_NIGHT_SAFARI_RAINFOREST_TRAIL",
       "name": "NightSafari_RainforestTrail_Layout",
-      "width": 40,
-      "height": 32,
+      "width": 44,
+      "height": 36,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_NightSafari",
       "border_filepath": "data/layouts/NightSafari_RainforestTrail/border.bin",
       "blockdata_filepath": "data/layouts/NightSafari_RainforestTrail/map.bin",
       "layout_version": "emerald"
@@ -7527,10 +7527,10 @@
     {
       "id": "LAYOUT_NIGHT_SAFARI_GRASSLAND_TRAIL",
       "name": "NightSafari_GrasslandTrail_Layout",
-      "width": 40,
-      "height": 28,
+      "width": 48,
+      "height": 32,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_NightSafari",
       "border_filepath": "data/layouts/NightSafari_GrasslandTrail/border.bin",
       "blockdata_filepath": "data/layouts/NightSafari_GrasslandTrail/map.bin",
       "layout_version": "emerald"
@@ -7538,10 +7538,10 @@
     {
       "id": "LAYOUT_NIGHT_SAFARI_RIDGE_TRAIL",
       "name": "NightSafari_RidgeTrail_Layout",
-      "width": 36,
-      "height": 32,
+      "width": 44,
+      "height": 36,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_NightSafari",
       "border_filepath": "data/layouts/NightSafari_RidgeTrail/border.bin",
       "blockdata_filepath": "data/layouts/NightSafari_RidgeTrail/map.bin",
       "layout_version": "emerald"
@@ -9890,6 +9890,105 @@
       "secondary_tileset": "gTileset_SilphCoTiksi",
       "border_filepath": "data/layouts/UbeCity_SilphCo_3F/border.bin",
       "blockdata_filepath": "data/layouts/UbeCity_SilphCo_3F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BURA_CITY_LIBRARY",
+      "name": "BuraCity_Library_Layout",
+      "width": 28,
+      "height": 19,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BuraLibrary",
+      "border_filepath": "data/layouts/BuraCity_Library/border.bin",
+      "blockdata_filepath": "data/layouts/BuraCity_Library/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_EAST_3F",
+      "name": "MtBatok_East_3F_Layout",
+      "width": 40,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_East_3F/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_East_3F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_LOWER_FACE",
+      "name": "MtBatok_LowerFace_Layout",
+      "width": 36,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_LowerFace/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_LowerFace/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_EAST_4F",
+      "name": "MtBatok_East_4F_Layout",
+      "width": 30,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_East_4F/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_East_4F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_UPPER_FACE",
+      "name": "MtBatok_UpperFace_Layout",
+      "width": 32,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_UpperFace/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_UpperFace/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_CREVICE",
+      "name": "MtBatok_Crevice_Layout",
+      "width": 28,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_Crevice/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_Crevice/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_SUMMIT",
+      "name": "MtBatok_Summit_Layout",
+      "width": 28,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_Summit/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_Summit/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SEVEN_ISLAND_TANOBY_RUINS_HEART",
+      "name": "SevenIsland_TanobyRuins_Heart_Layout",
+      "width": 17,
+      "height": 12,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TanobyChamber",
+      "border_filepath": "data/layouts/SevenIsland_TanobyRuins_Heart/border.bin",
+      "blockdata_filepath": "data/layouts/SevenIsland_TanobyRuins_Heart/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SIX_ISLAND_METEOR_CRATER",
+      "name": "SixIsland_MeteorCrater_Layout",
+      "width": 26,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiIslands",
+      "border_filepath": "data/layouts/SixIsland_MeteorCrater/border.bin",
+      "blockdata_filepath": "data/layouts/SixIsland_MeteorCrater/map.bin",
       "layout_version": "emerald"
     }
   ]

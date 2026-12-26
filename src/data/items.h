@@ -14426,14 +14426,15 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldSeaMap,
     },
 
-    [ITEM_LETTER] =
+    [ITEM_RECEIPTS] = // Orchid G8: was Letter, which nobody gives
     {
-        .name = ITEM_NAME("Letter"),
+        .name = ITEM_NAME("Receipts"),
+        .pluralName = ITEM_PLURAL_NAME("Receipts"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A letter to Steven\n"
-            "from the President\n"
-            "of the Devon Corp."),
+            "Paid in cash, with\n"
+            "no names. Each has\n"
+            "a tiny abacus on it."),
         .importance = 2,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -14508,20 +14509,20 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldKey,
     },
 
-    [ITEM_SCANNER] =
+    [ITEM_WISH_TAG] =
     {
-        .name = ITEM_NAME("Scanner"),
+        .name = ITEM_NAME("Wish Tag"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A device found\n"
-            "inside the\n"
-            "Abandoned Ship."),
+            "A paper tag for a\n"
+            "wish. They say you\n"
+            "tie it to a rock."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_Scanner,
-        .iconPalette = gItemIconPalette_Scanner,
+        .iconPic = gItemIcon_CleanseTag,
+        .iconPalette = gItemIconPalette_SpellTag,
     },
 
     [ITEM_STORAGE_KEY] =
@@ -14540,21 +14541,21 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldKey,
     },
 
-    [ITEM_KEY_TO_ROOM_1] =
+    [ITEM_ALPH_KEY] = // Orchid G13: was Key to Room 1, which nobody gives. The icon is a stone key with the Unown eye (option B, V2)
     {
-        .name = ITEM_NAME("Key to Room 1"),
-        .pluralName = ITEM_PLURAL_NAME("Keys to Room 1"),
+        .name = ITEM_NAME("Alph Key"),
+        .pluralName = ITEM_PLURAL_NAME("Alph Keys"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A key that opens a\n"
-            "door inside the\n"
-            "Abandoned Ship."),
+            "Left by the Unown\n"
+            "in Tanoby's Heart.\n"
+            "It's always warm."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_KeyToRoom1,
-        .iconPalette = gItemIconPalette_Key,
+        .iconPic = gItemIcon_AlphKey,
+        .iconPalette = gItemIconPalette_AlphKey,
     },
 
     [ITEM_KEY_TO_ROOM_2] =

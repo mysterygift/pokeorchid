@@ -1,0 +1,100 @@
+G19 plan A, staged maps checked by the game's rules (read back from staged/*/map.bin)
+
+MtBatok_East_3F (40 x 30, cave, 39 metatiles)
+  warp 0         at (34, 26): ladder
+  warp 1         at (8, 9): exit
+  main way 0 <-> 1 on foot (Strength allowed): yes
+  land: 466 on foot, 2 more with Strength, 5 more by Surf, 25 more by Waterfall; shut in: 0
+  items: 6, all reachable: yes
+
+MtBatok_LowerFace (36 x 44, face, 43 metatiles)
+  warp 0         at (12, 32): mouth
+  warp 1         at (20, 4): mouth
+  main way 0 <-> 1 on foot (Strength allowed): yes
+  land: 819 on foot, 0 more with Strength, 27 more by Surf, 0 more by Waterfall; shut in: 0
+  items: 3, all reachable: yes
+
+MtBatok_East_4F (30 x 24, cave, 27 metatiles)
+  warp 0         at (14, 22): exit
+  warp 1         at (5, 2): exit
+  main way 0 <-> 1 on foot (Strength allowed): yes
+  land: 363 on foot, 0 more with Strength, 0 more by Surf, 0 more by Waterfall; shut in: 0
+  items: 3, all reachable: yes
+
+MtBatok_UpperFace (32 x 40, face, 43 metatiles)
+  warp 0         at (10, 29): mouth
+  warp 1         at (8, 22): mouth
+  warp 2         at (12, 15): mouth
+  warp 3         at (24, 16): mouth
+  warp 4         at (20, 7): mouth
+  main way 0 <-> 1 on foot (Strength allowed): yes
+  main way 2 <-> 3 on foot (Strength allowed): yes
+  main way 4 <-> N on foot (Strength allowed): yes
+  land: 665 on foot, 0 more with Strength, 20 more by Surf, 0 more by Waterfall; shut in: 0
+  items: 3, all reachable: yes
+
+MtBatok_Crevice (28 x 14, cave, 16 metatiles)
+  warp 0         at (5, 12): exit
+  warp 1         at (6, 5): exit
+  warp 2         at (20, 12): exit
+  warp 3         at (21, 5): exit
+  main way 0 <-> 1 on foot (Strength allowed): yes
+  main way 2 <-> 3 on foot (Strength allowed): yes
+  land: 171 on foot, 0 more with Strength, 0 more by Surf, 0 more by Waterfall; shut in: 0
+  items: 2, all reachable: yes
+
+MtBatok_Summit (28 x 22, face, 29 metatiles)
+  main way S <-> top on foot (Strength allowed): yes
+  land: 352 on foot, 0 more with Strength, 0 more by Surf, 0 more by Waterfall; shut in: 0
+  items: 1, all reachable: yes
+
+Warps: every warp's destination points back to it (East 2F's new ladder is staged with the old caves below).
+Edge: along the 28 columns they share (offset 0), the Upper Face's north edge and the Summit's south edge are open on the same squares. Upper Face columns [] run into the border (solid rock top), as at any map's side.
+
+The five caves there today, re-laid as drawn (approved 25 Dec)
+
+MtBatok_1F (44 x 32, re-laid, 34 metatiles)
+  warp 0 at (6, 30): exit
+  warp 1 at (32, 11): ladder
+  Route1 (hiker): (15, 17) -> (9, 25)
+  main way (6, 30) <-> (32, 11) on foot, no Strength: yes
+  land: 518 on foot, 74 more by Surf, 0 more by Waterfall; shut in: 0; items 5, all reachable: yes
+
+MtBatok_2F (40 x 32, re-laid, 34 metatiles)
+  warp 0 at (29, 11): ladder
+  warp 1 at (10, 20): ladder
+  Route1 (camper): (26, 18) -> (26, 14)
+  main way (29, 11) <-> (10, 20) on foot, no Strength: yes
+  land: 480 on foot, 3 more by Surf, 59 more by Waterfall; shut in: 0; items 5, all reachable: yes
+
+MtBatok_3F (36 x 28, re-laid, 33 metatiles)
+  warp 0 at (29, 26): exit
+  warp 1 at (9, 10): ladder
+  Route1 (hiker): (10, 17) -> (10, 17)
+  main way (9, 10) <-> (29, 26) on foot, no Strength: yes
+  land: 412 on foot, 2 more by Surf, 0 more by Waterfall; shut in: 0; items 4, all reachable: yes
+
+MtBatok_East_1F (40 x 32, re-laid, 31 metatiles)
+  warp 0 at (33, 30): exit
+  warp 1 at (12, 11): ladder
+  Route1 (hiker): (18, 19) -> (18, 15)
+  RockPokemon (species(roggenrola)) stays at (32, 29)
+  RockPokemon (species(boldore)) stays at (33, 29)
+  RockPokemon (species(gigalith)) stays at (34, 29)
+  StrengthHiker (hiker) stays at (21, 13)
+  main way (33, 30) <-> (12, 11) on foot, no Strength: yes
+  main way (33, 30) <-> (21, 13) on foot, no Strength: yes
+  land: 459 on foot, 18 more by Surf, 0 more by Waterfall; shut in: 0; items 4, all reachable: yes
+
+MtBatok_East_2F (40 x 30, re-laid, 36 metatiles)
+  warp 0 at (6, 28): exit
+  warp 1 at (28, 11): ladder
+  warp 2 at (35, 3): ladder  (NEW: up to East 3F)
+  Route1 (black_belt): (16, 15) -> (16, 15)
+  RockPokemon (species(roggenrola)) stays at (5, 27)
+  RockPokemon (species(boldore)) stays at (6, 27)
+  RockPokemon (species(gigalith)) stays at (7, 27)
+  main way (6, 28) <-> (28, 11) on foot, no Strength: yes
+  main way (28, 11) <-> (35, 3) on foot with Strength: yes
+  land: 514 on foot, 0 more by Surf, 72 more by Waterfall; shut in: 0; items 4, all reachable: yes
+

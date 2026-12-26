@@ -11,7 +11,19 @@ mapscripts Route401_MapScripts {
         if (defeated(TRAINER_GUARDIAN_GAVANI)) {
             setobjectxyperm(LOCALID_GAVANI_GUARDIAN, 16, 28)
         }
+        // G10, beat 3: once the thunder giant has been faced, Ines tells the player what her family was told
+        if (flag(FLAG_DEFEATED_REGIELEKI) && !flag(FLAG_TIKSI_INES_TOLD)) {
+            setvar(VAR_TEMP_1, 1)
+        }
+        // G10, beat 2: the grunts at the crates are long gone once Team Torrent is finished
+        if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            setflag(FLAG_HIDE_ROUTE401_CRATE_GRUNTS)
+        }
     }
+    // Gavani Path's door walks the player out onto (14,28), so Ines speaks on arrival, not on a step
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: Route401_EventScript_InesArrive
+    ]
 }
 
 script Route401_EventScript_Sign {
@@ -27,7 +39,11 @@ script Route401_EventScript_Guardian {
     lock
     faceplayer
     if (defeated(TRAINER_GUARDIAN_GAVANI)) {
-        msgbox(format("The thunder giant is restless tonight and every night. Tread carefully, Outsider."))
+        if (flag(FLAG_TIKSI_INES_TOLD)) {
+            msgbox(format("While they sleep, it sleeps. I'd like them to go on sleeping, Outsider."))
+        } else {
+            msgbox(format("The thunder giant is restless tonight and every night. Tread carefully, Outsider."))
+        }
         release
         end
     }
@@ -69,9 +85,9 @@ script Route401_EventScript_SignNorth {
     msgbox(format("Route 401\nNorth: Route 402 and Mt. Drake\pWest: Gavani Path"), MSGBOX_SIGN)
 }
 
-// Team Torrent's crates, landed on the beach by boat. The Silph Co. office in Ube City knows more.
+// Team Torrent's crates, landed on the beach by boat (G10, beat 2): cable and anchor chain, bound for Mt. Drake.
 script Route401_EventScript_Crates {
-    msgbox(format("A wooden crate, with rope marks and dried salt up the sides. It came in by boat.\pThe stamp on the lid has been scratched out. There's straw inside, and a few stray feathers."), MSGBOX_SIGN)
+    msgbox(format("A wooden crate, with rope marks and dried salt up the sides. It came in by boat.\pInside are coils of steel cable as thick as your wrist, and a length of anchor chain. No fishing boat could lift it."), MSGBOX_SIGN)
 }
 
 script Route401_EventScript_Dmitri {
@@ -174,4 +190,67 @@ text Route401_Text_AldousDefeat {
 
 text Route401_Text_AldousPost {
     format("Ines stands at the cave door, as Ines's mother did. Be polite. It won't help, but be polite.")
+}
+
+// G10, beat 2: two grunts checking the crates. They notice the player, and go north to Mt. Drake.
+script Route401_EventScript_CrateGrunts {
+    lockall
+    applymovement(LOCALID_ROUTE401_GRUNT_F, moves(face_left))
+    applymovement(LOCALID_ROUTE401_GRUNT_M, moves(face_right))
+    waitmovement(0)
+    msgbox(format("Grunt: Cable. Cable. Chain. More cable.\pWho goes fishing with anchor chain? There's enough here to tie down a ship."))
+    msgbox(format("Grunt: It's not for fishing, and it's not for a ship. Count it and shut the lid. Those are the orders."))
+    closemessage
+    playse(SE_PIN)
+    applymovement(LOCALID_ROUTE401_GRUNT_M, moves(emote_exclamation_mark))
+    applymovement(LOCALID_ROUTE401_GRUNT_F, moves(emote_exclamation_mark))
+    waitmovement(0)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8005) < 25) {
+        applymovement(LOCALID_ROUTE401_GRUNT_M, moves(face_up))
+        applymovement(LOCALID_ROUTE401_GRUNT_F, moves(face_up))
+    } else {
+        applymovement(LOCALID_ROUTE401_GRUNT_M, moves(face_down))
+        applymovement(LOCALID_ROUTE401_GRUNT_F, moves(face_down))
+    }
+    waitmovement(0)
+    msgbox(format("Grunt: {PLAYER}? From Tosa? You're a long way from your Gym Badges.\pWe're not here, all right? Nobody's here. Somebody else will fetch the crates."))
+    msgbox(format("Grunt: Come on. The boss wants us at Mt. Drake by dark."))
+    closemessage
+    applymovement(LOCALID_ROUTE401_GRUNT_M, moves(face_up, walk_fast_up * 4))
+    applymovement(LOCALID_ROUTE401_GRUNT_F, moves(face_up, walk_fast_up * 3))
+    waitmovement(0)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_ROUTE401_GRUNT_M)
+    removeobject(LOCALID_ROUTE401_GRUNT_F)
+    setflag(FLAG_HIDE_ROUTE401_CRATE_GRUNTS)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("They hurried off north, towards the mountain."))
+    closemessage
+    releaseall
+}
+
+// G10, beat 3: Ines meets the player at the cave's mouth, once the thunder giant has been faced.
+script Route401_EventScript_InesArrive {
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) < 20 && var(VAR_0x8005) > 25) {
+        goto(Route401_EventScript_InesTells)
+    }
+    setvar(VAR_TEMP_1, 0)
+    end
+}
+
+script Route401_EventScript_InesTells {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    setflag(FLAG_TIKSI_INES_TOLD)
+    applymovement(LOCALID_GAVANI_GUARDIAN, moves(face_left))
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, moves(face_right))
+    waitmovement(0)
+    msgbox(format("Ines: You've faced it, then. I felt the air go still.\pThere's something my family has always been told, Outsider. We never tell it to anyone who hasn't met a giant.\pThe giants didn't make themselves. Something far greater made them, and laid them down in the rock.\pWhile they sleep, it sleeps. That's the whole of it. Nobody ever told us what it was."))
+    closemessage
+    applymovement(LOCALID_GAVANI_GUARDIAN, moves(face_down))
+    waitmovement(0)
+    releaseall
 }

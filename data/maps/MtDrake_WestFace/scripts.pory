@@ -4,6 +4,10 @@ mapscripts MtDrake_WestFace_MapScripts {
         if (defeated(TRAINER_GUARDIAN_FERRUM)) {
             setflag(FLAG_HIDE_WEST_FACE_BRAM)
         }
+        // G10, beat 6: Shelly is on the hillside above the shrine once Bram has lent the player his Sneasler
+        if (!flag(FLAG_TIKSI_LENT_SNEASLER) || flag(FLAG_TIKSI_SHELLY_FERRUM) || flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            setflag(FLAG_TEMP_1)
+        }
     }
 }
 
@@ -67,4 +71,30 @@ text MtDrake_WestFace_Text_IlseDefeat {
 
 text MtDrake_WestFace_Text_IlsePost {
     format("Bram's the one you want. He's slow to talk and quick to hit.")
+}
+
+// G10, beat 6: Shelly, alone above Ferrum Shrine. She doesn't want a battle.
+script MtDrake_WestFace_EventScript_Shelly {
+    lock
+    faceplayer
+    msgbox(format("Shelly: Don't. I'm not here to fight you, {PLAYER}. I came up here to think, and you can't think down there with all of them.\pYou've met Matt. Then you know he never stops talking. He used to tell all of us everything. Every plan, every boat. Even the stupid ones.\pHe's stopped. He sits up all night with a pile of books from Hisui, so old they fall apart when he turns the pages. He won't say what's in them."))
+    msgbox(format("Shelly: We've watched you, you know. One giant, then another. Every time, he's pleased. Not angry. Pleased.\pSo you tell me, since nobody else will. What do you think happens when all five of them are awake at once?"))
+    closemessage
+    delay(30)
+    msgbox(format("Shelly: …No. I don't know either.\pI joined Torrent for the sea, and for what lives in it. I don't know what this is for."))
+    closemessage
+    setflag(FLAG_TIKSI_SHELLY_FERRUM)
+    applymovement(LOCALID_WEST_FACE_SHELLY, moves(face_left))
+    waitmovement(0)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8005) < 22) {
+        applymovement(LOCALID_WEST_FACE_SHELLY, moves(walk_left * 3, walk_up * 3))
+    } else {
+        applymovement(LOCALID_WEST_FACE_SHELLY, moves(walk_up * 3, walk_left * 3))
+    }
+    waitmovement(0)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_WEST_FACE_SHELLY)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    release
 }

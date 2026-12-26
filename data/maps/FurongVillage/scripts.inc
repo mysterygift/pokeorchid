@@ -153,21 +153,27 @@ FurongVillage_EventScript_Stern_4:
 # 84 "data/maps/FurongVillage/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq FurongVillage_EventScript_Stern_9
-# 93 "data/maps/FurongVillage/scripts.pory"
-	msgbox FurongVillage_EventScript_Stern_Text_4
 # 94 "data/maps/FurongVillage/scripts.pory"
-	closemessage
+	call SternHolon_EventScript_InviteDue
 # 95 "data/maps/FurongVillage/scripts.pory"
-	playse SE_SHIP
-# 96 "data/maps/FurongVillage/scripts.pory"
-	fadescreen FADE_TO_BLACK
-# 97 "data/maps/FurongVillage/scripts.pory"
-	delay 60
+	compare VAR_RESULT, TRUE
+	goto_if_eq FurongVillage_EventScript_Stern_12
+FurongVillage_EventScript_Stern_11:
 # 98 "data/maps/FurongVillage/scripts.pory"
-	warpsilent MAP_WAVEBREAK_TOWN, 5, 29
+	msgbox FurongVillage_EventScript_Stern_Text_4
 # 99 "data/maps/FurongVillage/scripts.pory"
-	waitstate
+	closemessage
 # 100 "data/maps/FurongVillage/scripts.pory"
+	playse SE_SHIP
+# 101 "data/maps/FurongVillage/scripts.pory"
+	fadescreen FADE_TO_BLACK
+# 102 "data/maps/FurongVillage/scripts.pory"
+	delay 60
+# 103 "data/maps/FurongVillage/scripts.pory"
+	warpsilent MAP_WAVEBREAK_TOWN, 5, 29
+# 104 "data/maps/FurongVillage/scripts.pory"
+	waitstate
+# 105 "data/maps/FurongVillage/scripts.pory"
 	release
 	return
 
@@ -183,275 +189,280 @@ FurongVillage_EventScript_Stern_5:
 
 FurongVillage_EventScript_Stern_9:
 # 85 "data/maps/FurongVillage/scripts.pory"
-	goto_if_set FLAG_TEAM_TORRENT_FINISHED, FurongVillage_EventScript_Stern_12
+	goto_if_set FLAG_TEAM_TORRENT_FINISHED, FurongVillage_EventScript_Stern_15
 # 88 "data/maps/FurongVillage/scripts.pory"
 	msgbox FurongVillage_EventScript_Stern_Text_3
-FurongVillage_EventScript_Stern_11:
+FurongVillage_EventScript_Stern_14:
 # 90 "data/maps/FurongVillage/scripts.pory"
 	release
 	end
 
 FurongVillage_EventScript_Stern_12:
+# 96 "data/maps/FurongVillage/scripts.pory"
+	goto SternHolon_EventScript_Invite
+	goto FurongVillage_EventScript_Stern_11
+
+FurongVillage_EventScript_Stern_15:
 # 86 "data/maps/FurongVillage/scripts.pory"
 	msgbox FurongVillage_EventScript_Stern_Text_2
-	goto FurongVillage_EventScript_Stern_11
+	goto FurongVillage_EventScript_Stern_14
 
 
 FurongVillage_EventScript_Nets::
-# 104 "data/maps/FurongVillage/scripts.pory"
+# 109 "data/maps/FurongVillage/scripts.pory"
 	lock
-# 105 "data/maps/FurongVillage/scripts.pory"
+# 110 "data/maps/FurongVillage/scripts.pory"
 	faceplayer
-# 106 "data/maps/FurongVillage/scripts.pory"
+# 111 "data/maps/FurongVillage/scripts.pory"
 	call ChoiTiksi_EventScript_GetMood
-# 107 "data/maps/FurongVillage/scripts.pory"
+# 112 "data/maps/FurongVillage/scripts.pory"
 	compare VAR_RESULT, 1
 	goto_if_eq FurongVillage_EventScript_Nets_2
 FurongVillage_EventScript_Nets_1:
-# 110 "data/maps/FurongVillage/scripts.pory"
+# 115 "data/maps/FurongVillage/scripts.pory"
 	msgbox FurongVillage_EventScript_Nets_Text_0
-# 111 "data/maps/FurongVillage/scripts.pory"
+# 116 "data/maps/FurongVillage/scripts.pory"
 	release
 	return
 
 FurongVillage_EventScript_Nets_2:
-# 108 "data/maps/FurongVillage/scripts.pory"
+# 113 "data/maps/FurongVillage/scripts.pory"
 	goto ChoiTiksi_EventScript_NetsAwake
 	goto FurongVillage_EventScript_Nets_1
 
 
 FurongVillage_EventScript_Lookout::
-# 115 "data/maps/FurongVillage/scripts.pory"
+# 120 "data/maps/FurongVillage/scripts.pory"
 	lock
-# 116 "data/maps/FurongVillage/scripts.pory"
+# 121 "data/maps/FurongVillage/scripts.pory"
 	faceplayer
-# 117 "data/maps/FurongVillage/scripts.pory"
+# 122 "data/maps/FurongVillage/scripts.pory"
 	call ChoiTiksi_EventScript_GetMood
-# 118 "data/maps/FurongVillage/scripts.pory"
+# 123 "data/maps/FurongVillage/scripts.pory"
 	compare VAR_RESULT, 1
 	goto_if_eq FurongVillage_EventScript_Lookout_2
 FurongVillage_EventScript_Lookout_1:
-# 121 "data/maps/FurongVillage/scripts.pory"
+# 126 "data/maps/FurongVillage/scripts.pory"
 	goto_if_set FLAG_TEAM_TORRENT_FINISHED, FurongVillage_EventScript_Lookout_5
-# 124 "data/maps/FurongVillage/scripts.pory"
+# 129 "data/maps/FurongVillage/scripts.pory"
 	msgbox FurongVillage_EventScript_Lookout_Text_1
 FurongVillage_EventScript_Lookout_4:
-# 126 "data/maps/FurongVillage/scripts.pory"
+# 131 "data/maps/FurongVillage/scripts.pory"
 	release
 	return
 
 FurongVillage_EventScript_Lookout_2:
-# 119 "data/maps/FurongVillage/scripts.pory"
+# 124 "data/maps/FurongVillage/scripts.pory"
 	goto ChoiTiksi_EventScript_LookoutAwake
 	goto FurongVillage_EventScript_Lookout_1
 
 FurongVillage_EventScript_Lookout_5:
-# 122 "data/maps/FurongVillage/scripts.pory"
+# 127 "data/maps/FurongVillage/scripts.pory"
 	msgbox FurongVillage_EventScript_Lookout_Text_0
 	goto FurongVillage_EventScript_Lookout_4
 
 
 FurongVillage_EventScript_SetTideSeller::
-# 131 "data/maps/FurongVillage/scripts.pory"
+# 136 "data/maps/FurongVillage/scripts.pory"
 	goto_if_unset FLAG_TEAM_TORRENT_FINISHED, FurongVillage_EventScript_SetTideSeller_2
 FurongVillage_EventScript_SetTideSeller_1:
 	return
 
 FurongVillage_EventScript_SetTideSeller_2:
-# 132 "data/maps/FurongVillage/scripts.pory"
+# 137 "data/maps/FurongVillage/scripts.pory"
 	setflag FLAG_TEMP_11
 	goto FurongVillage_EventScript_SetTideSeller_1
 
 
 FurongVillage_EventScript_TideSeller::
-# 138 "data/maps/FurongVillage/scripts.pory"
+# 143 "data/maps/FurongVillage/scripts.pory"
 	lock
-# 139 "data/maps/FurongVillage/scripts.pory"
+# 144 "data/maps/FurongVillage/scripts.pory"
 	faceplayer
-# 140 "data/maps/FurongVillage/scripts.pory"
+# 145 "data/maps/FurongVillage/scripts.pory"
 	specialvar VAR_RESULT, Script_GetDayOfWeek
-# 141 "data/maps/FurongVillage/scripts.pory"
+# 146 "data/maps/FurongVillage/scripts.pory"
 	compare VAR_RESULT, WEEKDAY_SUN
 	goto_if_eq FurongVillage_EventScript_TideSeller_2
-# 141 "data/maps/FurongVillage/scripts.pory"
+# 146 "data/maps/FurongVillage/scripts.pory"
 	compare VAR_RESULT, WEEKDAY_THU
 	goto_if_eq FurongVillage_EventScript_TideSeller_2
-# 145 "data/maps/FurongVillage/scripts.pory"
+# 150 "data/maps/FurongVillage/scripts.pory"
 	compare VAR_RESULT, WEEKDAY_MON
 	goto_if_eq FurongVillage_EventScript_TideSeller_3
-# 145 "data/maps/FurongVillage/scripts.pory"
+# 150 "data/maps/FurongVillage/scripts.pory"
 	compare VAR_RESULT, WEEKDAY_FRI
 	goto_if_eq FurongVillage_EventScript_TideSeller_3
-# 149 "data/maps/FurongVillage/scripts.pory"
+# 154 "data/maps/FurongVillage/scripts.pory"
 	compare VAR_RESULT, WEEKDAY_TUE
 	goto_if_eq FurongVillage_EventScript_TideSeller_4
-# 149 "data/maps/FurongVillage/scripts.pory"
+# 154 "data/maps/FurongVillage/scripts.pory"
 	compare VAR_RESULT, WEEKDAY_SAT
 	goto_if_eq FurongVillage_EventScript_TideSeller_4
-# 154 "data/maps/FurongVillage/scripts.pory"
+# 159 "data/maps/FurongVillage/scripts.pory"
 	message FurongVillage_EventScript_TideSeller_Text_3
-# 155 "data/maps/FurongVillage/scripts.pory"
+# 160 "data/maps/FurongVillage/scripts.pory"
 	waitmessage
-# 156 "data/maps/FurongVillage/scripts.pory"
+# 161 "data/maps/FurongVillage/scripts.pory"
 	pokemart FurongVillage_Mart_TideStones
 FurongVillage_EventScript_TideSeller_1:
-# 158 "data/maps/FurongVillage/scripts.pory"
+# 163 "data/maps/FurongVillage/scripts.pory"
 	msgbox FurongVillage_EventScript_TideSeller_Text_4
-# 159 "data/maps/FurongVillage/scripts.pory"
+# 164 "data/maps/FurongVillage/scripts.pory"
 	release
 	return
 
 FurongVillage_EventScript_TideSeller_2:
-# 142 "data/maps/FurongVillage/scripts.pory"
+# 147 "data/maps/FurongVillage/scripts.pory"
 	message FurongVillage_EventScript_TideSeller_Text_0
-# 143 "data/maps/FurongVillage/scripts.pory"
+# 148 "data/maps/FurongVillage/scripts.pory"
 	waitmessage
-# 144 "data/maps/FurongVillage/scripts.pory"
+# 149 "data/maps/FurongVillage/scripts.pory"
 	pokemart FurongVillage_Mart_TideNets
 	goto FurongVillage_EventScript_TideSeller_1
 
 FurongVillage_EventScript_TideSeller_3:
-# 146 "data/maps/FurongVillage/scripts.pory"
+# 151 "data/maps/FurongVillage/scripts.pory"
 	message FurongVillage_EventScript_TideSeller_Text_1
-# 147 "data/maps/FurongVillage/scripts.pory"
+# 152 "data/maps/FurongVillage/scripts.pory"
 	waitmessage
-# 148 "data/maps/FurongVillage/scripts.pory"
+# 153 "data/maps/FurongVillage/scripts.pory"
 	pokemart FurongVillage_Mart_TideScales
 	goto FurongVillage_EventScript_TideSeller_1
 
 FurongVillage_EventScript_TideSeller_4:
-# 150 "data/maps/FurongVillage/scripts.pory"
+# 155 "data/maps/FurongVillage/scripts.pory"
 	message FurongVillage_EventScript_TideSeller_Text_2
-# 151 "data/maps/FurongVillage/scripts.pory"
+# 156 "data/maps/FurongVillage/scripts.pory"
 	waitmessage
-# 152 "data/maps/FurongVillage/scripts.pory"
+# 157 "data/maps/FurongVillage/scripts.pory"
 	pokemart FurongVillage_Mart_TideShells
 	goto FurongVillage_EventScript_TideSeller_1
 
 
 	.align 2
-# 162 "data/maps/FurongVillage/scripts.pory"
-FurongVillage_Mart_TideNets:
-# 163 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_NET_BALL
-# 164 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_DIVE_BALL
-# 165 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_DUSK_BALL
-# 166 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_FRESH_WATER
 # 167 "data/maps/FurongVillage/scripts.pory"
+FurongVillage_Mart_TideNets:
+# 168 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_NET_BALL
+# 169 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_DIVE_BALL
+# 170 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_DUSK_BALL
+# 171 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_FRESH_WATER
+# 172 "data/maps/FurongVillage/scripts.pory"
 	.2byte ITEM_MOOMOO_MILK
 	.2byte ITEM_NONE
 
 	.align 2
-# 170 "data/maps/FurongVillage/scripts.pory"
-FurongVillage_Mart_TideScales:
-# 171 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_DEEP_SEA_TOOTH
-# 172 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_DEEP_SEA_SCALE
-# 173 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_DRAGON_SCALE
-# 174 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_PRISM_SCALE
 # 175 "data/maps/FurongVillage/scripts.pory"
+FurongVillage_Mart_TideScales:
+# 176 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_DEEP_SEA_TOOTH
+# 177 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_DEEP_SEA_SCALE
+# 178 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_DRAGON_SCALE
+# 179 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_PRISM_SCALE
+# 180 "data/maps/FurongVillage/scripts.pory"
 	.2byte ITEM_KINGS_ROCK
 	.2byte ITEM_NONE
 
 	.align 2
-# 178 "data/maps/FurongVillage/scripts.pory"
-FurongVillage_Mart_TideShells:
-# 179 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_SHELL_BELL
-# 180 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_SEA_INCENSE
-# 181 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_WAVE_INCENSE
-# 182 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_MYSTIC_WATER
 # 183 "data/maps/FurongVillage/scripts.pory"
+FurongVillage_Mart_TideShells:
+# 184 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_SHELL_BELL
+# 185 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_SEA_INCENSE
+# 186 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_WAVE_INCENSE
+# 187 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_MYSTIC_WATER
+# 188 "data/maps/FurongVillage/scripts.pory"
 	.2byte ITEM_DAMP_ROCK
 	.2byte ITEM_NONE
 
 	.align 2
-# 186 "data/maps/FurongVillage/scripts.pory"
-FurongVillage_Mart_TideStones:
-# 187 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_WATER_STONE
-# 188 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_MOON_STONE
-# 189 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_BLACK_AUGURITE
-# 190 "data/maps/FurongVillage/scripts.pory"
-	.2byte ITEM_PEAT_BLOCK
 # 191 "data/maps/FurongVillage/scripts.pory"
+FurongVillage_Mart_TideStones:
+# 192 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_WATER_STONE
+# 193 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_MOON_STONE
+# 194 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_BLACK_AUGURITE
+# 195 "data/maps/FurongVillage/scripts.pory"
+	.2byte ITEM_PEAT_BLOCK
+# 196 "data/maps/FurongVillage/scripts.pory"
 	.2byte ITEM_LINKING_CORD
 	.2byte ITEM_NONE
 
-# 197 "data/maps/FurongVillage/scripts.pory"
-
-# 198 "data/maps/FurongVillage/scripts.pory"
-@ Called like Common_EventScript_PkmnCenterNurse (VAR_0x800B holds the nurse); only the greeting is Tiksi's own.
-# 199 "data/maps/FurongVillage/scripts.pory"
-Tiksi_EventScript_PkmnCenterNurse::
-# 200 "data/maps/FurongVillage/scripts.pory"
-	lock
-# 201 "data/maps/FurongVillage/scripts.pory"
-	faceplayer
 # 202 "data/maps/FurongVillage/scripts.pory"
-	setvar VAR_0x8004, 0
+
 # 203 "data/maps/FurongVillage/scripts.pory"
-	msgbox Tiksi_Text_NurseWelcome, MSGBOX_YESNO
+@ Called like Common_EventScript_PkmnCenterNurse (VAR_0x800B holds the nurse); only the greeting is Tiksi's own.
 # 204 "data/maps/FurongVillage/scripts.pory"
-	goto_if_eq VAR_RESULT, YES, EventScript_PkmnCenterNurse_HealPkmn
+Tiksi_EventScript_PkmnCenterNurse::
 # 205 "data/maps/FurongVillage/scripts.pory"
-	message Tiksi_Text_NurseGoodbye
+	lock
 # 206 "data/maps/FurongVillage/scripts.pory"
-	return
+	faceplayer
 # 207 "data/maps/FurongVillage/scripts.pory"
-
+	setvar VAR_0x8004, 0
 # 208 "data/maps/FurongVillage/scripts.pory"
-Tiksi_EventScript_MartClerk::
+	msgbox Tiksi_Text_NurseWelcome, MSGBOX_YESNO
 # 209 "data/maps/FurongVillage/scripts.pory"
-	lock
+	goto_if_eq VAR_RESULT, YES, EventScript_PkmnCenterNurse_HealPkmn
 # 210 "data/maps/FurongVillage/scripts.pory"
-	faceplayer
+	message Tiksi_Text_NurseGoodbye
 # 211 "data/maps/FurongVillage/scripts.pory"
-	message Tiksi_Text_ClerkWelcome
+	return
 # 212 "data/maps/FurongVillage/scripts.pory"
-	waitmessage
-# 213 "data/maps/FurongVillage/scripts.pory"
-	pokemart Pokemart_DefaultItemList
-# 214 "data/maps/FurongVillage/scripts.pory"
-	msgbox Tiksi_Text_ClerkGoodbye, MSGBOX_DEFAULT
-# 215 "data/maps/FurongVillage/scripts.pory"
-	release
-# 216 "data/maps/FurongVillage/scripts.pory"
-	end
-# 217 "data/maps/FurongVillage/scripts.pory"
 
-# 218 "data/maps/FurongVillage/scripts.pory"
-Tiksi_EventScript_Cafe::
-# 219 "data/maps/FurongVillage/scripts.pory"
+# 213 "data/maps/FurongVillage/scripts.pory"
+Tiksi_EventScript_MartClerk::
+# 214 "data/maps/FurongVillage/scripts.pory"
 	lock
-# 220 "data/maps/FurongVillage/scripts.pory"
+# 215 "data/maps/FurongVillage/scripts.pory"
 	faceplayer
-# 221 "data/maps/FurongVillage/scripts.pory"
-	message Tiksi_Text_CafeWelcome
-# 222 "data/maps/FurongVillage/scripts.pory"
+# 216 "data/maps/FurongVillage/scripts.pory"
+	message Tiksi_Text_ClerkWelcome
+# 217 "data/maps/FurongVillage/scripts.pory"
 	waitmessage
-# 223 "data/maps/FurongVillage/scripts.pory"
-	pokemart Common_Pokemart_OrchidCafe
-# 224 "data/maps/FurongVillage/scripts.pory"
-	msgbox Tiksi_Text_CafeGoodbye, MSGBOX_DEFAULT
-# 225 "data/maps/FurongVillage/scripts.pory"
+# 218 "data/maps/FurongVillage/scripts.pory"
+	pokemart Pokemart_DefaultItemList
+# 219 "data/maps/FurongVillage/scripts.pory"
+	msgbox Tiksi_Text_ClerkGoodbye, MSGBOX_DEFAULT
+# 220 "data/maps/FurongVillage/scripts.pory"
 	release
+# 221 "data/maps/FurongVillage/scripts.pory"
+	end
+# 222 "data/maps/FurongVillage/scripts.pory"
+
+# 223 "data/maps/FurongVillage/scripts.pory"
+Tiksi_EventScript_Cafe::
+# 224 "data/maps/FurongVillage/scripts.pory"
+	lock
+# 225 "data/maps/FurongVillage/scripts.pory"
+	faceplayer
 # 226 "data/maps/FurongVillage/scripts.pory"
+	message Tiksi_Text_CafeWelcome
+# 227 "data/maps/FurongVillage/scripts.pory"
+	waitmessage
+# 228 "data/maps/FurongVillage/scripts.pory"
+	pokemart Common_Pokemart_OrchidCafe
+# 229 "data/maps/FurongVillage/scripts.pory"
+	msgbox Tiksi_Text_CafeGoodbye, MSGBOX_DEFAULT
+# 230 "data/maps/FurongVillage/scripts.pory"
+	release
+# 231 "data/maps/FurongVillage/scripts.pory"
 	end
 
 Tiksi_EventScript_GatewayAttendant::
-# 230 "data/maps/FurongVillage/scripts.pory"
+# 235 "data/maps/FurongVillage/scripts.pory"
 	msgbox Tiksi_EventScript_GatewayAttendant_Text_0, MSGBOX_NPC
 	return
 
@@ -499,17 +510,17 @@ FurongVillage_EventScript_Stern_Text_3:
 	.string "Torrent.$"
 
 FurongVillage_EventScript_Stern_Text_4:
-# 93 "data/maps/FurongVillage/scripts.pory"
+# 98 "data/maps/FurongVillage/scripts.pory"
 	.string "Back to Tosa it is.$"
 
 FurongVillage_EventScript_Nets_Text_0:
-# 110 "data/maps/FurongVillage/scripts.pory"
+# 115 "data/maps/FurongVillage/scripts.pory"
 	.string "I mend the nets, the rocks tear them,\n"
 	.string "and I mend them again. That's Tiksi,\l"
 	.string "Outsider.$"
 
 FurongVillage_EventScript_Lookout_Text_0:
-# 122 "data/maps/FurongVillage/scripts.pory"
+# 127 "data/maps/FurongVillage/scripts.pory"
 	.string "And a door's come open in the hill,\n"
 	.string "Outsider, just west of here. The old\l"
 	.string "tunnels. They go to Ube, and the Base\l"
@@ -518,67 +529,67 @@ FurongVillage_EventScript_Lookout_Text_0:
 	.string "at him.$"
 
 FurongVillage_EventScript_Lookout_Text_1:
-# 124 "data/maps/FurongVillage/scripts.pory"
+# 129 "data/maps/FurongVillage/scripts.pory"
 	.string "I count the boats, Outsider. Nine went\n"
 	.string "out this morning. Last night I counted\l"
 	.string "ten come in.$"
 
 FurongVillage_EventScript_TideSeller_Text_0:
-# 142 "data/maps/FurongVillage/scripts.pory"
+# 147 "data/maps/FurongVillage/scripts.pory"
 	.string "Nets, floats, a crate of balls that came\n"
 	.string "off somebody's deck. None of it's wet\l"
 	.string "now.$"
 
 FurongVillage_EventScript_TideSeller_Text_1:
-# 146 "data/maps/FurongVillage/scripts.pory"
+# 151 "data/maps/FurongVillage/scripts.pory"
 	.string "The nets came up full of teeth,\n"
 	.string "Outsider. And scales. Not all off the\l"
 	.string "same thing.$"
 
 FurongVillage_EventScript_TideSeller_Text_2:
-# 150 "data/maps/FurongVillage/scripts.pory"
+# 155 "data/maps/FurongVillage/scripts.pory"
 	.string "Shells today. Hold one to your ear. No,\n"
 	.string "the other one's broken.$"
 
 FurongVillage_EventScript_TideSeller_Text_3:
-# 154 "data/maps/FurongVillage/scripts.pory"
+# 159 "data/maps/FurongVillage/scripts.pory"
 	.string "The tide moved some rocks in the night.\n"
 	.string "Look what was under them.$"
 
 FurongVillage_EventScript_TideSeller_Text_4:
-# 158 "data/maps/FurongVillage/scripts.pory"
+# 163 "data/maps/FurongVillage/scripts.pory"
 	.string "It'll be something else tomorrow. It\n"
 	.string "always is.$"
 
 Tiksi_EventScript_GatewayAttendant_Text_0:
-# 230 "data/maps/FurongVillage/scripts.pory"
+# 235 "data/maps/FurongVillage/scripts.pory"
 	.string "The gate's open to everyone, Outsider.\n"
 	.string "Watch your footing out there.$"
 
 Tiksi_Text_NurseWelcome::
-# 233 "data/maps/FurongVillage/scripts.pory"
+# 238 "data/maps/FurongVillage/scripts.pory"
 	.string "Welcome to the Pokémon Center,\n"
 	.string "Outsider. It's a hard road to get here.\p"
 	.string "Shall we rest your Pokémon?$"
 
 Tiksi_Text_NurseGoodbye::
-# 234 "data/maps/FurongVillage/scripts.pory"
+# 239 "data/maps/FurongVillage/scripts.pory"
 	.string "Go safely, Outsider.$"
 
 Tiksi_Text_ClerkWelcome::
-# 235 "data/maps/FurongVillage/scripts.pory"
+# 240 "data/maps/FurongVillage/scripts.pory"
 	.string "Come in out of the sand, Outsider. What\n"
 	.string "do you need?$"
 
 Tiksi_Text_ClerkGoodbye::
-# 236 "data/maps/FurongVillage/scripts.pory"
+# 241 "data/maps/FurongVillage/scripts.pory"
 	.string "Safe roads, Outsider.$"
 
 Tiksi_Text_CafeWelcome::
-# 237 "data/maps/FurongVillage/scripts.pory"
+# 242 "data/maps/FurongVillage/scripts.pory"
 	.string "Kopi, bao, kaya toast! It'll get the dust\n"
 	.string "out of your throat, Outsider.$"
 
 Tiksi_Text_CafeGoodbye::
-# 238 "data/maps/FurongVillage/scripts.pory"
+# 243 "data/maps/FurongVillage/scripts.pory"
 	.string "Come back while it's hot!$"

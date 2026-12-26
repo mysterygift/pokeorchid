@@ -17,9 +17,11 @@
 #include "ow_abilities.h"
 #include "pokeblock.h"
 #include "pokemon.h"
+#include "research.h"
 #include "random.h"
 #include "roamer.h"
 #include "safari_zone.h"
+#include "night_safari.h"
 #include "script.h"
 #include "tanoby_delta.h"
 #include "tv.h"
@@ -451,6 +453,11 @@ u16 GetCurrentMapWildMonHeaderId(void)
 
                 i += alteringCaveId;
             }
+            // Orchid G7: a Ranger corner has its own table, the header after the map's (src/research.c)
+            if (PalmQuests_InCorner()
+             && gWildMonHeaders[i + 1].mapGroup == gWildMonHeaders[i].mapGroup
+             && gWildMonHeaders[i + 1].mapNum == gWildMonHeaders[i].mapNum)
+                i++;
 
             return i;
         }
@@ -625,6 +632,19 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
     return TRUE;
 }
 
+// Orchid: in the Night Safari a feeder's or a rare patch's grass chooses some of the Pokémon met there (src/night_safari.c)
+static bool32 TryGenerateNightSafariMon(const struct WildPokemonInfo *wildMonInfo)
+{
+    u16 species;
+    u8 level;
+
+    if (!NightSafari_ChooseMon(wildMonInfo->wildPokemon, NUM_LAND_MONS_ENCOUNTER_SLOTS, &species, &level))
+        return FALSE;
+    CreateWildMon(species, OrchidNightLevel(level));
+    OrchidNightHiddenAbility();
+    return TRUE;
+}
+
 static u16 GenerateFishingWildMon(const struct WildPokemonInfo *wildMonInfo, u8 rod)
 {
     u8 wildMonIndex = ChooseWildMonIndex_Fishing(rod);
@@ -762,7 +782,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                 return FALSE;
             else if (prevMetatileBehavior != curMetatileBehavior && !AllowWildCheckOnNewMetatile())
                 return FALSE;
-            else if (WildEncounterCheck(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo->encounterRate, FALSE) != TRUE)
+            else if (WildEncounterCheck(NightSafari_EncounterRate(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo->encounterRate), FALSE) != TRUE)
                 return FALSE;
 
             if (TryStartRoamerEncounter())
@@ -777,6 +797,12 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
             else
             {
                 if (DoMassOutbreakEncounterTest() == TRUE && SetUpMassOutbreakEncounter(WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) == TRUE)
+                {
+                    BattleSetup_StartWildBattle();
+                    return TRUE;
+                }
+
+                if (TryGenerateNightSafariMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo))
                 {
                     BattleSetup_StartWildBattle();
                     return TRUE;

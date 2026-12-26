@@ -46,6 +46,7 @@ static void FillNorthConnection(struct MapHeader const *mapHeader, struct MapHea
 static void FillWestConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillEastConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader);
+static bool32 ApplyConnectionStandIns(void);
 static void LoadSavedMapView(void);
 static bool8 SkipCopyingMetatileFromSavedMap(u16 *mapBlock, u16 mapWidth, u8 yMode);
 static const struct MapConnection *GetIncomingConnection(enum Connection direction, s32 x, s32 y);
@@ -147,6 +148,7 @@ void InitMapFromSavedGame(void)
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
     LoadSavedMapView();
+    ApplyConnectionStandIns();
     RunOnLoadMapScript();
     UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);
 }
@@ -229,6 +231,139 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
             break;
         }
     }
+    ApplyConnectionStandIns();
+}
+
+// Orchid: a map draws its neighbours' cells with its own tileset, so a neighbour's secondary blocks near the seam come
+// out as garbage. Where that would show, the neighbour is drawn with a stand-in instead: General's forest, crowns on
+// even rows and trunks on odd ones, as the treelines along the seams are. Only when the two maps' secondary tilesets
+// differ; the real cells come back as soon as you cross. (G4: the Bura library's roof, seen from East Tosa Reserve.)
+struct ConnectionStandIn
+{
+    u16 layoutId;
+    u8 x0, y0, x1, y1;          // the listed map's own cells, inclusive
+};
+
+static const struct ConnectionStandIn sConnectionStandIns[] =
+{
+    {LAYOUT_BURA_CITY, 2, 1, 14, 6},
+};
+
+// Maps whose seams only need the view drawn again on crossing, with no stand-ins: the Night Safari trails' tileset holds
+// copies of Smugglers' Grove's crates in the same tile slots, but under palette 6 where Tosa Port has 7 (the trails' 7 is
+// the feeders' and bridges'), so the crates by the join would show the other palette until they scrolled off
+static const u16 sRedrawAtSeam[] =
+{
+    LAYOUT_NIGHT_SAFARI_SMUGGLERS_GROVE,
+};
+
+// Crossing to or from a map listed above loads the other tileset under the screen that's already drawn, whose blocks
+// still have the old tileset's tile numbers (the gatehouse across Bura's north join, the stand-ins, the Night Safari's
+// Grove). From CameraUpdate,
+// which then draws the whole view again, as for the Pinestamp ranch (Ranch_IsAtSeam)
+bool32 ConnectionStandIns_IsAtSeam(void)
+{
+    static EWRAM_DATA u16 sLastLayout = 0;
+    u32 i, last = sLastLayout;
+
+    sLastLayout = gMapHeader.mapLayoutId;
+    if (last == sLastLayout)
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sConnectionStandIns); i++)
+    {
+        if (sConnectionStandIns[i].layoutId == last || sConnectionStandIns[i].layoutId == sLastLayout)
+            return TRUE;
+    }
+    for (i = 0; i < ARRAY_COUNT(sRedrawAtSeam); i++)
+    {
+        if (sRedrawAtSeam[i] == last || sRedrawAtSeam[i] == sLastLayout)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+#define METATILE_FOREST_CROWN_LEFT  0x1D4
+#define METATILE_FOREST_TRUNK_LEFT  0x1E4
+
+static bool32 SetBackupCell(s32 x, s32 y, u16 value)
+{
+    u16 *cell;
+
+    if (x < 0 || y < 0 || x >= gBackupMapLayout.width || y >= gBackupMapLayout.height)
+        return FALSE;
+    cell = &gBackupMapLayout.map[gBackupMapLayout.width * y + x];
+    if (*cell == value)
+        return FALSE;
+    *cell = value;
+    return TRUE;
+}
+
+// Puts the stand-ins in the current map's buffer where its neighbours are drawn, and the real cells back where the
+// current map is itself listed (crossing a connection copies the old screen into the new buffer: see CameraMove).
+// TRUE if any cell changed.
+static bool32 ApplyConnectionStandIns(void)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    bool32 changed = FALSE;
+    u32 i, k;
+    s32 cx, cy, x, y;
+
+    for (i = 0; i < ARRAY_COUNT(sConnectionStandIns); i++)
+    {
+        const struct ConnectionStandIn *s = &sConnectionStandIns[i];
+        if (s->layoutId == gMapHeader.mapLayoutId)
+        {
+            for (cy = s->y0; cy <= s->y1; cy++)
+                for (cx = s->x0; cx <= s->x1; cx++)
+                    changed |= SetBackupCell(cx + MAP_OFFSET, cy + MAP_OFFSET, layout->map[cx + layout->width * cy]);
+        }
+        if (!gMapHeader.connections)
+            continue;
+        for (k = 0; k < gMapHeader.connections->count; k++)
+        {
+            const struct MapConnection *c = &gMapHeader.connections->connections[k];
+            const struct MapHeader *cMap = GetMapHeaderFromConnection(c);
+            const struct MapLayout *cLayout;
+            if (!cMap || cMap->mapLayoutId != s->layoutId || cMap->mapLayout->secondaryTileset == layout->secondaryTileset)
+                continue;
+            cLayout = cMap->mapLayout;
+            for (cy = s->y0; cy <= s->y1; cy++)
+            {
+                for (cx = s->x0; cx <= s->x1; cx++)
+                {
+                    u16 id = ((cy & 1) ? METATILE_FOREST_TRUNK_LEFT : METATILE_FOREST_CROWN_LEFT) + (cx & 1);
+                    u16 v = (cLayout->map[cx + cLayout->width * cy] & ~MAPGRID_METATILE_ID_MASK) | id | MAPGRID_COLLISION_MASK;
+                    switch (c->direction)
+                    {
+                    case CONNECTION_SOUTH:
+                        if (cy >= MAP_OFFSET)
+                            continue;
+                        x = cx + MAP_OFFSET + c->offset, y = cy + layout->height + MAP_OFFSET;
+                        break;
+                    case CONNECTION_NORTH:
+                        if (cy < cLayout->height - MAP_OFFSET)
+                            continue;
+                        x = cx + MAP_OFFSET + c->offset, y = cy - (cLayout->height - MAP_OFFSET);
+                        break;
+                    case CONNECTION_WEST:
+                        if (cx < cLayout->width - MAP_OFFSET)
+                            continue;
+                        x = cx - (cLayout->width - MAP_OFFSET), y = cy + MAP_OFFSET + c->offset;
+                        break;
+                    case CONNECTION_EAST:
+                        if (cx > MAP_OFFSET)
+                            continue;
+                        x = cx + layout->width + MAP_OFFSET, y = cy + MAP_OFFSET + c->offset;
+                        break;
+                    default:
+                        continue;
+                    }
+                    changed |= SetBackupCell(x, y, v);
+                }
+            }
+        }
+    }
+    return changed;
 }
 
 static void FillConnection(s32 x, s32 y, const struct MapHeader *connectedMapHeader, s32 x2, s32 y2, s32 width, s32 height)
@@ -776,6 +911,8 @@ bool8 CameraMove(s32 x, s32 y)
         gSaveBlock1Ptr->pos.x += x;
         gSaveBlock1Ptr->pos.y += y;
         MoveMapViewToBackup(direction);
+        ApplyConnectionStandIns();         // the old screen came across with the old map's cells; CameraUpdate draws it
+                                           // again (ConnectionStandIns_IsAtSeam)
     }
 
     return gCamera.active;

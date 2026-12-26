@@ -16,6 +16,7 @@
 #include "link.h"
 #include "main.h"
 #include "menu.h"
+#include "field_player_avatar.h"
 #include "overworld.h"
 #include "palette.h"
 #include "rtc.h"
@@ -33,6 +34,10 @@
 #include "constants/battle_partner.h"
 #include "data/battle_environment.h"
 #include "data/battle_orchid_ui.h"
+#include "constants/map_groups.h"
+#include "constants/map_types.h"
+#include "constants/region_map_sections.h"
+#include "data/battle_backdrops.h"
 
 // .rodata
 
@@ -904,15 +909,48 @@ const u16 *GetBattleEnvironmentPalette(u32 environment)
     return gBattleEnvironmentInfo[environment].palette;
 }
 
+static u8 GetBattleEnvironmentOverride(void);
+static const struct BattleBackdrop *GetBattleBackdrop(void);
+
+// The three parts of the battle background on BG3. A place with its own picture
+// (src/data/battle_backdrops.h) uses that instead of its environment's.
+static const u32 *GetBattleBackgroundTileset(u32 environment)
+{
+    const struct BattleBackdrop *backdrop = GetBattleBackdrop();
+    if (backdrop != NULL)
+        return backdrop->tileset;
+    if (environment >= NELEMS(gBattleEnvironmentInfo))
+        environment = BATTLE_ENVIRONMENT_PLAIN;
+    return gBattleEnvironmentInfo[environment].background.tileset;
+}
+
+static const u32 *GetBattleBackgroundTilemap(u32 environment)
+{
+    const struct BattleBackdrop *backdrop = GetBattleBackdrop();
+    if (backdrop != NULL)
+        return backdrop->tilemap;
+    if (environment >= NELEMS(gBattleEnvironmentInfo))
+        environment = BATTLE_ENVIRONMENT_PLAIN;
+    return gBattleEnvironmentInfo[environment].background.tilemap;
+}
+
+static const u16 *GetBattleBackgroundPalette(u32 environment)
+{
+    const struct BattleBackdrop *backdrop = GetBattleBackdrop();
+    if (backdrop != NULL)
+        return (backdrop->paletteNight != NULL && IsBattleNight()) ? backdrop->paletteNight : backdrop->palette;
+    return GetBattleEnvironmentPalette(environment);
+}
+
 // Loads the initial battle environment.
 static void LoadBattleEnvironmentGfx(u16 environment)
 {
     if (environment >= NELEMS(gBattleEnvironmentInfo))
         environment = BATTLE_ENVIRONMENT_PLAIN;  // If higher than the number of entries in gBattleEnvironmentInfo, use the default.
     // Copy to bg3
-    DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tileset, (void *)(BG_CHAR_ADDR(2)));
-    DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
-    LoadPalette(GetBattleEnvironmentPalette(environment), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+    DecompressDataWithHeaderVram(GetBattleBackgroundTileset(environment), (void *)(BG_CHAR_ADDR(2)));
+    DecompressDataWithHeaderVram(GetBattleBackgroundTilemap(environment), (void *)(BG_SCREEN_ADDR(26)));
+    LoadPalette(GetBattleBackgroundPalette(environment), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
     if (environment == BATTLE_ENVIRONMENT_CLUB)
         OrchidClubFx_LoadPalette(); // the vibe's colours
 }
@@ -971,6 +1009,58 @@ static u8 GetBattleEnvironmentOverride(void)
         return gBattleEnvironment;
 
     return GetBattleEnvironmentByMapScene(battleScene);
+}
+
+// Orchid: the picture of the place the battle is in, or NULL to use the environment's.
+// Every battle in a place with a picture uses it (legendary, Gym Leader and Champion
+// battles too, though Gyms and the League's rooms are indoor and have none), except:
+// link, recorded, secret base, Battle Club, debug-floor and test battles, Groudon,
+// Kyogre and Rayquaza, and battles on or under water.
+static const struct BattleBackdrop *GetBattleBackdrop(void)
+{
+    u32 i;
+
+    if (TestRunner_Battle_GetForcedEnvironment()
+     || (gIsDebugBattle && gDebugBattleEnvironment != 0)
+     || OrchidClubFx_UseBackdrop())
+        return NULL;
+    // Frontier facility rooms are indoor, so they keep theirs below; the Battle Garden's
+    // facility battles are outdoors and get the garden's picture.
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK
+                          | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_SECRET_BASE))
+        return NULL;
+    if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
+    {
+        switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
+        {
+        case SPECIES_GROUDON:
+        case SPECIES_KYOGRE:
+        case SPECIES_RAYQUAZA:
+            return NULL; // their own backgrounds
+        }
+    }
+    if (gBattleEnvironment == BATTLE_ENVIRONMENT_UNDERWATER)
+        return NULL;
+    // On or by the water. A map whose battle scene is the lake (the rice terraces) is a pond
+    // for every battle there, so on that map only a surfing battle keeps the lake.
+    if ((gBattleEnvironment == BATTLE_ENVIRONMENT_WATER || gBattleEnvironment == BATTLE_ENVIRONMENT_POND)
+     && (GetCurrentMapBattleScene() != MAP_BATTLE_SCENE_LAKE || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)))
+        return NULL;
+
+    for (i = 0; i < ARRAY_COUNT(sBattleBackdropsByMap); i++)
+    {
+        if (gSaveBlock1Ptr->location.mapGroup == sBattleBackdropsByMap[i].mapGroup
+         && gSaveBlock1Ptr->location.mapNum == sBattleBackdropsByMap[i].mapNum)
+            return sBattleBackdropsByMap[i].backdrop;
+    }
+    if (gMapHeader.mapType == MAP_TYPE_INDOOR || gMapHeader.mapType == MAP_TYPE_SECRET_BASE)
+        return NULL;
+    for (i = 0; i < ARRAY_COUNT(sBattleBackdropsByMapSec); i++)
+    {
+        if (gMapHeader.regionMapSectionId == sBattleBackdropsByMapSec[i].mapSec)
+            return sBattleBackdropsByMapSec[i].backdrop;
+    }
+    return NULL;
 }
 
 void BattleInitBgsAndWindows(void)
@@ -1381,13 +1471,13 @@ bool8 LoadChosenBattleElement(u8 caseId)
         LoadPalette(gOrchidBattleTray_Pal, BG_PLTT_ID(ORCHID_TRAY_BG_PAL), PLTT_SIZE_4BPP);
         break;
     case 3:
-        DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tileset, (void *)(BG_CHAR_ADDR(2)));
+        DecompressDataWithHeaderVram(GetBattleBackgroundTileset(GetBattleEnvironmentOverride()), (void *)(BG_CHAR_ADDR(2)));
         break;
     case 4:
-        DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
+        DecompressDataWithHeaderVram(GetBattleBackgroundTilemap(GetBattleEnvironmentOverride()), (void *)(BG_SCREEN_ADDR(26)));
         break;
     case 5:
-        LoadPalette(GetBattleEnvironmentPalette(GetBattleEnvironmentOverride()), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+        LoadPalette(GetBattleBackgroundPalette(GetBattleEnvironmentOverride()), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
         break;
     case 6:
         LoadBattleMenuWindowGfx();

@@ -176,3 +176,38 @@ IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 - Crunch
 - Slash
 - Dragon Dance
+
+=== PARTNER_HARU_TIKSI ===
+Name: Haru
+Class: Champion
+Pic: Wally
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Togekiss @ Sitrus Berry
+Level: 67
+Ability: Serene Grace
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Dazzling Gleam
+- Aura Sphere
+- Protect
+
+Metagross
+Level: 67
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch
+
+Haxorus (M) @ Life Orb
+Level: 68
+Ability: Mold Breaker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Outrage
+- Earthquake
+- Poison Jab

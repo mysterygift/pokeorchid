@@ -22,4 +22,13 @@ struct BattleEnvironment
 
 extern const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT];
 
+// Orchid: a place's own battle background (src/data/battle_backdrops.h). Graphics only.
+struct BattleBackdrop
+{
+    const u32 *tileset;
+    const u32 *tilemap;
+    const u16 *palette;
+    const u16 *paletteNight; // same tiles, night colours
+};
+
 #endif // GUARD_BATTLE_ENVIRONMENT_H

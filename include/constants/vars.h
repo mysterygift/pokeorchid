@@ -191,10 +191,10 @@
 #define VAR_NO_BAG_USE                                   0x40A8 // Orchid: B_VAR_NO_BAG_USE (1 = no Bag in Trainer battles); whiting out clears it
 #define VAR_CYCLING_CHALLENGE_STATE                      0x40A9
 #define VAR_SLATEPORT_MUSEUM_1F_STATE                    0x40AA
-#define VAR_TRICK_HOUSE_PUZZLE_1_STATE                   0x40AB
-#define VAR_TRICK_HOUSE_PUZZLE_2_STATE                   0x40AC
-#define VAR_TRICK_HOUSE_PUZZLE_3_STATE                   0x40AD
-#define VAR_TRICK_HOUSE_PUZZLE_4_STATE                   0x40AE
+#define VAR_NIGHT_SAFARI_FEEDERS_1                      0x40AB // Orchid: was the Trick House's puzzle 1-4 state; two Night Safari feeders each (src/night_safari.c)
+#define VAR_NIGHT_SAFARI_FEEDERS_2                      0x40AC
+#define VAR_NIGHT_SAFARI_FEEDERS_3                      0x40AD
+#define VAR_NIGHT_SAFARI_FEEDERS_4                      0x40AE
 #define VAR_TRICK_HOUSE_PUZZLE_5_STATE                   0x40AF
 #define VAR_TRICK_HOUSE_PUZZLE_6_STATE                   0x40B0
 #define VAR_TRICK_HOUSE_PUZZLE_7_STATE                   0x40B1

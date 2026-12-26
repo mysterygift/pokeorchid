@@ -1,4 +1,14 @@
-mapscripts MtDrake_NorthFace_MapScripts {}
+// G10: Team Torrent holds the cave into 2F (beat 4). With the impostor's pass (the Snowbound Lodge, beat 11), Haru meets the
+// player here and they battle the two guards together. Then the guards run inside, and Haru takes the police round the north
+// side (beat 8 and section 6, "Haru"). FLAG_HIDE_DRAKE_NORTH_GUARD hides the guards for good; MtDrake_2F sets it too, for
+// anybody who comes up through the mountain once Team Torrent is finished. FLAG_TEMP_1 hides Haru.
+mapscripts MtDrake_NorthFace_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_TIKSI_TORRENT_PASS) || flag(FLAG_HIDE_DRAKE_NORTH_GUARD)) {
+            setflag(FLAG_TEMP_1)
+        }
+    }
+}
 
 
 script MtDrake_NorthFace_EventScript_Sign {
@@ -26,7 +36,72 @@ text MtDrake_NorthFace_Text_GrigorPost {
     format("That ridge to the west? Folk used to climb over it to the shrine. The handholds are still there.")
 }
 
-// In the cave's mouth until the player has come up through the mountain (MtDrake_2F sets the flag).
+// The guards, or Haru beside them
 script MtDrake_NorthFace_EventScript_Guard {
-    msgbox(format("Cave's shut! Nobody goes in this way and nobody comes out.\pThere's a lake on the ground floor, if you want to get wet. Not that it'll help you, {PLAYER}. We've got the ladder."), MSGBOX_NPC)
+    if (!flag(FLAG_TIKSI_TORRENT_PASS)) {
+        msgbox(format("Cave's shut! Nobody goes in this way and nobody comes out.\pThere's a lake on the ground floor, if you want to get wet. Not that it'll help you, {PLAYER}. We've got the ladder."), MSGBOX_NPC)
+        end
+    }
+    lockall
+    msgbox(format("Haru: {PLAYER}! Is that it? The pass?\pThen this is the easy part. Let me do the talking. No. You do it. They'll believe you."))
+    closemessage
+    msgbox(format("{PLAYER} showed the guards the Torrent pass."))
+    msgbox(format("Grunt: That's a real one. Harlan's own. The boss signed it himself.\pWhere did a kid get… Hang on. Hang ON. I know that face off the posters. That's the Champion!"))
+    msgbox(format("Grunt: It's a trick! Nobody goes up! Get them!"))
+    closemessage
+    goto(MtDrake_NorthFace_EventScript_GuardBattle)
+}
+
+raw `
+@ Three each, as at Ferrum Shrine. Backing out of the choice leaves the guards where they are, to talk to again.
+MtDrake_NorthFace_EventScript_GuardBattle::
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, MtDrake_NorthFace_EventScript_GuardMulti
+	special LoadPlayerParty
+	msgbox MtDrake_NorthFace_Text_NotYet, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MtDrake_NorthFace_EventScript_GuardMulti::
+	multi_2_vs_2 TRAINER_TORRENT_NORTH_1, MtDrake_NorthFace_Text_Guard1Defeat, TRAINER_TORRENT_NORTH_2, MtDrake_NorthFace_Text_Guard2Defeat, PARTNER_HARU_TIKSI
+	switch VAR_RESULT
+	case 1, MtDrake_NorthFace_EventScript_GuardsBeaten
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+	waitstate
+	end
+`
+
+text MtDrake_NorthFace_Text_Guard1Defeat {
+    format("The boss said nobody would come up here. The boss said a lot of things.")
+}
+
+text MtDrake_NorthFace_Text_Guard2Defeat {
+    format("Two of us. And we still lost.")
+}
+
+script MtDrake_NorthFace_EventScript_GuardsBeaten {
+    msgbox(format("Grunt: Fine! Go up, then. Go and see what he's doing up there. We never could.\pHe's had the lot of us carrying cable for a month, and he won't say what it's for."))
+    closemessage
+    applymovement(LOCALID_NORTH_FACE_GUARD_M, moves(walk_up))
+    waitmovement(0)
+    playse(SE_EXIT)
+    removeobject(LOCALID_NORTH_FACE_GUARD_M)
+    applymovement(LOCALID_NORTH_FACE_GUARD_F, moves(walk_left, walk_up))
+    waitmovement(0)
+    playse(SE_EXIT)
+    removeobject(LOCALID_NORTH_FACE_GUARD_F)
+    setflag(FLAG_HIDE_DRAKE_NORTH_GUARD)
+    msgbox(format("Haru: Ha! We make a good team, {PLAYER}.\pListen. I brought the police from Tosa, and they're no good on a wall of handholds. There's an old climbers' path round the north side. I'll take them up that way.\pYou go up through the mountain. Don't wait for us. We'll meet you at the top!"))
+    closemessage
+    applymovement(LOCALID_NORTH_FACE_HARU, moves(walk_up, walk_right * 4))
+    waitmovement(0)
+    removeobject(LOCALID_NORTH_FACE_HARU)
+    releaseall
+}
+
+text MtDrake_NorthFace_Text_NotYet {
+    format("Haru: Not yet? All right. They're not going anywhere, and neither are we.")
 }

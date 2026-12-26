@@ -5484,6 +5484,43 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Linden = {
     .images = sPicTable_Linden,
 };
 
+// Orchid G10: Silph's signal set at the Tiksi Temple pool (dev_scripts/g10_tiksi/machine.py)
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SignalMachine = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SIGNAL_MACHINE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_SignalMachine,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SignalMachineDead = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SIGNAL_MACHINE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_SignalMachineDead,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PurpleMochi = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_PURPLE_MOCHI,
