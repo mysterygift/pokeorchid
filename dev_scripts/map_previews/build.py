@@ -42,7 +42,8 @@ TOSA = [("moongrove_marsh", "Moongrove Marsh"), ("hidden_base", "Hidden Base"), 
 HOME = [("challengers_trail", "Challenger's Trail"), ("pokemon_league", "Pokémon League"), ("allotments", "Allotments")]
 NEW = TOSA + [(k, n) for k, n in scenes_tiksi.PLACES] + HOME
 
-SEVII = [("bronze_shrine", "Bronze Shrine"), ("tin_shrine", "Tin Shrine"), ("soval_trench", "Soval Trench"), ("magma_pass", "Magma Pass"), ("nine_island", "Nine Island")]
+SEVII = [("bronze_shrine", "Bronze Shrine"), ("tin_shrine", "Tin Shrine"), ("soval_trench", "Soval Trench"), ("magma_pass", "Magma Pass"), ("nine_island", "Nine Island"),
+         ("eight_island", "Eight Island")]
 SEVII_OLD = scenes_sevii_old.PLACES                               # the places that came from FireRed and LeafGreen, drawn again
 SPECIAL = scenes_special.PLACES                                   # the special places added on dev after the Sevii ones
 PLANTS = scenes_plants.PLACES                                     # both drawn again from their finished maps; these replace the older two
@@ -52,7 +53,7 @@ PLANTS = scenes_plants.PLACES                                     # both drawn a
 SAT = dict(hidden_base=.20, control_tower=.19, desalination_plant=.24, desalination_rebuilt=.26, cold_storage=.22, moongrove_marsh=.20, rimba_wood=.34, route410=.32, route409=.11,
            route403=.26, regolis_shrine=.32, old_tunnels=.26, gavani_path=.17, ferrum_shrine=.15, lake_ingat=.28, lake_rasa=.21, lake_tekad=.22,
            challengers_trail=.26, pokemon_league=.34, allotments=.36,
-           bronze_shrine=.22, tin_shrine=.28, soval_trench=.34, magma_pass=.46, nine_island=.32,
+           bronze_shrine=.22, tin_shrine=.28, soval_trench=.34, magma_pass=.46, nine_island=.32, eight_island=.30,
            mt_ember=.28, berry_forest=.34, pattern_bush=.34, icefall_cave=.46, lost_cave=.24, dotted_hole=.30, tanoby_chambers=.30, rocket_warehouse=.26, power_plant=.27,
            battle_garden=.30, resort_gorgeous=.28, navel_rock=.30, sevii_lab=.18, abyssal_ruins=.44, kantu_cave=.36,
            battle_park=.30, battle_spire=.26, battle_club=.26, battle_dungeon=.28, battle_factory=.30, battle_market=.32, battle_resort=.26, resort_boardwalk=.28, night_safari=.30, night_safari_day=.30)
