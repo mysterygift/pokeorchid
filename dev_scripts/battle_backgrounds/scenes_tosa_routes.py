@@ -498,21 +498,33 @@ def tr_route308():
 
 # ------------------------------------------------------------------ Route 309
 def rain_tree(c, x, z, h, ramp, trunk, seed=1):
-    """Singapore's roadside rain tree: a short trunk forking into long spreading limbs, and a wide, flat-topped
-    umbrella of leaves much broader than it is tall."""
-    c.tube((x, 0, z), (x, h * .32, z), h * .07, h * .055, trunk)
-    tips = []
-    for k in range(5):
-        an = math.pi * (.08 + .84 * k / 4) + .15 * (_h(k, 1, seed) - .5)
-        q = (x + math.cos(an) * h * .62, h * (.62 + .1 * _h(k, 2, seed)), z + .25 * h * math.sin(an * 2.3 + seed))
-        c.tube((x, h * .3, z), q, h * .04, h * .022, trunk)
-        tips.append(q)
-    for k in range(26):
-        u = (k + .5) / 26 * 2 - 1
-        dx = u * h * .95
-        dy = h * (.74 + .12 * (1 - u * u) + .05 * _h(k, 3, seed))
-        dz = (_h(k, 4, seed) - .5) * h * .5
-        puff(c, (x + dx, dy, z + dz - .1), h * (.15 + .05 * _h(k, 5, seed)), ramp, seed + k, 2.0)
+    """Singapore's roadside rain tree, as the map draws it: a short, thick trunk and a broad, dense, domed crown
+    of leaves, much wider than it is tall, its underside in shade."""
+    c.tube((x, 0, z), (x, h * .30, z), h * .095, h * .075, trunk)
+    for k in range(3):                                            # the thick limbs, just showing under the crown
+        an = math.pi * (.2 + .3 * k) + .2 * (_h(k, 1, seed) - .5)
+        c.tube((x, h * .26, z), (x + math.cos(an) * h * .34, h * .44, z - .05), h * .05, h * .035, trunk)
+    W_, Hd, base = h * .78, h * .56, h * .38                      # half width, dome height, crown's foot
+    pts = []
+    for k in range(44):
+        u = 2 * _h(k, 1, seed) - 1
+        v = 2 * _h(k, 2, seed) - 1
+        if u * u + v * v > 1:
+            u, v = u * .7, v * .7
+        top = math.sqrt(max(0, 1 - u * u - v * v * .5))
+        t = .25 + .75 * _h(k, 3, seed)                            # from the skirt up to the dome's surface
+        pts.append((x + u * W_, base + Hd * top * t + h * .06, z + v * W_ * .5))
+    pts += [(x + W_ * (2 * q / 8 - 1) * .92, base + h * .02, z - W_ * .35) for q in range(9)]     # the low front edge
+    pts += [(x + W_ * .45 * (2 * q / 4 - 1), base + Hd * .95, z) for q in range(5)]               # the crown's top
+    for k, p in enumerate(sorted(pts, key=lambda q: -q[2])):
+        puff(c, (p[0], p[1], p[2] - .1), h * (.20 + .05 * _h(k, 5, seed)), ramp, seed + k, 1.35)
+    # shade the underside: the lowest band of leaves steps down a tone
+    X0, Y0, Z0 = c.to((x, base + h * .12, z - W_ * .3))
+    hw = int(W_ * c.f / Z0) + 2
+    for xx in range(int(X0 - hw), int(X0 + hw) + 1):
+        for yy in range(int(Y0) - 1, int(Y0) + int(h * .16 * c.f / Z0) + 2):
+            if 0 <= xx < W and 0 <= yy < H and abs(c.z[yy][xx] - Z0) < W_ and c.a.get(xx, yy) in ramp[1:]:
+                c.a.set(xx, yy, ramp[max(0, ramp.index(c.a.get(xx, yy)) - 1)] if (xx + yy) % 3 else ramp[0])
 
 
 def tr_route309():
@@ -547,9 +559,13 @@ def tr_route309():
             z = 14 + k * 10 + 2 * _h(k, side + 5, 4)
             x = rx + side * (6.5 + .6 * _h(k, 2, 4))
             X, Y, _ = c.to((x, 0, z))
-            if off_pads(pe, pp, x, z, .6) or (Y > hz + 9 and X > sx(110) and side < 0) or (side > 0 and k > 3):
+            if off_pads(pe, pp, x, z, .6) or (Y > hz + 9 and X > sx(110) and side < 0) or (side > 0 and k > 0) or (side < 0 and k > 3):
                 continue
             rain_tree(c, x, z, 5.5 + .8 * _h(k, 3, 4), ("l0", "l1", "l2"), ("b0", "b0", "b1"), k * 7 + side)
+    for x, z, sd in ((rx - 13, 22, 61), (rx - 17, 34, 62), (rx + 13, 52, 63)):    # a few more along the fields
+        X, Y, _ = c.to((x, 0, z))
+        if not off_pads(pe, pp, x, z, .6) and not (Y > hz + 9 and X > sx(110)):
+            rain_tree(c, x, z, 6.0, ("l0", "l1", "l2"), ("b0", "b0", "b1"), sd)
     flowers(c, [(rx - 3.2, 18, .8), (rx + 3.6, 34, .8), (rx - 3.5, 56, .9)])
     B.draw_pads(a, c, PAD)
     B.pad_rims(a, "g0", "g1")

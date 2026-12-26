@@ -545,42 +545,67 @@ def km_tunnels():
 
 
 # ------------------------------------------------------------------ Tanoby Delta
-def glyph_slab(c, x, z, w, h, d, seed, gold=("y0", "y1", "y2"), rim=("p0", "p1"), mark="g"):
-    """One of the Delta's pillars, as the art pass kept it: a gold slab with a blue border and three Unown marks
-    (an A, a b and a ?) down its face, seen in perspective with its side and top."""
+def stone_slab(c, x, z, w, h, d, seed, gold=("y0", "y1", "y2"), rim=("p0", "p1"), mark=None):
+    """One of the Delta's pillars as the art pass left it in the game: a gold slab in a navy border, its face
+    carved into three raised square panels, the top face showing. Plain stone here: no letters on the panels."""
     y0, y1, y2 = gold
 
     def face(s, t, px):
         u, v = s / w, t / h
+        e = max(.04, px * .9 / w)                                 # one pixel, as a fraction of the face
         if v > .965:
             return y2
-        if u < .12 or u > .88 or v < .05 or v > .93:
-            return rim[1] if u < .5 else rim[0]
-        k = min(2, int((.93 - v) / .30))                          # which mark, from the top
-        g = ((.93 - v) - k * .30) / .30                           # 0 top .. 1 bottom of its cell
-        q = (u - .5) / .30
-        if k == 0:                                                # A
-            hit = (abs(abs(q) - (g - .15) * .75) < .16 and .15 < g < .85) or (abs(g - .58) < .07 and abs(q) < .45)
-        elif k == 1:                                              # b
-            hit = (abs(q + .35) < .14 and .12 < g < .85) or (abs(math.hypot(q - .05, (g - .62) * 1.4) - .38) < .14)
-        else:                                                     # ?
-            hit = (abs(math.hypot(q, (g - .32) * 1.3) - .36) < .14 and not (g > .32 and q < 0)) or (abs(q) < .12 and .55 < g < .68) or (abs(q) < .12 and .76 < g < .86)
-        if hit:
-            return mark
-        return y1 if noise(u * 3, v * 5, seed) > .3 else y0
+        if u < .10 or u > .90 or v < .04 or v > .935:
+            return rim[1] if u < .5 and v > .04 else rim[0]
+        k = (.935 - v) / .30                                      # the three panels, from the top
+        g = k - int(k)
+        if int(k) > 2 or g < .10 or g > .92 or u < .20 or u > .80:
+            return y0 if g > .92 or u > .80 else y1               # the frame round the panels
+        if g < .10 + e * 1.6 or u < .20 + e:
+            return y2                                             # lit top and left edge of a panel
+        if g > .92 - e * 1.6 or u > .80 - e:
+            return y0
+        return y1 if noise(u * 3, v * 5, seed) > .25 else y2
     c.quad((x, -.05, z), (w, 0, 0), (0, h, 0), face)
     c.quad((x + w, -.05, z), (0, 0, d), (0, h, 0), lambda s, t, px: rim[0] if t > h * .93 or t < h * .05 else y0)
     c.quad((x, -.05, z + d), (0, 0, -d), (0, h, 0), lambda s, t, px: rim[1] if t > h * .93 or t < h * .05 else y2)
     c.quad((x, h - .05, z), (w, 0, 0), (0, 0, d), lambda s, t, px: y2)
 
 
+def time_stone(c, x, z, h, gold, ramp):
+    """The TIME stone: a pale crystal obelisk with a pointed top on a low gold base."""
+    c.box(x - .75, 0, z - .55, x + .75, .45, z + .55, lambda s_, t, px: gold[1] if t > .3 else gold[0], lambda s_, t, px: gold[2],
+          lambda s_, t, px: gold[0], lambda s_, t, px: gold[2])
+    shade = lambda s_, y, px: ramp[0] if s_ > .55 else ramp[3] if s_ < -.45 else ramp[2] if s_ < .05 else ramp[1]
+    c.cyl(x, z, .48, .44, lambda s_: .44 + h - .9 * abs(s_) ** .8 * h * .26, shade)
+
+
+def space_stone(c, x, z, r, gold, ramp):
+    """The SPACE stone: a round pearl on a gold base."""
+    c.cyl(x, z, r * .82, 0, r * .55, lambda s_, y, px: gold[0] if s_ > .5 else gold[2] if s_ < -.4 else gold[1], gold[2])
+    c.sphere((x, r * .55 + r * .86, z), r, ramp)
+
+
+def void_stone(c, x, z, w, h, d, hole, dark):
+    """The VOID stone: a dark slab with an oval hole through it near the top."""
+    def front(s, t, px):
+        if math.hypot((s - w / 2) / (w * .16), (t - h * .70) / (h * .12)) < 1:
+            return hole
+        if s < max(.05, px) or t > h - max(.05, px):
+            return dark[2]
+        return dark[1] if s < w * .55 else dark[0]
+    c.box(x, 0, z, x + w, h, z + d, front, lambda s_, t, px: dark[2], lambda s_, t, px: dark[0], lambda s_, t, px: dark[2])
+
+
 def km_tanoby_chamber():
-    """Inside one of Tanoby Delta's chambers, in the art pass's look: walls of rough sandstone blocks, a sand floor
-    with worn squares, the sealed door with the line cut over it, and the gold pillars of Unown writing. Maps:
-    the TanobyDelta_* chambers."""
+    """Inside one of Tanoby Delta's chambers, as the art pass left them in the game: walls of rough sandstone
+    blocks, a sand floor with worn squares, the gold door with its eye and the line cut over it, a gold pillar
+    of plain carved panels by the door, and the middle chamber's three stones (TIME's crystal, SPACE's pearl,
+    VOID's holed slab). No letters anywhere. Maps: the TanobyDelta_* chambers."""
     a = BArt(dict(k="4c4048", r0="8c6c48", r1="ac8a5c", r2="c8a874", r3="e4c892",
                   f0="c2a266", f1="d8bc80", f2="eacf98", f3="f8e4b4",
-                  y0="b89c50", y1="e0c878", y2="f8ecb4", p0="4c5ca0", p1="7c8cc8", g="5c4834"))
+                  y0="b89c50", y1="e0c878", y2="f8ecb4", p0="4c5ca0", p1="7c8cc8", g="5c4834",
+                  c0="6c7890", c1="a4b4cc", c2="d4e0ec", v0="3c4060", v1="545a7c", v2="70789c"))
     c = B.cam(a, 2.4, 34, 138)
     pe, pp = B.pads(c)
     BZ, XL, XR = 33.5, -15.0, 24.0
@@ -602,30 +627,43 @@ def km_tanoby_chamber():
     dim = {"r3": "r2", "r2": "r1", "r1": "r0"}
     R3.render(c, room, ["r0", "r0", "r1", "r1", "r2", "r3"], (1.9, 1.2, 1.9), 51, (-.5, .45, -.75), .16, flo, .70, .30,
               far=90, near=1.2, floor=-3, shadows=False, ambient=.10, crack=.10, haze=dim_haze(dim, 80, 90))
-    # the sealed door: a stone slab in a gold frame, the cut line and the eye above it
+    # the door as in the game: a gold slab in a navy frame with the eye on it, gold posts with small navy
+    # panels either side, and the lintel with the line cut across it
     DX, DW, DH = 3.4, 3.8, 4.2
     zf = BZ - .45
 
     def door(s, t, px):
-        u = s / DW
-        if t > DH - .3 or u < .1 or u > .9:
-            return "y1" if t > DH - .12 or u < .05 else "y0"
-        return "k" if noise(s * 3, t * 3, 4) > .2 else "r0"
+        e = max(.05, px * .9)
+        if s < e or s > DW - e or t > DH - e:
+            return "p0"
+        post = s < .75 or s > DW - .75
+        if post:
+            q = s if s < .75 else DW - s
+            if abs(t - DH * .55) < .45 and .2 < q < .55:
+                return "p1" if (int(t / max(.12, px)) + int(q / max(.12, px))) % 2 else "p0"
+            return "y2" if q < .2 else "y1"
+        if abs(s - .75) < e or abs(s - DW + .75) < e:
+            return "p0"
+        q = math.hypot((s - DW / 2) / .95, (t - DH * .50) / .52)
+        if q < .38:
+            return "p0"
+        if abs(q - 1) < .2:
+            return "p0"
+        return "y1" if t > DH * .2 or noise(s * 3, t * 3, 4) > .2 else "y0"
     c.quad((DX, -.05, zf), (DW, 0, 0), (0, DH, 0), door)
 
     def lintel(s, t, px):
-        if abs(t - .32) < max(.05, px * .6):
-            return "r0"
-        q = math.hypot((s - DW / 2) / .62, (t - .85) / .26)
-        if q < .45:
-            return "g"
-        if abs(q - 1) < .18:
-            return "g"
+        if abs(t - .45) < max(.05, px * .6):
+            return "r0"                                           # the line cut over the door
+        if t > 1.1:
+            return "y2"
         return "y1" if t > .62 else "y0" if t < .2 else "r3"
     c.quad((DX - .3, DH - .05, zf), (DW + .6, 0, 0), (0, 1.3, 0), lintel)
-    # the pillars of writing
-    for x, z, h, sd in ((9.2, BZ - 1.0, 4.8, 3), (19.6, BZ - 1.0, 4.8, 5), (16.4, 25.0, 4.4, 7), (-10.6, 14.0, 4.6, 9)):
-        glyph_slab(c, x, z, 1.7, h, .6, sd)
+    stone_slab(c, 9.2, BZ - 1.0, 1.7, 4.8, .6, 3)                 # the pillar by the door
+    stone_slab(c, 19.6, BZ - 1.0, 1.7, 4.8, .6, 5)
+    time_stone(c, -10.6, 17.0, 3.4, ("y0", "y1", "y2"), ("c0", "c1", "c2", "f3"))
+    void_stone(c, -5.4, 27.0, 1.5, 3.0, .5, "k", ("v0", "v1", "v2"))
+    space_stone(c, 16.4, 25.0, .95, ("y0", "y1", "y2"), ["c0", "c1", "c2", "f3"])
     B.draw_pads(a, c, ("r0", "f1", "f2", "f3", "y2"))
     B.pad_rims(a, "r0", "f0")
     return underground(a, {"f0", "f1", "f2", "f3"})
@@ -685,7 +723,7 @@ def km_tanoby():
         for x in range(W):
             if a.get(x, y) in ("w0", "w1"):
                 a.set(x, y, "w2" if (x + y) % 3 else "w1")
-    glyph_slab(c, 21.4, 30.2, 1.7, 5.2, .7, 3, ("b0", "b1", "b2"), ("p0", "p1"))
+    stone_slab(c, 21.4, 30.2, 1.7, 5.2, .7, 3, ("b0", "b1", "b2"), ("p0", "p1"))
     B.draw_pads(a, c, ("s0", "s1", "s2", "s2", "white"))
     B.pad_rims(a, "s0", "s1")
     for x, z, sd in ((-11, 13, 2), (13.5, 12, 4), (-7, 24, 6), (17.5, 22, 8)):    # dry gold grass from the shore's edge
@@ -698,6 +736,24 @@ def km_tanoby():
 
 
 # ------------------------------------------------------------------ Holon
+# Which Holon to draw. "game": the three maps as they are in the game today (red-roofed houses, the forest's
+# posts and fence, the lake's dark pillars and flat plinth). "g15": the owner's G15 picks (grey stone houses,
+# paving and lamps, the volcano and dead trees, the tuned pillars and sphere). Flip this to "g15" when Holon is
+# rebuilt to the G15 picks, then rebuild km_holon_lake, km_holon_village and km_mirage_forest. Keys stay the same.
+HOLON_LOOK = "game"
+
+
+def km_holon_lake():
+    return km_holon_lake_game() if HOLON_LOOK == "game" else km_holon_lake_g15()
+
+
+def km_holon_village():
+    return km_holon_village_game() if HOLON_LOOK == "game" else km_holon_village_g15()
+
+
+def km_mirage_forest():
+    return km_mirage_forest_game() if HOLON_LOOK == "game" else km_mirage_forest_g15()
+
 def holon_meadow(pe, pp, seed=8, shore=None, edge="g0"):
     def p(x, z, px):
         if shore and shore(x, z) > 0:
@@ -717,10 +773,9 @@ def forest_band(c, z0, z1, x0, x1, n, h, ramp, trunk, seed, keep=None, shape="ro
         tree(c, x, z, h * (.8 + .4 * _h(k, 3, seed)), ramp, trunk, k + seed, 0, shape)
 
 
-def km_holon_lake():
-    """Holon Lake: a mint-green bank, the pale lake with one of its three stone pillars standing in the water, the
-    islet with the sphere on its plinth, the jagged crystal ridge on the right and the forest all round. Map:
-    HolonLake."""
+def km_holon_lake_g15():
+    """Holon Lake in the G15 look: the three pillars tuned (their light bands showing) and the sphere up on its
+    plinth, with the mint bank, the crystal ridge and the forest as today. Map: HolonLake."""
     a = BArt(dict(sky="84c0f0", sk2="b8dcf8", white="ffffff",
                   g0="4c8c6c", g1="68b088", g2="90c8a8", g3="b8dcc0",
                   t0="3c5c30", t1="588850", t2="a0c888",
@@ -766,7 +821,7 @@ def km_holon_lake():
     return a
 
 
-def km_holon_village():
+def km_holon_village_g15():
     """Holon Village: the paved ring round the Research Tower, the canal and a wooden bridge over it, street
     lamps, grey stone houses, and the tower with its glass drum and two domes beyond. Map: HolonVillage, with the
     owner's picks for it (grey stone houses, paving, lamps)."""
@@ -842,7 +897,7 @@ def km_holon_village():
     return a
 
 
-def km_mirage_forest():
+def km_mirage_forest_g15():
     """Mirage Forest: a clearing in the dense, ancient forest, the ground studded with blue-grey rock, tree ferns
     at the edge, a stand of dead trees and the Giant Stump on the right, and the volcano rising beyond. Map:
     HolonMirageForest, with the owner's picks for it (dead trees, the big volcano after Mt. Chimney)."""
@@ -908,6 +963,283 @@ def km_mirage_forest():
     for x, z, h, sd in ((-8.6, 12, 1.9, 2), (10.8, 13, 1.8, 5)):      # tree ferns at the clearing's edge
         palm(c, x, z, h, .05, ("l0", "l1", "l2"), ("t0", "t1", "t2"), sd, 0, 14)
     blades(a, sx(-8), sx(40), 112, 14, .3, ("l1", "g1", "g2"), 3, 30)
+    a.night.update(sk="1c2c40", sk2="2c4058", white="c0ccd8")
+    return a
+
+
+# ---- Holon as it is in the game today (HOLON_LOOK = "game")
+def holon_pillar(c, x, z, h, ramp):
+    """A lake pillar as the game has it today: a grey stone column with a cap and a foot and a diamond carved on its
+    front, standing dark in the water."""
+    p0, p1, p2, p3 = ramp
+    ring = lambda s_, y, px: p0 if s_ > .55 else p3 if s_ < -.55 else p2 if s_ < .05 else p1
+
+    def shaft(s_, y, px):
+        q = abs(s_) / .55 + abs(y - h * .52) / .50
+        if q < 1:                                                 # the carved diamond
+            return p0 if q > .55 else p2 if s_ < 0 else p1
+        return ring(s_, y, px)
+    c.cyl(x, z, .55, -.4, h - .55, shaft)
+    c.cyl(x, z, .74, h - .55, h, ring, p3)
+    c.cyl(x, z, .70, -.4, .30, ring)
+
+
+def stone_dome(c, x, z, r, ramp, seed, door=True):
+    """One of Holon's rocky domes: a heap of grey rock with a small sealed door in its foot."""
+    p0, p1, p2, p3 = ramp
+    R3.render(c, R3.union(R3.ball(x, 0, z, r, r * .82, r * .8), R3.ball(x - r * .55, 0, z + .3, r * .55, r * .5, r * .5),
+                          R3.ball(x + r * .6, 0, z + .2, r * .5, r * .45, r * .5)),
+              [p0, p0, p1, p1, p2, p3], (r * .8, r * .6, r * .8), seed, (-.6, .6, -.5), .20 * r, lambda X, Y, Z, lit: p2 if lit else p1, .7, .3,
+              far=z + r + 4, near=z - r - 2, ambient=.08, shadows=False)
+    if door:
+        def d(s_, t, px):
+            q = abs(s_ - .55) / .22 + abs(t - .55) / .22
+            if q < 1:
+                return p2
+            return p0 if s_ < max(.05, px) or s_ > 1.1 - max(.05, px) or t > 1.3 - max(.05, px) else p1
+        c.quad((x - .55, -.05, z - r * .8 - .05), (1.1, 0, 0), (0, 1.3, 0), d)
+
+
+def km_holon_lake_game():
+    """Holon Lake as it is in the game today: the mint bank, the wide pale lake with its three dark stone pillars,
+    the grassy islet with the flat stone plinth, the jagged crystal ridge on the right, a rocky dome with its
+    sealed door and the sand path on the far left, and the forest all round. Map: HolonLake."""
+    a = BArt(dict(sky="84c0f0", sk2="b8dcf8", white="ffffff",
+                  g0="4c8c6c", g1="68b088", g2="90c8a8", g3="b8dcc0",
+                  t0="3c5c30", t1="588850", t2="a0c888",
+                  w0="4a73ac", w1="73bdf6", w2="b8e0fa", sd0="d5b46a", sd1="decd83",
+                  p0="404868", p1="586488", p2="8c98b8", p3="c8d4e8"))
+    hz = 26
+    a.bands([(0, "sky"), (14, "sk2")])
+    cumulus(a, sx(60), 14, 40, 9, ["sk2", "white", "white"], 4); cumulus(a, sx(150), 9, 20, 5, ["sk2", "white", "white"], 7)
+    c = B.cam(a, 3.4, hz)
+    pe, pp = B.pads(c)
+    shore = lambda x, z: z - (29.0 + 1.0 * math.sin(x / 2.6) + .5 * noise(x / 2, 1, 3))
+    isle = lambda x, z: max(abs(x + 3) / 6.4, abs(z - 50) / 3.6) + .05 * (noise(x, z, 3) - .5) - 1     # the islet is square, as on the map
+    far = lambda x, z: z - (70 - .05 * abs(x))
+    west = lambda x, z: -15.5 - 1.2 * math.sin(z / 4.0) - x                                          # the far-left bank
+
+    def land(x, z, px):
+        if isle(x, z) < 0:
+            return "g0" if isle(x, z) > -.08 else "g2" if noise(x, z, 6) > .45 else "g3"
+        if far(x, z) > 0:
+            return "g1" if noise(x, z, 4) > .5 else "g2"
+        if shore(x, z) > 0 and west(x, z) > 0:
+            if west(x, z) < .3 + px:
+                return "g0"
+            if abs(x + 21.0) < .8 and z < 48:
+                return "sd0" if abs(x + 21.0) > .62 else "sd1"                                # the sand path to the dome
+            return "g2" if noise(x / 2, z / 2, 9) > .45 else "g1"
+        return holon_meadow(pe, pp, 8, shore)(x, z, px)
+    c.ground(0, land, 140)
+    green = ("t0", "t1", "t2")
+    forest_band(c, 72, 92, -90, 90, 120, 9, green, ("t0", "t0", "t1"), 3, shape="tall")
+    stone_dome(c, -22.0, 51.0, 3.0, ("p0", "p1", "p2", "p3"), 17)
+    # the jagged ridge of crystal rock along the right
+    spires = [R3.spire(16.5 + .3 * k + 1.4 * _h(k, 1, 4), 33 + 3.0 * k, .8 + .4 * _h(k, 2, 4), 4.2 + 4.0 * _h(k, 3, 4) + .3 * k, .06, .9, 1) for k in range(12)]
+    R3.render(c, R3.union(*spires), ["p0", "p0", "p1", "p1", "p2", "p3"], (1.0, 1.8, 1.0), 12, (-.6, .5, -.6), .10, far=80, near=25,
+              small=.3, ambient=.0, shadows=False, crack=.06)
+    # the islet's flat plinth, a hollow in its top and two diamonds on its front
+    PX, PZ = -3.0, 49.8
+
+    def front(s_, t, px):
+        for dx in (.85, 2.35):
+            if abs(s_ - dx) / .30 + abs(t - .36) / .22 < 1:
+                return "p1"
+        return "p3" if t > .66 else "p2"
+    c.box(PX - 1.6, 0, PZ - .8, PX + 1.6, .85, PZ + .8, front, lambda s_, t, px: "p2", lambda s_, t, px: "p1",
+          lambda s_, t, px: "p1" if math.hypot((s_ - 1.6) / .95, (t - .85) / .45) < 1 else "white" if t < .25 else "p3")
+    for x, z, h in ((6.0, 36.0, 4.4), (-14.0, 42.0, 4.0), (12.5, 55, 4.0)):
+        holon_pillar(c, x, z, h, ("p0", "p1", "p2", "p3"))
+    water(a, c, hz, ("w0", "w1", "w2"), {"t0": "w0", "t1": "w0", "t2": "w1", "p0": "w0", "p1": "w0", "p2": "w1", "p3": "w2", "white": "w2",
+                                         "g1": "w1", "g2": "w1", "g3": "w2", "sk2": "w2"}, .8, 8)
+    B.draw_pads(a, c, ("g0", "g1", "g2", "g3", "white"))
+    B.pad_rims(a, "g0", "g1")
+    blades(a, sx(-8), sx(44), 112, 14, .3, ("g0", "g1", "g2"), 3, 30)
+    blades(a, sx(212), sx(250), 104, 12, -.3, ("g0", "g1", "g2"), 5, 22)
+    a.night.update(sky="182c54", sk2="284474", white="c8d4ec", w0="14284c", w1="244a7c", w2="3c6494")
+    return a
+
+
+def red_house(c, x, z, w, d, h, seed=1):
+    """A Holon house as the game has them today: cream walls with tan corner posts, a red door with a small
+    window, a blue window, and a red roof of scalloped tiles with a pale ridge."""
+    def wall(s_, t, px):
+        e = max(.05, px)
+        if s_ < .28 or s_ > w - .28:
+            return "wl0"                                          # the corner posts
+        if t > h - .22:
+            return "st0"                                          # the shadow under the eaves
+        dx = w * .34
+        if abs(s_ - dx) < .42 and t < 1.55:                       # the red door, its little window
+            if abs(s_ - dx) < .24 and 1.0 < t < 1.3:
+                return "gl1"
+            return "rf0" if abs(s_ - dx) > .42 - e else "rf1"
+        if abs(s_ - w * .68) < .55 and .75 < t < 1.55:            # the window
+            if abs(s_ - w * .68) > .55 - e or t < .75 + e or t > 1.55 - e:
+                return "st0"
+            return "st1" if abs(t - 1.15) < e * .6 or abs(s_ - w * .68) < e * .5 else "gl1"
+        return "wl1"
+    c.box(x, 0, z, x + w, h, z + d, wall, None, lambda s_, t, px: "wl0" if t < h - .22 else "st0", None)
+    L = math.hypot(1.45, d * .5 + .35)
+
+    def roof(s_, t, px):
+        if t > L - max(.18, px * 1.5):
+            return "wl1"                                          # the pale ridge
+        if t < max(.06, px):
+            return "rf0"
+        row = t / .42
+        g = row - int(row)
+        q = ((s_ + (int(row) % 2) * .3) % .6) / .6
+        return "rf0" if g > .78 - .5 * (q - .5) ** 2 * 2.5 else "rf1"
+    c.quad((x - .25, h, z - .35), (w + .5, 0, 0), (0, 1.45, d * .5 + .35), roof)
+    poly3(c, [(x + w + .25, h, z - .35), (x + w + .25, h, z + d + .35), (x + w + .25, h + 1.45, z + d * .5)], lambda s_, t, px: "rf0")
+
+
+def km_holon_village_game():
+    """Holon Village as it is in the game today: a sand path through the mint grass, a canal with dark rock banks
+    and a flat grey stone bridge, red-roofed cream houses and a white fence beyond, the Research Tower on the
+    right (tan stone, blue glass at both ends, two cream domes) and the forest behind. Map: HolonVillage."""
+    a = BArt(dict(sky="84c0f0", sk2="b8dcf8", white="ffffff",
+                  g1="68b088", g2="90c8a8", g3="b8dcc0", t0="405020", t1="588850", t2="a0c888",
+                  w0="4a73ac", w1="73bdf6", bk="624152",
+                  st0="7b7b8c", st1="bdbdbd", rf0="a43c4c", rf1="cd4152",
+                  wl0="cca45c", wl1="e4d088", gl0="4c7cb4", gl1="9cc8ec"))
+    hz = 29
+    a.bands([(0, "sky"), (16, "sk2")])
+    cumulus(a, sx(70), 19, 44, 10, ["sk2", "white", "white"], 6)
+    c = B.cam(a, 2.9, hz)
+    pe, pp = B.pads(c)
+    c0, c1 = 26.8, 32.0                                           # the canal, near and far bank
+
+    def land(x, z, px):
+        if c0 < z < c1:
+            return None
+        if c0 - .25 < z <= c0 or c1 <= z < c1 + max(.25, px * 1.2):
+            return "bk"                                           # the dark rock edge of the canal
+        e = abs(z - 12.6 - .3 * math.sin(x / 5))
+        if e < 1.2:                                               # the sand path
+            return "wl0" if e > 1.2 - max(.10, px * 1.2) or (e < .7 and noise(x * 1.5, z * 1.5, 3) > .80) else "wl1"
+        n = fbm(x / 2.4, z / 2.4, 7)
+        return "g3" if n > .62 else "g2" if n > .3 else "g1"
+    c.ground(0, land, 160)
+    forest_band(c, 50, 78, -80, 90, 130, 8.5, ("t0", "t1", "t2"), ("t0", "t0", "t1"), 5, shape="tall")
+    for x, z, h, sd in ((-22.5, 38, 7, 2), (-20.5, 42, 7.5, 3), (16.0, 44, 7, 4), (18.5, 41, 6.5, 6), (40, 44, 8, 7)):
+        tree(c, x, z, h, ("t0", "t1", "t2"), ("t0", "t0", "t1"), sd, 0, "tall")
+    # the Research Tower: a long tan front with columns and glass, a glass drum at each end, two domes on top
+    TX, TZ = 28.5, 40.5
+    glass = lambda s_, y, px: "wl0" if abs(y - 2.3) < .16 or y > 4.3 else ("gl1" if s_ < -.35 else "gl0") if (math.asin(max(-1, min(1, s_))) * 3.2) % 1 > .14 else "st0"
+    for dx in (-4.6, 4.6):
+        c.cyl(TX + dx, TZ + 1.4, 1.7, 0, 4.6, glass, "wl1")
+
+    def front(s_, t, px):
+        e = max(.05, px)
+        if t > 4.1:
+            return "wl1" if t < 4.55 else "wl0"
+        k = (s_ + .2) % 1.6
+        if k < .5:
+            return "wl1" if k > e else "wl0"                      # the columns
+        if abs(s_ - 4.6) < .55 and t < 1.7:
+            return "st0" if t < 1.6 else "wl0"                    # the door
+        if 2.6 < t < 3.6 or .5 < t < 1.6:
+            return "gl1" if (t > 3.3 or (1.3 < t < 1.6)) else "gl0"
+        return "wl0"
+    c.box(TX - 4.6, 0, TZ, TX + 4.6, 4.7, TZ + 2.8, front, None, None,
+          lambda s_, t, px: "wl0" if (t % .5) < max(.06, px) else "wl1")
+    for dx in (-3.6, 3.6):
+        c.sphere((TX + dx, 5.5, TZ + 2.0), 1.25, ["wl0", "wl1", "white", "white"])
+        c.sphere((TX + dx + (1.3 if dx > 0 else -1.3), 4.95, TZ + 1.0), .45, ["wl0", "wl1", "white", "white"])
+    # red-roofed houses and a white fence beyond the canal
+    for x, z, w, sd in ((-16.0, 35.5, 4.0, 1), (-6.0, 39.0, 4.0, 2), (10.0, 36.0, 4.0, 3), (-29.5, 39.0, 4.0, 4)):
+        red_house(c, x, z, w, 3.0, 2.2, sd)
+    for k in range(13):                                           # the fence, a rail and pickets
+        x = -10.5 + k * .55
+        c.box(x, 0, 34.0, x + .16, .85, 34.1, lambda s_, t, px: "white" if t > .7 else "st1", None, lambda s_, t, px: "st0", None)
+    c.quad((-10.5, .45, 33.98), (7.0, 0, 0), (0, .14, 0), lambda s_, t, px: "st0")
+    # the canal and the grey stone bridge over it
+    water(a, c, hz, ("w0", "w1", "white"), {"st0": "w0", "st1": "w1", "g2": "w1", "g3": "w1", "rf1": "w0", "wl1": "w1", "bk": "w0", "wl1": "w1"}, .8, 7)
+
+    def deck(s_, t, px):
+        return "st0" if abs(s_ - 1.5) < max(.05, px * .7) else "st1"
+    c.quad((.5, .2, c0 - .6), (3.0, 0, 0), (0, 0, c1 - c0 + 1.2), deck)
+    c.quad((.5, -.6, c0 - .6), (3.0, 0, 0), (0, .8, 0), lambda s_, t, px: "st0" if (s_ % .5) < max(.06, px) else "st1")
+    for x in (.5, 3.34):
+        c.box(x, .2, c0 - .6, x + .16, .62, c1 + .6, lambda s_, t, px: "white", lambda s_, t, px: "st0", lambda s_, t, px: "st0", lambda s_, t, px: "white")
+    B.draw_pads(a, c, ("g1", "g1", "g2", "g3", "white"))
+    B.pad_rims(a, "g1", "t1")
+    blades(a, sx(-8), sx(30), 112, 12, .3, ("t1", "g1", "g2"), 3, 22)
+    a.night.update(sky="182c54", sk2="284474", white="c8d4ec", w0="14284c", w1="244a7c", gl1="ffe890")
+    return a
+
+
+def km_mirage_forest_game():
+    """Mirage Forest as it is in the game today: a mint clearing walled in by the dense forest, the four grey
+    stone posts and the rail fence between them, two big rock mounds at the back, boulders and red flowers, a
+    patch of tall grass, and slate crystal spikes on the right. Map: HolonMirageForest."""
+    a = BArt(dict(sk="a8d8e8", sk2="d4ecf0", white="ffffff",
+                  g1="68b088", g2="90c8a8", g3="b8dcc0", t0="405020", t1="588850", t2="a0c888",
+                  k0="404868", k1="586488", k2="8c98b8", k3="c8d4e8",
+                  f0="624152", f1="9c7373", rd="cd4152", rp="f0a8a0"))
+    hz = 33
+    a.bands([(0, "sk"), (20, "sk2")])
+    c = B.cam(a, 2.2, hz)
+    pe, pp = B.pads(c)
+
+    def ground(x, z, px):
+        n = fbm(x / 3.0, z / 3.0, 8)
+        if noise(x * 2.4, z * 2.4, 13) > .87:
+            return "g3"
+        return "g3" if n > .64 else "g2" if n > .3 else "g1"
+    c.ground(0, ground, 120)
+    leaf, trunk = ("t0", "t1", "t2"), ("t0", "t0", "t1")
+    forest_band(c, 44, 66, -70, 70, 110, 9.0, leaf, trunk, 7, shape="tall")              # the forest round the back
+    forest_band(c, 20, 44, -60, -13, 40, 9.0, leaf, trunk, 9, shape="tall")              # and down the left
+    forest_band(c, 22, 44, 29, 60, 34, 9.0, leaf, trunk, 11, shape="tall")               # and the right
+    # two big rock mounds at the back of the clearing
+    for x, z, r, sd in ((-8.0, 37.0, 2.8, 3), (18.5, 38.5, 3.0, 5)):
+        R3.render(c, R3.union(R3.ball(x, 0, z, r, r * 1.05, r * .9), R3.ball(x + r * .5, 0, z + .3, r * .6, r * .6, r * .6)),
+                  ["k0", "k0", "k1", "k1", "k2", "k3"], (r * .7, r * .6, r * .7), sd, (-.6, .6, -.5), .22 * r, lambda X, Y, Z, lit: "k2" if lit else "k1",
+                  .7, .3, far=z + r + 4, near=z - r - 2, ambient=.08, shadows=False)
+    # the four stone posts, square, a lit top and a glint down the front
+    def post(x, z, h=2.2):
+        e = .62
+
+        def f(s_, t, px):
+            if t > h - max(.12, px * 1.2):
+                return "k3"
+            if abs((s_ - .1) - (t - .4) * .35) < max(.06, px * .7) and .5 < t < 1.4:
+                return "k3"
+            return "k2" if s_ < max(.06, px) else "k1"
+        c.box(x, 0, z, x + e, h, z + e, f, None, lambda s_, t, px: "k0", lambda s_, t, px: "k3")
+    for x, z in ((-3.6, 32.5), (13.2, 32.5), (-5.0, 24.0), (15.5, 24.0)):
+        post(x, z)
+    # the rail fence across the clearing, between the two pairs
+    FZ = 28.0
+    for k in range(25):
+        x = -3.9 + k * .7
+        c.box(x, 0, FZ, x + .24, .85, FZ + .1, lambda s_, t, px: "f1" if s_ < .07 else "f0", None, lambda s_, t, px: "f0", None)
+    for y in (.2, .66):
+        c.quad((-4.2, y, FZ - .02), (17.8, 0, 0), (0, .12, 0), lambda s_, t, px: "k3" if t > .06 else "k1")
+    for x in (-4.3, 13.4):
+        c.box(x, 0, FZ - .05, x + .2, 1.0, FZ + .12, lambda s_, t, px: "white", None, lambda s_, t, px: "k1", lambda s_, t, px: "white")
+    # slate crystal spikes standing in the grass on the right
+    for x, z, h, lean, sd in ((22.5, 28.5, 2.6, .25, 1), (26.0, 33.0, 3.0, .3, 2), (23.5, 35.5, 2.4, .2, 3)):
+        R3.render(c, R3.spire(x, z, .55, h, lean, .9, .7), ["k0", "k0", "k1", "k1", "k2", "k3"], (.7, 1.2, .7), sd, (-.6, .5, -.6), .08,
+                  far=z + 3, near=z - 3, small=.3, ambient=.0, shadows=False, crack=.05)
+    spots = off_pads(pe, pp, [(4.5, 35.5, .55), (-9.0, 21.0, .5), (19.5, 21.0, .5), (-12.5, 30.0, .45)], .3)
+    rocks(c, spots, ["k0", "k0", "k1", "k1", "k2", "k3"], 6)
+    for x, z, sd in ((-8.0, 26.0, 1), (-6.8, 26.2, 2), (9.0, 31.0, 3), (10.2, 31.3, 4)):         # red flowers
+        X, Y, Z = c.to((x, 0, z))
+        for k in range(3):
+            q = (X + (k - 1) * 1.6, Y - 1 - (k % 2))
+            a.set(int(q[0]), int(q[1]), "rd")
+            if k == 1:
+                a.set(int(q[0]), int(q[1]) - 1, "rp")
+    B.draw_pads(a, c, ("g1", "g1", "g2", "g3", "white"))
+    B.pad_rims(a, "g1", "t1")
+    X0, X1 = c.to((-12.0, 0, 16.0))[0], c.to((-6.5, 0, 16.0))[0]                         # the tall grass patch, near left
+    blades(a, X0, X1, c.to((-9, 0, 16.0))[1] + 1, 9, .25, ("t1", "g1", "t2"), 7, 22)
+    blades(a, sx(-8), sx(40), 112, 14, .3, ("t1", "g1", "g2"), 3, 30)
     a.night.update(sk="1c2c40", sk2="2c4058", white="c0ccd8")
     return a
 

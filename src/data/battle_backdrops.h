@@ -699,6 +699,150 @@ static const struct BattleBackdrop sBattleBackdrop_SbWaterPath =
     .paletteNight = sBattleBackdropPaletteNight_SbWaterPath,
 };
 
+static const u32 sBattleBackdropTiles_ScLostCave[] = INCGFX_U32("graphics/battle_environment/place_sc_lost_cave/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_ScLostCave[] = INCGFX_U32("graphics/battle_environment/place_sc_lost_cave/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_ScLostCave[] = INCGFX_U16("graphics/battle_environment/place_sc_lost_cave/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_ScLostCave[] = INCGFX_U16("graphics/battle_environment/place_sc_lost_cave/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_ScLostCave =
+{
+    .tileset = sBattleBackdropTiles_ScLostCave,
+    .tilemap = sBattleBackdropTilemap_ScLostCave,
+    .palette = sBattleBackdropPalette_ScLostCave,
+    .paletteNight = sBattleBackdropPaletteNight_ScLostCave,
+};
+
+static const u32 sBattleBackdropTiles_ScMagmaPass[] = INCGFX_U32("graphics/battle_environment/place_sc_magma_pass/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_ScMagmaPass[] = INCGFX_U32("graphics/battle_environment/place_sc_magma_pass/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_ScMagmaPass[] = INCGFX_U16("graphics/battle_environment/place_sc_magma_pass/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_ScMagmaPass[] = INCGFX_U16("graphics/battle_environment/place_sc_magma_pass/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_ScMagmaPass =
+{
+    .tileset = sBattleBackdropTiles_ScMagmaPass,
+    .tilemap = sBattleBackdropTilemap_ScMagmaPass,
+    .palette = sBattleBackdropPalette_ScMagmaPass,
+    .paletteNight = sBattleBackdropPaletteNight_ScMagmaPass,
+};
+
+static const u32 sBattleBackdropTiles_ScNavelRock[] = INCGFX_U32("graphics/battle_environment/place_sc_navel_rock/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_ScNavelRock[] = INCGFX_U32("graphics/battle_environment/place_sc_navel_rock/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_ScNavelRock[] = INCGFX_U16("graphics/battle_environment/place_sc_navel_rock/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_ScNavelRock[] = INCGFX_U16("graphics/battle_environment/place_sc_navel_rock/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_ScNavelRock =
+{
+    .tileset = sBattleBackdropTiles_ScNavelRock,
+    .tilemap = sBattleBackdropTilemap_ScNavelRock,
+    .palette = sBattleBackdropPalette_ScNavelRock,
+    .paletteNight = sBattleBackdropPaletteNight_ScNavelRock,
+};
+
+static const u32 sBattleBackdropTiles_ScNavelRockTop[] = INCGFX_U32("graphics/battle_environment/place_sc_navel_rock_top/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_ScNavelRockTop[] = INCGFX_U32("graphics/battle_environment/place_sc_navel_rock_top/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_ScNavelRockTop[] = INCGFX_U16("graphics/battle_environment/place_sc_navel_rock_top/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_ScNavelRockTop[] = INCGFX_U16("graphics/battle_environment/place_sc_navel_rock_top/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_ScNavelRockTop =
+{
+    .tileset = sBattleBackdropTiles_ScNavelRockTop,
+    .tilemap = sBattleBackdropTilemap_ScNavelRockTop,
+    .palette = sBattleBackdropPalette_ScNavelRockTop,
+    .paletteNight = sBattleBackdropPaletteNight_ScNavelRockTop,
+};
+
+static const u32 sBattleBackdropTiles_SxEightIsland[] = INCGFX_U32("graphics/battle_environment/place_sx_eight_island/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_SxEightIsland[] = INCGFX_U32("graphics/battle_environment/place_sx_eight_island/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_SxEightIsland[] = INCGFX_U16("graphics/battle_environment/place_sx_eight_island/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_SxEightIsland[] = INCGFX_U16("graphics/battle_environment/place_sx_eight_island/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_SxEightIsland =
+{
+    .tileset = sBattleBackdropTiles_SxEightIsland,
+    .tilemap = sBattleBackdropTilemap_SxEightIsland,
+    .palette = sBattleBackdropPalette_SxEightIsland,
+    .paletteNight = sBattleBackdropPaletteNight_SxEightIsland,
+};
+
+static const u32 sBattleBackdropTiles_SxNineIsland[] = INCGFX_U32("graphics/battle_environment/place_sx_nine_island/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_SxNineIsland[] = INCGFX_U32("graphics/battle_environment/place_sx_nine_island/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_SxNineIsland[] = INCGFX_U16("graphics/battle_environment/place_sx_nine_island/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_SxNineIsland[] = INCGFX_U16("graphics/battle_environment/place_sx_nine_island/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_SxNineIsland =
+{
+    .tileset = sBattleBackdropTiles_SxNineIsland,
+    .tilemap = sBattleBackdropTilemap_SxNineIsland,
+    .palette = sBattleBackdropPalette_SxNineIsland,
+    .paletteNight = sBattleBackdropPaletteNight_SxNineIsland,
+};
+
+static const u32 sBattleBackdropTiles_SxResortGorgeous[] = INCGFX_U32("graphics/battle_environment/place_sx_resort_gorgeous/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_SxResortGorgeous[] = INCGFX_U32("graphics/battle_environment/place_sx_resort_gorgeous/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_SxResortGorgeous[] = INCGFX_U16("graphics/battle_environment/place_sx_resort_gorgeous/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_SxResortGorgeous[] = INCGFX_U16("graphics/battle_environment/place_sx_resort_gorgeous/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_SxResortGorgeous =
+{
+    .tileset = sBattleBackdropTiles_SxResortGorgeous,
+    .tilemap = sBattleBackdropTilemap_SxResortGorgeous,
+    .palette = sBattleBackdropPalette_SxResortGorgeous,
+    .paletteNight = sBattleBackdropPaletteNight_SxResortGorgeous,
+};
+
+static const u32 sBattleBackdropTiles_SxStraitFourFive[] = INCGFX_U32("graphics/battle_environment/place_sx_strait_four_five/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_SxStraitFourFive[] = INCGFX_U32("graphics/battle_environment/place_sx_strait_four_five/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_SxStraitFourFive[] = INCGFX_U16("graphics/battle_environment/place_sx_strait_four_five/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_SxStraitFourFive[] = INCGFX_U16("graphics/battle_environment/place_sx_strait_four_five/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_SxStraitFourFive =
+{
+    .tileset = sBattleBackdropTiles_SxStraitFourFive,
+    .tilemap = sBattleBackdropTilemap_SxStraitFourFive,
+    .palette = sBattleBackdropPalette_SxStraitFourFive,
+    .paletteNight = sBattleBackdropPaletteNight_SxStraitFourFive,
+};
+
+static const u32 sBattleBackdropTiles_SxStraitOneTwo[] = INCGFX_U32("graphics/battle_environment/place_sx_strait_one_two/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_SxStraitOneTwo[] = INCGFX_U32("graphics/battle_environment/place_sx_strait_one_two/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_SxStraitOneTwo[] = INCGFX_U16("graphics/battle_environment/place_sx_strait_one_two/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_SxStraitOneTwo[] = INCGFX_U16("graphics/battle_environment/place_sx_strait_one_two/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_SxStraitOneTwo =
+{
+    .tileset = sBattleBackdropTiles_SxStraitOneTwo,
+    .tilemap = sBattleBackdropTilemap_SxStraitOneTwo,
+    .palette = sBattleBackdropPalette_SxStraitOneTwo,
+    .paletteNight = sBattleBackdropPaletteNight_SxStraitOneTwo,
+};
+
+static const u32 sBattleBackdropTiles_SxStraitSixSeven[] = INCGFX_U32("graphics/battle_environment/place_sx_strait_six_seven/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_SxStraitSixSeven[] = INCGFX_U32("graphics/battle_environment/place_sx_strait_six_seven/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_SxStraitSixSeven[] = INCGFX_U16("graphics/battle_environment/place_sx_strait_six_seven/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_SxStraitSixSeven[] = INCGFX_U16("graphics/battle_environment/place_sx_strait_six_seven/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_SxStraitSixSeven =
+{
+    .tileset = sBattleBackdropTiles_SxStraitSixSeven,
+    .tilemap = sBattleBackdropTilemap_SxStraitSixSeven,
+    .palette = sBattleBackdropPalette_SxStraitSixSeven,
+    .paletteNight = sBattleBackdropPaletteNight_SxStraitSixSeven,
+};
+
+static const u32 sBattleBackdropTiles_SxStraitTwoThree[] = INCGFX_U32("graphics/battle_environment/place_sx_strait_two_three/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_SxStraitTwoThree[] = INCGFX_U32("graphics/battle_environment/place_sx_strait_two_three/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_SxStraitTwoThree[] = INCGFX_U16("graphics/battle_environment/place_sx_strait_two_three/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_SxStraitTwoThree[] = INCGFX_U16("graphics/battle_environment/place_sx_strait_two_three/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_SxStraitTwoThree =
+{
+    .tileset = sBattleBackdropTiles_SxStraitTwoThree,
+    .tilemap = sBattleBackdropTilemap_SxStraitTwoThree,
+    .palette = sBattleBackdropPalette_SxStraitTwoThree,
+    .paletteNight = sBattleBackdropPaletteNight_SxStraitTwoThree,
+};
+
+static const u32 sBattleBackdropTiles_SxWaterLabyrinth[] = INCGFX_U32("graphics/battle_environment/place_sx_water_labyrinth/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_SxWaterLabyrinth[] = INCGFX_U32("graphics/battle_environment/place_sx_water_labyrinth/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_SxWaterLabyrinth[] = INCGFX_U16("graphics/battle_environment/place_sx_water_labyrinth/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_SxWaterLabyrinth[] = INCGFX_U16("graphics/battle_environment/place_sx_water_labyrinth/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_SxWaterLabyrinth =
+{
+    .tileset = sBattleBackdropTiles_SxWaterLabyrinth,
+    .tilemap = sBattleBackdropTilemap_SxWaterLabyrinth,
+    .palette = sBattleBackdropPalette_SxWaterLabyrinth,
+    .paletteNight = sBattleBackdropPaletteNight_SxWaterLabyrinth,
+};
+
 static const u32 sBattleBackdropTiles_TmBattleResort[] = INCGFX_U32("graphics/battle_environment/place_tm_battle_resort/tiles.png", ".4bpp.smol");
 static const u32 sBattleBackdropTilemap_TmBattleResort[] = INCGFX_U32("graphics/battle_environment/place_tm_battle_resort/map.bin", ".smolTM");
 static const u16 sBattleBackdropPalette_TmBattleResort[] = INCGFX_U16("graphics/battle_environment/place_tm_battle_resort/palette.pal", ".gbapal");
@@ -1287,6 +1431,90 @@ static const struct BattleBackdrop sBattleBackdrop_TwSouthTosaReserve3 =
     .paletteNight = sBattleBackdropPaletteNight_TwSouthTosaReserve3,
 };
 
+static const u32 sBattleBackdropTiles_TxGardenLotusPond[] = INCGFX_U32("graphics/battle_environment/place_tx_garden_lotus_pond/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_TxGardenLotusPond[] = INCGFX_U32("graphics/battle_environment/place_tx_garden_lotus_pond/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_TxGardenLotusPond[] = INCGFX_U16("graphics/battle_environment/place_tx_garden_lotus_pond/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_TxGardenLotusPond[] = INCGFX_U16("graphics/battle_environment/place_tx_garden_lotus_pond/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_TxGardenLotusPond =
+{
+    .tileset = sBattleBackdropTiles_TxGardenLotusPond,
+    .tilemap = sBattleBackdropTilemap_TxGardenLotusPond,
+    .palette = sBattleBackdropPalette_TxGardenLotusPond,
+    .paletteNight = sBattleBackdropPaletteNight_TxGardenLotusPond,
+};
+
+static const u32 sBattleBackdropTiles_TxGardenMeadow[] = INCGFX_U32("graphics/battle_environment/place_tx_garden_meadow/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_TxGardenMeadow[] = INCGFX_U32("graphics/battle_environment/place_tx_garden_meadow/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_TxGardenMeadow[] = INCGFX_U16("graphics/battle_environment/place_tx_garden_meadow/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_TxGardenMeadow[] = INCGFX_U16("graphics/battle_environment/place_tx_garden_meadow/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_TxGardenMeadow =
+{
+    .tileset = sBattleBackdropTiles_TxGardenMeadow,
+    .tilemap = sBattleBackdropTilemap_TxGardenMeadow,
+    .palette = sBattleBackdropPalette_TxGardenMeadow,
+    .paletteNight = sBattleBackdropPaletteNight_TxGardenMeadow,
+};
+
+static const u32 sBattleBackdropTiles_TxGardenOrchid[] = INCGFX_U32("graphics/battle_environment/place_tx_garden_orchid/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_TxGardenOrchid[] = INCGFX_U32("graphics/battle_environment/place_tx_garden_orchid/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_TxGardenOrchid[] = INCGFX_U16("graphics/battle_environment/place_tx_garden_orchid/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_TxGardenOrchid[] = INCGFX_U16("graphics/battle_environment/place_tx_garden_orchid/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_TxGardenOrchid =
+{
+    .tileset = sBattleBackdropTiles_TxGardenOrchid,
+    .tilemap = sBattleBackdropTilemap_TxGardenOrchid,
+    .palette = sBattleBackdropPalette_TxGardenOrchid,
+    .paletteNight = sBattleBackdropPaletteNight_TxGardenOrchid,
+};
+
+static const u32 sBattleBackdropTiles_TxGardenRainforest[] = INCGFX_U32("graphics/battle_environment/place_tx_garden_rainforest/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_TxGardenRainforest[] = INCGFX_U32("graphics/battle_environment/place_tx_garden_rainforest/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_TxGardenRainforest[] = INCGFX_U16("graphics/battle_environment/place_tx_garden_rainforest/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_TxGardenRainforest[] = INCGFX_U16("graphics/battle_environment/place_tx_garden_rainforest/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_TxGardenRainforest =
+{
+    .tileset = sBattleBackdropTiles_TxGardenRainforest,
+    .tilemap = sBattleBackdropTilemap_TxGardenRainforest,
+    .palette = sBattleBackdropPalette_TxGardenRainforest,
+    .paletteNight = sBattleBackdropPaletteNight_TxGardenRainforest,
+};
+
+static const u32 sBattleBackdropTiles_TxKantuCave[] = INCGFX_U32("graphics/battle_environment/place_tx_kantu_cave/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_TxKantuCave[] = INCGFX_U32("graphics/battle_environment/place_tx_kantu_cave/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_TxKantuCave[] = INCGFX_U16("graphics/battle_environment/place_tx_kantu_cave/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_TxKantuCave[] = INCGFX_U16("graphics/battle_environment/place_tx_kantu_cave/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_TxKantuCave =
+{
+    .tileset = sBattleBackdropTiles_TxKantuCave,
+    .tilemap = sBattleBackdropTilemap_TxKantuCave,
+    .palette = sBattleBackdropPalette_TxKantuCave,
+    .paletteNight = sBattleBackdropPaletteNight_TxKantuCave,
+};
+
+static const u32 sBattleBackdropTiles_TxMattShipDeck[] = INCGFX_U32("graphics/battle_environment/place_tx_matt_ship_deck/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_TxMattShipDeck[] = INCGFX_U32("graphics/battle_environment/place_tx_matt_ship_deck/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_TxMattShipDeck[] = INCGFX_U16("graphics/battle_environment/place_tx_matt_ship_deck/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_TxMattShipDeck[] = INCGFX_U16("graphics/battle_environment/place_tx_matt_ship_deck/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_TxMattShipDeck =
+{
+    .tileset = sBattleBackdropTiles_TxMattShipDeck,
+    .tilemap = sBattleBackdropTilemap_TxMattShipDeck,
+    .palette = sBattleBackdropPalette_TxMattShipDeck,
+    .paletteNight = sBattleBackdropPaletteNight_TxMattShipDeck,
+};
+
+static const u32 sBattleBackdropTiles_TxMtBatokFace[] = INCGFX_U32("graphics/battle_environment/place_tx_mt_batok_face/tiles.png", ".4bpp.smol");
+static const u32 sBattleBackdropTilemap_TxMtBatokFace[] = INCGFX_U32("graphics/battle_environment/place_tx_mt_batok_face/map.bin", ".smolTM");
+static const u16 sBattleBackdropPalette_TxMtBatokFace[] = INCGFX_U16("graphics/battle_environment/place_tx_mt_batok_face/palette.pal", ".gbapal");
+static const u16 sBattleBackdropPaletteNight_TxMtBatokFace[] = INCGFX_U16("graphics/battle_environment/place_tx_mt_batok_face/palette_night.pal", ".gbapal");
+static const struct BattleBackdrop sBattleBackdrop_TxMtBatokFace =
+{
+    .tileset = sBattleBackdropTiles_TxMtBatokFace,
+    .tilemap = sBattleBackdropTilemap_TxMtBatokFace,
+    .palette = sBattleBackdropPalette_TxMtBatokFace,
+    .paletteNight = sBattleBackdropPaletteNight_TxMtBatokFace,
+};
+
 static const u32 sBattleBackdropTiles_VictoryVillage[] = INCGFX_U32("graphics/battle_environment/place_victory_village/tiles.png", ".4bpp.smol");
 static const u32 sBattleBackdropTilemap_VictoryVillage[] = INCGFX_U32("graphics/battle_environment/place_victory_village/map.bin", ".smolTM");
 static const u16 sBattleBackdropPalette_VictoryVillage[] = INCGFX_U16("graphics/battle_environment/place_victory_village/palette.pal", ".gbapal");
@@ -1303,13 +1531,22 @@ static const struct BattleBackdrop sBattleBackdrop_VictoryVillage =
 static const struct { u8 mapGroup, mapNum; const struct BattleBackdrop *backdrop; } sBattleBackdropsByMap[] =
 {
     { MAP_GROUP(MAP_ABANDONED_HOUSE), MAP_NUM(MAP_ABANDONED_HOUSE), &sBattleBackdrop_TtAbandonedHouse },
+    { MAP_GROUP(MAP_BATTLE_GARDEN_LOTUS_POND), MAP_NUM(MAP_BATTLE_GARDEN_LOTUS_POND), &sBattleBackdrop_TxGardenLotusPond },
+    { MAP_GROUP(MAP_BATTLE_GARDEN_MEADOW), MAP_NUM(MAP_BATTLE_GARDEN_MEADOW), &sBattleBackdrop_TxGardenMeadow },
+    { MAP_GROUP(MAP_BATTLE_GARDEN_ORCHID_GARDEN), MAP_NUM(MAP_BATTLE_GARDEN_ORCHID_GARDEN), &sBattleBackdrop_TxGardenOrchid },
+    { MAP_GROUP(MAP_BATTLE_GARDEN_RAINFOREST), MAP_NUM(MAP_BATTLE_GARDEN_RAINFOREST), &sBattleBackdrop_TxGardenRainforest },
     { MAP_GROUP(MAP_FRIGO_CAVE_EXTERIOR), MAP_NUM(MAP_FRIGO_CAVE_EXTERIOR), &sBattleBackdrop_KmFrigoOutside },
+    { MAP_GROUP(MAP_MATT_SHIP_DECK), MAP_NUM(MAP_MATT_SHIP_DECK), &sBattleBackdrop_TxMattShipDeck },
+    { MAP_GROUP(MAP_MT_BATOK_LOWER_FACE), MAP_NUM(MAP_MT_BATOK_LOWER_FACE), &sBattleBackdrop_TxMtBatokFace },
+    { MAP_GROUP(MAP_MT_BATOK_SUMMIT), MAP_NUM(MAP_MT_BATOK_SUMMIT), &sBattleBackdrop_TxMtBatokFace },
+    { MAP_GROUP(MAP_MT_BATOK_UPPER_FACE), MAP_NUM(MAP_MT_BATOK_UPPER_FACE), &sBattleBackdrop_TxMtBatokFace },
     { MAP_GROUP(MAP_MT_DRAKE_NORTH_FACE), MAP_NUM(MAP_MT_DRAKE_NORTH_FACE), &sBattleBackdrop_KmDrakeSide },
     { MAP_GROUP(MAP_MT_DRAKE_PEAK), MAP_NUM(MAP_MT_DRAKE_PEAK), &sBattleBackdrop_KmDrakeSide },
     { MAP_GROUP(MAP_MT_DRAKE_SOUTH_FACE), MAP_NUM(MAP_MT_DRAKE_SOUTH_FACE), &sBattleBackdrop_KmDrakeSide },
     { MAP_GROUP(MAP_MT_DRAKE_WEST_FACE), MAP_NUM(MAP_MT_DRAKE_WEST_FACE), &sBattleBackdrop_KmDrakeSide },
     { MAP_GROUP(MAP_MT_EMBER_EXTERIOR), MAP_NUM(MAP_MT_EMBER_EXTERIOR), &sBattleBackdrop_SaMtEmberExterior },
     { MAP_GROUP(MAP_MT_EMBER_SUMMIT), MAP_NUM(MAP_MT_EMBER_SUMMIT), &sBattleBackdrop_SaMtEmberExterior },
+    { MAP_GROUP(MAP_NAVEL_ROCK_TOP), MAP_NUM(MAP_NAVEL_ROCK_TOP), &sBattleBackdrop_ScNavelRockTop },
     { MAP_GROUP(MAP_NIGHT_SAFARI_GRASSLAND_TRAIL), MAP_NUM(MAP_NIGHT_SAFARI_GRASSLAND_TRAIL), &sBattleBackdrop_TmSafariGrassland },
     { MAP_GROUP(MAP_NIGHT_SAFARI_RAINFOREST_TRAIL), MAP_NUM(MAP_NIGHT_SAFARI_RAINFOREST_TRAIL), &sBattleBackdrop_TmSafariRainforest },
     { MAP_GROUP(MAP_NIGHT_SAFARI_RIDGE_TRAIL), MAP_NUM(MAP_NIGHT_SAFARI_RIDGE_TRAIL), &sBattleBackdrop_TmSafariRidge },
@@ -1344,9 +1581,13 @@ static const struct { u16 mapSec; const struct BattleBackdrop *backdrop; } sBatt
     { MAPSEC_DILFORD_CHAMBER, &sBattleBackdrop_SbTanobyChamber },
     { MAPSEC_DRAKE_BASE_CAMP, &sBattleBackdrop_KrDrakeBaseCamp },
     { MAPSEC_EAST_TOSA_RESERVE, &sBattleBackdrop_TwEastTosaReserve },
+    { MAPSEC_EIGHT_ISLAND, &sBattleBackdrop_SxEightIsland },
     { MAPSEC_FERRUM_SHRINE, &sBattleBackdrop_KmFerrum },
     { MAPSEC_FIVE_ISLAND, &sBattleBackdrop_SbFiveIsland },
     { MAPSEC_FIVE_ISLE_MEADOW, &sBattleBackdrop_SbFiveMeadow },
+    { MAPSEC_FIVE_RESORT_GORGEOUS, &sBattleBackdrop_SxResortGorgeous },
+    { MAPSEC_FIVE_WATER_LABYRINTH, &sBattleBackdrop_SxWaterLabyrinth },
+    { MAPSEC_FOUR_FIVE_STRAIT, &sBattleBackdrop_SxStraitFourFive },
     { MAPSEC_FOUR_ISLAND, &sBattleBackdrop_SaFourIsland },
     { MAPSEC_FRIGO_CAVE, &sBattleBackdrop_KmFrigoCave },
     { MAPSEC_FURONG_VILLAGE, &sBattleBackdrop_TtFurongVillage },
@@ -1357,6 +1598,7 @@ static const struct { u16 mapSec; const struct BattleBackdrop *backdrop; } sBatt
     { MAPSEC_ICEFALL_CAVE, &sBattleBackdrop_SaIcefallCave },
     { MAPSEC_INKA_SEAWALL, &sBattleBackdrop_TrInkaSeawall },
     { MAPSEC_JURAN_CITY, &sBattleBackdrop_TtJuranCity },
+    { MAPSEC_KANTU_CAVE, &sBattleBackdrop_TxKantuCave },
     { MAPSEC_KANTU_FALLS, &sBattleBackdrop_TwKantuFalls },
     { MAPSEC_KANTU_PEAK, &sBattleBackdrop_KantuPeak },
     { MAPSEC_KINDLE_ROAD, &sBattleBackdrop_SaKindleRoad },
@@ -1364,6 +1606,8 @@ static const struct { u16 mapSec; const struct BattleBackdrop *backdrop; } sBatt
     { MAPSEC_LAKE_RASA, &sBattleBackdrop_TwLakeRasa },
     { MAPSEC_LAKE_TEKAD, &sBattleBackdrop_TwLakeTekad },
     { MAPSEC_LIPTOO_CHAMBER, &sBattleBackdrop_SbTanobyChamber },
+    { MAPSEC_LOST_CAVE, &sBattleBackdrop_ScLostCave },
+    { MAPSEC_MAGMA_PASS, &sBattleBackdrop_ScMagmaPass },
     { MAPSEC_MEMORIAL_PILLAR, &sBattleBackdrop_SbMemorialPillar },
     { MAPSEC_MIRAGE_FOREST, &sBattleBackdrop_KmMirageForest },
     { MAPSEC_MONEAN_CHAMBER, &sBattleBackdrop_SbTanobyChamber },
@@ -1372,11 +1616,14 @@ static const struct { u16 mapSec; const struct BattleBackdrop *backdrop; } sBatt
     { MAPSEC_MT_BATOK, &sBattleBackdrop_TmMtBatok },
     { MAPSEC_MT_DRAKE, &sBattleBackdrop_KmDrakeCave },
     { MAPSEC_MT_EMBER, &sBattleBackdrop_SaMtEmber },
+    { MAPSEC_NAVEL_ROCK, &sBattleBackdrop_ScNavelRock },
     { MAPSEC_NIGHT_SAFARI, &sBattleBackdrop_TmSafariGrassland },
+    { MAPSEC_NINE_ISLAND, &sBattleBackdrop_SxNineIsland },
     { MAPSEC_NORTH_TOSA_RESERVE, &sBattleBackdrop_TwNorthTosaReserve },
     { MAPSEC_OLDALE_TOWN, &sBattleBackdrop_TtTelokTown },
     { MAPSEC_OLD_TUNNELS, &sBattleBackdrop_KmTunnels },
     { MAPSEC_ONE_ISLAND, &sBattleBackdrop_SaOneIsland },
+    { MAPSEC_ONE_TWO_STRAIT, &sBattleBackdrop_SxStraitOneTwo },
     { MAPSEC_PATTERN_BUSH, &sBattleBackdrop_SbPatternBush },
     { MAPSEC_PINESTAMP_TOWN, &sBattleBackdrop_TtPinestampTown },
     { MAPSEC_POKETOPIA_GATE, &sBattleBackdrop_TmPoketopiaCoastRoad },
@@ -1414,6 +1661,7 @@ static const struct { u16 mapSec; const struct BattleBackdrop *backdrop; } sBatt
     { MAPSEC_SIX_GREEN_PATH, &sBattleBackdrop_SbGreenPath },
     { MAPSEC_SIX_ISLAND, &sBattleBackdrop_SbSixIsland },
     { MAPSEC_SIX_OUTCAST_ISLAND, &sBattleBackdrop_SbOutcastIsland },
+    { MAPSEC_SIX_SEVEN_STRAIT, &sBattleBackdrop_SxStraitSixSeven },
     { MAPSEC_SOUTH_TOSA_RESERVE_1, &sBattleBackdrop_TwSouthTosaReserve1 },
     { MAPSEC_SOUTH_TOSA_RESERVE_2, &sBattleBackdrop_TwSouthTosaReserve2 },
     { MAPSEC_SOUTH_TOSA_RESERVE_3, &sBattleBackdrop_TwSouthTosaReserve3 },
@@ -1427,6 +1675,7 @@ static const struct { u16 mapSec; const struct BattleBackdrop *backdrop; } sBatt
     { MAPSEC_TOSA_POWER_PLANT, &sBattleBackdrop_TwPowerPlant },
     { MAPSEC_TREASURE_BEACH, &sBattleBackdrop_SaTreasureBeach },
     { MAPSEC_TWO_ISLAND, &sBattleBackdrop_SaTwoIsland },
+    { MAPSEC_TWO_THREE_STRAIT, &sBattleBackdrop_SxStraitTwoThree },
     { MAPSEC_VIAPOIS_CHAMBER, &sBattleBackdrop_SbTanobyChamber },
     { MAPSEC_WATER_PATH, &sBattleBackdrop_SbWaterPath },
     { MAPSEC_WAVEBREAK_TOWN, &sBattleBackdrop_TtWavebreakTown },

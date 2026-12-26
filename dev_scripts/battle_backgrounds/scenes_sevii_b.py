@@ -291,17 +291,17 @@ def six_island():
     pe, pp = B.pads(c)
     c.ground(0, lambda x, z, px: grass_floor(x, z, px, 8), 120)
     # the mountain: a high mass of pink rock on the right, its foot well back from the green
-    mf = lambda x: 33 + 1.2 * math.sin(x / 3.3) + .6 * noise(x, 1, 3) - max(0, x - 22) * .7 + max(0, 15 - x) * 2.0
-    mt = lambda x: 4.5 + max(0, x - 13) * .65 + 1.2 * noise(x / 3, 2, 5)
+    mf = lambda x: 33 + 1.2 * math.sin(x / 3.3) + .6 * noise(x, 1, 3) - max(0, x - 24) * .7 + max(0, 17.5 - x) * 2.0
+    mt = lambda x: 4.5 + max(0, x - 15) * .65 + 1.2 * noise(x / 3, 2, 5)
     ledge(c, mf, mt, lambda x, y, z, lit: ("g2" if lit else "g1") if y < 3.5 else None, seed=9, size=(3.0, 2.2, 3.0), near=12)
-    for k in range(17):                                           # the white fence along its foot
-        x = 12 + k * 1.3
+    for k in range(15):                                           # the white fence along its foot
+        x = 15.5 + k * 1.3
         z = mf(x) - 1.6
         c.tube((x, 0, z), (x, 1.1, z), .09, .09, ["d1", "h1", "white"])
         if k:
             c.tube((x - 1.3, .85, mf(x - 1.3) - 1.6), (x, .85, z), .07, .07, ["d1", "h1", "white"])
     # the long wooden house in the middle, back from the green
-    hx, hz0, hw = 5.0, 34.0, 10.5
+    hx, hz0, hw = 8.6, 34.0, 8.6                                   # clear of the enemy's healthbox (x < 130)
 
     def front(s, t, px):
         if t < .25:

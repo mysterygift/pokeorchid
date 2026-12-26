@@ -1082,8 +1082,8 @@ def tanglyn_town():
 # ------------------------------------------------------------------ Pinestamp Town
 def pinestamp_town():
     """Pinestamp's village green and its farmland: the green where the market stalls stand under their blue
-    awnings, a turf-roofed log cabin on the left, a power line along the lane, the fenced allotments with their
-    rows of greens on the right and, far off over the woods, the rice terraces' cliff with its falls.
+    awnings, a power line along the lane, the fenced allotments with their rows of greens and a turf-roofed
+    log cabin on the right and, far off over the woods, the rice terraces' cliff with its falls.
     Maps: data/maps/PinestampTown, PinestampAllotments, PinestampTerraces, PinestampRanch."""
     a = BArt(dict(sky="80b8ec", sk2="b8dcf6", white="fffcf0",
                   g0="2c6c48", g1="3c8c50", g2="64ac5c", g3="94cc74",
@@ -1098,13 +1098,13 @@ def pinestamp_town():
     c = B.cam(a, 4.5, hz)
     pe, pp = B.pads(c)
     lane = lambda x, z: abs(z - 30 - .4 * math.sin(x / 6)) < 1.5 or (abs(x + 5.5 - .1 * z) < 1.6 and z < 30)
-    plots = [(4, 34, 15, 44), (17, 34, 30, 44), (6, 46.5, 30, 52)]
+    plots = [(1, 34, 10, 44), (12, 34, 21, 44), (3, 46.5, 21, 52)]
 
     def ground(x, z, px):
         for p in plots:
             if in_rect(x, z, p):
                 return "n1" if (z - p[1]) % 1.1 < .5 else "n0"
-        if foot_shadow([(-27, 34, -19, 39)], x, z):
+        if foot_shadow([(23, 36, 31, 41)], x, z):
             return "g1"
         if lane(x, z):
             return "s2" if fbm(x / 2, z / 2, 3) > .55 else "s1"
@@ -1141,11 +1141,11 @@ def pinestamp_town():
         c.box(x - 1, .45, 21.5, x + 1, .55, 22, lambda s, t, px: "n2", None, lambda s, t, px: "n1", lambda s, t, px: "n2")
         c.box(x - 1, .55, 22, x + 1, 1.0, 22.1, lambda s, t, px: "n1")
 
-    # a log cabin with a turf roof on the left
+    # a log cabin with a turf roof on the right, past the allotments
     logs = lambda s, t, px: "n0" if (t % .42) < max(.1, px) else "n2" if (t % .42) > .3 else "n1"
-    c.box(-27, 0, 34, -19, 2.9, 39, facade(logs, [(5.0, 0, 6.0, 1.9, "n0")] + windows(.6, 4.4, 2, 1.0, 2.2, glass("gl", "n2"))), lambda s, t, px: "n0" if (t % .42) < px else "n1",
+    c.box(23, 0, 36, 31, 2.9, 41, facade(logs, [(5.0, 0, 6.0, 1.9, "n0")] + windows(.6, 4.4, 2, 1.0, 2.2, glass("gl", "n2"))), lambda s, t, px: "n0" if (t % .42) < px else "n1",
           lambda s, t, px: "n0" if (t % .42) < px else "n1", None)
-    gable(c, -27.4, 34, -18.6, 39, 2.85, 0, 1.6, logs, lambda s, t, px: "n0" if (t % .42) < px else "n1",
+    gable(c, 22.6, 36, 31.4, 41, 2.85, 0, 1.6, logs, lambda s, t, px: "n0" if (t % .42) < px else "n1",
           lambda s, t, px: "v2" if t < .25 else "v1" if noise(s * 2, t * 2, 4) > .4 else "v0", .45)
 
     # the allotments: low fences round two plots, rows of greens
@@ -1243,8 +1243,8 @@ def furong_village():
 
 # ------------------------------------------------------------------ Challenger Gate
 def challenger_gate():
-    """Challenger Gate, the last town before the League: open grass and the cobbled road, a purple-roofed house,
-    and on the right the rock outcrop with the dark mouth of Challenger's Trail, the mountains behind.
+    """Challenger Gate, the last town before the League: open grass and the cobbled road, on the right the rock
+    outcrop with the dark mouth of Challenger's Trail and a purple-roofed house beside it, the mountains behind.
     Map: data/maps/ChallengerGate."""
     a = BArt(dict(sky="7cb4ec", sk2="b4d8f6", white="ffffff",
                   g0="2c6c48", g1="3c8c50", g2="64ac5c", g3="94cc74",
@@ -1264,7 +1264,7 @@ def challenger_gate():
     road = lambda x, z: abs(x - 2 - .15 * z) < 2.4 or abs(z - 22 - .5 * math.sin(x / 4)) < 2.2
 
     def ground(x, z, px):
-        if foot_shadow([(-19, 33, -11, 38)], x, z):
+        if foot_shadow([(26.6, 42, 33.1, 46.5)], x, z):
             return "g1"
         if road(x, z):
             return cobble(x, z, px, ("p1", "p2", "p2"), .7)
@@ -1272,8 +1272,8 @@ def challenger_gate():
         return "g3" if n > .64 else "g2"
     c.ground(0, ground, 200)
     # the outcrop on the right, the trail's mouth in its face
-    ox, oz = 22, 36
-    rk = R3.union(R3.ball(ox, 1.0, oz + 2, 6.5, 5.4, 3.4), R3.ball(ox + 5, .6, oz + 3, 4.4, 4.0, 3.2), R3.ball(ox - 4.5, .2, oz + 3.4, 3.6, 3.2, 2.6))
+    ox, oz = 18.5, 36
+    rk = R3.union(R3.ball(ox, 1.0, oz + 2, 6.0, 5.4, 3.4), R3.ball(ox + 3.2, .6, oz + 3, 2.6, 3.6, 2.6), R3.ball(ox - 4.5, .2, oz + 3.4, 3.6, 3.2, 2.6))
     R3.render(c, rk, ["r0", "r0", "r1", "r1", "r2", "r3"], (1.6, 1.1, 1.6), 3, (-.6, .6, -.5), .3, lambda x, y, z, lit: "g2" if lit else "g1", .55, .3,
               far=200, near=10, ambient=.1, shadows=False)
     mx, my, mz = ox, 0, oz - 1.0
@@ -1286,10 +1286,10 @@ def challenger_gate():
             if v >= 0 and d < 1 and a.get(x, y) in ("r0", "r1", "r2", "r3", "g1", "g2"):
                 a.set(x, y, "k" if d < .7 or v < .2 else "r0")
     treeline(c, -60, 70, 46, 58, 70, ("g0", "g1", "g2"), ("t0", "t0", "r1"), 31, (6, 8.5))
-    for x, z, h, sd in ((34, 34, 7.5, 2), (11, 42, 6.5, 3), (-30, 30, 7, 4), (-6, 40, 6, 5)):
+    for x, z, h, sd in ((11, 42, 6.5, 3), (-30, 30, 7, 4), (-6, 40, 6, 5)):
         tree(c, x, z, h, ("g0", "g1", "g2"), ("t0", "t0", "r1"), sd, 0, "tall")
     lw = glass("gl", "white")
-    house(c, -15, 33, 8, 5, 3.1, "q1", "q0", ("u0", "u1", "u2"), 1.9, rects=[(1.2, 0, 2.2, 2.0, "r5")] + windows(3, 7.6, 2, 1.0, 2.3, lw))
+    house(c, 29.85, 42, 6.5, 4.5, 3.1, "q1", "q0", ("u0", "u1", "u2"), 1.8, rects=[(4.5, 0, 5.5, 2.0, "r5")] + windows(.4, 3.9, 1, 1.0, 2.3, lw))
     B.draw_pads(a, c, ("g0", "g1", "g2", "g3", "g3"))
     B.pad_rims(a, "g0", "t0")
     lit_windows(a, ["gl"])
