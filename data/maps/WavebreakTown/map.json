@@ -187,7 +187,7 @@
     },
     {
       "local_id": "LOCALID_WAVEBREAK_PALM",
-      "graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_PALM",
       "x": 6,
       "y": 29,
       "elevation": 3,

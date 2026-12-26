@@ -374,7 +374,7 @@ static u16 ContactOwGfx(const struct PokenavMatchCallEntry *c)
         switch (c->headerId)
         {
         case MC_HEADER_MOM:        return OBJ_EVENT_GFX_MOM;
-        case MC_HEADER_PROF_BIRCH: return OBJ_EVENT_GFX_PROF_BIRCH;
+        case MC_HEADER_PROF_BIRCH: return OBJ_EVENT_GFX_PROF_PALM; // Orchid: Palm's entry
         case MC_HEADER_BRENDAN:    return OBJ_EVENT_GFX_BRENDAN_NORMAL;
         case MC_HEADER_MAY:        return OBJ_EVENT_GFX_MAY_NORMAL;
         case MC_HEADER_WALLY:      return OBJ_EVENT_GFX_WALLY;

@@ -72,18 +72,18 @@ static const u8 sOrchidTrayExtSlots[] = {7, 12, 13, 14};
 #define ORCHID_LEVELUP_WIN_W 18
 #define ORCHID_LEVELUP_WIN_H 6
 
-// BG0 window tiles
+// BG0 window tiles (0xFF and 0x200 stay blank: BG1/BG2's empty tiles)
 #define ORCHID_BASE_MSG       0x070
-#define ORCHID_BASE_PROMPT    0x0DC
-#define ORCHID_BASE_ACTION    0x10C
-#define ORCHID_BASE_YESNO     0x16C
-#define ORCHID_BASE_MOVE1     0x1A2
-#define ORCHID_BASE_MOVE2     0x1CF
-#define ORCHID_BASE_MOVE3     0x201
-#define ORCHID_BASE_MOVE4     0x22E
-#define ORCHID_BASE_MOVEINFO  0x25B
-#define ORCHID_BASE_MI_NAME   0x30F
-#define ORCHID_BASE_END       0x32A
+#define ORCHID_BASE_PROMPT    0x100
+#define ORCHID_BASE_ACTION    0x130
+#define ORCHID_BASE_YESNO     0x190
+#define ORCHID_BASE_MOVE1     0x1C6
+#define ORCHID_BASE_MOVE2     0x201
+#define ORCHID_BASE_MOVE3     0x22E
+#define ORCHID_BASE_MOVE4     0x25B
+#define ORCHID_BASE_MOVEINFO  0x288
+#define ORCHID_BASE_MI_NAME   0x33C
+#define ORCHID_BASE_END       0x357
 
 // message text (window px): two lines from the window's top row, 13 px apart
 #define ORCHID_MSG_TEXT_X        2

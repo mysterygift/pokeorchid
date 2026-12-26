@@ -467,6 +467,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MartSign;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HolonResearcher;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cynthia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Faba;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ProfPalm;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ConstructionWorker;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokemonBreederM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokemonBreederF;
@@ -931,6 +932,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SIGNAL_MACHINE_DEAD] = &gObjectEventGraphicsInfo_SignalMachineDead,
     [OBJ_EVENT_GFX_MAGMA_STONE] = &gObjectEventGraphicsInfo_MagmaStone, // Orchid G15: Mt. Drake B1F
     [OBJ_EVENT_GFX_NOSEPASS_STATUE] = &gObjectEventGraphicsInfo_NosepassStatue, // Orchid G15: the Dragons' Hollow
+    [OBJ_EVENT_GFX_PROF_PALM] = &gObjectEventGraphicsInfo_ProfPalm,
     [OBJ_EVENT_GFX_PURPLE_MOCHI] = &gObjectEventGraphicsInfo_PurpleMochi,
     [OBJ_EVENT_GFX_TRACTOR] = &gObjectEventGraphicsInfo_Tractor,
     [OBJ_EVENT_GFX_WAGON] = &gObjectEventGraphicsInfo_Wagon,
