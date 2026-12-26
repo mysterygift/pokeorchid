@@ -34,3 +34,12 @@ TEST("Voyages: there's no password for home")
     Voyage_BufferCode();
     EXPECT_EQ(gStringVar1[0], EOS);
 }
+
+TEST("Voyages: DELTA opens nothing, since Captain Stern sails to Holon himself (G14)")
+{
+    FlagClear(FLAG_VOYAGE_HOLON);
+    StringCopy(gStringVar2, COMPOUND_STRING("DELTA"));
+    Voyage_CheckCode();
+    EXPECT_EQ(gSpecialVar_Result, VOYAGE_DEST_NONE);
+    EXPECT(!FlagGet(FLAG_VOYAGE_HOLON));
+}

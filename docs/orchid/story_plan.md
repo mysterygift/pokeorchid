@@ -245,7 +245,7 @@ owner, each easy to change:
   still holds a carrot: two versions without it are mocked up (`dev_scripts/g8_tycoons/mockups/`), not installed.
 - **P1's middle is magnets and cable** bought in Tosa and shipped to Holon, the parts for the tower. The sellers' pets
   are Probopass, Sylveon and Magnezone; Soren is a Scientist, so Holon isn't named early; the Krabby gift is gone and its
-  flag is free. **Receipts** is one key item in Letter's old id (732). P1 still ends with `DELTA`, as G14 isn't built.
+  flag is free. **Receipts** is one key item in Letter's old id (732). Since G14, P1 ends without a word: Stern names Holon at his house, after Matt.
 - **Pak's bank is the Tosa Mercantile Bank.** Its loan is in Marlin Co.'s files (Unit 1's office); its man lends the
   umbrella in Timah City after Hana; Pak hands over the umbrella's bill at City Hall's dinner (¥10, interest ¥140).
 - **Lee** is at his mother's stall while the casino is still shut, once. Tosa Port's moving crate plays once, before C1.
