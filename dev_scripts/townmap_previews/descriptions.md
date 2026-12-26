@@ -17,7 +17,7 @@ Tosa's main port, where ships from abroad come in to dock. It has a busy market 
 Old railway tunnels under Tosa Port, older than the metro. Thick smog fills the lower levels, and bikers treat them as their turf.
 
 ### South Tosa Reserve (MAPSEC_SOUTH_TOSA_RESERVE_1)
-Protected rainforest between Tosa Port and Telok Town. Corphish now outnumber Magikarp in its river.
+Protected rainforest between Tosa Port and Telok Town, looked after by Rangers. Campers and picnickers often stay here.
 
 ### Telok Town (MAPSEC_OLDALE_TOWN)
 A quiet town where new journeys take root. Professor Palm's lab is here, and most of its visitors are researchers.
