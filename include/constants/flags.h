@@ -170,7 +170,7 @@
 #define FLAG_HOLON_GOT_TRANSCEIVER           0x82 // Orchid G15: the Researcher by the west dome gave the Holon Transceiver (was FLAG_DEFEATED_RIVAL_ROUTE103)
 #define FLAG_GALANGAL_BERRIES_PLANTED        0x83 // Galangal Forest: its three berry trees have had their first berries (was FLAG_RECEIVED_DOLL_LANETTE)
 #define FLAG_RECEIVED_POTION_OLDALE          0x84 // FREE - vanilla: UNUSED
-#define FLAG_RECEIVED_AMULET_COIN            0x85 // FREE
+#define FLAG_RECEIVED_HM_ROCK_SMASH          0x85 // Rock Smash: the Machop boy on Corral City's beach gave HM06 (was FLAG_RECEIVED_AMULET_COIN)
 #define FLAG_PENDING_DAYCARE_EGG             0x86
 #define FLAG_THANKED_FOR_PLAYING_WITH_WALLY  0x87 // FREE
 #define FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL 0x88 // Set after defeating Wally outside Mauville Gym. Will activate a call later to register Wally.

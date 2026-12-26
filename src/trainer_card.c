@@ -2813,6 +2813,7 @@ static const u16 sStampBadgeFlags[OCARD_NUM_STAMPS] = {
     FLAG_BADGE05_GET,   // Surf: Mo
     FLAG_BADGE06_GET,   // Dive: Marina
     FLAG_BADGE07_GET,   // Waterfall: Larry
+    FLAG_BADGE03_GET,   // Rock Smash: Maria (added after G2, so last; on the page it sits between Cut and Strength)
 };
 static const u8 *const sStampLeaders[OCARD_NUM_STAMPS] = {
     COMPOUND_STRING("HANA"),
@@ -2820,6 +2821,7 @@ static const u8 *const sStampLeaders[OCARD_NUM_STAMPS] = {
     COMPOUND_STRING("MO"),
     COMPOUND_STRING("MARINA"),
     COMPOUND_STRING("LARRY"),
+    COMPOUND_STRING("MARIA"),
 };
 static const u8 sText_StampUnknown[] = _("???");
 static const u8 sOrchidCardStampNameColors[] = {TEXT_COLOR_TRANSPARENT, 7, TEXT_COLOR_TRANSPARENT};     // ACCENT_DARK
@@ -2912,7 +2914,8 @@ static void OrchidCard_FlipTo(u32 face)
     FlipTrainerCard();
 }
 
-// A Leader certifies the player for a field move: VAR_0x8004 = the stamp (0 Cut, 1 Strength, 2 Surf, 3 Dive, 4 Waterfall).
+// A Leader certifies the player for a field move: VAR_0x8004 = the stamp (0 Cut, 1 Strength, 2 Surf, 3 Dive, 4 Waterfall,
+// 5 Rock Smash).
 // Set its Badge's flag first, fade to black, then `special ShowPermitCertification` (it waits by itself: waitstate=1).
 void ShowPermitCertification(void)
 {

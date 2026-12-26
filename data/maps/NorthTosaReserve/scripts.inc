@@ -369,6 +369,28 @@ NorthTosaReserve_EventScript_PlantingGirl::
 	return
 
 
+NorthTosaReserve_EventScript_Linden::
+# 175 "data/maps/NorthTosaReserve/scripts.pory"
+	lock
+# 176 "data/maps/NorthTosaReserve/scripts.pory"
+	faceplayer
+# 177 "data/maps/NorthTosaReserve/scripts.pory"
+	msgbox NorthTosaReserve_EventScript_Linden_Text_0
+# 178 "data/maps/NorthTosaReserve/scripts.pory"
+	goto_if_set FLAG_TEAM_TORRENT_FINISHED, NorthTosaReserve_EventScript_Linden_2
+# 181 "data/maps/NorthTosaReserve/scripts.pory"
+	msgbox NorthTosaReserve_EventScript_Linden_Text_2
+NorthTosaReserve_EventScript_Linden_1:
+# 183 "data/maps/NorthTosaReserve/scripts.pory"
+	release
+	return
+
+NorthTosaReserve_EventScript_Linden_2:
+# 179 "data/maps/NorthTosaReserve/scripts.pory"
+	msgbox NorthTosaReserve_EventScript_Linden_Text_1
+	goto NorthTosaReserve_EventScript_Linden_1
+
+
 NorthTosaReserve_EventScript_PlaceholderSign_Text_0:
 # 23 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "North Tosa Reserve. A sprawling nature\n"
@@ -559,3 +581,26 @@ NorthTosaReserve_EventScript_PlantingGirl_Text_0:
 # 170 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "I gave mine too much water. The Ranger\n"
 	.string "says that's a nice problem to have.$"
+
+NorthTosaReserve_EventScript_Linden_Text_0:
+# 177 "data/maps/NorthTosaReserve/scripts.pory"
+	.string "Linden: Hello! I'm Linden. I run the Tosa\n"
+	.string "Reserve, and the Rangers who look after\l"
+	.string "it.\p"
+	.string "I was a Ranger in Almia for years. My old\n"
+	.string "colleague, Professor Hastings, sent me\l"
+	.string "over to get things going here.$"
+
+NorthTosaReserve_EventScript_Linden_Text_1:
+# 179 "data/maps/NorthTosaReserve/scripts.pory"
+	.string "My Rangers planted the Battle Garden\n"
+	.string "at the Battle Park, too. Make it through\l"
+	.string "the gardens and I'll be waiting in the\l"
+	.string "glasshouse.$"
+
+NorthTosaReserve_EventScript_Linden_Text_2:
+# 181 "data/maps/NorthTosaReserve/scripts.pory"
+	.string "Pokémon from all over keep turning up\n"
+	.string "here. We don't chase them off. We just\l"
+	.string "make sure they and the visitors get\l"
+	.string "along.$"

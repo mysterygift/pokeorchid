@@ -103,3 +103,35 @@ script CorralCity_EventScript_BoardwalkAttendant {
     }
     msgbox(format("Battle Resort isn't open yet. It opens on the same day as the Battle Park.\pUntil then I stand here and tell people it isn't open yet. I'm getting very good at it."), MSGBOX_NPC)
 }
+
+// Rock Smash: a boy on the beach breaks rocks open with his Machop, looking for treasure, and gives HM06 once
+// (FLAG_RECEIVED_HM_ROCK_SMASH). Maria certifies it with her Badge (src/field_move.c), and her stamp goes on the Permit.
+script CorralCity_EventScript_MachopBoy {
+    lock
+    faceplayer
+    if (!flag(FLAG_RECEIVED_HM_ROCK_SMASH)) {
+        msgbox(format("Machop and I break rocks open to look for treasure. So far we've found two shells and a bottle top.\pYou look like you'd be good at it. Here, have this!"))
+        giveitem(ITEM_HM_ROCK_SMASH)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Your Bag's full! Machop will mind it till you've made some room."))
+            release
+            end
+        }
+        setflag(FLAG_RECEIVED_HM_ROCK_SMASH)
+    }
+    if (flag(FLAG_BADGE03_GET)) {
+        msgbox(format("Maria's certified you, so you can smash rocks anywhere. The big kids say the best ones are on the way to the League."))
+    } else {
+        msgbox(format("You can't smash rocks outside of battle until a Gym Leader certifies you. For Rock Smash, that's Maria, in Bura City."))
+    }
+    release
+}
+
+script CorralCity_EventScript_MachopBoysMachop {
+    lock
+    faceplayer
+    playmoncry(SPECIES_MACHOP, CRY_MODE_NORMAL)
+    msgbox(format("Machop: Machop! Machoooop!\pIt's showing off its muscles."))
+    waitmoncry
+    release
+}

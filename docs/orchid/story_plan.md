@@ -109,7 +109,7 @@ something new, so most come from the Gym Leader who checks you. City Hall shows 
 | **Cut** | Only bought from the casino in Juran City, once Tycoon Lee's story is over (decided: nobody else gives it) | | |
 | **Strength** | A hiker partway through the second part of Mt. Batok | | |
 | **Whirlpool** | A new HM, for the whirlpools round the Bronze Shrine on Sevii. **Marina,** Corral City's Gym Leader, gives it while she's on holiday at Resort Gorgeous on Five Island | | |
-| **Rock Smash** | Not at this stage. Later, perhaps a boy on a beach who smashes rocks with his Machop to find treasure | | |
+| **Rock Smash** | A boy on Corral City's beach who breaks rocks open with his Machop, looking for treasure (built 26 December, `FLAG_RECEIVED_HM_ROCK_SMASH`) | | Maria, when you win her Badge (the third), with her own stamp |
 | **Fly** | Never given | | |
 | **Flash** | Never given | | |
 
@@ -175,6 +175,10 @@ slots: everything uses vanilla flags that mean the same thing (`FLAG_RECEIVED_HM
   `stamp_anim_V2_stamper.png`). Proof: `dev_scripts/g2_moves/play.py stamp stampskip permit`, frames in
   `dev_scripts/g2_moves/mockups/stamp_ingame_strip.png` and `stamp_ingame.gif`. City Hall's desk isn't built yet. Savegames
   from before G2b already hold the Badges, so their stamps show as earned without the animation.
+- **Rock Smash's stamp** (26 December, after G2): a sixth stamp, Maria's, in the shape of a peak with a split boulder and
+  "ROCK SMASH" on two lines. The page now runs in Badge order, three to a row: Cut, Rock Smash, Strength / Surf, Dive,
+  Waterfall. Rock Smash is stamp 5 (`VAR_0x8004`), so the other Leaders' numbers didn't change. The stamps use 326 of the
+  327 tiles left in BG3's charblock, so a seventh would need a smaller stamp or another charblock.
 - **The diver's house: built** (G2c; the owner picked B, 25 December). It is Corral City's grey-roofed house at the east
   end of the Pokétopia Coast Road, by the beach: house (29..34, 35..38), door (31, 38). The coast road's tileset was made
   from Corral City's, so the blocks are copied across unchanged and no tiles are new. Inside is
