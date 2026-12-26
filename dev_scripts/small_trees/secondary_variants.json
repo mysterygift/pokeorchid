@@ -1,0 +1,52 @@
+{
+ "gTileset_BattleFrontierOutsideWest": {
+  "0x3F8": {
+   "id": "0x2E0",
+   "kind": "B"
+  }
+ },
+ "gTileset_BattleGarden": {
+  "0x257": {
+   "id": "0x274",
+   "kind": "last"
+  }
+ },
+ "gTileset_HolonVillage": {
+  "0x300": {
+   "id": "0x2CB",
+   "kind": "B"
+  },
+  "0x309": {
+   "id": "0x2D3",
+   "kind": "B"
+  },
+  "0x348": {
+   "id": "0x2A9",
+   "kind": "B"
+  },
+  "0x34D": {
+   "id": "0x2AA",
+   "kind": "last"
+  },
+  "0x34E": {
+   "id": "0x2FD",
+   "kind": "last"
+  }
+ },
+ "gTileset_Mauville": {
+  "0x21E": {
+   "id": "0x23B",
+   "kind": "B"
+  },
+  "0x21F": {
+   "id": "0x23C",
+   "kind": "B"
+  }
+ },
+ "gTileset_NightSafari": {
+  "0x27D": {
+   "id": "0x2B2",
+   "kind": "last"
+  }
+ }
+}
