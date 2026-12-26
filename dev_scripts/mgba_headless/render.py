@@ -14,7 +14,8 @@ def col(pal, i):
     return ((c & 31) << 3, ((c >> 5) & 31) << 3, ((c >> 10) & 31) << 3)
 
 
-def render(io, reg, vram, pal, oam, lines=None):
+def render(io, reg, vram, pal, oam, lines=None, affine_lines=None):
+    """affine_lines: BG2's (pa, pb, pc, pd, x, y) for each line, when an HBlank DMA rewrites them (mode 7)."""
     h16 = lambda b, o: struct.unpack_from('<H', b, o)[0]
     dispcnt = h16(reg, 0)
     mode = dispcnt & 7
@@ -47,8 +48,14 @@ def render(io, reg, vram, pal, oam, lines=None):
             side = 128 << size
             wrap = (cnt >> 13) & 1
             for y in range(H):
+                if affine_lines is not None and bg == 2:
+                    pa, pb, pc, pd, lx, ly = affine_lines[y]
+                    lx, ly = (lx << 4) >> 4, (ly << 4) >> 4
                 for x in range(W):
-                    tx, ty = (refx + x * pa + y * pb) >> 8, (refy + x * pc + y * pd) >> 8
+                    if affine_lines is not None and bg == 2:
+                        tx, ty = (lx + x * pa) >> 8, (ly + x * pc) >> 8
+                    else:
+                        tx, ty = (refx + x * pa + y * pb) >> 8, (refy + x * pc + y * pd) >> 8
                     if wrap:
                         tx, ty = tx % side, ty % side
                     elif not (0 <= tx < side and 0 <= ty < side):

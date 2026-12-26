@@ -44,18 +44,18 @@
 
 extern const u8 *const gMatchCallFlavorTexts[REMATCH_TABLE_ENTRIES][CHECK_PAGE_ENTRY_COUNT];
 
-static const u32 sCallBg_Gfx[] = INCGFX_U32("graphics/rotom_phone/call_bg.png", ".4bpp.smol");
+const u32 gCallBg_Gfx[] = INCGFX_U32("graphics/rotom_phone/call_bg.png", ".4bpp.smol");
 static const u32 sCallList_Tilemap[] = INCGFX_U32("graphics/rotom_phone/call_list.bin", ".smolTM");
 static const u32 sCallCard_Tilemap[] = INCGFX_U32("graphics/rotom_phone/call_card.bin", ".smolTM");
 static const u32 sCallCardStrip_Tilemap[] = INCGFX_U32("graphics/rotom_phone/call_card_strip.bin", ".smolTM");
 static const u32 sCallChips_Tilemap[] = INCGFX_U32("graphics/rotom_phone/call_chips.bin", ".smolTM");
-static const u32 sCallRing_Tilemap[] = INCGFX_U32("graphics/rotom_phone/call_ring.bin", ".smolTM");
-static const u16 sCallBg_Pal[] = INCGFX_U16("graphics/rotom_phone/call_bg.pal", ".gbapal");
+const u32 gCallRing_Tilemap[] = INCGFX_U32("graphics/rotom_phone/call_ring.bin", ".smolTM");
+const u16 gCallBg_Pal[] = INCGFX_U16("graphics/rotom_phone/call_bg.pal", ".gbapal");
 static const u8 sRowPill_Gfx[] = INCGFX_U8("graphics/rotom_phone/call_row_pill.png", ".4bpp");
 static const u8 sBtnPill_Gfx[] = INCGFX_U8("graphics/rotom_phone/call_btn_pill.png", ".4bpp");
 static const u8 sTags_Gfx[] = INCGFX_U8("graphics/rotom_phone/call_tags.png", ".4bpp");
 static const u16 sTags_Pal[] = INCGFX_U16("graphics/rotom_phone/call_tags.pal", ".gbapal");
-static const u8 sGlyphs_Gfx[] = INCGFX_U8("graphics/rotom_phone/call_glyphs.png", ".4bpp");
+const u8 gCallGlyphs_Gfx[] = INCGFX_U8("graphics/rotom_phone/call_glyphs.png", ".4bpp");
 
 #define TAG_CALL_KIT        0x7B00      // OBJ copy of the kit palette (pills)
 #define TAG_CALL_ROW_PILL   0x7B01
@@ -412,16 +412,16 @@ static void LoadGfx(void)
     };
     static const struct SpritePalette pals[] =
     {
-        { sCallBg_Pal, TAG_CALL_KIT },
+        { gCallBg_Pal, TAG_CALL_KIT },
         { sTags_Pal, TAG_CALL_TAGS },
         {}
     };
 
-    DecompressAndCopyTileDataToVram(2, sCallBg_Gfx, 0, 0, 0);
+    DecompressAndCopyTileDataToVram(2, gCallBg_Gfx, 0, 0, 0);
     for (y = 0; y < 32; y++)
         for (x = 0; x < 32; x++)
             sCall->bg3Tilemap[y * 32 + x] = (CALL_BG_TILES + (x & 1) + (y & 1) * 2) | (2 << 12);
-    LoadPalette(sCallBg_Pal, BG_PLTT_ID(0), 3 * PLTT_SIZE_4BPP);
+    LoadPalette(gCallBg_Pal, BG_PLTT_ID(0), 3 * PLTT_SIZE_4BPP);
     LoadPalette(sTagTextColours, BG_PLTT_ID(0) + KIT_SPARE_A, sizeof(sTagTextColours));
     LoadSpriteSheets(sheets);
     LoadSpritePalettes(pals);
@@ -678,13 +678,13 @@ static void DrawLocationPill(u32 win, s32 x, s32 y, mapsec_u16_t mapSec)
     GetMapName(gStringVar2, mapSec, 0);
     w = GetStringWidth(FONT_NARROW, gStringVar2, 0);
     PhoneUI_RoundBox(win, x, y, 14 + 16 + w, 14, 4, KIT_PANEL, KIT_INK, KIT_WHITE, KIT_PANEL_SHADE, TRUE);
-    BlitBitmapRectToWindow(win, sGlyphs_Gfx, 0, 0, 40, 16, x, y, 17, 14);
+    BlitBitmapRectToWindow(win, gCallGlyphs_Gfx, 0, 0, 40, 16, x, y, 17, 14);
     AddTextPrinterParameterized4(win, FONT_NARROW, x + 16 + 4, y - 1, 0, 0, sColors_Ink, TEXT_SKIP_DRAW, gStringVar2);
 }
 
 static void DrawKeyHint(u32 win, s32 x, s32 y, bool32 bKey, const u8 *label)
 {
-    BlitBitmapRectToWindow(win, sGlyphs_Gfx, bKey ? 32 : 24, 0, 40, 16, x, y + 4, 8, 8);
+    BlitBitmapRectToWindow(win, gCallGlyphs_Gfx, bKey ? 32 : 24, 0, 40, 16, x, y + 4, 8, 8);
     AddTextPrinterParameterized4(win, FONT_NARROW, x + 11, y, 0, 0, sColors_Soft, TEXT_SKIP_DRAW, label);
 }
 
@@ -971,7 +971,7 @@ static void EnterScreen(u32 screen)
     case SCREEN_TALK:
         AddWindow(&sRingWindow);
         PutWindowTilemap(WIN_RINGS);
-        LoadScreenTilemap(sCallRing_Tilemap);
+        LoadScreenTilemap(gCallRing_Tilemap);
         CreatePortrait(TRUE, 88, 32, RING_CX, RING_CY);
         if (screen == SCREEN_RING)
         {

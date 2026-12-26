@@ -7,6 +7,7 @@ TosaPort_MapScripts::
 
 @ The end of Tycoon Choi's story, part one
 TosaPort_OnFrame:
+	map_script_2 VAR_TEMP_2, 1, TosaPort_EventScript_Arrival
 	map_script_2 VAR_TEMP_1, 1, ChoiStory_EventScript_Jetty
 	.2byte 0
 
@@ -15,14 +16,40 @@ TosaPort_OnFrame:
 TosaPort_OnTransition:
 	setflag FLAG_VISITED_TOSA_PORT
 	setflag FLAG_SYS_ROTOM_PHONE_GET
+	specialvar VAR_RESULT, OrchidIntro_IsArrival
+	call_if_eq VAR_RESULT, TRUE, TosaPort_EventScript_SetArrival
 	call PakStory_EventScript_PlaceOwner
 	call ChoiStory_EventScript_PlaceTosaPort
 	end
 
 @ After object events exist; RunScriptImmediately — use only instant cmds (turnobject is OK).
 TosaPort_OnWarp:
+	map_script_2 VAR_TEMP_2, 1, TosaPort_EventScript_ArrivalHidePlayer
 	map_script_2 VAR_TEMP_0, 0, TosaPort_EventScript_WarpFaceNorthIfNoMon
 	.2byte 0
+
+@ The new game's intro (src/orchid_intro.c) ends out at sea, so the player arrives inside the docked Seagallop and
+@ hops out onto the dock in front of it (dev_scripts/new_intro/arrive.py).
+TosaPort_EventScript_SetArrival::
+	setvar VAR_TEMP_2, 1
+	return
+
+TosaPort_EventScript_ArrivalHidePlayer::
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	special OrchidIntro_HidePlayer
+	end
+
+TosaPort_EventScript_Arrival::
+	lockall
+	delay 45
+	special OrchidIntro_HopOffShip
+	waitstate
+	delay 16
+	turnobject LOCALID_PLAYER, DIR_SOUTH
+	delay 8
+	setvar VAR_TEMP_2, 0
+	releaseall
+	end
 
 TosaPort_EventScript_WarpFaceNorthIfNoMon::
 	goto_if_set FLAG_SYS_POKEMON_GET, TosaPort_EventScript_WarpFaceNorthIfNoMon_End

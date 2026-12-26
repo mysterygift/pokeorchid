@@ -1,4 +1,4 @@
-"""Professor Palm's walking sprite, after his intro picture (graphics/birch_speech/birch.png): curly auburn hair, a short
+"""Professor Palm's walking sprite, after his intro picture (graphics/orchid_intro/palm.png): curly auburn hair, a short
 beard, white shirt with the sleeves showing, brown waistcoat, blue-grey trousers, brown shoes.
 
 Built from vanilla pieces, as the house rules ask: the body is man_4's (long trousers, arms at the sides), recoloured part by
@@ -253,7 +253,7 @@ def main():
             f.write('JASC-PAL\n0100\n16\n' + ''.join('%d %d %d\n' % c for c in PAL))
     # compare: intro picture, then each sheet in the order down, left, right, up and a walk cycle
     S = 6
-    intro = Image.open(os.path.join(ROOT, 'graphics', 'birch_speech', 'birch.png')).convert('RGBA')
+    intro = Image.open(os.path.join(ROOT, 'graphics', 'orchid_intro', 'palm.png')).convert('RGBA')
     W = 64 * S + 20 + 16 * 7 * S
     out = Image.new('RGBA', (W, max(64 * S, 2 * 32 * S + 30)), PAL[0] + (255,))
     out.alpha_composite(intro.resize((64 * S, 64 * S), Image.NEAREST), (0, 0))

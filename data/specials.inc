@@ -713,3 +713,6 @@ gSpecials::
 	def_special FarawayForest_RevealMew
 	def_special FarawayForest_AfterBattle
 	def_special FarawayForest_WarpBack
+	def_special OrchidIntro_IsArrival
+	def_special OrchidIntro_HidePlayer
+	def_special OrchidIntro_HopOffShip

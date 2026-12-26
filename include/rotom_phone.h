@@ -27,6 +27,11 @@ void PhoneApp_RadioRotomText(u8 *dest);
 // src/rotom_phone_call.c
 void CB2_InitPhoneCall(void);
 u32 PhoneCall_CountContacts(void);
+// the CALL app's art, shared with the new-game intro (src/orchid_intro.c)
+extern const u32 gCallBg_Gfx[];
+extern const u32 gCallRing_Tilemap[];
+extern const u16 gCallBg_Pal[];
+extern const u8 gCallGlyphs_Gfx[];
 
 // src/rotom_phone_radio.c
 void CB2_InitPhoneRadio(void);

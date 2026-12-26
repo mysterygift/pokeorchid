@@ -152,7 +152,7 @@ class Emu:
             pass
 
     # --- render ---
-    def shot(self, path, scale=2):
+    def shot(self, path, scale=2, affine_lines=None):
         from render import render
         io = self.read(0x04000000, 0x60)
         regbuf = self.read(self.syms['sGpuRegBuffer'], 0x60) if 'sGpuRegBuffer' in self.syms else io
@@ -163,7 +163,7 @@ class Emu:
         if 'gScanlineEffect' in self.syms:
             fx = struct.unpack('<5I4B', self.read(self.syms['gScanlineEffect'], 24))
             if fx[2] == 0x04000040 and fx[6]: lines = struct.unpack('<160H', self.read(fx[0], 320))
-        img = render(io, regbuf, vram, pal, oam, lines)
+        img = render(io, regbuf, vram, pal, oam, lines, affine_lines)
         if scale != 1:
             img = img.resize((240 * scale, 160 * scale), 0)
         img.save(path)

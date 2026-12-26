@@ -273,10 +273,6 @@ static u8 sActiveList[32];
 extern u8 *gFieldEffectScriptPointers[];
 extern const struct SpriteTemplate *const gFieldEffectObjectTemplatePointers[];
 
-static const u32 sNewGameBirch_Gfx[] = INCGFX_U32("graphics/birch_speech/birch.png", ".4bpp");
-static const u32 sUnusedBirchBeauty[] = INCGFX_U32("graphics/birch_speech/unused_beauty.png", ".4bpp", "-num_tiles 822 -Wnum_tiles");
-static const u16 sNewGameBirch_Pal[16] = INCGFX_U16("graphics/birch_speech/birch.png", ".gbapal");
-
 static const u32 sPokeballGlow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/pokeball_glow.png", ".4bpp");
 static const u16 sPokeballGlow_Pal[16] = INCGFX_U16("graphics/field_effects/palettes/pokeball_glow.pal", ".gbapal");
 static const u32 sPokecenterMonitor0_Gfx[] = INCGFX_U32("graphics/field_effects/pics/pokecenter_monitor/0.png", ".4bpp");
@@ -357,37 +353,6 @@ static const struct OamData sOam_16x16 =
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
-};
-
-static const struct SpriteFrameImage sPicTable_NewGameBirch[] =
-{
-    obj_frame_tiles(sNewGameBirch_Gfx)
-};
-
-static const struct SpritePalette sSpritePalette_NewGameBirch =
-{
-    .data = sNewGameBirch_Pal,
-    .tag = 0x1006
-};
-
-static const union AnimCmd sAnim_NewGameBirch[] =
-{
-    ANIMCMD_FRAME(.imageValue = 0, .duration = 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnimTable_NewGameBirch[] =
-{
-    sAnim_NewGameBirch
-};
-
-static const struct SpriteTemplate sSpriteTemplate_NewGameBirch =
-{
-    .tileTag = TAG_NONE,
-    .paletteTag = 0x1006,
-    .oam = &sOam_64x64,
-    .anims = sAnimTable_NewGameBirch,
-    .images = sPicTable_NewGameBirch,
 };
 
 const struct SpritePalette gSpritePalette_PokeballGlow =
@@ -1024,12 +989,6 @@ static void UNUSED LoadTrainerGfx_TrainerCard(u8 gender, u16 palOffset, u8 *dest
 {
     DecompressDataWithHeaderVram(GetTrainerFrontPicData(gender), dest);
     LoadPalette(GetTrainerFrontPicPalette(gender), palOffset, PLTT_SIZE_4BPP);
-}
-
-u8 AddNewGameBirchObject(s16 x, s16 y, u8 subpriority)
-{
-    LoadSpritePalette(&sSpritePalette_NewGameBirch);
-    return CreateSprite(&sSpriteTemplate_NewGameBirch, x, y, subpriority);
 }
 
 u8 CreateMonSprite_PicBox(enum Species species, s16 x, s16 y, u8 subpriority)
