@@ -1675,6 +1675,7 @@ static const struct { u16 mapSec; const struct BattleBackdrop *backdrop; } sBatt
     { MAPSEC_MAGMA_PASS, &sBattleBackdrop_ScMagmaPass },
     { MAPSEC_MEMORIAL_PILLAR, &sBattleBackdrop_SbMemorialPillar },
     { MAPSEC_MIRAGE_FOREST, &sBattleBackdrop_KmMirageForest },
+    { MAPSEC_FARAWAY_ISLAND, &sBattleBackdrop_KmMirageForest },     // Orchid G18: the Faraway Forest
     { MAPSEC_MONEAN_CHAMBER, &sBattleBackdrop_SbTanobyChamber },
     { MAPSEC_MOONGROVE_CITY, &sBattleBackdrop_TtMoongroveCity },
     { MAPSEC_MOONGROVE_MARSH, &sBattleBackdrop_TwMoongroveMarsh },

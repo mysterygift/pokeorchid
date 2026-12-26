@@ -10111,6 +10111,17 @@
       "border_filepath": "data/layouts/AshfallCave_B4F/border.bin",
       "blockdata_filepath": "data/layouts/AshfallCave_B4F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HOLON_FARAWAY_FOREST",
+      "name": "HolonFarawayForest_Layout",
+      "width": 44,
+      "height": 40,
+      "primary_tileset": "gTileset_General_Holon",
+      "secondary_tileset": "gTileset_Holon",
+      "border_filepath": "data/layouts/HolonFarawayForest/border.bin",
+      "blockdata_filepath": "data/layouts/HolonFarawayForest/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

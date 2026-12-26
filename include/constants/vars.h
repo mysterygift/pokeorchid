@@ -79,6 +79,7 @@
 #define VAR_ABNORMAL_WEATHER_STEP_COUNTER                0x4038
 #define VAR_SHOULD_END_ABNORMAL_WEATHER                  0x4039
 #define VAR_FARAWAY_ISLAND_STEP_COUNTER                  0x403A
+#define VAR_FARAWAY_FOREST_STATE                         VAR_FARAWAY_ISLAND_STEP_COUNTER // Orchid G18: 1 = a wrong pick, reshuffle on arrival (Faraway Island's maps are gone)
 #define VAR_REGICE_STEPS_1                               0x403B
 #define VAR_REGICE_STEPS_2                               0x403C
 #define VAR_REGICE_STEPS_3                               0x403D

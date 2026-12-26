@@ -1514,6 +1514,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/palm_quests.inc"
 	.include "data/scripts/tycoon_choi.inc"
 	.include "data/scripts/map_preview.inc"
+	.include "data/scripts/hidden_grotto.inc"
 
 	.include "data/maps/ChanguAirport_TowerFloors/scripts.inc"
 

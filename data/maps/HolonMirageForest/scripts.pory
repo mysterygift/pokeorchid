@@ -176,7 +176,16 @@ text HolonMirageForest_Text_Researcher1Post {
 
 script HolonMirageForest_EventScript_Researcher2 {
     trainerbattle_single(TRAINER_HOLON_CHRISTOPHE, HolonMirageForest_Text_Researcher2Intro, HolonMirageForest_Text_Researcher2Defeat)
+    // Orchid G18: the one nudge towards the Hidden Grotto, once it's open
+    if (flag(FLAG_HOLON_FABA_DEFEATED) && !flag(FLAG_CAUGHT_MEW)) {
+        msgbox(HolonMirageForest_Text_Researcher2Mew, MSGBOX_AUTOCLOSE)
+        end
+    }
     msgbox(HolonMirageForest_Text_Researcher2Post, MSGBOX_AUTOCLOSE)
+}
+
+text HolonMirageForest_Text_Researcher2Mew {
+    format("Mew lives past those two trees up there, they say. It can look like anything, but it never keeps still.")
 }
 
 text HolonMirageForest_Text_Researcher2Intro {
