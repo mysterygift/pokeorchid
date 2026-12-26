@@ -3,11 +3,15 @@
 The owner's brief: hovering a city, route or landmark on the Town Map shows that place's map preview picture and a
 description, once the player has been there.
 
-## Status: mockups, waiting for the owner's pick (2026-12-26)
+## Status (2026-12-26)
+- **The owner picked layout B** (full panel), 2026-12-26. Not built yet.
+- **Descriptions for every place are written** (`descriptions.md`, 117 places, about 13 KB), on the owner's word to write
+  them in full sentences in their register: British English, plain and direct, what the place is and one thing worth
+  knowing, no exclamation marks, puns or "Welcome to". No late-story spoilers. `descs.py` checks each fits B's 3 lines.
 
 - `mockups/sheet_compare_A_vs_B.png`: the same places both ways, side by side.
 - `mockups/sheet_A_side_card.png`, `mockups/sheet_B_full_panel.png`: every sample in each layout; single screens `A01..A10`, `B01..B10`.
-- `samples.txt`: the ten sample descriptions. `places.md`: every place on every region map and whether it has a picture.
+- `descriptions.md`: every place's description, for the owner to read and edit. `places.md`: every place on every region map and whether it has a picture.
 - `mockup.py` renders them: `bases/` are real Town Map screens captured headless from the Bag (`capture_bases.py`, `emu.py`),
   the pictures are the installed ones rendered from their own tiles, cropped, never redrawn.
 
@@ -48,4 +52,4 @@ BG palettes 8 and 9, BG0 char space after the text windows (~800 tiles), WIN0. T
 palettes moved from 13/14 to 8/9 and its tilemap remapped; WIN0 hides the nodes and map under it.
 
 ## Cost
-Description text is the main cost: ~117 places x ~90 bytes = ~10.5 KB, plus ~3 KB of code. About 14 KB of the ~1.2 MB left.
+Description text is the main cost: 117 places, 13,055 bytes of text, plus ~3 KB of code. About 16 KB of the ~1.2 MB left.

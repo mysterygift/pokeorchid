@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "dev_scripts", "orchid_ui"))
 import gamefont  # noqa: E402
+sys.path.insert(0, HERE)
 
 # the Town Map frame's own colours (sampled from the real screen)
 INK = (40, 40, 64)
@@ -24,6 +25,10 @@ SCALE = 3
 
 
 def samples():
+    """the descriptions file if it's there, else the first round's samples"""
+    import descs
+    if os.path.exists(descs.FILE):
+        return {sec: text for _, _, sec, text in descs.load()}
     out, key = {}, None
     for line in open(os.path.join(HERE, "samples.txt"), encoding="utf-8"):
         line = line.rstrip("\n")
@@ -137,22 +142,21 @@ def tray_hint(im, s):
 
 def layout_card(base, pic, desc, cursor_x, crop=None, font="small"):
     """A: a card on the half of the map away from the cursor, shown as soon as the cursor rests on a place.
-    Picture 104x56 (13x7 tiles), then the description in the small font, up to 4 lines of 108 px."""
+    Picture 104x48 (13x6 tiles), then the description in the small font, up to 5 lines of 108 px."""
     im = base.copy()
     left = cursor_x >= 120
     x0 = 0 if left else 120
     y0 = 16
     lh = 12 if font == "small" else 13
     lines = wrap(desc, 108, font)
-    pic_h = 0 if pic is None else 60
-    y1 = y0 + (65 if pic is not None else 6) + lh * len(lines) + 2
+    y1 = y0 + (57 if pic is not None else 6) + lh * len(lines) + 2
     panel(im, x0 + 2, y0 + 2, x0 + 118, y1)
     ty = y0 + 6
     if pic is not None:
-        rect(im, x0 + 7, y0 + 5, x0 + 113, y0 + 63, INK)
-        frame_pic(im, pic, x0 + 8, y0 + 6, 104, 56, crop or (68, 52))
-        ty = y0 + 65
-    for i, line in enumerate(lines[:5]):
+        rect(im, x0 + 7, y0 + 5, x0 + 113, y0 + 55, INK)
+        frame_pic(im, pic, x0 + 8, y0 + 6, 104, 48, crop or (68, 56))
+        ty = y0 + 57
+    for i, line in enumerate(lines[:7]):
         text(im, x0 + 7, ty + lh * i - (2 if font == "small" else 1), line, INK, SHADE, font)
     return im
 
