@@ -296,3 +296,37 @@ the purple band). Decision (asked): **plain is the default, the other FRAME type
 - Verified in headless mGBA (new game, TYPE 1): debug menu, party "Choose a POKéMON" / "Do what with…" + action
   menu, bag context menu + TOSS YES/NO. TYPE 2: bag context menu shows the blue band.
 - Not touched: vanilla screens that load `gTextWindowFrame1_Gfx` directly (save-failed screen, DexNav search box).
+
+## Battle, party, summary and field: BW2 strips (round 4, picked 2026-12-26)
+Mockups: `mock_battle_bw2.py` (battle, party, summary) and `mock_start_bw2.py` (start menu, field pills); review
+page https://claude.ai/artifact/U8zDYBcHGvTESza1hvNRx2. Replaces round 3's healthbox direction B. **Not built yet.**
+- **Healthboxes: look V3 Two-tier.** One pointed 26-row block from the screen edge: white tier (name in today's
+  gender colours, no glyph; Lv; caught ball) over a navy rail (gold HP tag + 48 px bar; the player's numbers left of
+  the tag); EXP on its own bar under the player's block. Doubles/multi: same block, no EXP. Safari / Battle Garden:
+  the ball label in the white tier, ball icon + "Left: n" in the rail.
+- **Status: S1 pill.** 9-row pill after the name (ink rim, status colour, white 3x5 code).
+- **Commands: menu A (BW2 row).** FIGHT across the top, BAG / RUN / POKéMON below; chamfered buttons, navy face
+  with a coloured rim and label, selected = colour face with a gold rim. Safari commands use the 2x2 grid
+  (POKéBLOCK doesn't fit the row). YES/NO: two stacked buttons at the tray's right.
+- Move select: 22-row strips, type icon on a navy cap, name over PP; B BACK + L INFO hint tabs. Move Info (L):
+  type + name on a tab above the tray, the tray laid out like the summary's move info (category tag, POWER / ACC.,
+  two-line description).
+- Party and summary use the same strips; summary tabs: three equal tabs, gold selected, chevrons dimmed at the ends.
+- **Start menu: A, the banner restyled.** Right-edge navy column, selected entry = gold pointed tab with its name
+  (approved slide-in kept).
+- **Field pills: H2, two boxes.** Location + weather pill top-left, clock + time-of-day pill bottom-left, each a
+  two-tier block; indoors the location box is the white tier alone. Radio toast: same block in the location slot,
+  station name in its colour + frequency pill, song in the rail.
+- Every element follows the spacing rule (nothing touches a border or another element, centred vertically);
+  the mockups' checkers prove it.
+- **PC boxes and Pokédex** (`mock_pcdex_bw2.py`, approved 2026-12-26): menu A buttons for PARTY POKéMON / CLOSE
+  BOX, box title as a navy strip + count pill, navy dais + two-tier name block + type plate + item row on the
+  left, recessed navy slots with a gold cursor rim; party panel = small party strips; context menu = a bottom
+  dock (message left, 2 x 3 buttons, RELEASE red). Dex list = tab bar (TOSA / TIKSI), SEEN / OWN label rows,
+  number-cap strips with the caught ball; INFO = four tabs, label rows, type plate + footprint, white
+  description panel; SEARCH = label rows + menu A buttons.
+
+**Build phases** (owner: "Approve, start build", 2026-12-26), each on its own branch:
+U1a battle healthboxes (singles, doubles, Safari / Park) + S1 status pills; U1b command menu A, move select,
+Move Info, YES/NO, lineups; U1c party + summary; U1d start menu banner + field pills + radio toast; U1e PC;
+U1f Pokédex.
