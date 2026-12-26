@@ -48,6 +48,7 @@
 #include "water_plant.h"
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
+#include "hidden_grotto.h"
 #include "constants/field_poison.h"
 #include "constants/layouts.h"
 #include "constants/metatile_behaviors.h"
@@ -513,6 +514,8 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
     }
     if (MetatileBehavior_IsPC(metatileBehavior) == TRUE)
         return EventScript_PC;
+    if (MetatileBehavior_IsHiddenGrotto(metatileBehavior) == TRUE)
+        return HiddenGrotto_GetInteractedScript(position->x, position->y); // Orchid G18
     if (MetatileBehavior_IsClosedSootopolisDoor(metatileBehavior) == TRUE)
         return EventScript_ClosedSootopolisDoor;
     if (MetatileBehavior_IsSkyPillarClosedDoor(metatileBehavior) == TRUE)

@@ -589,6 +589,7 @@ gStdScripts_End::
 	.include "data/maps/AshfallCave_B2F/scripts.inc" @ holon-maps (G15)
 	.include "data/maps/AshfallCave_B3F/scripts.inc" @ holon-maps (G15)
 	.include "data/maps/AshfallCave_B4F/scripts.inc" @ holon-maps (G15)
+	.include "data/maps/HolonFarawayForest/scripts.inc" @ Orchid G18
 	.include "data/maps/OneIsland/scripts.inc" @ sevii-maps
 	.include "data/maps/TwoIsland/scripts.inc" @ sevii-maps
 	.include "data/maps/ThreeIsland/scripts.inc" @ sevii-maps
@@ -1514,6 +1515,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/palm_quests.inc"
 	.include "data/scripts/tycoon_choi.inc"
 	.include "data/scripts/map_preview.inc"
+	.include "data/scripts/hidden_grotto.inc"
 
 	.include "data/maps/ChanguAirport_TowerFloors/scripts.inc"
 

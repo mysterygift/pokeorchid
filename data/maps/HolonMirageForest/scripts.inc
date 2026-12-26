@@ -216,9 +216,22 @@ HolonMirageForest_EventScript_Researcher1::
 HolonMirageForest_EventScript_Researcher2::
 # 178 "data/maps/HolonMirageForest/scripts.pory"
 	trainerbattle_single TRAINER_HOLON_CHRISTOPHE, HolonMirageForest_Text_Researcher2Intro, HolonMirageForest_Text_Researcher2Defeat
-# 179 "data/maps/HolonMirageForest/scripts.pory"
+# 180 "data/maps/HolonMirageForest/scripts.pory"
+	goto_if_set FLAG_HOLON_FABA_DEFEATED, HolonMirageForest_EventScript_Researcher2_3
+HolonMirageForest_EventScript_Researcher2_1:
+# 184 "data/maps/HolonMirageForest/scripts.pory"
 	msgbox HolonMirageForest_Text_Researcher2Post, MSGBOX_AUTOCLOSE
 	return
+
+HolonMirageForest_EventScript_Researcher2_2:
+# 181 "data/maps/HolonMirageForest/scripts.pory"
+	msgbox HolonMirageForest_Text_Researcher2Mew, MSGBOX_AUTOCLOSE
+	end
+
+HolonMirageForest_EventScript_Researcher2_3:
+# 180 "data/maps/HolonMirageForest/scripts.pory"
+	goto_if_unset FLAG_CAUGHT_MEW, HolonMirageForest_EventScript_Researcher2_2
+	goto HolonMirageForest_EventScript_Researcher2_1
 
 
 Holon_SailorReturnPlaceholder_Text_0:
@@ -402,18 +415,24 @@ HolonMirageForest_Text_Researcher1Post::
 	.string "down to the lake, long before our tower\l"
 	.string "was built.$"
 
+HolonMirageForest_Text_Researcher2Mew::
+# 187 "data/maps/HolonMirageForest/scripts.pory"
+	.string "Mew lives past those two trees up\n"
+	.string "there, they say. It can look like\l"
+	.string "anything, but it never keeps still.$"
+
 HolonMirageForest_Text_Researcher2Intro::
-# 182 "data/maps/HolonMirageForest/scripts.pory"
+# 191 "data/maps/HolonMirageForest/scripts.pory"
 	.string "Delta Species gather wherever the\n"
 	.string "Power Spot energy runs strong. Let me\l"
 	.string "show you mine!$"
 
 HolonMirageForest_Text_Researcher2Defeat::
-# 186 "data/maps/HolonMirageForest/scripts.pory"
+# 195 "data/maps/HolonMirageForest/scripts.pory"
 	.string "Fascinating. Your Pokémon adapt so\n"
 	.string "quickly.$"
 
 HolonMirageForest_Text_Researcher2Post::
-# 190 "data/maps/HolonMirageForest/scripts.pory"
+# 199 "data/maps/HolonMirageForest/scripts.pory"
 	.string "The energy changes a Pokémon's type,\n"
 	.string "but never its heart. Or so we hope.$"

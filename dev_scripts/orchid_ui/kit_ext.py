@@ -19,7 +19,7 @@ G = lambda *p: os.path.join(ROOT, "graphics", *p)
 W, H = 240, 160
 
 # ------------------------------------------------------------------ Gen 3 reference colours
-# From graphics/battle_interface/hpbar.png (Gen 3's own HP ramps: light, dark).
+# Gen 3's own HP ramps (light, dark), as in the vanilla hpbar.png (removed in U1a).
 HP_GREEN = ((112, 248, 168), (88, 208, 128))
 HP_YELLOW = ((248, 224, 56), (200, 168, 8))
 HP_RED = ((248, 88, 56), (168, 64, 72))

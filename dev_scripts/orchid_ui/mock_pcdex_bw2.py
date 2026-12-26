@@ -1,0 +1,620 @@
+"""
+Round 4 follow-up: the PC boxes and the Pokédex in the owner's picks (2026-12-26):
+look V3 Two-tier, status S1 pill, command menu A (BW2 row). Same parts as the summary and party:
+navy dais, two-tier name block, label rows (navy cap + white face), tab bar, menu A buttons,
+gold for the selection only, navy weave backdrop.
+
+PC:   box view (hovering, empty slot, holding), party panel, context menu.
+Dex:  list, INFO entry (caught and seen-only), SEARCH.
+Every element goes through mock_battle_bw2's spacing checks.
+usage: mock_pcdex_bw2.py OUT_DIR
+"""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mock_battle_bw2 as B  # noqa: E402
+from mock_battle_bw2 import (L, W, H, INK, WHITE, PANEL, SHADE, NAVY, NAVY_DARK, NAVY_LIGHT, GOLD, GOLD_DARK,  # noqa: E402
+                             GOLD_LIGHT, c, text, twidth, poly_mask, fill, chk, apart, hchk, centre_y, caps_y,
+                             caps_rows, digits_y, grab, edge_of, CHECKS, up, stamp, centred_x, hp_bar, opaque)
+import mock_start_bw2 as SB  # noqa: E402  (completes the pill font; pill())
+from PIL import Image  # noqa: E402
+import kit_ext as K  # noqa: E402
+import pc_ext as P  # noqa: E402
+import dex_ext as D  # noqa: E402
+
+B.MINI["/"] = ["..X", "..X", ".X.", "X..", "X.."]
+RECESS_DARK = c(16, 24, 40)
+
+
+def gender_ink(sex):
+    return B.NAME_LIGHT_BG[{"m": "M", "f": "F"}.get(sex)]
+
+
+def strip(lay, x0, x1, y0, h, cap_w=0, selected=False, open_edges="", right=4, left=4):
+    """A label row / list strip: chamfered (or open at a screen edge), optional navy cap of cap_w px.
+    Returns (whole, cap, face)."""
+    y1 = y0 + h - 1
+    lft = 0 if "l" in open_edges else left
+    rgt = 0 if "r" in open_edges else right
+    m = poly_mask(x0, x1, y0, y1, left=lft, right=rgt, left_dir="<", right_dir=">")
+    face_c, ink, light, shade = (GOLD_LIGHT, GOLD_DARK, GOLD_LIGHT, GOLD) if selected else (WHITE, INK, WHITE, PANEL)
+    fill(lay, m, face_c, ink, light, shade, open_edges=open_edges)
+    cap = set()
+    if cap_w:
+        seam = x0 + cap_w
+        cap = {p for p in m if p[0] <= seam}
+        fill(lay, cap, NAVY, ink, NAVY_LIGHT, NAVY_DARK, open_edges=open_edges.replace("r", ""))
+        face = {p for p in m if p[0] >= seam}
+    else:
+        face = m
+    return m, cap, face
+
+
+def cap_label(lay, cap, y0, h, label, who, digits=False):
+    ty = caps_y(y0 + 1, y0 + h - 2)
+    with grab() as pt:
+        text(lay, centred_x(label, cap, ty), ty, label, WHITE, INK)
+    chk(who, cap, pt, None if digits else caps_rows(ty))
+    hchk(who, cap, pt)
+    return pt
+
+
+def face_text(lay, face, x, y0, h, s, who, fg=INK, sh=SHADE, right=False, digits=False, font="small"):
+    ty = (digits_y if digits else caps_y)(y0 + 1, y0 + h - 2) if font == "small" else caps_y(y0 + 1, y0 + h - 2, font)
+    if right:
+        x = x - twidth(s, font)
+    with grab() as pt:
+        text(lay, x, ty, s, fg, sh, font=font)
+    chk(who, face, pt, None if digits else caps_rows(ty, font))
+    return pt
+
+
+def tabs_bar(ui, labels, page, who, rail_h=22):
+    """The summary's tab bar for any number of tabs: navy rail, equal tabs centred, gold selected,
+    chevrons centred in the margins (dimmed at the ends)."""
+    ui.rect(0, 0, W - 1, rail_h - 3, NAVY)
+    ui.hline(0, W - 1, rail_h - 2, GOLD_DARK)
+    ui.hline(0, W - 1, rail_h - 1, INK)
+    n = len(labels)
+    gap = 6 if n <= 3 else 4
+    tw = min(62, (W - 2 * 20 - (n - 1) * gap) // n)
+    total = n * tw + (n - 1) * gap
+    xs = (W - total) // 2
+    ty0, ty1 = 3, 17
+    for i, lab in enumerate(labels):
+        x0 = xs + i * (tw + gap)
+        m = poly_mask(x0, x0 + tw - 1, ty0, ty1, left=4, right=4, left_dir="<", right_dir=">")
+        sel = i == page
+        if sel:
+            fill(ui, m, GOLD, GOLD_DARK, GOLD_LIGHT, GOLD_DARK)
+        else:
+            fill(ui, m, NAVY_DARK, INK, NAVY, NAVY_DARK)
+        y = caps_y(ty0 + 1, ty1 - 1, "normal")
+        with grab() as pt:
+            text(ui, centred_x(lab, m, y, "normal", SHADE if sel else INK), y, lab, INK if sel else PANEL,
+                 SHADE if sel else INK, font="normal")
+        chk(who + ": " + lab, m, pt, caps_rows(y, "normal"))
+        hchk(who + ": " + lab, m, pt)
+    zones = ((0, xs - 1), (xs + total, W - 1))
+    cy = centre_y(ty0, ty1, 0, len(B.CHEVRON) - 1)
+    for k, (a, b) in enumerate(zones):
+        rows = B.CHEVRON if k == 0 else [r[::-1] for r in B.CHEVRON]
+        live = (page > 0) if k == 0 else (page < n - 1)
+        oe = "l" if k == 0 else "r"
+        zone = poly_mask(a, b, ty0, ty1)
+        lo, hi = (a, b - 1) if k == 0 else (a + 1, b)
+        cx = lo + (hi - lo + 1 - 4) // 2
+        with grab() as pa:
+            stamp(ui, cx, cy, rows, GOLD if live else NAVY_LIGHT)
+        chk(who + ": chevron", zone, pa, open_edges=oe)
+
+
+def dais(ui, x0, x1, y0, y1, who):
+    m = poly_mask(x0, x1, y0, y1, right=6, right_dir="/")
+    fill(ui, m, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
+    for y in range(y0 + 4, y1 - 2, 4):
+        for x in range(x0 + 5 + (y // 4) % 2 * 2, x1 - 6, 4):
+            ui.set(x, y, NAVY_LIGHT)
+    return m
+
+
+def place_pic(out_icons, pic, mask, x0, x1, y0, y1, who):
+    if pic is None:
+        return
+    bx0, by0, bx1, by1 = pic.getbbox()
+    px = (x0 + x1 + 1) // 2 - (bx1 - bx0) // 2 - bx0
+    py = centre_y(y0 + 1, y1 - 1, by0, by1 - 1)
+    a = pic.split()[3].load()
+    chk(who, mask, {(px + i, py + j) for i in range(pic.size[0]) for j in range(pic.size[1]) if a[i, j]})
+    out_icons.append((pic, (px, py)))
+
+
+MARK_GLYPHS = [[".XXX.", "XXXXX", "XXXXX", "XXXXX", ".XXX."], ["XXXXX", "XXXXX", "XXXXX", "XXXXX", "XXXXX"],
+               ["..X..", ".XXX.", ".XXX.", "XXXXX", "XXXXX"], [".X.X.", "XXXXX", "XXXXX", ".XXX.", "..X.."]]
+
+
+def ball7(lay, x, y, colour=True):
+    """7x7 caught ball: colour = catalogued (caught twice), grey = captured (Habitats rule)."""
+    rows = ["..III..", ".IRRRI.", "IRRRRRI", "IIIWIII", "IWWWWWI", ".IWWWI.", "..III.."]
+    m = {"I": INK, "R": c(232, 72, 64) if colour else c(144, 144, 152), "W": WHITE}
+    for r, row in enumerate(rows):
+        for k, v in enumerate(row):
+            if v in m:
+                lay.set(x + k, y + r, m[v])
+
+
+# ================================================================== PC
+GRID_X, GRID_Y, PITCH_X, PITCH_Y = 88, 40, 25, 24
+BOX_PANEL = (82, 237, 37, 158)
+
+
+def slot_xy(i):
+    return GRID_X + (i % 6) * PITCH_X, GRID_Y + (i // 6) * PITCH_Y     # cell top-left (22 x 22)
+
+
+def spot(lay, x, y, cursor=False):
+    """The floor spot a box icon stands on: a recessed 18 x 6 ellipse; the cursor rings it in gold."""
+    m = poly_mask(x, x + 21, y, y + 21, left=3, right=3, left_dir="<", right_dir=">")
+    fill(lay, m, RECESS_DARK, INK, NAVY_DARK, NAVY_LIGHT)          # recess: dark top lip, light bottom lip
+    if cursor:
+        e = edge_of(m)
+        for p in e:
+            lay.set(*p, GOLD_DARK)
+        for p in edge_of(m - e):
+            lay.set(*p, GOLD)
+    return m
+
+
+def icon_for(m, frame=0):
+    return K.mon_icon(m["folder"], frame, m["pal"])
+
+
+def pc_header(ui, cursor_on=None, box=1, count=18, who="pc"):
+    # top buttons (menu A style): PARTY POKéMON green, CLOSE BOX blue
+    B.button(ui, 82, 1, 168, 19, "green", "PARTY POKéMON", cursor_on == "party", chamfer=4, font="small", who=who + " PARTY")
+    B.button(ui, 171, 1, 237, 19, "blue", "CLOSE BOX", cursor_on == "close", chamfer=4, font="small", who=who + " CLOSE")
+    # box title strip: chevrons, BOX n centred, count pill at the right
+    y0, h = 21, 14
+    m = poly_mask(82, 237, y0, y0 + h - 1, left=4, right=4, left_dir="<", right_dir=">")
+    fill(ui, m, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
+    lab = "BOX %d" % box
+    ty = caps_y(y0 + 1, y0 + h - 2)
+    with grab() as pt:
+        text(ui, centred_x(lab, m, ty), ty, lab, WHITE, INK)
+    chk(who + ": box name", m, pt, caps_rows(ty))
+    hchk(who + ": box name", m, pt)
+    cy = centre_y(y0 + 1, y0 + h - 2, 0, len(B.CHEVRON) - 1)
+    with grab() as pl:
+        stamp(ui, 92, cy, B.CHEVRON, GOLD)
+    with grab() as pr:
+        stamp(ui, 224, cy, [r[::-1] for r in B.CHEVRON], GOLD)
+    s = "%d/30" % count
+    with grab() as pc_:
+        SB.pill(ui, 218 - SB.pill_w(s), centre_y(y0 + 1, y0 + h - 2, 0, 8), s, NAVY_LIGHT, NAVY_DARK)
+    for nm, pts in (("left chevron", pl), ("right chevron", pr), ("count", pc_)):
+        chk(who + ": " + nm, m, pts)
+    apart(who + ": title", pt, pl, pr, pc_)
+
+
+def pc_left(ui, out_icons, m, who="pc left"):
+    """Dais with the front pic; two-tier name block (name, Lv / markings); type plate; item strip."""
+    dm = dais(ui, 3, 78, 3, 78, who)
+    place_pic(out_icons, K.mon_front(m["folder"]) if m else None, dm, 3, 72, 3, 78, who + ": picture")
+    top = 82
+    whole = poly_mask(-1, 78, top, top + 25, right=11, right_dir=">")
+    upper = {p for p in whole if p[1] <= top + 13}
+    lower = {p for p in whole if p[1] >= top + 13}
+    fill(ui, upper, WHITE, INK, None, PANEL, open_edges="l")
+    fill(ui, lower, NAVY, INK, NAVY_LIGHT, NAVY_DARK, open_edges="l")
+    for (x, y) in whole:
+        if y == top + 13:
+            ui.set(x, y, INK)
+    if m:
+        fg, sh = gender_ink(m["sex"])
+        ty = caps_y(top + 1, top + 12)
+        with grab() as pn:
+            text(ui, 6, ty, m["name"], fg, sh)
+        chk(who + ": name", upper, pn, caps_rows(ty), "l")
+        it, ib = top + 14, top + 24
+        with grab() as pv:
+            text(ui, 6, caps_y(it, ib), B.lv_str(type("M", (), {"lv": m["lv"]})), B.GOLD, INK)
+        sets = [pv]
+        x = 6 + twidth("\x01%d" % m["lv"]) + 5
+        for k, g in enumerate(MARK_GLYPHS):
+            with grab() as pg:
+                stamp(ui, x, centre_y(it, ib, 0, 4), g, WHITE if k in m["marks"] else NAVY_LIGHT)
+            sets.append(pg)
+            x += 7
+        for k, s_ in enumerate(sets):
+            chk(who + ": rail %d" % k, lower, s_, open_edges="l")
+        apart(who + ": rail", *sets)
+    # types on a navy plate
+    py0 = 111
+    plate = poly_mask(-1, 78, py0, py0 + 18, right=6, right_dir="/")
+    fill(ui, plate, NAVY, INK, NAVY_LIGHT, NAVY_DARK, open_edges="l")
+    if m:
+        for k, t in enumerate(m["types"]):
+            ic = K.type_icon(t)
+            bx0, by0, bx1, by1 = ic.getbbox()
+            ix, iy = 5 + k * 34 - bx0, centre_y(py0 + 1, py0 + 17, by0, by1 - 1)
+            a = ic.split()[3].load()
+            chk(who + ": type %d" % k, plate, {(ix + i, iy + j) for i in range(32) for j in range(16) if a[i, j]}, open_edges="l")
+            out_icons.append((ic, (ix, iy)))
+    # held item: white strip with the party's held-item marker on a navy cap
+    iy0 = 133
+    whole, cap, face = strip(ui, -1, 78, iy0, 16, cap_w=15, open_edges="l")
+    hold = K.sprite_rgba(K.G("party_menu", "hold_icons.png")) if hasattr(K, "sprite_rgba") else None
+    if m and m.get("item"):
+        hi = Image.open(K.G("party_menu", "hold_icons.png")).convert("RGBA").crop((0, 0, 8, 8))
+        hx, hy = 4, centre_y(iy0 + 1, iy0 + 14, 0, 7)
+        a = hi.split()[3].load()
+        chk(who + ": held marker", cap, {(hx + i, hy + j) for i in range(8) for j in range(8) if a[i, j]}, open_edges="l")
+        out_icons.append((hi, (hx, hy)))
+        face_text(ui, face, 19, iy0, 16, m["item"], who + ": item")
+    elif m:
+        face_text(ui, face, 19, iy0, 16, "No item", who + ": item", fg=B.INK_SOFT, sh=None)
+
+
+def pc_box(ui, out_icons, box, cursor, held=None, who="pc box"):
+    x0, x1, y0, y1 = BOX_PANEL
+    panel = poly_mask(x0, x1, y0, y1, left=4, right=4, left_dir="<", right_dir=">")
+    fill(ui, panel, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
+    for i in range(30):
+        sx, sy = slot_xy(i)
+        spot(ui, sx, sy, cursor == i)
+        m = box.get(i)
+        if m and not (held is not None and held[0] == i):
+            out_icons.append((icon_for(m), (sx - 5, sy - 7)))
+    if held is not None:
+        i, m = held
+        sx, sy = slot_xy(cursor)
+        for j in range(4):
+            for k in range(14):
+                if ((k - 6.5) / 7) ** 2 + ((j - 1.5) / 2) ** 2 <= 1:
+                    ui.set(sx + 4 + k, sy + 15 + j, INK)
+        out_icons.append((icon_for(m, 1), (sx - 5, sy - 7 - 14)))
+
+
+def pc_frame(cursor=7, held_from=None, panel=False, menu=None):
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ui = L()
+    B.weave(ui)
+    icons = []
+    box = P.BOX1
+    shown = box.get(held_from if held_from is not None else cursor)
+    if panel:
+        shown = P.PARTY[panel - 1] if isinstance(panel, int) else None
+    pc_left(ui, icons, shown, "pc left %s" % (shown["name"] if shown else "empty"))
+    pc_header(ui, who="pc")
+    held = (held_from, box[held_from]) if held_from is not None else None
+    pc_box(ui, icons, box, None if panel else cursor, held)
+    top_icons = []
+    if panel:
+        party_panel(ui, top_icons, panel)
+    if menu:
+        context_menu(ui, menu, "pc menu")
+    out.alpha_composite(ui.im)
+    for im, xy in icons:
+        out.alpha_composite(im, xy)
+    if panel or menu:
+        ov = L()
+        if panel:
+            party_panel(ov, top_icons, panel)
+        if menu:
+            context_menu(ov, menu, "pc menu")
+        out.alpha_composite(ov.im)
+        for im, xy in top_icons:
+            out.alpha_composite(im, xy)
+    return out.convert("RGB")
+
+
+def party_panel(ui, icons, cursor, who="pc party"):
+    """Over the box: 2 x 3 party slots (icon on a navy cap, Lv over a 32 px HP bar), then CANCEL."""
+    x0, x1, y0, y1 = 84, 235, 39, 156
+    m = poly_mask(x0, x1, y0, y1, left=4, right=4, left_dir="<", right_dir=">")
+    fill(ui, m, NAVY_DARK, INK, NAVY, NAVY_DARK)
+    sw, sh, gx, gy = 72, 30, 4, 4
+    sx0 = (x0 + x1 + 1) // 2 - (2 * sw + gx) // 2
+    sy0 = y0 + 3
+    for k in range(6):
+        sx = sx0 + (k % 2) * (sw + gx)
+        sy = sy0 + (k // 2) * (sh + gy)
+        mon = P.PARTY[k]
+        if not mon:
+            em = poly_mask(sx, sx + sw - 1, sy, sy + sh - 1, left=4, right=4, left_dir="<", right_dir=">")
+            fill(ui, em, RECESS_DARK, INK, NAVY_DARK, NAVY)
+            continue
+        whole, cap, face = strip(ui, sx, sx + sw - 1, sy, sh, cap_w=34, selected=cursor == k + 1)
+        ic = K.mon_icon(mon["folder"], 0, mon["pal"])
+        bx0, by0, bx1, by1 = ic.getbbox()
+        inner = cap - edge_of(cap)
+        ix = (sx + 3 + sx + 34) // 2 - (bx1 - bx0) // 2 - bx0
+        iy = centre_y(sy + 1, sy + sh - 2, by0, by1 - 1)
+        a = ic.split()[3].load()
+        chk(who + ": icon %d" % k, cap, {(ix + i, iy + j) for i in range(32) for j in range(32) if a[i, j]})
+        icons.append((ic, (ix, iy)))
+        t, b, d = B.FONT_BOX[("small", False)]
+        gh = (d - t + 1) + 2 + B.BAR_H
+        g0 = centre_y(sy + 1, sy + sh - 2, 0, gh - 1)
+        with grab() as pl:
+            text(ui, sx + 39, g0 - t, B.lv_str(type("M", (), {"lv": mon["lv"]})), INK, SHADE)
+        with grab() as pb:
+            hp_bar(ui, sx + 39, g0 + (d - t + 1) + 2, type("M", (), {"hp": mon["hp"], "maxhp": mon["maxhp"]}), w=24)
+        chk(who + ": Lv + bar %d" % k, face, pl | pb, (g0, g0 + gh - 1))
+        apart(who + ": Lv / bar %d" % k, pl, pb)
+    B.button(ui, 128, y1 - 19, 191, y1 - 3, "blue", "CANCEL", cursor == 7, chamfer=4, font="small", who=who + " CANCEL")
+
+
+def context_menu(ui, menu, who):
+    """Context menu: menu A buttons stacked at the right; the message in the tray-style box."""
+    items, cur, msg = menu
+    # a dock along the bottom like the battle tray: message left, 2 x 3 buttons right
+    dock = poly_mask(0, W - 1, 99, H - 1)
+    fill(ui, dock, NAVY_DARK, INK, NAVY, NAVY_DARK, open_edges="lrb")
+    ui.hline(0, W - 1, 99, GOLD_DARK)
+    ui.hline(0, W - 1, 100, INK)
+    B.msg_box(ui, 3, 99, 104, 156, msg, who + " message")
+    for i, lab in enumerate(items):
+        col, row = i % 2, i // 2
+        x0 = 104 + col * 68
+        y0 = 104 + row * 18
+        B.button(ui, x0, y0, x0 + 64, y0 + 16, "red" if lab == "RELEASE" else "blue", lab, cur == i,
+                 chamfer=4, font="small", who=who + " " + lab)
+
+
+# ================================================================== Pokédex
+ENTRIES = []
+_order = D.hoenn_order()
+_STATUS = ("c c . s . . s . . c s c c . c s . c s c s . c . . c s c s c . "
+           "s c . . c s . . c . s . . s c . . c . s . . . c . . s").split()
+for _i, _st in enumerate(_STATUS):
+    ENTRIES.append({"num": _i + 1, "const": _order[_i], "seen": _st in "cs", "caught": _st == "c",
+                    "catalogued": _st == "c" and _i % 3 != 1})
+LIST_ROWS, ROW_H2, ROW_GAP = 8, 15, 2
+
+
+def dex_list(top=16, cursor=20):
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ui = L()
+    B.weave(ui)
+    icons = []
+    tabs_bar(ui, ["TOSA", "TIKSI"], 0, "dex tabs")
+    # left: SEEN / OWN rows, dais, types
+    for k, (lab, val) in enumerate((("SEEN", "87"), ("OWN", "41"))):
+        y0 = 24 + k * 17
+        whole, cap, face = strip(ui, 2, 100, y0, 14, cap_w=34)
+        cap_label(ui, cap, y0, 14, lab, "dex %s label" % lab)
+        face_text(ui, face, 93, y0, 14, val, "dex %s value" % lab, right=True, digits=True)
+    e = ENTRIES[cursor]
+    sp = D.species(e["const"])
+    dm = dais(ui, 4, 100, 59, 134, "dex dais")
+    pic = K.mon_front(sp["folder"]) if e["seen"] else None
+    if pic is not None and not e["caught"]:
+        pic = D.silhouette(pic) if False else pic
+    place_pic(icons, pic, dm, 4, 94, 59, 134, "dex picture")
+    plate = poly_mask(-1, 100, 138, 156, right=6, right_dir="/")
+    fill(ui, plate, NAVY, INK, NAVY_LIGHT, NAVY_DARK, open_edges="l")
+    if e["seen"]:
+        for k, t in enumerate(dict.fromkeys(sp["types"])):
+            if not os.path.exists(K.G("types", t + ".png")):
+                continue
+            ic = K.type_icon(t)
+            bx0, by0, bx1, by1 = ic.getbbox()
+            ix, iy = 8 + k * 36 - bx0, centre_y(139, 155, by0, by1 - 1)
+            a = ic.split()[3].load()
+            chk("dex type %d" % k, plate, {(ix + i, iy + j) for i in range(32) for j in range(16) if a[i, j]}, open_edges="l")
+            icons.append((ic, (ix, iy)))
+    # right: list strips
+    for r in range(LIST_ROWS):
+        idx = top + r
+        en = ENTRIES[idx]
+        y0 = 24 + r * (ROW_H2 + ROW_GAP)
+        sel = idx == cursor
+        whole, cap, face = strip(ui, 104, 229, y0, ROW_H2, cap_w=28, selected=sel)
+        cap_label(ui, cap, y0, ROW_H2, "%03d" % en["num"], "dex row %d number" % r, digits=True)
+        nm = D.species(en["const"])["name"] if en["seen"] else "-----"
+        pn = face_text(ui, face, 104 + 28 + 5, y0, ROW_H2, nm, "dex row %d name" % r,
+                       fg=INK if en["seen"] else B.INK_SOFT, sh=SHADE if en["seen"] else None)
+        if en["caught"]:
+            with grab() as pb:
+                ball7(ui, 229 - 4 - 7 - 2, centre_y(y0 + 1, y0 + ROW_H2 - 2, 0, 6), en["catalogued"])
+            chk("dex row %d ball" % r, face, pb)
+            apart("dex row %d name / ball" % r, pn, pb)
+    # scrollbar: recessed navy track, gold thumb
+    track = poly_mask(232, 237, 24, 157)
+    fill(ui, track, RECESS_DARK, INK, RECESS_DARK, NAVY)
+    n = len(ENTRIES)
+    t0 = 25 + int((157 - 25 - 18) * top / max(1, n - LIST_ROWS))
+    for y in range(t0 + 1, t0 + 17):
+        ui.hline(233, 236, y, GOLD)
+    ui.hline(233, 236, t0, GOLD_LIGHT)
+    ui.hline(233, 236, t0 + 17, GOLD_DARK)
+    out.alpha_composite(ui.im)
+    for im, xy in icons:
+        out.alpha_composite(im, xy)
+    return out.convert("RGB")
+
+
+def wrap(s, width, font="normal"):
+    words, lines, cur = s.replace("\n", " ").split(), [], ""
+    for w_ in words:
+        t = (cur + " " + w_).strip()
+        if twidth(t, font) <= width:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w_
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+DESCS = {"TREECKO": "It makes its nest in a giant tree in the forest. It ferociously guards against anything "
+                    "nearing its territory. It is said to be the protector of the forest's trees."}
+
+
+def dex_entry(idx=0, known=True):
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ui = L()
+    B.weave(ui)
+    icons = []
+    tabs_bar(ui, ["INFO", "AREA", "CRY", "SIZE"], 0, "dex entry tabs")
+    e = ENTRIES[idx]
+    sp = D.species(e["const"])
+    who = "dex entry %s%s" % (sp["name"], "" if known else " seen")
+    dm = dais(ui, 4, 100, 24, 96, who + " dais")
+    place_pic(icons, K.mon_front(sp["folder"]), dm, 4, 94, 24, 96, who + ": picture")
+    X0, X1 = 104, 237
+    # number + name (+ ball)
+    whole, cap, face = strip(ui, X0, X1, 24, 14, cap_w=28)
+    cap_label(ui, cap, 24, 14, "%03d" % e["num"], who + ": number", digits=True)
+    pn = face_text(ui, face, X0 + 33, 24, 14, sp["name"], who + ": name")
+    if e["caught"]:
+        with grab() as pb:
+            ball7(ui, X1 - 13, centre_y(25, 36, 0, 6), e["catalogued"])
+        chk(who + ": ball", face, pb)
+        apart(who + ": name / ball", pn, pb)
+    # category, centred on a white strip
+    cat = ("%s POKéMON" % sp["category"]) if known else "????? POKéMON"
+    whole, _, face = strip(ui, X0, X1, 41, 14)
+    ty = caps_y(42, 53)
+    with grab() as pc_:
+        text(ui, centred_x(cat, face, ty, "small", SHADE), ty, cat, INK, SHADE)
+    chk(who + ": category", face, pc_, caps_rows(ty))
+    hchk(who + ": category", face, pc_)
+    # types + footprint on a navy plate
+    plate = poly_mask(X0, X1, 58, 77, left=4, right=4, left_dir="<", right_dir=">")
+    fill(ui, plate, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
+    sets = []
+    for k, t in enumerate(dict.fromkeys(sp["types"])):
+        ic = K.type_icon(t)
+        bx0, by0, bx1, by1 = ic.getbbox()
+        ix, iy = X0 + 8 + k * 36 - bx0, centre_y(59, 76, by0, by1 - 1)
+        a = ic.split()[3].load()
+        pts = {(ix + i, iy + j) for i in range(32) for j in range(16) if a[i, j]}
+        chk(who + ": type %d" % k, plate, pts)
+        sets.append(pts)
+        icons.append((ic, (ix, iy)))
+    fp = D.footprint_mask(sp["folder"])
+    rows_ = [yy for yy in range(16) if any(fp[yy])]
+    cols_ = [xx for xx in range(16) if any(fp[yy][xx] for yy in range(16))]
+    fx = X1 - 8 - 16 + (15 - cols_[-1])
+    fy = centre_y(59, 76, rows_[0], rows_[-1])
+    with grab() as pf:
+        for yy in range(16):
+            for xx in range(16):
+                if fp[yy][xx]:
+                    ui.set(fx + xx, fy + yy, WHITE if known else NAVY_LIGHT)
+    chk(who + ": footprint", plate, pf)
+    apart(who + ": types / footprint", *(sets + [pf]))
+    # HT / WT halves
+    half = (X1 - X0 - 3) // 2
+    for k, (lab, val) in enumerate((("HT", D.fmt_height(sp["height"]) if known else "???.? m"),
+                                    ("WT", D.fmt_weight(sp["weight"]) if known else "???.? kg"))):
+        a0 = X0 + k * (half + 3)
+        whole, cap, face = strip(ui, a0, a0 + half, 81, 14, cap_w=19)
+        cap_label(ui, cap, 81, 14, lab, who + ": " + lab)
+        face_text(ui, face, a0 + half - 6, 81, 14, val, who + ": " + lab + " value", right=True, digits=True)
+    # description: full-width panel, normal font at the approved 14 px pitch
+    py0, py1 = 99, 158
+    pm_ = poly_mask(2, 237, py0, py1)
+    fill(ui, pm_, WHITE, INK, WHITE, PANEL)
+    if known:
+        lines = wrap(DESCS.get(e["const"], sp["desc"]), 237 - 2 - 14)[:4]
+        t, b, d = B.FONT_BOX[("normal", False)]
+        gh = (len(lines) - 1) * 14 + (d - t + 1)
+        gy = centre_y(py0 + 1, py1 - 1, 0, gh - 1)
+        with grab() as pd:
+            for k, line in enumerate(lines):
+                text(ui, 9, gy - t + k * 14, line, INK, SHADE, font="normal")
+        chk(who + ": description", pm_, pd, (gy, gy + gh - 1))
+    else:
+        s = "Catch it to learn more."
+        ty = caps_y(py0 + 1, py1 - 1, "normal")
+        with grab() as pd:
+            text(ui, centred_x(s, pm_, ty, "normal", None), ty, s, B.INK_SOFT, None, font="normal")
+        chk(who + ": hint", pm_, pd, caps_rows(ty, "normal"))
+    out.alpha_composite(ui.im)
+    for im, xy in icons:
+        out.alpha_composite(im, xy)
+    return out.convert("RGB")
+
+
+def dex_search(cursor=0):
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ui = L()
+    B.weave(ui)
+    icons = []
+    ui.rect(0, 0, W - 1, 19, NAVY)
+    ui.hline(0, W - 1, 20, GOLD_DARK)
+    ui.hline(0, W - 1, 21, INK)
+    hd = poly_mask(84, 155, 3, 17, left=4, right=4, left_dir="<", right_dir=">")
+    fill(ui, hd, GOLD, GOLD_DARK, GOLD_LIGHT, GOLD_DARK)
+    y = caps_y(4, 16, "normal")
+    with grab() as pt:
+        text(ui, centred_x("SEARCH", hd, y, "normal", SHADE), y, "SEARCH", INK, SHADE, font="normal")
+    chk("search title", hd, pt, caps_rows(y, "normal"))
+    rows = [("ORDER", "Numerical"), ("NAME", "ABC"), ("TYPE", None), ("MODE", "TOSA")]
+    for k, (lab, val) in enumerate(rows):
+        y0 = 27 + k * 21
+        sel = k == cursor
+        whole, cap, face = strip(ui, 14, 225, y0, 18, cap_w=50, selected=sel)
+        cap_label(ui, cap, y0, 18, lab, "search %s label" % lab)
+        if val:
+            ty = caps_y(y0 + 1, y0 + 16, "normal")
+            with grab() as pv:
+                text(ui, centred_x(val, face, ty, "normal", SHADE), ty, val, INK, SHADE, font="normal")
+            chk("search %s value" % lab, face, pv, caps_rows(ty, "normal"))
+            hchk("search %s value" % lab, face, pv)
+            if sel:
+                cy = centre_y(y0 + 1, y0 + 16, 0, len(B.CHEVRON) - 1)
+                with grab() as pa:
+                    stamp(ui, 14 + 50 + 6, cy, B.CHEVRON, GOLD_DARK)
+                    stamp(ui, 225 - 6 - 4 - 4, cy, [r[::-1] for r in B.CHEVRON], GOLD_DARK)
+                chk("search %s chevrons" % lab, face, pa)
+                apart("search %s value / chevrons" % lab, pv, pa)
+        else:
+            sets = []
+            for j, t in enumerate(("grass", "water")):
+                ic = K.type_icon(t)
+                bx0, by0, bx1, by1 = ic.getbbox()
+                ix, iy = 106 + j * 40 - bx0, centre_y(y0 + 1, y0 + 16, by0, by1 - 1)
+                a = ic.split()[3].load()
+                pts = {(ix + i, iy + jj) for i in range(32) for jj in range(16) if a[i, jj]}
+                chk("search type %d" % j, face, pts)
+                sets.append(pts)
+                icons.append((ic, (ix, iy)))
+    B.button(ui, 40, 113, 115, 129, "green", "SEARCH", False, chamfer=4, font="small", who="search SEARCH")
+    B.button(ui, 124, 113, 199, 129, "blue", "CANCEL", False, chamfer=4, font="small", who="search CANCEL")
+    B.msg_box(ui, 2, 237, 134, 158, ["Pick the order the list is sorted in."], "search hint")
+    out.alpha_composite(ui.im)
+    for im, xy in icons:
+        out.alpha_composite(im, xy)
+    return out.convert("RGB")
+
+
+def main(out):
+    os.makedirs(out, exist_ok=True)
+    up(pc_frame(7)).save(os.path.join(out, "pc_hover.png"))
+    up(pc_frame(3)).save(os.path.join(out, "pc_empty.png"))
+    up(pc_frame(9, held_from=7)).save(os.path.join(out, "pc_held.png"))
+    up(pc_frame(7, panel=3)).save(os.path.join(out, "pc_party.png"))
+    up(pc_frame(7, menu=(["MOVE", "SUMMARY", "WITHDRAW", "MARK", "RELEASE", "CANCEL"], 0,
+                          ["Mudkip is", "selected."]))).save(os.path.join(out, "pc_menu.png"))
+    up(dex_list(16, 20)).save(os.path.join(out, "dex_list.png"))
+    up(dex_entry(0)).save(os.path.join(out, "dex_info.png"))
+    up(dex_entry(20, known=False)).save(os.path.join(out, "dex_seen.png"))
+    up(dex_search(0)).save(os.path.join(out, "dex_search.png"))
+    bad = [ck for ck in CHECKS if not ck["ok"]]
+    names = {ck["name"] for ck in CHECKS}
+    json.dump({"checks": len(CHECKS), "distinct": len(names), "failing": bad},
+              open(os.path.join(out, "pcdex_notes.json"), "w"), indent=1)
+    print("ok", out, "| spacing checks:", len(CHECKS), "distinct:", len(names), "failing:", len(bad))
+    for f in bad:
+        print("  FAIL", f)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

@@ -8628,15 +8628,16 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cynthia = {
     .images = sPicTable_Cynthia,
 };
 
-// Wavebreak Voyages: Holon Leader Faba (scientist_1 body, shared npc_3 palette like the Holon Researcher).
+// Wavebreak Voyages: Holon Leader Faba. Sprite by Beliot and bigboycrow, cut down to RSE proportions, in its own palette
+// (dev_scripts/faba_sprite/install.py).
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Faba = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_3,
+    .paletteTag = OBJ_EVENT_PAL_TAG_FABA,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 256,
     .width = 16,
     .height = 32,
-    .paletteSlot = PALSLOT_NPC_3,
+    .paletteSlot = PALSLOT_NPC_1,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .compressed = FALSE,

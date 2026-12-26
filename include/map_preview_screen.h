@@ -71,6 +71,7 @@ enum MapPreviewScreenId
     MPS_MIRAGE_FOREST,      // from here the seen bits are in SaveBlock3.mapPreviewsSeen2
     MPS_HOLON_LAKE,
     MPS_ASHFALL_CAVE,
+    MPS_FARAWAY_FOREST,
     MPS_COUNT
 };
 

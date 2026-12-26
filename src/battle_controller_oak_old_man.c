@@ -232,10 +232,6 @@ static void HandleInputChooseAction(enum BattlerId battler)
             OakOldManBufferExecCompleted(battler);
         }
     }
-    else if (JOY_NEW(START_BUTTON))
-    {
-        SwapHpBarsWithHpText();
-    }
 }
 
 static void SimulateInputChooseAction(enum BattlerId battler)

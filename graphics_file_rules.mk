@@ -49,11 +49,6 @@ $(UNUSEDGFXDIR)/obi2.4bpp: $(UNUSEDGFXDIR)/old_bulbasaur2.4bpp \
                            $(UNUSEDGFXDIR)/old_battle_interface_3.4bpp
 	@cat $^ >$@
 
-$(BATINTGFXDIR)/battle_bar.4bpp: $(BATINTGFXDIR)/hpbar_anim_unused.4bpp \
-                                 $(BATINTGFXDIR)/numbers1.4bpp \
-                                 $(BATINTGFXDIR)/numbers2.4bpp
-	@cat $^ >$@
-
 $(UNUSEDGFXDIR)/redyellowgreen_frame.bin: $(UNUSEDGFXDIR)/red_frame.bin \
                                           $(UNUSEDGFXDIR)/yellow_frame.bin \
                                           $(UNUSEDGFXDIR)/green_frame.bin \

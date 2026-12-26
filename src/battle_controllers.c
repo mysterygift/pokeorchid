@@ -2716,7 +2716,6 @@ void BtlController_HandleHealthBarUpdate(enum BattlerId battler)
     s16 hpVal;
     struct Pokemon *mon = GetBattlerMon(battler);
 
-    LoadBattleBarGfx(0);
     hpVal = gBattleResources->bufferA[battler][2] | (gBattleResources->bufferA[battler][3] << 8);
     maxHP = GetMonData(mon, MON_DATA_MAX_HP);
     curHP = GetMonData(mon, MON_DATA_HP);

@@ -611,6 +611,7 @@ const u32 gObjectEventPic_MartSign[] = INCGFX_U32("graphics/object_events/pics/m
 const u32 gObjectEventPic_HolonResearcher[] = INCGFX_U32("graphics/object_events/pics/people/holon_researcher.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Cynthia[] = INCGFX_U32("graphics/object_events/pics/people/cynthia.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Faba[] = INCGFX_U32("graphics/object_events/pics/people/faba.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Faba[] = INCGFX_U16("graphics/object_events/palettes/faba.pal", ".gbapal"); // by Beliot and bigboycrow (dev_scripts/faba_sprite/install.py)
 const u32 gObjectEventPic_ConstructionWorker[] = INCGFX_U32("graphics/object_events/pics/people/construction_worker.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_PokemonBreederM[] = INCGFX_U32("graphics/object_events/pics/people/pokemon_breeder_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_PokemonBreederF[] = INCGFX_U32("graphics/object_events/pics/people/pokemon_breeder_f.png", ".4bpp", "-mwidth 2 -mheight 4");
