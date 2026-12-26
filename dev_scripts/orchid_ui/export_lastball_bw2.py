@@ -6,6 +6,7 @@ LAST_BALL_WIN_X / LAST_USED_WIN_Y) and the box's colours into ability_pop_up.pal
 
 Index roles are the ones battle_interface.c's ArrowsChangeColorLastBallCycle expects:
   8 arrow outline, 9 arrow fill  (set at run time: from 10 / 11 while R is held, from 13 when not)
+                                 9 is also the pop-ups' ability / item name colour, so it is stored as ink
   10 gold dark, 11 gold          (the R tab; also the arrows' shown colours)
   12 navy dark, 13 navy (fill)   14 navy light (top rim)   15 ink (outline, R letter)
 
@@ -22,7 +23,7 @@ PAL = os.path.join(ROOT, "graphics/battle_interface/ability_pop_up.pal")
 INK = (40, 40, 64)
 NAVY, NAVY_DARK, NAVY_LIGHT = (40, 48, 88), (24, 32, 56), (80, 96, 144)
 GOLD_DARK, GOLD = (216, 128, 32), (248, 208, 88)
-BOX_ROLES = {8: NAVY, 9: NAVY, 10: GOLD_DARK, 11: GOLD, 12: NAVY_DARK, 13: NAVY, 14: NAVY_LIGHT, 15: INK}
+BOX_ROLES = {8: NAVY, 9: INK, 10: GOLD_DARK, 11: GOLD, 12: NAVY_DARK, 13: NAVY, 14: NAVY_LIGHT, 15: INK}
 
 X0, X1, Y0, Y1 = 1, 22, 16, 51      # the box, as the old art: the code centres the Ball on it
 CUT = 2                              # 45-degree corner cuts, as the hint tabs
