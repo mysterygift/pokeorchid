@@ -13,7 +13,7 @@ enum MapPreviewScreenId
     MPS_HIDDEN_BASE,
     MPS_CONTROL_TOWER,
     MPS_COLD_STORAGE,
-    MPS_ROUTE_401,
+    MPS_ROUTE_401,          // 401 to 410: no pictures any more, kept so later ids keep their seen bits
     MPS_ROUTE_402,
     MPS_ROUTE_403,
     MPS_ROUTE_404,
