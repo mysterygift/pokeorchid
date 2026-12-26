@@ -31,9 +31,13 @@ def ball_at(msg):
 
 # ================================================================== save prompt
 def render_save(msg, yesno=None, ball=None, sparkles=False, gender="M", name=None, arrow=False):
+    import mock_battle_bw2 as B
+    import mock_save_party_bw2 as SP
     out = X.field_scene(show_player=False)          # the save card covers the player
-    data = dict(SAVE, name=name or SAVE["name"])
-    K.layer(out, lambda cv: X.save_card(cv, data), "orchid", **X.std_pal_kw(gender))
+    card = B.L()                                    # U1h: the save card is SV2 (mock_save_party_bw2.sv2)
+    SP.sv2(card, [("PLAYER", name or SAVE["name"]), ("BADGES", str(SAVE["badges"])), ("POKéDEX", str(SAVE["dex"])),
+                  ("TIME", SAVE["time"])], place=SAVE["location"], gender=gender)
+    out.alpha_composite(card.im)
     X.message(out, msg, gender)
     if yesno is not None:
         X.yes_no(out, yesno)

@@ -1956,7 +1956,6 @@ extern const u8 gOrchidStartMenuIcons_Gfx[];
 extern const u16 gOrchidStartMenuIcons_Pal[];
 extern const u8 gOrchidSaveBall_Gfx[];
 extern const u8 gOrchidSaveSparkles_Gfx[];
-extern const u8 gOrchidSaveCard_Gfx[];
 extern const u8 gOrchidStartChips_Gfx[];
 extern const u8 gOrchidStartBanner_Gfx[];
 extern const u8 gOrchidHudPieces_Gfx[];
