@@ -1,28 +1,203 @@
-mapscripts HolonResearchTower_2F_MapScripts {}
-
-// Wavebreak Voyages: Holon Leader Faba, the one draining the Power Spots (dev_scripts/voyages/faba).
-// Talk-to boss (TRAINER_TYPE_NONE): encounter music comes from his trainer's "Music: Aqua", the battle theme from
-// GetBattleBGM (TRAINER_CLASS_HOLON_LEADER) and the Holon logo transition from GetTrainerBattleTransition.
-// After the win he leaves (FLAG_HOLON_FABA_DEFEATED hides him), and the drained rings heal (FLAG_HOLON_POWER_SPOTS_HEALED).
-script HolonResearchTower_2F_EventScript_Faba {
-    trainerbattle_single(TRAINER_HOLON_FABA, HolonResearchTower_2F_Text_FabaIntro, HolonResearchTower_2F_Text_FabaDefeat, HolonResearchTower_2F_EventScript_FabaDefeated)
-    msgbox(HolonResearchTower_2F_Text_FabaPost, MSGBOX_AUTOCLOSE)
+// Orchid G16 (Holon's Research Tower): Faba's floor. Three machines, each fed by one of the lake's pillars, pass the power on
+// down floor cables: B into A, A into C, C into the collector the sphere sits in. A switch won't move while power still comes
+// in down a cable, so they go off B, A, C. Each run of cable goes dark with its machine (Holon_TowerRefresh swaps palettes
+// 10-12, src/holon.c). Nothing switches back on; leaving keeps what you did. When C goes off Faba walks over and battles.
+// VAR_HOLON_TOWER: 1 all running, 2 B off, 3 A off, 4 C off. FLAG_HOLON_FABA_DEFEATED: all off, whatever the var says.
+mapscripts HolonResearchTower_2F_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        call(HolonResearchTower_2F_EventScript_SetDomes)
+    }
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_HOLON_TOWER) >= 4) {
+            setobjectmovementtype(LOCALID_HOLON_FABA, MOVEMENT_TYPE_FACE_DOWN)
+        }
+    }
 }
 
+script HolonResearchTower_2F_EventScript_SetDomes {
+    if (flag(FLAG_HOLON_FABA_DEFEATED) || var(VAR_HOLON_TOWER) >= 2) {
+        setmetatile(3, 9, METATILE_HolonLab_MachineB_DomeL_Off, TRUE)
+        setmetatile(4, 9, METATILE_HolonLab_MachineB_DomeR_Off, TRUE)
+    }
+    if (flag(FLAG_HOLON_FABA_DEFEATED) || var(VAR_HOLON_TOWER) >= 3) {
+        setmetatile(15, 9, METATILE_HolonLab_MachineA_DomeL_Off, TRUE)
+        setmetatile(16, 9, METATILE_HolonLab_MachineA_DomeR_Off, TRUE)
+    }
+    if (flag(FLAG_HOLON_FABA_DEFEATED) || var(VAR_HOLON_TOWER) >= 4) {
+        setmetatile(9, 5, METATILE_HolonLab_MachineC_DomeL_Off, TRUE)
+        setmetatile(10, 5, METATILE_HolonLab_MachineC_DomeR_Off, TRUE)
+    }
+}
+
+// a switch thrown: the var is already set
+script HolonResearchTower_2F_EventScript_SwitchedOff {
+    playse(SE_PC_OFF)
+    call(HolonResearchTower_2F_EventScript_SetDomes)
+    callnative(Holon_TowerRefresh)
+    special(DrawWholeMapView)
+    waitse
+    msgbox(format("The machine wound down. Its cables went dark."), MSGBOX_DEFAULT)
+}
+
+text HolonResearchTower_2F_Text_MachineOff {
+    format("The round machine is silent. Its switch is down.")
+}
+
+text HolonResearchTower_2F_Text_MachineAsk {
+    format("A round machine, humming with stored power. There's a switch on its side.\pSwitch it off?")
+}
+
+text HolonResearchTower_2F_Text_MachineStuck {
+    format("A round machine, humming with stored power. There's a switch on its side.\pIt won't move while power is still coming in down a cable.")
+}
+
+script HolonResearchTower_2F_EventScript_MachineB {
+    lockall
+    if (flag(FLAG_HOLON_FABA_DEFEATED) || var(VAR_HOLON_TOWER) >= 2) {
+        msgbox(HolonResearchTower_2F_Text_MachineOff, MSGBOX_DEFAULT)
+        releaseall
+        end
+    }
+    msgbox(HolonResearchTower_2F_Text_MachineAsk, MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        setvar(VAR_HOLON_TOWER, 2)
+        call(HolonResearchTower_2F_EventScript_SwitchedOff)
+    }
+    releaseall
+}
+
+script HolonResearchTower_2F_EventScript_MachineA {
+    lockall
+    if (flag(FLAG_HOLON_FABA_DEFEATED) || var(VAR_HOLON_TOWER) >= 3) {
+        msgbox(HolonResearchTower_2F_Text_MachineOff, MSGBOX_DEFAULT)
+        releaseall
+        end
+    }
+    if (var(VAR_HOLON_TOWER) < 2) {
+        msgbox(HolonResearchTower_2F_Text_MachineStuck, MSGBOX_DEFAULT)
+        releaseall
+        end
+    }
+    msgbox(HolonResearchTower_2F_Text_MachineAsk, MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        setvar(VAR_HOLON_TOWER, 3)
+        call(HolonResearchTower_2F_EventScript_SwitchedOff)
+    }
+    releaseall
+}
+
+script HolonResearchTower_2F_EventScript_MachineC {
+    lockall
+    if (flag(FLAG_HOLON_FABA_DEFEATED) || var(VAR_HOLON_TOWER) >= 4) {
+        msgbox(HolonResearchTower_2F_Text_MachineOff, MSGBOX_DEFAULT)
+        releaseall
+        end
+    }
+    if (var(VAR_HOLON_TOWER) < 3) {
+        msgbox(HolonResearchTower_2F_Text_MachineStuck, MSGBOX_DEFAULT)
+        releaseall
+        end
+    }
+    msgbox(HolonResearchTower_2F_Text_MachineAsk, MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        releaseall
+        end
+    }
+    setvar(VAR_HOLON_TOWER, 4)
+    call(HolonResearchTower_2F_EventScript_SwitchedOff)
+    closemessage
+    // the sphere goes dark (Holon_TowerRefresh) and Faba turns round
+    applymovement(LOCALID_HOLON_FABA, moves(face_down, emote_exclamation_mark))
+    waitmovement(0)
+    msgbox(format("Faba: The sphere... It's gone dark!\pWho's been touching my machines?!"), MSGBOX_DEFAULT)
+    closemessage
+    call(HolonResearchTower_2F_EventScript_FabaWalksOver)
+    goto(HolonResearchTower_2F_EventScript_FabaBattleFromSwitch)
+}
+
+// A battle begun from a switch, not by talking to him: trainerbattle_single would leave the switch's "selected object" (the player)
+// in place, so this names Faba's local id itself (the macro's first argument), as a Trainer who spots you does.
+raw `
+HolonResearchTower_2F_EventScript_FabaBattleFromSwitch::
+	trainerbattle LOCALID_HOLON_FABA, TRAINER_HOLON_FABA, HolonResearchTower_2F_Text_FabaIntro, HolonResearchTower_2F_Text_FabaDefeat, HolonResearchTower_2F_EventScript_FabaDefeated, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	releaseall
+	end
+`
+
+// Faba, from (3, 5), to whichever side of machine C the player is standing on
+script HolonResearchTower_2F_EventScript_FabaWalksOver {
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) == 8 && var(VAR_0x8005) == 5) {
+        applymovement(LOCALID_HOLON_FABA, moves(walk_right * 4, face_right))
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(face_left))
+    } elif (var(VAR_0x8004) == 8) {
+        applymovement(LOCALID_HOLON_FABA, moves(walk_right * 3, walk_down, walk_right, face_right))
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(face_left))
+    } elif (var(VAR_0x8005) == 4) {
+        if (var(VAR_0x8004) == 9) {
+            applymovement(LOCALID_HOLON_FABA, moves(walk_right * 3, walk_up, walk_right * 2, face_right))
+        } else {
+            applymovement(LOCALID_HOLON_FABA, moves(walk_right * 3, walk_up, walk_right * 3, face_right))
+        }
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(face_left))
+    } elif (var(VAR_0x8005) == 7) {
+        if (var(VAR_0x8004) == 9) {
+            applymovement(LOCALID_HOLON_FABA, moves(walk_right * 3, walk_down * 2, walk_right * 2, face_right))
+        } else {
+            applymovement(LOCALID_HOLON_FABA, moves(walk_right * 3, walk_down * 2, walk_right * 3, face_right))
+        }
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(face_left))
+    } elif (var(VAR_0x8005) == 5) {
+        applymovement(LOCALID_HOLON_FABA, moves(walk_right * 3, walk_up, walk_right * 5, face_down))
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(face_up))
+    } else {
+        applymovement(LOCALID_HOLON_FABA, moves(walk_right * 3, walk_up, walk_right * 6, walk_down * 2, face_left))
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(face_right))
+    }
+    waitmovement(0)
+}
+
+// Holon Leader Faba. Talk-to boss (TRAINER_TYPE_NONE): encounter music from his trainer's "Music: Aqua", the battle theme from
+// GetBattleBGM (TRAINER_CLASS_HOLON_LEADER) and the Holon logo transition from GetTrainerBattleTransition.
+// Until machine C goes off he only shoos you away; after a loss he waits by the sphere for a rematch.
+script HolonResearchTower_2F_EventScript_Faba {
+    if (var(VAR_HOLON_TOWER) < 4) {
+        msgbox(format("Faba: Do you mind? I'm working. Don't touch anything, tourist."), MSGBOX_NPC)
+        end
+    }
+    trainerbattle_single(TRAINER_HOLON_FABA, HolonResearchTower_2F_Text_FabaRematchIntro, HolonResearchTower_2F_Text_FabaDefeat, HolonResearchTower_2F_EventScript_FabaDefeated)
+    end
+}
+
+// He loses: his Hypno Teleports him off Holon (to Sevii). The rings heal (FLAG_HOLON_POWER_SPOTS_HEALED) and
+// FLAG_HOLON_FABA_DEFEATED hides him for good (G13 and Sevii's ending read it).
 script HolonResearchTower_2F_EventScript_FabaDefeated {
     msgbox(HolonResearchTower_2F_Text_FabaPost, MSGBOX_DEFAULT)
     closemessage
+    playse(SE_BALL_OPEN)
+    waitse
+    playmoncry(SPECIES_HYPNO, CRY_MODE_NORMAL)
+    waitmoncry
+    msgbox(format("Faba: Hypno, Teleport!"), MSGBOX_DEFAULT)
+    closemessage
+    playse(SE_M_TELEPORT)
+    applymovement(LOCALID_HOLON_FABA, moves(face_left, face_up, face_right, face_down, face_left, face_up, face_right, face_down))
+    waitmovement(0)
     setflag(FLAG_HOLON_FABA_DEFEATED)
     setflag(FLAG_HOLON_POWER_SPOTS_HEALED)
-    fadescreenswapbuffers(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_WHITE)
     removeobject(LOCALID_HOLON_FABA)
-    fadescreenswapbuffers(FADE_FROM_BLACK)
-    release
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    releaseall
     end
 }
 
 text HolonResearchTower_2F_Text_FabaIntro {
-    format("Ah, the tourist. You've seen the fields? Wilted, yes. A small price.\pEvery Power Spot on Holon flows into these machines. With that energy, my Delta Pokémon will rival any legend!\pI am Holon Leader Faba, and no child is pulling the plug!")
+    format("You! Do you know what you've just switched off?\pEvery Power Spot on Holon flowed into those machines. With that energy, my Delta Pokémon would have rivalled any legend!\pI am Holon Leader Faba, and I'll have them running again before you're out of the door!")
+}
+
+text HolonResearchTower_2F_Text_FabaRematchIntro {
+    format("Back again? The machines stay off until I've dealt with you, then they go straight back on!")
 }
 
 text HolonResearchTower_2F_Text_FabaDefeat {
@@ -30,7 +205,23 @@ text HolonResearchTower_2F_Text_FabaDefeat {
 }
 
 text HolonResearchTower_2F_Text_FabaPost {
-    format("Fine! Shut the machines down! The Power Spots will refill... eventually.\pBut Holon WILL remember Faba!")
+    format("Fine! Keep your Power Spots! They'll take years to fill again anyway.\pBut I'm not finished. Holon WILL remember Faba!")
+}
+
+script HolonResearchTower_2F_EventScript_Sphere {
+    if (flag(FLAG_HOLON_FABA_DEFEATED) || var(VAR_HOLON_TOWER) >= 4) {
+        msgbox(format("A stone sphere, sitting in Faba's machine. It's gone dark. It could be any old stone now."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("A stone sphere, sitting in Faba's machine. It glows with the Power Spots' energy."), MSGBOX_SIGN)
+    }
+}
+
+script HolonResearchTower_2F_EventScript_Grate {
+    msgbox(format("Through the grate, a cable runs down into the ground."), MSGBOX_SIGN)
+}
+
+script HolonResearchTower_2F_EventScript_Books {
+    msgbox(format("Faba's books. Every one of them has his name on the spine."), MSGBOX_SIGN)
 }
 
 script HolonResearchTower_2F_EventScript_Researcher1 {
@@ -51,7 +242,7 @@ text HolonResearchTower_2F_Text_Researcher1Defeat {
 }
 
 text HolonResearchTower_2F_Text_Researcher1Post {
-    format("Every machine on this floor stores energy drawn from the Power Spot.")
+    format("Every machine on this floor draws from one of the lake's pillars.")
 }
 
 script HolonResearchTower_2F_EventScript_Researcher2 {
@@ -75,13 +266,36 @@ text HolonResearchTower_2F_Text_Researcher2Post {
     format("Our head of research says the drain is temporary. The farmers don't believe her.")
 }
 
+// the nudge: the only hint
 script HolonResearchTower_2F_EventScript_Npc {
     if (flag(FLAG_HOLON_FABA_DEFEATED)) {
-        msgbox(format("We've shut the round machines down. Faba never told us how much he was really draining."), MSGBOX_NPC)
+        msgbox(format("The machines are all off. Faba never told us how much he was really drawing."), MSGBOX_NPC)
     } else {
-        msgbox(format("Those round machines store the energy we draw from the Power Spot. Please don't touch them!"), MSGBOX_NPC)
+        msgbox(format("Faba had the cables run across the floor, so we could admire them. Each one carries power from one machine into the next."), MSGBOX_NPC)
     }
 }
+
+script HolonResearchTower_2F_EventScript_Researcher3 {
+    trainerbattle_single(TRAINER_HOLON_IVO, HolonResearchTower_2F_Text_Researcher3Intro, HolonResearchTower_2F_Text_Researcher3Defeat)
+    if (flag(FLAG_HOLON_FABA_DEFEATED)) {
+        msgbox(format("Faba's gone? Then who signs my timesheet?"), MSGBOX_AUTOCLOSE)
+    } else {
+        msgbox(HolonResearchTower_2F_Text_Researcher3Post, MSGBOX_AUTOCLOSE)
+    }
+}
+
+text HolonResearchTower_2F_Text_Researcher3Intro {
+    format("Hands off that machine! Faba checks the readings every hour!")
+}
+
+text HolonResearchTower_2F_Text_Researcher3Defeat {
+    format("He's going to see that dip on the chart...")
+}
+
+text HolonResearchTower_2F_Text_Researcher3Post {
+    format("That machine's been running flat out since the day Faba arrived.")
+}
+
 raw `
 HolonResearchTower_2F_EventScript_HeadOfResearch::
 	lock
@@ -156,7 +370,7 @@ text HolonResearchTower_2F_Text_HeadNotNow {
 }
 
 text HolonResearchTower_2F_Text_HeadOffer {
-    format("You stopped Faba! Thank you. The Power Spots can finally recover.\pYou've come a long way to see Holon, and I have something for you.\pThis Eevee was born right beside the Power Spot. Its type shifted as it grew. A Delta Species!\pWe can't give it the attention it deserves. Would you take care of it?")
+    format("You stopped Faba! Teleported... He could be anywhere by now.\pStill, the Power Spots can finally recover. Thank you.\pYou've come a long way to see Holon, and I have something for you.\pThis Eevee was born right beside the Power Spot. Its type shifted as it grew. A Delta Species!\pWe can't give it the attention it deserves. Would you take care of it?")
 }
 
 text HolonResearchTower_2F_Text_HeadDeclined {
@@ -169,12 +383,4 @@ text HolonResearchTower_2F_Text_HeadAfter {
 
 text HolonResearchTower_2F_Text_ReceivedEevee {
     "{PLAYER} received {STR_VAR_1}!"
-}
-
-script HolonResearchTower_2F_EventScript_Machine {
-    if (flag(FLAG_HOLON_FABA_DEFEATED)) {
-        msgbox(format("The round machine is silent. The stored energy is draining back into the ground."), MSGBOX_SIGN)
-    } else {
-        msgbox(format("A round machine humming with stored energy."), MSGBOX_SIGN)
-    }
 }

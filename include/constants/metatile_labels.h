@@ -633,6 +633,19 @@
 
 // gTileset_HolonLab
 #define METATILE_HolonLab_EncounterFloor  0x29E
+// Orchid G16: the Research Tower's three machines, their domes running and switched off (dev_scripts/g16_holon_tower/kit.json)
+#define METATILE_HolonLab_MachineA_DomeL       0x2BA
+#define METATILE_HolonLab_MachineA_DomeR       0x2BB
+#define METATILE_HolonLab_MachineA_DomeL_Off   0x2BE
+#define METATILE_HolonLab_MachineA_DomeR_Off   0x2BF
+#define METATILE_HolonLab_MachineB_DomeL       0x2C0
+#define METATILE_HolonLab_MachineB_DomeR       0x2C1
+#define METATILE_HolonLab_MachineB_DomeL_Off   0x2C3
+#define METATILE_HolonLab_MachineB_DomeR_Off   0x2C4
+#define METATILE_HolonLab_MachineC_DomeL       0x2BA
+#define METATILE_HolonLab_MachineC_DomeR       0x2C5
+#define METATILE_HolonLab_MachineC_DomeL_Off   0x2BE
+#define METATILE_HolonLab_MachineC_DomeR_Off   0x2C8
 
 // gTileset_InsideOfTruck
 #define METATILE_InsideOfTruck_DoorClosedFloor_Bottom  0x21D

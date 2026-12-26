@@ -1,21 +1,77 @@
-mapscripts HolonResearchTower_1F_MapScripts {}
-
-script HolonResearchTower_1F_EventScript_Npc1 {
-    msgbox(format("Welcome to the Holon Research Tower. Visitors are welcome on the ground floor."), MSGBOX_NPC)
+// Orchid G16 (Holon's Research Tower): the ground floor is a gallery of Delta Species models. The Researcher on the stairs keeps
+// you off Faba's floor until you've seen the cable under the Dragons' Hollow (FLAG_HOLON_HOLLOW_CABLE_FOUND, G15).
+// VAR_HOLON_TOWER: 0 the stairs shut, 1 open, 2-4 the machines upstairs off.
+mapscripts HolonResearchTower_1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_HOLON_TOWER) >= 1 || flag(FLAG_HOLON_FABA_DEFEATED)) {
+            setobjectxyperm(LOCALID_HOLON_TOWER_STAIRS, 18, 3)
+            setobjectmovementtype(LOCALID_HOLON_TOWER_STAIRS, MOVEMENT_TYPE_FACE_LEFT)
+        }
+    }
 }
 
-script HolonResearchTower_1F_EventScript_Npc2 {
-    msgbox(format("We study Holon's Power Spots and the Delta Species that appear around them."), MSGBOX_NPC)
+script HolonResearchTower_1F_EventScript_StairsResearcher {
+    lock
+    faceplayer
+    if (flag(FLAG_HOLON_FABA_DEFEATED)) {
+        msgbox(format("Faba's floor is ours again. We're going through what he left behind. Most of it's sums."), MSGBOX_DEFAULT)
+    } elif (var(VAR_HOLON_TOWER) >= 1) {
+        msgbox(format("Go on up. Whatever he's doing up there, I want to know too."), MSGBOX_DEFAULT)
+    } elif (!flag(FLAG_HOLON_HOLLOW_CABLE_FOUND)) {
+        msgbox(format("Sorry. Upstairs is Faba's floor, and nobody goes up without his say. Not even me, these days."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("You've been down under the east dome? A cable, coming up here?\pSo that's where his power comes from. He told us it came out of the air.\pGo on up."), MSGBOX_DEFAULT)
+        closemessage
+        setvar(VAR_HOLON_TOWER, 1)
+        getplayerxy(VAR_0x8004, VAR_0x8005)
+        if (var(VAR_0x8004) == 18) {
+            applymovement(LOCALID_HOLON_TOWER_STAIRS, moves(walk_left, walk_down, face_right))
+        } else {
+            applymovement(LOCALID_HOLON_TOWER_STAIRS, moves(walk_right, walk_down, face_left))
+        }
+        waitmovement(0)
+        setobjectxyperm(LOCALID_HOLON_TOWER_STAIRS, 18, 3)
+        setobjectmovementtype(LOCALID_HOLON_TOWER_STAIRS, MOVEMENT_TYPE_FACE_LEFT)
+    }
+    release
 }
 
-script HolonResearchTower_1F_EventScript_Npc3 {
-    msgbox(format("Our readings show the land's energy falling every season. We're... looking into it."), MSGBOX_NPC)
+script HolonResearchTower_1F_EventScript_Desk {
+    if (flag(FLAG_HOLON_FABA_DEFEATED)) {
+        msgbox(format("Welcome to the Holon Research Tower. Both floors are open to visitors again."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Welcome to the Holon Research Tower. We study Holon's Power Spots and the Delta Species that appear round them.\pVisitors are welcome on the ground floor."), MSGBOX_NPC)
+    }
 }
 
-script HolonResearchTower_1F_EventScript_Npc4 {
-    msgbox(format("I came to ask why my field's gone grey. They told me to fill in a form."), MSGBOX_NPC)
+script HolonResearchTower_1F_EventScript_Farmer {
+    if (flag(FLAG_HOLON_POWER_SPOTS_HEALED)) {
+        msgbox(format("My field's come back green! I only came in to say thank you, and they've given me a form for that too."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I came to ask why my field's gone grey. They told me to fill in a form."), MSGBOX_NPC)
+    }
 }
 
-script HolonResearchTower_1F_EventScript_Bed {
-    msgbox(format("A neatly made bed for researchers on the night shift."), MSGBOX_SIGN)
+script HolonResearchTower_1F_EventScript_Lass {
+    msgbox(format("Some Delta Pokémon have a Steel type that their kind never had. They say it's the tower's doing."), MSGBOX_NPC)
+}
+
+script HolonResearchTower_1F_EventScript_Model {
+    msgbox(format("It's a model of a Delta Pokémon. It's eerily realistic!"), MSGBOX_SIGN)
+}
+
+script HolonResearchTower_1F_EventScript_Chart {
+    msgbox(format("A chart of the Power Spots' readings, season by season. Every line on it goes down."), MSGBOX_SIGN)
+}
+
+script HolonResearchTower_1F_EventScript_Map {
+    msgbox(format("A map of Holon with its Power Spots marked. Lines are drawn from each one to this tower."), MSGBOX_SIGN)
+}
+
+script HolonResearchTower_1F_EventScript_Notices {
+    msgbox(format("A notice board. Most of the notices are about the canteen."), MSGBOX_SIGN)
+}
+
+script HolonResearchTower_1F_EventScript_Books {
+    msgbox(format("Thick binders of field readings, one for every season."), MSGBOX_SIGN)
 }

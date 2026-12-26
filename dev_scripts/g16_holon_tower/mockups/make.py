@@ -107,11 +107,16 @@ class Floor:
             if k in ('h', 'v') and i % 3 == 2: k += 'b'                       # a joint band every third cell, as in the basement
             self.c[x, y] = ('cab', k, seg)
 
-    def machine(self, x, y, name):
-        for i in range(4): self.c[x + i % 2, y + i // 2] = ('mach', name, i)
+    def machine(self, x, y, name, under=None):
+        """under: {quadrant: (cable kind, segment)}: the cable carried on under the machine's own cell, so it meets it with no gap"""
+        for i in range(4): self.c[x + i % 2, y + i // 2] = ('mach', name, i, (under or {}).get(i))
 
-    def collector(self, x, y):
-        for i in range(6): self.c[x + i % 3, y + i // 3] = ('coll', i)
+    def collector(self, x, y, under=None):
+        for i in range(6): self.c[x + i % 3, y + i // 3] = ('coll', i, (under or {}).get(i))
+
+    def _under(self, im, u):
+        """redraw a machine cell's floor as the cable running in under it (the machine's top layer goes back on top)"""
+        return grid_img(A.cable2(u[0]), A.cable2_pal(self.lit[u[1]]))
 
     def plinth(self, x, y, word):
         for i in range(6): self.c[x + i % 3, y + i // 3] = ('plinth', i, word)
@@ -126,13 +131,23 @@ class Floor:
             return grid_img(A.riser(spec[1], self.v2), A.cable_pal(self.lit[spec[2]])), True
         if k == 'mach':
             big = A.machine(spec[1] in self.off, self.v2); i = spec[2]
-            return layered_img(big, i % 2 * 16, i // 2 * 16), True
+            return self._layer(big, i % 2 * 16, i // 2 * 16, spec[3]), True
         if k == 'coll':
             big = A.collector(self.v2); i = spec[1]
-            return layered_img(big, i % 3 * 16, i // 3 * 16), True
+            return self._layer(big, i % 3 * 16, i // 3 * 16, spec[2]), True
         if k == 'plinth':
             return grid_img(A.plinth(spec[2], self.v2)[spec[1]], A.cable_pal(True)), True
         raise KeyError(spec)
+
+    def _layer(self, big, ox, oy, under):
+        im = layered_img(big, ox, oy)
+        if not under: return im
+        base = self._under(im, under); px = base.load()
+        for y in range(16):
+            for x in range(16):
+                p, v = big[1][oy + y][ox + x]
+                if v: px[x, y] = tuple(PALS[p][v][:3]) + (255,)
+        return base
 
     def render(self):
         W, H = self.w * 16, self.h * 16
@@ -209,13 +224,16 @@ def floor2(v2, off=()):
     f.put(17, 1, 0x283)                                                       # the way down
     for i in range(8): f.put(5 + i, 1, SHELF[i % 2][0]); f.put(5 + i, 2, SHELF[i % 2][1])
     f.put(1, 1, 0x290); f.put(2, 1, 0x291); f.put(1, 0, 0x288); f.put(2, 0, 0x289)   # the big screen behind Faba
-    f.collector(2, 3)
-    f.machine(9, 5, 'C'); f.machine(15, 9, 'A'); f.machine(3, 9, 'B')
+    # the chain B -> A -> C -> the collector. Where a cable meets a machine it carries on under the machine's own cell
+    # (that cell's bottom layer), so the machine's top layer sits over it with no floor showing between them
+    f.collector(2, 3, {5: ('h', 3)})
+    f.machine(9, 5, 'C', {1: ('h', 3), 2: ('h', 3), 3: ('v', 2)})
+    f.machine(15, 9, 'A', {1: ('h', 2), 2: ('h', 2), 3: ('v', 1)})
+    f.machine(3, 9, 'B', {0: ('h', 1), 3: ('v', 1)})
     # each pillar's cable comes up through a grate and bends into its machine
-    for (x, y, k, seg) in ((11, 6, 'ws', 3), (17, 10, 'ws', 2), (2, 10, 'es', 1)):
+    for (x, y, k, seg) in ((11, 5, 'ws', 3), (17, 9, 'ws', 2), (2, 9, 'es', 1)):
         f.put(x, y, ('cab', k, seg)); f.put(x, y + 1, ('cab', 'g', seg))
-    # B -> A along the south wall, A -> C up the middle, C -> the collector
-    f.cable([(4, 11), (4, 12)] + [(x, 12) for x in range(5, 15)] + [(15, 12), (15, 11)], 1)
+    f.cable([(4, 11), (4, 12)] + [(x, 12) for x in range(5, 16)] + [(16, 12), (16, 11)], 1)
     f.cable([(x, 10) for x in range(14, 10, -1)] + [(10, 10), (10, 9), (10, 8), (10, 7)], 2)
     f.cable([(8, 6), (7, 6), (6, 6), (5, 6), (5, 5), (5, 4)], 3, end='w')
     # desks and plants
@@ -230,11 +248,11 @@ def floor2(v2, off=()):
     f.people.append((3, 3, sphere(f.coll_glow)))
     rs = 'people/holon_researcher'
     f.people += [(3, 5, face('people/faba', 'up' if 'C' not in off else 'down')),
-                 (12, 7, face(rs, 'left')), (13, 11, face(rs, 'right')), (6, 9, face('people/scientist_1', 'down')),
+                 (12, 7, face(rs, 'left')), (13, 11, face(rs, 'right')), (5, 11, face('people/scientist_1', 'left')),
                  (15, 3, face('people/scientist_2', 'down')), (18, 7, face('people/expert_f', 'left'))]
-    who = {(): (17, 3, 'down'), ('B',): (4, 11, 'up'), ('B', 'A'): (15, 11, 'up'), ('B', 'A', 'C'): (9, 7, 'up')}[tuple(off)]
+    who = {(): (17, 3, 'down'), ('B',): (4, 11, 'up'), ('B', 'A'): (16, 11, 'up'), ('B', 'A', 'C'): (9, 7, 'up')}[tuple(off)]
     f.people.append((who[0], who[1], PLAYER(who[2])))
-    f.pins = [(9, 4, 'C'), (15, 8, 'A'), (3, 8, 'B'), (3, 2, 'F'), (12, 7, '1'), (13, 11, '2'), (6, 9, '3'), (15, 3, 'n')]
+    f.pins = [(9, 4, 'C'), (15, 8, 'A'), (3, 8, 'B'), (3, 2, 'F'), (12, 7, '1'), (13, 11, '2'), (5, 11, '3'), (15, 3, 'n')]
     return f
 
 

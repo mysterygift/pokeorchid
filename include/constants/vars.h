@@ -245,7 +245,7 @@
 #define VAR_HOLON_FOREST_WEATHER                         0x40DE // Orchid G15: Mirage Forest's weather, the Adventurer's: 0 clear, 1 sun, 2 rain, 3 hail (was VAR_GIFT_UNUSED_1)
 #define VAR_HOLON_LAKE_PILLARS                           0x40DF // Orchid G15: Holon Lake's pillars tuned in order so far: 0-3 (was VAR_GIFT_UNUSED_2)
 #define VAR_HOLON_CRYSTAL_POSES                          0x40E0 // Orchid G15: the crystal cave's four crystals, one bit each (set: turned from where they started) (was VAR_GIFT_UNUSED_3)
-#define VAR_GIFT_UNUSED_4                                0x40E1 // Var is written to, but never read
+#define VAR_HOLON_TOWER                                  0x40E1 // Orchid G16: Holon Research Tower: 0 the stairs shut, 1 open, 2-4 the machines off (B, A, C) (was VAR_GIFT_UNUSED_4)
 #define VAR_GIFT_UNUSED_5                                0x40E2 // Var is written to, but never read
 #define VAR_GIFT_UNUSED_6                                0x40E3 // Var is written to, but never read
 #define VAR_GIFT_UNUSED_7                                0x40E4 // var is written to, but never read
