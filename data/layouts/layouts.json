@@ -9979,6 +9979,17 @@
       "border_filepath": "data/layouts/SevenIsland_TanobyRuins_Heart/border.bin",
       "blockdata_filepath": "data/layouts/SevenIsland_TanobyRuins_Heart/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SIX_ISLAND_METEOR_CRATER",
+      "name": "SixIsland_MeteorCrater_Layout",
+      "width": 26,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiIslands",
+      "border_filepath": "data/layouts/SixIsland_MeteorCrater/border.bin",
+      "blockdata_filepath": "data/layouts/SixIsland_MeteorCrater/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

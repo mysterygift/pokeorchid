@@ -283,12 +283,9 @@ void Tanoby_DrawChamber(void)
 // The Heart (SevenIsland_TanobyRuins_Heart): the light shines until the ring has given up the Key
 void Tanoby_DrawHeartLight(void)
 {
-    u32 j;
-
-    if (METATILE_TANOBY_LIGHT_FIRST == 0 || FlagGet(FLAG_RECEIVED_ALPH_KEY))
+    if (METATILE_TANOBY_LIGHT == 0 || FlagGet(FLAG_RECEIVED_ALPH_KEY))
         return;
-    for (j = 0; j < 9; j++)
-        SetCell(7 + j % 3, 5 + j / 3, METATILE_TANOBY_LIGHT_FIRST + j, j == 4);
+    SetCell(8, 6, METATILE_TANOBY_LIGHT, TRUE);
 }
 
 // ---------------------------------------------------------------- G13: the call from Seven Island

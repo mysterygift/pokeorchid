@@ -1,8 +1,7 @@
 # G13: the Unown, Cynthia and the Alph Key
 
-Section 8 of `story_plan.md`, built 25 December 2026. The scripting is in. The new art is only in mockups, waiting for
-the owner's picks (see "Art" below). Until then the story runs without it: the niches stay dark and no tablets come up,
-but every scene, flag and door works.
+Section 8 of `story_plan.md`, built 25 December 2026; the art went in on 26 December with the owner's picks (see "Art"
+below).
 
 ## When it starts
 
@@ -46,6 +45,13 @@ counting.
 **How it differs from the Delta:** the Delta asks you to read the Unown and say a word at a door. Here you catch them,
 and the room answers by itself.
 
+## Decided by the owner (26 December)
+
+- Cynthia's optional battle at Holon Lake has to be won before the Unown story starts: the call waits for
+  `FLAG_CYNTHIA_BEATEN_AT_LAKE`.
+- About sixty encounters to wake all seven chambers is fine.
+- The Heart stays a plain room.
+
 ## Flags
 
 All from `// FREE` marks, story flags only (no item-ball flags):
@@ -64,8 +70,9 @@ No trainer slots. Temp flags: FLAG_TEMP_12 (Cynthia in a chamber or the Heart, t
 
 ## The Alph Key
 
-A real key item, `ITEM_ALPH_KEY` = 739, in the place of the Key to Room 1, which nothing gave. It uses that key's icon
-for now (option A on the pieces sheet). Option B is a new stone key with the Unown eye, V1 and V2.
+A real key item, `ITEM_ALPH_KEY` = 739, in the place of the Key to Room 1, which nothing gave. Its icon is option B V2,
+an old stone key with the Unown eye in its bow: `graphics/items/icons/alph_key.png` with its own palette
+(`icon_palettes/alph_key.pal`).
 
 ## Maps
 
@@ -75,19 +82,24 @@ for now (option A on the pieces sheet). Option B is a new stone key with the Uno
 - The seven chambers, Tanoby Ruins outside, `ChanguCity_Cafe` and `TanobyDelta` were edited by
   `dev_scripts/g13_unown/install_maps.py` (once; it refuses to run twice) and by hand. Edit them in Porymap from now on.
 
-## Art (waiting for the owner)
+## Art
 
-Mockups in `dev_scripts/g13_unown/mockups/`, drawn by `art.py` and `mockups.py` (`.venv/bin/python -B
-dev_scripts/g13_unown/mockups.py`):
+The owner's picks, 26 December: "Yeah looks great V2 however I like the light from v1". So the lit niche and its cap,
+the 28 letter tablets, the sunk slab (steps going down) and the Key icon are V2, and the Heart's light is V1 (a round
+glow on the floor). "The light" was read as the Heart's light, not the niches' glow.
 
-- `g13_1_pieces.png`: the lit niche, the 28 letter tablets, the Heart's light, the sunk slab and the Key icon, V1 and V2.
-- `g13_2_chambers.png`: Liptoo Chamber asleep, half lit and awake.
-- `g13_3_heart.png`: Viapois with the way down, and the Heart before and after the ring.
-- `g13_4_delta.png`: the Delta sealed and open (existing tiles only).
+Mockups in `dev_scripts/g13_unown/mockups/` (`art.py`, `mockups.py`): `g13_1_pieces.png` to `g13_4_delta.png` as shown
+to the owner, and `g13_5_installed.png`, every chamber awake and the Heart, rendered back from the installed files.
 
-To install a pick: pack the chosen pieces into `gTileset_TanobyChamber` (263 tiles and 365 metatile ids free) and set the
-`METATILE_TANOBY_*` ids in `include/constants/tanoby_unown.h`. While an id is 0 the game leaves that piece out. The way
-down uses the Delta's open door (0x3A6, V1) until then.
+`install_art.py --write` packed them into `gTileset_TanobyChamber` (no new palettes) and set the ids in
+`include/constants/tanoby_unown.h`: cap 0x200, lit niches 0x202-0x208 (one per chamber, east to west), the Heart's
+light 0x209, the way down 0x20A, tablets 0x21A-0x235 (A..Z, !, ?). The tileset is at 512 metatiles, so these overwrite
+Cave copies that nothing places, sets or names (`--proof`); 75 new tiles, 161 free slots left. `--check` renders each
+piece back from the files and matches `art.py` pixel for pixel. **Never rerun `install_art.py --write`** (it refuses
+once the ids are set): the new ids would look free to it.
+
+The light's glow is in the cell's top layer over the plain floor (no single palette has both). The cell is impassable
+while it shines, and the ring scene puts the floor back (`setmetatile(8, 6, 0x3C9)`) when the Unown vanish.
 
 ## Testing
 

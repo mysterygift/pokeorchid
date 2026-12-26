@@ -563,6 +563,32 @@ back the same way.
 **Item ids:** the Wish Tag needs one, and there are none free, so it takes the place of an unused vanilla key item (like
 the Import License and the receipt in section 9).
 
+**Built (G17, 26 December; branch `claude/g17-jirachi-deoxys`, proved headless, the owner hasn't played it):**
+- **The Wish Tag** is item 737 (was the Scanner), with the Cleanse Tag's picture in the Spell Tag's colours. The old woman
+  raking gravel on the Boardwalk (41, 27) gives it once all three are gone for good, by G8's checks: Lee has flown (the Juran
+  casino's state is GONE or later), Choi is finished (`FLAG_TYCOON_CHOI_FINISHED`) and Pak's last battle is won
+  (`TRAINER_PAK_LAST`). After that she only says where the White
+  Rock is.
+- **Jirachi:** at the White Rock (Upper Face, 30, 10) with the Tag, yes to "Tie it to the rock?" turns the screen white,
+  and Jirachi floats down six squares and battles at Lv 70. If you run, or it faints, it floats away and the Tag blows
+  back to you; it comes again each time until caught.
+- **The meteorite falls** the first time you are on Six Island or in Ruin Valley after the Sevii arc ends
+  (`FLAG_SEVII_ARC_FINISHED`): a streak of light, a crash and a shake. Ruin Valley's south-east dead end (the Sun Stone
+  corner, behind Strength boulders as in FireRed) splits open at (42, 30) into its own small map,
+  `SixIsland_MeteorCrater` (26 x 24). The meteorite at the bottom is the owner's pick, **V2, rounded**
+  (`dev_scripts/g17_legends/install.py`, mockups in `dev_scripts/g17_legends/mockups/`).
+- **The triangle** stands on Birth Island's eleven squares (moved two west), with Birth Island's own step limits.
+  Walking too far sends it back to the start. On the last touch it breaks and the Attack Form comes down.
+- **Four battles:** Attack, Defense and Speed at Lv 72 refuse every Poké Ball (`FLAG_WILD_NO_CATCHING`, claimed for
+  `WE_FLAG_NO_CATCHING`). The Normal Form at Lv 75 can be caught. **Choices for the owner to change:** a form you beat
+  changes into the next and waits (so you can heal); a form you run from or lose to stays the same; the Normal Form comes
+  back on every visit until caught.
+- **Flags:** 0x14F Wish Tag received, 0x150 Jirachi caught, 0x151 no catching, 0x139 the meteorite fell, 0x137/0x136
+  Attack/Defense beaten, 0x11E Speed beaten, 0x11D Deoxys caught. The objects use temp flags. No item-ball flags.
+- **Tests:** `dev_scripts/g17_legends/play.py` (tag, jirachi, fall, fall_rv, crater: 59 checks, all pass). Never rerun
+  G19's `install.py --write`, and don't rerun G17's `install.py --write` after Porymap edits to the crater or Ruin Valley:
+  it rewrites both maps. What it packed into the Sevii tileset is in `dev_scripts/g17_legends/installed.json`.
+
 ## 11. Mew in the Faraway Forest (G18, decided, 25 December)
 
 **The owner's words:** "there's also a mew encounter that should happen in [Holon] – in the Faraway Forest", and, asked
@@ -692,7 +718,7 @@ White Rock is Mossdeep's small white rock, recoloured, in a nook.
 | **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship. **Built 26 December** (see "As built in G14" in section 9), proven headless with G10's play.py (beats b18 to b20); the owner hasn't played it | G10 |
 | **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
 | **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
-| **G17** | Jirachi: the White Rock and the Wish Tag, on the mountain G19 builds. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms | G19 (Mt. Batok up to the summit), G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |
+| **G17** | Jirachi: the White Rock and the Wish Tag, on the mountain G19 builds. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms. **Built 26 December** (section 10) | G19 (Mt. Batok up to the summit), G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |
 | **G18** | Mew in the Faraway Forest: a new map deep in Mirage Forest, Mew transforming into one of the forest's Pokémon, the search for the real one (a wrong pick reshuffles them and sends you back to the entrance), and the battle | G15 (Mirage Forest fleshed out), and mockups of the Faraway Forest |
 | **G19** | Mt. Batok all the way up: new floors and outside maps past Faber Town to the summit, the White Rock's fork, every Mt. Batok cave fleshed out, and water passages by Surf and Waterfall. **Built 25 December** (section 12) | Nothing. Before G17 |
 

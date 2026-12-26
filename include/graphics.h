@@ -1689,6 +1689,8 @@ extern const u16 gItemIconPalette_Scanner[];
 extern const u32 gItemIcon_StorageKey[];
 extern const u32 gItemIcon_KeyToRoom1[];
 extern const u16 gItemIconPalette_Key[];
+extern const u32 gItemIcon_AlphKey[];
+extern const u16 gItemIconPalette_AlphKey[];
 extern const u32 gItemIcon_KeyToRoom2[];
 extern const u32 gItemIcon_KeyToRoom4[];
 extern const u32 gItemIcon_KeyToRoom6[];

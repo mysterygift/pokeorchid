@@ -213,88 +213,130 @@ ResortBoardwalk_EventScript_Reporter::
 
 
 ResortBoardwalk_EventScript_Expert::
-# 355 "data/maps/ResortBoardwalk/scripts.pory"
-	msgbox ResortBoardwalk_EventScript_Expert_Text_0, MSGBOX_NPC
+# 358 "data/maps/ResortBoardwalk/scripts.pory"
+	lock
+# 359 "data/maps/ResortBoardwalk/scripts.pory"
+	faceplayer
+# 360 "data/maps/ResortBoardwalk/scripts.pory"
+	callnative JuranCasino_GetState
+# 361 "data/maps/ResortBoardwalk/scripts.pory"
+	goto_if_set FLAG_RECEIVED_WISH_TAG, ResortBoardwalk_EventScript_Expert_2
+# 363 "data/maps/ResortBoardwalk/scripts.pory"
+	compare VAR_RESULT, JURAN_CASINO_GONE
+	goto_if_ge ResortBoardwalk_EventScript_Expert_6
+ResortBoardwalk_EventScript_Expert_4:
+# 369 "data/maps/ResortBoardwalk/scripts.pory"
+	msgbox ResortBoardwalk_EventScript_Expert_Text_2
+ResortBoardwalk_EventScript_Expert_1:
+# 371 "data/maps/ResortBoardwalk/scripts.pory"
+	release
 	return
+
+ResortBoardwalk_EventScript_Expert_2:
+# 362 "data/maps/ResortBoardwalk/scripts.pory"
+	msgbox ResortBoardwalk_EventScript_Expert_Text_0
+	goto ResortBoardwalk_EventScript_Expert_1
+
+ResortBoardwalk_EventScript_Expert_3:
+# 364 "data/maps/ResortBoardwalk/scripts.pory"
+	msgbox ResortBoardwalk_EventScript_Expert_Text_1
+# 365 "data/maps/ResortBoardwalk/scripts.pory"
+	giveitem ITEM_WISH_TAG
+# 366 "data/maps/ResortBoardwalk/scripts.pory"
+	setflag FLAG_RECEIVED_WISH_TAG
+# 367 "data/maps/ResortBoardwalk/scripts.pory"
+	msgbox ResortBoardwalk_EventScript_Expert_Text_0
+	goto ResortBoardwalk_EventScript_Expert_1
+
+ResortBoardwalk_EventScript_Expert_5:
+# 363 "data/maps/ResortBoardwalk/scripts.pory"
+	checktrainerflag TRAINER_PAK_LAST
+	goto_if 1, ResortBoardwalk_EventScript_Expert_3
+	goto ResortBoardwalk_EventScript_Expert_4
+
+ResortBoardwalk_EventScript_Expert_6:
+# 363 "data/maps/ResortBoardwalk/scripts.pory"
+	goto_if_set FLAG_TYCOON_CHOI_FINISHED, ResortBoardwalk_EventScript_Expert_5
+	goto ResortBoardwalk_EventScript_Expert_4
 
 
 ResortBoardwalk_EventScript_Tuber::
-# 359 "data/maps/ResortBoardwalk/scripts.pory"
+# 375 "data/maps/ResortBoardwalk/scripts.pory"
 	msgbox ResortBoardwalk_EventScript_Tuber_Text_0, MSGBOX_NPC
 	return
 
 
 ResortBoardwalk_EventScript_Moorings::
-# 363 "data/maps/ResortBoardwalk/scripts.pory"
+# 379 "data/maps/ResortBoardwalk/scripts.pory"
 	msgbox ResortBoardwalk_EventScript_Moorings_Text_0, MSGBOX_NPC
 	return
 
 
 ResortBoardwalk_EventScript_Sailor::
-# 367 "data/maps/ResortBoardwalk/scripts.pory"
+# 383 "data/maps/ResortBoardwalk/scripts.pory"
 	msgbox ResortBoardwalk_EventScript_Sailor_Text_0, MSGBOX_NPC
 	return
 
 
 ResortBoardwalk_EventScript_DrinksStall::
-# 371 "data/maps/ResortBoardwalk/scripts.pory"
+# 387 "data/maps/ResortBoardwalk/scripts.pory"
 	lock
-# 372 "data/maps/ResortBoardwalk/scripts.pory"
+# 388 "data/maps/ResortBoardwalk/scripts.pory"
 	faceplayer
-# 373 "data/maps/ResortBoardwalk/scripts.pory"
+# 389 "data/maps/ResortBoardwalk/scripts.pory"
 	message ResortBoardwalk_EventScript_DrinksStall_Text_0
-# 374 "data/maps/ResortBoardwalk/scripts.pory"
+# 390 "data/maps/ResortBoardwalk/scripts.pory"
 	waitmessage
-# 375 "data/maps/ResortBoardwalk/scripts.pory"
+# 391 "data/maps/ResortBoardwalk/scripts.pory"
 	pokemart ResortBoardwalk_Mart_Drinks
-# 376 "data/maps/ResortBoardwalk/scripts.pory"
+# 392 "data/maps/ResortBoardwalk/scripts.pory"
 	msgbox ResortBoardwalk_EventScript_DrinksStall_Text_1
-# 377 "data/maps/ResortBoardwalk/scripts.pory"
+# 393 "data/maps/ResortBoardwalk/scripts.pory"
 	release
 	return
 
 
 	.align 2
-# 380 "data/maps/ResortBoardwalk/scripts.pory"
+# 396 "data/maps/ResortBoardwalk/scripts.pory"
 ResortBoardwalk_Mart_Drinks:
-# 381 "data/maps/ResortBoardwalk/scripts.pory"
+# 397 "data/maps/ResortBoardwalk/scripts.pory"
 	.2byte ITEM_FRESH_WATER
-# 382 "data/maps/ResortBoardwalk/scripts.pory"
+# 398 "data/maps/ResortBoardwalk/scripts.pory"
 	.2byte ITEM_SODA_POP
-# 383 "data/maps/ResortBoardwalk/scripts.pory"
+# 399 "data/maps/ResortBoardwalk/scripts.pory"
 	.2byte ITEM_LEMONADE
-# 384 "data/maps/ResortBoardwalk/scripts.pory"
+# 400 "data/maps/ResortBoardwalk/scripts.pory"
 	.2byte ITEM_MOOMOO_MILK
 	.2byte ITEM_NONE
 
 ResortBoardwalk_EventScript_SweetsStall::
-# 388 "data/maps/ResortBoardwalk/scripts.pory"
+# 404 "data/maps/ResortBoardwalk/scripts.pory"
 	lock
-# 389 "data/maps/ResortBoardwalk/scripts.pory"
+# 405 "data/maps/ResortBoardwalk/scripts.pory"
 	faceplayer
-# 390 "data/maps/ResortBoardwalk/scripts.pory"
+# 406 "data/maps/ResortBoardwalk/scripts.pory"
 	message ResortBoardwalk_EventScript_SweetsStall_Text_0
-# 391 "data/maps/ResortBoardwalk/scripts.pory"
+# 407 "data/maps/ResortBoardwalk/scripts.pory"
 	waitmessage
-# 392 "data/maps/ResortBoardwalk/scripts.pory"
+# 408 "data/maps/ResortBoardwalk/scripts.pory"
 	pokemart ResortBoardwalk_Mart_Sweets
-# 393 "data/maps/ResortBoardwalk/scripts.pory"
+# 409 "data/maps/ResortBoardwalk/scripts.pory"
 	msgbox ResortBoardwalk_EventScript_SweetsStall_Text_1
-# 394 "data/maps/ResortBoardwalk/scripts.pory"
+# 410 "data/maps/ResortBoardwalk/scripts.pory"
 	release
 	return
 
 
 	.align 2
-# 397 "data/maps/ResortBoardwalk/scripts.pory"
+# 413 "data/maps/ResortBoardwalk/scripts.pory"
 ResortBoardwalk_Mart_Sweets:
-# 398 "data/maps/ResortBoardwalk/scripts.pory"
+# 414 "data/maps/ResortBoardwalk/scripts.pory"
 	.2byte ITEM_CASTELIACONE
-# 399 "data/maps/ResortBoardwalk/scripts.pory"
+# 415 "data/maps/ResortBoardwalk/scripts.pory"
 	.2byte ITEM_LUMIOSE_GALETTE
-# 400 "data/maps/ResortBoardwalk/scripts.pory"
+# 416 "data/maps/ResortBoardwalk/scripts.pory"
 	.2byte ITEM_SHALOUR_SABLE
-# 401 "data/maps/ResortBoardwalk/scripts.pory"
+# 417 "data/maps/ResortBoardwalk/scripts.pory"
 	.2byte ITEM_BIG_MALASADA
 	.2byte ITEM_NONE
 
@@ -359,42 +401,56 @@ ResortBoardwalk_EventScript_Reporter_Text_0:
 	.string "the subject.$"
 
 ResortBoardwalk_EventScript_Expert_Text_0:
-# 355 "data/maps/ResortBoardwalk/scripts.pory"
+# 362 "data/maps/ResortBoardwalk/scripts.pory"
+	.string "There's a white rock high up on Mt.\n"
+	.string "Batok, near the top. That's where\l"
+	.string "wishes go.$"
+
+ResortBoardwalk_EventScript_Expert_Text_1:
+# 364 "data/maps/ResortBoardwalk/scripts.pory"
+	.string "Lee, Choi and Pak, all three, gone in a\n"
+	.string "year. The yachts are leaving.\p"
+	.string "I've kept this since I was a girl. It's\n"
+	.string "for a wish, and I've nothing left to wish\l"
+	.string "for. Take it.$"
+
+ResortBoardwalk_EventScript_Expert_Text_2:
+# 369 "data/maps/ResortBoardwalk/scripts.pory"
 	.string "I rake this gravel every morning. By\n"
 	.string "noon the children have drawn a Wooper\l"
 	.string "in it.$"
 
 ResortBoardwalk_EventScript_Tuber_Text_0:
-# 359 "data/maps/ResortBoardwalk/scripts.pory"
+# 375 "data/maps/ResortBoardwalk/scripts.pory"
 	.string "The planks are hot! Hop, hop, hop!$"
 
 ResortBoardwalk_EventScript_Moorings_Text_0:
-# 363 "data/maps/ResortBoardwalk/scripts.pory"
+# 379 "data/maps/ResortBoardwalk/scripts.pory"
 	.string "We came on our own yacht. Parking it\n"
 	.string "took longer than the trip.$"
 
 ResortBoardwalk_EventScript_Sailor_Text_0:
-# 367 "data/maps/ResortBoardwalk/scripts.pory"
+# 383 "data/maps/ResortBoardwalk/scripts.pory"
 	.string "Those yachts haven't moved in a month.\n"
 	.string "Their owners are waiting for something\l"
 	.string "to happen at the resort.$"
 
 ResortBoardwalk_EventScript_DrinksStall_Text_0:
-# 373 "data/maps/ResortBoardwalk/scripts.pory"
+# 389 "data/maps/ResortBoardwalk/scripts.pory"
 	.string "Cold drinks! You'll be glad of one\n"
 	.string "halfway.$"
 
 ResortBoardwalk_EventScript_DrinksStall_Text_1:
-# 376 "data/maps/ResortBoardwalk/scripts.pory"
+# 392 "data/maps/ResortBoardwalk/scripts.pory"
 	.string "Mind the sun!$"
 
 ResortBoardwalk_EventScript_SweetsStall_Text_0:
-# 390 "data/maps/ResortBoardwalk/scripts.pory"
+# 406 "data/maps/ResortBoardwalk/scripts.pory"
 	.string "Something sweet for the walk? Your\n"
 	.string "Pokémon look peckish, too.$"
 
 ResortBoardwalk_EventScript_SweetsStall_Text_1:
-# 393 "data/maps/ResortBoardwalk/scripts.pory"
+# 409 "data/maps/ResortBoardwalk/scripts.pory"
 	.string "Keep hold of it. The Wingull here have no\n"
 	.string "manners.$"
 

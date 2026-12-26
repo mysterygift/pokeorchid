@@ -330,8 +330,8 @@
 #define FLAG_MARLIN_UNIT1_DOOR       0x11A // Orchid W7: code 3 keyed in: Unit 3's fire door to Unit 1 is open (was FLAG_RECEIVED_CLEANSE_TAG)
 #define FLAG_MARLIN_SHIP_PAPERS      0x11B // Orchid W7: the foreman in Unit 1's office is beaten and the ship's papers are found (was FLAG_RECEIVED_FOCUS_BAND)
 #define FLAG_MARLIN_FRONT_OPEN       0x11C // Orchid W7: Unit 1's front shutter has been raised from inside, onto the Industrial Park (was FLAG_DECLINED_WALLY_BATTLE_MAUVILLE)
-#define FLAG_RECEIVED_DEVON_SCOPE            0x11D // FREE
-#define FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE  0x11E // FREE
+#define FLAG_CAUGHT_DEOXYS                   0x11D // Orchid G17: Normal Form caught. Until then it comes back to the crater (was FLAG_RECEIVED_DEVON_SCOPE)
+#define FLAG_DEOXYS_BEAT_SPEED               0x11E // Orchid G17: Speed Form beaten: Normal Form next, which can be caught (was FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE)
 #define FLAG_MET_DEVON_EMPLOYEE              0x11F // FREE
 #define FLAG_MET_RIVAL_RUSTBORO              0x120 // FREE
 #define FLAG_RECEIVED_SILK_SCARF             0x121 // FREE
@@ -355,10 +355,10 @@
 #define FLAG_UNOWN_VIAPOIS_AWAKE             0x133 // Orchid G13: Viapois Chamber has woken (Z and !) (was FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN)
 #define FLAG_RECEIVED_ALPH_KEY               0x134 // Orchid G13: the ring of Unown in the Heart left the Alph Key (was FLAG_MET_ARCHIE_SOOTOPOLIS)
 #define FLAG_TANOBY_DELTA_UNSEALED           0x135 // Orchid G13: the Alph Key has sunk the five slabs at Tanoby Delta (was FLAG_MET_MAXIE_SOOTOPOLIS)
-#define FLAG_MET_SCOTT_RUSTBORO              0x136 // FREE
-#define FLAG_WALLACE_GOES_TO_SKY_PILLAR      0x137 // FREE - vanilla: Set after speaking to Wallace within the Cave of Origin.
+#define FLAG_DEOXYS_BEAT_DEFENSE 0x136 // Orchid G17: Defense Form beaten: Speed next (was FLAG_MET_SCOTT_RUSTBORO)
+#define FLAG_DEOXYS_BEAT_ATTACK 0x137 // Orchid G17: Deoxys's Attack Form beaten in the crater: it comes back as Defense (was FLAG_WALLACE_GOES_TO_SKY_PILLAR)
 #define FLAG_RECEIVED_HM_WATERFALL           0x138
-#define FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS    0x139 // FREE
+#define FLAG_METEORITE_FELL 0x139 // Orchid G17: the meteorite has come down off Ruin Valley (after the Sevii arc): opens the crater (was FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS)
 #define FLAG_RECEIVED_AURORA_TICKET          0x13A
 #define FLAG_RECEIVED_MYSTIC_TICKET          0x13B
 #define FLAG_RECEIVED_OLD_SEA_MAP            0x13C
@@ -382,9 +382,9 @@
 #define NUM_WONDER_CARD_FLAGS                (1 + FLAG_WONDER_CARD_UNUSED_17 - FLAG_RECEIVED_AURORA_TICKET)
 
 #define FLAG_MIRAGE_TOWER_VISIBLE            0x14E
-#define FLAG_CHOSE_ROOT_FOSSIL               0x14F // FREE
-#define FLAG_CHOSE_CLAW_FOSSIL               0x150 // FREE
-#define FLAG_RECEIVED_POWDER_JAR             0x151 // FREE
+#define FLAG_RECEIVED_WISH_TAG 0x14F // Orchid G17: the old woman on the Boardwalk has given the Wish Tag (was FLAG_CHOSE_ROOT_FOSSIL)
+#define FLAG_CAUGHT_JIRACHI 0x150 // Orchid G17: caught at the White Rock. Until then it comes back whenever the Tag is shown (was FLAG_CHOSE_CLAW_FOSSIL)
+#define FLAG_WILD_NO_CATCHING 0x151 // Orchid G17: WE_FLAG_NO_CATCHING: Poke Balls refused, for Deoxys's first three Forms. Cleared after a whiteout too (was FLAG_RECEIVED_POWDER_JAR)
 
 #define FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER 0x152
 
