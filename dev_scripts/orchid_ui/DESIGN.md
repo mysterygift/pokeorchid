@@ -420,7 +420,13 @@ preview, multi-move (icons line up with the box sprites), MOVE ITEMS (give from 
 give), deposit, and Continue BOX operations. MARK moved into the dock afterwards (owner picked "A", 2026-12-26):
 the four marks as buttons, 7 x 7 glyphs centred on the face, white when set, over OK / CANCEL; A toggles, OK keeps,
 CANCEL or B leaves them as they were. The PC no longer uses the vanilla markings popup (the Rotom Phone's
-conditions page still does, so `mon_markings.c` stays). Still vanilla: the box naming screen (the shared naming
+conditions page still does, so `mon_markings.c` stays). Wells (owner 2026-12-26, "on the pc it should match the
+Pokédex"): the box spots and party slots are Habitats' white wells (ink rim, shade top-left lip, white bottom-right),
+the cursor's gold; the box colour is now the floor between the wells. Spots round one row more than Habitats'
+radius 3 (`SPOT_CORNER`) so the top-left one clears the panel's slanted ends. The cursor sprite is the gold well's
+inside at priority 2 under the icons (`RING`, `RING_FLASH`); while moving several it is the gold outline
+(`CHIP_RING`, also the colour swatches' ring) at priority 0, since a filled well would cover the multi-move layer.
+ROM: -1,376 bytes (the wells repeat and flip more than the strips did). Still vanilla: the box naming screen (the shared naming
 screen). Removed with
 it: round 3's `export_pc.py`, `mock_pc.py`, `anim_pc.py`, `graphics/pokemon_storage/orchid/`,
 `pokemon_storage_orchid.h`, the chevron and chooser sprites, every vanilla PC graphic (scrolling background,

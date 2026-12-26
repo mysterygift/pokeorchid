@@ -233,7 +233,8 @@ enum {
     CURSOR_ANIM_STILL,
     CURSOR_ANIM_OPEN,
     CURSOR_ANIM_FIST,
-    CURSOR_ANIM_FLASH, // Orchid: the ring flashes when a Pokémon is picked up or put down
+    CURSOR_ANIM_FLASH, // Orchid: the gold well flashes when a Pokémon is picked up or put down
+    CURSOR_ANIM_CHIP,  // Orchid: a gold ring round a colour swatch (the box colour picker)
 };
 
 // Special box ids for the choose box menu
@@ -4092,9 +4093,12 @@ static void OrchidPC_UpdateRing(void)
     if (sStorage->cursorSprite == NULL)
         return;
     sStorage->cursorSprite->invisible = sStorage->opcRingHidden || !OrchidPC_IsRingArea(sCursorArea, sCursorPosition);
-    // under the box icons; over the multi-move layer while selecting several
+    // a gold well under the box icons; a gold ring over the multi-move layer while moving several
     sStorage->cursorSprite->oam.priority = (sStorage->inBoxMovingMode != MOVE_MODE_NORMAL) ? 0 : 2;
     sStorage->cursorSprite->subpriority = 21;
+    if (sStorage->opcDockMode != OPC_DOCK_COLOUR
+     && (sStorage->cursorSprite->animNum != CURSOR_ANIM_FLASH || sStorage->cursorSprite->animEnded))
+        StartCursorAnim(CURSOR_ANIM_STILL);
 }
 
 // ---- hold markers: the held-item marker in the info column; MOVE ITEMS marks every Pokémon holding one
@@ -4451,6 +4455,7 @@ static void OrchidPC_ColourPickerRing(void)
     sStorage->cursorSprite->oam.priority = 0;
     sStorage->cursorSprite->subpriority = 0;
     sStorage->cursorSprite->invisible = FALSE;
+    StartSpriteAnim(sStorage->cursorSprite, CURSOR_ANIM_CHIP);
 }
 
 static void OrchidPC_ColourPickerOpen(void)
@@ -4472,6 +4477,7 @@ static void OrchidPC_ColourPickerClose(void)
     u16 x, y;
 
     OrchidPC_ShowDock(OPC_DOCK_OFF, 0);
+    StartSpriteAnim(sStorage->cursorSprite, CURSOR_ANIM_STILL);
     OrchidPC_LoadBoxColour(OrchidPC_GetBoxColour(StorageGetCurrentBox()), OPC_BG_BOX + sStorage->wallpaperOffset);
     GetCursorCoordsByPos(sCursorArea, sCursorPosition, &x, &y);
     sStorage->cursorSprite->x = x;
@@ -6040,6 +6046,7 @@ static void InitCursor(void)
     CreateCursorSprites();
     sStorage->cursorPrevHorizPos = 1;
     sStorage->inBoxMovingMode = MOVE_MODE_NORMAL;
+    OrchidPC_UpdateRing();      // the gold well goes under the icons now the moving mode is known
     TryRefreshDisplayMon();
 }
 
@@ -6049,6 +6056,7 @@ static void InitCursorOnReopen(void)
     ReshowDisplayMon();
     sStorage->cursorPrevHorizPos = 1;
     sStorage->inBoxMovingMode = MOVE_MODE_NORMAL;
+    OrchidPC_UpdateRing();
     if (sIsMonBeingMoved)
     {
         sStorage->movingMon = sSavedMovingMon;
@@ -8054,14 +8062,15 @@ static void SpriteCB_CursorShadow(struct Sprite *sprite)
     }
 }
 
-// Orchid: the cursor is a gold ring (32x32: normal, flash) hugging the slot lip, plus the lift shadow
+// Orchid: the cursor is a gold well under the box icon (32x32: normal, flash; a ring for the colour swatches),
+// plus the lift shadow
 static void CreateCursorSprites(void)
 {
     u16 x, y;
     u8 spriteId;
     struct SpriteSheet spriteSheets[] =
     {
-        {gOrchidPcBw2Obj_Gfx + OPC_OBJ_RING * TILE_SIZE_4BPP, 32 * TILE_SIZE_4BPP, GFXTAG_CURSOR},
+        {gOrchidPcBw2Obj_Gfx + OPC_OBJ_RING * TILE_SIZE_4BPP, (OPC_OBJ_SHADOW - OPC_OBJ_RING) * TILE_SIZE_4BPP, GFXTAG_CURSOR},
         {gOrchidPcBw2Obj_Gfx + OPC_OBJ_SHADOW * TILE_SIZE_4BPP, 2 * TILE_SIZE_4BPP, GFXTAG_CURSOR_SHADOW},
         {gOrchidPcBw2Obj_Gfx + OPC_OBJ_HOLD_TAG * TILE_SIZE_4BPP, TILE_SIZE_4BPP, GFXTAG_HOLD_TAG},
         {}
@@ -8087,8 +8096,13 @@ static void CreateCursorSprites(void)
     };
     static const union AnimCmd sAnim_Cursor_Flash[] =
     {
-        ANIMCMD_FRAME(16, OPC_FLASH_FRAMES),
+        ANIMCMD_FRAME(OPC_OBJ_RING_FLASH - OPC_OBJ_RING, OPC_FLASH_FRAMES),
         ANIMCMD_FRAME(0, 5),
+        ANIMCMD_END
+    };
+    static const union AnimCmd sAnim_Cursor_Chip[] =
+    {
+        ANIMCMD_FRAME(OPC_OBJ_CHIP_RING - OPC_OBJ_RING, 5),
         ANIMCMD_END
     };
 
@@ -8099,6 +8113,7 @@ static void CreateCursorSprites(void)
         [CURSOR_ANIM_OPEN]   = sAnim_Cursor_Still,
         [CURSOR_ANIM_FIST]   = sAnim_Cursor_Still,
         [CURSOR_ANIM_FLASH]  = sAnim_Cursor_Flash,
+        [CURSOR_ANIM_CHIP]   = sAnim_Cursor_Chip,
     };
 
     static const struct SpriteTemplate sSpriteTemplate_Cursor =
@@ -8178,7 +8193,10 @@ static void GetCursorBoxColumnAndRow(u8 *column, u8 *row)
 
 static void StartCursorAnim(u8 animNum)
 {
-    StartSpriteAnim(sStorage->cursorSprite, animNum);
+    // Orchid: every cursor pose is the gold well, or the ring while moving several (a well would cover them)
+    if (animNum != CURSOR_ANIM_FLASH && sStorage->inBoxMovingMode != MOVE_MODE_NORMAL)
+        animNum = CURSOR_ANIM_CHIP;
+    StartSpriteAnimIfDifferent(sStorage->cursorSprite, animNum);
 }
 
 static void SetCursorPriorityTo1(void)
