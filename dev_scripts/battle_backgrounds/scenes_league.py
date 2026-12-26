@@ -2,15 +2,19 @@
 
 The four rooms share one plan (data/maps/EverGrandeCity_*Room, gTileset_EliteFour): the blue back wall with its
 panel seams, red lights and the row of cyan lamps along its foot, the League emblem over the far door, a darker row of
-floor tiles along the wall, the tiled floor in the room's own colour with the cream court lines and the half-coloured
-ring in the middle, and the two tall eight-sided pillars either side of the court, each room's in its own finish.
-The camera stands at the challenger's end of the court and looks north at the door, which is moved right of the
-enemy so that it shows. Only the floor colours, the ring and the pillars change from room to room:
+floor tiles along the wall, and the court: a platform in the room's own colour, with the cream court lines and the
+half-coloured ring in the middle. Either side of the court an eight-sided hole in the platform shows the layer beneath,
+each room's in its own finish (the map's hexagons are these holes, not pillars). The camera stands at the challenger's
+end of the court and looks north at the door, which is moved right of the enemy so that it shows:
 
-  Room 1 (Siya)   tan floor, navy pillars full of yellow light slats      (EverGrandeCity_SidneysRoom)
-  Room 2 (Fue)    mauve floor, dark pillars of mossy stone                 (EverGrandeCity_PhoebesRoom)
-  Room 3 (Stern)  pale lilac floor, pillars of glass panes                 (EverGrandeCity_GlaciasRoom)
-  Room 4 (Mawray) orange floor, pillars of grey spikes rimmed in red       (EverGrandeCity_DrakesRoom)
+  Room 1 (Siya)   tan floor over rows of yellow light slats      (EverGrandeCity_SidneysRoom)
+  Room 2 (Fue)    mauve floor over mossy stone                   (EverGrandeCity_PhoebesRoom)
+  Room 3 (Stern)  pale lilac floor over blocks of ice            (EverGrandeCity_GlaciasRoom)
+  Room 4 (Mawray) orange floor over grey spikes rimmed in red    (EverGrandeCity_DrakesRoom)
+
+Rooms 1-3 are still Hoenn's (Dark, Ghost, Ice), so each also has a rethemed mockup for its member's type: Ghost
+(dusk-violet floor over old slabs, mist and will-o'-wisps), Fire (warm basalt over lava) and Steel (riveted grey over
+plates and girders). Room 4 is Dragon already.
 
 The Champion's room (EverGrandeCity_ChampionsRoom) is the eight-sided glass hall: the raised pale teal platform
 with its white rim, the glass walls in grey-green above and teal below on a navy grid, and the white steps up to
@@ -24,6 +28,7 @@ import bbkit as B
 from bbkit import BArt, H, W, _h, noise, sx
 from scenes_tosa_more import clearance
 from scenes_tosa_towns import autofit, keep_pads, put_back
+from world import fbm
 
 # The League's blue wall, lamps and emblem door: the same in every room (gTileset_EliteFour)
 WALL = dict(wl="417ba4", wd="414a6a", wm="316a7b", lc="4ab4d5", ll="7bc5f6", lw="ffffff", lg="cddeee",
@@ -127,12 +132,17 @@ def emblem_door(a, c, x0, w=2.6, h=3.6, y0=0.0, z=WZ - .05):
     c.box(x0 - w / 2 + .3, y0 + h, z - .3, x0 + w / 2 - .3, y0 + h + .25, z, lambda *_: "lc", None, None, lambda *_: "ll")
 
 
-def room_floor(a, c, court, ring):
+def room_floor(a, c, court, ring, holes=()):
     """The tiled floor: each half square a pale cell with a darker outline; the darker row along the wall; the cream
     court lines and the half-coloured ring at the court's middle (court = x0, x1, z0, z1; ring = (x, z, r))."""
     cx, cz, R = ring
 
     def floor(x, z, px):
+        for P in holes:
+            if P.inside(x, z):
+                return None
+            if P.inside(x, z, max(.1, px * 1.1)):
+                return "wd"                                       # the navy rim round each hole
         if z > WZ - S:                                            # the darker row along the wall's foot
             u, v = (x + 100) % (S / 2), (z + 100) % (S / 2)
             if min(u, v, S / 2 - u, S / 2 - v) < max(.07, px * 1.2):
@@ -167,115 +177,223 @@ def room_floor(a, c, court, ring):
     c.ground(0, floor, 200)
 
 
-def octo_pillar(a, c, x0, z0, wid, dep, hgt, face, cap, ch=.5):
-    """One of the tall eight-sided pillars: a front face, two chamfers and the sides (all painted by face(s, t, px, side)),
-    a navy outline, and the cap (cap = band, bevel, highlight colours)."""
-    x1, z1 = x0 + wid, z0 + dep
-    pts = [(x0 + ch, z0), (x1 - ch, z0), (x1, z0 + ch), (x1, z1 - ch), (x1 - ch, z1), (x0 + ch, z1), (x0, z1 - ch), (x0, z0 + ch)]
+class Pit:
+    """One of the eight-sided holes either side of the court. The court is a platform; through each hole the layer
+    beneath it shows (the spikes, the mossy bricks, the ice and so on), with the hole's own walls round it: a navy
+    rim, then the floor slab's edge and the grey wall below (gTileset_EliteFour draws these as the hexagon's cap)."""
+
+    def __init__(self, x0, z0, x1, z1, depth=1.6, ch=1.2):
+        self.x0, self.z0, self.x1, self.z1, self.D, self.ch = x0, z0, x1, z1, depth, ch
+
+    def inside(self, x, z, grow=0.0):
+        x0, z0, x1, z1, ch = self.x0 - grow, self.z0 - grow, self.x1 + grow, self.z1 + grow, self.ch
+        if not (x0 <= x <= x1 and z0 <= z <= z1):
+            return False
+        return min((x - x0) + (z - z0), (x1 - x) + (z - z0), (x - x0) + (z1 - z), (x1 - x) + (z1 - z)) >= ch
+
+    def corners(self):
+        x0, z0, x1, z1, ch = self.x0, self.z0, self.x1, self.z1, self.ch
+        return [(x0 + ch, z0), (x1 - ch, z0), (x1, z0 + ch), (x1, z1 - ch), (x1 - ch, z1), (x0 + ch, z1), (x0, z1 - ch), (x0, z0 + ch)]
+
+
+def pit(a, c, P, bottom, extras=None):
+    """The hole's walls (seen from inside) and what lies at its bottom: bottom(x, z, px) paints the lower layer;
+    extras(c, P) adds anything standing on it."""
+    D = P.D
+    pts = P.corners()
     for side, (p, q) in enumerate(zip(pts, pts[1:] + pts[:1])):
-        if side in (4, 5, 6):                                     # the back faces never show
-            continue
-        L = math.hypot(q[0] - p[0], q[1] - p[1])
+        lit = side in (5, 6, 7)                                   # the far and left walls catch the light
 
-        def paint(s_, t, px, side=side, L=L):
-            if s_ < max(.06, px) or L - s_ < max(.06, px) or t < max(.08, px):
+        def paint(s_, t, px, lit=lit):
+            if t > D - max(.08, px):
                 return "wd"
-            if t > hgt - .7:
-                if t > hgt - .1:
-                    return "wd"
-                return cap[0] if t > hgt - .38 else (cap[2] if side in (0, 7) and t > hgt - .5 else cap[1])
-            return face(s_ if side != 7 else s_ - L, t, px, side)
-        c.quad((p[0], 0, p[1]), (q[0] - p[0], 0, q[1] - p[1]), (0, hgt, 0), paint)
-    # the cap seen from above
-    def top(s_, t, px):
-        X, Z = x0 + s_, z0 + t
-        if (X - x0) + (Z - z0) < ch or (x1 - X) + (Z - z0) < ch or (X - x0) + (z1 - Z) < ch or (x1 - X) + (z1 - Z) < ch:
-            return None
-        if min(X - x0, x1 - X, Z - z0, z1 - Z) < max(.08, px):
-            return "wd"
-        return cap[1]
-    c.quad((x0, hgt, z0), (wid, 0, 0), (0, 0, dep), top)
+            if t > D - .3:
+                return "cp0"
+            if t < max(.06, px):
+                return "wd"
+            return "cp2" if lit and t > D - .42 else "cp1"
+        c.quad((p[0], -D, p[1]), (q[0] - p[0], 0, q[1] - p[1]), (0, D, 0), paint)
+    c.ground(-D, lambda x, z, px: bottom(x, z, px) if P.inside(x, z) else None, 200)
+    if extras:
+        extras(c, P)
 
 
-# ------------------------------------------------------------------ the pillars' finishes
-def slats(s_, t, px, side):
-    """Room 1: navy, packed with yellow light slats in columns, some lit."""
-    col = int((s_ + 10) / .32)
-    if (s_ + 10) % .32 < max(.08, px):
+def pit_spots(P, step, seed, jitter=.25, margin=.35):
+    """Points on a grid across the bottom of a hole, a little shuffled."""
+    out = []
+    z = P.z0 + margin
+    row = 0
+    while z < P.z1 - margin:
+        x = P.x0 + margin + (step / 2 if row % 2 else 0)
+        while x < P.x1 - margin:
+            jx, jz = (_h(int(x * 10), row, seed) - .5) * jitter, (_h(int(x * 10), row, seed + 1) - .5) * jitter
+            if P.inside(x + jx, z + jz, -margin):
+                out.append((x + jx, z + jz))
+            x += step
+        z += step * .8
+        row += 1
+    return out
+
+
+# ------------------------------------------------------------------ what lies beneath (the rooms as they are)
+def slats(x, z, px):
+    """Room 1: navy, packed with rows of yellow light slats, some lit."""
+    row = int((z + 100) / .32)
+    if (z + 100) % .32 < max(.1, px * 1.2):
         return "pk"
-    row = int(t / .16)
-    if t % .16 < max(.06, px * .8):
-        return "pk"
-    q = _h(col, row, 5)
-    lvl = _h(col, 0, 9) * 2.2 + .4
-    if t < lvl:
-        return "py" if q > .55 and side == 0 else "pd"
+    col = int((x + 100 + row % 3 * .3) / .9)
+    u = (x + 100 + row % 3 * .3) % .9
+    ln = .25 + .6 * _h(col, row, 5)
+    if u < ln:
+        return "py" if _h(col, row, 7) > .6 else "pd"
     return "pk"
 
 
-def mossy(s_, t, px, side):
+def mossy(x, z, px):
     """Room 2: dark stone blocks, mossy at the joints, with dark hollows."""
-    row = int(t / .42)
+    row = int((z + 100) / .5)
     off = .45 if row % 2 else 0
-    col = int((s_ + 10 + off) / .9)
-    u, v = (s_ + 10 + off) % .9, t % .42
-    hole = _h(col, row, 3) > .78
-    if u < max(.07, px) or v < max(.07, px):
-        return "pm" if _h(col, row, 8) > .55 else "pk"
-    if hole:
-        return "pk"
-    if v > .3 and _h(col * 3 + int(u * 8), row, 11) > .6:
-        return "pm"
-    return "ps" if side == 0 else "pd"
-
-
-def glass(s_, t, px, side):
-    """Room 3: panes of pale glass in a teal frame, with diagonal shine."""
-    u, v = (s_ + 10) % .8, t % .75
+    col = int((x + 100 + off) / .9)
+    u, v = (x + 100 + off) % .9, (z + 100) % .5
     if u < max(.08, px) or v < max(.08, px):
-        return "pf"
-    d = (u + v) % .5
-    if d < .07:
-        return "pg"
-    if .14 < d < .18:
-        return "pd" if side else "pt"
-    return "ps" if side == 0 else "pd"
+        return "pm" if _h(col, row, 8) > .5 else "pk"
+    if _h(col, row, 3) > .8:
+        return "pk"
+    if v > .36 and _h(col * 3 + int(u * 8), row, 11) > .55:
+        return "pm"
+    return "ps" if _h(col, row, 4) > .4 else "pd"
 
 
-def spikes(s_, t, px, side):
-    """Room 4: overlapping grey spikes, like scales, each rimmed in red at the foot, on navy."""
-    row = int(t / .55)
-    off = .35 if row % 2 else 0
-    u = (s_ + 10 + off) % .7 - .35
-    v = (t % .55) / .55                                           # 0 at the foot of a spike, 1 at its tip
-    w = .33 * (1 - v)
-    if abs(u) < w:
-        if v < .12:
-            return "pr"
-        if u < -w * .3:
-            return "pg" if side == 0 else "ps"
-        return "ps" if u < w * .4 else "pd"
+def ice_floor(x, z, px):
+    return "pf"
+
+
+def ice_blocks(c, P):
+    """Room 3: blocks of pale ice in a teal frame, with diagonal shine."""
+    def face(s_, t, px, lit):
+        if s_ < max(.06, px) or t < max(.06, px) or .86 - s_ < max(.06, px) or .6 - t < max(.06, px):
+            return "pf"
+        d = (s_ + t) % .5
+        if d < .07:
+            return "pg"
+        if .14 < d < .18:
+            return "pt"
+        return "ps" if lit else "pd"
+    for x, z in pit_spots(P, .95, 21, 0, .5):
+        y0 = -P.D
+        c.box(x - .43, y0, z - .43, x + .43, y0 + .6, z + .43,
+              lambda s_, t, px: face(s_, t, px, True), lambda s_, t, px: face(s_, t, px, False),
+              lambda s_, t, px: face(s_, t, px, False), lambda s_, t, px: "pg" if (s_ + t) % .6 < .08 else "ps")
+
+
+def spike_floor(x, z, px):
     return "pk"
+
+
+def spike_cones(c, P):
+    """Room 4: rows of grey spikes, red at the foot, on navy."""
+    for x, z in sorted(pit_spots(P, .8, 4), key=lambda q: -q[1]):
+        y0 = -P.D
+        c.tube((x, y0, z), (x, y0 + .15, z), .34, .3, ["pr", "pr", "pr"])
+        c.tube((x, y0 + .15, z), (x, y0 + .8, z), .3, .02, ["pd", "ps", "pg"])
+
+
+# ------------------------------------------------------------------ what lies beneath (the rooms rethemed)
+def ghost_floor(x, z, px):
+    """Ghost: old dark stone slabs, mist lying in the hollows."""
+    u, v = (x + 100) % 1.1, (z + 100) % .8
+    if u < max(.07, px) or v < max(.07, px):
+        return "pk"
+    if fbm(x * 1.3, z * 1.3, 5) > .58:
+        return "pm"
+    return "ps" if _h(int((x + 100) / 1.1), int((z + 100) / .8), 3) > .45 else "pd"
+
+
+def ghost_fires(c, P):
+    """Will-o'-wisps over the slabs, and a few leaning stone tablets."""
+    spots = pit_spots(P, 1.3, 13, .6, .5)
+    for k, (x, z) in enumerate(sorted(spots, key=lambda q: -q[1])):
+        y0 = -P.D
+        if k % 3 == 1:                                            # a stone tablet
+            c.box(x - .25, y0, z - .08, x + .25, y0 + .6, z + .08, lambda s_, t, px: "py" if t > .62 else "pg",
+                  lambda *_: "py", lambda *_: "py", lambda *_: "pg")
+            continue
+        h = .3 + .2 * _h(k, 1, 9)
+        y = y0 + .3 + .25 * _h(k, 2, 9)
+        c.tube((x, y, z), (x, y + h, z), .17, .02, ["gw0", "gw1", "gw2"])
+
+
+def lava(x, z, px):
+    """Fire: dark crust plates floating on glowing lava."""
+    n = fbm(x * .9, z * 1.4, 8)
+    if n > .56:
+        return "pk" if n > .6 else "pd"
+    if n > .52:
+        return "fl1"
+    if n > .44:
+        return "fl2"
+    return "fl3" if fbm(x * 2.2, z * 2.6, 9) > .5 else "fl2"
+
+
+def steel_floor(x, z, px):
+    """Steel: riveted plates."""
+    u, v = (x + 100) % 1.2, (z + 100) % 1.2
+    if u < max(.07, px) or v < max(.07, px):
+        return "pk"
+    if px < .07 and min(abs(u - .2), abs(u - 1.0)) < .07 and min(abs(v - .2), abs(v - 1.0)) < .07:
+        return "pg"
+    return "ps" if (int((x + 100) / 1.2) + int((z + 100) / 1.2)) % 2 else "pd"
+
+
+def girders(c, P):
+    """Steel: I-beams laid across the plates, and a few stacked blocks."""
+    y0 = -P.D
+    for k, z in enumerate((P.z0 + 1.4, P.z0 + 3.2, P.z1 - 1.0)):
+        c.box(P.x0 - .2, y0, z - .22, P.x1 + .2, y0 + .4, z + .22,
+              lambda s_, t, px: "pk" if .12 < t < .33 else "ps", lambda *_: "pd", lambda *_: "pd",
+              lambda s_, t, px: "pg" if abs(t - .22) < max(.05, px) else "ps")
+    for x, z in ((P.x0 + 2.4, P.z0 + 2.3), (P.x0 + 4.2, P.z1 - 2.0)):
+        c.box(x - .45, y0, z - .45, x + .45, y0 + .7, z + .45,
+              lambda s_, t, px: "pk" if min(s_, t, .9 - s_, .7 - t) < max(.06, px) else "ps",
+              lambda *_: "pd", lambda *_: "pd", lambda s_, t, px: "pg" if min(s_, t, .9 - s_, .9 - t) < .14 else "ps")
 
 
 ROOMS = dict(
+    # as they are in the maps
     sidney=dict(floor=dict(t0="8b6241", t1="a48352", t2="c59462", t3="cda473", ln="eeeebd", cg="a4a4a4",
                            rf0="949c9c", rf1="a4a4a4"),
-                pill=dict(pk="31314a", pd="7b7b31", py="d5d531"), face=slats,
-                cap=("8b6241", "949c9c", "e6eeee"), sat=.30),
+                pill=dict(pk="31314a", pd="7b7b31", py="d5d531"), bottom=slats,
+                cap=("8b6241", "949c9c", "e6eeee")),
     phoebe=dict(floor=dict(t0="835a62", t1="94737b", t2="a47bac", t3="b48bbd", ln="eeeebd", cg="d5836a",
                            rf0="bd836a", rf1="d5836a"),
-                pill=dict(pk="31314a", pd="5a5a41", ps="7b7b62", pm="73a429"), face=mossy,
-                cap=("835a62", "bd836a", "e6ded5"), sat=.28),
+                pill=dict(pk="31314a", pd="5a5a41", ps="7b7b62", pm="73a429"), bottom=mossy,
+                cap=("835a62", "bd836a", "e6ded5")),
     glacia=dict(floor=dict(t0="94a4bd", t1="a4acd5", t2="bdc5ff", t3="cdd5ff", ln="eeffff", cg="73a4ac",
                            rf0="629c9c", rf1="73a4ac"),
-                pill=dict(pf="629c9c", pd="a4acd5", ps="bdd5ee", pg="eeffff", pt="41a4b4"), face=glass,
-                cap=("94a4bd", "629c9c", "bdd5ee"), sat=.24),
+                pill=dict(pf="629c9c", pd="a4acd5", ps="bdd5ee", pg="eeffff", pt="41a4b4"), bottom=ice_floor,
+                extras=ice_blocks, cap=("94a4bd", "629c9c", "bdd5ee")),
     drake=dict(floor=dict(t0="a45252", t1="b4625a", t2="e67341", t3="ff7341", ln="6a7b8b", cg="94a441",
                           rf0="c5cd00", rf1="dede00"),
-               pill=dict(pk="414a6a", pd="6a7b8b", ps="a4a49c", pg="d5d5cd", pr="e67341"), face=spikes,
-               cap=("a45252", "c5cd00", "d5d5cd"), sat=.34, pad_hi="t3"),   # its court lines are grey
+               pill=dict(pk="414a6a", pd="6a7b8b", ps="a4a49c", pg="d5d5cd", pr="e67341"), bottom=spike_floor,
+               extras=spike_cones, cap=("a45252", "c5cd00", "d5d5cd"), pad_hi="t3"),   # its court lines are grey
+    # rethemed to the members' types
+    ghost=dict(floor=dict(t0="4c4468", t1="5c547c", t2="746a94", t3="8478a4", ln="d8d0f0", cg="a494cc",
+                          rf0="3c3858", rf1="4c4468"),
+               pill=dict(pk="2c2c44", pd="44445c", ps="54546c", pm="7c7898", pg="8c8c9c", py="6c6c7c",
+                         gw0="8c64c4", gw1="b494e8", gw2="e8e0fc"), bottom=ghost_floor, extras=ghost_fires,
+               cap=("4c4468", "6c6c84", "a4a4bc")),
+    fire=dict(floor=dict(t0="5c4848", t1="6c5854", t2="8c7468", t3="a0887c", ln="f0cc94", cg="e0743c",
+                         rf0="c44c30", rf1="e0743c"),
+              pill=dict(pk="4c3434", pd="6c4038", fl1="c84c2c", fl2="ec8034", fl3="f8c45c"), bottom=lava,
+              cap=("5c4848", "7c6c68", "b4a49c")),
+    steel=dict(floor=dict(t0="6c7484", t1="848c9c", t2="a4acb8", t3="bcc4cc", ln="eef2f6", cg="5c6c84",
+                          rf0="4c5c78", rf1="6c7c94"),
+               pill=dict(pk="3c4454", pd="646c7c", ps="8c94a4", pg="c4ccd8"), bottom=steel_floor, extras=girders,
+               cap=("6c7484", "949cac", "d4dae2")),
 )
+
+LEFT_PIT = Pit(-11.5, 7.2, -3.4, 14.2, depth=.9, ch=1.5)
+RIGHT_PIT = Pit(14.5, 7.2, 22.6, 14.2, depth=.9, ch=1.5)          # past the picture's right edge
 
 
 def elite_room(key, name):
@@ -291,12 +409,10 @@ def elite_room(key, name):
     ex, ez = ground_at(c, sx(176), 63)
     px_, pz = ground_at(c, sx(66), 117)
     mx, mz = (ex + px_) / 2, (ez + pz) / 2
-    court = (mx - 7.6, mx + 7.6, pz - 2.0, ez + 2.4)
-    room_floor(a, c, court, (mx, mz, 1.9))
-    # the two pillars either side of the court, the right one half off the picture
-    # the two pillars either side of the court; only the left one shows (the right one is past the picture's edge)
-    for x0 in (-8.0, 11.0):
-        octo_pillar(a, c, x0, 9.0, 2.6, 4.2, 4.4, R["face"], ("cp0", "cp1", "cp2"))
+    court = (LEFT_PIT.x1 + .9, mx + 7.6, pz - 2.0, ez + 2.4)
+    room_floor(a, c, court, (mx, mz, 1.9), holes=(LEFT_PIT, RIGHT_PIT))
+    for P in (LEFT_PIT, RIGHT_PIT):
+        pit(a, c, P, R["bottom"], R.get("extras"))
     fl = R["floor"]
     B.draw_pads(a, c, ("t0", "t1", "t2", "t3", R.get("pad_hi", "ln")))
     B.pad_rims(a, "t0", "t0")
@@ -308,23 +424,38 @@ def elite_room(key, name):
 
 
 def sidney_room():
-    """Room 1, Siya's: the tan floor and the navy pillars full of yellow light. Map: EverGrandeCity_SidneysRoom."""
+    """Room 1, Siya's, as it is: the tan floor, and rows of yellow light slats in the pits. Map: EverGrandeCity_SidneysRoom."""
     return elite_room("sidney", "Room 1")
 
 
 def phoebe_room():
-    """Room 2, Fue's: the mauve floor and the mossy stone pillars. Map: EverGrandeCity_PhoebesRoom."""
+    """Room 2, Fue's, as it is: the mauve floor over mossy stone. Map: EverGrandeCity_PhoebesRoom."""
     return elite_room("phoebe", "Room 2")
 
 
 def glacia_room():
-    """Room 3, Stern's: the pale lilac floor and the glass pillars. Map: EverGrandeCity_GlaciasRoom."""
+    """Room 3, Stern's, as it is: the pale lilac floor over blocks of ice. Map: EverGrandeCity_GlaciasRoom."""
     return elite_room("glacia", "Room 3")
 
 
 def drake_room():
-    """Room 4, Mawray's: the orange floor and the pillars of grey spikes. Map: EverGrandeCity_DrakesRoom."""
+    """Room 4, Mawray's: the orange floor over grey spikes. Map: EverGrandeCity_DrakesRoom. Already Dragon."""
     return elite_room("drake", "Room 4")
+
+
+def ghost_room():
+    """Room 1 rethemed for Siya (Ghost): a dusk-violet floor over old stone slabs, mist and will-o'-wisps."""
+    return elite_room("ghost", "Room 1")
+
+
+def fire_room():
+    """Room 2 rethemed for Fue (Fire): a warm basalt floor with red court lines over lava."""
+    return elite_room("fire", "Room 2")
+
+
+def steel_room():
+    """Room 3 rethemed for Stern (Steel): riveted steel-grey floor over plates, girders and blocks."""
+    return elite_room("steel", "Room 3")
 
 
 # ------------------------------------------------------------------ the Champion's room
@@ -400,16 +531,21 @@ def champion_room():
 
 
 PLACES = [
-    ("lg_room1", "League: Room 1 (Siya)", sidney_room),
-    ("lg_room2", "League: Room 2 (Fue)", phoebe_room),
-    ("lg_room3", "League: Room 3 (Stern)", glacia_room),
-    ("lg_room4", "League: Room 4 (Mawray)", drake_room),
+    ("lg_room1", "League: Room 1 (Siya) as it is", sidney_room),
+    ("lg_room1_ghost", "Room 1 rethemed: Ghost", ghost_room),
+    ("lg_room2", "League: Room 2 (Fue) as it is", phoebe_room),
+    ("lg_room2_fire", "Room 2 rethemed: Fire", fire_room),
+    ("lg_room3", "League: Room 3 (Stern) as it is", glacia_room),
+    ("lg_room3_steel", "Room 3 rethemed: Steel", steel_room),
+    ("lg_room4", "League: Room 4 (Mawray), already Dragon", drake_room),
     ("lg_champion", "League: Champion's room (Haru)", champion_room),
 ]
 
-SAT = dict(lg_room1=.36, lg_room2=.34, lg_room3=.30, lg_room4=.46, lg_champion=.26)
+SAT = dict(lg_room1=.36, lg_room2=.34, lg_room3=.30, lg_room4=.46, lg_champion=.26,
+           lg_room1_ghost=.30, lg_room2_fire=.38, lg_room3_steel=.16)
 
 # The rooms are indoor maps, so only map entries work for them (checked before the sections, indoor or not).
+# The rethemed rooms are mockups for now: whichever look is picked takes the room's map.
 WHERE = dict(
     lg_room1=["MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM"],
     lg_room2=["MAP_EVER_GRANDE_CITY_PHOEBES_ROOM"],
