@@ -1,0 +1,29 @@
+gTileset_ChanguAirport: 4 lamp/cone tiles + 0 ground-with-shadow tiles, 1 metatiles
+gTileset_ColdStorage: 4 lamp/cone tiles + 0 ground-with-shadow tiles, 1 metatiles
+gTileset_DesalinationPlant: 4 lamp/cone tiles + 0 ground-with-shadow tiles, 1 metatiles
+gTileset_DesalinationSite: 4 lamp/cone tiles + 0 ground-with-shadow tiles, 1 metatiles
+gTileset_KantuFallsBuilding: 4 lamp/cone tiles + 0 ground-with-shadow tiles, 1 metatiles
+gTileset_KantuFallsDigging: 4 lamp/cone tiles + 0 ground-with-shadow tiles, 1 metatiles
+gTileset_Lilycove: 13 lamp/cone tiles + 10 ground-with-shadow tiles, 12 metatiles
+gTileset_NightSafari: 8 lamp/cone tiles + 1 ground-with-shadow tiles, 4 metatiles
+gTileset_TosaPort: 17 lamp/cone tiles + 8 ground-with-shadow tiles, 9 metatiles
+gTileset_TosaReserveWells: 4 lamp/cone tiles + 0 ground-with-shadow tiles, 1 metatiles
+gTileset_TosaPort: the old lamps' 6 metatiles free 10 tiles used by nothing else
+gTileset_Lilycove: the old lamps' 6 metatiles free 8 tiles used by nothing else
+gTileset_NightSafari: the old lamps' 11 metatiles free 8 tiles used by nothing else
+TosaPort pal 12: slots added {}, lights [0, 12, 15], light colours by day [(184, 192, 208), (248, 248, 248)]
+Lilycove pal 6: slots added {10: (189, 189, 189), 11: (164, 164, 164), 12: (131, 131, 139), 13: (98, 98, 123)}, lights [0, 1, 2], light colours by day [(189, 189, 189), (255, 255, 255)]
+NightSafari pal 12: slots added {}, lights [0, 5, 6], light colours by day [(240, 240, 208), (216, 208, 160)]
+Tosa Port lamp colours -> pal 12 slots: {(184, 174, 189): 9, (144, 160, 176): 8, (160, 148, 167): 7, (111, 112, 132): 11, (88, 88, 112): 1, (64, 72, 104): 2, (176, 200, 208): 12, (248, 248, 248): 15}
+Timah lamp colours -> pal 6 slots: {(184, 174, 189): 10, (144, 160, 176): 11, (160, 148, 167): 6, (111, 112, 132): 12, (88, 88, 112): 13, (64, 72, 104): 5, (176, 200, 208): 1, (248, 248, 248): 2}
+Tosa Port jetty: (22,34) already has a top layer (0x3c0): merge
+Tosa Port jetty: (25,32) already has a top layer (0x3cb): merge
+Timah Gym steps: lamp foot (solid) moves from (19, 9) to (19, 10); (19, 9) becomes walk-behind pole
+Timah Gym steps: lamp foot (solid) moves from (23, 9) to (23, 10); (23, 9) becomes walk-behind pole
+Timah west: lamp foot (solid) moves from (15, 18) to (15, 19); (15, 18) becomes walk-behind pole
+Timah east: lamp foot (solid) moves from (34, 16) to (34, 17); (34, 16) becomes walk-behind pole
+Timah east: (34,17) already has a top layer (0x292): merge
+Timah south: lamp foot (solid) moves from (13, 29) to (13, 30); (13, 29) becomes walk-behind pole
+Timah south: lamp foot (solid) moves from (18, 34) to (18, 35); (18, 34) becomes walk-behind pole
+Timah south: lamp foot (solid) moves from (22, 27) to (22, 28); (22, 27) becomes walk-behind pole
+Timah south: lamp foot (solid) moves from (30, 30) to (30, 31); (30, 30) becomes walk-behind pole
