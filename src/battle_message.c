@@ -5,6 +5,7 @@
 #include "battle_ai_record.h"
 #include "battle_controllers.h"
 #include "battle_message.h"
+#include "battle_bg.h"
 #include "data/battle_orchid_ui.h"
 #include "battle_setup.h"
 #include "battle_special.h"
@@ -1646,8 +1647,9 @@ static const struct BattleWindowText sTextOnWindowsInfo_Normal[] =
     [B_WIN_MSG] = { // Orchid UI
         .fillValue = PIXEL_FILL(ORCHID_COL_WHITE),
         .fontId = FONT_NORMAL,
-        .x = 0,
-        .y = 0,
+        .x = ORCHID_MSG_TEXT_X,
+        .y = ORCHID_MSG_TEXT_Y,
+        .lineSpacing = ORCHID_MSG_LINE_SPACING, // 13 px between the two lines
         .speed = 1,
         .color.foreground = ORCHID_COL_INK,
         .color.background = ORCHID_COL_WHITE,
@@ -1657,8 +1659,9 @@ static const struct BattleWindowText sTextOnWindowsInfo_Normal[] =
     [B_WIN_ACTION_PROMPT] = { // Orchid UI
         .fillValue = PIXEL_FILL(ORCHID_COL_WHITE),
         .fontId = FONT_NORMAL,
-        .x = 0,
-        .y = 0,
+        .x = ORCHID_PROMPT_TEXT_X,
+        .y = ORCHID_PROMPT_TEXT_Y,
+        .lineSpacing = ORCHID_MSG_LINE_SPACING, // 13 px between the two lines
         .speed = 0,
         .color.foreground = ORCHID_COL_INK,
         .color.background = ORCHID_COL_WHITE,
@@ -1930,8 +1933,9 @@ static const struct BattleWindowText sTextOnWindowsInfo_KantoTutorial[] =
     [B_WIN_MSG] = { // Orchid UI
         .fillValue = PIXEL_FILL(ORCHID_COL_WHITE),
         .fontId = FONT_NORMAL,
-        .x = 0,
-        .y = 0,
+        .x = ORCHID_MSG_TEXT_X,
+        .y = ORCHID_MSG_TEXT_Y,
+        .lineSpacing = ORCHID_MSG_LINE_SPACING, // 13 px between the two lines
         .speed = 1,
         .color.foreground = ORCHID_COL_INK,
         .color.background = ORCHID_COL_WHITE,
@@ -1941,8 +1945,9 @@ static const struct BattleWindowText sTextOnWindowsInfo_KantoTutorial[] =
     [B_WIN_ACTION_PROMPT] = { // Orchid UI
         .fillValue = PIXEL_FILL(ORCHID_COL_WHITE),
         .fontId = FONT_NORMAL,
-        .x = 0,
-        .y = 0,
+        .x = ORCHID_PROMPT_TEXT_X,
+        .y = ORCHID_PROMPT_TEXT_Y,
+        .lineSpacing = ORCHID_MSG_LINE_SPACING, // 13 px between the two lines
         .speed = 0,
         .color.foreground = ORCHID_COL_INK,
         .color.background = ORCHID_COL_WHITE,
@@ -2215,8 +2220,9 @@ static const struct BattleWindowText sTextOnWindowsInfo_Arena[] =
     [B_WIN_MSG] = { // Orchid UI
         .fillValue = PIXEL_FILL(ORCHID_COL_WHITE),
         .fontId = FONT_NORMAL,
-        .x = 0,
-        .y = 0,
+        .x = ORCHID_MSG_TEXT_X,
+        .y = ORCHID_MSG_TEXT_Y,
+        .lineSpacing = ORCHID_MSG_LINE_SPACING, // 13 px between the two lines
         .speed = 1,
         .color.foreground = ORCHID_COL_INK,
         .color.background = ORCHID_COL_WHITE,
@@ -2226,8 +2232,9 @@ static const struct BattleWindowText sTextOnWindowsInfo_Arena[] =
     [B_WIN_ACTION_PROMPT] = { // Orchid UI
         .fillValue = PIXEL_FILL(ORCHID_COL_WHITE),
         .fontId = FONT_NORMAL,
-        .x = 0,
-        .y = 0,
+        .x = ORCHID_PROMPT_TEXT_X,
+        .y = ORCHID_PROMPT_TEXT_Y,
+        .lineSpacing = ORCHID_MSG_LINE_SPACING, // 13 px between the two lines
         .speed = 0,
         .color.foreground = ORCHID_COL_INK,
         .color.background = ORCHID_COL_WHITE,
@@ -3169,6 +3176,7 @@ static bool32 IsOrchidYesNoQuestion(const u8 *src)
 u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
 {
     u32 dstID = 0; // if they used dstID, why not use srcID as well?
+    const u8 *srcStart = src; // Orchid UI: src walks to the end below
     const u8 *toCpy = NULL;
     u8 text[max(max(max(32, TRAINER_NAME_LENGTH + 1), POKEMON_NAME_LENGTH + 1), ITEM_NAME_LENGTH)];
     u8 *textStart = &text[0];
@@ -3780,7 +3788,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
     dstID++;
 
     // Orchid UI: questions answered with the docked YES/NO wrap short so the dock doesn't cover them
-    BreakStringAutomatic(dst, IsOrchidYesNoQuestion(src) ? ORCHID_YESNO_MSG_WIDTH : BATTLE_MSG_MAX_WIDTH, BATTLE_MSG_MAX_LINES, fontId, SHOW_SCROLL_PROMPT);
+    BreakStringAutomatic(dst, IsOrchidYesNoQuestion(srcStart) ? ORCHID_YESNO_MSG_WIDTH : ORCHID_MSG_WIDTH, BATTLE_MSG_MAX_LINES, fontId, SHOW_SCROLL_PROMPT);
 
     return dstID;
 }
@@ -3944,6 +3952,10 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     struct TextPrinterTemplate printerTemplate;
     u8 speed;
 
+    // Orchid UI: the action menu and the YES/NO dock are drawn from their art, labels included
+    if ((windowId & ~B_WIN_COPYTOVRAM) == B_WIN_ACTION_MENU || (windowId & ~B_WIN_COPYTOVRAM) == B_WIN_YESNO)
+        return;
+
     if (windowId & B_WIN_COPYTOVRAM)
     {
         windowId &= ~B_WIN_COPYTOVRAM;
@@ -3952,6 +3964,7 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     else
     {
         FillWindowPixelBuffer(windowId, textInfo[windowId].fillValue);
+        OrchidTrayTextShade(windowId); // the box's shade along the window's bottom row
         copyToVram = TRUE;
     }
 

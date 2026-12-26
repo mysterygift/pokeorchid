@@ -224,7 +224,7 @@ enum {
     MB_UNUSED_DB,
     MB_UNUSED_DC,
     MB_UNUSED_DD,
-    MB_UNUSED_DE,
+    MB_CLIMB_CHAIN, // Orchid: a chain bolted down a cliff (Challenger's Trail), climbed without a Pokemon
     MB_UNUSED_DF,
     MB_PICTURE_BOOK_SHELF,
     MB_BOOKSHELF,

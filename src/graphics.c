@@ -1724,7 +1724,7 @@ const u16 gSatchelPocketIcons_Pal[] = INCGFX_U16("graphics/bag/pocket_icons.png"
 // Orchid UI kit: shared status pictograms (dev_scripts/orchid_ui/export_status.py)
 const u32 gOrchidStatusIcons_Gfx[] = INCGFX_U32("graphics/interface/orchid_status_icons.png", ".4bpp.smol");
 const u16 gOrchidStatusIcons_Pal[] = INCGFX_U16("graphics/interface/orchid_status_icons.png", ".gbapal");
-// Orchid UI: battle (dev_scripts/orchid_ui/export_battle.py)
+// Orchid UI: battle
 // U1a BW2 healthboxes (dev_scripts/orchid_ui/export_battle_bw2.py): 136x32 boxes stored in OBJ tile order
 const u32 gOrchidHealthboxPlayer_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_healthbox_player.png", ".4bpp");
 const u32 gOrchidHealthboxOpponent_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_healthbox_opponent.png", ".4bpp");
@@ -1738,23 +1738,15 @@ const u32 gOrchidHealthboxSafari_Gfx[] = INCGFX_U32("graphics/battle_interface/o
 const u32 gOrchidHealthboxPark_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_healthbox_park.png", ".4bpp"); // Orchid: Battle Garden
 const u32 gOrchidStatusPills_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_status_pills.png", ".4bpp.smol");
 const u16 gOrchidStatusPills_Pal[] = INCGFX_U16("graphics/battle_interface/orchid_status_pills.png", ".gbapal");
+// Orchid UI: battle tray, U1b (dev_scripts/orchid_ui/export_tray_bw2.py)
 const u32 gOrchidBattleTray_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_tray.png", ".4bpp.smol");
 const u32 gOrchidBattleTray_Tilemap[] = INCGFX_U32("graphics/battle_interface/orchid_tray.bin", ".smolTM");
 const u16 gOrchidBattleTray_Pal[] = INCGFX_U16("graphics/battle_interface/orchid_tray.pal", ".gbapal");
-const u16 gOrchidBattleTrayMoves_Pal[] = INCGFX_U16("graphics/battle_interface/orchid_tray_moves.pal", ".gbapal");
-const u32 gOrchidActionPanels_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_action_panels.png", ".4bpp");
-const u32 gOrchidMovePanels_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_move_panels.png", ".4bpp");
-const u32 gOrchidYesNoPanels_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_yesno_panels.png", ".4bpp");
-const u32 gOrchidActionFight_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_action_fight.png", ".4bpp");
-const u32 gOrchidActionSide_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_action_side.png", ".4bpp");
-const u16 gOrchidActionIcons_Pal[] = INCGFX_U16("graphics/battle_interface/orchid_action_fight.png", ".gbapal");
-const u32 gOrchidActionSafariBall_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_action_safari_ball.png", ".4bpp");
-const u32 gOrchidActionSafariSide_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_action_safari_side.png", ".4bpp");
-const u32 gOrchidMoveInfoPanel_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_moveinfo_panel.png", ".4bpp");
+const u16 gOrchidBattleTrayExt_Pal[] = INCGFX_U16("graphics/battle_interface/orchid_tray_ext.pal", ".gbapal");
+const u32 gOrchidBattleTrayPool_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_tray_pool.png", ".4bpp");
 const u32 gOrchidLineupBars_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_lineup_bars.png", ".4bpp", "-mwidth 4 -mheight 2");
-const u16 gOrchidLineupBars_Pal[] = INCGFX_U16("graphics/battle_interface/orchid_lineup_bars.png", ".gbapal"); // the direction-B box palette, until U1b
+const u16 gOrchidLineup_Pal[] = INCGFX_U16("graphics/battle_interface/orchid_lineup_bars.png", ".gbapal");
 const u32 gOrchidLineupBalls_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_lineup_balls.png", ".4bpp");
-const u16 gOrchidLineupBalls_Pal[] = INCGFX_U16("graphics/battle_interface/orchid_lineup_balls.png", ".gbapal");
 // Orchid UI: party (dev_scripts/orchid_ui/export_party.py)
 const u32 gOrchidPartySlots_Gfx[] = INCGFX_U32("graphics/party_menu/orchid_slots.png", ".4bpp");
 const u32 gOrchidPartyButtons_Gfx[] = INCGFX_U32("graphics/party_menu/orchid_buttons.png", ".4bpp");

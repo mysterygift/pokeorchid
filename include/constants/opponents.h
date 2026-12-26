@@ -127,26 +127,26 @@
 #define TRAINER_ASHFALL_KADE                101 // Orchid G15: Ashfall Cave B2F (was TRAINER_BROOKE_2)
 #define TRAINER_ASHFALL_GORRAN              102 // Orchid G15: Ashfall Cave B2F (was TRAINER_BROOKE_3)
 #define TRAINER_ASHFALL_SELA                103 // Orchid G15: Ashfall Cave B2F (was TRAINER_BROOKE_4)
-#define TRAINER_BROOKE_5                    104 // FREE
+#define TRAINER_HOLON_IVO                  104 // Orchid G16: Holon Research Tower 2F, by machine B (was TRAINER_BROOKE_5)
 #define TRAINER_SEVII_BRANDON                105
 #define TRAINER_SEVII_CLIFFORD               106
 #define TRAINER_HOLON_FABA                  107
 #define TRAINER_VALERIE_1                   108
 #define TRAINER_KUMAR                 109  // Railway Tunnels (was TRAINER_TASHA)
-#define TRAINER_VALERIE_2                   110 // FREE
-#define TRAINER_VALERIE_3                   111 // FREE
-#define TRAINER_VALERIE_4                   112 // FREE
-#define TRAINER_VALERIE_5                   113 // FREE
+#define TRAINER_DARIUS_TRAIL                 110 // Challenger's Trail cliff (was TRAINER_VALERIE_2)
+#define TRAINER_NUR_TRAIL                    111 // Challenger's Trail cliff (was TRAINER_VALERIE_3)
+#define TRAINER_CELESTE_TRAIL                112 // Challenger's Trail cliff (was TRAINER_VALERIE_4)
+#define TRAINER_GOPAL_TRAIL                  113 // Challenger's Trail 1F (was TRAINER_VALERIE_5)
 #define TRAINER_CINDY_1                     114
 #define TRAINER_DAPHNE                      115
 #define TRAINER_DESMOND               116  // Railway Tunnels (was TRAINER_GRUNT_SPACE_CENTER_2)
 #define TRAINER_HAFIZ                 117  // Railway Tunnels (was TRAINER_CINDY_2)
 #define TRAINER_BRIANNA                     118
 #define TRAINER_NAOMI                       119
-#define TRAINER_CINDY_3                     120 // FREE
-#define TRAINER_CINDY_4                     121 // FREE
-#define TRAINER_CINDY_5                     122 // FREE
-#define TRAINER_CINDY_6                     123 // FREE
+#define TRAINER_MARCUS_TRAIL                 120 // Challenger's Trail 1F (was TRAINER_CINDY_3)
+#define TRAINER_HAFIZ_TRAIL                  121 // Challenger's Trail 1F (was TRAINER_CINDY_4)
+#define TRAINER_SHIRIN_TRAIL                 122 // Challenger's Trail 2F (was TRAINER_CINDY_5)
+#define TRAINER_ONG_TRAIL                    123 // Challenger's Trail 2F (was TRAINER_CINDY_6)
 #define TRAINER_MARCUS                124  // Railway Tunnels (was TRAINER_MELISSA)
 #define TRAINER_WEI_JIE               125  // Railway Tunnels (was TRAINER_SHEILA)
 #define TRAINER_ZUL                   126  // Railway Tunnels (was TRAINER_SHIRLEY)
@@ -155,25 +155,25 @@
 #define TRAINER_BRIDGET                     129
 #define TRAINER_OLIVIA                      130
 #define TRAINER_TIFFANY                     131
-#define TRAINER_JESSICA_2                   132 // FREE
-#define TRAINER_JESSICA_3                   133 // FREE
-#define TRAINER_JESSICA_4                   134 // FREE
-#define TRAINER_JESSICA_5                   135 // FREE
+#define TRAINER_ARJUN_TRAIL                  132 // Challenger's Trail 2F (was TRAINER_JESSICA_2)
+#define TRAINER_ZHI_HAO_TRAIL                133 // Challenger's Trail 3F (was TRAINER_JESSICA_3)
+#define TRAINER_RIZAL_TRAIL                  134 // Challenger's Trail 3F (was TRAINER_JESSICA_4)
+#define TRAINER_GHANI_TRAIL                  135 // Challenger's Trail 3F (was TRAINER_JESSICA_5)
 #define TRAINER_WINSTON_1                   136
 #define TRAINER_RAILWAY_TUNNELS_GRUNT 137  // Railway Tunnels (was TRAINER_MOLLIE)
 #define TRAINER_GARRET                      138
-#define TRAINER_WINSTON_2                   139 // FREE
-#define TRAINER_WINSTON_3                   140 // FREE
-#define TRAINER_WINSTON_4                   141 // FREE
-#define TRAINER_WINSTON_5                   142 // FREE
+#define TRAINER_MEI_LAN_GALANGAL             139 // Galangal Forest (was TRAINER_WINSTON_2)
+#define TRAINER_SITI_GALANGAL                140 // Galangal Forest (was TRAINER_WINSTON_3)
+#define TRAINER_PRIYA_GALANGAL               141 // Galangal Forest (was TRAINER_WINSTON_4)
+#define TRAINER_HANA_GALANGAL                142 // Galangal Forest (was TRAINER_WINSTON_5)
 #define TRAINER_STEVE_1                     143
 #define TRAINER_THALIA_1                    144
 #define TRAINER_OFFICER_TAN           145  // Railway Tunnels (was TRAINER_MARK)
 #define TRAINER_BOON_KIAT             146  // Railway Tunnels (was TRAINER_GRUNT_MT_CHIMNEY_1)
-#define TRAINER_STEVE_2                     147 // FREE
-#define TRAINER_STEVE_3                     148 // FREE
-#define TRAINER_STEVE_4                     149 // FREE
-#define TRAINER_STEVE_5                     150 // FREE
+#define TRAINER_WEI_JIE_GALANGAL             147 // Galangal Forest (was TRAINER_STEVE_2)
+#define TRAINER_HALIMAH_GALANGAL             148 // Galangal Forest (was TRAINER_STEVE_3)
+#define TRAINER_BAKAR_TRAIL                  149 // Challenger's Trail cliff (was TRAINER_STEVE_4)
+#define TRAINER_RAZAK_TRAIL                  150 // Challenger's Trail cliff (was TRAINER_STEVE_5)
 #define TRAINER_NIGHT_SAFARI_LOOKOUTS       151
 #define TRAINER_NIGHT_SAFARI_GRUNT_1        152
 #define TRAINER_NIGHT_SAFARI_GRUNT_2        153
@@ -198,8 +198,8 @@
 #define TRAINER_TYCOON_CHOI                 172  // Orchid: only seen leaving the Juran casino so far. The team is a stand-in (was TRAINER_JACK)
 #define TRAINER_JURAN_CASINO_FLOOR_GRUNT    173  // Juran casino, the secret floor (was TRAINER_DUDLEY)
 #define TRAINER_JURAN_CASINO_FLOOR_SUIT     174  // Juran casino, the secret floor (was TRAINER_CHAD)
-#define TRAINER_TONY_2                      175 // FREE
-#define TRAINER_TONY_3                      176 // FREE
+#define TRAINER_YUSOF_TRAIL                  175 // Challenger's Trail cliff (was TRAINER_TONY_2)
+#define TRAINER_TEO_TRAIL                    176 // Challenger's Trail cliff (was TRAINER_TONY_3)
 #define TRAINER_TONY_4                      177 // FREE
 #define TRAINER_TONY_5                      178 // FREE
 #define TRAINER_AH_SENG                     179

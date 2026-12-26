@@ -819,3 +819,9 @@ const u16 gMetatileAttributes_Ashfall[] = INCBIN_U16("data/tilesets/secondary/as
 
 const u16 gMetatiles_MeteorCrater[] = INCBIN_U16("data/tilesets/secondary/meteor_crater/metatiles.bin");
 const u16 gMetatileAttributes_MeteorCrater[] = INCBIN_U16("data/tilesets/secondary/meteor_crater/metatile_attributes.bin");
+
+const u16 gMetatiles_Galangal[] = INCBIN_U16("data/tilesets/secondary/galangal/metatiles.bin");
+const u16 gMetatileAttributes_Galangal[] = INCBIN_U16("data/tilesets/secondary/galangal/metatile_attributes.bin");
+
+const u16 gMetatiles_ChallengersCliff[] = INCBIN_U16("data/tilesets/secondary/challengers_cliff/metatiles.bin");
+const u16 gMetatileAttributes_ChallengersCliff[] = INCBIN_U16("data/tilesets/secondary/challengers_cliff/metatile_attributes.bin");

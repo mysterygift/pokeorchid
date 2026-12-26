@@ -1554,10 +1554,16 @@ bool8 MetatileBehavior_IsRockStairs(u8 metatileBehavior)
 
 bool8 MetatileBehavior_IsRockClimbable(u8 metatileBehavior)
 {
-    if (metatileBehavior == MB_ROCK_CLIMB)
+    if (metatileBehavior == MB_ROCK_CLIMB || metatileBehavior == MB_CLIMB_CHAIN)
         return TRUE;
     else
         return FALSE;
+}
+
+// Orchid: Challenger's Trail
+bool8 MetatileBehavior_IsClimbChain(u8 metatileBehavior)
+{
+    return metatileBehavior == MB_CLIMB_CHAIN;
 }
 
 bool8 MetatileBehavior_IsSpinRight(u8 metatileBehavior)

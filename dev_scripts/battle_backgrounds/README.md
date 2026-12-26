@@ -123,8 +123,19 @@ the rooms as Hoenn left them, kept as mockups. Mawray's room 4 (Dragon) kept its
 If a room's colours change, change both `ROOMS` here and `THEMES` there: the ring's far half and the rims' middle band
 are one palette slot in the rooms.
 
+## Story interiors
+
+`scenes_interiors_a.py`, `_b.py` and `_c.py` draw 14 indoor places and Ashfall Cave (owner, 26 December 2026), one
+picture per place, each for every room of that place: Torrent's base under Changu Airport, the control tower, the
+Holon lab (drawn from the Research Tower 2F as it is on dev; redraw it when G16's rebuild lands), the Sevii Lab, Silph
+Co., the Power Plant and the Desalination Plant inside, Tosa Port's cold store, Matt's ship inside, the Juran casino, the
+Industrial Park units, the punks' den (with the den's own Koffing tag, cut from its tileset), Resort Gorgeous and Ashfall
+Cave. All three share one camera: eye 2.4 high, horizon 16, back wall at 13.5 (about 13 map squares across), so props
+read at map size. Use it for any new interior. The ship's deck keeps `tx_matt_ship_deck` (in the map's rain);
+`in_ship_deck` is a sunny mockup only.
+
 ## What falls back on purpose
 
-Indoor maps keep their battle scene (Gyms, buildings) unless they're in the per-map table (the League's rooms); underwater maps and battles on the water keep the water;
+Indoor maps keep their battle scene (Gyms, buildings) unless they're in the per-map table (the League's rooms and the story interiors); underwater maps and battles on the water keep the water;
 Routes 312-314 are open sea; the lake caves, the Cliffs and the snow test map are in `KEEP`. Groudon, Kyogre and
 Rayquaza keep theirs. On a map whose battle scene is the lake (the rice terraces) only surfing keeps the lake.

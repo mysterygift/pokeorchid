@@ -292,7 +292,7 @@ the purple band). Decision (asked): **plain is the default, the other FRAME type
 - YES/NO art: `orchid_yesno.png` is plain, `orchid_yesno_band.png` is the band (tinted 13-15 as before);
   `LoadOrchidYesNoFrame` picks by `IsPlainWindowFrame()` (text_window.c). The PC loads through it too.
 - Fixed-art boxes that bake `std_frame` follow automatically: bag frame (`orchid.png`), battle YES/NO dock and
-  `sOrchidFrameTiles` (export_battle.py).
+  `sOrchidFrameTiles` (export_tray_bw2.py since U1b).
 - Verified in headless mGBA (new game, TYPE 1): debug menu, party "Choose a POKéMON" / "Do what with…" + action
   menu, bag context menu + TOSS YES/NO. TYPE 2: bag context menu shows the blue band.
 - Not touched: vanilla screens that load `gTextWindowFrame1_Gfx` directly (save-failed screen, DexNav search box).
@@ -329,11 +329,25 @@ page https://claude.ai/artifact/U8zDYBcHGvTESza1hvNRx2. Replaces round 3's healt
 **Build phases** (owner: "Approve, start build", 2026-12-26), each on its own branch:
 U1a battle healthboxes (singles, doubles, Safari / Park) + S1 status pills; U1b command menu A, move select,
 Move Info, YES/NO, lineups, and the battle message box (owner 2026-12-26: the text boxes must match the rest;
-mock it in the V3 style first, then build); U1c party + summary; U1d start menu banner + field pills + radio toast; U1e PC;
+mock it in the V3 style first, then build; owner picked **T2 Two-tier** 2026-12-26: white text tier over a navy
+rail holding the gold arrow, right end chamfered, level-up window as a 3x2 grid between the healthboxes, `mock_msgbox_bw2.py`); U1c party + summary; U1d start menu banner + field pills + radio toast; U1e PC;
 U1f Pokédex; U1g the Bag (owner 2026-12-26: after U1a; mock it in the V3 style first).
 
 **Old UI goes when the new lands** (owner 2026-12-26): each phase deletes the art, code paths and exporters it
 replaces. U1a removed the vanilla healthboxes (art, element table, bar font, HP-text swap, `B_HP_PERCENTAGE_DISPLAY`),
 the unused vanilla windows and bars, the vanilla lineup art and the direction-B healthbox export. The enemy shadow
-keeps its palette as `enemy_mon_shadow.pal`. The 16x16 status icons stay until U1c (party and summary use them); the
-round-3 tray stays until U1b.
+keeps its palette as `enemy_mon_shadow.pal`. The 16x16 status icons stay until U1c (party and summary use them); U1b
+removed the round-3 tray.
+
+**U1b as built** (`export_tray_bw2.py`, imports `mock_battle_bw2` and `mock_msgbox_bw2` with `T.BUILD`): BG0 keeps
+103 static tiles (the tray, pages 0-2) and every changing window is copied from a 534-tile pool
+(`orchid_tray_pool.png`, 17 KB) by `OrchidDrawPoolWindow` / `OrchidFillPoolWindow`; the gold move strip is a
+palette swap (12 SEL, 13 UPSEL). Button palettes come from a solver over slots 7 and 14: BG palettes 8-11 hold the
+battlers' colours (`BattleLoadMonSpriteGfx`, doubles reach 11), 6 is the link VS frame, 15 the Arena judge and
+debug menu, and 7 is free outside FRLG builds (Pokédude box). `orchid_tray_ext.pal` holds one palette per slot
+in `sOrchidTrayExtSlots`. Geometry: box top 117, 13 px text pitch, the white tier's shade row is redrawn after
+each fill and scroll (`OrchidTrayTextShade` / `OrchidTrayTextScrolled`), the rail arrow pulses in place instead of
+bobbing. Level-up is the 3x2 grid (+N, then totals); the vanilla level-up banner is gone. Questions answered on
+the dock wrap at 158 px (`IsOrchidYesNoQuestion`). Move names fall back small -> narrow -> narrower (every name a
+player can get fits; Z-Moves and G-Max don't, and neither is obtainable). Removed with it: the round-3 tray art and
+`export_battle.py`, the level-up banner, the vanilla "Move Info" prompt sprite. ROM: -13,312 bytes against U1a.

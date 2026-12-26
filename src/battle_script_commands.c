@@ -3,6 +3,7 @@
 #include "graphics.h"
 #include "window.h"
 #include "gpu_regs.h"
+#include "battle_bg.h"
 #include "data/battle_orchid_ui.h"
 #include "battle.h"
 #include "bura_gym.h"
@@ -332,20 +333,9 @@ enum GiveCaughtMonStates
     GIVECAUGHTMON_GIVE_AND_SHOW_MSG,
 };
 
-#define LEVEL_UP_BANNER_START 416
-#define LEVEL_UP_BANNER_END   512
 
-#define TAG_LVLUP_BANNER_MON_ICON 55130
 
-static bool32 IsMonGettingExpSentOut(void);
-static void InitLevelUpBanner(void);
-static bool8 SlideInLevelUpBanner(void);
-static bool8 SlideOutLevelUpBanner(void);
-static void DrawLevelUpWindow1(void);
-static void DrawLevelUpWindow2(void);
-static void PutMonIconOnLvlUpBanner(void);
-static void DrawLevelUpBannerText(void);
-static void SpriteCB_MonIconOnLvlUpBanner(struct Sprite *sprite);
+static void DrawOrchidLevelUpPage(bool32 totals);
 void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBattler);
 static void RemoveAllWeather(void);
 static void RemoveAllTerrains(void);
@@ -848,33 +838,6 @@ static const struct WindowTemplate sUnusedWinTemplate =
     .baseBlock = 0x3F
 };
 
-static const u16 sLevelUpBanner_Pal[] = INCGFX_U16("graphics/battle_interface/level_up_banner.png", ".gbapal");
-static const u32 sLevelUpBanner_Gfx[] = INCGFX_U32("graphics/battle_interface/level_up_banner.png", ".4bpp.smol");
-
-static const struct OamData sOamData_MonIconOnLvlUpBanner =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(32x32),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(32x32),
-    .tileNum = 0,
-    .priority = 0,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const struct SpriteTemplate sSpriteTemplate_MonIconOnLvlUpBanner =
-{
-    .tileTag = TAG_LVLUP_BANNER_MON_ICON,
-    .paletteTag = TAG_LVLUP_BANNER_MON_ICON,
-    .oam = &sOamData_MonIconOnLvlUpBanner,
-    .callback = SpriteCB_MonIconOnLvlUpBanner
-};
 
 #define _ 0
 
@@ -4453,51 +4416,22 @@ static void Cmd_drawlvlupbox(void)
 {
     CMD_ARGS();
 
-    if (gBattleScripting.drawlvlupboxState == 0)
-    {
-        // If the Pokémon getting exp is not in-battle then
-        // slide out a banner with their name and icon on it.
-        // Otherwise skip ahead.
-        if (IsMonGettingExpSentOut())
-            gBattleScripting.drawlvlupboxState = 3;
-        else
-            gBattleScripting.drawlvlupboxState = 1;
-    }
-
+    // Orchid UI: the stat gains in a 3x2 grid between the healthboxes (U1b), no banner: the
+    // message before it names the Pokémon
     switch (gBattleScripting.drawlvlupboxState)
     {
-    case 1:
-        // Start level up banner
-        gBattle_BG2_Y = 96;
-        SetBgAttribute(2, BG_ATTR_PRIORITY, 0);
-        ShowBg(2);
-        InitLevelUpBanner();
-        gBattleScripting.drawlvlupboxState = 2;
-        break;
-    case 2:
-        if (!SlideInLevelUpBanner())
-            gBattleScripting.drawlvlupboxState = 3;
-        break;
-    case 3:
-        // Init level up box
+    case 0:
         gBattle_BG1_X = 0;
-        gBattle_BG1_Y = 256;
+        gBattle_BG1_Y = 256; // drawn off screen, shown once the copy is done
         SetBgAttribute(0, BG_ATTR_PRIORITY, 1);
         SetBgAttribute(1, BG_ATTR_PRIORITY, 0);
         ShowBg(0);
         ShowBg(1);
-        HandleBattleWindow(18, 7, 29, 19, WINDOW_BG1);
-        gBattleScripting.drawlvlupboxState = 4;
+        DrawOrchidLevelUpPage(FALSE);
+        gBattleScripting.drawlvlupboxState = 1;
         break;
-    case 4:
-        // Draw page 1 of level up box
-        DrawLevelUpWindow1();
-        PutWindowTilemap(B_WIN_LEVEL_UP_BOX);
-        CopyWindowToVram(B_WIN_LEVEL_UP_BOX, COPYWIN_FULL);
-        gBattleScripting.drawlvlupboxState++;
-        break;
-    case 5:
-    case 7:
+    case 1:
+    case 3:
         // Wait for draw after each page
         if (!IsDma3ManagerBusyWithBgCopy())
         {
@@ -4505,41 +4439,24 @@ static void Cmd_drawlvlupbox(void)
             gBattleScripting.drawlvlupboxState++;
         }
         break;
-    case 6:
+    case 2:
         if (gMain.newKeys != 0 || RECORDED_WILD_BATTLE || TESTING)
         {
-            // Draw page 2 of level up box
             PlaySE(SE_SELECT);
-            DrawLevelUpWindow2();
-            CopyWindowToVram(B_WIN_LEVEL_UP_BOX, COPYWIN_GFX);
+            DrawOrchidLevelUpPage(TRUE);
             gBattleScripting.drawlvlupboxState++;
         }
         break;
-    case 8:
+    case 4:
         if (gMain.newKeys != 0 || RECORDED_WILD_BATTLE || TESTING)
         {
-            // Close level up box
             PlaySE(SE_SELECT);
-            HandleBattleWindow(18, 7, 29, 19, WINDOW_BG1 | WINDOW_CLEAR);
-            gBattleScripting.drawlvlupboxState++;
-        }
-        break;
-    case 9:
-        if (!SlideOutLevelUpBanner())
-        {
-            ClearWindowTilemap(B_WIN_LEVEL_UP_BANNER);
-            CopyWindowToVram(B_WIN_LEVEL_UP_BANNER, COPYWIN_MAP);
-
             ClearWindowTilemap(B_WIN_LEVEL_UP_BOX);
             CopyWindowToVram(B_WIN_LEVEL_UP_BOX, COPYWIN_MAP);
-
-            SetBgAttribute(2, BG_ATTR_PRIORITY, 2);
-            ShowBg(2);
-
-            gBattleScripting.drawlvlupboxState = 10;
+            gBattleScripting.drawlvlupboxState++;
         }
         break;
-    case 10:
+    case 5:
         if (!IsDma3ManagerBusyWithBgCopy())
         {
             SetBgAttribute(0, BG_ATTR_PRIORITY, 0);
@@ -4552,182 +4469,32 @@ static void Cmd_drawlvlupbox(void)
     }
 }
 
-static void DrawLevelUpWindow1(void)
+// Orchid UI: the grid's labels are in its art; values right-aligned in their cells, FONT_SMALL.
+// Page 1 shows the gains, page 2 the new totals.
+static void DrawOrchidLevelUpPage(bool32 totals)
 {
+    static const u8 sStatOrder[NUM_STATS] = {STAT_HP, STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED};
+    static const u8 sColors[3] = {0, ORCHID_COL_INK, ORCHID_COL_SHADE};
     u16 currStats[NUM_STATS];
+    u8 text[8], *end;
+    u32 i;
 
     GetMonLevelUpWindowStats(&gParties[B_TRAINER_PLAYER][gBattleStruct->expGetterMonId], currStats);
-    DrawLevelUpWindowPg1(B_WIN_LEVEL_UP_BOX, gBattleResources->beforeLvlUp->stats, currStats, TEXT_DYNAMIC_COLOR_5, TEXT_DYNAMIC_COLOR_4, TEXT_DYNAMIC_COLOR_6);
-}
-
-static void DrawLevelUpWindow2(void)
-{
-    u16 currStats[NUM_STATS];
-
-    GetMonLevelUpWindowStats(&gParties[B_TRAINER_PLAYER][gBattleStruct->expGetterMonId], currStats);
-    DrawLevelUpWindowPg2(B_WIN_LEVEL_UP_BOX, currStats, TEXT_DYNAMIC_COLOR_5, TEXT_DYNAMIC_COLOR_4, TEXT_DYNAMIC_COLOR_6);
-}
-
-static void InitLevelUpBanner(void)
-{
-    gBattle_BG2_Y = 0;
-    gBattle_BG2_X = LEVEL_UP_BANNER_START;
-
-    LoadPalette(sLevelUpBanner_Pal, BG_PLTT_ID(6), sizeof(sLevelUpBanner_Pal));
-    CopyToWindowPixelBuffer(B_WIN_LEVEL_UP_BANNER, sLevelUpBanner_Gfx, 0, 0);
-    PutWindowTilemap(B_WIN_LEVEL_UP_BANNER);
-    CopyWindowToVram(B_WIN_LEVEL_UP_BANNER, COPYWIN_FULL);
-
-    PutMonIconOnLvlUpBanner();
-}
-
-static bool8 SlideInLevelUpBanner(void)
-{
-    if (IsDma3ManagerBusyWithBgCopy())
-        return TRUE;
-
-    if (gBattle_BG2_X == LEVEL_UP_BANNER_END)
-        return FALSE;
-
-    if (gBattle_BG2_X == LEVEL_UP_BANNER_START)
-        DrawLevelUpBannerText();
-
-    gBattle_BG2_X += 8;
-    if (gBattle_BG2_X >= LEVEL_UP_BANNER_END)
-        gBattle_BG2_X = LEVEL_UP_BANNER_END;
-
-    return (gBattle_BG2_X != LEVEL_UP_BANNER_END);
-}
-
-static void DrawLevelUpBannerText(void)
-{
-    struct TextPrinterTemplate printerTemplate;
-    u8 *txtPtr;
-    u32 var;
-
-    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gBattleStruct->expGetterMonId];
-    u32 monLevel = GetMonData(mon, MON_DATA_LEVEL);
-    u8 monGender = GetMonGender(mon);
-    GetMonNickname(mon, gStringVar4);
-
-    printerTemplate.currentChar = gStringVar4;
-    printerTemplate.type = WINDOW_TEXT_PRINTER;
-    printerTemplate.windowId = B_WIN_LEVEL_UP_BANNER;
-    printerTemplate.fontId = FONT_SMALL;
-    printerTemplate.x = 32;
-    printerTemplate.y = 0;
-    printerTemplate.currentX = 32;
-    printerTemplate.currentY = 0;
-    printerTemplate.letterSpacing = 0;
-    printerTemplate.lineSpacing = 0;
-    printerTemplate.color.background = TEXT_COLOR_TRANSPARENT;
-    printerTemplate.color.foreground = TEXT_COLOR_WHITE;
-    printerTemplate.color.shadow = TEXT_COLOR_DARK_GRAY;
-    printerTemplate.color.accent = TEXT_COLOR_TRANSPARENT;
-
-    AddTextPrinter(&printerTemplate, TEXT_SKIP_DRAW, NULL);
-
-    txtPtr = gStringVar4;
-    *(txtPtr)++ = CHAR_EXTRA_SYMBOL;
-    *(txtPtr)++ = CHAR_LV_2;
-
-    var = (u32)(txtPtr);
-    txtPtr = ConvertIntToDecimalStringN(txtPtr, monLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
-    var = (u32)(txtPtr) - var;
-    txtPtr = StringFill(txtPtr, CHAR_SPACER, 4 - var);
-
-    if (monGender != MON_GENDERLESS)
+    OrchidDrawPoolWindow(B_WIN_LEVEL_UP_BOX, sOrchidLevelUpCells);
+    for (i = 0; i < NUM_STATS; i++)
     {
-        if (monGender == MON_MALE)
-        {
-            txtPtr = WriteColorChangeControlCode(txtPtr, 0, TEXT_DYNAMIC_COLOR_3);
-            txtPtr = WriteColorChangeControlCode(txtPtr, 1, TEXT_DYNAMIC_COLOR_4);
-            *(txtPtr++) = CHAR_MALE;
-        }
-        else
-        {
-            txtPtr = WriteColorChangeControlCode(txtPtr, 0, TEXT_DYNAMIC_COLOR_5);
-            txtPtr = WriteColorChangeControlCode(txtPtr, 1, TEXT_DYNAMIC_COLOR_6);
-            *(txtPtr++) = CHAR_FEMALE;
-        }
-        *(txtPtr++) = EOS;
+        u32 stat = sStatOrder[i];
+        s32 value = totals ? currStats[stat] : currStats[stat] - gBattleResources->beforeLvlUp->stats[stat];
+
+        end = text;
+        if (!totals)
+            *end++ = value < 0 ? CHAR_HYPHEN : CHAR_PLUS;
+        ConvertIntToDecimalStringN(end, value < 0 ? -value : value, STR_CONV_MODE_LEFT_ALIGN, 3);
+        AddTextPrinterParameterized4(B_WIN_LEVEL_UP_BOX, FONT_SMALL,
+                                     sOrchidLevelUpValueXY[i][0] - GetStringWidth(FONT_SMALL, text, 0),
+                                     sOrchidLevelUpValueXY[i][1], 0, 0, sColors, TEXT_SKIP_DRAW, text);
     }
-
-    printerTemplate.y = 10;
-    printerTemplate.currentY = 10;
-    AddTextPrinter(&printerTemplate, TEXT_SKIP_DRAW, NULL);
-
-    CopyWindowToVram(B_WIN_LEVEL_UP_BANNER, COPYWIN_GFX);
-}
-
-static bool8 SlideOutLevelUpBanner(void)
-{
-    if (gBattle_BG2_X == LEVEL_UP_BANNER_START)
-        return FALSE;
-
-    if (gBattle_BG2_X - 16 < LEVEL_UP_BANNER_START)
-        gBattle_BG2_X = LEVEL_UP_BANNER_START;
-    else
-        gBattle_BG2_X -= 16;
-
-    return (gBattle_BG2_X != LEVEL_UP_BANNER_START);
-}
-
-#define sDestroy data[0]
-#define sXOffset data[1]
-
-static void PutMonIconOnLvlUpBanner(void)
-{
-    u8 spriteId;
-    struct SpriteSheet iconSheet;
-    struct SpritePalette iconPalSheet;
-
-    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gBattleStruct->expGetterMonId];
-    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
-    u32 personality = GetMonData(mon, MON_DATA_PERSONALITY);
-
-    iconSheet.data = GetMonIconPtr(species, personality);
-    iconSheet.size = 0x200;
-    iconSheet.tag = TAG_LVLUP_BANNER_MON_ICON;
-
-    iconPalSheet.data = GetValidMonIconPalettePtr(species);
-    iconPalSheet.tag = TAG_LVLUP_BANNER_MON_ICON;
-
-    LoadSpriteSheet(&iconSheet);
-    LoadSpritePalette(&iconPalSheet);
-
-    spriteId = CreateSprite(&sSpriteTemplate_MonIconOnLvlUpBanner, 256, 10, 0);
-    gSprites[spriteId].sDestroy = FALSE;
-    gSprites[spriteId].sXOffset = gBattle_BG2_X;
-}
-
-static void SpriteCB_MonIconOnLvlUpBanner(struct Sprite *sprite)
-{
-    sprite->x2 = sprite->sXOffset - gBattle_BG2_X;
-
-    if (sprite->x2 != 0)
-    {
-        sprite->sDestroy = TRUE;
-    }
-    else if (sprite->sDestroy)
-    {
-        DestroySprite(sprite);
-        FreeSpriteTilesByTag(TAG_LVLUP_BANNER_MON_ICON);
-        FreeSpritePaletteByTag(TAG_LVLUP_BANNER_MON_ICON);
-    }
-}
-
-#undef sDestroy
-#undef sXOffset
-
-static bool32 IsMonGettingExpSentOut(void)
-{
-    if (gBattlerPartyIndexes[0] == gBattleStruct->expGetterMonId)
-        return TRUE;
-    if (IsDoubleBattle() && gBattlerPartyIndexes[2] == gBattleStruct->expGetterMonId)
-        return TRUE;
-
-    return FALSE;
+    CopyWindowToVram(B_WIN_LEVEL_UP_BOX, COPYWIN_FULL);
 }
 
 static void Cmd_resetsentmonsvalue(void)
@@ -8578,11 +8345,19 @@ void HandleBattleWindow(u8 xStart, u8 yStart, u8 xEnd, u8 yEnd, u8 flags)
 
     if (!(flags & WINDOW_BG1) && xStart == 24 && yStart == 14)
     {
-        CopyToBgTilemapBufferRect_ChangePalette(0, (flags & WINDOW_CLEAR) ? sOrchidDockBaseTiles : sOrchidDockTiles,
-                                                ORCHID_DOCK_WIN_X, ORCHID_DOCK_WIN_Y, ORCHID_DOCK_WIN_W, ORCHID_DOCK_WIN_H,
-                                                ORCHID_TRAY_BG_PAL);
+        // Orchid UI: the YES/NO dock at the message box's right end (U1b). Opening draws it with
+        // YES lit; BattleCreateYesNoCursorAt moves the light. Closing puts page 0 back.
         if (flags & WINDOW_CLEAR)
+        {
+            CopyToBgTilemapBufferRect(0, sOrchidDockBaseTiles, ORCHID_YESNO_WIN_X, ORCHID_YESNO_WIN_Y,
+                                      ORCHID_YESNO_WIN_W, ORCHID_YESNO_WIN_H);
             PutWindowTilemap(B_WIN_MSG); // the message window's own cells under the dock
+        }
+        else
+        {
+            OrchidDrawPoolWindow(B_WIN_YESNO, sOrchidYesNoCells[0]);
+            CopyWindowToVram(B_WIN_YESNO, COPYWIN_GFX);
+        }
         CopyBgTilemapBufferToVram(0);
         return;
     }
@@ -8608,18 +8383,10 @@ void HandleBattleWindow(u8 xStart, u8 yStart, u8 xEnd, u8 yEnd, u8 flags)
     }
 }
 
-// Orchid UI: the gold pill marks the choice (no arrow); the window is redrawn from its panel art.
+// Orchid UI: YES and NO are buttons in the dock's art (U1b); the chosen one is lit.
 void BattleCreateYesNoCursorAt(u8 cursorPosition)
 {
-    static const u8 sYes[] = _("YES");
-    static const u8 sNo[] = _("NO");
-    static const u8 sColors[3] = {0, ORCHID_COL_INK, ORCHID_COL_SHADE};
-    u32 size = ORCHID_YESNO_WIN_W * ORCHID_YESNO_WIN_H * TILE_SIZE_4BPP;
-
-    CopyToWindowPixelBuffer(B_WIN_YESNO, (const u8 *)gOrchidYesNoPanels_Gfx + cursorPosition * size, size, 0);
-    AddTextPrinterParameterized4(B_WIN_YESNO, FONT_NORMAL, ORCHID_YESNO_TEXT_X, 0, 0, 0, sColors, TEXT_SKIP_DRAW, sYes);
-    AddTextPrinterParameterized4(B_WIN_YESNO, FONT_NORMAL, ORCHID_YESNO_TEXT_X, 16, 0, 0, sColors, TEXT_SKIP_DRAW, sNo);
-    PutWindowTilemap(B_WIN_YESNO);
+    OrchidDrawPoolWindow(B_WIN_YESNO, sOrchidYesNoCells[cursorPosition != 0]);
     CopyWindowToVram(B_WIN_YESNO, COPYWIN_FULL);
 }
 

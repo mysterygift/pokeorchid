@@ -64,8 +64,6 @@ enum
 #define TAG_ORCHID_HEALTHBAR_PAL        0xD741
 #define TAG_ORCHID_STATUS_TILE          0xD742
 #define TAG_ORCHID_STATUS_PAL           0xD743
-#define TAG_ORCHID_ACTION_TILE          0xD744
-#define TAG_ORCHID_ACTION_PAL           0xD745
 #define TAG_ORCHID_TYPE_TILE            0xD746
 #define TAG_ORCHID_TYPE_PAL_0           0xD747 // + 0..2 (gMoveTypes_Pal rows)
 
@@ -145,9 +143,6 @@ void TryAddLastUsedBallItemSprites(void);
 void SwapBallToDisplay(bool32 sameBall);
 void ArrowsChangeColorLastBallCycle(bool32 showArrows);
 void UpdateAbilityPopup(enum BattlerId battlerId);
-void CategoryIcons_LoadSpritesGfx(void);
-void TryToAddMoveInfoWindow(void);
-void TryToHideMoveInfoWindow(void);
 void TryAddPokeballIconToHealthbox(u8 healthboxSpriteId, bool8 noStatus);
 void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon);
 void CreateItemPopUp(enum BattlerId battlerId);

@@ -1,7 +1,45 @@
 mapscripts ChallengersTrail_1F_MapScripts {}
 
-script ChallengersTrail_1F_EventScript_PlaceholderSign {
-    msgbox(format("Challenger's Trail 1F: the final test before the Pokémon League. Placeholder map."), MSGBOX_SIGN)
+script ChallengersTrail_1F_EventScript_Gopal {
+    trainerbattle_single(TRAINER_GOPAL_TRAIL, ChallengersTrail_1F_Text_GopalIntro, ChallengersTrail_1F_Text_GopalDefeat)
+    msgbox(format("Up on that bridge you can see the whole cave. Down here you just walk."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_1F_Text_GopalIntro {
+    format("Every Badge in Tosa, eh? The Trail doesn't care!")
+}
+
+text ChallengersTrail_1F_Text_GopalDefeat {
+    format("Ha! Maybe it does.")
+}
+
+script ChallengersTrail_1F_EventScript_Marcus {
+    trainerbattle_single(TRAINER_MARCUS_TRAIL, ChallengersTrail_1F_Text_MarcusIntro, ChallengersTrail_1F_Text_MarcusDefeat)
+    msgbox(format("This is just the start. The cliff outside is worse."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_1F_Text_MarcusIntro {
+    format("Only the best get to the top. Prove it.")
+}
+
+text ChallengersTrail_1F_Text_MarcusDefeat {
+    format("All right, you've proved it.")
+}
+
+script ChallengersTrail_1F_EventScript_Hafiz {
+    trainerbattle_single(TRAINER_HAFIZ_TRAIL, ChallengersTrail_1F_Text_HafizIntro, ChallengersTrail_1F_Text_HafizDefeat)
+    msgbox(format("That boulder at the end of the hall wasn't always there. Something's behind it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_1F_Text_HafizIntro {
+    format("Hup! My Pokémon could move boulders!")
+}
+
+text ChallengersTrail_1F_Text_HafizDefeat {
+    format("Hup... no...")
 }
 
 // --- route_people.py (generated) ---

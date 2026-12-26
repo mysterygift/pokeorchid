@@ -1,7 +1,45 @@
 mapscripts ChallengersTrail_2F_MapScripts {}
 
-script ChallengersTrail_2F_EventScript_PlaceholderSign {
-    msgbox(format("Challenger's Trail 2F. Placeholder map."), MSGBOX_SIGN)
+script ChallengersTrail_2F_EventScript_Shirin {
+    trainerbattle_single(TRAINER_SHIRIN_TRAIL, ChallengersTrail_2F_Text_ShirinIntro, ChallengersTrail_2F_Text_ShirinDefeat)
+    msgbox(format("The way out is right at the top. Keep climbing."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_2F_Text_ShirinIntro {
+    format("Inside the mountain now. No turning back.")
+}
+
+text ChallengersTrail_2F_Text_ShirinDefeat {
+    format("You're tougher than you look.")
+}
+
+script ChallengersTrail_2F_EventScript_Ong {
+    trainerbattle_single(TRAINER_ONG_TRAIL, ChallengersTrail_2F_Text_OngIntro, ChallengersTrail_2F_Text_OngDefeat)
+    msgbox(format("Some of these walls crumble. A Pokémon could smash right through."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_2F_Text_OngIntro {
+    format("I've walked this mountain for forty years. Have you a minute?")
+}
+
+text ChallengersTrail_2F_Text_OngDefeat {
+    format("Forty years, and still learning.")
+}
+
+script ChallengersTrail_2F_EventScript_Arjun {
+    trainerbattle_single(TRAINER_ARJUN_TRAIL, ChallengersTrail_2F_Text_ArjunIntro, ChallengersTrail_2F_Text_ArjunDefeat)
+    msgbox(format("My visions aren't always right. Clearly."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChallengersTrail_2F_Text_ArjunIntro {
+    format("I saw you coming. I saw you losing, too.")
+}
+
+text ChallengersTrail_2F_Text_ArjunDefeat {
+    format("I didn't see that.")
 }
 
 // --- route_people.py (generated) ---

@@ -64,7 +64,6 @@ static void Task_FreeAbilityPopUpGfx(u8);
 
 static void SpriteCB_LastUsedBall(struct Sprite *);
 static void SpriteCB_LastUsedBallWin(struct Sprite *);
-static void SpriteCB_MoveInfoWin(struct Sprite *sprite);
 
 static const struct OamData sOamData_64x32 =
 {
@@ -100,9 +99,9 @@ static const struct OamData sOamData_Healthbar =
     .affineParam = 0,
 };
 
-// Orchid UI: party lineup (dev_scripts/orchid_ui/export_battle.py). The bar is 3x 32x16 in the
-// healthbox-B language (player art at tile 0, opponent art at tile 24, no flipping); the balls
-// are 16x16 frames: ready / empty / fainted / one per status colour.
+// Orchid UI: party lineup, U1b (dev_scripts/orchid_ui/export_tray_bw2.py). The bar is 3x 32x16, a
+// white strip pointed towards the field (player art at tile 0, opponent art at tile 24, no flipping);
+// the balls are 16x16 frames: ready / empty / fainted / status. One palette for both.
 #define LINEUP_SUBSPRITE(n, side) \
 { \
     .x = 32 * (n), \
@@ -164,17 +163,17 @@ static const struct SpriteSheet sStatusSummaryBarSpriteSheet =
 
 static const struct SpritePalette sStatusSummaryBarSpritePal =
 {
-    gOrchidLineupBars_Pal, TAG_STATUS_SUMMARY_BAR_PAL
+    gOrchidLineup_Pal, TAG_STATUS_SUMMARY_BAR_PAL
 };
 
 static const struct SpritePalette sStatusSummaryBallsSpritePal =
 {
-    gOrchidLineupBalls_Pal, TAG_STATUS_SUMMARY_BALLS_PAL
+    gOrchidLineup_Pal, TAG_STATUS_SUMMARY_BALLS_PAL
 };
 
 static const struct SpriteSheet sStatusSummaryBallsSpriteSheet =
 {
-    gOrchidLineupBalls_Gfx, 8 * 4 * TILE_SIZE_4BPP, TAG_STATUS_SUMMARY_BALLS_TILE
+    gOrchidLineupBalls_Gfx, 4 * 4 * TILE_SIZE_4BPP, TAG_STATUS_SUMMARY_BALLS_TILE
 };
 
 static const struct OamData sOamData_StatusSummaryBar =
@@ -229,22 +228,10 @@ static const struct SpriteTemplate sStatusSummaryBallsSpriteTemplates[2] =
     }
 };
 
-// Ball frame (x4 tiles) for a party slot: status colour dot by primary status.
+// Ball frame (x4 tiles) for a party slot with a status condition: one gold ball for them all.
 static u32 LineupBallStatusTiles(u32 status)
 {
-    u32 frame = ORCHID_BALL_PSN;
-
-    if (status & STATUS1_SLEEP)
-        frame = ORCHID_BALL_SLP;
-    else if (status & STATUS1_PSN_ANY)
-        frame = ORCHID_BALL_PSN;
-    else if (status & STATUS1_BURN)
-        frame = ORCHID_BALL_BRN;
-    else if (status & (STATUS1_FREEZE | STATUS1_FROSTBITE))
-        frame = ORCHID_BALL_FRZ;
-    else if (status & STATUS1_PARALYSIS)
-        frame = ORCHID_BALL_PAR;
-    return frame * 4;
+    return ORCHID_BALL_STATUS * 4;
 }
 
 // Because the healthbox is too large to fit into one sprite, it is divided into two sprites.
@@ -901,7 +888,6 @@ static u8 CreateOrchidHealthboxSprites(enum BattlerId battler)
 
     gBattleStruct->ballSpriteIds[0] = MAX_SPRITES;
     gBattleStruct->ballSpriteIds[1] = MAX_SPRITES;
-    gBattleStruct->moveInfoSpriteId = MAX_SPRITES;
 
     return leftId;
 }
@@ -1142,8 +1128,11 @@ u8 CreatePartyStatusSummarySprites(enum BattlerId battler, struct HpAndStatus *p
     LoadSpritePalette(&sStatusSummaryBarSpritePal);
     LoadSpritePalette(&sStatusSummaryBallsSpritePal);
 
-    // Orchid UI: same vertical spots as vanilla (minus ORCHID_LINEUP_VANILLA_DY), bars flush to the screen edge
-    bar_Y += ORCHID_LINEUP_VANILLA_DY;
+    // Orchid UI: vanilla's vertical spots moved up to the mockup's, bars run off the screen edge
+    if (!isOpponent)
+        bar_Y += BattleSideHasTwoTrainers(B_SIDE_PLAYER) ? ORCHID_LINEUP_MULTI_DY : ORCHID_LINEUP_PLR_DY;
+    else
+        bar_Y += ORCHID_LINEUP_OPP_DY;
     bar_X = isOpponent ? ORCHID_LINEUP_OPP_X : ORCHID_LINEUP_PLR_X;
     summaryBarSpriteId = CreateSprite(&sStatusSummaryBarSpriteTemplates[isOpponent], bar_X, bar_Y, 10);
     SetSubspriteTables(&gSprites[summaryBarSpriteId], &sStatusSummaryBar_SubspriteTables[isOpponent]);
@@ -2372,33 +2361,6 @@ static const struct SpriteTemplate sSpriteTemplate_LastUsedBallWindow =
     .callback = SpriteCB_LastUsedBallWin
 };
 
-#define MOVE_INFO_WINDOW_TAG 0xE722
-
-static const struct OamData sOamData_MoveInfoWindow =
-{
-    .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = SPRITE_SHAPE(32x32),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(32x32),
-    .tileNum = 0,
-    .priority = 1,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const struct SpriteTemplate sSpriteTemplate_MoveInfoWindow =
-{
-    .tileTag = MOVE_INFO_WINDOW_TAG,
-    .paletteTag = TAG_ABILITY_POP_UP,
-    .oam = &sOamData_MoveInfoWindow,
-    .callback = SpriteCB_MoveInfoWin
-};
-
 #if B_LAST_USED_BALL_BUTTON == R_BUTTON && B_LAST_USED_BALL_CYCLE == TRUE
     static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_r_cycle.png", ".4bpp");
 #elif B_LAST_USED_BALL_CYCLE == TRUE
@@ -2411,17 +2373,6 @@ static const struct SpriteTemplate sSpriteTemplate_MoveInfoWindow =
 static const struct SpriteSheet sSpriteSheet_LastUsedBallWindow =
 {
     sLastUsedBallWindowGfx, sizeof(sLastUsedBallWindowGfx), TAG_LAST_BALL_WINDOW
-};
-
-#if B_MOVE_DESCRIPTION_BUTTON == R_BUTTON
-static const u8 sMoveInfoWindowGfx[] = INCGFX_U8("graphics/battle_interface/move_info_window_r.png", ".4bpp");
-#else
-static const u8 sMoveInfoWindowGfx[] = INCGFX_U8("graphics/battle_interface/move_info_window_l.png", ".4bpp");
-#endif
-
-static const struct SpriteSheet sSpriteSheet_MoveInfoWindow =
-{
-    sMoveInfoWindowGfx, sizeof(sMoveInfoWindowGfx), MOVE_INFO_WINDOW_TAG
 };
 
 #define LAST_USED_BALL_X_F    14
@@ -2502,7 +2453,6 @@ void TryAddLastUsedBallItemSprites(void)
                                                        LAST_BALL_WIN_X_0,
                                                        LAST_USED_WIN_Y, 5);
         gSprites[gBattleStruct->ballSpriteIds[1]].sHide = FALSE;
-        gSprites[gBattleStruct->moveInfoSpriteId].sHide = TRUE;
         gLastUsedBallMenuPresent = TRUE;
     }
     if (B_LAST_USED_BALL_CYCLE == TRUE)
@@ -2512,8 +2462,7 @@ void TryAddLastUsedBallItemSprites(void)
 static void DestroyLastUsedBallWinGfx(struct Sprite *sprite)
 {
     FreeSpriteTilesByTag(TAG_LAST_BALL_WINDOW);
-    if (GetSpriteTileStartByTag(MOVE_INFO_WINDOW_TAG) == 0xFFFF)
-        FreeSpritePaletteByTag(TAG_ABILITY_POP_UP);
+    FreeSpritePaletteByTag(TAG_ABILITY_POP_UP);
     DestroySprite(sprite);
     gBattleStruct->ballSpriteIds[1] = MAX_SPRITES;
 }
@@ -2524,40 +2473,6 @@ static void DestroyLastUsedBallGfx(struct Sprite *sprite)
     FreeSpritePaletteByTag(102);
     DestroySprite(sprite);
     gBattleStruct->ballSpriteIds[0] = MAX_SPRITES;
-}
-
-void TryToAddMoveInfoWindow(void)
-{
-    if (!B_SHOW_MOVE_DESCRIPTION)
-        return;
-
-    if (B_MOVE_DESCRIPTION_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A)
-        return;
-
-    LoadSpritePalette(&sSpritePalette_AbilityPopUp);
-    if (GetSpriteTileStartByTag(MOVE_INFO_WINDOW_TAG) == 0xFFFF)
-        LoadSpriteSheet(&sSpriteSheet_MoveInfoWindow);
-
-    if (gBattleStruct->moveInfoSpriteId == MAX_SPRITES)
-    {
-        // Orchid UI: 3 px higher so it clears the move page's BACK tab
-        gBattleStruct->moveInfoSpriteId = CreateSprite(&sSpriteTemplate_MoveInfoWindow, LAST_BALL_WIN_X_0, LAST_USED_WIN_Y + 32 - 3, 6);
-        gSprites[gBattleStruct->moveInfoSpriteId].sHide = FALSE;
-    }
-}
-
-void TryToHideMoveInfoWindow(void)
-{
-    gSprites[gBattleStruct->moveInfoSpriteId].sHide = TRUE;
-}
-
-static void DestroyMoveInfoWinGfx(struct Sprite *sprite)
-{
-    FreeSpriteTilesByTag(MOVE_INFO_WINDOW_TAG);
-    if (GetSpriteTileStartByTag(TAG_LAST_BALL_WINDOW) == 0xFFFF)
-        FreeSpritePaletteByTag(TAG_ABILITY_POP_UP);
-    DestroySprite(sprite);
-    gBattleStruct->moveInfoSpriteId = MAX_SPRITES;
 }
 
 static void SpriteCB_LastUsedBallWin(struct Sprite *sprite)
@@ -2593,23 +2508,6 @@ static void SpriteCB_LastUsedBall(struct Sprite *sprite)
     else
     {
         if (sprite->x != LAST_USED_BALL_X_F)
-            sprite->x++;
-    }
-}
-
-static void SpriteCB_MoveInfoWin(struct Sprite *sprite)
-{
-    if (sprite->sHide)
-    {
-        if (sprite->x != LAST_BALL_WIN_X_0)
-            sprite->x--;
-
-        if (sprite->x == LAST_BALL_WIN_X_0)
-            DestroyMoveInfoWinGfx(sprite);
-    }
-    else
-    {
-        if (sprite->x != LAST_BALL_WIN_X_F)
             sprite->x++;
     }
 }
@@ -2785,8 +2683,3 @@ void ArrowsChangeColorLastBallCycle(bool32 showArrows)
 #endif
 }
 
-void CategoryIcons_LoadSpritesGfx(void)
-{
-    LoadCompressedSpriteSheet(&gSpriteSheet_CategoryIcons);
-    LoadSpritePalette(&gSpritePal_CategoryIcons);
-}

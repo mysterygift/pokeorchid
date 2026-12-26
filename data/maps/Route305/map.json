@@ -14,11 +14,6 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_GALANGAL_FOREST",
-      "offset": -4,
-      "direction": "left"
-    },
-    {
       "map": "MAP_CHALLENGER_GATE",
       "offset": 80,
       "direction": "down"
@@ -52,7 +47,22 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 0,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_GALANGAL_FOREST",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 0,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_GALANGAL_FOREST",
+      "dest_warp_id": "1"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {
