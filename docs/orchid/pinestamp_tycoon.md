@@ -250,7 +250,7 @@ ranch with the Sevii Arc, finishing one unlocks bonus content. The Sevii Arc its
 
 | Side quest | Where | Unlocks | Password for the sailor in Wavebreak Town |
 |---|---|---|---|
-| **Tycoon Pak**, the banker, with Captain Stern | Hiding at a resort on Pokétopia | **Holon**, then **Villa de Pula** for beating him | None: Stern sails the player to Holon himself (G14; `DELTA` until then) |
+| **Tycoon Pak**, the banker, with Captain Stern | Hiding at a resort on Pokétopia | **Holon**, then **Villa de Pula** for beating him | Stern's ship to Holon, after Matt (G14; the `DELTA` password is gone) |
 | **Tycoon Choi**, part one | Tosa | **Eon Island** | `SOULDEW` |
 | **Tycoon Choi**, part two | Tiksi, after Matt and Team Torrent are beaten on top of Mt. Drake | **Newmoon and Fullmoon Islands** | `NIGHTMARE` and `LUNARWING` |
 
@@ -286,22 +286,22 @@ before that.
 - **He's in the game,** on `dev` with the rest of the League since `460087d816`. See "Opening the League" in `kitakami_mochi.md`.
 - **His Deltas are Kingler and Gyarados,** beside Skarmory, Dhelmise and Mawlusc, Lv 52 to 55. He's the only one of the five with any, Champion Haru included.
 - **The hint is already there.** Before his battle he says part of his crew came aboard at Holon, where the sea does strange things to Pokémon. This side quest is where the player finds out
-  what he meant. Holon's password only works for a Champion, so the player has always met him first.
+  what he meant. Stern only sails to Holon after Matt, so the player has always met him first.
 
 What's already in the game to build on:
 
 - **Pak,** the banker, has a battle and a real team. He left the counting room with some of the money.
 - **Choi,** the big boss, has been battled once, aboard a ship at Tosa Port, and got away (`tycoon_choi.md`). Before that Choi was only seen leaving Lee's office, claiming to have been in Telok all evening, seeing about a ship.
-- **All four passwords work now,** for a player who is Champion (`src/voyages.c`). Phase 13's full-screen window can be reused to give them out.
+- **The passwords work now,** for a player who is Champion (`src/voyages.c`). Holon's went in G14. Phase 13's full-screen window can be reused to give them out.
 - **`FLAG_TEAM_TORRENT_FINISHED`** can open the Tiksi side quest, once the scene on Mt. Drake sets it.
 
-**Pak's part one is built** (17 December 2026): the story with Captain Stern, up to the password for Holon. See `tycoon_pak.md`, which also says what it leaves for the last battle.
+**Pak's part one is built** (17 December 2026): the story with Captain Stern, up to his tale of the island (since G14 he names Holon and sails there himself, after Matt). See `tycoon_pak.md`, which also says what it leaves for the last battle.
 
 Suggestions, not decided:
 
 - **Pak's side quest in two parts, like Choi's,** with Holon between them:
-  1. **With Stern:** somebody is selling Delta Pokémon in Tosa. Stern knows where they come from, and wants to know who. When the trail runs out he tells of the island but keeps its name; after Matt he
-     shows the player his map in Corral City and sails them there himself (G14; until then he gave the word `DELTA`).
+  1. **With Stern:** somebody is selling Delta Pokémon in Tosa. Stern knows where they come from, and wants to know who. When the trail runs out he gives the player `DELTA`, the word he used to
+     sail there. (As built, G8 and G14: no Delta Pokémon in Tosa and no word; Stern sails the player to Holon after Matt.)
   2. **After Holon, and after Choi:** beaten, Faba leaves behind the papers for the research tower. The same name is paying for that and for the Battle Park, so the player goes to find Pak at
      the resort.
 - **Haru may not know.** Haru could have taken Pak's money for the Battle Park without knowing whose it was. Nothing Haru says at the League contradicts that.

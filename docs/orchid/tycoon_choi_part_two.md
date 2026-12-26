@@ -91,7 +91,7 @@ The owner asked for this to be built without waiting. **Each is easy to change.*
 6. The crew, their teams and levels, the name of the boat and all the words.
 7. The cove shows up as Furong Village on the map, and has no name of its own.
 8. **Both words can be heard again** by anybody who skipped past one, until it's been used. Captain Stern repeats `NIGHTMARE`, on the pier at Furong and on the dock in Wavebreak Town, and Lian repeats `LUNARWING`. It's how the
-   ship's captain repeats `SOULDEW` in part one. `DELTA` (Captain Stern) and `SEAGALLOP` (the old sailor at the ranch) could be heard again already.
+   ship's captain repeats `SOULDEW` in part one. `SEAGALLOP` (the old sailor at the ranch) could be heard again already. (`DELTA`, Captain Stern's, went in G14.)
 9. The wild Pokémon in the sea cave feed on dreams: Drowzee, Hypno, Musharna, Haunter, Mismagius and so on, Lv. 64 to 67.
 
 ## G8: no carrots (25 December 2026)
