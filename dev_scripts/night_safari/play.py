@@ -77,9 +77,9 @@ def set_clock(e, hour):
     e.write(sb3, bytes(clock))
 
 
-def warp(e, num, warp_id=0):
+def warp(e, num, warp_id=0, group=GROUP):
     e.press("R", "START", after=60); e.press("A", after=30); e.press("DOWN"); e.press("A", after=30)
-    for _ in range(GROUP):
+    for _ in range(group):
         e.press("UP", after=6)
     e.press("A", after=20)
     for _ in range(num):
@@ -252,6 +252,7 @@ ROOT = os.path.join(HERE, "..", "..")
 
 _ATTRS = {}
 MB_BEAMS = (0xD7, 0xD8)          # MB_BEAM_ACROSS, _WINDY: block the way across them
+MB_BEAM_UP_DOWN = 0xD9
 DECK = 4                         # BEAM_DECK_ELEVATION
 
 
@@ -261,9 +262,12 @@ def _attrs(path):
     return _ATTRS[path]
 
 
+ATTRS = ["data/tilesets/primary/general/metatile_attributes.bin",
+         "data/tilesets/secondary/night_safari/metatile_attributes.bin"]     # set both for another map
+
+
 def behaviour(mid):
-    a, k = (_attrs("data/tilesets/primary/general/metatile_attributes.bin"), mid) if mid < 512 else \
-        (_attrs("data/tilesets/secondary/night_safari/metatile_attributes.bin"), mid - 512)
+    a, k = (_attrs(ATTRS[0]), mid) if mid < 512 else (_attrs(ATTRS[1]), mid - 512)
     return _struct.unpack_from("<H", a, 2 * k)[0] & 0xFF
 
 
@@ -309,6 +313,8 @@ def live_route(e, goal, start=None, elev=None, cells=None, reached=None):
                 continue
             if dy and (beam(p, oe) or beam(q, oe)):
                 continue
+            if dx and (behaviour(cells[p][0]) == MB_BEAM_UP_DOWN or behaviour(cells[q][0]) == MB_BEAM_UP_DOWN):
+                continue
             qe = cells[q][2]
             if oe and qe not in (0, 15) and qe != oe:
                 continue
@@ -333,7 +339,7 @@ def live_walk(e, goal):
     if r is None:
         return None
     for d in r:
-        e.press(d, hold=16, after=12)
+        e.press(d, hold=16, after=30)       # a step on a beam is slow
         if not free(e):
             settle(e)
     return pos(e)
