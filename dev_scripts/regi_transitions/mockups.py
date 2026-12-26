@@ -32,20 +32,20 @@ def vanilla_dot():
     return [[px[8 + x, y] for x in range(32)] for y in range(32)]
 
 
-def small_dot(d=22):
-    """a 24x24 (3x3 tile) dot in the vanilla dot's style: 1px dark rim, 1-2px ring, flat fill.
-    Only for Regigigas's face dots, which sit too close together for the 32px dot."""
-    g = [[0] * 24 for _ in range(24)]
-    c, r = 11.5, d / 2.0
-    for y in range(24):
-        for x in range(24):
+def small_dot(box=24, d=22, ring=2.4):
+    """a box x box dot in the vanilla dot's style: 1px rim, a ring, flat fill. For Regigigas's
+    face dots, which sit too close together for the 32px dot."""
+    g = [[0] * box for _ in range(box)]
+    c, r = (box - 1) / 2.0, d / 2.0
+    for y in range(box):
+        for x in range(box):
             dist = math.hypot(x - c, y - c)
             if dist <= r:
-                g[y][x] = 10 if dist > r - 1.15 else 11 if dist > r - 2.4 else 12
+                g[y][x] = 10 if dist > r - 1.15 else 11 if dist > r - ring else 12
     return g
 
 
-DOT32, DOT24 = vanilla_dot(), small_dot()
+DOTS = {4: vanilla_dot(), 3: small_dot(24, 22), 2: small_dot(16, 15, 2.2)}
 
 
 def vanilla_map(name):
@@ -101,6 +101,9 @@ GIGAS = {"gold": (248, 216, 88), "tan": (200, 152, 80), "brown": (120, 96, 32), 
          "white": (216, 200, 216)}
 
 
+SHIFT, DESIGNS = {}, {}
+
+
 def designs():
     D = {}
     # ---- Regidrago: seven blue dots on its red core, two sagging rows of three and one below
@@ -131,6 +134,21 @@ def designs():
                            enumerate(fit(GIGAS_GEMS, 4, sx=1.0, sy=1.2))]
     D["regigigas_b_v2"] = [(x, y, 4, gem(order[i], 2)) for i, (x, y) in
                            enumerate([(7, 2), (19, 2), (7, 8), (19, 8), (7, 14), (19, 14)])]
+    # ---- Regigigas, the owner's pattern (25 Dec picture of its face plate): a diamond of four black
+    # dots, then three grey dots down the middle. Image spacing (px): top->sides 8, top->bottom 16,
+    # bottom->grey 12, grey pitch 12, sides +-12; at 1/4 tile per px that is 2, 4, 3, 3 and 3 tiles.
+    black1 = q8((56, 72, 88)), q8((40, 40, 48)), q8((24, 24, 32))
+    grey1 = q8((56, 72, 88)), q8((88, 104, 120)), q8((104, 120, 136))
+    black2 = q8(GIGAS["brown"]), q8((40, 40, 48)), q8((24, 24, 32))
+    grey2 = q8(GIGAS["brown"]), q8((104, 120, 136)), q8((136, 144, 160))
+    def gigas(cx, size, b, g):
+        pts = [(cx, 2), (cx - 3, 4), (cx + 3, 4), (cx, 6), (cx, 9), (cx, 12), (cx, 15)]
+        return [(x, y, size, b if i < 4 else g) for i, (x, y) in enumerate(pts)]
+    D["regigigas_v1"] = gigas(13, 3, black1, grey1)   # 24px dots, 4px left of centre (3-tile dot)
+    # V2: 24px dots, gold rim from the face plate, and the whole pattern 4px right so it is centred on
+    # the screen (installing that needs its own tiles cut from the picture, not regis.png's grid)
+    D["regigigas_v2"] = gigas(13, 3, black2, grey2)
+    SHIFT["regigigas_v2"] = 4
     # ---- vanilla, for comparison
     for n in ("regirock", "regice", "registeel"):
         p = q8(vanilla_pal(n)[0]), q8(vanilla_pal(n)[1]), q8(vanilla_pal(n)[2])
@@ -146,15 +164,15 @@ def overlaps(dots):
     return None
 
 
-def bg0(dots):
+def bg0(dots, shift=0):
     """the BG0 layer: 240x160 RGBA"""
     im = Image.new("RGBA", (256, 160), (0, 0, 0, 0))
     px = im.load()
     for tx, ty, size, cols in dots:
-        g = DOT32 if size == 4 else DOT24
+        g = DOTS[size]
         for y, row in enumerate(g):
             for x, v in enumerate(row):
-                X, Y = tx * 8 + x, ty * 8 + y
+                X, Y = tx * 8 + x + shift, ty * 8 + y
                 if v and 0 <= X < 256 and 0 <= Y < 160:
                     px[X, Y] = cols[v - 10] + (255,)
     return im
@@ -198,7 +216,7 @@ def sin(i, amp):
 
 def frames(dots, back, want=None):
     """yield (frame no, 240x160 RGB) for the whole PatternWeave run"""
-    layer = bg0(dots)
+    layer = bg0(dots, next((SHIFT[k] for k, v in DESIGNS.items() if v is dots and k in SHIFT), 0))
     L = layer.load()
     B = back.load()
     eva, evb, delay, sinidx, amp = 0, 16, 0, 0, 0x4000
@@ -318,6 +336,7 @@ def final_and_strip(dots, back, picks=(10, 26, 44, 64, 80, 90)):
 def main():
     os.makedirs(OUT, exist_ok=True)
     D = designs()
+    DESIGNS.update(D)
     for k, v in D.items():
         bad = overlaps(v)
         if bad:
@@ -327,13 +346,15 @@ def main():
     groups = {
         "regidrago": ["regidrago_v1", "regidrago_v2"],
         "regieleki": ["regieleki_v1", "regieleki_v2"],
-        "regigigas": ["regigigas_a_v1", "regigigas_a_v2", "regigigas_b_v1", "regigigas_b_v2"],
+        "regigigas": ["regigigas_v1", "regigigas_v2"],
     }
     names = {
         "regidrago_v1": "V1  dots where the sprite has them, the sprite's three blues",
         "regidrago_v2": "V2  even rows, middle dots drop a tile, vanilla's ramp on its blue",
         "regieleki_v1": "V1  dots where the sprite has them, cream fill, pink ring, gold rim",
         "regieleki_v2": "V2  even hourglass on vanilla's grid, pink with vanilla's ramp",
+        "regigigas_v1": "V1  your pattern: 4 black, 3 grey, 24px dots, slate",
+        "regigigas_v2": "V2  same spacing and dots, gold rim from its face plate, centred on screen",
         "regigigas_a_v1": "A V1  face dots as drawn (24px dots), its gold",
         "regigigas_a_v2": "A V2  same, evened out down the screen",
         "regigigas_b_v1": "B V1  its six gems where the sprite has them, lilac casing",
