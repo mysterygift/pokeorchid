@@ -419,8 +419,8 @@ def sheet_notes():
         ('Settled by the owner (26 Dec)',
          'Mew\'s copy replaces the one it copied: yes. The group, the tell, Lv 70, back until caught: yes. The grotto opens after Faba: '
          'yes, look V1. Slabs: V2. Power Tree shadow: two steps. The real one says "Mew: Myuu!!" and the encounter starts. A map preview: '
-         'yes, drawn by the map previews session. Still open: whether to give back G15\'s unused metatiles (not needed: all of this fits, '
-         'with 4 tiles to spare).'),
+         'yes, drawn by the map previews session. G15\'s unused metatiles stay for now (all of this fits, with 4 '
+         'tiles to spare).'),
     ], 15)
     S.save(os.path.join(OUT, 'g18_5_notes.png'))
 
