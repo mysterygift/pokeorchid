@@ -19,7 +19,6 @@ Voyage_EventScript_SailorMenu::
 	special Voyage_IsDestinationOpen
 	goto_if_eq VAR_RESULT, FALSE, Voyage_EventScript_SeasTooRough
 	goto_if_eq VAR_0x8006, VOYAGE_DEST_SEVII, Voyage_EventScript_CheckLicense
-	goto_if_eq VAR_0x8006, VOYAGE_DEST_HOLON, Voyage_EventScript_CheckLicense
 Voyage_EventScript_SetSail::
 	msgbox Voyage_Text_SetSailFor, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Voyage_EventScript_Cancel

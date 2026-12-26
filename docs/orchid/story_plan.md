@@ -486,6 +486,17 @@ which ties in with Eight Island's Lab.
    it secret for thirty years. He sails you there himself from Wavebreak, because the old sailor's boat now waits for the
    Sevii Arc.
 
+**As built in G14 (26 December 2026):**
+- **Beats 1 and 2** happen together, the first time you sail home from Furong after Matt, or at Wavebreak's dock if you
+  came back another way. Stern looks at your lead Pokémon, then takes you straight to his house: **Corral City's House
+  2**, where the sailor lodger lives. `FLAG_STERN_INVITED`.
+- **Beat 3:** he unrolls the map. He found it at seventeen in an old sea chest, and a typhoon later took him through
+  the reefs it shows (matching Pak's story, if you've heard it). He names Holon and the Power Spots, and leaves for his
+  ship. `FLAG_VOYAGE_HOLON`.
+- **Wavebreak:** Stern now asks Tiksi, Holon or Not now. Holon needs the Import License; without it he sends you to
+  City Hall. At Mirage Forest's jetty Stern (in place of the old sailor) takes you home.
+- **No password:** `DELTA` is gone from the old sailor's voyages. In P1 Stern tells of the island but keeps its name.
+
 **This changes Tycoon Pak's first part (P1),** which is built: Delta Pokémon are sold in Tosa there, and Holon's word comes
 from Stern at the end of it. P1 needs a new middle with no Delta Pokémon in it. Pak's link to Holon stays, as the money
 behind Faba's tower, found in Faba's papers in Pak's last part (P2).
@@ -678,7 +689,7 @@ White Rock is Mossdeep's small white rock, recoloured, in a nook.
 | **G11** | Tiksi's climbing race. **Built 25 December** (see "Good days in Tiksi"), played in the emulator; the owner hasn't raced it yet | Nothing |
 | **G12** | Tanoby Delta's tiles and sprites | The tile session's mockups |
 | **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then. **Scripting built 25 December** (`g13_unown.md`); art in mockups | G12, and Holon (G16) |
-| **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 |
+| **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship. **Built 26 December** (see "As built in G14" in section 9), proven headless with G10's play.py (beats b18 to b20); the owner hasn't played it | G10 |
 | **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
 | **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
 | **G17** | Jirachi: the White Rock and the Wish Tag, on the mountain G19 builds. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms | G19 (Mt. Batok up to the summit), G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |

@@ -90,6 +90,11 @@ script FurongVillage_EventScript_Stern {
         release
         end
     }
+    // G14: after Matt, the first sail home puts in at Corral City instead, at Stern's house
+    call(SternHolon_EventScript_InviteDue)
+    if (var(VAR_RESULT) == TRUE) {
+        goto(SternHolon_EventScript_Invite)
+    }
     msgbox(format("Back to Tosa it is."))
     closemessage
     playse(SE_SHIP)

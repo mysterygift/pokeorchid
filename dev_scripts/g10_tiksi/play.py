@@ -1,5 +1,5 @@
 """G10 headless proof: Matt, Shelly and the giants (story_plan.md, section 6, Tiksi beats 1 to 16), in the order the
-player meets them.
+player meets them; then G14 (section 9, "How you find it"): Stern's invitation, his map, and his voyages to Holon and back.
 FROM=n starts at the n-th beat, ONLY=b3,b14 runs only those (the skipped beats' flags are set). Build a harness ROM in an APFS clone (see dev_scripts/g9_silph_office/play.py), then with the Pillow venv:
 
     G10_ROOT=<built clone> <venv python> dev_scripts/g10_tiksi/play.py <dir>/h
@@ -56,7 +56,7 @@ FLAGS = ["FLAG_HIDE_ROUTE401_CRATE_GRUNTS", "FLAG_TIKSI_INES_TOLD", "FLAG_TIKSI_
          "FLAG_HIDE_MT_DRAKE_1F_GRUNTS", "FLAG_TEAM_TORRENT_FINISHED", "FLAG_SYS_TIKSI_STORY_CLEAR", "FLAG_CAUGHT_MERAPURA",
          "FLAG_DEFEATED_REGIELEKI", "FLAG_DEFEATED_REGISTEEL", "FLAG_DEFEATED_REGIROCK", "FLAG_DEFEATED_REGICE",
          "FLAG_DEFEATED_REGIDRAGO", "FLAG_TIKSI_LENT_SNEASLER", "FLAG_UBE_SILPH_IMPOSTOR_FLED", "FLAG_LODGE_PRESIDENT_FREED",
-         "FLAG_TIKSI_SAW_MURALS", "FLAG_SYS_POKEDEX_GET", "FLAG_VOYAGE_HOLON", "FLAG_SYS_GAME_CLEAR"]
+         "FLAG_TIKSI_SAW_MURALS", "FLAG_SYS_POKEDEX_GET", "FLAG_STERN_INVITED", "FLAG_VOYAGE_HOLON", "FLAG_SYS_GAME_CLEAR"]
 TRAINERS = ["TRAINER_GUARDIAN_GAVANI", "TRAINER_GUARDIAN_FERRUM", "TRAINER_GUARDIAN_REGOLIS", "TRAINER_GUARDIAN_FRIGO",
             "TRAINER_GUARDIAN_DRAKE", "TRAINER_TORRENT_DRAKE_1", "TRAINER_TORRENT_DRAKE_2", "TRAINER_TORRENT_DRAKE_3",
             "TRAINER_TORRENT_DRAKE_4", "TRAINER_TORRENT_DRAKE_5", "TRAINER_TORRENT_DRAKE_9", "TRAINER_TORRENT_DRAKE_10",
@@ -654,7 +654,57 @@ def b17():
     log(metatile(7, 26) == MT_LADDER_2F, "2F after Matt: the ladder down to 1F is back")
 
 
-BEATS = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b14, b15, b17]
+# ---------------------------------------------------------------- G14: Holon, finding it (story_plan.md, section 9)
+def b18():
+    """G14: Furong after Matt: Stern sees your Pokemon, and takes you home to Corral City; his map of Holon"""
+    setvar("VAR_TIKSI_STORY", 3)
+    warp("FurongVillage", 0)
+    ok = walk("FurongVillage", (23, 11))
+    log(ok and not g.flag(F("FLAG_STERN_INVITED")), "Stern on the beach at Furong")
+    talk_to("RIGHT")
+    drive("invite", lambda: g.flag(F("FLAG_VOYAGE_HOLON")), limit=2500, quiet=60)
+    g.shot("18_stern_house")
+    log(said("wrong colours", "the type it ought"), "on the way home, Stern sees your Pokemon and remembers one in the wrong colours")
+    log(said("a house in Corral City"), "he invites you home")
+    log(here("CorralCity_House2") and g.flag(F("FLAG_STERN_INVITED")), "and you're in his house in Corral City (%s %s)" % (where(), at()))
+    log(said("Holon", "Wavebreak") and g.flag(F("FLAG_VOYAGE_HOLON")), "he shows you the map, names Holon and leaves for his ship")
+    log(len([o for o in objects() if o[0] != 0xFF]) <= 2 and not obj_at(4, 4) and not obj_at(5, 7), "Stern has gone (%s)" % objects())
+    warp("CorralCity_House2", 0)
+    drive("house2_again", lambda: True)
+    log(not obj_at(4, 4) and not said("Holon"), "the house again: no Stern, no scene")
+
+
+def b19():
+    """G14: Wavebreak: Stern sails to Holon, once you have an Import License"""
+    setflag(F("FLAG_SYS_GAME_CLEAR"))
+    key_item(C["ITEM_IMPORT_LICENSE"], False)
+    warp("WavebreakTown", 0)
+    ok = walk("WavebreakTown", (5, 29))
+    log(ok and obj_at(5, 28), "Stern on the dock at Wavebreak")
+    r = choose("UP", 1, lambda: True)
+    log(r and said("Import License", "City Hall") and here("WavebreakTown"), "Holon, without an Import License: he sends you to City Hall")
+    key_item(C["ITEM_IMPORT_LICENSE"])
+    r = choose("UP", 1, lambda: here("HolonMirageForest"))
+    g.shot("19_holon_jetty")
+    log(r and here("HolonMirageForest") and at() == (5, 36), "with one, Stern sails you to Holon: %s %s" % (where(), at()))
+    log(obj_at(3, 36) and obj_at(1, 36), "Stern and his ship at the jetty")
+
+
+def b20():
+    """G14: home again from Holon with Stern; and Tiksi still on his list"""
+    ok = walk("HolonMirageForest", (4, 36))
+    talk_to("LEFT")
+    drive("jetty", lambda: here("WavebreakTown"))
+    log(ok and said("tower") and here("WavebreakTown") and at() == (5, 29), "Stern sails you home to Wavebreak: %s %s" % (where(), at()))
+    r = choose("UP", 0, lambda: here("FurongVillage"))
+    log(r and here("FurongVillage") and at() == (22, 11), "and Tiksi is still on his list: %s %s" % (where(), at()))
+    ok = walk("FurongVillage", (23, 11))
+    talk_to("RIGHT")
+    drive("furong_again", lambda: here("WavebreakTown"))
+    log(ok and here("WavebreakTown") and not said("a house in Corral City"), "from Furong again, straight to Wavebreak: no second invitation")
+
+
+BEATS = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b14, b15, b17, b18, b19, b20]
 # what a skipped beat leaves behind
 SKIP = {b2: ["FLAG_HIDE_ROUTE401_CRATE_GRUNTS"], b3: ["FLAG_DEFEATED_REGIELEKI", "FLAG_TIKSI_INES_TOLD"],
         b5: ["FLAG_UBE_SILPH_IMPOSTOR_FLED", "FLAG_TIKSI_HARU_CALLED"],

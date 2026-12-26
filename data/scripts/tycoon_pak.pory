@@ -83,33 +83,13 @@ script(local) PakStory_EventScript_SternTells {
     msgbox(format("Five crates of magnets, with the same word cut out of every label. And a tower?\pThere wasn't any tower when I was there."))
     msgbox(format("Thirty years of keeping my mouth shut, and a banker's found it anyway. Then there's no use in keeping the secret from you."))
     msgbox(format("We'd been blown off course by a typhoon. We put in at a quiet little island that grew its own food and minded its own business.\pThe ground hums there, if you stand still. They mended our mast, and fed us, and asked only one thing: that we'd never bring anybody back."))
-    msgbox(format("The place is called Holon."))
+    // G14: Stern names Holon only at his home in Corral City, after Matt (stern_holon.pory)
     if (flag(FLAG_VOYAGE_HOLON)) {
-        msgbox(format("…You've been there already? I might have known. Thirty years, and I'm the last to hear about it."))
+        msgbox(format("Holon, of course. You've seen my map.\pFind out what's become of them, {PLAYER}, and what anybody wants with a tower full of magnets. I'll sail you over whenever you're ready."))
     } else {
-        call(WavebreakTown_EventScript_IsSailorAtDock)
-        if (var(VAR_RESULT) == TRUE) {
-            msgbox(format("The old sailor here beside me knows the way. He'll say he doesn't, unless he hears the right word. I was the one who taught it to him."))
-        } else {
-            msgbox(format("The old sailor in the hut along the quay knows the way. He'll say he doesn't, unless he hears the right word. I was the one who taught it to him."))
-        }
+        msgbox(format("I won't say its name, not out here on the dock. But I'm a little ashamed of how long I've kept it to myself.\pWhen the time's right, I'll take you there myself."))
     }
-    call(PakStory_EventScript_TheWord)
     setvar(VAR_PAK_STORY, PAK_STORY_HOLON)
-    msgbox(format("Give it to him just like that. If you forget it, ask me.\pI can't go myself. I promised them I'd never bring anybody, and I'm a little ashamed of how long I've let myself off with that. Find out what's become of them, {PLAYER}, and what anybody wants with a tower full of magnets."))
-    return
-}
-
-// The password, out of src/voyages.c
-script(local) PakStory_EventScript_TheWord {
-    setvar(VAR_0x8006, VOYAGE_DEST_HOLON)
-    callnative(Voyage_BufferCode)
-    playfanfare(MUS_OBTAIN_ITEM)
-    message(format("Captain Stern whispered a word:\n“{STR_VAR_1}”."))
-    waitmessage
-    waitfanfare
-    waitbuttonpress
-    closemessage
     return
 }
 
@@ -118,9 +98,10 @@ script(local) PakStory_EventScript_SternAfter {
         // The abacus has been found, and part two has said so already (tycoon_pak_last.pory)
     } elif (flag(FLAG_HOLON_FABA_DEFEATED)) {
         msgbox(format("So that's what the tower was for. And you've switched it off? Good. I hope the ground's humming again.\pSomebody paid for all that, though. Keep an eye open for that little abacus."))
+    } elif (flag(FLAG_VOYAGE_HOLON)) {
+        msgbox(format("Holon's waiting, {PLAYER}. So is that tower."))
     } else {
-        msgbox(format("Holon, {PLAYER}. Tell the old sailor the word, and he'll take you."))
-        call(PakStory_EventScript_TheWord)
+        msgbox(format("When the time's right, I'll take you there myself. Not before."))
     }
     return
 }

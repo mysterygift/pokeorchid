@@ -1498,6 +1498,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/cassia_table.inc"
 	.include "data/scripts/kitakami.inc"
 	.include "data/scripts/tycoon_pak.inc"
+	.include "data/scripts/stern_holon.inc"
 	.include "data/scripts/palm_train.inc"
 	.include "data/scripts/palm_quests.inc"
 	.include "data/scripts/tycoon_choi.inc"

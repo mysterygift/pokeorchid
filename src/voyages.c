@@ -2,7 +2,7 @@
 // Mr. Briney's small boat (Emerald/FRLG's Seagallop ferry cutscene, src/seagallop.c) to destinations unlocked
 // by passcodes typed into the existing NAMING_SCREEN_CODE screen (special EnterCode -> gStringVar2).
 //
-// Adding a destination's maps later (Sevii, Holon): fill in .arrivalMap / .arrivalX / .arrivalY of its entry in
+// Adding a destination's maps later: fill in .arrivalMap / .arrivalX / .arrivalY of its entry in
 // sVoyageDestinations -- that is the only hook. Until then the Sailor says the seas are too rough.
 #include "global.h"
 #include "event_data.h"
@@ -70,15 +70,6 @@ static const struct VoyageDestination sVoyageDestinations[VOYAGE_DEST_COUNT] =
         .arrivalMap = MAP_ONE_ISLAND_HARBOR,   // One Island harbour dock
         .arrivalX = 8,
         .arrivalY = 4,
-    },
-    [VOYAGE_DEST_HOLON] =
-    {
-        .name = COMPOUND_STRING("Holon"),
-        .code = COMPOUND_STRING("DELTA"),
-        .unlockFlag = FLAG_VOYAGE_HOLON,
-        .arrivalMap = MAP_HOLON_MIRAGE_FOREST,   // the coast jetty (Sailor at 3,36, boat at 1,36)
-        .arrivalX = 5,
-        .arrivalY = 36,
     },
     [VOYAGE_DEST_NEWMOON] =
     {

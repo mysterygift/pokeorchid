@@ -72,7 +72,7 @@
 #define FLAG_HIDE_COLD_STORAGE_HARU              0x2A // Cold Storage: Haru is gone once the player has left after the multi battle
 #define FLAG_VOYAGE_EON      0x2B // Orchid voyages: passcode SOULDEW unlocked Eon Island
 #define FLAG_VOYAGE_SEVII    0x2C // Orchid voyages: passcode SEAGALLOP unlocked the Sevii Islands
-#define FLAG_VOYAGE_HOLON    0x2D // Orchid voyages: passcode DELTA unlocked Holon
+#define FLAG_VOYAGE_HOLON    0x2D // Orchid G14: Stern has shown the player his map of Holon, and sails there from Wavebreak
 #define FLAG_VOYAGE_NEWMOON 0x2E // Orchid voyages: passcode NIGHTMARE unlocked Newmoon Island
 #define FLAG_VOYAGE_FULLMOON 0x2F // Orchid voyages: passcode LUNARWING unlocked Fullmoon Island
 #define FLAG_TRAIN_UNLOCK_JURAN_CITY         0x30
@@ -288,7 +288,7 @@
 #define FLAG_USED_ROOM_2_KEY                 0xF1 // FREE
 #define FLAG_USED_ROOM_4_KEY                 0xF2 // FREE
 #define FLAG_RECEIVED_BLACK_BELT_BATOK       0xF3 // Mt. Batok: Meru gave the Black Belt at the summit (was FLAG_USED_ROOM_6_KEY)
-#define FLAG_MET_PROF_COZMO                  0xF4 // FREE
+#define FLAG_STERN_INVITED                   0xF4 // Orchid G14: after Matt, Stern has taken the player home to Corral City (was FLAG_MET_PROF_COZMO)
 #define FLAG_RECEIVED_WAILMER_DOLL           0xF5 // FREE
 #define FLAG_RECEIVED_CHESTO_BERRY_ROUTE_104 0xF6 // FREE
 #define FLAG_DEFEATED_SS_TIDAL_TRAINERS      0xF7 // FREE

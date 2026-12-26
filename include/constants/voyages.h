@@ -5,10 +5,10 @@
 #define VOYAGE_DEST_WAVEBREAK   0
 #define VOYAGE_DEST_EON         1
 #define VOYAGE_DEST_SEVII       2
-#define VOYAGE_DEST_HOLON       3
-#define VOYAGE_DEST_NEWMOON     4
-#define VOYAGE_DEST_FULLMOON    5
-#define VOYAGE_DEST_COUNT       6
+// Orchid G14: Holon isn't one of the old sailor's voyages. Captain Stern sails there himself (data/scripts/stern_holon.pory).
+#define VOYAGE_DEST_NEWMOON     3
+#define VOYAGE_DEST_FULLMOON    4
+#define VOYAGE_DEST_COUNT       5
 
 // Extra ids returned by the destination menu (dynmultistack) and Voyage_CheckCode.
 #define VOYAGE_MENU_ENTER_CODE  100

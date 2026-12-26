@@ -1,5 +1,30 @@
-mapscripts CorralCity_House2_MapScripts {}
+mapscripts CorralCity_House2_MapScripts {
+    // Orchid G14: Captain Stern's house. He's only here the once, after Matt, to show the player his map of Holon
+    // (data/scripts/stern_holon.pory). FLAG_TEMP_1 hides him.
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_STERN_INVITED) && !flag(FLAG_VOYAGE_HOLON)) {
+            setvar(VAR_TEMP_1, 1)
+        } else {
+            setflag(FLAG_TEMP_1)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: CorralCity_House2_EventScript_Stern
+    ]
+}
 
 script CorralCity_House2_EventScript_Npc1 {
-    msgbox(format("I crewed for Marina once. Never met anyone who reads the waves like she does."), MSGBOX_NPC)
+    if (flag(FLAG_STERN_INVITED)) {
+        msgbox(format("The captain lets me have the back room. He's hardly ever in. That ship's his real home."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I crewed for Marina once. Never met anyone who reads the waves like she does."), MSGBOX_NPC)
+    }
+}
+
+script CorralCity_House2_EventScript_Stern {
+    lockall
+    applymovement(LOCALID_PLAYER, moves(walk_up))
+    waitmovement(0)
+    call(SternHolon_EventScript_Map)
+    releaseall
 }
