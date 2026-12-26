@@ -1819,23 +1819,18 @@ extern const u16 gMenuInfoElements3_Pal[16];
 extern const u8 gMenuInfoElements_Gfx[];
 
 // item menu graphics
-extern const u32 gBagScreen_Gfx[];
-extern const u32 gBagScreen_GfxTileMap[];
-extern const u16 gBagScreenFemale_Pal[];
-extern const u16 gBagScreenMale_Pal[];
-extern const u8 gBagMenuHMIcon_Gfx[];
+extern const u32 gBagScreen_Gfx[]; // the Battle Pyramid bag
 
-// Orchid "satchel" bag graphics
-extern const u32 gSatchelScreen_Gfx[];
-extern const u32 gSatchelScreen_Tilemap[];
-extern const u16 gSatchelScreenMale_Pal[];
-extern const u16 gSatchelScreenFemale_Pal[];
+// The Orchid bag (U1g, BW2 look) and the satchel's sprite sheets
+extern const u32 gOrchidBagBw2Bg_Gfx[];
+extern const u32 gOrchidBagBw2Base_Tilemap[];
+extern const u16 gOrchidBagBw2_Pal[];
+extern const u8 gOrchidBagBw2Dock_Gfx[];
+extern const u8 gOrchidBagBw2Sel_Gfx[];
 extern const u32 gSatchelMale_Gfx[];
 extern const u32 gSatchelFemale_Gfx[];
 extern const u16 gSatchelMale_Pal[];
 extern const u16 gSatchelFemale_Pal[];
-extern const u32 gSatchelPocketIcons_Gfx[];
-extern const u16 gSatchelPocketIcons_Pal[];
 // Orchid UI: battle
 extern const u32 gOrchidHealthboxPlayer_Gfx[];
 extern const u32 gOrchidHealthboxOpponent_Gfx[];
@@ -1897,11 +1892,8 @@ extern const u16 gOrchidDexScreen_Pal[];
 extern const u8 gOrchidDexBall_Gfx[];
 extern const u32 gOrchidRegionMapFrame_Gfx[];
 extern const u32 gOrchidRegionMapFrame_Tilemap[];
-extern const u8 gSatchelRing_Gfx[];
-extern const u8 gSatchelThumb_Gfx[];
 extern const u8 gSatchelArrow_Gfx[];
 extern const u16 gSatchelArrow_Pal[];
-extern const u8 gSatchelHMIcon_Gfx[];
 extern const u8 gTextWindowFrameOrchid_Gfx[];
 extern const u16 gTextWindowFrameOrchid_Pal[];
 
@@ -1987,9 +1979,6 @@ extern const u32 gOrchidCardStamper_Gfx[];
 extern const u16 gOrchidCardStamper_Pal[];
 
 // item menu icons graphics
-extern const u32 gBagMaleTiles[];
-extern const u32 gBagFemaleTiles[];
-extern const u16 gBagPalette[];
 extern const u32 gBerryCheckCircle_Gfx[];
 
 //intro graphics

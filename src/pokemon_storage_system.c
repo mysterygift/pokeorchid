@@ -28,6 +28,7 @@
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
 #include "pokemon_storage_system.h"
+#include "orchid_canvas.h"
 #include "ranch.h"
 #include "script.h"
 #include "sound.h"
@@ -3585,136 +3586,13 @@ static bool32 OrchidPC_IsRingArea(u8 area, u8 pos)
     return area == CURSOR_AREA_IN_BOX;
 }
 
-// ---- drawing into a window's pixels, in screen coordinates
-struct OPcCanvas
-{
-    u8 *tiles;
-    s16 tilesW;   // the window's width in tiles
-    s16 x0, y0;   // its top-left on the screen
-    s16 w, h;     // its size in px
-};
-
-static void OPc_Canvas(struct OPcCanvas *cv, u8 windowId)
-{
-    cv->tiles = (u8 *)GetWindowAttribute(windowId, WINDOW_TILE_DATA);
-    cv->tilesW = GetWindowAttribute(windowId, WINDOW_WIDTH);
-    cv->x0 = GetWindowAttribute(windowId, WINDOW_TILEMAP_LEFT) * 8;
-    cv->y0 = GetWindowAttribute(windowId, WINDOW_TILEMAP_TOP) * 8;
-    cv->w = cv->tilesW * 8;
-    cv->h = GetWindowAttribute(windowId, WINDOW_HEIGHT) * 8;
-}
-
-static inline void OPc_Plot(struct OPcCanvas *cv, s32 x, s32 y, u32 color)
-{
-    u32 ux = x - cv->x0, uy = y - cv->y0;
-    u8 *b;
-
-    if (ux >= (u32)cv->w || uy >= (u32)cv->h)
-        return;
-    b = &cv->tiles[(((uy >> 3) * cv->tilesW + (ux >> 3)) << 5) + ((uy & 7) << 2) + ((ux & 7) >> 1)];
-    if (ux & 1)
-        *b = (*b & 0x0F) | (color << 4);
-    else
-        *b = (*b & 0xF0) | color;
-}
-
-// A filled rectangle, inclusive, written a tile row (8 px, one word) at a time
-static void OPc_Rect(struct OPcCanvas *cv, s32 x0, s32 y0, s32 x1, s32 y1, u32 color)
-{
-    u32 fill = color * 0x11111111;
-    s32 y, tx;
-
-    x0 -= cv->x0, x1 -= cv->x0, y0 -= cv->y0, y1 -= cv->y0;
-    if (x0 < 0)
-        x0 = 0;
-    if (y0 < 0)
-        y0 = 0;
-    if (x1 >= cv->w)
-        x1 = cv->w - 1;
-    if (y1 >= cv->h)
-        y1 = cv->h - 1;
-    if (x0 > x1 || y0 > y1)
-        return;
-    for (y = y0; y <= y1; y++)
-    {
-        u32 *row = (u32 *)(cv->tiles + (((y >> 3) * cv->tilesW) << 5) + ((y & 7) << 2));
-        for (tx = x0 >> 3; tx <= (x1 >> 3); tx++)
-        {
-            s32 a = (x0 > tx * 8) ? x0 - tx * 8 : 0;
-            s32 b = (x1 < tx * 8 + 7) ? x1 - tx * 8 : 7;
-            u32 mask = (b - a == 7) ? 0xFFFFFFFF : (((1u << ((b - a + 1) * 4)) - 1) << (a * 4));
-            u32 *p = row + tx * (TILE_SIZE_4BPP / 4);
-            *p = (*p & ~mask) | (fill & mask);
-        }
-    }
-}
-
-#define OPC_NO_COLOUR 0xFF
-
-// The ROM font's glyphs, cell top-left at (x, y); a new line is 16 px down. shadow OPC_NO_COLOUR = none;
-// outline != OPC_NO_COLOUR rings the glyphs' fg pixels in that colour (and drops the shadow), like the
-// mock's text(..., outline=INK). Returns the x after the last glyph of the last line.
-static s32 OPc_Print(struct OPcCanvas *cv, s32 x, s32 y, const u8 *str, u32 fontId, u32 fg, u32 shadow, u32 outline)
-{
-    union TextColor saved = SaveTextColors();
-    union TextColor color = {.background = 0, .foreground = 1, .shadow = 2, .accent = 3};
-    s32 pass, cx = x;
-
-    GenerateFontHalfRowLookupTable(color);
-    for (pass = (outline == OPC_NO_COLOUR) ? 1 : 0; pass < 2; pass++)
-    {
-        const u8 *s = str;
-        s32 cy = y;
-
-        cx = x;
-        for (; *s != EOS; s++)
-        {
-            u32 gx, gy;
-
-            if (*s == CHAR_NEWLINE || *s == CHAR_PROMPT_SCROLL || *s == CHAR_PROMPT_CLEAR)
-            {
-                cx = x;
-                cy += 16;
-                continue;
-            }
-            if (*s == EXT_CTRL_CODE_BEGIN)
-            {
-                s++;
-                continue;
-            }
-            DecodeGlyphForFont(fontId, *s);
-            for (gy = 0; gy < gCurGlyph.height && gy < 16; gy++)
-            {
-                const u32 *buf = (gy < 8) ? gCurGlyph.gfxBufferTop : gCurGlyph.gfxBufferBottom;
-                for (gx = 0; gx < gCurGlyph.width && gx < 16; gx++)
-                {
-                    u32 v = (buf[(gx < 8 ? 0 : 8) + (gy % 8)] >> ((gx % 8) * 4)) & 0xF;
-                    if (pass == 0)
-                    {
-                        if (v == 1)
-                        {
-                            s32 dx, dy;
-                            for (dy = -1; dy <= 1; dy++)
-                                for (dx = -1; dx <= 1; dx++)
-                                    OPc_Plot(cv, cx + gx + dx, cy + gy + dy, outline);
-                        }
-                    }
-                    else if (v == 1)
-                    {
-                        OPc_Plot(cv, cx + gx, cy + gy, fg);
-                    }
-                    else if (v == 2 && shadow != OPC_NO_COLOUR && outline == OPC_NO_COLOUR)
-                    {
-                        OPc_Plot(cv, cx + gx, cy + gy, shadow);
-                    }
-                }
-            }
-            cx += gCurGlyph.width;
-        }
-    }
-    RestoreTextColors(saved);
-    return cx;
-}
+// ---- drawing into a window's pixels, in screen coordinates (orchid_canvas.c, shared with the Bag)
+#define OPcCanvas     OCanvas
+#define OPc_Canvas    OCanvas_Init
+#define OPc_Plot      OCanvas_Plot
+#define OPc_Rect      OCanvas_Rect
+#define OPc_Print     OCanvas_Print
+#define OPC_NO_COLOUR OCANVAS_NO_COLOUR
 
 // x that centres str's pixels on the column pair (a, b) (mock centred_x on a symmetric container)
 static s32 OPc_CentreX(const u8 *str, u32 fontId, s32 a, s32 b)
@@ -4300,31 +4178,12 @@ static void OrchidPC_PartyIconPos(u8 partyId, s16 *x, s16 *y)
 // A pixel of dock.png (4bpp tiles, OPC_DOCK_SHEET_W px wide)
 static u32 OPc_DockPiece(u32 x, u32 y)
 {
-    u32 b = gOrchidPcBw2Dock_Gfx[((y / 8) * (OPC_DOCK_SHEET_W / 8) + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2];
-    return (x & 1) ? (b >> 4) : (b & 0xF);
+    return OCanvas_SheetPixel(gOrchidPcBw2Dock_Gfx, OPC_DOCK_SHEET_W, x, y);
 }
 
-// A piece of width w whose end columns are kept and whose column `end` repeats to fill x0..x1.
 static void OPc_DrawStretched(struct OPcCanvas *cv, u32 pieceY, u32 pieceW, u32 pieceH, u32 end, s32 x0, s32 x1, s32 y0)
 {
-    s32 x;
-    u32 y;
-
-    for (y = 0; y < pieceH; y++)
-    {
-        u32 mid = OPc_DockPiece(end, pieceY + y);
-
-        for (x = 0; x < (s32)end; x++)
-        {
-            u32 l = OPc_DockPiece(x, pieceY + y), r = OPc_DockPiece(pieceW - end + x, pieceY + y);
-            if (l != 0)
-                OPc_Plot(cv, x0 + x, y0 + y, l);
-            if (r != 0)
-                OPc_Plot(cv, x1 - end + 1 + x, y0 + y, r);
-        }
-        if (mid != 0)
-            OPc_Rect(cv, x0 + end, y0 + y, x1 - end, y0 + y, mid);
-    }
+    OCanvas_DrawStretched(cv, gOrchidPcBw2Dock_Gfx, OPC_DOCK_SHEET_W, pieceY, pieceW, pieceH, end, x0, x1, y0);
 }
 
 static void OPc_DockButton(struct OPcCanvas *cv, s32 bx, s32 by, const u8 *label, bool32 red, bool32 selected)
