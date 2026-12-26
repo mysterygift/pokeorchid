@@ -97,89 +97,89 @@ JuranCasino_CountingRoom_EventScript_Shelly_6:
 	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_0
 # 65 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	goto_if_set FLAG_TEAM_TORRENT_FINISHED, JuranCasino_CountingRoom_EventScript_Shelly_10
-# 68 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 69 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_2
 JuranCasino_CountingRoom_EventScript_Shelly_9:
-# 70 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	trainerbattle_no_intro TRAINER_JURAN_CASINO_SHELLY, JuranCasino_CountingRoom_Text_ShellyDefeat
 # 71 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_3
+	trainerbattle_no_intro TRAINER_JURAN_CASINO_SHELLY, JuranCasino_CountingRoom_Text_ShellyDefeat
 # 72 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	closemessage
+	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_3
 # 73 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	applymovement LOCALID_JURAN_CASINO_SHELLY, JuranCasino_CountingRoom_EventScript_Shelly_Movement_4
-# 74 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	waitmovement 0
-# 75 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	delay 60
-# 76 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_4
-# 77 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_5
-# 78 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	closemessage
-# 79 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	applymovement LOCALID_JURAN_CASINO_SHELLY, Common_Movement_WalkInPlaceFasterDown
-# 80 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 74 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	applymovement LOCALID_JURAN_CASINO_SHELLY, JuranCasino_CountingRoom_EventScript_Shelly_Movement_4
+# 75 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	waitmovement 0
+# 76 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	delay 60
+# 77 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_4
+# 78 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_5
+# 79 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	closemessage
+# 80 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	applymovement LOCALID_JURAN_CASINO_SHELLY, Common_Movement_WalkInPlaceFasterDown
 # 81 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	waitmovement 0
+# 82 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	goto_if_set FLAG_TEAM_TORRENT_FINISHED, JuranCasino_CountingRoom_EventScript_Shelly_14
-# 84 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 85 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_7
 JuranCasino_CountingRoom_EventScript_Shelly_13:
-# 86 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_8
 # 87 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	closemessage
+	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_8
 # 88 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	applymovement LOCALID_JURAN_CASINO_SHELLY, JuranCasino_CountingRoom_EventScript_Shelly_Movement_5
-# 89 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	waitmovement 0
-# 90 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	delay 20
-# 91 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	playse SE_UNLOCK
-# 92 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	call JuranCasino_CountingRoom_EventScript_OpenVault
-# 93 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	special DrawWholeMapView
-# 94 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	delay 40
-# 95 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	applymovement LOCALID_JURAN_CASINO_SHELLY, Common_Movement_WalkInPlaceFasterDown
-# 96 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	waitmovement 0
-# 97 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_9
-# 98 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_10
-# 99 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	closemessage
+# 89 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	applymovement LOCALID_JURAN_CASINO_SHELLY, JuranCasino_CountingRoom_EventScript_Shelly_Movement_5
+# 90 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	waitmovement 0
+# 91 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	delay 20
+# 92 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	playse SE_UNLOCK
+# 93 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	call JuranCasino_CountingRoom_EventScript_OpenVault
+# 94 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	special DrawWholeMapView
+# 95 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	delay 40
+# 96 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	applymovement LOCALID_JURAN_CASINO_SHELLY, Common_Movement_WalkInPlaceFasterDown
+# 97 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	waitmovement 0
+# 98 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_9
+# 99 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_10
 # 100 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	setvar VAR_0x8004, JURAN_CASINO_SHELLY
+	closemessage
 # 101 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	callnative JuranCasino_SetState
+	setvar VAR_0x8004, JURAN_CASINO_SHELLY
 # 102 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	setvar VAR_TEMP_1, 1
+	callnative JuranCasino_SetState
 # 103 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	fadescreenswapbuffers FADE_TO_BLACK
+	setvar VAR_TEMP_1, 1
 # 104 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	removeobject LOCALID_JURAN_CASINO_SHELLY
+	fadescreenswapbuffers FADE_TO_BLACK
 # 105 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	removeobject LOCALID_JURAN_CASINO_PAK
+	removeobject LOCALID_JURAN_CASINO_SHELLY
 # 106 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	playfanfare MUS_HEAL
+	removeobject LOCALID_JURAN_CASINO_PAK
 # 107 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	waitfanfare
+	playfanfare MUS_HEAL
 # 108 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	special HealPlayerParty
+	waitfanfare
 # 109 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	callnative UpdateFollowingPokemon
+	special HealPlayerParty
 # 110 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	fadescreenswapbuffers FADE_FROM_BLACK
+	callnative UpdateFollowingPokemon
 # 111 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_11
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 112 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_11
+# 113 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	releaseall
 	end
 
@@ -202,92 +202,92 @@ JuranCasino_CountingRoom_EventScript_Shelly_7:
 	goto JuranCasino_CountingRoom_EventScript_Shelly_6
 
 JuranCasino_CountingRoom_EventScript_Shelly_10:
-# 66 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 67 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_1
 	goto JuranCasino_CountingRoom_EventScript_Shelly_9
 
 JuranCasino_CountingRoom_EventScript_Shelly_14:
-# 82 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 83 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Shelly_Text_6
 	goto JuranCasino_CountingRoom_EventScript_Shelly_13
 
 
 JuranCasino_CountingRoom_EventScript_Plans::
-# 121 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	callnative JuranCasino_GetState
 # 122 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	callnative JuranCasino_GetState
+# 123 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	compare VAR_RESULT, JURAN_CASINO_REOPENED
 	goto_if_ge JuranCasino_CountingRoom_EventScript_Plans_2
-# 126 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 127 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Plans_Text_1, MSGBOX_SIGN
 	end
 
 JuranCasino_CountingRoom_EventScript_Plans_2:
-# 123 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 124 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Plans_Text_0, MSGBOX_SIGN
 	end
 
 
 JuranCasino_CountingRoom_EventScript_Vault::
-# 131 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	callnative JuranCasino_GetState
 # 132 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	callnative JuranCasino_GetState
+# 133 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	compare VAR_RESULT, JURAN_CASINO_SHELLY
 	goto_if_lt JuranCasino_CountingRoom_EventScript_Vault_2
 JuranCasino_CountingRoom_EventScript_Vault_1:
 	end
 
 JuranCasino_CountingRoom_EventScript_Vault_2:
-# 133 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 134 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Vault_Text_0, MSGBOX_SIGN
 	goto JuranCasino_CountingRoom_EventScript_Vault_1
 
 
 JuranCasino_CountingRoom_EventScript_Money::
-# 139 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	callnative JuranCasino_GetState
 # 140 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	callnative JuranCasino_GetState
+# 141 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	compare VAR_RESULT, JURAN_CASINO_REOPENED
 	goto_if_ge JuranCasino_CountingRoom_EventScript_Money_2
-# 144 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 145 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Money_Text_1, MSGBOX_SIGN
 	end
 
 JuranCasino_CountingRoom_EventScript_Money_2:
-# 141 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 142 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Money_Text_0, MSGBOX_SIGN
 	end
 
 
 JuranCasino_CountingRoom_EventScript_Teller1::
-# 151 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	lock
 # 152 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	faceplayer
+	lock
 # 153 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	call PakStory_EventScript_Teller
+	faceplayer
 # 154 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	call PakStory_EventScript_Teller
+# 155 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq JuranCasino_CountingRoom_EventScript_Teller1_2
 JuranCasino_CountingRoom_EventScript_Teller1_1:
-# 157 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 158 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	release
 	return
 
 JuranCasino_CountingRoom_EventScript_Teller1_2:
-# 155 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 156 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Teller1_Text_0
 	goto JuranCasino_CountingRoom_EventScript_Teller1_1
 
 
 JuranCasino_CountingRoom_EventScript_Teller2::
-# 161 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 162 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Teller2_Text_0, MSGBOX_NPC
 	return
 
 
 JuranCasino_CountingRoom_EventScript_Monitors::
-# 165 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 166 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Monitors_Text_0, MSGBOX_SIGN
 	return
 
@@ -316,37 +316,37 @@ JuranCasino_CountingRoom_EventScript_Shelly_Movement_3:
 	walk_down
 	step_end
 
-# 73 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 74 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 JuranCasino_CountingRoom_EventScript_Shelly_Movement_4:
-# 73 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 74 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	face_up
-# 73 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 74 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	delay_16
-# 73 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 74 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	walk_right
-# 73 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 74 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	walk_right
-# 73 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 74 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	walk_right
-# 73 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 74 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	walk_up
-# 73 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 74 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	walk_up
-# 73 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 74 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	walk_up
 	step_end
 
-# 88 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 89 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 JuranCasino_CountingRoom_EventScript_Shelly_Movement_5:
-# 88 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 89 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	walk_down
-# 88 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 89 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	walk_left
-# 88 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 89 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	walk_left
-# 88 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 89 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	walk_left
-# 88 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 89 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	face_up
 	step_end
 
@@ -370,46 +370,46 @@ JuranCasino_CountingRoom_EventScript_Shelly_Text_0:
 	.string "on the floor.$"
 
 JuranCasino_CountingRoom_EventScript_Shelly_Text_1:
-# 66 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	.string "SHELLY: There's no team to fight for\n"
-	.string "any more. But these are still my people,\l"
-	.string "and this is how they eat. So come on!$"
+# 67 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	.string "SHELLY: There's no Team Torrent any\n"
+	.string "more. But the Pokémon we let out of\l"
+	.string "Rimba Wood still have to eat, and Pak\l"
+	.string "pays well. So come on!$"
 
 JuranCasino_CountingRoom_EventScript_Shelly_Text_2:
-# 68 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 69 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "SHELLY: Team Torrent doesn't come\n"
 	.string "cheap, and we don't get paid if you get\l"
 	.string "through that vault. So come on!$"
 
 JuranCasino_CountingRoom_EventScript_Shelly_Text_3:
-# 71 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 72 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "SHELLY: Fine. Go on through. What's he\n"
 	.string "got in there that's worth all this,\l"
 	.string "anyway? More plans?$"
 
 JuranCasino_CountingRoom_EventScript_Shelly_Text_4:
-# 76 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 77 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "“Grand Juran Resort.\n"
 	.string "Phase one: Pinestamp, car park. Phase\l"
 	.string "two: Tosa Reserve, golf course. Drain\l"
 	.string "the pools. Clear the trees.”$"
 
 JuranCasino_CountingRoom_EventScript_Shelly_Text_5:
-# 77 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 78 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "“Wild Pokémon: to be relocated.\n"
 	.string "See Sales.”$"
 
 JuranCasino_CountingRoom_EventScript_Shelly_Text_6:
-# 82 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	.string "SHELLY: I told them it was only crates.\n"
-	.string "Load the crates, take the money, don't\l"
-	.string "ask.\p"
-	.string "I should have asked. We had one good\n"
-	.string "idea in the whole of Team Torrent, and\l"
-	.string "it was leaving that forest alone.$"
+# 83 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	.string "SHELLY: We walked out on Matt because\n"
+	.string "he wanted a world with no people in it.\l"
+	.string "This one wants it with no Pokémon.\p"
+	.string "We opened those cages in Rimba Wood.\n"
+	.string "I'm not helping anybody build new ones.$"
 
 JuranCasino_CountingRoom_EventScript_Shelly_Text_7:
-# 84 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 85 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "SHELLY: He told us it was hotels.\n"
 	.string "Hotels!\p"
 	.string "Team Torrent wants Tosa given back to\n"
@@ -418,25 +418,25 @@ JuranCasino_CountingRoom_EventScript_Shelly_Text_7:
 	.string "selling it by the square metre.$"
 
 JuranCasino_CountingRoom_EventScript_Shelly_Text_8:
-# 86 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 87 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "SHELLY: I'm not proud of everything we\n"
 	.string "do. But I won't do this.$"
 
 JuranCasino_CountingRoom_EventScript_Shelly_Text_9:
-# 97 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 98 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "SHELLY: There. He's through the vault,\n"
 	.string "and he's on his own now.\p"
 	.string "Everyone out! Drop the crates, drop the\n"
 	.string "aprons. We don't work here any more.$"
 
 JuranCasino_CountingRoom_EventScript_Shelly_Text_10:
-# 98 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 99 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "SHELLY: And take this, kid. Your\n"
 	.string "Pokémon look worse than mine. Don't\l"
 	.string "thank me. I'd hate it.$"
 
 JuranCasino_CountingRoom_EventScript_Shelly_Text_11:
-# 111 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 112 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "Shelly's medicine did its work. Your\n"
 	.string "Pokémon are fully healed!\p"
 	.string "The room's very quiet. Tycoon Pak has\n"
@@ -444,45 +444,45 @@ JuranCasino_CountingRoom_EventScript_Shelly_Text_11:
 	.string "with them.$"
 
 JuranCasino_CountingRoom_EventScript_Plans_Text_0:
-# 123 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 124 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "The plans for the Grand Juran Resort.\n"
 	.string "Somebody's written “NO” across them,\l"
 	.string "quite large.$"
 
 JuranCasino_CountingRoom_EventScript_Plans_Text_1:
-# 126 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 127 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "“Grand Juran Resort.”\n"
 	.string "Pinestamp is the car park.$"
 
 JuranCasino_CountingRoom_EventScript_Vault_Text_0:
-# 133 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 134 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "The vault door's shut, and as thick as a\n"
 	.string "mattress.$"
 
 JuranCasino_CountingRoom_EventScript_Money_Text_0:
-# 141 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 142 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "Last night's takings, counted twice.$"
 
 JuranCasino_CountingRoom_EventScript_Money_Text_1:
-# 144 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 145 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "Stacks of notes, still warm from the\n"
 	.string "machine that counts them. Each one's\l"
 	.string "marked with three green waves.$"
 
 JuranCasino_CountingRoom_EventScript_Teller1_Text_0:
-# 155 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 156 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "We pay the stalls back today. Every one\n"
 	.string "in the ledger, with interest. The flower\l"
 	.string "stall says no. She wants an apology\l"
 	.string "first.$"
 
 JuranCasino_CountingRoom_EventScript_Teller2_Text_0:
-# 161 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 162 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "It doesn't take long to count, now that\n"
 	.string "people win sometimes.$"
 
 JuranCasino_CountingRoom_EventScript_Monitors_Text_0:
-# 165 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 166 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "All six screens show this room.\n"
 	.string "Somebody doesn't trust the people who\l"
 	.string "do the counting.$"
@@ -498,5 +498,5 @@ JuranCasino_CountingRoom_Text_PakDefeat::
 	.string "A loss. How very unusual.$"
 
 JuranCasino_CountingRoom_Text_ShellyDefeat::
-# 116 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 117 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "Tch! Every single time!$"
