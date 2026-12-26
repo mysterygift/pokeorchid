@@ -1676,21 +1676,6 @@ const u32 gCategoryIcons_Gfx[] = INCGFX_U32("graphics/interface/category_icons.p
 const u32 gMoveTypes_Gfx[] = INCGFX_U32("graphics/types/move_types.4bpp", ".smol");
 const u16 gMoveTypes_Pal[] = INCBIN_U16("graphics/types/move_types.gbapal");
 
-const u32 gSummaryMoveSelect_Gfx[] = INCGFX_U32("graphics/summary_screen/move_select.png", ".4bpp.smol");
-const u16 gSummaryMoveSelect_Pal[] = INCGFX_U16("graphics/summary_screen/move_select.png", ".gbapal");
-
-#if P_SUMMARY_SCREEN_IV_EV_TILESET
-const u32 gSummaryScreen_Gfx[]                = INCGFX_U32("graphics/summary_screen/iv_ev_tiles.png", ".4bpp.smol");
-#else
-const u32 gSummaryScreen_Gfx[]                = INCGFX_U32("graphics/summary_screen/tiles.png", ".4bpp.smol");
-#endif // P_SUMMARY_SCREEN_IV_EV_TILESET
-const u16 gSummaryScreen_Pal[]                = INCGFX_U16("graphics/summary_screen/tiles.png", ".gbapal");
-const u32 gSummaryPage_Info_Tilemap[]         = INCGFX_U32("graphics/summary_screen/page_info.bin", ".smolTM");
-const u32 gSummaryPage_Skills_Tilemap[]       = INCGFX_U32("graphics/summary_screen/page_skills.bin", ".smolTM");
-const u32 gSummaryPage_BattleMoves_Tilemap[]  = INCGFX_U32("graphics/summary_screen/page_battle_moves.bin", ".smolTM");
-const u32 gSummaryPage_ContestMoves_Tilemap[] = INCGFX_U32("graphics/summary_screen/page_contest_moves.bin", ".smolTM");
-const u32 gSummaryPage_InfoEgg_Tilemap[]      = INCGFX_U32("graphics/summary_screen/page_info_egg.bin", ".smolTM");
-
 const u32 gBagMaleTiles[] = INCGFX_U32("graphics/bag/bag_male.png", ".4bpp.smol");
 const u32 gBagFemaleTiles[] = INCGFX_U32("graphics/bag/bag_female.png", ".4bpp.smol");
 const u16 gBagPalette[] = INCGFX_U16("graphics/bag/bag.pal", ".gbapal");
@@ -1713,9 +1698,6 @@ const u16 gSatchelFemale_Pal[] = INCGFX_U16("graphics/bag/satchel_female.png", "
 const u32 gSatchelPocketIcons_Gfx[] = INCGFX_U32("graphics/bag/pocket_icons.png", ".4bpp.smol");
 const u16 gSatchelPocketIcons_Pal[] = INCGFX_U16("graphics/bag/pocket_icons.png", ".gbapal");
 
-// Orchid UI kit: shared status pictograms (dev_scripts/orchid_ui/export_status.py)
-const u32 gOrchidStatusIcons_Gfx[] = INCGFX_U32("graphics/interface/orchid_status_icons.png", ".4bpp.smol");
-const u16 gOrchidStatusIcons_Pal[] = INCGFX_U16("graphics/interface/orchid_status_icons.png", ".gbapal");
 // Orchid UI: battle
 // U1a BW2 healthboxes (dev_scripts/orchid_ui/export_battle_bw2.py): 136x32 boxes stored in OBJ tile order
 const u32 gOrchidHealthboxPlayer_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_healthbox_player.png", ".4bpp");
@@ -1776,8 +1758,7 @@ const u16 gTextWindowFrameOrchid_Pal[] = INCGFX_U16("graphics/text_window/orchid
 // Orchid UI: summary (dev_scripts/orchid_ui/export_summary.py)
 const u32 gOrchidSummaryTiles_Gfx[] = INCGFX_U32("graphics/summary_screen/orchid/tiles.png", ".4bpp.smol");
 const u8 gOrchidSummaryBars_Gfx[] = INCGFX_U8("graphics/summary_screen/orchid/bars.png", ".4bpp");
-const u16 gOrchidSummaryMale_Pal[] = INCGFX_U16("graphics/summary_screen/orchid/screen_male.pal", ".gbapal");
-const u16 gOrchidSummaryFemale_Pal[] = INCGFX_U16("graphics/summary_screen/orchid/screen_female.pal", ".gbapal");
+const u16 gOrchidSummary_Pal[] = INCGFX_U16("graphics/summary_screen/orchid/screen.pal", ".gbapal");
 const u32 gOrchidSummaryCategory_Gfx[] = INCGFX_U32("graphics/summary_screen/orchid/category_tags.png", ".4bpp");
 const u16 gOrchidSummaryCategory_Pal[] = INCGFX_U16("graphics/summary_screen/orchid/category_tags.png", ".gbapal");
 const u32 gOrchidSummaryShinyStar_Gfx[] = INCGFX_U32("graphics/summary_screen/orchid/shiny_star.png", ".4bpp");
@@ -1966,9 +1947,6 @@ const u32 gPokedexSearchMenu_Gfx[] = INCGFX_U32("graphics/pokedex/search_menu.pn
 const u32 gPokedexSearchMenuNational_Tilemap[] = INCGFX_U32("graphics/pokedex/search_menu_national.bin", ".smolTM");
 const u32 gPokedexSearchMenuHoenn_Tilemap[] = INCGFX_U32("graphics/pokedex/search_menu_hoenn.bin", ".smolTM");
 
-const u16 gSummaryScreen_MoveEffect_Battle_Tilemap[] = INCBIN_U16("graphics/summary_screen/effect_battle.bin");
-const u16 gSummaryScreen_MoveEffect_Contest_Tilemap[] = INCBIN_U16("graphics/summary_screen/effect_contest.bin");
-const u16 gSummaryScreen_MoveEffect_Cancel_Tilemap[] = INCBIN_U16("graphics/summary_screen/effect_cancel.bin");
 
 const u16 gIntroCopyright_Pal[] = INCGFX_U16("graphics/intro/copyright.png", ".gbapal");
 const u32 gIntroCopyright_Gfx[] = INCGFX_U32("graphics/intro/copyright.png", ".4bpp.smol");
