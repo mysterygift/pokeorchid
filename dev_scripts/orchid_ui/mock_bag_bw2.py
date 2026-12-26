@@ -8,6 +8,8 @@ Two looks:
   G2 Discs - the Bag's own pocket discs on a top rail (the gold disc moves between pockets, as on
              the ring), the pocket name at the rail's right; satchel on a dais, list right.
 Screens per look: ITEMS list, TMs list, KEY ITEMS (registered), context menu, toss quantity.
+G1 (picked) also has the docks the build needs: a five-action menu (berries), YES / NO, a message,
+and selling (quantity + the money strip on the dais).
 Every element goes through mock_battle_bw2's spacing checks.
 usage: mock_bag_bw2.py OUT_DIR
 """
@@ -201,18 +203,45 @@ LIST1 = (82, 228, 25)        # x0, x1, first row y
 DESC_Y = (122, 158)
 
 
-def g1_left(ui, icons, pocket, who):
+MONEY = (8, 67, 14)          # money strip x0, x1, height (selling)
+MONEY_GAP = 6                # satchel to money strip
+
+
+def g1_left(ui, icons, pocket, who, money=None):
     dm = PD.dais(ui, 3, 78, 25, 117, who + " dais")
-    put(icons, satchel(pocket + 1), dm, 38, 26, 116, who + ": satchel")
+    sat = satchel(pocket + 1)
+    if money is None:
+        put(icons, sat, dm, 38, 26, 116, who + ": satchel")
+        return
+    # selling: the satchel and the money strip are centred on the dais as a group
+    by0, by1 = sat.getbbox()[1], sat.getbbox()[3]
+    sh, h = by1 - by0, MONEY[2]
+    top = centre_y(26, 116, 0, sh + MONEY_GAP + h - 1)
+    bx0, bx1 = sat.getbbox()[0], sat.getbbox()[2]
+    sx, sy0 = 38 - (bx1 - bx0) // 2 - bx0, top - by0
+    a = sat.split()[3].load()
+    ps = {(sx + i, sy0 + j) for i in range(64) for j in range(64) if a[i, j]}
+    icons.append((sat, (sx, sy0)))
+    sy = top + sh + MONEY_GAP
+    whole, _, face = PD.strip(ui, MONEY[0], MONEY[1], sy, h)
+    chk(who + ": satchel + money strip", dm, ps | whole)
+    s = "¥%d" % money
+    ty = digits_y(sy + 1, sy + h - 2)
+    with grab() as pm:
+        # centred on the string's width, as the game does (the strip's middle rows run x0 + 1..x1 - 1)
+        text(ui, MONEY[0] + 1 + (MONEY[1] - MONEY[0] - 1 - twidth(s)) // 2, ty, s, INK, SHADE)
+    chk(who + ": money", face, pm)
+    hchk(who + ": money", face, pm)
+    apart(who + ": satchel / money", ps, whole)
 
 
-def g1(pocket=0, cursor=0, menu=None, toss=None):
+def g1(pocket=0, cursor=0, menu=None, toss=None, yesno=None, message=None, money=None):
     ui = L()
     B.weave(ui)
     icons = []
     who = "G1 " + TAB_LABELS[pocket]
     small_tabs(ui, TAB_LABELS, pocket, who + " tabs")
-    g1_left(ui, icons, pocket, who)
+    g1_left(ui, icons, pocket, who, money)
     x0, x1, y0 = LIST1
     if pocket == 0:
         rows, kind = ITEMS + [None], "items"
@@ -224,15 +253,19 @@ def g1(pocket=0, cursor=0, menu=None, toss=None):
         rows, kind = KEYS + [None], "keys"
         icon, key = item_icon(KEYS[cursor][0]), KEYS[cursor][0]
     list_rows(ui, icons, x0, x1, y0, rows, cursor, kind, who + " row")
-    if menu is None and toss is None:
+    if menu is None and toss is None and yesno is None and message is None:
         desc_panel(ui, icons, DESC_Y[0], DESC_Y[1], icon, item_desc(key), who + " description")
         return compose(ui, icons)
     ov = L()
     top = []
     if menu is not None:
         dock_menu(ov, top, icon, menu, who + " menu")
-    else:
+    elif toss is not None:
         dock_toss(ov, top, icon, toss, who + " toss")
+    elif yesno is not None:
+        dock_yesno(ov, top, icon, yesno, who + " yes / no")
+    else:
+        dock_message(ov, top, icon, message, who + " message")
     return compose(ui, icons, ov, top)
 
 
@@ -295,6 +328,25 @@ def g2(pocket=0, cursor=0, menu=None, toss=None):
 
 
 # ================================================================== shared docks
+DOCK_PITCH = 14              # dock text: the description panel's pitch
+DOCK_TEXT_ROWS = (1, 15)     # a line's rows from the apostrophe to the descender's shadow
+
+
+def dock_box(lay, x0, x1, y0, y1, lines, who):
+    """The dock's white message box (as B.msg_box) with its lines at a 14 px pitch, centred on
+    the rows any text can reach, so the box fits two lines of any text with 1 px clear."""
+    m = poly_mask(x0, x1, y0, y1)
+    fill(lay, m, WHITE, INK, WHITE, PANEL)
+    t, b = DOCK_TEXT_ROWS
+    n = len(lines)
+    y = centre_y(y0 + 1, y1 - 1, t, (n - 1) * DOCK_PITCH + b)
+    with grab() as pts:
+        for i, line in enumerate(lines):
+            text(lay, x0 + 8, y + i * DOCK_PITCH, line, INK, SHADE, font="normal")
+    chk(who + " text", m, pts, centre=False)
+    return m
+
+
 def dock_frame(ui, y0):
     dock = poly_mask(0, W - 1, y0, H - 1)
     fill(ui, dock, NAVY_DARK, INK, NAVY, NAVY_DARK, open_edges="lrb")
@@ -302,27 +354,74 @@ def dock_frame(ui, y0):
     ui.hline(0, W - 1, y0 + 1, INK)
 
 
+DOCK_Y = 121
+BTN_W, BTN_H, BTN_DY = 62, 15, 18     # menu A buttons: x0..x0+BTN_W, y0..y0+BTN_H
+MENU_MSG_X1, MENU_BTN_X, MENU_BTN_DX = 103, 107, 66
+WIDE_X0, WIDE_W, WIDE_DX = 3, 74, 79  # five or six actions: three columns, no message
+YESNO_MSG_X1, YESNO_BTN_X = 169, 173
+FULL_MSG_X1 = 235
+COUNT_MSG_X1, COUNT_X0, COUNT_X1 = 143, 147, 237
+# boxes run to 158 (the buttons to 159): 31 rows inside, so a second line's descender shadow clears the edge
+DOCK_BOX_Y1 = 158
+
+
+def menu_row_offset(n):
+    """How far one row of n buttons drops to sit centred where two rows would go."""
+    cols = 3 if n > 4 else 2
+    rows = (n + cols - 1) // cols
+    return (2 - rows) * BTN_DY // 2
+
+
 def dock_menu(ui, icons, icon, menu, who):
     """Context menu: the description panel gives way to a dock like the PC's: message left,
-    menu A buttons 2 x 2 at the right."""
+    menu A buttons 2 x 2 at the right. Five or six actions (berries) take three columns across
+    the dock and drop the message: the gold row already names the item. One row of buttons is
+    centred on the dock's rows (two fill them, as YES / NO)."""
     items, cur, msg = menu
-    y0 = 121
+    y0 = DOCK_Y
     dock_frame(ui, y0)
-    B.msg_box(ui, 3, 103, y0 + 5, 157, msg, who + " message")
+    top = y0 + 5 + menu_row_offset(len(items))
+    if len(items) > 4:
+        for i, lab in enumerate(items):
+            bx, by = WIDE_X0 + (i % 3) * WIDE_DX, top + (i // 3) * BTN_DY
+            B.button(ui, bx, by, bx + WIDE_W, by + BTN_H, "blue", lab, cur == i, chamfer=4, font="small",
+                     who=who + " " + lab)
+        return
+    dock_box(ui, 3, MENU_MSG_X1, y0 + 5, DOCK_BOX_Y1, msg, who + " message")
     for i, lab in enumerate(items):
         col, row = i % 2, i // 2
-        bx = 107 + col * 66
-        by = y0 + 5 + row * 18
-        B.button(ui, bx, by, bx + 62, by + 15, "blue", lab, cur == i, chamfer=4, font="small", who=who + " " + lab)
+        bx = MENU_BTN_X + col * MENU_BTN_DX
+        by = top + row * BTN_DY
+        B.button(ui, bx, by, bx + BTN_W, by + BTN_H, "blue", lab, cur == i, chamfer=4, font="small",
+                 who=who + " " + lab)
+
+
+def dock_yesno(ui, icons, icon, yesno, who):
+    """YES / NO (as the PC's): the question left, YES over a red NO at the right."""
+    lines, cur = yesno
+    y0 = DOCK_Y
+    dock_frame(ui, y0)
+    dock_box(ui, 3, YESNO_MSG_X1, y0 + 5, DOCK_BOX_Y1, lines, who + " question")
+    for i, (lab, colour) in enumerate((("YES", "blue"), ("NO", "red"))):
+        by = y0 + 5 + i * BTN_DY
+        B.button(ui, YESNO_BTN_X, by, YESNO_BTN_X + BTN_W, by + BTN_H, colour, lab, cur == i, chamfer=4,
+                 font="small", who=who + " " + lab)
+
+
+def dock_message(ui, icons, icon, lines, who):
+    dock_frame(ui, DOCK_Y)
+    dock_box(ui, 3, FULL_MSG_X1, DOCK_Y + 5, DOCK_BOX_Y1, lines, who)
 
 
 def dock_toss(ui, icons, icon, toss, who):
-    """Toss / sell quantity: message left, a navy counter with gold chevrons and the item icon right."""
-    name, n, have = toss
-    y0 = 121
+    """Toss / sell / deposit quantity: message left, a navy counter with gold chevrons and the item
+    icon right. toss = (name, n, have) or (name, n, have, message lines)."""
+    name, n, have = toss[:3]
+    lines = toss[3] if len(toss) > 3 else ["Toss how many", "%ss?" % name]
+    y0 = DOCK_Y
     dock_frame(ui, y0)
-    B.msg_box(ui, 3, 143, y0 + 5, 157, ["Toss how many", "%ss?" % name], who + " message")
-    x0, x1, cy0, cy1 = 147, 237, y0 + 5, 157
+    dock_box(ui, 3, COUNT_MSG_X1, y0 + 5, DOCK_BOX_Y1, lines, who + " message")
+    x0, x1, cy0, cy1 = COUNT_X0, COUNT_X1, y0 + 5, DOCK_BOX_Y1
     m = poly_mask(x0, x1, cy0, cy1, left=4, right=4, left_dir="<", right_dir=">")
     fill(ui, m, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
     pi = put(icons, icon, m, x0 + 18, cy0 + 1, cy1 - 1, who + ": icon")
@@ -352,6 +451,17 @@ def sheet(frames, cols=2, k=2):
     return out
 
 
+# the docks the build adds to G1 (name, args, kwargs)
+EXTRA = [
+    ("menu5", (0, 0), dict(menu=(["CHECK TAG", "USE", "GIVE", "TOSS", "CANCEL"], 1, []))),
+    ("menu2", (0, 0), dict(menu=(["USE", "CANCEL"], 0, ["Potion is", "selected."]))),
+    ("yesno", (0, 0), dict(yesno=(["Throw away 3", "Potions?"], 0))),
+    ("message", (0, 0), dict(message=["Threw away 3 Potions."])),
+    ("sell", (0, 0), dict(toss=("Potion", 2, 12, ["Sell how many?", "I'll pay ¥400."]), money=3000)),
+    ("sellyesno", (0, 0), dict(yesno=(["I can pay ¥400.", "Would that be okay?"], 0), money=3000)),
+]
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     menu = (["USE", "GIVE", "TOSS", "CANCEL"], 0, ["Potion is", "selected."])
@@ -360,6 +470,10 @@ def main(out):
         for i, (f, nm) in enumerate(zip(frames, ("items", "tms", "keys", "menu", "toss"))):
             up(f).save(os.path.join(out, "bag_%s_%s.png" % (look.lower(), nm)))
         sheet(frames).save(os.path.join(out, "bag_%s_sheet.png" % look.lower()))
+    extra = [(nm, g1(*a, **k)) for nm, a, k in EXTRA]
+    for nm, f in extra:
+        up(f).save(os.path.join(out, "bag_g1_%s.png" % nm))
+    sheet([f for _, f in extra]).save(os.path.join(out, "bag_g1_docks.png"))
     bad = [ck for ck in CHECKS if not ck["ok"]]
     json.dump({"checks": len(CHECKS), "failing": bad}, open(os.path.join(out, "bag_notes.json"), "w"), indent=1)
     print("ok", out, "| spacing checks:", len(CHECKS), "failing:", len(bad))

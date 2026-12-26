@@ -12,21 +12,13 @@ void RemoveBagSprite(u8 id);
 void AddBagVisualSprite(u8 bagPocketId);
 void SetBagVisualPocketId(u8 bagPocketId, bool8 isSwitchingPockets);
 void ShakeBagSprite(void);
-void AddSwitchPocketRotatingBallSprite(s16 rotationDirection);
+void SetBagVisualMoneyShown(bool8 shown);
 void AddBagItemIconSprite(enum Item itemId, u8 id);
+void PlaceBagItemIconSprite(u8 spriteId, s32 cx, s32 y0, s32 y1, u8 priority);
 void RemoveBagItemIconSprite(u8 id);
 void CreateItemMenuSwapLine(void);
 void SetItemMenuSwapLineInvisibility(bool8 invisible);
-void UpdateItemMenuSwapLinePos(u8 y);
-
-// Satchel bag UI sprites
-void LoadSatchelSpriteGfx(void);
-void StartSatchelPocketRing(u8 fromPocket, u8 toPocket, s16 direction);
-void CreateSatchelScrollThumb(u16 scroll, u16 maxScroll);
-void UpdateSatchelScrollThumb(u16 scroll, u16 maxScroll);
-void DestroySatchelScrollThumb(void);
-void CreateSatchelPocketArrows(void);
-void DestroySatchelPocketArrows(void);
+void UpdateItemMenuSwapLinePos(u8 row);
 
 // Note: Because of removing gDecompressionBuffer and allowing to create more than one berry sprite at a time, the memory for gfx is allocated dynamically.
 // For CreateBerryTagSprite and CreateSpinningBerrySprite, the allocated ptr is stored in two last data fields(data[6], data[7]), so make sure to NOT put anything in there!

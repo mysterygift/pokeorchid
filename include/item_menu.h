@@ -23,21 +23,6 @@ enum {
     ITEMMENULOCATION_LAST,
 };
 
-// Window IDs for the item menu
-enum {
-    ITEMWIN_1x1,
-    ITEMWIN_1x2,
-    ITEMWIN_2x2,
-    ITEMWIN_2x3,
-    ITEMWIN_MESSAGE,
-    ITEMWIN_YESNO_LOW,
-    ITEMWIN_YESNO_HIGH,
-    ITEMWIN_QUANTITY,
-    ITEMWIN_QUANTITY_WIDE,
-    ITEMWIN_MONEY,
-    ITEMWIN_COUNT
-};
-
 //bag sort
 enum BagSortOptions
 {
@@ -47,20 +32,14 @@ enum BagSortOptions
     SORT_BY_INDEX,
 };
 
-#define ITEMMENU_SWAP_LINE_LENGTH 8  // Swap line is 8 sprites long
+#define ITEMMENU_SWAP_LINE_LENGTH 9  // Swap line is 9 sprites long (the list strips' width)
 enum {
     ITEMMENUSPRITE_BAG,
     ITEMMENUSPRITE_BALL,
     ITEMMENUSPRITE_ITEM,
     ITEMMENUSPRITE_ITEM_ALT, // Need two when selecting new item
     ITEMMENUSPRITE_SWAP_LINE,
-    // Satchel bag sprites (see item_menu_icons.c)
-    ITEMMENUSPRITE_POCKET_BUTTON = ITEMMENUSPRITE_SWAP_LINE + ITEMMENU_SWAP_LINE_LENGTH, // One per pocket
-    ITEMMENUSPRITE_POCKET_RING = ITEMMENUSPRITE_POCKET_BUTTON + POCKETS_COUNT, // Travelling selection ring
-    ITEMMENUSPRITE_SCROLL_THUMB,
-    ITEMMENUSPRITE_POCKET_ARROW_LEFT,
-    ITEMMENUSPRITE_POCKET_ARROW_RIGHT,
-    ITEMMENUSPRITE_COUNT,
+    ITEMMENUSPRITE_COUNT = ITEMMENUSPRITE_SWAP_LINE + ITEMMENU_SWAP_LINE_LENGTH,
 };
 
 struct BagPosition
@@ -80,25 +59,33 @@ struct BagMenu
     MainCallback newScreenCallback;
     u8 tilemapBuffer[BG_SCREEN_SIZE];
     u8 spriteIds[ITEMMENUSPRITE_COUNT];
-    u8 windowIds[ITEMWIN_COUNT];
     u8 toSwapPos;
     u8 pocketSwitchDisabled:4;
     u8 itemIconSlot:2;
-    u8 inhibitItemDescriptionPrint:1;
     u8 hideCloseBagText:1;
-    u8 unused1[2];
-    u8 pocketScrollArrowsTask;
-    u8 pocketSwitchArrowsTask;
     const u8 *contextMenuItemsPtr;
     u8 contextMenuItemsBuffer[4];
     u8 contextMenuNumItems;
     u8 numItemStacks[POCKETS_COUNT];
     u8 numShownItems[POCKETS_COUNT];
     s16 graphicsLoadState;
-    u8 gridScrollTimer; // Satchel bag: frame counter for the BG3 grid scroll
-    u8 unused2[13];
-    u8 ALIGNED(4) pocketNameBuffer[32][32];
-    u8 unused3[4];
+    // the dock (item_menu.c): it takes the description panel's place for menus, YES / NO, counts and messages
+    u8 dockMode;
+    u8 dockSel;
+    u8 dockNumItems;
+    u8 dockItems[6];        // the menu's actions (the old grid's ACTION_DUMMY gaps left out)
+    bool8 moneyShown;       // selling: the money strip on the dais
+    u16 dockCount;
+    u16 dockCountMax;
+    s32 descItem;           // the list index the description is for
+    TaskFunc dockNext;      // after a message has printed
+    u8 *dockPageNext;       // a message's next page, printed on its own so each page is centred
+    u8 dockPageSaved;       // the byte cut off at the end of the page being printed
+    u8 dockFont;
+    struct YesNoFuncTable dockYesNo;
+    u8 dockSource[256];     // the dock's message as given
+    u8 dockText[256];       // laid out for its box
+    u8 descText[192];       // the description, laid out for its panel
 };
 
 extern struct BagMenu *gBagMenu;
@@ -123,7 +110,7 @@ void ChooseBerryForMachine(MainCallback exitCallback);
 void CB2_ChooseBerry(void);
 void CB2_ChooseMulch(void);
 void Task_FadeAndCloseBagMenu(u8 taskId);
-void BagMenu_YesNo(u8 taskId, u8 windowType, const struct YesNoFuncTable *funcTable);
+void BagMenu_YesNo(u8 taskId, const struct YesNoFuncTable *funcTable);
 void UpdatePocketItemList(enum Pocket pocketId);
 void DisplayItemMessage(u8 taskId, u8 fontId, const u8 *str, TaskFunc callback);
 void DisplayItemMessageOnField(u8 taskId, const u8 *string, TaskFunc callback);

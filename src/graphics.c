@@ -1676,27 +1676,19 @@ const u32 gCategoryIcons_Gfx[] = INCGFX_U32("graphics/interface/category_icons.p
 const u32 gMoveTypes_Gfx[] = INCGFX_U32("graphics/types/move_types.4bpp", ".smol");
 const u16 gMoveTypes_Pal[] = INCBIN_U16("graphics/types/move_types.gbapal");
 
-const u32 gBagMaleTiles[] = INCGFX_U32("graphics/bag/bag_male.png", ".4bpp.smol");
-const u32 gBagFemaleTiles[] = INCGFX_U32("graphics/bag/bag_female.png", ".4bpp.smol");
-const u16 gBagPalette[] = INCGFX_U16("graphics/bag/bag.pal", ".gbapal");
-
-const u16 gBagScreenMale_Pal[] = INCGFX_U16("graphics/bag/menu_male.pal", ".gbapal");
-const u16 gBagScreenFemale_Pal[] = INCGFX_U16("graphics/bag/menu_female.pal", ".gbapal");
-
+// The Battle Pyramid bag's screen art
 const u32 gBagScreen_Gfx[] = INCGFX_U32("graphics/bag/menu.png", ".4bpp.smol", "-num_tiles 53 -Wnum_tiles");
-const u32 gBagScreen_GfxTileMap[] = INCGFX_U32("graphics/bag/menu.bin", ".smolTM");
 
-// Orchid "satchel" bag (see dev_scripts/orchid_ui). The old bag assets above stay for the Battle Pyramid bag.
-const u32 gSatchelScreen_Gfx[] = INCGFX_U32("graphics/bag/satchel_screen.png", ".4bpp.smol");
-const u32 gSatchelScreen_Tilemap[] = INCGFX_U32("graphics/bag/satchel_screen.bin", ".smolTM");
-const u16 gSatchelScreenMale_Pal[] = INCGFX_U16("graphics/bag/satchel_screen_male.pal", ".gbapal");
-const u16 gSatchelScreenFemale_Pal[] = INCGFX_U16("graphics/bag/satchel_screen_female.pal", ".gbapal");
+// The Orchid bag in the BW2 look (U1g, dev_scripts/orchid_ui/export_bag_bw2.py) and the satchel's sprite sheets
+const u32 gOrchidBagBw2Bg_Gfx[] = INCGFX_U32("graphics/bag/bw2/bg.png", ".4bpp.smol");
+const u32 gOrchidBagBw2Base_Tilemap[] = INCGFX_U32("graphics/bag/bw2/base.bin", ".smolTM");
+const u16 gOrchidBagBw2_Pal[] = INCGFX_U16("graphics/bag/bw2/bg.pal", ".gbapal");
+const u8 gOrchidBagBw2Dock_Gfx[] = INCGFX_U8("graphics/bag/bw2/dock.png", ".4bpp");
+const u8 gOrchidBagBw2Sel_Gfx[] = INCGFX_U8("graphics/bag/bw2/sel.png", ".4bpp");
 const u32 gSatchelMale_Gfx[] = INCGFX_U32("graphics/bag/satchel_male.png", ".4bpp.smol");
 const u32 gSatchelFemale_Gfx[] = INCGFX_U32("graphics/bag/satchel_female.png", ".4bpp.smol");
 const u16 gSatchelMale_Pal[] = INCGFX_U16("graphics/bag/satchel_male.png", ".gbapal");
 const u16 gSatchelFemale_Pal[] = INCGFX_U16("graphics/bag/satchel_female.png", ".gbapal");
-const u32 gSatchelPocketIcons_Gfx[] = INCGFX_U32("graphics/bag/pocket_icons.png", ".4bpp.smol");
-const u16 gSatchelPocketIcons_Pal[] = INCGFX_U16("graphics/bag/pocket_icons.png", ".gbapal");
 
 // Orchid UI: battle
 // U1a BW2 healthboxes (dev_scripts/orchid_ui/export_battle_bw2.py): 136x32 boxes stored in OBJ tile order
@@ -1761,11 +1753,8 @@ const u16 gOrchidDexScreen_Pal[] = INCGFX_U16("graphics/pokedex/orchid/screen.pa
 const u8 gOrchidDexBall_Gfx[] = INCGFX_U8("graphics/pokedex/orchid/ball.png", ".4bpp");
 const u32 gOrchidRegionMapFrame_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/orchid_frame.png", ".4bpp.smol");
 const u32 gOrchidRegionMapFrame_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/orchid_frame.bin", ".smolTM");
-const u8 gSatchelRing_Gfx[] = INCGFX_U8("graphics/bag/satchel_ring.png", ".4bpp");
-const u8 gSatchelThumb_Gfx[] = INCGFX_U8("graphics/bag/satchel_thumb.png", ".4bpp");
 const u8 gSatchelArrow_Gfx[] = INCGFX_U8("graphics/bag/satchel_arrow.png", ".4bpp");
 const u16 gSatchelArrow_Pal[] = INCGFX_U16("graphics/bag/satchel_arrow.png", ".gbapal");
-const u8 gSatchelHMIcon_Gfx[] = INCGFX_U8("graphics/bag/satchel_hm.png", ".4bpp");
 const u8 gTextWindowFrameOrchid_Gfx[] = INCGFX_U8("graphics/text_window/orchid.png", ".4bpp");
 const u16 gTextWindowFrameOrchid_Pal[] = INCGFX_U16("graphics/text_window/orchid.png", ".gbapal");
 
@@ -1957,8 +1946,6 @@ const u16 gMenuInfoElements1_Pal[] = INCGFX_U16("graphics/interface/menu_info1.p
 const u16 gMenuInfoElements2_Pal[] = INCGFX_U16("graphics/interface/menu_info2.pal", ".gbapal");
 const u16 gMenuInfoElements3_Pal[] = INCGFX_U16("graphics/interface/menu_info3.pal", ".gbapal");
 const u8 gMenuInfoElements_Gfx[] = INCGFX_U8("graphics/interface/menu_info.png", ".4bpp");
-
-const u8 gBagMenuHMIcon_Gfx[] = INCGFX_U8("graphics/bag/hm.png", ".4bpp");
 
 // contest results screen
 

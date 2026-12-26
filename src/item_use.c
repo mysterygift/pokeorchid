@@ -980,7 +980,7 @@ static void Task_ShowTMHMContainedMessage(u8 taskId)
 
 static void UseTMHMYesNo(u8 taskId)
 {
-    BagMenu_YesNo(taskId, ITEMWIN_YESNO_HIGH, &sUseTMHMYesNoFuncTable);
+    BagMenu_YesNo(taskId, &sUseTMHMYesNoFuncTable);
 }
 
 static void UseTMHM(u8 taskId)

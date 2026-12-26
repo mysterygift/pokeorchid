@@ -5,7 +5,8 @@ flat patterned backdrops) drawn with Ruby/Sapphire/Emerald pixel rules (1px ink
 outline, top-left light bevel, bottom-right shade, 3-step ramps, BGR555 colours).
 
 Source of truth: `kit.py` (palette roles + primitives), `backdrop.py`, `windows.py`.
-Screens: `bag_screen.py` (satchel bag BG). Mockups: `mock_bag.py`, `mock_review.py`.
+The satchel bag below (`bag_screen.py`, `mock_bag.py`, `mock_review.py`, `export_bag.py`) was replaced by
+U1g, the BW2 Bag (2026-12-26, see the end); its notes stay as history.
 
 ## Status
 - Design review in progress — **do not implement until the user approves the mockups.**
@@ -447,3 +448,28 @@ needle and scope art, `anim_dex.py`, `postcatch_dex.py`, the arrow sprite field,
 graphics nothing used (menu, list, info, cry, size and search maps and sheets, start-menu maps). `mock_dex.py`
 stays: Habitats, the Tosa map tools and the SIZE mock use it. ROM: +2,912 bytes on U1e (the vanilla cleanup
 took off 5,728).
+
+**U1g Bag as built** (`export_bag_bw2.py`, renders `mock_bag_bw2`'s G1 Tabs frames; `--check DIR` rebuilds all 11
+frames (items, TMs, key items, menus of two, four and five actions, toss count, YES/NO, message, sell count and
+sell YES/NO) from the exported pieces and compares them with the mockup pixel for pixel). BG2 holds the screen
+art, the pocket tab rail (rows 31 and 0-2 swapped per pocket) and one row piece per list row (white or gold by
+palette, a plain strip or a number cap in the TM pocket); it sits 1 px higher than the screen (BG2VOFS 255) so the
+16 px rows are whole tile rows. BG1 is one window over the bottom five tile rows that holds either the
+description (icon cap and white box) or the dock, drawn from pieces with the shared `orchid_canvas.c` (split
+out of the PC's canvas, which now uses it too): message box at the left with menu A buttons at the right, three
+columns across the dock for five or six actions with no message, YES over a red NO, the counter with the item
+icon, "×NN" and gold arrows; one row of buttons is centred where two would go. BG0 holds the list text, the
+scrollbar thumb, the SEL pill on the registered item and the dock's message, which has its own palette slot so
+the text printer's down arrow is outlined in ink. Messages print a page at a time, each centred on its own
+lines, 14 px apart. Selling puts a money strip on the dais and lifts the satchel over it. The swap line is 9
+sprites under the gold row. The item icon is centred by its drawn box, read back from OBJ VRAM. BG3 is free.
+Checked headless: all five pockets, scrolling, the five-action berry menu, toss (count, YES/NO, message),
+register (SEL), sort, swap, a two-page Escape Rope message, a TM (boot-up, teach YES/NO, party), give, CHECK TAG,
+returning from the party and the Berry Tag, sell with money, deposit (and the key-item refusal) and the battle
+Bag. Differences from the mockup: real item descriptions and counts (no ×99 cap; items that are never used up, such as key items and the reusable Escape Rope, show no count),
+the TM pocket's CLOSE BAG is a plain strip, TM stats are gone. Removed with it: the satchel screen art, wheel,
+ring, pocket icons in the ROM, thumb, HM icons, rotating ball, select button, the vanilla bag art and menu map,
+`item_menu_satchel.h`, the old windows, scroll and switch arrows, pocket-name and TM-stat printing, and
+`export_bag.py`, `mock_bag.py`, `anim_bag.py`, `bag_screen.py`, `mock_review.py`. Kept: `gBagScreen_Gfx` (Battle
+Pyramid bag), the satchel sprites, `satchel_arrow.png` (Rotom Phone radio and Habitats) and `pocket_icons.png`
+(not in the ROM; `mock_bag_bw2`'s G2 look and `sprites.py` use it). ROM: -2,880 bytes on U1f.
