@@ -221,16 +221,3 @@ text SouthTosaReserve_Text_RaviDefeat {
 text SouthTosaReserve_Text_RaviPostBattle {
 	format("From the top of the plateau you can see the whole reserve. It's worth the climb.")
 }
-
-// Linden, chief of the Reserve's Rangers (and the Battle Garden's Head Gardener), by the Rangers' tent. Phase B3.
-script SouthTosaReserve_EventScript_Linden {
-	lock
-	faceplayer
-	msgbox(format("Linden: Hello! I'm Linden. I run the Tosa Reserve, and the Rangers who look after it.\pI was a Ranger in Almia for years. My old colleague, Professor Hastings, sent me over to get things going here."))
-	if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
-		msgbox(format("My Rangers planted the Battle Garden at the Battle Park, too. Make it through the gardens and I'll be waiting in the glasshouse."))
-	} else {
-		msgbox(format("Pokémon from all over keep turning up here. We don't chase them off. We just make sure they and the visitors get along."))
-	}
-	release
-}

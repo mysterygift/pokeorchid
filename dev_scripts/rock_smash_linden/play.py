@@ -1,4 +1,4 @@
-"""Rock Smash (the Machop boy on Corral City's beach, Maria's stamp) and Linden at the South Tosa Reserve, played headless.
+"""Rock Smash (the Machop boy on Corral City's beach, Maria's stamp) and Linden at the North Tosa Reserve, played headless.
 
 Build a harness ROM (dev_scripts/mgba_headless/harness_build.sh), then, with the Pillow venv:
   RS_RUNNER=<runner on a private port> RS_PORT=<port> <venv python> dev_scripts/rock_smash_linden/play.py <dir>/h [test ...]
@@ -162,19 +162,19 @@ def t_rocks(g):
 
 
 def t_linden(g):
-    g.setflag(PARK_OPEN, False); beat_trainers(g, 'SouthTosaReserve')
-    g.warpto('SouthTosaReserve', 0)
-    lin = mapobj('SouthTosaReserve', 'SouthTosaReserve_EventScript_Linden')
-    log(g.go('SouthTosaReserve', (lin['x'], lin['y'] + 1)), f'South Tosa Reserve: in front of Linden {g.pos()}')
+    g.setflag(PARK_OPEN, False); beat_trainers(g, 'NorthTosaReserve')
+    g.warpto('NorthTosaReserve', 0)
+    lin = mapobj('NorthTosaReserve', 'NorthTosaReserve_EventScript_Linden')
+    log(g.go('NorthTosaReserve', (lin['x'], lin['y'] + 1)), f'North Tosa Reserve: in front of Linden {g.pos()}')
     log(any((x, y) == (lin['x'], lin['y']) for gid, x, y in g.objects()), f'Linden stands at {lin["x"], lin["y"]}: {g.objects()}')
-    g.face('UP'); g.e.frames(10); t = talk_shot(g, 'linden_1_before')
+    g.step('UP'); g.e.frames(10); t = talk_shot(g, 'linden_1_before')
     log('Almia' in t and 'Hastings' in t and 'turning up' in t and 'Garden' not in t, f'before the Battle Park opens: {t!r}')
     g.setflag(PARK_OPEN); g.e.frames(10); t = talk_shot(g, 'linden_2_after')
     log('Hastings' in t and 'Battle Garden' in t and 'turning up' not in t, f'after: {t!r}')
     g.setflag(PARK_OPEN, False)
-    for spot in ((10, 40), (5, 31), (20, 12), (8, 8)):                                          # walk till every NPC has spawned
-        g.go('SouthTosaReserve', spot)
-    log(settle(g, 'SouthTosaReserve'), f'South Tosa Reserve stays loaded {g.pos()}')
+    for spot in ((20, 30), (12, 60), (20, 80), (20, 50)):                                       # walk till every NPC has spawned
+        g.go('NorthTosaReserve', spot)
+    log(settle(g, 'NorthTosaReserve'), f'North Tosa Reserve stays loaded {g.pos()}')
 
 
 TESTS = dict(boy=t_boy, maria=t_maria, permit=t_permit, rocks=t_rocks, linden=t_linden)

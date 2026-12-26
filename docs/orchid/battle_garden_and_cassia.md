@@ -38,10 +38,11 @@ Professor Hastings, to run the reserve. She takes the Garden's Frontier Brain sl
 
 **Where else she'd appear (suggested):**
 - At the Reserve: the Rangers at the gates talk about her, and she's at the Rangers' post in the South Tosa Reserve.
-  **Built (26 December):** she stands beside the Field Nurse's tent on the South Tosa Reserve's west bank, at (8, 29),
-  in her own walking sprite. Two lines: who she is, Almia and Hastings; then Pokémon turning up from all over, or, once
-  the Battle Park is open (`FLAG_TEAM_TORRENT_FINISHED`), that her Rangers planted the Battle Garden and she waits in the
-  glasshouse. The Rangers at the gates don't mention her yet.
+  **Built (26 December):** the owner put her in the North Tosa Reserve. She stands at (12, 46), facing the Ranger who
+  walks about by the path at (15, 46), well away from both map joins and the well sites. She uses her own walking sprite.
+  Two lines: who she is, Almia and Hastings; then Pokémon turning up from all over, or, once the Battle Park is open
+  (`FLAG_TEAM_TORRENT_FINISHED`), that her Rangers planted the Battle Garden and she waits in the glasshouse. The
+  Rangers at the gates don't mention her yet.
 - At the visitor centre at Kantu Falls (W6c), where the Rangers explain the habitats.
 - In Palm's quests (G7), she's the Ranger who opens a new area as a reward.
 - On the phone after you beat her, with a line about Hastings.

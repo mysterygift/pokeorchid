@@ -201,28 +201,6 @@ SouthTosaReserve_EventScript_Ravi::
 	end
 
 
-SouthTosaReserve_EventScript_Linden::
-# 227 "data/maps/SouthTosaReserve/scripts.pory"
-	lock
-# 228 "data/maps/SouthTosaReserve/scripts.pory"
-	faceplayer
-# 229 "data/maps/SouthTosaReserve/scripts.pory"
-	msgbox SouthTosaReserve_EventScript_Linden_Text_0
-# 230 "data/maps/SouthTosaReserve/scripts.pory"
-	goto_if_set FLAG_TEAM_TORRENT_FINISHED, SouthTosaReserve_EventScript_Linden_2
-# 233 "data/maps/SouthTosaReserve/scripts.pory"
-	msgbox SouthTosaReserve_EventScript_Linden_Text_2
-SouthTosaReserve_EventScript_Linden_1:
-# 235 "data/maps/SouthTosaReserve/scripts.pory"
-	release
-	return
-
-SouthTosaReserve_EventScript_Linden_2:
-# 231 "data/maps/SouthTosaReserve/scripts.pory"
-	msgbox SouthTosaReserve_EventScript_Linden_Text_1
-	goto SouthTosaReserve_EventScript_Linden_1
-
-
 SouthTosaReserve_EventScript_Ranger_Text_0:
 # 53 "data/maps/SouthTosaReserve/scripts.pory"
 	.string "Welcome to the Tosa Reserve! I'm one of\n"
@@ -280,29 +258,6 @@ SouthTosaReserve_EventScript_HikerLookout_Text_0:
 	.string "I've hiked these hills for thirty years.\n"
 	.string "There are Pokémon around now that I\l"
 	.string "never used to see.$"
-
-SouthTosaReserve_EventScript_Linden_Text_0:
-# 229 "data/maps/SouthTosaReserve/scripts.pory"
-	.string "Linden: Hello! I'm Linden. I run the Tosa\n"
-	.string "Reserve, and the Rangers who look after\l"
-	.string "it.\p"
-	.string "I was a Ranger in Almia for years. My old\n"
-	.string "colleague, Professor Hastings, sent me\l"
-	.string "over to get things going here.$"
-
-SouthTosaReserve_EventScript_Linden_Text_1:
-# 231 "data/maps/SouthTosaReserve/scripts.pory"
-	.string "My Rangers planted the Battle Garden\n"
-	.string "at the Battle Park, too. Make it through\l"
-	.string "the gardens and I'll be waiting in the\l"
-	.string "glasshouse.$"
-
-SouthTosaReserve_EventScript_Linden_Text_2:
-# 233 "data/maps/SouthTosaReserve/scripts.pory"
-	.string "Pokémon from all over keep turning up\n"
-	.string "here. We don't chase them off. We just\l"
-	.string "make sure they and the visitors get\l"
-	.string "along.$"
 
 SouthTosaReserve_Text_AhHuatIntro::
 # 101 "data/maps/SouthTosaReserve/scripts.pory"
