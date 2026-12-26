@@ -1,0 +1,9 @@
+mapscripts TosaPort_House2_MapScripts {}
+
+script TosaPort_House2_EventScript_Npc1 {
+    msgbox(format("Every Pokémon has a type, and some types are strong against others. Water puts out Fire, and Fire burns Grass. You'll soon get the hang of it."), MSGBOX_NPC)
+}
+
+script TosaPort_House2_EventScript_Npc2 {
+    msgbox(format("My sister says the reserve past the gate is full of wild Pokémon. You need a Tosa Pass to get in, though."), MSGBOX_NPC)
+}

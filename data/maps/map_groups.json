@@ -40,7 +40,11 @@
     "TosaPort_Station",
     "TosaPort_StationPlatform",
     "RailwayTunnels_B1F",
-    "RailwayTunnels_B2F"
+    "RailwayTunnels_B2F",
+    "TosaPort_House1",
+    "TosaPort_House2",
+    "TosaPort_House3",
+    "TosaPort_House4"
   ],
   "gMapGroup_IndoorTelok": [
     "TelokTown_House1",
