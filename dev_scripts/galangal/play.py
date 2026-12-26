@@ -94,14 +94,14 @@ class Map:
 
 
 class Game(G2.Game):
-    def prop_up(self):
+    def prop_up(self, low=1):
         """in a battle: their Pokemon down to 1 HP, ours full with PP (dev_scripts/changu_gym/play.py does the same). The walk and the
         battles' hooks are under test here, not how hard they are"""
         if not self.inbattle(): return
         mons = self.e.sym('gBattleMons')
         for b in (1, 3):
             m = mons + b * BMON
-            if struct.unpack('<H', self.e.read(m + B_HP, 2))[0] > 1: self.e.write(m + B_HP, struct.pack('<H', 1))
+            if struct.unpack('<H', self.e.read(m + B_HP, 2))[0] > low: self.e.write(m + B_HP, struct.pack('<H', low))
         for b in (0, 2):
             m = mons + b * BMON
             mx = self.e.read(m + B_MAXHP, 2)
@@ -109,12 +109,13 @@ class Game(G2.Game):
 
     def fight(self, presses=1200):
         for _ in range(presses):
-            self.prop_up()
+            self.prop_up(1 if _ < 200 else 0)                     # past 200 presses our moves can't touch it (Ground on Flying): 0 HP
             if os.environ.get('GAL_DEBUG') and _ % 25 == 0:
                 print('      press %d: cb2 %#x busy %s beaten +%s' % (_, self.cb2(), self.busy(), sorted(self.beaten() - getattr(self, 'b0', set()))), flush=True)
                 if _ % 100 == 0: shot(self, 'dbg_fight_%04d' % _)
             if self.on('CB2_Overworld') and not self.busy(): return True
             if self.on('CB2_UpdatePartyMenu'): self.party_menu(); continue
+            if self.inbattle(): self.e.write(self.e.sym('gActionSelectionCursor'), bytes([0, 0, 0, 0]))        # Fight
             self.press('A', after=30)
         return self.on('CB2_Overworld') and not self.busy()
 
@@ -148,8 +149,8 @@ class Game(G2.Game):
             for _ in range(30):
                 if self.on('CB2_Overworld') and not self.busy(): break
                 if self.on('CB2_UpdatePartyMenu'): self.party_menu(); continue
-                self.prop_up()
-                for k in ('B', 'RIGHT', 'DOWN', 'A'): self.press(k, after=20)
+                self.prop_up(); self.press('B', after=20)
+                self.e.write(self.e.sym('gActionSelectionCursor'), bytes([3])); self.press('A', after=20)   # Run (Orchid's menu isn't 2 x 2)
                 self.e.frames(40)
             else:
                 how = 'fought'; self.fight()                         # it won't let us go (or keeps us from the menu)
