@@ -1764,14 +1764,13 @@ const u16 gOrchidSummaryCategory_Pal[] = INCGFX_U16("graphics/summary_screen/orc
 const u32 gOrchidSummaryShinyStar_Gfx[] = INCGFX_U32("graphics/summary_screen/orchid/shiny_star.png", ".4bpp");
 const u16 gOrchidSummaryShinyStar_Pal[] = INCGFX_U16("graphics/summary_screen/orchid/shiny_star.png", ".gbapal");
 
-// Orchid UI: PC storage (dev_scripts/orchid_ui/export_pc.py)
-const u8 gOrchidPcBg1_Gfx[] = INCGFX_U8("graphics/pokemon_storage/orchid/bg1_tiles.png", ".4bpp");
-const u8 gOrchidPcBox_Gfx[] = INCGFX_U8("graphics/pokemon_storage/orchid/box_tiles.png", ".4bpp");
-const u8 gOrchidPcSwatch_Gfx[] = INCGFX_U8("graphics/pokemon_storage/orchid/swatch_tiles.png", ".4bpp");
-const u16 gOrchidPc_Pal[] = INCGFX_U16("graphics/pokemon_storage/orchid/bg.pal", ".gbapal");
-const u16 gOrchidPcBoxColours_Pal[] = INCGFX_U16("graphics/pokemon_storage/orchid/box_colours.pal", ".gbapal");
-const u8 gOrchidPcObj_Gfx[] = INCGFX_U8("graphics/pokemon_storage/orchid/ui_obj.png", ".4bpp");
-const u16 gOrchidPcObj_Pal[] = INCGFX_U16("graphics/pokemon_storage/orchid/ui_obj.png", ".gbapal");
+// U1e: the PC in the BW2 look (dev_scripts/orchid_ui/export_pc_bw2.py)
+const u8 gOrchidPcBw2Bg1_Gfx[] = INCGFX_U8("graphics/pokemon_storage/bw2/bg1.png", ".4bpp");
+const u8 gOrchidPcBw2Box_Gfx[] = INCGFX_U8("graphics/pokemon_storage/bw2/box.png", ".4bpp");
+const u8 gOrchidPcBw2Dock_Gfx[] = INCGFX_U8("graphics/pokemon_storage/bw2/dock.png", ".4bpp");
+const u16 gOrchidPcBw2_Pal[] = INCGFX_U16("graphics/pokemon_storage/bw2/bg.pal", ".gbapal");
+const u8 gOrchidPcBw2Obj_Gfx[] = INCGFX_U8("graphics/pokemon_storage/bw2/obj.png", ".4bpp");
+const u16 gOrchidPcBw2Obj_Pal[] = INCGFX_U16("graphics/pokemon_storage/bw2/obj.png", ".gbapal");
 
 // Orchid UI: Poké Mart (dev_scripts/orchid_ui/export_mart.py)
 const u32 gOrchidShopBg_Gfx[] = INCGFX_U32("graphics/shop/orchid/bg_tiles.png", ".4bpp.smol");
@@ -2076,12 +2075,6 @@ const u32 gKantoTrainerCardFront_Tilemap[] = INCGFX_U32("graphics/trainer_card/f
 const u32 gKantoTrainerCardBack_Tilemap[] = INCGFX_U32("graphics/trainer_card/frlg/back.bin", ".smolTM");
 const u32 gKantoTrainerCardFrontLink_Tilemap[] = INCGFX_U32("graphics/trainer_card/frlg/front_link.bin", ".smolTM");
 
-// Pokémon storage system
-
-const u32 gStorageSystemMenu_Gfx[] = INCGFX_U32("graphics/pokemon_storage/menu.png", ".4bpp.smol");
-const u16 gStorageSystemPartyMenu_Pal[] = INCGFX_U16("graphics/pokemon_storage/party_menu.pal", ".gbapal");
-const u32 gStorageSystemPartyMenu_Tilemap[] = INCGFX_U32("graphics/pokemon_storage/party_menu.bin", ".smolTM");
-
 // naming screen
 
 const u16 gNamingScreenMenu_Pal[6][16] =
@@ -2144,28 +2137,6 @@ const u16 gTradeMenuMonBox_Tilemap[] = INCBIN_U16("graphics/trade/menu_mon_box.b
 const u16 gMessageBox_Pal[] = INCGFX_U16("graphics/text_window/message_box.png", ".gbapal");
 const u8 gMessageBox_Gfx[] = INCGFX_U8("graphics/text_window/message_box.png", ".4bpp");
 const u8 gSignpostWindow_Gfx[] = INCGFX_U8("graphics/text_window/signpost.png", ".4bpp");
-
-const u32 gWallpaperIcon_Cross[] = INCGFX_U32("graphics/pokemon_storage/wallpapers/icons/cross.png", ".4bpp.smol");
-const u32 gWallpaperIcon_Bolt[] = INCGFX_U32("graphics/pokemon_storage/wallpapers/icons/bolt.png", ".4bpp.smol");
-const u32 gWallpaperIcon_Plusle[] = INCGFX_U32("graphics/pokemon_storage/wallpapers/icons/plusle.png", ".4bpp.smol");
-
-const u16 gWallpaperPalettes_Horizontal[][16] =
-{
-    INCGFX_U16("graphics/pokemon_storage/wallpapers/friends_frame2.png", ".gbapal"),
-    INCGFX_U16("graphics/pokemon_storage/wallpapers/horizontal/bg.png", ".gbapal"),
-};
-
-const u32 gWallpaperTiles_Horizontal[] = INCGFX_U32("graphics/pokemon_storage/wallpapers/horizontal/tiles.4bpp", ".smol");
-const u32 gWallpaperTilemap_Horizontal[] = INCGFX_U32("graphics/pokemon_storage/wallpapers/horizontal/tilemap.bin", ".smolTM");
-
-const u16 gWallpaperPalettes_Ribbon[][16] =
-{
-    INCGFX_U16("graphics/pokemon_storage/wallpapers/ribbon/frame.pal", ".gbapal"),
-    INCGFX_U16("graphics/pokemon_storage/wallpapers/ribbon/bg.png", ".gbapal"),
-};
-
-const u32 gWallpaperTiles_Ribbon[] = INCGFX_U32("graphics/pokemon_storage/wallpapers/ribbon/tiles.4bpp", ".smol");
-const u32 gWallpaperTilemap_Ribbon[] = INCGFX_U32("graphics/pokemon_storage/wallpapers/ribbon/tilemap.bin", ".smolTM");
 
 const u16 gPokenavRibbonsSummaryBg_Pal[] = INCGFX_U16("graphics/pokenav/ribbons/summary_bg.png", ".gbapal");
 const u32 gPokenavRibbonsSummaryBg_Gfx[] = INCGFX_U32("graphics/pokenav/ribbons/summary_bg.png", ".4bpp.smol");

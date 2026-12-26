@@ -383,7 +383,7 @@ message never shows (the tray still has a place for it). Removed with it: round 
 `mock_summary.py`, `summary_ext.py`, `summary_extras.py`, `anim_summary.py`, the male / female palettes, the Poké
 Ball, item icon and arrow sprites, the markings, every vanilla summary graphic (tiles, page tilemaps, move-effect
 tilemaps, move selector, A/B buttons) and the 16x16 status icons with `export_status.py` (the pills replaced them
-everywhere). `voyages/delta/ui_mocks.py` imports the old party / summary / PC / Pokédex mocks; it goes with U1f.
+everywhere). `voyages/delta/ui_mocks.py` imported the old party / summary / PC / Pokédex mocks; it went with U1e.
 ROM: -18,176 bytes against the U1c party build, so U1c as a whole is -8,416 bytes against U1b.
 
 **U1d start menu, field boxes and radio toast as built** (`export_start_bw2.py`, renders
@@ -400,3 +400,26 @@ Checked headless against the mockup pixel for pixel (8 and 9 entries at every cu
 five stations' toasts). Safari / Pyramid chips and the map-name popup are unchanged. Removed with it: the v2
 banner header block, `weather_caps.png`, `menu_icons_muted.pal`, `mock_start_v2.py` and their exporters in
 `export_system.py`. ROM: +1,440 bytes.
+
+**U1e PC boxes as built** (`export_pc_bw2.py`, renders `mock_pcdex_bw2`'s PC states; `--check DIR` rebuilds the
+static screen, every gold cursor and the party panel at each slide step and fill from the game's own pieces
+and compares them with the mockup). BG1 is the screen art (weave, info column, header buttons, title strip, box
+frame) and is opaque except the box's hole, so no window clipping is needed; the info and title windows start
+as copies of the art (their own LEFT palette) and are printed over, and the party panel slides in over the box
+a tile row at a time. Gold cursors on PARTY POKéMON, CLOSE BOX, the title strip and the party slots are tile
+variants; the ring is used only in the box. BG2 is the box's floor and 30 spots in one of six box colours
+(COLOUR in the title menu replaces wallpapers), 512 px wide for the slide. BG0 holds the party slots' Lv and HP
+fill (transparent windows that slide with the panel) and the dock along the bottom, which replaces every popup:
+messages, the menu as two columns of buttons (RELEASE red), YES over NO, the box chooser strip for jump and
+deposit, the colour swatches and item descriptions. The dock is drawn into its window once a frame at most, with
+word-wide fills. The multi-move layer borrows BG0 at the 24 x 23 spot pitch; the dock and slots are redrawn
+after it. Markings and the count pill are drawn in C. Checked headless: box, hover, menu, pick up and place,
+SHIFT, the party panel and CANCEL, title menu, jump (and the message clearing after it), colour picker with live
+preview, multi-move (icons line up with the box sprites), MOVE ITEMS (give from the Bag, INFO, TAKE, carry,
+give), deposit, and Continue BOX operations. Still vanilla: the Mark popup and the box naming screen. Removed with
+it: round 3's `export_pc.py`, `mock_pc.py`, `anim_pc.py`, `graphics/pokemon_storage/orchid/`,
+`pokemon_storage_orchid.h`, the chevron and chooser sprites, every vanilla PC graphic (scrolling background,
+hand cursor, display frame, party menu, close box button, chooser popup, item info frame, waveform, text window
+palette) and all the wallpapers with their build rules (`wallpapers.h` keeps the enum and Walda's two counts), the
+storage-menu and wallpaper entries in `graphics.c`, and `voyages/delta/ui_mocks.py`. ROM: +8,672 bytes (the
+cleanup took off 1,312).
