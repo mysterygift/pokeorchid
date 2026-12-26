@@ -422,6 +422,10 @@ def sheet_notes():
          'yes, drawn by the map previews session. G15\'s unused metatiles stay for now (all of this fits, with 4 '
          'tiles to spare).'),
     ], 15)
+    pv = Image.open(os.path.join(OUT, 'preview', 'faraway_forest_v1.png')).convert('RGBA')
+    S.pic(K.frame(K.scale(pv, 2), 'the map preview, V1, 2x'),
+          'By the map previews session (scenes_faraway.py). From the way in, looking north into the gathering clearing: slabs through the grass, the big grey rock, Holon trees closing in. '
+          '13 colours, 393 of 450 tiles. Installed with an entry and one bit of mapPreviewsSeen2 once the owner OKs it and the map is built.')
     S.save(os.path.join(OUT, 'g18_5_notes.png'))
 
 
