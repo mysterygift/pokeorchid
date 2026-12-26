@@ -32,9 +32,9 @@ a="""    void (*readFlash_Core)(vu8 *, u8 *, u32);
 assert a in s
 s=s.replace(a,"""    void (*readFlash_Core)(vu8 *, u8 *, u32);
 
-    if (*(vu32 *)0x09F00000 == 0x48415256)
+    if (*(vu32 *)0x09FDF000 == 0x48415256)
     {
-        const u8 *hs = (const u8 *)0x09F00010 + sectorNum * 0x1000 + offset;
+        const u8 *hs = (const u8 *)0x09FDF010 + sectorNum * 0x1000 + offset;
         while (size--)
             *dest++ = *hs++;
         return;
@@ -49,7 +49,7 @@ cp pokeemerald.gba "$OUT/h.gba"; cp pokeemerald.elf "$OUT/h.elf"
 python3 - "$OUT/h.gba" "$SAV" <<'PY'
 import sys
 rom=bytearray(open(sys.argv[1],'rb').read()); sav=open(sys.argv[2],'rb').read()[:0x20000]
-off=0x1F00000
+off=0x1FDF000
 assert len(rom) <= off or all(b==0xFF for b in rom[off:off+0x20010]) or all(b==0 for b in rom[off:off+0x20010]), 'region not free'
 rom += bytes([0xFF]) * max(0, off + 0x10 + len(sav) - len(rom))
 rom[off:off+4]=(0x48415256).to_bytes(4,'little'); rom[off+0x10:off+0x10+len(sav)]=sav

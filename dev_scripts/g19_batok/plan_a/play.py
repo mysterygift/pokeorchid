@@ -4,7 +4,7 @@ Build a harness ROM first in an APFS clone, with four harness-only patches:
   - src/main.c's gHarnessKeys (key input);
   - MonKnowsMove says yes to MOVE_SURF and MOVE_WATERFALL;
   - NewGameInitData gives a Lv 50 Lapras;
-  - ReadFlash reads a save embedded at 0x09F00010 when 0x09F00000 holds 'VRAH'.
+  - ReadFlash reads a save embedded at 0x09FDF010 when 0x09FDF000 holds 'VRAH'.
 Then:
 
     G19_RUNNER=<runner on a free port> G19_PORT=<port> <venv python> -B dev_scripts/g19_batok/plan_a/play.py <dir>/h [tests]
@@ -630,12 +630,12 @@ def t_wild(g):
 
 
 def oldsave_rom(rom, bank0, out):
-    """a copy of the harness ROM <rom>.gba with a save embedded for the harness ReadFlash (magic 'VRAH' at 0x1F00000, the
-    save from 0x1F00010). bank0: the first 64 KB of flash dumped from the old ROM; only slot A (sectors 0-13) is kept, so
+    """a copy of the harness ROM <rom>.gba with a save embedded for the harness ReadFlash (magic 'VRAH' at 0x1FDF000, the
+    save from 0x1FDF010, as harness_build.sh). bank0: the first 64 KB of flash dumped from the old ROM; only slot A (sectors 0-13) is kept, so
     the game sees one whole save and no broken second one"""
     data = bytearray(open(rom + '.gba', 'rb').read())
     sav = open(bank0, 'rb').read()[:14 * 0x1000] + b'\xff' * (0x20000 - 14 * 0x1000)
-    off = 0x1F00000
+    off = 0x1FDF000
     assert all(b in (0x00, 0xFF) for b in data[off:off + 0x20010]), 'the save would overwrite the game'
     data[off:off + 4] = (0x48415256).to_bytes(4, 'little')
     data[off + 0x10:off + 0x10 + len(sav)] = sav
