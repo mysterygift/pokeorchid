@@ -1817,7 +1817,6 @@ const u8 gOrchidStartMenuIcons_Gfx[] = INCGFX_U8("graphics/start_menu/menu_icons
 const u16 gOrchidStartMenuIcons_Pal[] = INCGFX_U16("graphics/start_menu/menu_icons.png", ".gbapal");
 const u8 gOrchidSaveBall_Gfx[] = INCGFX_U8("graphics/start_menu/saving_ball.png", ".4bpp");
 const u8 gOrchidSaveSparkles_Gfx[] = INCGFX_U8("graphics/start_menu/sparkles.png", ".4bpp");
-const u8 gOrchidSaveCard_Gfx[] = INCGFX_U8("graphics/start_menu/save_card.png", ".4bpp");
 const u8 gOrchidStartChips_Gfx[] = INCGFX_U8("graphics/start_menu/chips.png", ".4bpp");
 const u8 gOrchidStartBanner_Gfx[] = INCGFX_U8("graphics/start_menu/banner.png", ".4bpp");
 const u8 gOrchidHudPieces_Gfx[] = INCGFX_U8("graphics/start_menu/hud_pieces.png", ".4bpp"); // U1d tab / boxes / pills

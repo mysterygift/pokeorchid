@@ -485,3 +485,14 @@ ring, pocket icons in the ROM, thumb, HM icons, rotating ball, select button, th
 `export_bag.py`, `mock_bag.py`, `anim_bag.py`, `bag_screen.py`, `mock_review.py`. Kept: `gBagScreen_Gfx` (Battle
 Pyramid bag), the satchel sprites, `satchel_arrow.png` (Rotom Phone radio and Habitats) and `pocket_icons.png`
 (not in the ROM; `mock_bag_bw2`'s G2 look and `sprites.py` use it). ROM: -2,880 bytes on U1f.
+
+**U1h save card as built (SV2, picked 2026-12-26)** (`export_save_bw2.py`, renders `mock_save_party_bw2.sv2`;
+`--check DIR` rebuilds the card from the rows the game uses and compares it with the mockup, both genders, with
+and without the Pokédex, and checks the widest map name fits the white tier): the HUD's place box grown
+downwards, docked top left. The place on the white tier, then PLAYER / BADGES / POKéDEX / TIME on navy, gold
+labels at x 6, white values right-aligned, the player's name in its dark-background gender colour. POKéDEX is
+left out before the Pokédex, so there is a 4-line and a 3-line card; the slant runs the card's full height, so
+each is stored as rows (`sOsvRows4` / `sOsvRows3`: one colour up to two end pixels, 496 bytes) and drawn into a
+canvas that becomes six 64x32 OBJs in their own copy of `start_obj.pal` (the name colour in SPARE_A). Removed
+with it: the purple card (`save_card.png`, `system_ext.save_card`, `export_system.export_card`, the
+`OSM_CARD_*` numbers, the std save window). `mock_system.render_save` now draws SV2. ROM: -3,552 bytes.

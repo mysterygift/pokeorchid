@@ -89,6 +89,7 @@ enum
 // U1d (BW2 look): banner A, the place / clock boxes H2 (dev_scripts/orchid_ui/mock_start_bw2.py, export_start_bw2.py)
 #define OSM_START_MENU
 #include "data/start_menu_bw2.h"
+#include "data/save_card_bw2.h"
 #include "orchid_hud.h"
 
 #define TAG_OSM_ICONS        0x6E20
@@ -103,6 +104,9 @@ enum
 #define TAG_OSM_PILL_PAL     (0x6E2A | BLEND_IMMUNE_FLAG) // start_obj.pal with the current weather's ramp: place box
 #define TAG_OSM_CLOCK        0x6E2B // clock box, bottom left (drawn at runtime)
 #define TAG_OSM_CLOCK_PAL    (0x6E2C | BLEND_IMMUNE_FLAG) // start_obj.pal with the time of day's ramp: clock box
+#define TAG_OSM_SAVE_CARD    0x6E2D // save card, top left (drawn at runtime)
+#define TAG_OSM_SAVE_PAL     (0x6E2E | BLEND_IMMUNE_FLAG) // start_obj.pal with the player's name colour in SPARE_A
+#define OSV_SPRITES          6      // 2 x 3 64x32 OBJs
 
 // The tab and the boxes are drawn into an off-screen window, then copied to OBJ tiles.
 #define OSM_CANVAS_W        16 // tiles
@@ -160,7 +164,8 @@ EWRAM_DATA static s8 sInitStartMenuData[2] = {0};
 EWRAM_DATA static u8 (*sSaveDialogCallback)(void) = NULL;
 EWRAM_DATA static u8 sSaveDialogTimer = 0;
 EWRAM_DATA static bool8 sSavingComplete = FALSE;
-EWRAM_DATA static u8 sSaveInfoWindowId = 0;
+EWRAM_DATA static u8 sOrchidSaveCardSpriteIds[OSV_SPRITES] = {0};
+EWRAM_DATA static bool8 sOrchidSaveCardShown = FALSE;
 
 // Orchid
 EWRAM_DATA static u8 sOrchidChip = ORCHID_CHIP_NONE;
@@ -319,16 +324,6 @@ static const struct WindowTemplate sWindowTemplates_LinkBattleSave[] =
     DUMMY_WIN_TEMPLATE
 };
 
-static const struct WindowTemplate sSaveInfoWindowTemplate = {
-    .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 14,
-    .height = 10,
-    .paletteNum = ORCHID_YESNO_FIELD_PAL, // Orchid save card
-    .baseBlock = 8
-};
-
 static const u8 sOrchidStartMenuIcons[] =
 {
     [MENU_ACTION_POKEDEX]         = ICON_POKEDEX,
@@ -350,8 +345,6 @@ static const u8 sOrchidStartMenuIcons[] =
 };
 
 static const u8 sOrchidTextColors[3] = {TEXT_COLOR_TRANSPARENT, OSM_INK, OSM_PANEL_SHADE};
-static const u8 sOrchidNameColors[3] = {TEXT_COLOR_TRANSPARENT, OSM_NAME_FG, OSM_NAME_SHADOW};
-static const u8 sOrchidLocationColors[3] = {TEXT_COLOR_TRANSPARENT, OSM_WHITE, OSM_ACCENT_DARK};
 static const u8 sText_OrchidSafariBalls[] = _("SAFARI BALLS");
 static const u8 sText_OrchidSafariStock[] = _("×{STR_VAR_1}");
 
@@ -642,6 +635,27 @@ static const struct SpriteTemplate sSpriteTemplate_OrchidClock =
     .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
 };
 
+static const union AnimCmd sAnim_OrchidSave2[] = {ANIMCMD_FRAME(64, 0), ANIMCMD_END};
+static const union AnimCmd sAnim_OrchidSave3[] = {ANIMCMD_FRAME(96, 0), ANIMCMD_END};
+static const union AnimCmd sAnim_OrchidSave4[] = {ANIMCMD_FRAME(128, 0), ANIMCMD_END};
+static const union AnimCmd sAnim_OrchidSave5[] = {ANIMCMD_FRAME(160, 0), ANIMCMD_END};
+static const union AnimCmd *const sAnims_OrchidSaveCard[OSV_SPRITES] =
+{
+    sAnim_OrchidPiece0, sAnim_OrchidBanner1, sAnim_OrchidSave2, sAnim_OrchidSave3, sAnim_OrchidSave4, sAnim_OrchidSave5,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_OrchidSaveCard =
+{
+    .tileTag = TAG_OSM_SAVE_CARD, .paletteTag = TAG_OSM_SAVE_PAL, .oam = &sOam_OrchidTab, .anims = sAnims_OrchidSaveCard,
+    .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+};
+
+static const struct WindowTemplate sOrchidSaveCanvasTemplate =
+{
+    .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = OSM_CANVAS_W, .height = 12,
+    .paletteNum = 0, .baseBlock = 0x8, // never put on the tilemap or copied to VRAM
+};
+
 static const struct WindowTemplate sOrchidCanvasTemplate =
 {
     .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = OSM_CANVAS_W, .height = OSM_CANVAS_H,
@@ -653,8 +667,8 @@ static s32 OrchidStartMenu_BannerX(void)
     return OSM_X0;
 }
 
-// Copy a block of canvas tiles (cols col0.., rows 0..rows-1) to a sprite's tiles, in 1D OBJ order.
-static void OrchidCanvasToObj(u8 canvas, u16 tileTag, u32 tileOffset, u32 col0, u32 cols, u32 rows)
+// Copy a block of canvas tiles (cols col0.., rows row0..row0+rows-1) to a sprite's tiles, in 1D OBJ order.
+static void OrchidCanvasToObjAt(u8 canvas, u16 tileTag, u32 tileOffset, u32 col0, u32 row0, u32 cols, u32 rows)
 {
     u8 *src = gWindows[canvas].tileData;
     u8 *dst = (u8 *)(OBJ_VRAM0) + (GetSpriteTileStartByTag(tileTag) + tileOffset) * TILE_SIZE_4BPP;
@@ -663,8 +677,13 @@ static void OrchidCanvasToObj(u8 canvas, u16 tileTag, u32 tileOffset, u32 col0, 
     for (r = 0; r < rows; r++)
     {
         for (c = 0; c < cols; c++)
-            CpuCopy32(src + (r * OSM_CANVAS_W + col0 + c) * TILE_SIZE_4BPP, dst + (r * cols + c) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
+            CpuCopy32(src + ((row0 + r) * OSM_CANVAS_W + col0 + c) * TILE_SIZE_4BPP, dst + (r * cols + c) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
     }
+}
+
+static void OrchidCanvasToObj(u8 canvas, u16 tileTag, u32 tileOffset, u32 col0, u32 cols, u32 rows)
+{
+    OrchidCanvasToObjAt(canvas, tileTag, tileOffset, col0, 0, cols, rows);
 }
 
 static bool32 OrchidStartMenu_IsNameRow(u32 row)
@@ -2284,51 +2303,107 @@ static void Task_SaveAfterLinkBattle(u8 taskId)
     }
 }
 
-// Orchid save card (system_ext.save_card): purple location band with a pin, then label pills with white
-// pictograms (player, badges, caught, time). The player name uses the gender name colour.
+// The save card's shape from export_save_bw2.py's rows: one colour up to the two end pixels of the slanted end.
+static void OrchidSaveCard_Draw(u8 canvas, const u8 (*rows)[4], u32 height, u32 y0)
+{
+    u32 y;
+
+    for (y = 0; y < height; y++)
+    {
+        FillWindowPixelRect(canvas, PIXEL_FILL(rows[y][0]), 0, y0 + y, rows[y][1], 1);
+        FillWindowPixelRect(canvas, PIXEL_FILL(rows[y][2]), rows[y][1], y0 + y, 1, 1);
+        FillWindowPixelRect(canvas, PIXEL_FILL(rows[y][3]), rows[y][1] + 1, y0 + y, 1, 1);
+    }
+}
+
+// Save card SV2 (mock_save_party_bw2.sv2): the HUD's place box grown downwards. The place on the white tier,
+// then PLAYER / BADGES / POKéDEX / TIME on the navy body: gold labels, white values, the player's name in its
+// gender colour. The POKéDEX line is left out before the Pokédex. Drawn in a canvas, then shown as OBJs.
 static void ShowSaveInfoWindow(void)
 {
-    struct WindowTemplate saveInfoWindow = sSaveInfoWindowTemplate;
     static const u8 sValueIds[] = {SAVE_MENU_NAME, SAVE_MENU_BADGES, SAVE_MENU_CAUGHT, SAVE_MENU_PLAY_TIME};
+    static const u8 sPlaceColors[3] = {TEXT_COLOR_TRANSPARENT, OSM_C_INK, OSM_C_SHADE};
+    static const u8 sLabelColors[3] = {TEXT_COLOR_TRANSPARENT, OSM_C_GOLD, OSM_C_INK};
+    static const u8 sValueColors[3] = {TEXT_COLOR_TRANSPARENT, OSM_C_WHITE, OSM_C_INK};
+    static const u8 sNameColors[3] = {TEXT_COLOR_TRANSPARENT, OSM_C_SPARE_A, OSM_C_INK};
     const u8 *const labels[] = {gText_SavingPlayer, gText_SavingBadges, gText_SavingPokedex, gText_SavingTime};
+    struct SpritePalette pal = {gOrchidStartObj_Pal, TAG_OSM_SAVE_PAL};
+    struct SpriteSheet sheet;
     bool32 hasDex = FlagGet(FLAG_SYS_POKEDEX_GET);
-    u32 i, row;
+    u16 nameColor = (gSaveBlock2Ptr->playerGender == MALE) ? OSV_NAME_MALE : OSV_NAME_FEMALE;
+    u8 canvas, palSlot;
+    u32 i, line, k;
+    const u8 *value;
 
-    if (!hasDex)
-        saveInfoWindow.height -= 2;
-
-    LoadOrchidFieldWindowPalette();
-    sSaveInfoWindowId = AddWindow(&saveInfoWindow);
-    DrawStdWindowFrame(sSaveInfoWindowId, FALSE);
-
-    // location band (save_card.png row 0)
-    BlitBitmapRectToWindow(sSaveInfoWindowId, gOrchidSaveCard_Gfx, 0, 0, OSM_CARD_W, 80, 0, 0, OSM_CARD_W, 16);
-    GetMapNameGeneric(gStringVar4, gMapHeader.regionMapSectionId);
-    AddTextPrinterParameterized4(sSaveInfoWindowId, FONT_NORMAL,
-                                 (OSM_CARD_W - GetStringWidth(FONT_NORMAL, gStringVar4, 0)) / 2 + OSM_CARD_LOC_DX, 0,
-                                 0, 0, sOrchidLocationColors, TEXT_SKIP_DRAW, gStringVar4);
-
-    // PLAYER / BADGES / POKéDEX / TIME rows (save_card.png rows 1-4)
-    for (i = 0, row = 1; i < ARRAY_COUNT(sValueIds); i++)
+    if (sOrchidSaveCardShown)
+        return;
+    palSlot = LoadSpritePalette(&pal);
+    if (palSlot == 0xFF)
+        return;
+    OrchidHud_LoadPalette(OBJ_PLTT_ID(palSlot), NULL);
+    LoadPalette(&nameColor, OBJ_PLTT_ID(palSlot) + OSM_C_SPARE_A, sizeof(nameColor));
+    canvas = AddWindow(&sOrchidSaveCanvasTemplate);
+    if (canvas == WINDOW_NONE)
     {
-        if (sValueIds[i] == SAVE_MENU_CAUGHT && !hasDex)
-            continue;
-        BlitBitmapRectToWindow(sSaveInfoWindowId, gOrchidSaveCard_Gfx, 0, (i + 1) * 16, OSM_CARD_W, 80, 0, row * 16, OSM_CARD_W, 16);
-        AddTextPrinterParameterized4(sSaveInfoWindowId, FONT_NARROW, OSM_CARD_LABEL_X, row * 16, 0, 0, sOrchidTextColors, TEXT_SKIP_DRAW, labels[i]);
-        BufferSaveMenuText(sValueIds[i], gStringVar4, (sValueIds[i] == SAVE_MENU_NAME) ? OSM_NAME_FG : OSM_INK);
-        AddTextPrinterParameterized4(sSaveInfoWindowId, FONT_NORMAL, OSM_CARD_VALUE_R - GetStringWidth(FONT_NORMAL, gStringVar4, 0),
-                                     row * 16, 0, 0, sOrchidTextColors, TEXT_SKIP_DRAW, gStringVar4);
-        row++;
+        FreeSpritePaletteByTag(TAG_OSM_SAVE_PAL);
+        return;
     }
 
-    CopyWindowToVram(sSaveInfoWindowId, COPYWIN_GFX);
+    // the card's top is canvas row 1, as the place's text starts a row above it
+    FillWindowPixelBuffer(canvas, PIXEL_FILL(0));
+    if (hasDex)
+        OrchidSaveCard_Draw(canvas, sOsvRows4, OSV_H_4, 1);
+    else
+        OrchidSaveCard_Draw(canvas, sOsvRows3, OSV_H_3, 1);
+    GetMapNameGeneric(gStringVar4, gMapHeader.regionMapSectionId);
+    AddTextPrinterParameterized4(canvas, FONT_SMALL, OSV_TEXT_X, 1 + OSV_PLACE_Y, 0, 0, sPlaceColors, TEXT_SKIP_DRAW, gStringVar4);
+    for (i = 0, line = 0; i < ARRAY_COUNT(sValueIds); i++)
+    {
+        bool32 isName = (sValueIds[i] == SAVE_MENU_NAME);
+
+        if (sValueIds[i] == SAVE_MENU_CAUGHT && !hasDex)
+            continue;
+        AddTextPrinterParameterized4(canvas, FONT_SMALL, OSV_TEXT_X, 1 + sOsvRowY[line], 0, 0, sLabelColors, TEXT_SKIP_DRAW, labels[i]);
+        BufferSaveMenuText(sValueIds[i], gStringVar4, 0);
+        value = gStringVar4 + 6; // past BufferSaveMenuText's colour and shadow codes
+        AddTextPrinterParameterized4(canvas, FONT_SMALL, OSV_VALUE_R - GetStringWidth(FONT_SMALL, value, 0),
+                                     1 + (isName ? sOsvRowY[line] : sOsvRowDigitsY[line]), 0, 0,
+                                     isName ? sNameColors : sValueColors, TEXT_SKIP_DRAW, value);
+        line++;
+    }
+
+    sheet.data = gWindows[canvas].tileData;
+    sheet.size = OSV_SPRITES * 32 * TILE_SIZE_4BPP;
+    sheet.tag = TAG_OSM_SAVE_CARD;
+    LoadSpriteSheet(&sheet);
+    for (k = 0; k < OSV_SPRITES; k++)
+        OrchidCanvasToObjAt(canvas, TAG_OSM_SAVE_CARD, k * 32, (k % 2) * 8, (k / 2) * 4, 8, 4);
+    RemoveWindow(canvas);
+    for (k = 0; k < OSV_SPRITES; k++)
+    {
+        sOrchidSaveCardSpriteIds[k] = CreateSprite(&sSpriteTemplate_OrchidSaveCard, (k % 2) * 64 + 32,
+                                                   OSV_TOP - 1 + (k / 2) * 32 + 16, 2);
+        if (sOrchidSaveCardSpriteIds[k] != MAX_SPRITES)
+            StartSpriteAnim(&gSprites[sOrchidSaveCardSpriteIds[k]], k);
+    }
+    sOrchidSaveCardShown = TRUE;
 }
 
 static void RemoveSaveInfoWindow(void)
 {
+    u32 k;
+
     OrchidSaveBall_Destroy();
-    ClearStdWindowAndFrame(sSaveInfoWindowId, FALSE);
-    RemoveWindow(sSaveInfoWindowId);
+    if (!sOrchidSaveCardShown)
+        return;
+    for (k = 0; k < OSV_SPRITES; k++)
+    {
+        if (sOrchidSaveCardSpriteIds[k] != MAX_SPRITES)
+            DestroySprite(&gSprites[sOrchidSaveCardSpriteIds[k]]);
+    }
+    FreeSpriteTilesByTag(TAG_OSM_SAVE_CARD);
+    FreeSpritePaletteByTag(TAG_OSM_SAVE_PAL);
+    sOrchidSaveCardShown = FALSE;
 }
 
 static void Task_WaitForBattleTowerLinkSave(u8 taskId)

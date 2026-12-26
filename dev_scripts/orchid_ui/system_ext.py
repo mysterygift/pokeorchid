@@ -242,8 +242,7 @@ def yes_no(out, cursor=0):
     K.layer(out, fn, "orchid")
 
 
-# ------------------------------------------------------------------ save card (std window, 14x10 tiles)
-SAVE_WIN = (1, 1, 14, 10)            # sSaveInfoWindowTemplate
+# ------------------------------------------------------------------ label pills (the save card is mock_save_party_bw2.sv2)
 CAP_W = 16
 
 
@@ -267,26 +266,6 @@ def label_pill(cv, x, y, w, key):
     rounded_box(cv, x, y, w, 14, 4, PANEL, INK, WHITE, PANEL_SHADE)
     recolour_cap(cv, x, y, x + CAP_W - 1, y + 13, ACCENT, ACCENT_LIGHT, ACCENT_DARK)
     centred_sil(cv, x + 1, y + 1, CAP_W - 1, 12, key, WHITE, ACCENT_DARK)
-
-
-def save_card(cv, data):
-    tx, ty, tw, th = SAVE_WIN
-    Wn.std_frame(cv, tx, ty, tw, th)
-    x0, y0, w = tx * 8, ty * 8, tw * 8
-    # location band
-    rounded_box(cv, x0 + 1, y0 + 1, w - 2, 14, 4, ACCENT, INK, ACCENT_LIGHT, ACCENT_DARK)
-    rows = SIL["pin"]
-    silhouette(cv, x0 + 6, y0 + 3, rows, WHITE, ACCENT_DARK)
-    loc = data["location"]
-    draw_text(cv, x0 + (w - text_width(loc)) // 2 + 4, y0, loc, WHITE, ACCENT_DARK)
-    entries = [("player", "PLAYER", data["name"], True), ("badge", "BADGES", str(data["badges"]), False),
-               ("dex", "POKéDEX", str(data["dex"]), False), ("clock", "TIME", data["time"], False)]
-    for i, (key, label, val, is_name) in enumerate(entries):
-        y = y0 + 16 * (i + 1)
-        label_pill(cv, x0 + 1, y + 1, w - 2, key)
-        draw_text(cv, x0 + CAP_W + 5, y, label, INK, PANEL_SHADE, font="narrow")
-        fg, sh = (SPARE_A, SPARE_B) if is_name else (INK, PANEL_SHADE)
-        draw_text(cv, x0 + w - 6 - text_width(val), y, val, fg, sh)
 
 
 # ------------------------------------------------------------------ saving Poké Ball (OBJ 16x16, menu-icon palette)
