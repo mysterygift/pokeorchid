@@ -1,5 +1,7 @@
 """
-Export the Orchid battle UI (mock_battle.py / battle_ext.py, healthbox direction B) to game assets.
+Export the Orchid battle UI (mock_battle.py / battle_ext.py) to game assets: the tray, menus and lineups.
+The healthboxes moved to export_battle_bw2.py (U1a, BW2 look V3); export_healthboxes / export_more_boxes
+below are the old direction-B boxes and are no longer called.
 
 Writes (repo root):
   graphics/battle_interface/orchid_healthbox_player.png     128x32 OBJ (2x 64x32), HB_PAL, no text
@@ -491,63 +493,17 @@ def write_header(info, tray, lineup):
          "// Orchid battle UI layout (healthbox direction B; see dev_scripts/orchid_ui/mock_battle.py).",
          "#ifndef GUARD_DATA_BATTLE_ORCHID_UI_H",
          "#define GUARD_DATA_BATTLE_ORCHID_UI_H", ""]
-    L.append("// Healthbox palette roles (battle_ext.HB_PAL)")
-    for k, v in (("INK", INK), ("FRAME_DARK", BX.FRAME_DARK), ("WHITE", WHITE), ("PANEL_SHADE", PANEL_SHADE),
-                 ("MALE", BX.HB_MALE), ("MALE_SHADOW", BX.HB_MALE_SH), ("FEMALE", BX.HB_FEMALE),
-                 ("FEMALE_SHADOW", BX.HB_FEMALE_SH), ("BRASS_LIGHT", BX.BRASS_LIGHT)):
-        L.append("#define OHB_COL_%-14s %d" % (k, v))
-    L.append("")
-    L.append("// Healthbar palette roles (mock_battle.HBAR_PAL)")
-    for k, v in M.HB_I.items():
-        L.append("#define OHB_BAR_%-8s %d" % (k.upper(), v))
-    L.append("")
-    for side, tag in (("plr", "PLR"), ("opp", "OPP")):
-        d = info[side]
-        L.append("// %s box: screen rect (%d, %d) %dx%d" % ("Player" if side == "plr" else "Opponent", d["x"], d["y"], d["w"], d["h"]))
-        L.append("#define OHB_%s_X            %d   // box left / top on screen" % (tag, d["x"]))
-        L.append("#define OHB_%s_Y            %d" % (tag, d["y"]))
-        L.append("#define OHB_%s_H            %d" % (tag, d["h"]))
-        L.append("#define OHB_%s_STATUS_X     %d   // status icon top-left in the box" % (tag, d["status"][0]))
-        L.append("#define OHB_%s_STATUS_Y     %d" % (tag, d["status"][1]))
-        L.append("#define OHB_%s_PILL_X       %d   // name pill rect in the box" % (tag, d["pill"][0]))
-        L.append("#define OHB_%s_PILL_Y       %d" % (tag, d["pill"][1]))
-        L.append("#define OHB_%s_PILL_W       %d" % (tag, d["pill"][2]))
-        L.append("#define OHB_%s_PILL_H       %d" % (tag, d["pill"][3]))
-        L.append("#define OHB_%s_TAB_X        %d   // top tab rect in the box" % (tag, d["tab"][0]))
-        L.append("#define OHB_%s_TAB_W        %d" % (tag, d["tab"][2]))
-        L.append("#define OHB_%s_TAB_H        %d" % (tag, d["tab"][3]))
-        L.append("#define OHB_%s_BAR_X        %d   // HP bar outline top-left in the 128x8 bar strip" % (tag, d["bar"][0]))
-        L.append("#define OHB_%s_BAR_Y        %d" % (tag, d["bar"][1]))
-        if "exp" in d:
-            L.append("#define OHB_%s_EXP_X        %d   // EXP strip in the bar strip" % (tag, d["exp"][0]))
-            L.append("#define OHB_%s_EXP_Y        %d" % (tag, d["exp"][1]))
-            L.append("#define OHB_%s_EXP_W        %d" % (tag, d["exp"][2]))
-        L.append("")
-    L.append("#define OHB_BAR_STRIP_DX  24   // bar strip left / top relative to the box")
-    L.append("#define OHB_BAR_STRIP_DY  23")
-    L.append("#define OHB_HP_PIXELS     48")
-    L.append("#define OHB_NAME_MAX_SMALL 50  // names wider than this in FONT_SMALL use FONT_NARROW")
-    L.append("")
-    L.append("// Caught ball stamp (battle_ext.CAUGHT), 7x7, healthbox palette indices, 0 = skip")
-    cmap = {"I": INK, "R": BX.HB_FEMALE, "W": WHITE, ".": 0}
-    L.append("UNUSED static const u8 sOrchidCaughtBall[7][7] = {")
-    for row in BX.CAUGHT:
-        L.append("    {" + ", ".join(str(cmap[c]) for c in row) + "},")
-    L.append("};")
-    L.append("")
+    # healthboxes: src/data/battle_orchid_hb.h (export_battle_bw2.py, U1a)
     L += tray_header_lines(tray)
     L += lineup_header_lines(lineup)
-    L += more_header_lines(dict(info, **{"s" + k: v for k, v in info.items() if k in ("plr", "opp")}))
     L.append("#endif // GUARD_DATA_BATTLE_ORCHID_UI_H")
     with open(P("src", "data", "battle_orchid_ui.h"), "w") as f:
         f.write("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":
-    info = export_healthboxes()
-    info.update(export_more_boxes())
+    info = {}   # U1a: the healthboxes moved to export_battle_bw2.py
     tray = export_tray()
     lineup = export_lineup()
     write_header(info, tray, lineup)
     print("tray tiles:", tray["n_tiles"])
-    print("healthboxes:", sorted(info))
