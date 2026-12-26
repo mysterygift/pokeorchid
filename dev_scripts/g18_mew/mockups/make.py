@@ -185,18 +185,18 @@ def sheet_way_in():
     zo = []
     for v in (0, 1, 2):
         im = Gr.pair_image() if v == 0 else Gr.seam(v); zo.append(K.scale(im, 6))
-    S.row([K.frame(shots[0], 'today, 3x'), K.frame(shots[1], 'V1: slightly darker between the two trees, 3x'),
-           K.frame(shots[2], 'V2: the shading pass, 3x (proposed)')],
+    S.row([K.frame(shots[0], 'today, 3x'), K.frame(shots[1], 'V1: slightly darker between the two trees, 3x (picked)'),
+           K.frame(shots[2], 'V2: the shading pass, 3x')],
           ['The two trees as they are. The seam is the line between (22,0) and (23,0).',
            'The trees\' own colours one step darker, 4 px either side of the seam, from under the canopy down. 2 new tiles (flips merged), '
            '2 metatiles.',
            'Darkest in the middle (two steps), fading out over 5 px, with a faint wedge of shade on the grass in front, as if a path ran back '
            'under the canopy. 4 new tiles, 4 metatiles. Both stay subtle: a hint, not a door.'], gap=24)
     S.row([K.frame(z, lab) for z, lab in zip(zo, ('today, 6x', 'V1, 6x', 'V2, 6x'))], gap=24)
-    # the interaction, on V2, at 2x
+    # the interaction, on V1 (picked), at 2x
     s2 = 2; reg2 = (15 * 16, 0, 30 * 16, 12 * 16)
-    f1 = textbox(K.scale(look(2, me).crop(reg2), s2), ["There's a pathway between the two", 'trees...should you press through it?'], s2)
-    f2 = yesno(textbox(K.scale(look(2, me).crop(reg2), s2), ["There's a pathway between the two", 'trees...should you press through it?'], s2), s2)
+    f1 = textbox(K.scale(look(1, me).crop(reg2), s2), ["There's a pathway between the two", 'trees...should you press through it?'], s2)
+    f2 = yesno(textbox(K.scale(look(1, me).crop(reg2), s2), ["There's a pathway between the two", 'trees...should you press through it?'], s2), s2)
     ids, col, pk = F.layout(); arr = scene(ids, pk.pair, [(x, y, mon(k)) for k, (x, y) in F.GATHER.items()] + [(F.ARRIVE[0], F.ARRIVE[1], player('up'))])
     f3, _ = view(arr, 22, 34, 15, 12); f3 = K.scale(f3, s2)
     S.row([K.frame(f1), K.frame(f2), K.frame(f3)],
@@ -216,10 +216,10 @@ def sheet_way_in():
          '(23,0), to MAP_HOLON_FARAWAY_FOREST (22,38) facing north. Before its flag is set, A at the seam does nothing, as at any tree.'),
         ('Changes to Mirage Forest',
          'HolonMirageForest_East only, at the build stage: (22,0) 0x016 and (23,0) 0x017 become the two grotto feet (collision 1 kept: '
-         'they stay trees), and in V2 (22,1) and (23,1) become the shaded grass (walkable, as now). No warp events, no new people. The '
+         'they stay trees); the grass in front is untouched. No warp events, no new people. The '
          'researcher at (20,10) may get the one nudge.'),
         ('Cost',
-         'V2: 4 tiles and 4 metatiles in gTileset_Holon, about 0.2 KB. The feature: one behaviour id, a small special and table (about '
+         'V1 (the owner\'s pick): 2 tiles and 2 metatiles in gTileset_Holon, about 0.1 KB. The feature: one behaviour id, a small special and table (about '
          '0.4 KB), one script and its text (about 0.2 KB). It replaces the arrow-warp gap of the first round, so the two arrow-warp grass '
          'metatiles become one (the forest\'s way out).'),
     ], 15)
@@ -404,8 +404,8 @@ def sheet_notes():
     ], 15)
     S.cols([
         ('Cells changed in Mirage Forest',
-         'HolonMirageForest_East only. (22,0) and (23,0): tree feet 0x016 / 0x017 become the two grotto feet, collision 1 kept; in V2 '
-         '(22,1) and (23,1) become the shaded grass (walkable). No warp events. The Power Tree: its 5 x 5 at (16,3) becomes grass and '
+         'HolonMirageForest_East only. (22,0) and (23,0): tree feet 0x016 / 0x017 become the two grotto feet, collision 1 kept; the '
+         'grass in front is untouched. No warp events. The Power Tree: its 5 x 5 at (16,3) becomes grass and '
          'the new 6 x 7 tree goes at (15,2), the gully and ledges untouched. The researcher at (20,10) gets the nudge line. At the '
          'build stage, after telling g16-holon-tower, without rerunning any g15_holon/inst_*.py.'),
         ('What a build would add',
@@ -418,7 +418,7 @@ def sheet_notes():
          'and the way out open. ff_art.py: 0 pixels outside palette 06, one palette per tile.'),
         ('Questions for the owner',
          '1. Mew\'s copy replaces the one it copied (seven, all different): yes? 2. The group, the tell, Lv 70, comes back until '
-         'caught. 3. Grotto V1 or V2, opening after Faba? 4. Slabs V1 or V2? 5. Power Tree shadow one step or two? 6. Prune G15\'s 190 '
+         'caught. 3. The grotto opens after Faba (V1 picked)? 4. Slabs V1 or V2? 5. Power Tree shadow one step or two? 6. Prune G15\'s 190 '
          'unplaced metatiles to make room (64 tiles)? 7. A map preview, or none? (Settled by the owner: the real one says "Mew: '
          'Myuu!!" and the encounter starts.)'),
     ], 15)
