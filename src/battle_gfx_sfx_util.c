@@ -30,6 +30,7 @@
 #include "constants/battle_palace.h"
 #include "constants/battle_move_effects.h"
 #include "constants/event_objects.h" // only for SHADOW_SIZE constants
+#include "data/battle_orchid_hb.h"
 
 // this file's functions
 static u8 GetBattlePalaceMoveGroup(enum BattlerId battler, enum Move move);
@@ -771,12 +772,12 @@ bool8 BattleLoadAllHealthBoxesGfx(u8 state)
             sheet.data = GetOrchidHealthboxGfx(orchidBattler, orchidBar);
             if (orchidBar)
             {
-                sheet.size = 16 * TILE_SIZE_4BPP;
+                sheet.size = OHB_BAR_TILES * TILE_SIZE_4BPP;
                 sheet.tag = sSpriteSheets_HealthBar[GetBattlerPosition(orchidBattler)].tag;
             }
             else
             {
-                sheet.size = 64 * TILE_SIZE_4BPP;
+                sheet.size = OHB_BOX_TILES * TILE_SIZE_4BPP;   // 2x 64x32 + the 8x32 tail
                 if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI) && IsOnPlayerSide(orchidBattler))
                     sheet.tag = TAG_HEALTHBOX_SAFARI_TILE;
                 else

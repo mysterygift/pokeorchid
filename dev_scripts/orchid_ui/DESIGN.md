@@ -328,5 +328,6 @@ page https://claude.ai/artifact/U8zDYBcHGvTESza1hvNRx2. Replaces round 3's healt
 
 **Build phases** (owner: "Approve, start build", 2026-12-26), each on its own branch:
 U1a battle healthboxes (singles, doubles, Safari / Park) + S1 status pills; U1b command menu A, move select,
-Move Info, YES/NO, lineups; U1c party + summary; U1d start menu banner + field pills + radio toast; U1e PC;
-U1f Pokédex.
+Move Info, YES/NO, lineups, and the battle message box (owner 2026-12-26: the text boxes must match the rest;
+mock it in the V3 style first, then build); U1c party + summary; U1d start menu banner + field pills + radio toast; U1e PC;
+U1f Pokédex; U1g the Bag (owner 2026-12-26: after U1a; mock it in the V3 style first).
