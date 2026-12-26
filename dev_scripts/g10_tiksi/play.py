@@ -1,6 +1,6 @@
 """G10 headless proof: Matt, Shelly and the giants (story_plan.md, section 6, Tiksi beats 1 to 16), in the order the
 player meets them; then G14 (section 9, "How you find it"): Stern's invitation, his map, and his voyages to Holon and back; then Regigigas in the Temple hall (b21), with five party Pokemon turned into the
-giants by hand and a Master Ball put in the bag.
+giants by hand and a Master Ball put in the bag; then each of the five giants beaten, met again, and caught (b22).
 FROM=n starts at the n-th beat, ONLY=b3,b14 runs only those (the skipped beats' flags are set). Build a harness ROM in an APFS clone (see dev_scripts/g9_silph_office/play.py), then with the Pillow venv:
 
     G10_ROOT=<built clone> <venv python> dev_scripts/g10_tiksi/play.py <dir>/h
@@ -58,7 +58,7 @@ FLAGS = ["FLAG_HIDE_ROUTE401_CRATE_GRUNTS", "FLAG_TIKSI_INES_TOLD", "FLAG_TIKSI_
          "FLAG_DEFEATED_REGIELEKI", "FLAG_DEFEATED_REGISTEEL", "FLAG_DEFEATED_REGIROCK", "FLAG_DEFEATED_REGICE",
          "FLAG_DEFEATED_REGIDRAGO", "FLAG_TIKSI_LENT_SNEASLER", "FLAG_UBE_SILPH_IMPOSTOR_FLED", "FLAG_LODGE_PRESIDENT_FREED",
          "FLAG_TIKSI_SAW_MURALS", "FLAG_SYS_POKEDEX_GET", "FLAG_STERN_INVITED", "FLAG_VOYAGE_HOLON", "FLAG_SYS_GAME_CLEAR",
-         "FLAG_CAUGHT_REGIGIGAS"]
+         "FLAG_CAUGHT_REGIGIGAS"] + ["FLAG_%s_REGI%s" % (k, n) for k in ("CAUGHT", "HIDE") for n in ("ROCK", "CE", "STEEL", "ELEKI", "DRAGO")]
 TRAINERS = ["TRAINER_GUARDIAN_GAVANI", "TRAINER_GUARDIAN_FERRUM", "TRAINER_GUARDIAN_REGOLIS", "TRAINER_GUARDIAN_FRIGO",
             "TRAINER_GUARDIAN_DRAKE", "TRAINER_TORRENT_DRAKE_1", "TRAINER_TORRENT_DRAKE_2", "TRAINER_TORRENT_DRAKE_3",
             "TRAINER_TORRENT_DRAKE_4", "TRAINER_TORRENT_DRAKE_5", "TRAINER_TORRENT_DRAKE_9", "TRAINER_TORRENT_DRAKE_10",
@@ -863,7 +863,77 @@ def b21():
         e.w8("gPartiesCount", PARTY0[0])
 
 
-BEATS = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b14, b15, b17, b18, b19, b20, b21]
+# ---------------------------------------------------------------- the giants come back (the owner, 26 Dec 2026)
+CHAMBERS = [("RegolisShrine", "ROCK"), ("FrigoCave", "CE"), ("FerrumShrine", "STEEL"), ("GavaniPath", "ELEKI"),
+            ("MtDrakeSummit", "DRAGO")]
+
+
+def regi_square(folder):
+    m = json.load(open(os.path.join(WT, "data", "maps", folder, "map.json")))
+    o = next(o for o in m["object_events"] if "REGI" in o["graphics_id"])
+    return o["x"], o["y"]
+
+
+def face_regi(folder):
+    x, y = regi_square(folder)
+    ok = walk(folder, (x, y + 1))
+    talk_to("UP")
+    return ok
+
+
+def b22():
+    """the five giants: beaten or run from, back next visit; caught, gone for good (Regidrago's way opens once)"""
+    for folder, n in CHAMBERS:
+        sp = "SPECIES_REGI" + n
+        setflag(F("FLAG_DEFEATED_REGI" + n), False)
+        setflag(F("FLAG_CAUGHT_REGI" + n), False)
+        warp(folder, 0)
+        there = lambda: not g.flag(F("FLAG_HIDE_REGI" + n)) and obj_at(*regi_square(folder))
+        ok = walk(folder, (regi_square(folder)[0], regi_square(folder)[1] + 1))
+        log(ok and there(), "%s: Regi%s is there" % (folder, n.lower()))
+        DRIVE_SPECIES[:] = []
+        talk_to("UP")
+        f = drive("regi_" + n, lambda: True, limit=3000, quiet=60)
+        log(f == 1 and DRIVE_SPECIES[:1] == [C[sp]] and e.r8("gBattleOutcome") == C["B_OUTCOME_WON"]
+            and g.flag(F("FLAG_DEFEATED_REGI" + n)) and not g.flag(F("FLAG_CAUGHT_REGI" + n)) and not there(),
+            "beaten: gone for now, faced but not caught (outcome %d)" % e.r8("gBattleOutcome"))
+        if n == "DRAGO":
+            log(said("slid open") and metatile(8, 4) == 0x24E, "the first time, the way to the Temple opens")
+        warp(folder, 0)
+        log(face_regi(folder) and obj_at(*regi_square(folder)), "come back: it's there again")
+        if n in ("ROCK", "DRAGO"):
+            up = battle_menu()
+            for _ in range(300):                      # Run, again if it fails, until the field is back
+                t = g.text()
+                if t and (not SEEN or SEEN[-1] != t):
+                    SEEN.append(t)
+                if overworld() and not locked():
+                    break
+                if in_battle() and action_menu():
+                    e.w8("gActionSelectionCursor", 3)
+                    e.frames(4)
+                    e.press("A", after=60)
+                else:
+                    e.press("B", after=20)
+            log(up and e.r8("gBattleOutcome") == C["B_OUTCOME_RAN"] and not there() and not g.flag(F("FLAG_CAUGHT_REGI" + n)),
+                "run from: gone for now (outcome %d)" % e.r8("gBattleOutcome"))
+            warp(folder, 0)
+            log(face_regi(folder) and obj_at(*regi_square(folder)), "come back: there again")
+        pocket_item(C["ITEM_MASTER_BALL"], 1)
+        up = battle_menu()
+        e.w16("gLastUsedBall", C["ITEM_MASTER_BALL"])
+        e.press("R", after=60)
+        battle_out(600)
+        log(up and e.r8("gBattleOutcome") == C["B_OUTCOME_CAUGHT"] and g.flag(F("FLAG_CAUGHT_REGI" + n)) and not there()
+            and (n != "DRAGO" or not said("slid open")), "a Master Ball catches it (outcome %d)%s" %
+            (e.r8("gBattleOutcome"), ", and the way doesn't open twice" if n == "DRAGO" else ""))
+        warp(folder, 0)
+        walk(folder, (regi_square(folder)[0], regi_square(folder)[1] + 2))
+        log(not there() and g.flag(F("FLAG_DEFEATED_REGI" + n)) and (n != "DRAGO" or metatile(8, 4) == 0x24E),
+            "caught: never comes back%s" % (" and the way stays open" if n == "DRAGO" else ""))
+
+
+BEATS = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b14, b15, b17, b18, b19, b20, b21, b22]
 # what a skipped beat leaves behind
 SKIP = {b2: ["FLAG_HIDE_ROUTE401_CRATE_GRUNTS"], b3: ["FLAG_DEFEATED_REGIELEKI", "FLAG_TIKSI_INES_TOLD"],
         b5: ["FLAG_UBE_SILPH_IMPOSTOR_FLED", "FLAG_TIKSI_HARU_CALLED"],

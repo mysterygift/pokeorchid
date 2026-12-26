@@ -1,3 +1,5 @@
+// Orchid: beaten or run from, the giant is back on the next visit; caught (FLAG_CAUGHT_REGICE), it never comes back.
+// FLAG_DEFEATED_REGICE still means "faced" (beaten or caught): the story reads it.
 raw `
 FrigoCave_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, FrigoCave_OnResume
@@ -15,7 +17,7 @@ FrigoCave_EventScript_TryRemoveRegi::
 	return
 
 FrigoCave_OnTransition:
-	call_if_unset FLAG_DEFEATED_REGICE, FrigoCave_EventScript_ShowRegi
+	call_if_unset FLAG_CAUGHT_REGICE, FrigoCave_EventScript_ShowRegi
 	end
 
 FrigoCave_EventScript_ShowRegi::
@@ -32,12 +34,14 @@ FrigoCave_EventScript_Regi::
 	setwildbattle SPECIES_REGICE, 65
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special StartRegiBattle
+	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_WON, FrigoCave_EventScript_DefeatedRegi
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, FrigoCave_EventScript_RanFromRegi
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, FrigoCave_EventScript_RanFromRegi
 	setflag FLAG_DEFEATED_REGICE
+	setflag FLAG_CAUGHT_REGICE
 	release
 	end
 

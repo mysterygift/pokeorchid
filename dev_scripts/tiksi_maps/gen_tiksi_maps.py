@@ -60,21 +60,23 @@ TOWNS = {
 CAVES = {
     "regolis_shrine": dict(folder="RegolisShrine", const="REGOLIS_SHRINE", mapsec="MAPSEC_REGOLIS_SHRINE",
                            species="REGIROCK", gfx="OBJ_EVENT_GFX_REGIROCK", hide="FLAG_HIDE_REGIROCK",
-                           defeated="FLAG_DEFEATED_REGIROCK", exit_to="DRAKE_BASE_CAMP"),
+                           defeated="FLAG_DEFEATED_REGIROCK", caught="FLAG_CAUGHT_REGIROCK", exit_to="DRAKE_BASE_CAMP"),
     "frigo_cave": dict(folder="FrigoCave", const="FRIGO_CAVE", mapsec="MAPSEC_FRIGO_CAVE",
                        species="REGICE", gfx="OBJ_EVENT_GFX_REGICE", hide="FLAG_HIDE_REGICE",
-                       defeated="FLAG_DEFEATED_REGICE", exit_to="TANGLYN_TOWN"),
+                       defeated="FLAG_DEFEATED_REGICE", caught="FLAG_CAUGHT_REGICE", exit_to="TANGLYN_TOWN"),
     "ferrum_shrine": dict(folder="FerrumShrine", const="FERRUM_SHRINE", mapsec="MAPSEC_FERRUM_SHRINE",
                           species="REGISTEEL", gfx="OBJ_EVENT_GFX_REGISTEEL", hide="FLAG_HIDE_REGISTEEL",
-                          defeated="FLAG_DEFEATED_REGISTEEL", exit_to="DRAKE_BASE_CAMP"),
+                          defeated="FLAG_DEFEATED_REGISTEEL", caught="FLAG_CAUGHT_REGISTEEL", exit_to="DRAKE_BASE_CAMP"),
     "gavani_path": dict(folder="GavaniPath", const="GAVANI_PATH", mapsec="MAPSEC_GAVANI_PATH",
                         species="REGIELEKI", gfx="OBJ_EVENT_GFX_SPECIES(REGIELEKI)", hide="FLAG_HIDE_REGIELEKI",
-                        defeated="FLAG_DEFEATED_REGIELEKI", exit_to="FURONG_VILLAGE"),
+                        defeated="FLAG_DEFEATED_REGIELEKI", caught="FLAG_CAUGHT_REGIELEKI", exit_to="FURONG_VILLAGE"),
     "mt_drake_summit": dict(folder="MtDrakeSummit", const="MT_DRAKE_SUMMIT", mapsec="MAPSEC_MT_DRAKE",
                             species="REGIDRAGO", gfx="OBJ_EVENT_GFX_SPECIES(REGIDRAGO)", hide="FLAG_HIDE_REGIDRAGO",
-                            defeated="FLAG_DEFEATED_REGIDRAGO", exit_to="DRAKE_BASE_CAMP"),
+                            defeated="FLAG_DEFEATED_REGIDRAGO", caught="FLAG_CAUGHT_REGIDRAGO", exit_to="DRAKE_BASE_CAMP"),
 }
 REGI_LEVEL = 40
+# Since phase 1 the maps have been edited by hand (levels 65 and 70, the summit's way to the Temple, the giants coming back
+# until caught), so don't rerun this over them; the template above only keeps the giants' scripts' shape on record.
 
 
 # ---------------------------------------------------------------- helpers
@@ -237,17 +239,17 @@ def build_cave(spec, meta, layouts, group):
         "%s_EventScript_TryRemoveRegi::" % f, "\tspecialvar VAR_RESULT, GetBattleOutcome",
         "\tgoto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn",
         "\tremoveobject VAR_LAST_TALKED", "\treturn", "",
-        "%s_OnTransition:" % f, "\tcall_if_unset %s, %s_EventScript_ShowRegi" % (meta["defeated"], f), "\tend", "",
+        "%s_OnTransition:" % f, "\tcall_if_unset %s, %s_EventScript_ShowRegi" % (meta["caught"], f), "\tend", "",
         "%s_EventScript_ShowRegi::" % f, "\tclearflag %s" % meta["hide"], "\treturn", "",
         "%s_EventScript_Regi::" % f, "\tlock", "\tfaceplayer", "\twaitse",
         "\tplaymoncry SPECIES_%s, CRY_MODE_ENCOUNTER" % sp, "\tdelay 40", "\twaitmoncry",
         "\tsetwildbattle SPECIES_%s, %d" % (sp, REGI_LEVEL),
-        "\tsetflag FLAG_SYS_CTRL_OBJ_DELETE", "\tspecial StartRegiBattle", "\tclearflag FLAG_SYS_CTRL_OBJ_DELETE",
+        "\tsetflag FLAG_SYS_CTRL_OBJ_DELETE", "\tspecial StartRegiBattle", "\twaitstate", "\tclearflag FLAG_SYS_CTRL_OBJ_DELETE",
         "\tspecialvar VAR_RESULT, GetBattleOutcome",
         "\tgoto_if_eq VAR_RESULT, B_OUTCOME_WON, %s_EventScript_DefeatedRegi" % f,
         "\tgoto_if_eq VAR_RESULT, B_OUTCOME_RAN, %s_EventScript_RanFromRegi" % f,
         "\tgoto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, %s_EventScript_RanFromRegi" % f,
-        "\tsetflag %s" % meta["defeated"], "\trelease", "\tend", "",
+        "\tsetflag %s" % meta["defeated"], "\tsetflag %s" % meta["caught"], "\trelease", "\tend", "",
         "%s_EventScript_DefeatedRegi::" % f, "\tsetflag %s" % meta["defeated"],
         "\tgoto Common_EventScript_RemoveStaticPokemon", "\tend", "",
         "%s_EventScript_RanFromRegi::" % f, "\tsetvar VAR_0x8004, SPECIES_%s" % sp,

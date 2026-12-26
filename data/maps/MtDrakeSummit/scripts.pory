@@ -1,3 +1,5 @@
+// Orchid: beaten or run from, Regidrago is back on the next visit; caught (FLAG_CAUGHT_REGIDRAGO), it never comes back.
+// FLAG_DEFEATED_REGIDRAGO still means "faced" (beaten or caught): it opens the way and the story reads it.
 raw `
 MtDrakeSummit_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, MtDrakeSummit_OnResume
@@ -16,7 +18,7 @@ MtDrakeSummit_EventScript_TryRemoveRegi::
 	return
 
 MtDrakeSummit_OnTransition:
-	call_if_unset FLAG_DEFEATED_REGIDRAGO, MtDrakeSummit_EventScript_ShowRegi
+	call_if_unset FLAG_CAUGHT_REGIDRAGO, MtDrakeSummit_EventScript_ShowRegi
 	end
 
 @ Once the last giant has been faced, the back wall opens on the stair to the Tiksi Temple.
@@ -65,18 +67,27 @@ MtDrakeSummit_EventScript_Regi::
 	setwildbattle SPECIES_REGIDRAGO, 70
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special StartRegiBattle
+	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_WON, MtDrakeSummit_EventScript_DefeatedRegi
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, MtDrakeSummit_EventScript_RanFromRegi
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, MtDrakeSummit_EventScript_RanFromRegi
+	setflag FLAG_CAUGHT_REGIDRAGO
+	goto_if_set FLAG_DEFEATED_REGIDRAGO, MtDrakeSummit_EventScript_WayOpenAlready
 	goto MtDrakeSummit_EventScript_OpenWay
+	end
+
+@ Faced before: the way is open already, so no second shake
+MtDrakeSummit_EventScript_WayOpenAlready::
+	release
 	end
 
 MtDrakeSummit_EventScript_DefeatedRegi::
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	fadescreenswapbuffers FADE_FROM_BLACK
+	goto_if_set FLAG_DEFEATED_REGIDRAGO, MtDrakeSummit_EventScript_WayOpenAlready
 	goto MtDrakeSummit_EventScript_OpenWay
 	end
 
