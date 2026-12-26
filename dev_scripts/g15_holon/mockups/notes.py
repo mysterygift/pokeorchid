@@ -55,10 +55,10 @@ def page():
         ('3. Building the boulders', 'Emerald has no tile that swallows a boulder: a boulder pushed onto lava needs a small script or a new behaviour. Fine to add?'),
     ], 15))
     out.append(('cols', [
-        ('4. Heatran and the Magma Stone (the owner, 26 Dec)', 'Heatran moves to Ashfall Cave B1F. The Magma Stone (ITEM_MAGMA_STONE, 740, was Key to Room 2) '
-         'lies on Mt. Drake B1F where Heatran stands today; held at the B1F footprints it wakes Heatran (Lv 72). Caught once (FLAG_CAUGHT_HEATRAN), back each '
-         'visit if beaten or run from. No Faba wake. G15 builds both sides in one commit.'),
-        ('5. To check', 'Lv 72, the item name and its text, the footprints\' nudge, and that the stone is kept after the battle.'),
+        ('4. Heatran and the Magma Stone (the owner\'s picks, 26 Dec)', 'Heatran moves to Ashfall Cave B1F. The Magma Stone (ITEM_MAGMA_STONE, 740, was Key to Room 2) '
+         'lies on Mt. Drake B1F where Heatran stands today; held at the B1F footprints it wakes Heatran (Lv 75). Caught once (FLAG_CAUGHT_HEATRAN), back each '
+         'visit if beaten or run from. The stone only, no Faba wake. Stone art V2. G15 builds both sides in one commit.'),
+        ('5. Still to check', 'The item\'s name and Bag text, its id (740, was Key to Room 2), the footprints\' nudge, and that the stone is kept after the battle.'),
         ('', ''),
     ], 15))
     return out

@@ -12,7 +12,7 @@ walk out and back in and everything is as it was. The nudge (a Hiker at the door
 
 B1F, the deep chamber (the owner asked for Heatran there, 26 Dec): a hole in the dig drops to a lake of lava, and an island with two
 great footprints. The owner (26 Dec): the Magma Stone is found on Mt. Drake B1F, where Heatran stands today; bring it to the footprints
-and Heatran rises (Lv 72). Caught once (FLAG_CAUGHT_HEATRAN, carried over); beaten or run from, it rises again the next time.
+and Heatran rises (Lv 75, the owner's pick, as Merapura and Deoxys's Normal Form). Caught once (FLAG_CAUGHT_HEATRAN, carried over); beaten or run from, it rises again the next time.
 
 usage: .venv/bin/python -B dev_scripts/g15_holon/mockups/volcano.py [check]
 """
@@ -152,7 +152,7 @@ DEEP = '''
 DOWN_AT = (5, 3)                                                           # on 1F, in the dig
 UP_AT = (9, 13)                                                            # on B1F, where you arrive
 HEATRAN_AT = (9, 5)                                                        # the footprints; faced from (9, 6)
-HEATRAN_LEVEL = 72
+HEATRAN_LEVEL = 75                                                         # the owner, 26 Dec: as Merapura and Deoxys's Normal Form
 # the Magma Stone (the owner, 26 Dec): found on Mt. Drake B1F where Heatran stands today; held at the footprints, it wakes Heatran
 STONE_ITEM = ('ITEM_MAGMA_STONE', 740, 'was Key to Room 2, which nothing gives')
 DRAKE_STONE_AT = (19, 4)

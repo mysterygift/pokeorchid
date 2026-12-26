@@ -238,7 +238,7 @@ def sheet_volcano():
     reach_h, _ = VO.deep_walk(); hx, hy = VO.HEATRAN_AT
     bare = VO.deep(2); bp = K.scale(VO.pic(bare[0], bare[2], [(hx, hy + 2, 'player')]), 3)
     risen = K.scale(VO.pic(bare[0], bare[2], [(hx, hy, 'heatran'), (hx, hy + 2, 'player')]), 3)
-    s.head('Deep in the volcano: Heatran and the Magma Stone (the owner, 26 Dec)  %s B1F, 20 x 17, the same tileset' % VO.NAME)
+    s.head('Deep in the volcano: Heatran and the Magma Stone (the owner\'s picks, 26 Dec: stone V2, Lv 75, the stone only, comes back)  %s B1F, 20 x 17, the same tileset' % VO.NAME)
     s.row([K.frame(bp, 'B1F as you find it: two footprints on the island'), K.frame(risen, 'with the Magma Stone: Heatran rises onto them')],
           ['Past the stepping stones, a hole in the dig\'s floor (the ladder on 1F, left of the dig) drops to the volcano\'s heart: a lake of lava and a causeway '
            'out to an island with two great footprints sunk in it. Without the stone, A on them says: "%s" That is the one nudge.' % VO.FOOTPRINT_TEXT,
@@ -256,18 +256,17 @@ def sheet_volcano():
     fp = Image.new('RGBA', (16 * 6 * 2 + 24, 16 * 6), K.BG)
     for i in (1, 2):
         dd = VO.deep(i); fp.paste(K.scale(VO.pic([[dd[0][hy][hx]]], dd[2]), 6), ((i - 1) * (16 * 6 + 24), 0))
-    s.row([K.frame(fp, 'the footprints, V1 and V2'), K.frame(st, 'the stone on the floor, V1 and V2'), K.frame(ic, 'its Bag icon, V1 and V2')],
+    s.row([K.frame(fp, 'footprints: V1, V2'), K.frame(st, 'stone: V1, V2 (picked)'), K.frame(ic, 'icon: V1, V2 (picked)')],
           ['One new metatile on B1F, in gTileset_Cave\'s palette 06: two clawed prints, the hollow\'s top in shadow, its far lip lit.',
            'An object 16 x 16 with its own palette, as the Holon sphere has: dark crust, the molten heart showing through its cracks.',
            'The Meteorite\'s own icon recoloured, its veins glowing (V2 adds a white-hot heart). No new drawing.'])
-    s.cols([('The item', '%s, id %d (%s). Key item, Bag icon as above: "A stone that holds the heat of a volcano\'s heart. It is never cold to the touch." '
+    s.cols([('The item (proposed)', '%s, id %d (%s). Key item, Bag icon as above: "A stone that holds the heat of a volcano\'s heart. It is never cold to the touch." '
              'G13\'s 739, G17\'s 737 and G8\'s 732 are untouched.' % (VO.STONE_ITEM[0], VO.STONE_ITEM[1], VO.STONE_ITEM[2])),
-            ('The battle', 'Heatran Lv %d, a Legendary battle like the others. Caught: FLAG_CAUGHT_HEATRAN (carried over from Mt. Drake), and the island keeps only its '
+            ('The battle (the owner: Lv 75, comes back)', 'Heatran Lv %d, as Merapura and Deoxys\'s Normal Form; a Legendary battle like the others. Caught: FLAG_CAUGHT_HEATRAN (carried over from Mt. Drake), and the island keeps only its '
              'footprints. Beaten or run from: it sinks back into the rock, and rises again the next time you hold the stone at the footprints. The stone is kept, '
              'not used up.' % VO.HEATRAN_LEVEL),
-            ('The trigger: the stone alone', 'The Faba-beaten wake is dropped. The stone already waits on Matt (Mt. Drake B1F opens only after him), and Faba\'s '
-             'story has nothing to do with the volcano, so a second lock would only send players back for no reason. The cave, puzzle and fossil are open '
-             'from your first day on Holon.'),
+            ('The trigger (the owner: the stone only)', 'Holding the Magma Stone at the footprints is all it takes; no Faba condition. The stone itself waits on '
+             'Matt (Mt. Drake B1F opens only after him). The cave, puzzle and fossil are open from your first day on Holon.'),
             ('Who builds it', 'G15 builds the volcano and, in the same commit, the Mt. Drake change: Heatran\'s object and script out, the stone and its flag in, '
              'the item added, so there is never a game with no Heatran or two of them. The G10/G14 session (it owns Tiksi) has been told.')], 15)
     bud = __import__('caves').budget(a[2])
