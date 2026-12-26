@@ -8,7 +8,7 @@ import math
 from kit import Art, H, W, _h, noise
 from persp import Cam, blades
 import rock3d as R3
-from scenes_home import Tilt, sheet
+from scenes_home import Tilt, sheet, tri
 from scenes_tiksi import mesa
 from scenes_v2 import cumulus
 from world import drum, fbm, gable, poly3, puff, tree, water
@@ -459,4 +459,219 @@ def nine_island():
     for x, y, z, q in sorted(ring, key=lambda v: -v[2]):
         mist(c, (x, y, z), q * 1.25, q * .52, ("w1", "s2", "white"))
     water(a, c, hz, ("w0", "w1", "white"), {"r0": "w0", "r1": "w0", "r2": "w0", "r3": "w1", "g1": "w0", "g2": "w1", "white": "w1", "t1": "w1"}, .76, 8)
+    return a
+
+
+# ------------------------------------------------------------------ Eight Island
+def palm(c, x, z, y0, h, ramp, trunk, seed=1, lean=None):
+    """One of Billy's Alola palms: a ringed trunk that leans and curves, and a crown of broad drooping fronds. ramp = dark, mid, light."""
+    lean = (_h(seed, 1, 81) - .5) * .5 if lean is None else lean
+    pts = [(x + lean * h * t * t, y0 + h * t, z) for t in (k / 8 for k in range(9))]
+    for k, (p, q) in enumerate(zip(pts, pts[1:])):                # rings: light and dark bands up the trunk
+        c.tube(p, q, h * .05, h * .045, trunk if k % 2 else (trunk[0], trunk[0], trunk[1]))
+    tx, ty, tz = c.to(pts[-1])
+    sc = c.f / tz                                                 # pixels per world unit at the crown
+    fr = []
+    for k in range(7):                                            # fronds fanned across the crown, the back ones first
+        an = math.pi * (k + .5) / 7 + .3 * (_h(k, 2, seed) - .5)
+        fr.append((-math.cos(an), math.sin(an), k))
+    fr += [(-.55, -.3, 7), (.6, -.3, 8)]                          # two hanging towards us
+    for dx, dz, k in sorted(fr, key=lambda v: -v[1]):
+        L = h * (.40 + .12 * _h(k, 4, seed)) * sc * (.8 if dz < 0 else 1)
+        rise = (.30 + .25 * _h(k, 5, seed)) * (1 - .6 * abs(dx))
+        n = max(4, int(L * 1.3))
+        for i in range(n + 1):
+            t = i / n
+            px = tx + dx * L * t
+            py = ty - L * (rise * t - (.55 + .3 * abs(dx)) * t * t) - (dz * L * .15 * t if dz < 0 else 0)
+            w = L * .22 * math.sin(math.pi * min(1, .12 + t * .95)) * (1 - .35 * t)
+            if i % 2 and t > .3:
+                w *= .55                                          # leaflet tips: a sawtooth edge underneath
+            for j in range(int(w) + 1):
+                col = ramp[2] if j == 0 and dz >= 0 else ramp[1] if j < w * .6 else ramp[0]
+                c.put(px, py + j, tz - .05 - .004 * (8 - k) * (dz < 0), col)
+    c.ball(tx, ty + 1, max(1.0, h * .06 * sc), tz - .2, (trunk[0], trunk[0], trunk[1]))
+
+
+def eight_island():
+    """From the ferry coming round into the cove: the dark water over the ruins in front, Billy's beach with its two parasols, the steps up
+    to the village, Billy's house over the bay on the left, the Sea-glass Lab under the crag in the middle, the Pokémon Center on the
+    right, and Billy's palms everywhere behind. Drawn from the finished map (layout B); world x = map x - 46, z = 36 - map y."""
+    a = Art(dict(s1="8cc4f0", s2="c8e4f8", white="fcfcf4", w0="4c78c8", w1="84b4ec", wd="2c4c8c", r0="7c5450", r1="a87c68", r2="d0a88c",
+                 g0="3c7c58", g1="6cb468", g2="acd884", t1="ecd8a0", p="d86050", q="5cb8b0"))
+    rk, gr, tr = ["r0", "r0", "r1", "r1", "r2", "t1"], ("g0", "g1", "g2"), ("r0", "r1", "r2")
+    LIT = (-.6, .62, -.5)
+    c = Tilt(a, (1.6, 5.6, -11.0), .0, 172, 120, 60, math.radians(-9.0))
+    hz = int(60 - 172 * math.tan(math.radians(9.0))) + 1
+    a.bands([(0, "s1"), (hz - 10, "s2")])
+    cumulus(a, 34, hz - 3, 40, 12, ["s2", "white", "white"], 5); cumulus(a, 206, hz - 2, 46, 13, ["s2", "white", "white"], 9)
+
+    # the land: the village shelf, its two arms round the bay, and the crag behind the Lab
+    def box(x0, x1, z0, z1, h, seed):
+        def f(x, y, z):
+            w = .35 * (noise(x * .7, z * .7, seed) - .5)
+            return max(x0 - x + w, x - x1 + w, z0 - z + w, z - z1, y - h) * .7
+        return f
+    shelf = R3.union(box(-17.5, 24, 12.0, 46, 1.1, 1), box(-15.5, -9.0, 4.2, 13, 1.1, 2), box(8.8, 11.6, 4.0, 13, 1.1, 3),
+                     box(-17.5, -12.0, 11.0, 14, 1.1, 4), box(11.0, 19.0, 11.4, 14, 1.1, 5))
+    crag = R3.union(mesa(5.0, 29.0, 7.6, 7.2, 4.6, 4), mesa(5.4, 30.0, 5.4, 5.4, 7.4, 6), mesa(5.8, 31.0, 3.4, 3.4, 9.2, 7), mesa(3.4, 23.2, 2.6, 1.6, 3.2, 8))
+    road = lambda x, z: (13.0 < z < 15.2 and -9.5 < x < 15.5) or (-1.8 < x < .6 and 11.8 < z < 14) or (-13.4 < x < -12.4 and 4.6 < z < 13.4) \
+        or (13.2 < x < 14.6 and 11.6 < z < 14) or (4.2 < x < 5.0 and 14.5 < z < 16.4) or (-6.0 < x < -5.2 and 14.5 < z < 16.6)
+
+    def top(x, y, z, lit):
+        if y > 2:
+            return ("t1" if noise(x, z, 3) > .55 else "r2") if lit else "r1"
+        if road(x, z):
+            return "t1" if lit else "r2"
+        if _h(int(x * 2.5), int(z * 2.5), 11) > .985:
+            return "p"                                            # flowers along the road
+        v = fbm(x * .55, z * .55, 5)
+        return ("g2" if v > .6 else "g1") if lit else "g0"
+    R3.render(c, R3.union(shelf, crag), rk, (2.2, 1.6, 2.2), 7, LIT, .16, top, .62, .25, far=120, near=8, floor=0, ambient=.10)
+
+    # Billy's beach inside the bay: sand on a shallow shelf of pale water, and the white steps down to it
+    def beach(x, z, px):
+        if -6.6 < x < 4.4 and 7.4 < z < 10.4 + .3 * math.sin(x):
+            return "t1" if _h(int(x * 3), int(z * 3), 2) > .1 else "r2"
+        if math.hypot((x + 1.1) / 7.0, (z - 8.9) / 2.5) + .1 * noise(x * 1.5, z * 1.5, 4) < 1:
+            return "s2" if fbm(x * 1.2, z * 3, 7) > .62 else "w1"     # the shallows round the sand
+        return None
+    c.ground(.08, beach, 60)
+    for k in range(5):                                            # steps from the road down to the sand
+        y1 = 1.1 - .2 * k
+        c.box(-1.6, 0, 11.0 - .3 * k, .6, y1, 12.2, lambda s, t, px: "white" if t > 1.1 - .2 * k - .1 else "s2", None, lambda *_: "s2", lambda *_: "white")
+
+    # Billy Billions' house: dark timber, its shutters yellow, over the bay at the west end of the road
+    def timber(s, t, px, w):
+        if t < .2:
+            return "r0"
+        if 1.6 < s < 2.4 and t < 1.3:
+            return "wd"                                           # the door
+        if .35 < t < 1.25 and (s < 1.3 or s > 2.7) and .3 < s < w - .3:
+            return "t1" if (s * 3) % 1 > .25 else "r1"            # the slatted shutters
+        return "r1" if (s * 2.2) % 1 > .2 else "r0"
+    gable(c, -13.4, 15.8, -8.4, 18.8, 1.1, 1.7, 1.3, lambda s, t, px: timber(s, t, px, 5.0), lambda *_: "r0",
+          lambda s, t, px: "r1" if s % .55 < .12 else "r0", .35)
+    # the house for the islanders, its thatch pale
+    gable(c, -7.0, 18.4, -2.8, 21.0, 1.1, 1.5, 1.2, lambda s, t, px: "wd" if 1.6 < s < 2.4 and t < 1.2 else "r0" if t < .2 else "w1" if .5 < t < 1.1 and (s < 1.2 or s > 3.0) and (s * 3) % 1 > .3 else "t1",
+          lambda *_: "r1", lambda s, t, px: "r1" if s % .45 < .1 or t % .8 < .1 else "t1", .3)
+
+    # the Sea-glass Lab: a white capsule, its walls rounding over at the top, ribbed, with a band of teal glass down the middle,
+    # round portholes either side and the glass door at the band's foot
+    LX0, LX1, LZ, LR, LH, RV, GX = 3.0, 7.0, 18.6, 1.5, 1.5, .7, 5.0
+    nl = [v / math.sqrt(sum(q * q for q in LIT)) for v in LIT]
+
+    def prof(v):
+        if v < .6:
+            return LR, 1.1 + LH * v / .6, 0.0
+        f = (v - .6) / .4 * math.pi / 2
+        return LR - RV + RV * math.cos(f), 1.1 + LH + RV * math.sin(f), f
+
+    def shell(x, y, z, px):
+        ax = min(LX1, max(LX0, x))
+        hx, hz_ = x - ax, z - LZ
+        r = math.hypot(hx, hz_) or 1
+        f = math.asin(max(-1, min(1, (y - 1.1 - LH) / RV))) if y > 1.1 + LH else 0
+        n = (hx / r * math.cos(f), math.sin(f), hz_ / r * math.cos(f))
+        lit = sum(n[k] * nl[k] for k in range(3))
+        if abs(x - GX) < .62:                                      # the glass
+            if y < 1.1 + 1.05 and abs(x - GX) < .4 and hz_ < 0:
+                return "wd" if abs(x - GX) > .05 else "q"
+            return "white" if x - GX < -.42 else "q"
+        if hz_ < 0 and y < 1.1 + LH:
+            for hx_ in (LX0 + .45, LX1 - .45):
+                if math.hypot(x - hx_, y - 1.1 - .9) < .36:
+                    return "q" if math.hypot(x - hx_ + .07, y - 1.1 - .97) < .22 else "w1"
+        if y < 1.1 + .16:
+            return "s2"
+        an = math.atan2(hz_, hx) if ax != x else None
+        rib = (x - LX0) % .72 < max(.07, px * 1.1) if an is None else (an * LR) % .72 < max(.07, px * 1.1)
+        if rib and abs(x - GX) > .8:
+            return "s2" if lit > .2 else "w1"
+        return "white" if lit > .25 else "s2" if lit > -.2 else "w1"
+
+    sheet(c, lambda u, v: (lambda r, y, f: (LX0 - r * math.sin(math.pi * u), y, LZ + r * math.cos(math.pi * u)))(*prof(v)), 14, 8, shell)
+    sheet(c, lambda u, v: (lambda r, y, f: (LX1 + r * math.sin(math.pi * u), y, LZ + r * math.cos(math.pi * u)))(*prof(v)), 14, 8, shell)
+    sheet(c, lambda u, v: (lambda r, y, f: (LX0 + (LX1 - LX0) * u, y, LZ - r))(*prof(v)), 6, 8, shell)
+    sheet(c, lambda u, v: (lambda r, y, f: (LX0 - (LR - RV) * math.sin(math.pi * u) * (1 - v), 1.1 + LH + RV, LZ + (LR - RV) * math.cos(math.pi * u) * (1 - v)))(*prof(1)), 8, 2, shell)
+    sheet(c, lambda u, v: (lambda r, y, f: (LX1 + (LR - RV) * math.sin(math.pi * u) * (1 - v), 1.1 + LH + RV, LZ + (LR - RV) * math.cos(math.pi * u) * (1 - v)))(*prof(1)), 8, 2, shell)
+    c.quad((LX0, 1.1 + LH + RV, LZ - LR + RV), (LX1 - LX0, 0, 0), (0, 0, 2 * (LR - RV)), lambda s_, t, px: "q" if abs(LX0 + s_ - GX) < .62 else "white")
+    c.box(5.6, 1.1, 16.6, 7.4, 1.5, 17.1, lambda s, t, px: "r1" if t > .25 else "r0", None, lambda *_: "r0", lambda *_: "r2")      # the bench outside
+
+    # the Pokémon Center: white walls under its red roof
+    PX0, PX1, PZ = 10.8, 15.4, 15.8
+
+    def centre(s, t, px):
+        if abs(s - 2.3) < .45 and t < 1.15:
+            return "wd" if abs(s - 2.3) < .38 else "white"
+        if t < .2:
+            return "s2"
+        if 1.2 < t < 1.55:
+            return "p"
+        if .45 < t < 1.05 and (s < 1.3 or s > 3.3) and .3 < s < 4.3:
+            return "w1" if (s * 2.5) % 1 > .2 else "s2"
+        return "white"
+    c.box(PX0, 1.1, PZ, PX1, 3.0, PZ + 2.6, centre, None, lambda s, t, px: "s2" if t > .2 else "w1", None)
+    poly3(c, [(PX0 - .2, 3.0, PZ - .3), (PX1 + .2, 3.0, PZ - .3), (PX1 + .2, 4.3, PZ + 1.3), (PX0 - .2, 4.3, PZ + 1.3)],
+          lambda s, t, px: "white" if (.6 < s < 1.5 or 3.2 < s < 4.1) and .3 < t < 1.3 else "r0" if t < .18 else "p")
+    poly3(c, [(PX1 + .2, 3.0, PZ - .3), (PX1 + .2, 3.0, PZ + 2.9), (PX1 + .2, 4.3, PZ + 1.3)], lambda *_: "r0")
+    c.quad((PX0 - .2, 4.3, PZ + 1.3), (PX1 - PX0 + .4, 0, 0), (0, 0, 1.4), lambda *_: "p", -.05)
+    c.sphere((13.1, 2.25, PZ - .05), .26, ["p", "white", "white"])
+
+    # Billy's palms: the groves behind the village on both sides, and a few along the road and on the arms
+    k = 0
+    for row, z in enumerate((40.0, 37.6, 35.2, 32.8, 30.4)):
+        x = -20.0 + 1.0 * (row % 2)
+        while x < 28:
+            k += 1
+            xx, zz = x + .6 * (_h(k, 1, 9) - .5), z + .8 * (_h(k, 2, 9) - .5)
+            if not (-2.8 < xx < 12.8) and not (row == 4 and -12 < xx < -2):
+                palm(c, xx, zz, 1.1, 4.4 + 1.0 * _h(k, 3, 9), gr, tr, 200 + k)
+            x += 2.4
+    for j, (x, z, h) in enumerate(((-9.8, 26.6, 3.4), (-14.6, 24.0, 3.2), (14.2, 25.8, 3.6), (18.4, 22.4, 3.4), (20.6, 18.6, 3.2), (10.0, 15.6, 3.0),
+                                   (9.8, 10.8, 3.0), (-4.2, 9.6, 2.4), (-16.2, 20.4, 3.4), (-11.2, 22.2, 3.0))):
+        palm(c, x, z, 1.1 if z > 11 else .1, h, gr, tr, 300 + j)
+
+    # the two parasols on the sand, blue and green
+    def brolly(x, z, col):
+        c.tube((x, .1, z), (x, 1.5, z), .04, .04, ["s2", "white"])
+        for j in range(8):
+            a0, a1 = j * math.pi / 4, (j + 1) * math.pi / 4
+            tri(c, ((x, 1.75, z), (x + .95 * math.cos(a0), 1.3, z + .95 * math.sin(a0)), (x + .95 * math.cos(a1), 1.3, z + .95 * math.sin(a1))),
+                lambda *_, j=j: (col, "white")[j % 2])
+    brolly(-5.4, 8.8, "w0"); brolly(3.4, 8.8, "g1")
+
+    # the long pier on the east arm and the ferry terminal at its end, its roof striped
+    c.box(14.6, .5, 4.0, 16.6, .8, 11.6, lambda *_: "r0", lambda *_: "r0", lambda *_: "r0", lambda s, t, px: "r0" if t % .5 < .09 else "r2")
+    for z in (5.0, 7.0, 9.0, 11.0):
+        for x in (14.8, 16.4):
+            c.tube((x, -.4, z), (x, .5, z), .1, .1, ["r0", "r0", "r1"])
+    c.box(12.8, .1, -.6, 18.6, 1.9, 3.4, lambda s, t, px: "wd" if 2.4 < s < 3.4 and t < 1.2 else "s2" if t < .25 else "white", None, lambda *_: "s2", None)
+    poly3(c, [(12.5, 1.9, -.9), (18.9, 1.9, -.9), (18.9, 2.9, 1.4), (12.5, 2.9, 1.4)], lambda s, t, px: "white" if s % .7 < .14 else "p")
+    poly3(c, [(12.5, 2.9, 1.4), (18.9, 2.9, 1.4), (18.9, 1.9, 3.7), (12.5, 1.9, 3.7)], lambda s, t, px: "r0" if s % .7 < .14 else "p")
+
+    # rocks: the two pointed ones at the arms' feet, and the reef across the bay's mouth
+    for x, z, r, h in ((-12.2, 2.6, .9, 1.6), (9.8, 2.4, .9, 1.7)):
+        R3.render(c, R3.spire(x, z, r, h), rk, (1.2, 1.0, 1.2), 5, LIT, .12, far=40, near=8, floor=0, shadows=False, small=.2)
+    reef = [(-9.2, .6), (-7.6, 1.0), (-6.0, .2), (4.2, .8), (5.8, .3), (7.2, 1.1), (-17.4, -1.0), (-19.0, 1.4), (20.4, .4), (22.2, 2.2), (-21, 6), (24, 7)]
+    for j, (x, z) in enumerate(reef):
+        R3.render(c, R3.ball(x, -.1, z, .55, .42, .45), ["wd", "wd", "r0", "r1", "r1", "r2"], (.6, .5, .6), 20 + j, LIT, .1, far=40, near=4, floor=0, shadows=False, small=.1)
+
+    # the sea, the bay darker where it deepens over the ruins, and the stones of them showing faintly through
+    sea = {(x, y) for y in range(hz, H) for x in range(W) if c.z[y][x] >= 1e8}
+    water(a, c, hz, ("w0", "w1", "white"), {"r0": "w0", "r1": "w0", "r2": "w1", "t1": "w1", "g0": "w0", "g1": "w0", "g2": "w1", "white": "w1", "p": "w0", "s2": "w1"}, .78, 8)
+    for x, y in sea:
+        d = c.ray(x, y)
+        if d[1] >= 0:
+            continue
+        t = -c.pos[1] / d[1]
+        wx, wz = c.pos[0] + d[0] * t, c.pos[2] + d[2] * t
+        deep = ((abs(wx + 2.0) / 5.8) ** 3 + (abs(wz - 3.4) / 2.1) ** 3) ** (1 / 3) + .35 * (noise(wx * .8, wz * 1.6, 6) - .5)
+        if deep < 1 or (deep < 1.12 and (x + y) % 2):
+            k = a.get(x, y)                                       # the bay deepens over the ruins
+            a.set(x, y, "w0" if k in ("white", "w1") else "wd")
+    for y in range(hz + 1, H):                                     # foam along every shore
+        for x in range(1, W - 1):
+            if (x, y) in sea and any(a.get(x + i, y + j) in ("r0", "r1", "r2", "t1") for i, j in ((1, 0), (-1, 0), (0, -1), (2, 0), (-2, 0))):
+                a.set(x, y, "white")
     return a

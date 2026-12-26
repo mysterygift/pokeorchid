@@ -15,7 +15,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "graphics", "map_preview")
 OLD = os.path.join(OUT, "frlg_originals")
-PICKS = dict(tiksi_temple="", abandoned_house="v2", railway_tunnels="v2", power_plant="plants", kantu_falls="v3", mt_batok="v3", mt_drake="v3", frigo_cave="v3")
+PICKS = dict(tiksi_temple="", abandoned_house="v2", railway_tunnels="v2", power_plant="plants", kantu_falls="v3", mt_batok="v3", mt_drake="v3", frigo_cave="v3",
+             eight_island="eight_island")
 LIMIT = 0x1C2                                                     # the name's window starts at this tile
 
 
