@@ -372,6 +372,12 @@ It opens once Faba is beaten in Holon. **The owner's story (18 December):**
 **For the builders:** the item list has no free numbers, so the Alph Key is either a flag that the scenes and the Delta's
 door check, or it takes the place of a key item that nothing gives. The library's Unown book is just flavour now.
 
+**Built (G13, 25 December), scripting only; the new art waits for the owner's picks.** See `g13_unown.md`. The call waits
+for `FLAG_HOLON_FABA_DEFEATED` (already set by Faba's battle; **G16 keeps setting it**), `FLAG_CYNTHIA_BEATEN_AT_LAKE`
+(she's at the café only after Holon Lake) and Seven Island's open chambers. Each chamber wakes once the player owns all
+of its letters; all seven open the Heart under Viapois, where the ring leaves the Alph Key (`ITEM_ALPH_KEY`, in the place
+of the Key to Room 1). Tanoby Delta's five doors stay sealed until it.
+
 ## 9. Holon (decided in outline, 18 December)
 
 **The owner's notes:** Holon's story should lean on the Holon of the Pokémon Trading Card Game. No Delta Pokémon are seen
@@ -623,7 +629,7 @@ White Rock is Mossdeep's small white rock, recoloured, in a nook.
 | **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten | G9 |
 | **G11** | Tiksi's climbing race. **Built 25 December** (see "Good days in Tiksi"), played in the emulator; the owner hasn't raced it yet | Nothing |
 | **G12** | Tanoby Delta's tiles and sprites | The tile session's mockups |
-| **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then | G12, and Holon (G16) |
+| **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then. **Scripting built 25 December** (`g13_unown.md`); art in mockups | G12, and Holon (G16) |
 | **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 |
 | **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
 | **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |

@@ -4,6 +4,7 @@
 #include "kantu_cave.h"
 #include "overworld.h"
 #include "research.h"
+#include "tanoby_delta.h"
 #include "radio.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -1884,6 +1885,7 @@ static void OverworldBasic(void)
     ScriptContext_RunScript();
     Radio_Update();
     Research_Update();
+    UnownStory_Update();
     RunTasks();
     AnimateSprites();
     CameraUpdate();
