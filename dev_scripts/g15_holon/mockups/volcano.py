@@ -70,7 +70,7 @@ def sunk(v, rim=None):
         for y in range(16):
             for x in range(16):
                 if rim[y][x]: p.px(x, y, rim[y][x])
-    dy = 3                                                                 # it sits three pixels lower than on the floor
+    dy = 5                                                                 # it sits five pixels lower than on the floor (the owner: 2 px lower than V2 first was)
     if v == 1:                                                             # V1: cut straight across at the lava line
         for y in range(16):
             for x in range(16):
@@ -124,29 +124,190 @@ def lava_skin(d):
     return sk
 
 
-def build(v=2, state='start', filled=()):
-    d = C.Derived(pals=BOULDER_PALS)
+def void(room, ids):
+    """rock with no edge showing is the black of the cave's own fill (gTileset_Cave 0x200, as vanilla's caves), so a room reads as a
+    winding cave, not a box. A pocket of it under 4 squares inside a lump of rock keeps the rock's top instead"""
+    inner = {(x, y) for y in range(room.h) for x in range(room.w) if room.ch(x, y) == '#' and room.shape(x, y) is None}
+    seen = set()
+    for p in inner:
+        if p in seen: continue
+        grp, q = {p}, [p]
+        while q:
+            x, y = q.pop()
+            for dx, dy in D4:
+                n = (x + dx, y + dy)
+                if n in inner and n not in grp: grp.add(n); q.append(n)
+        seen |= grp
+        if len(grp) < 4: continue
+        for x, y in grp: ids[y][x] = VOID
+
+
+VOID = 0x200
+
+
+def lava_room(rows, v=2, filled=(), seed=6, d=None):
+    """a floor of Ashfall Cave: rock, floor, and '~' lava lying level with the floor in gTileset_Cave's own banks; filled: lava squares
+    a boulder has sunk into"""
+    d = d or C.Derived(pals=BOULDER_PALS)
     sk = lava_skin(d)
-    rows = ROWS
     # the lava lies level with the floor, as in Magma Hideout (sunk to the floor's height, so no bank stands between it and you)
-    room = C.Room('\n'.join(r.replace('~', '.') for r in rows), sk, seed=6); room.scatter = 1
-    room.mat(*ENTRANCE)
+    room = C.Room('\n'.join(r.replace('~', '.') for r in rows), sk, seed=seed); room.scatter = 1
     ids, col = room.cells()
-    # each river: gTileset_Cave's own lava banks, the lava's upper bank on the river's squares (0x365-0x367) and its lower bank on
-    # the floor's squares below it (0x360-0x362), so the lava reads as a sunken band with a rim on both sides
+    # each river: the lava's upper bank on its squares (0x365-0x367) and its lower bank on the floor's squares below it (0x360-0x362)
     lava = lambda x, y: 0 <= y < len(rows) and 0 <= x < len(rows[0]) and rows[y][x] == '~'     # noqa: E731
     for y, r in enumerate(rows):
         for x, c in enumerate(r):
             if c != '~': continue
             i = 0 if not lava(x - 1, y) else 2 if not lava(x + 1, y) else 1
             ids[y][x] = (0x365, 0x366, 0x367)[i]; col[y][x] = (1, 0)
-            if rows[y + 1][x] == '.': ids[y + 1][x] = (0x360, 0x361, 0x362)[i]
-    ids[DOWN_AT[1]][DOWN_AT[0]] = sk['down']
-    k = {i: d.add('sunk%d' % i, LAVA_FLAT, sunk(v, top_slots(d, (0x365, 0x366, 0x367)[i])).rows(), 6) for i in range(3)}
+            if rows[y + 1][x] != '#' and not lava(x, y + 1): ids[y + 1][x] = (0x360, 0x361, 0x362)[i]
+    void(room, ids)
+    k = {i: d.add('sunk%d' % i, LAVA_FLAT, sunk(v, top_slots(d, (0x365, 0x366, 0x367)[i])).rows(), 6) if 'sunk%d' % i not in d.names else d.names['sunk%d' % i]
+         for i in range(3)}
     for x, y in filled:
         i = 0 if not lava(x - 1, y) else 2 if not lava(x + 1, y) else 1
         ids[y][x] = k[i]; col[y][x] = (0, 3)
+    return ids, col, d, room, sk
+
+
+def build(v=2, state='start', filled=()):
+    """B3F, the two-boulder floor (round 3's room)"""
+    ids, col, d, room, sk = lava_room(ROWS, v, filled)
+    ids[ENTRANCE[1]][ENTRANCE[0]] = sk['up']                              # the ladder up to B2F
+    ids[DOWN_AT[1]][DOWN_AT[0]] = sk['down']                              # the hole down to Heatran's chamber
     return ids, col, d, room
+
+
+# ---------------------------------------------------------------- the floors (the owner, 26 Dec: several floors, bigger winding rooms mixed in, black round them)
+import math, random                                                        # noqa: E402
+
+
+def carve(w, h, pts, seed=1, wob=0.6):
+    """a winding cave: tunnels along pts [(x, y, r)], each a little ragged; rock bands too thin to draw (under 3 tall, under 2 wide) are opened"""
+    R = random.Random(seed); g = [['#'] * w for _ in range(h)]
+    for (x0, y0, r0), (x1, y1, r1) in zip(pts, pts[1:]):
+        n = int(math.hypot(x1 - x0, y1 - y0) * 3) + 1
+        for i in range(n + 1):
+            t = i / n; cx, cy, r = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, r0 + (r1 - r0) * t
+            r += R.uniform(-wob, wob)
+            for y in range(max(3, int(cy - r - 1)), min(h - 2, int(cy + r + 2))):
+                for x in range(max(2, int(cx - r - 1)), min(w - 2, int(cx + r + 2))):
+                    if ((x - cx) / r) ** 2 + ((y - cy) / (r * .85)) ** 2 <= 1: g[y][x] = '.'
+    for _ in range(6):
+        for x in range(w):
+            y = 0
+            while y < h:
+                if g[y][x] != '#': y += 1; continue
+                y2 = y
+                while y2 < h and g[y2][x] == '#': y2 += 1
+                if y > 0 and y2 < h and y2 - y < 3:
+                    for k in range(y, y2): g[k][x] = '.'
+                y = y2
+        for y in range(h):
+            x = 0
+            while x < w:
+                if g[y][x] != '#': x += 1; continue
+                x2 = x
+                while x2 < w and g[y][x2] == '#': x2 += 1
+                if x > 0 and x2 < w and x2 - x < 2:
+                    for k in range(x, x2): g[y][k] = '.'
+                x = x2
+    return g
+
+
+def joined(*gs): return [''.join('.' if any(g[y][x] == '.' for g in gs) else '#' for x in range(len(gs[0][0]))) for y in range(len(gs[0]))]
+
+
+def put(rows, cells, ch):
+    g = [list(r) for r in rows]
+    for x, y in cells: g[y][x] = ch
+    return [''.join(r) for r in g]
+
+
+# 1F: the volcano's mouth. A long winding cave round a pillar of rock, a pocket with an item, the ladder down at the far end
+F1 = joined(carve(40, 30, [(12, 26, 1.6), (12, 21, 2.2), (7, 16, 3.2), (9, 10, 2.6), (16, 7, 2), (22, 9, 1.8), (24, 15, 2.6), (30, 18, 2.2), (33, 12, 2.8),
+                            (31, 6, 2.4)], seed=3),
+            carve(40, 30, [(24, 15, 2), (20, 21, 2.4), (26, 25, 1.8), (32, 24, 2.6)], seed=5))
+F1 = put(F1, [(11, 25), (12, 25), (13, 25), (11, 26), (12, 26), (13, 26)], '.')
+F1 = put(F1, [(x, 27) for x in range(10, 15)], '#')
+F1_IN, F1_DOWN, F1_ITEM = (12, 26), (31, 5), (33, 24)
+F1_PEOPLE = [(13, 23, 'hiker'), (9, 11, 'black_belt'), (28, 17, 'camper')]
+# B1F: the first boulder. One river; the far bank opens at one square, so the boulder has to be worked round to it
+B1F = """
+####################
+####################
+####################
+########...#########
+#####...#.##..######
+#####~~~~~~~~~######
+####...........#####
+####.#....#....#####
+###.......#..#..####
+###..#.........#####
+####......#....#####
+#####.........######
+######...#...#######
+#######.....########
+########...#########
+########...#########
+####################
+####################""".strip().split('\n')
+B1F_BOULDERS, B1F_UP, B1F_DOWN, B1F_GOAL = [(10, 12)], (9, 15), (9, 3), 3
+# B2F: a bigger winding cave, lava pools in its bends, Trainers, the ladder on down
+B2 = joined(carve(44, 32, [(6, 6, 1.8), (10, 9, 2.6), (18, 8, 3), (26, 11, 2.4), (30, 17, 3.2), (24, 22, 2.6), (14, 21, 2.8), (9, 26, 2.2), (17, 28, 1.8),
+                           (28, 27, 2.4), (37, 24, 2.6), (38, 16, 2), (36, 9, 2.4)], seed=11),
+            carve(44, 32, [(18, 8, 2), (21, 3.6, 1.4)], seed=12))
+B2F = put(B2, [(x, y) for x in range(15, 21) for y in (9,)] + [(x, y) for x in range(27, 33) for y in (18,)] + [(x, y) for x in range(9, 15) for y in (22,)], '~')
+B2F_UP, B2F_DOWN, B2F_ITEM = (6, 6), (36, 8), (21, 4)
+B2F_PEOPLE = [(18, 12, 'black_belt'), (31, 22, 'hiker'), (12, 26, 'picnicker')]
+FLOORS = [('1F', 'the mouth: a long winding cave'), ('B1F', 'the first boulder'), ('B2F', 'a bigger winding cave, lava in its bends'),
+          ('B3F', 'two boulders, two rivers (round 3\'s room)'), ('B4F', 'Heatran\'s chamber')]
+
+
+def floor(name, v=2, filled=None):
+    """-> ids, col, d, room, people, (way in, way on)"""
+    if name == '1F':
+        ids, col, d, room, sk = lava_room(F1, v, seed=3)
+        room.mat(*F1_IN); ids, col = _remat(room, ids, col, d)
+        ids[F1_DOWN[1]][F1_DOWN[0]] = sk['down']
+        return ids, col, d, room, F1_PEOPLE + [(F1_ITEM[0], F1_ITEM[1], 'ball')], (F1_IN, F1_DOWN)
+    if name == 'B1F':
+        ids, col, d, room, sk = lava_room(B1F, v, filled or ())
+        ids[B1F_UP[1]][B1F_UP[0]] = sk['up']; ids[B1F_DOWN[1]][B1F_DOWN[0]] = sk['down']
+        return ids, col, d, room, ([] if filled else [(x, y, 'boulder') for x, y in B1F_BOULDERS]), (B1F_UP, B1F_DOWN)
+    if name == 'B2F':
+        ids, col, d, room, sk = lava_room(B2F, v, seed=11)
+        ids[B2F_UP[1]][B2F_UP[0]] = sk['up']; ids[B2F_DOWN[1]][B2F_DOWN[0]] = sk['down']
+        return ids, col, d, room, B2F_PEOPLE + [(B2F_ITEM[0], B2F_ITEM[1], 'ball')], (B2F_UP, B2F_DOWN)
+    if name == 'B3F':
+        ids, col, d, room = build(v, filled=filled or ())
+        return ids, col, d, room, ([] if filled else [(x, y, 'boulder') for x, y in BOULDERS]) + [(FOSSIL[0], FOSSIL[1], 'ball')], (ENTRANCE, DOWN_AT)
+    ids, col, d, room = deep(v)
+    return ids, col, d, room, [], (UP_AT, None)
+
+
+def _remat(room, ids, col, d):
+    """room.mat() after cells(): redo the cells, keeping the black fill"""
+    ids2, col2 = room.cells(); void(room, ids2)
+    for y in range(room.h):
+        for x in range(room.w):
+            if room.rows[y][x] == '~' or ids[y][x] in (0x360, 0x361, 0x362, 0x365, 0x366, 0x367): ids2[y][x] = ids[y][x]; col2[y][x] = col[y][x]
+    return ids2, col2
+
+
+def tileset(v=2):
+    """the one copy of gTileset_Cave all five floors share, with every piece they add (the sunk boulders, the footprints)"""
+    ids, col, d, room, sk = lava_room(ROWS, v, filled=[(5, 8)])
+    d.add('footprints', sk['floor'], footprints(v).rows(), 6)
+    return d
+
+
+def floor_walk(name):
+    """from the way in: the way on (and every item and person's square beside them) can be walked to, with no puzzle in the way"""
+    ids, col, d, room, people, (a, b) = floor(name)
+    seen = room.reach(col, a)
+    near = lambda p: any((p[0] + dx, p[1] + dy) in seen for dx, dy in D4)          # noqa: E731
+    return (b is None or b in seen or near(b)), all(near((x, y)) or (x, y) in seen for x, y, _ in people if _ != 'boulder'), len(seen)
 
 
 # ---------------------------------------------------------------- the deep chamber, B1F: Heatran (the owner, 26 Dec)
@@ -178,8 +339,8 @@ HEATRAN_LEVEL = 75                                                         # the
 STONE_ITEM = ('ITEM_MAGMA_STONE', 740, 'was Key to Room 2, which nothing gives')
 DRAKE_STONE_AT = (19, 4)
 FOOTPRINT_TEXT = "Two huge footprints, sunk deep in the rock. They're cold, as if they were waiting for something hot."
-BAG_TEXT_OWNER = 'A stone found deep in Mt. Drake. It is warm to the touch, as if something is still burning inside it.'
-BAG_TEXT = ['Found deep in Mt.', 'Drake. Warm to the', 'touch, as if burning.']    # the Bag's box: 3 lines, 21 letters at most (the owner's, cut to fit)
+BAG_TEXT_OWNER = 'Magma remains sealed inside this warm stone.'
+BAG_TEXT = ['Magma remains sealed', 'inside this warm', 'stone.']                    # the owner's (26 Dec), in the Bag's box: 3 lines, 21 letters at most
 STONE_TEXT = 'The Magma Stone is burning in your Bag! The footprints start to glow...'
 
 
@@ -245,6 +406,7 @@ def deep(v=2, state='bare'):
     room = C.Room('\n'.join(DEEP), sk, seed=9); room.scatter = 1; room.deadly = 1
     ids, col = room.cells()
     ids[UP_AT[1]][UP_AT[0]] = sk['up']
+    void(room, ids)
     hx, hy = HEATRAN_AT
     ids[hy][hx] = d.add('footprints', ids[hy][hx], footprints(v).rows(), 6)
     col[hy][hx] = (1, 0)
@@ -338,15 +500,16 @@ def solve(rows, boulders, start, goal_row, limit=2_000_000):
     return (len(way) if best else None), len(prev), cut, way[::-1]
 
 
-def trails(way):
+def trails(way, rows=None):
     """the shortest way's pushes as each boulder's path, and the lava squares it fills"""
+    rows = rows or ROWS
     paths, filled = {}, []
     for (bx, by), (dx, dy) in way:
         k = next((k for k, p in paths.items() if p[-1] == (bx, by)), None)
         if k is None: k = (bx, by); paths[k] = [(bx, by)]
         paths[k].append((bx + dx, by + dy))
     for k, p in paths.items():
-        if ROWS[p[-1][1]][p[-1][0]] == '~': filled.append(p[-1])
+        if rows[p[-1][1]][p[-1][0]] == '~': filled.append(p[-1])
     return list(paths.values()), filled
 
 
@@ -367,6 +530,11 @@ def check():
     print('  pushes:', ' '.join('%s%s' % (b, {(0, -1): 'n', (0, 1): 's', (1, 0): 'e', (-1, 0): 'w'}[dd]) for b, dd in r[3]))
     print('  dead ends (walk out and in to start again): %d; near-river squares where a stepping stone still lets you on: %s' % (solve.dead, columns()))
     print('  deep chamber (Heatran faced from below it, squares reached from the ladder):', deep_walk())
+    r1 = solve(B1F, B1F_BOULDERS, B1F_UP, B1F_GOAL)
+    print('B1F: fewest pushes %s, states %d, locked in %d, dead ends %d' % (r1[0], r1[1], r1[2], solve.dead))
+    for n in ('1F', 'B2F'): print('%s: way on reached, everyone and every item reached, squares: %s' % (n, floor_walk(n)))
+    for n, _ in FLOORS:
+        ids, col, d, room, people, _w = floor(n); print('  %-3s %d x %d: (w+15) x (h+14) = %d' % (n, room.w, room.h, (room.w + 15) * (room.h + 14)))
     return r
 
 

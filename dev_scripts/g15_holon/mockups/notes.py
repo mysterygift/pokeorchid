@@ -57,19 +57,23 @@ def page():
          'Every landmark, puzzle and weather path is round 3\'s, moved whole (g15_1_forest.png).'),
         ('Moved squares', 'Stern\'s landing SW (5,28), Stern (3,28), ship (1,28); the gatehouse NE (76,26); the way north NE (22,0); the volcano cave NE (77,8).'),
     ], 15))
-    out.append(('head', 'Still open'))
+    out.append(('head', 'The owner\'s round 4 answers (26 December), as drawn'))
     out.append(('cols', [
-        ('1. The dungeon itself', 'Ashfall Cave, as suggested: its name, the Fossil Pokemon in it, and the fossil at the dig for Eight Island\'s Lab. Or something else inside the volcano?'),
-        ('2. How big', 'One room is drawn. Should it be one room, or several floors (the puzzle growing a boulder at a time)?'),
-        ('3. Building the boulders', 'Emerald has no tile that swallows a boulder: a boulder pushed onto lava needs a small script or a new behaviour. Fine to add?'),
+        ('1. No Fossil Pokemon', 'None live in Ashfall Cave. Its wild Pokemon are proposed as Slugma, Magcargo, Numel and Torkoal. The fossil at the B3F dig stays as an '
+         'item for Eight Island\'s Lab unless the owner says otherwise.'),
+        ('2. Several floors', 'Five: 1F a long winding cave round a pillar of rock; B1F the first boulder; B2F a bigger winding cave with lava in its bends; B3F '
+         'round 3\'s two-boulder room; B4F Heatran\'s chamber. Each room\'s rock fades into the cave\'s own black fill (vanilla\'s, no new tile), so none reads '
+         'as a box. Both puzzles checked: nobody is ever locked in.'),
+        ('3. The boulder script', 'Approved: a boulder pushed onto lava is removed by a small script and the stepping stone set. The stone sits 2 px lower than '
+         'round 4\'s V2, as asked.'),
     ], 15))
     out.append(('cols', [
-        ('4. Heatran and the Magma Stone (the owner\'s picks, 26 Dec)', 'Heatran moves to Ashfall Cave B1F. The Magma Stone (ITEM_MAGMA_STONE, 740, was Key to Room 2) '
-         'lies on Mt. Drake B1F where Heatran stands today; held at the B1F footprints it wakes Heatran (Lv 75). Caught once (FLAG_CAUGHT_HEATRAN), back each '
-         'visit if beaten or run from. The stone only, no Faba wake. Stone art V2. G15 builds both sides in one commit.'),
-        ('5. Settled and still to check', 'Settled (the owner): the stone is kept after Heatran, and its Bag text is the owner\'s, cut to fit: "Found deep in Mt. / Drake. Warm '
-         'to the / touch, as if burning." (the full sentence is 101 letters; the box takes about 63). The new forest maps get no preview. Still to check: the '
-         'item\'s name, its id (740, was Key to Room 2), the footprints\' nudge.'),
-        ('', ''),
+        ('4. Heatran and the Magma Stone (settled)', 'Heatran moves to Ashfall Cave B4F. The Magma Stone (ITEM_MAGMA_STONE, 740, was Key to Room 2) lies on Mt. Drake '
+         'B1F where Heatran stands today; held at the footprints it wakes Heatran (Lv 75). Caught once (FLAG_CAUGHT_HEATRAN), back each visit if beaten or run from. '
+         'Kept after Heatran. Stone art V2. G15 builds both sides in one commit.'),
+        ('5. The Bag text (the owner\'s)', '"Magma remains sealed inside this warm stone.", in the Bag\'s three lines: "Magma remains sealed / inside this warm / stone."'),
+        ('6. Map previews (the owner, 26 Dec)', 'Once the maps are built: one each for Mirage Forest (its four maps share one place name, so one preview covers '
+         'them), Holon Lake and the volcano (Ashfall Cave). Drawn after the maps, like every other preview. All 64 seen-flags are used, so mapPreviewsSeen grows '
+         'from 8 bytes to make room.'),
     ], 15))
     return out

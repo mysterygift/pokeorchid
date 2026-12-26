@@ -105,7 +105,7 @@ def sheet_forest():
              'joins NW (16,10) to NW (52,18).'),
             ('Cost', 'No new tiles or metatiles: every piece is round 3\'s, in gTileset_Holon. Block data %d bytes more than today\'s map, and about %d for three '
              'map headers, borders, events, scripts and the connections: about %.0f KiB in all, under 3%% of the 1.2 MiB left. The four maps share one map section; '
-             'the owner: the new forest maps get no preview, so no slot is needed. The weather var is read on all four; only NW (the lagoon) and NE (the gully, the mirage '
+             'so one preview covers all four (the owner: Mirage Forest, Holon Lake and the volcano each get one once built). The weather var is read on all four; only NW (the lagoon) and NE (the gully, the mirage '
              'band) swap squares.' % (bl, ot, (bl + ot) / 1024))], 15)
     s.head('What each weather opens, the volcano and the hidden way (crops of the same forest)')
     s.row([K.frame(crop(pics['sun'], 122, 8, 141, 27, 2), 'sun: the mirage band thins to grass'), K.frame(crop(pics['rain'], 90, 0, 108, 31, 2), 'rain: the gully floods, the way north'),
@@ -224,26 +224,47 @@ def sheet_art():
 
 def sheet_volcano():
     import volcano as VO
-    s = K.Sheet('G15  The volcano\'s dungeon: a SUGGESTION, with Heatran at its heart', 'the owner asked for a path up the volcano to a dungeon, and Heatran in its '
-                'depths (26 Dec); neither the plan nor the cards name a dungeon, so its name, story, puzzle and reward are G15\'s proposal. Game scale x3', W)
+    s = K.Sheet('G15  The volcano\'s dungeon: Ashfall Cave, five floors, with Heatran at its heart', 'the owner asked for a path up the volcano to a dungeon, and Heatran in its '
+                'depths (26 Dec), then for several floors with bigger winding rooms. Its name and the Trainers and wild Pokemon are proposals. Game scale x3', W)
     fo = F.picture('clear', s=2, maps=False)[0]
     s.row([K.frame(crop(fo, 136, 0, 159, 25, 2), 'the way up, from the road to the cave mouth (D)')],
           ['From the road below the volcano: through a gap in the trees, up three flights of steps, along the top terrace to the cave mouth. Checked by '
            'forest.py check: reached in every weather, and nobody is shut in.'])
     r = VO.solve(VO.ROWS, VO.BOULDERS, VO.ENTRANCE, VO.GOAL_ROW); dead = VO.solve.dead
     paths, filled = VO.trails(r[3]); cols = VO.columns()
-    a = VO.build(2); b = VO.build(2, filled=filled)
-    st = K.scale(VO.pic(a[0], a[2], [(x, y, 'boulder') for x, y in VO.BOULDERS] + [(7, 12, 'player'), (VO.FOSSIL[0], VO.FOSSIL[1], 'ball')]), 3)
+    r1 = VO.solve(VO.B1F, VO.B1F_BOULDERS, VO.B1F_UP, VO.B1F_GOAL); dead1 = VO.solve.dead; p1, f1 = VO.trails(r1[3], VO.B1F)
+    def fl(n, filled_=None, extra=(), arrows=()):
+        ids_, col_, d_, room_, people_, w_ = VO.floor(n, filled=filled_); im_ = K.scale(VO.pic(ids_, d_, list(people_) + list(extra)), 3)
+        for p_, c_ in arrows: K.arrow(im_, p_, 3, col=c_)
+        return im_, room_
+    sizes = {n: (fl(n)[1].w, fl(n)[1].h) for n, _ in VO.FLOORS}
+    s.head('%s: five floors down to the volcano\'s heart (the owner, 26 Dec: several floors, bigger winding rooms, black round them)' % VO.NAME)
+    s.text('All on gTileset_General + one copy of gTileset_Cave (brown rock, the cave\'s own lava). ' + '; '.join('%s %d x %d, %s' % (n, *sizes[n], t) for n, t in VO.FLOORS) +
+           '. Each room\'s rock fades into the cave\'s own black (vanilla\'s fill, no new tile), so the floors read as winding caves, not boxes. '
+           'Wild Pokemon (proposed, no Fossil Pokemon, the owner): Slugma, Magcargo, Numel, Torkoal on the rough ground.', 16, col=K.MUTED)
+    w1 = VO.floor_walk('1F'); w2 = VO.floor_walk('B2F')
+    s.row([K.frame(fl('1F')[0], '1F: the mouth, a long winding cave')],
+          ['In from the volcano at the foot (the white mat), round a pillar of rock to the ladder down in the far corner; a pocket off the south side has an item. '
+           'A Hiker by the door gives the nudge for the boulders below: "Every boulder has one place it belongs." A Black Belt and a Camper (Trainers, proposed). '
+           'Checked: the ladder and everyone reached from the door (%d squares).' % w1[2]])
+    s.row([K.frame(fl('B2F')[0], 'B2F: bigger still, lava in its bends')],
+          ['Down the ladder at the west end, the way winds east, south round a long tongue of rock and back up to the ladder down in the north-east. '
+           'Three strips of lava sit in its bends (not a puzzle). An item in a nook up north; a Black Belt, a Hiker and a Picnicker. Checked: %d squares, the '
+           'ladder and everyone reached.' % w2[2]])
+    a1, _ = fl('B1F', arrows=[(p_, (255, 230, 90)) for p_ in p1], extra=[(VO.B1F_UP[0], VO.B1F_UP[1] - 1, 'player')])
+    b1, _ = fl('B1F', filled_=f1, extra=[(VO.B1F_DOWN[0] + 1, VO.B1F_DOWN[1], 'player')])
+    s.row([K.frame(a1, 'B1F as you find it: the first boulder, its way in yellow'), K.frame(b1, 'B1F solved: one stepping stone')],
+          ['One boulder, one river. The far bank opens at one square, so the boulder must go in just there, and rocks on the floor mean it is worked round to it '
+           '(%d pushes). Push it in anywhere else and it is gone: go up the ladder and down again and the floor is as it was (%d such dead ends; nobody is ever '
+           'locked in).' % (r1[0], dead1), 'Across the stone, up to the ladder down to B2F.'], gap=40)
+    st = K.scale(VO.pic(VO.build(2)[0], VO.build(2)[2], [(x, y, 'boulder') for x, y in VO.BOULDERS] + [(7, 12, 'player'), (VO.FOSSIL[0], VO.FOSSIL[1], 'ball')]), 3)
     for p, col in zip(paths, ((255, 230, 90), (120, 220, 255))): K.arrow(st, p, 3, col=col)
-    so = K.scale(VO.pic(b[0], b[2], [(7, 3, 'player'), (VO.FOSSIL[0], VO.FOSSIL[1], 'ball')]), 3)
-    s.head('%s  16 x 16, gTileset_General + its own copy of gTileset_Cave (brown rock, the cave\'s own lava)' % VO.NAME)
-    s.row([K.frame(st, 'as you find it: the way, yellow then blue'), K.frame(so, 'solved: two stepping stones')],
-          ['Two rivers of lava. Push a boulder (Strength) into the lava and it sinks, leaving its top as a stepping stone. Only one square of the near river '
-           'will do: the far west one, the only place from which the second boulder can still be worked up into the far river. The first boulder starts at '
-           'the other end, and a rock in the way means it goes along, up, along and in (yellow). Then the second goes right twice and up twice (blue). '
-           '%d pushes.' % r[0],
-           'At the end, an old dig in the ash: a fossil for Eight Island\'s Lab (the cards put Fossil Pokemon in Mirage Forest). Fossil Pokemon live in '
-           'the cave. A Hiker at the door gives the nudge: "Every boulder has one place it belongs."'], gap=40)
+    bb = VO.build(2, filled=filled); so = K.scale(VO.pic(bb[0], bb[2], [(7, 3, 'player'), (VO.FOSSIL[0], VO.FOSSIL[1], 'ball')]), 3)
+    s.row([K.frame(st, 'B3F as you find it: two boulders, yellow then blue'), K.frame(so, 'B3F solved: two stepping stones')],
+          ['Round 3\'s room, now with a second boulder\'s worth of puzzle after B1F\'s one. Two rivers; only one square of the near river will do: the far west '
+           'one, the only place from which the second boulder can still be worked up into the far river. %d pushes.' % r[0],
+           'At the end, an old dig in the ash with a fossil for Eight Island\'s Lab (an item: no Fossil Pokemon live in the cave), and a hole in the floor down '
+           'to Heatran\'s chamber (B4F).'], gap=40)
     s1 = VO.build(1, filled=filled); s2 = VO.build(2, filled=filled); fx, fy = filled[0]
     pair = Image.new('RGB', (16 * 6 * 2 + 24, 16 * 6), K.BG)
     for i, (ids_, d_) in enumerate(((s1[0], s1[2]), (s2[0], s2[2]))): pair.paste(K.scale(VO.pic([[ids_[fy][fx]]], d_), 6), (i * (16 * 6 + 24), 0))
@@ -258,9 +279,9 @@ def sheet_volcano():
     reach_h, _ = VO.deep_walk(); hx, hy = VO.HEATRAN_AT
     bare = VO.deep(2); bp = K.scale(VO.pic(bare[0], bare[2], [(hx, hy + 2, 'player')]), 3)
     risen = K.scale(VO.pic(bare[0], bare[2], [(hx, hy, 'heatran'), (hx, hy + 2, 'player')]), 3)
-    s.head('Deep in the volcano: Heatran and the Magma Stone (the owner\'s picks, 26 Dec: stone V2, Lv 75, the stone only, comes back)  %s B1F, 20 x 17, the same tileset' % VO.NAME)
-    s.row([K.frame(bp, 'B1F as you find it: two footprints on the island'), K.frame(risen, 'with the Magma Stone: Heatran rises onto them')],
-          ['Past the stepping stones, a hole in the dig\'s floor (the ladder on 1F, left of the dig) drops to the volcano\'s heart: a lake of lava and a causeway '
+    s.head('Deep in the volcano: Heatran and the Magma Stone (the owner\'s picks, 26 Dec: stone V2, Lv 75, the stone only, comes back)  %s B4F, 20 x 17, the same tileset' % VO.NAME)
+    s.row([K.frame(bp, 'B4F as you find it: two footprints on the island'), K.frame(risen, 'with the Magma Stone: Heatran rises onto them')],
+          ['Past B3F\'s stepping stones, a hole in the dig\'s floor (left of the dig) drops to the volcano\'s heart: a lake of lava and a causeway '
            'out to an island with two great footprints sunk in it. Without the stone, A on them says: "%s" That is the one nudge.' % VO.FOOTPRINT_TEXT,
            'Holding the Magma Stone, A on the footprints: "%s" Heatran rises onto them and battles (Lv %d). Checked: the footprints can be faced from the square '
            'below them, and the ladder is always there to go back up.' % (VO.STONE_TEXT, VO.HEATRAN_LEVEL)])
@@ -277,12 +298,11 @@ def sheet_volcano():
     for i in (1, 2):
         dd = VO.deep(i); fp.paste(K.scale(VO.pic([[dd[0][hy][hx]]], dd[2]), 6), ((i - 1) * (16 * 6 + 24), 0))
     s.row([K.frame(fp, 'footprints: V1, V2'), K.frame(st, 'stone: V1, V2 (picked)'), K.frame(ic, 'icon: V1, V2 (picked)')],
-          ['One new metatile on B1F, in gTileset_Cave\'s palette 06: two clawed prints, the hollow\'s top in shadow, its far lip lit.',
+          ['One new metatile on B4F, in gTileset_Cave\'s palette 06: two clawed prints, the hollow\'s top in shadow, its far lip lit.',
            'An object 16 x 16 with its own palette, as the Holon sphere has: dark crust, the molten heart showing through its cracks.',
            'The Meteorite\'s own icon recoloured, its veins glowing (V2 adds a white-hot heart). No new drawing.'])
-    s.cols([('The item (the owner: kept, warm to the touch)', '%s, id %d (%s, proposed). Key item, kept after Heatran (not used up). Bag text, the owner\'s '
-             '"%s", cut to the Bag\'s box (3 lines, 21 letters at most, as the game\'s longest): "%s". G13\'s 739, G17\'s 737 and G8\'s 732 are untouched.'
-             % (VO.STONE_ITEM[0], VO.STONE_ITEM[1], VO.STONE_ITEM[2], VO.BAG_TEXT_OWNER, ' / '.join(VO.BAG_TEXT))),
+    s.cols([('The item (the owner: settled)', '%s, id %d (%s). Key item, kept after Heatran (not used up). Bag text, the owner\'s, in the Bag\'s three '
+             'lines: "%s". G13\'s 739, G17\'s 737 and G8\'s 732 are untouched.' % (VO.STONE_ITEM[0], VO.STONE_ITEM[1], VO.STONE_ITEM[2], ' / '.join(VO.BAG_TEXT))),
             ('The battle (the owner: Lv 75, comes back)', 'Heatran Lv %d, as Merapura and Deoxys\'s Normal Form; a Legendary battle like the others. Caught: FLAG_CAUGHT_HEATRAN (carried over from Mt. Drake), and the island keeps only its '
              'footprints. Beaten or run from: it sinks back into the rock, and rises again the next time you hold the stone at the footprints. The stone is kept, '
              'not used up.' % VO.HEATRAN_LEVEL),
@@ -290,12 +310,12 @@ def sheet_volcano():
              'Matt (Mt. Drake B1F opens only after him). The cave, puzzle and fossil are open from your first day on Holon.'),
             ('Who builds it', 'G15 builds the volcano and, in the same commit, the Mt. Drake change: Heatran\'s object and script out, the stone and its flag in, '
              'the item added, so there is never a game with no Heatran or two of them. The G10/G14 session (it owns Tiksi) has been told.')], 15)
-    bud = __import__('caves').budget(a[2])
+    bud = __import__('caves').budget(VO.tileset(2))
     assert cols == [5], cols
-    s.text('Checked by volcano.py check: %d states the player can bring about; from %d of them the dig can no longer be reached (walk out and in again and the '
-           'cave is as it was), and from none is the way out lost, even by pushing: a sunk boulder\'s top takes no other boulder, so a stepping stone is never blocked. '
-           'Budget: %d tiles (%d free), %d metatiles (%d free), %d new (the lava banks and the sunk boulder). '
-           'To build it, a boulder pushed onto lava needs a script that removes it and sets the stepping stone (Emerald has no such tile).'
+    s.text('Checked by volcano.py check: on B3F %d states the player can bring about; from %d of them the dig can no longer be reached (go up and down again and the '
+           'floor is as it was), and on neither puzzle floor is the way back lost, even by pushing: a sunk boulder\'s top takes no other boulder, so a stepping stone is never blocked. '
+           'Budget, the five floors\' one tileset: %d tiles (%d free), %d metatiles (%d free), %d new (the lava banks, the sunk boulders, the footprints). '
+           'A boulder pushed onto lava needs a script that removes it and sets the stepping stone (Emerald has no such tile): the owner says fine to add.'
            % (r[1], dead, bud['tiles'], bud['tiles_free'], bud['metas'], bud['metas_free'], bud['new_metas']), 16, col=K.MUTED)
     s.save(OUT('g15_7_volcano.png'))
 
