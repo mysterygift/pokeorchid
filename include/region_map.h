@@ -164,6 +164,7 @@ void RegionMap_SetAllFlyFlags(bool32 set);
 
 // Orchid MAP v2 (Town Map / Fly map / Rotom Phone MAP): call after InitRegionMap, before the cursor/player icon
 void RegionMap_LoadOrchidMapV2(bool32 fly);
+bool32 RegionMap_IsOrchidPlaceVisited(u32 mapSecId);
 void RegionMap_UpdateOrchidTray(void);
 void RegionMap_BlitOrchidKeypadA(u8 windowId, u16 x, u16 y);
 void RegionMap_FreeOrchidMapV2(void);

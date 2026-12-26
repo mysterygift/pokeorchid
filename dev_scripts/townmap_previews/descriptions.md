@@ -32,7 +32,7 @@ The eastern bend of the reserve, between the North Tosa Reserve and Moongrove Ci
 An old house in the reserve that has stood empty for many years. People in Moongrove see lights in it at night.
 
 ### Moongrove City (MAPSEC_MOONGROVE_CITY)
-A city on the mudflats, held together by the roots of its mangroves. Its Gym Leader, Tork, uses Ground-type Pokémon.
+A city on the mudflats, held together by the roots of its mangroves. Moongrove Marsh lies just to the east.
 
 ### Moongrove Marsh (MAPSEC_MOONGROVE_MARSH)
 A misty mangrove swamp east of Moongrove City. It is a good place to fish, and some say ghosts appear there at night.
@@ -59,7 +59,7 @@ Open water leading east to the Inka Seawall. Many of the Pokémon in these water
 Land reclaimed from the sea for the people of Inka. Couples battle together here, and Volbeat light it up at night.
 
 ### Inka City (MAPSEC_INKA_CITY)
-Tosa's logistics hub, where the region's imported food comes in. Its Gym Leader, Frea, uses Ice-type Pokémon.
+Tosa's logistics hub, where the region's imported food comes in. A seawall on reclaimed land runs along its shore.
 
 ### Route 315 (MAPSEC_ROUTE_315)
 A beach road from Inka City that turns inland towards the Desalination Plant. Office workers swim here at lunchtime.
@@ -68,7 +68,7 @@ A beach road from Inka City that turns inland towards the Desalination Plant. Of
 A large plant east of Inka City. It turns seawater into drinking water for the whole region.
 
 ### Timah City (MAPSEC_TIMAH_CITY)
-The green heart of the Tosa Reserve, which grew rich on the rubber trade. Its Gym Leader, Hana, uses Grass-type Pokémon.
+The green heart of the Tosa Reserve, which grew rich on the rubber trade. The North Tosa Reserve lies just to its south.
 
 ### North Tosa Reserve (MAPSEC_NORTH_TOSA_RESERVE)
 Protected land south of Timah City, with three ponds. The Rangers here work to keep invasive species out.
@@ -80,7 +80,7 @@ A gentle road from Timah City to Faber Town and Mt. Batok. Its wild Pokémon are
 A mountain of caves and cliff faces rising above Faber Town. A small white rock stands at the summit.
 
 ### Faber Town (MAPSEC_FABER_TOWN)
-A town carved from the cliffs, with houses built into the rock. Its Gym Leader, Meru, uses Fighting-type Pokémon.
+A town carved from the cliffs, with houses built into the rock. Mt. Batok rises above it to the west.
 
 ### Route 303 (MAPSEC_ROUTE_303)
 A grassy route that leads north from Faber Town up to Kantu Falls.
@@ -116,7 +116,7 @@ A quiet town among the pines, built around a village green. The pine trees draw 
 A crossroads east of Changu City. Roads lead from here to Pinestamp Town, the Industrial Park and Bura City.
 
 ### Changu City (MAPSEC_CHANGU_CITY)
-Tosa's gateway city, full of office blocks, with City Hall by the station. Its Gym Leader, Larry, uses Normal-type Pokémon.
+Tosa's gateway city, full of office blocks. City Hall stands by the station.
 
 ### Route 306 (MAPSEC_ROUTE_306)
 A short, pleasant path for people commuting from Changu City to the airport.
@@ -131,13 +131,13 @@ A row of warehouse units south of Route 308. Lorries come and go at all hours, s
 A long road east from Route 308 to Bura City, with flowers growing along the way.
 
 ### Bura City (MAPSEC_BURA_CITY)
-A friendly city known for its hawker centre, library and TV studio. Its Gym Leader, Maria, is devoted to cats.
+A friendly city known for its hawker centre, library and TV studio. The East Tosa Reserve begins at its gatehouse.
 
 ### East Tosa Reserve (MAPSEC_EAST_TOSA_RESERVE)
 A wide reserve linking Challenger Gate, Bura City and Senoko City. On clear days, Senoko's turbines can be seen from here.
 
 ### Senoko City (MAPSEC_SENOKO_CITY)
-The city that powers Tosa, surrounded by wind farms. Its Gym Leader, Mo, uses Electric-type Pokémon.
+The city that powers Tosa, surrounded by wind farms. The Power Plant's turbines stand out at sea.
 
 ### Power Plant (MAPSEC_TOSA_POWER_PLANT)
 Senoko's wind power plant, with turbines standing out at sea. Only people with a pass are allowed inside.
@@ -152,7 +152,7 @@ A city of shops and hotels, with its own train line to Pokétopia. The Grand Jur
 The station where trains leave across the water for Pokétopia. The Night Safari's entrance is here, and it opens after dark.
 
 ### Corral City (MAPSEC_CORRAL_CITY)
-A sunny beach city on the way to Pokétopia. Its Gym Leader, Marina, uses Water-type Pokémon.
+A sunny beach city on the way to Pokétopia. A boardwalk runs from the east end of its beach out to Battle Resort.
 
 ### Resort Boardwalk (MAPSEC_RESORT_BOARDWALK)
 A boardwalk over the water from Corral City to the Battle Resort. Stalls and holidaymakers line it on sunny days.
@@ -246,7 +246,7 @@ A river delta at the end of a hidden path, with a mysterious ruin at its centre.
 ## Sevii Islands
 
 ### One Island (MAPSEC_ONE_ISLAND)
-The ferry gateway to the Sevii Islands, at the start of the Kindle Road. Its Gym Leader, Celio, uses Steel-type Pokémon.
+The ferry gateway to the Sevii Islands, at the start of the Kindle Road. It is home to the Pokémon Net Center.
 
 ### Treasure Beach (MAPSEC_TREASURE_BEACH)
 A beach south of One Island. The tide washes all kinds of things up here, and some of them end up buried in the sand.
@@ -261,7 +261,7 @@ A smoking volcano at the top of the Kindle Road. The locals say it is not fully 
 A warm holiday sea between Kindle Road and Two Island, with tide flats, small isles and a reef. Its water is unusually clear.
 
 ### Two Island (MAPSEC_TWO_ISLAND)
-A market island with a busy Game Corner. Its Gym Leader, Lostelle, uses Psychic-type Pokémon.
+A market island with a busy Game Corner. Cape Brink lies at its northern tip.
 
 ### Cape Brink (MAPSEC_CAPE_BRINK)
 The northern tip of Two Island, with a single house looking out to sea. Its owner once taught Trainers powerful moves.
@@ -273,7 +273,7 @@ A sea route from Two Island to Three Isle Port, running past tall cliffs and the
 The ferry harbour south of Three Island, once busy and now quiet. A man digs for treasure in a tunnel nearby.
 
 ### Three Island (MAPSEC_THREE_ISLAND)
-An island in the middle of the chain, where the old bikers now mend fences. Its Gym Leader, Janine, uses Poison-type Pokémon.
+An island in the middle of the chain, where the old bikers now mend fences. Bond Bridge leads west from it to Berry Forest.
 
 ### Bond Bridge (MAPSEC_BOND_BRIDGE)
 A long wooden bridge west from Three Island to Berry Forest. People come here to walk together and watch the sunset.
@@ -282,13 +282,13 @@ A long wooden bridge west from Three Island to Berry Forest. People come here to
 A forest at the end of Bond Bridge, full of Berry trees. Visitors are asked to leave the Berries for the Pokémon.
 
 ### Four Island (MAPSEC_FOUR_ISLAND)
-An icy island with a Pokémon Day Care, across the water from an ice cave. Its Gym Leader, Lorelei, uses Ice-type Pokémon.
+An icy island with a Pokémon Day Care, across the water from an ice cave. Locals call it Floe Island.
 
 ### Four-Five Strait (MAPSEC_FOUR_FIVE_STRAIT)
 The long crossing from Four Island to Five Island, past sand spits, small isles and beds of kelp. It is a quiet stretch of sea.
 
 ### Five Island (MAPSEC_FIVE_ISLAND)
-An island where time seems to stand still. Its Gym Leader, Morty, uses Ghost-type Pokémon.
+An island where time seems to stand still. The Water Labyrinth lies to its north and a meadow to its east.
 
 ### Water Labyrinth (MAPSEC_FIVE_WATER_LABYRINTH)
 A maze of rocks in the sea north of Five Island. It is said to have the best fishing in the Sevii Islands.
@@ -303,7 +303,7 @@ A meadow east of Five Island where large Heracross live. An old warehouse here h
 A stone pillar at the end of Five Isle Meadow. People come here to remember the Pokémon they have lost.
 
 ### Six Island (MAPSEC_SIX_ISLAND)
-An island of fortune-tellers at the end of the sea route from the east. Its Gym Leader, Lucy, uses Bug-type Pokémon.
+An island of fortune-tellers at the end of the sea route from the east. The Water Path runs south from it to Ruin Valley.
 
 ### Water Path (MAPSEC_WATER_PATH)
 A flower-lined path along the coast from Six Island south to Ruin Valley. The Green Path turns off it to the north.
@@ -321,7 +321,7 @@ A hilly valley full of ancient carvings. A door in its rocks is said to have bee
 Dark water between Six Island and Seven Island, dotted with rocky isles. The sea here hums and runs strangely warm.
 
 ### Seven Island (MAPSEC_SEVEN_ISLAND)
-The last island in the chain, now visited mostly for its ruins. Its Gym Leader, Crag, uses Rock-type Pokémon.
+The last island in the chain, now visited mostly for its ruins. Sevault Canyon lies to its south.
 
 ### Canyon Entrance (MAPSEC_CANYON_ENTRANCE)
 The way into Sevault Canyon, south of Seven Island. Rangers and hikers pass through on their way to the Tanoby Ruins.

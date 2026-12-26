@@ -3,11 +3,27 @@
 The owner's brief: hovering a city, route or landmark on the Town Map shows that place's map preview picture and a
 description, once the player has been there.
 
-## Status (2026-12-26)
-- **The owner picked layout B** (full panel), 2026-12-26. Not built yet.
-- **Descriptions for every place are written** (`descriptions.md`, 117 places, about 13 KB), on the owner's word to write
-  them in full sentences in their register: British English, plain and direct, what the place is and one thing worth
-  knowing, no exclamation marks, puns or "Welcome to". No late-story spoilers. `descs.py` checks each fits B's 3 lines.
+## Status (2026-12-26): built (layout B)
+- **The owner picked layout B** (full panel). Built: `src/town_map_preview.c`, hooked into `src/field_region_map.c`, so it
+  works the same from the Bag, the Rotom Phone's MAP app and wall maps. The Fly map is unchanged apart from nodes lighting up.
+- **When it shows:** the cursor rests on a visited place for half a second (not when the map first opens); any move
+  closes it, as do A, B and R. A place's own picture only (none is borrowed from a building inside it, the owner's
+  word: "those places just don't need pictures"); the evening/night picture from evening to dawn.
+- **Descriptions** (`descriptions.md`, 117 places): written in the owner's register, about the place only (no Gym
+  Leaders, owner 2026-12-26), no late-story spoilers. After editing, run `descs.py` (fits 3 lines?) then
+  `export.py`, which writes `src/data/region_map/town_map_descriptions.h` with the lines already broken
+  (`export.py --check` says if the header is out of date).
+- **Visits:** a bit per map section in `SaveBlock3.townMapVisited` (36 bytes carved out of the unused
+  `unusedDexCatalogued`, no new save space), set on every change of map and on loading a save. Old saves had stale bits
+  there, so the bytes are cleared the first time and a mark ("TMV1") is written after them. Routes and landmarks without
+  a picture now count as visited too, so their nodes and tubes turn gold.
+- **Screen:** picture tiles at BG0 tile 512, its palette in BG palette 9 (no terrain map reaches it: they stop at colour
+  143, so palette 8 is *not* free), description window at tile 160, WIN0 over the panel shows BG0 alone.
+- **Proof:** `prove.py` (22 checks, all pass) with frames in `proof/`: new game records Tosa Port; old-save bytes count
+  for nothing and are cleared on the next map change; no panel on opening; picture + text, text alone top and bottom;
+  nothing for unvisited places; a move closes it; the Fly map still opens and flies. R = Fly from the Town Map is off
+  in Orchid (`OW_FLAG_POKE_RIDER` is 0), so there was no R flow to break.
+- **Cost:** about 15.6 KB (13 KB of text, 1 KB table, 1.6 KB code). ROM 96.32% full after it, about 1.18 MiB left.
 
 - `mockups/sheet_compare_A_vs_B.png`: the same places both ways, side by side.
 - `mockups/sheet_A_side_card.png`, `mockups/sheet_B_full_panel.png`: every sample in each layout; single screens `A01..A10`, `B01..B10`.

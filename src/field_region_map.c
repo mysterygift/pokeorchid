@@ -17,6 +17,7 @@
 #include "strings.h"
 #include "text.h"
 #include "text_window.h"
+#include "town_map_preview.h"
 #include "window.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -149,6 +150,8 @@ static void MCB2_FieldUpdateRegionMap(void)
 
 static void FieldUpdateRegionMap(void)
 {
+    u8 input;
+
     switch (sFieldRegionMapHandler->state)
     {
     case 0:
@@ -156,6 +159,7 @@ static void FieldUpdateRegionMap(void)
         RegionMap_LoadOrchidMapV2(FALSE);   // MAP v2 frame, route tubes, place nodes (BG1 + OBJ)
         CreateRegionMapPlayerIcon(TAG_PLAYER_ICON, TAG_PLAYER_ICON);
         CreateRegionMapCursor(TAG_CURSOR, TAG_CURSOR);
+        TownMapPanel_Reset();
         sFieldRegionMapHandler->state++;
         break;
     case 1:
@@ -186,13 +190,16 @@ static void FieldUpdateRegionMap(void)
         {
             // Orchid: phone MAP R flips between Tosa and Tiksi (once FLAG_VISITED_TIKSI is set)
             PlaySE(SE_SELECT);
+            TownMapPanel_Close();
             RegionMap_SetViewedRegionMapType(RegionMap_GetViewedRegionMapType() == REGION_MAP_TIKSI
                                              ? REGION_MAP_HOENN : REGION_MAP_TIKSI);
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
             sFieldRegionMapHandler->state = 7;
             break;
         }
-        switch (DoRegionMapInputCallback())
+        input = DoRegionMapInputCallback();
+        TownMapPanel_Update(input, &sFieldRegionMapHandler->regionMap);   // Orchid: a visited place's picture and description
+        switch (input)
         {
         case MAP_INPUT_MOVE_END:
                 PrintRegionMapSecName();
