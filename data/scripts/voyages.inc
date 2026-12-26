@@ -93,7 +93,7 @@ Voyage_EventScript_SailorNotYet::
 
 Voyage_Text_SailorGreeting:
 	.string "Ahoy! You're the new Champion, eh?\n"
-	.string "The old boat's ready when you are.$"
+	.string "I'm ready to set sail when you are.$"
 
 Voyage_Text_WhereTo:
 	.string "Where are we headed?$"
