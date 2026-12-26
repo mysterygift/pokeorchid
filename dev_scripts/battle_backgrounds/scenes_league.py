@@ -56,8 +56,10 @@ def back_wall(a, c, wall_h=4.8):
         u = (x + 100 * S) % (2 * S)
         if t > wall_h - .35:
             return "rd" if t < wall_h - .27 else "ll"
-        if t > wall_h - .5:
+        if t > wall_h - .5 or t < .3:
             return "wd"
+        if t < .38:
+            return "wm"
         if u < max(.16, px):
             if .55 < u / .16 < 1 or px > .1:
                 return "wd"
@@ -78,24 +80,26 @@ def back_wall(a, c, wall_h=4.8):
 
 
 def lamps(a, c, skip=()):
-    """The row of cyan lamps at the wall's foot, one a square, each throwing its light up the wall."""
+    """The row of uplighters along the wall's foot, one a square, as gTileset_EliteFour draws them: a little grey ring
+    on the floor, a white glowing stem widening upwards, and a wide cyan cap over it, lit pale underneath by the stem."""
     for k in range(-14, 16):
         x = k * S + S / 2
         if any(abs(x - q) < r for q, r in skip):
             continue
-        z = WZ - .25
-        # the light on the wall behind
-        c.quad((x - .55, 1.0, WZ - .01), (1.1, 0, 0), (0, .75, 0),
-               lambda s_, t, px: "lg" if abs(s_ - .55) < .55 * (1 - t / .75) + .12 else None)
-        # the shade: a little dome on a white foot
-        c.box(x - .2, 0, z - .12, x + .2, .55, z + .12, lambda *_: "lw", lambda *_: "lg", lambda *_: "lg", lambda *_: "lw")
-        for i in range(8):
-            y = .55 + i * .06
-            r = .6 * math.cos(i / 8 * math.pi / 2) + .06
-            c.cyl(x, z, r, y, y + .07, lambda s_, yy, px: "wm" if s_ > .55 else "lc" if s_ > -.35 else "ll")
+        z = WZ - .55
+        c.cyl(x, z, .3, 0, .1, lambda s_, y, px: "wd" if abs(s_) > .8 else "eg", "eg")          # the foot ring
+        n = 7
+        for i in range(n):                                        # the stem: white light, wider at the top
+            y = .1 + i * .08
+            r = .12 + .14 * i / (n - 1)
+            c.cyl(x, z, r, y, y + .09, lambda s_, yy, px: "lg" if s_ > .5 else "lw")
+        for i in range(8):                                        # the cap: pale underneath, cyan above, dark on the right
+            y = .66 + i * .06
+            r = .64 * math.cos(i / 8 * math.pi / 2) ** .6 + .05
+            c.cyl(x, z, r, y, y + .07, lambda s_, yy, px, i=i: "ll" if i < 2 else "wm" if s_ > .6 else "lc")
 
 
-def emblem_door(a, c, x0, w=2.6, h=3.6, y0=0.0, z=WZ - .05):
+def emblem_door(a, c, x0, w=2.6, h=3.6, y0=0.0, z=WZ - .05, fr=.25):
     """The far door with the League emblem in its glass: a navy frame with chamfered top corners, light-blue posts,
     the pale pane and the emblem (a ring, pink and white, with yellow points)."""
 
@@ -127,9 +131,19 @@ def emblem_door(a, c, x0, w=2.6, h=3.6, y0=0.0, z=WZ - .05):
         return "lg" if t > h * .7 or (s_ + t) % 1.1 < .2 else "em"
     c.quad((x0 - w / 2, y0, z), (w, 0, 0), (0, h, 0), door)
     # the frame stands proud of the wall: light-blue faces on its sides and a cap
-    c.box(x0 - w / 2 - .25, y0, z - .3, x0 - w / 2, y0 + h - .3, z, lambda *_: "lc", None, lambda *_: "wm", lambda *_: "ll")
-    c.box(x0 + w / 2, y0, z - .3, x0 + w / 2 + .25, y0 + h - .3, z, lambda *_: "wm", lambda *_: "lc", None, lambda *_: "ll")
-    c.box(x0 - w / 2 + .3, y0 + h, z - .3, x0 + w / 2 - .3, y0 + h + .25, z, lambda *_: "lc", None, None, lambda *_: "ll")
+    # posts and lintel in one piece, the lintel's ends cut at 45 degrees like the map's arch
+    def post(s_, t, px):
+        return "ll" if s_ < max(.1, px) else "lc"
+    c.box(x0 - w / 2 - fr, y0, z - .3, x0 - w / 2, y0 + h, z, post, None, lambda *_: "wm", lambda *_: "ll")
+    c.box(x0 + w / 2, y0, z - .3, x0 + w / 2 + fr, y0 + h, z, lambda *_: "wm", lambda *_: "lc", None, lambda *_: "ll")
+    L = w + 2 * fr
+
+    def lintel(s_, t, px):
+        if s_ < t or L - s_ < t:
+            return None                                           # the cut ends
+        return "ll" if t > fr - max(.1, px) else "lc"
+    c.quad((x0 - L / 2, y0 + h, z - .3), (L, 0, 0), (0, fr, 0), lintel)
+    c.quad((x0 - L / 2 + fr, y0 + h + fr, z - .3), (L - 2 * fr, 0, 0), (0, 0, .3), lambda *_: "ll")
 
 
 def row_dz(z):
@@ -482,7 +496,7 @@ def champion_room():
     c = B.cam(a, CAM_H, HZ, 150)
     a.cam = c
     BZ = WZ + 1.0                                                 # the back wall, a little further than the rooms'
-    HALF = 15.0                                                   # half the back wall's width
+    HALF = 19.0                                                   # half the back wall's width (past the door)
     D = 9.0                                                       # how far the diagonal walls come forward
     wall_h = 7.5
 
@@ -504,17 +518,19 @@ def champion_room():
         p = (sgn * HALF, 0, BZ)
         q = (sgn * (HALF + D), 0, BZ - D)
         c.quad(p, (q[0] - p[0], 0, q[2] - p[2]), (0, wall_h, 0), lambda s_, t, px, sg=sgn: glass_wall(s_, t, px, dark=sg > 0))
-    # the door at the back, up four white steps between navy posts
+    # the door at the back: a raised white landing reaching forward to the platform, its front faced in white tiles
+    # on a navy grid, and the door on it in a thick blue frame (gTileset_EliteFour's Champion door)
     STX = DOOR_X - .6
-    SW = 2.6
-    for i in range(4):
-        y0, y1 = i * .4, (i + 1) * .4
-        z0 = BZ - 3.0 + i * .7
-        c.box(STX - SW, y0, z0, STX + SW, y1, BZ, lambda s_, t, px: "st1" if t < .1 else "st0", None, None,
-              lambda s_, t, px: "rim" if t < .14 else "lw")
-    for x in (STX - SW - .25, STX + SW):
-        c.box(x, 0, BZ - 3.1, x + .25, 1.9, BZ, lambda *_: "wd", lambda *_: "wm", lambda *_: "wm", lambda *_: "wm")
-    emblem_door(a, c, STX, 3.4, 4.4, 1.6, BZ - .05)
+    LW, LH, LD = 2.6, 1.4, 3.3                                    # half width, height, depth of the landing
+
+    def tiles(s_, t, px):
+        u, v = s_ % 1.3, t % .7
+        if u < max(.08, px) or v < max(.08, px):
+            return "wd"
+        return "lw" if v > .3 else "st0"
+    c.box(STX - LW, 0, BZ - LD, STX + LW, LH, BZ, tiles, tiles, tiles,
+          lambda s_, t, px: "lw" if t < max(.15, px) else "lg")
+    emblem_door(a, c, STX, 3.0, 4.0, LH, BZ - .05, fr=.5)
     # the raised platform: pale teal, its white rim and its teal edge face; the lower floor round it
     PZ = BZ - 3.2                                                 # the platform's back edge
     def plat(x, z, px):
