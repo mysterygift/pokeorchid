@@ -24,8 +24,8 @@ Writes (under the repo root):
   graphics/trainer_card/orchid/badges.png   BG3 tiles: badge k already shifted to spot k
   graphics/trainer_card/orchid/badges_sevii.png  the same for Sevii's, numbered after Tosa's
   graphics/trainer_card/orchid/socket.png   OBJ 16x16: the empty disc, while a row slides
-  graphics/trainer_card/orchid/stamps.png   BG3 tiles of the stamp page's five stamps, earned and not (G2)
-  graphics/trainer_card/orchid/stamp_ink.png OBJ 64x64 x 10: each stamp's wet ink, spread then not
+  graphics/trainer_card/orchid/stamps.png   BG3 tiles of the stamp page's six stamps, earned and not (G2)
+  graphics/trainer_card/orchid/stamp_ink.png OBJ 64x64 x 12: each stamp's wet ink, spread then not
   graphics/trainer_card/orchid/stamper.png  OBJ 64x64 x 2: the wooden stamper (stamp_tool.py), at rest and pressed
   graphics/trainer_card/orchid/card.pal     11 BG palettes
   src/data/trainer_card_orchid.h            layout constants, tilemaps and patches
@@ -53,7 +53,7 @@ PIC_BASE_BLOCK = 0x60             # after the badge tiles (asserted)
 TEXT_WIN = (1, 1)                 # BG1 card text window origin (tiles), 28x18 as vanilla
 STAMP_BASE = PIC_BASE_BLOCK + PIC_WIN[2] * PIC_WIN[3]   # BG3: the stamp page's tiles follow the trainer pic window
 STAMP_W, STAMP_H = 52, 38
-STAMP_SPOTS = [(18, 33), (94, 33), (170, 33), (56, 89), (132, 89)]   # mock_permit_stamps.draw_A, look A (the owner's pick)
+STAMP_SPOTS = PS.SPOTS_A          # mock_permit_stamps.draw_A, look A (the owner's pick)
 
 
 def pad16(p):

@@ -193,6 +193,64 @@ CorralCity_EventScript_BoardwalkAttendant_2:
 	end
 
 
+CorralCity_EventScript_MachopBoy::
+# 110 "data/maps/CorralCity/scripts.pory"
+	lock
+# 111 "data/maps/CorralCity/scripts.pory"
+	faceplayer
+# 112 "data/maps/CorralCity/scripts.pory"
+	goto_if_unset FLAG_RECEIVED_HM_ROCK_SMASH, CorralCity_EventScript_MachopBoy_2
+CorralCity_EventScript_MachopBoy_1:
+# 122 "data/maps/CorralCity/scripts.pory"
+	goto_if_set FLAG_BADGE03_GET, CorralCity_EventScript_MachopBoy_5
+# 125 "data/maps/CorralCity/scripts.pory"
+	msgbox CorralCity_EventScript_MachopBoy_Text_3
+CorralCity_EventScript_MachopBoy_4:
+# 127 "data/maps/CorralCity/scripts.pory"
+	release
+	return
+
+CorralCity_EventScript_MachopBoy_2:
+# 113 "data/maps/CorralCity/scripts.pory"
+	msgbox CorralCity_EventScript_MachopBoy_Text_0
+# 114 "data/maps/CorralCity/scripts.pory"
+	giveitem ITEM_HM_ROCK_SMASH
+# 115 "data/maps/CorralCity/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq CorralCity_EventScript_MachopBoy_9
+# 120 "data/maps/CorralCity/scripts.pory"
+	setflag FLAG_RECEIVED_HM_ROCK_SMASH
+	goto CorralCity_EventScript_MachopBoy_1
+
+CorralCity_EventScript_MachopBoy_5:
+# 123 "data/maps/CorralCity/scripts.pory"
+	msgbox CorralCity_EventScript_MachopBoy_Text_2
+	goto CorralCity_EventScript_MachopBoy_4
+
+CorralCity_EventScript_MachopBoy_9:
+# 116 "data/maps/CorralCity/scripts.pory"
+	msgbox CorralCity_EventScript_MachopBoy_Text_1
+# 117 "data/maps/CorralCity/scripts.pory"
+	release
+	end
+
+
+CorralCity_EventScript_MachopBoysMachop::
+# 131 "data/maps/CorralCity/scripts.pory"
+	lock
+# 132 "data/maps/CorralCity/scripts.pory"
+	faceplayer
+# 133 "data/maps/CorralCity/scripts.pory"
+	playmoncry SPECIES_MACHOP, CRY_MODE_NORMAL
+# 134 "data/maps/CorralCity/scripts.pory"
+	msgbox CorralCity_EventScript_MachopBoysMachop_Text_0
+# 135 "data/maps/CorralCity/scripts.pory"
+	waitmoncry
+# 136 "data/maps/CorralCity/scripts.pory"
+	release
+	return
+
+
 # 94 "data/maps/CorralCity/scripts.pory"
 CorralCity_EventScript_BoardwalkShut_Movement_0:
 # 94 "data/maps/CorralCity/scripts.pory"
@@ -322,3 +380,33 @@ CorralCity_EventScript_BoardwalkAttendant_Text_1:
 	.string "Until then I stand here and tell people\n"
 	.string "it isn't open yet. I'm getting very good\l"
 	.string "at it.$"
+
+CorralCity_EventScript_MachopBoy_Text_0:
+# 113 "data/maps/CorralCity/scripts.pory"
+	.string "Machop and I break rocks open to look\n"
+	.string "for treasure. So far we've found two\l"
+	.string "shells and a bottle top.\p"
+	.string "You look like you'd be good at it. Here,\n"
+	.string "have this!$"
+
+CorralCity_EventScript_MachopBoy_Text_1:
+# 116 "data/maps/CorralCity/scripts.pory"
+	.string "Your Bag's full! Machop will mind it till\n"
+	.string "you've made some room.$"
+
+CorralCity_EventScript_MachopBoy_Text_2:
+# 123 "data/maps/CorralCity/scripts.pory"
+	.string "Maria's certified you, so you can smash\n"
+	.string "rocks anywhere. The big kids say the\l"
+	.string "best ones are on the way to the League.$"
+
+CorralCity_EventScript_MachopBoy_Text_3:
+# 125 "data/maps/CorralCity/scripts.pory"
+	.string "You can't smash rocks outside of battle\n"
+	.string "until a Gym Leader certifies you. For\l"
+	.string "Rock Smash, that's Maria, in Bura City.$"
+
+CorralCity_EventScript_MachopBoysMachop_Text_0:
+# 134 "data/maps/CorralCity/scripts.pory"
+	.string "Machop: Machop! Machoooop!\p"
+	.string "It's showing off its muscles.$"

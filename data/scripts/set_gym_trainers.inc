@@ -169,7 +169,7 @@ EventScript_SetViridianGymTrainers::
 	return
 
 @ Orchid (G2): a Leader certifies the player for a field move. VAR_0x8004 = the stamp (0 Cut, 1 Strength, 2 Surf,
-@ 3 Dive, 4 Waterfall); set the Badge's flag first. The Permit opens on its stamp page, the stamp is pressed on, and the
+@ 3 Dive, 4 Waterfall, 5 Rock Smash); set the Badge's flag first. The Permit opens on its stamp page, the stamp is pressed on, and the
 @ field fades back in.
 Common_EventScript_StampPermit::
 	closemessage

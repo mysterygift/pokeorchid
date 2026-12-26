@@ -3,12 +3,12 @@ Phase G2 (docs/orchid/story_plan.md, section 2): mockups of a stamp page for the
 
 A stamp goes on when a Gym Leader certifies the player for a field move. Today's certifications (src/field_move.c):
     Cut        Hana's Badge (1)      Strength   Tork's Badge (4)     Surf   Mo's Badge (5)
-    Dive       Marina's Badge (6)    Waterfall  Larry's Badge (7)
+    Dive       Marina's Badge (6)    Waterfall  Larry's Badge (7)   Rock Smash  Maria's Badge (3), added later
 The page is a third face of the card, after the back, drawn on the same card face with the same palette, so the
 stamps are in the card's own INK / INK_SOFT (the Pokétopia Pass's approved look B "slate ink"), and an uncertified
 one is a faint dashed outline. City Hall shows this page; it doesn't give stamps.
 
-    A  "passport"  five stamps of their own shapes on the page, the Leader's name and Gym under each
+    A  "passport"  six stamps (five at first, Rock Smash added later) of their own shapes on the page, the Leader's name and Gym under each
     B  "ledger"    one row a move: a small stamp, the move, who certified it
 
 usage: mock_permit_stamps.py OUT_DIR
@@ -76,12 +76,19 @@ PICTS = {
                   ".............",
                   "X.X.XX.XX.X.X",
                   ".X.X..X..X.X."],
+    "rocksmash": ["...XXXXX...X",     # a boulder with a crack down it, a chip flying off
+                  "..X..X..X...",
+                  ".X...X...X..",
+                  "X...X.....X.",
+                  "X....X....X.",
+                  ".XXXXXXXXX.."],
 }
 MOVES = [("cut", "CUT", "HANA", "TIMAH", "ticket"),
          ("strength", "STRENGTH", "TORK", "MOONGROVE", "octagon"),
          ("surf", "SURF", "MO", "SENOKO", "circle"),
          ("dive", "DIVE", "MARINA", "CORRAL", "scallop"),
-         ("waterfall", "WATERFALL", "LARRY", "CHANGU", "arch")]
+         ("waterfall", "WATERFALL", "LARRY", "CHANGU", "arch"),
+         ("rocksmash", "ROCK SMASH", "MARIA", "BURA", "peak")]     # added after G2: the Machop boy's HM
 INKS = {"D": INK, "L": INK_SOFT, "F": PANEL_SHADE}
 
 
@@ -95,10 +102,12 @@ def stamp_tones(key, shape, word, earned, w=44, h=34, label=True):
             ink[(x, y)] = 2
     im = Image.new("P", (w, h), 0); cv = Canvas(im); pic = PICTS[key]; pw, ph = len(pic[0]), len(pic)
     if label:
-        bx0, by0, bx1, by1 = SA._text_box(word); th = by1 - by0
-        top = {"arch": 8}.get(shape, 5); gap = max(1, (h - 5 - top - ph - th) // 3); py = top + gap
+        lines = word.split(" ") if text_width(word, "small") > w - 8 else [word]   # a name too wide for one line takes two
+        boxes = [SA._text_box(t) for t in lines]; lh = boxes[0][3] - boxes[0][1]; th = lh * len(lines) + (len(lines) - 1)
+        top = {"arch": 8, "peak": 8}.get(shape, 5); gap = max(1, (h - 5 - top - ph - th) // 3); py = top + gap
         silhouette(cv, (w - pw) // 2, py, pic, 1, None)
-        draw_text(cv, (w - (bx1 - bx0)) // 2 - bx0, py + ph + gap - by0, word, 1, None, font="small")
+        for i, (t, (bx0, by0, bx1, by1)) in enumerate(zip(lines, boxes)):
+            draw_text(cv, (w - (bx1 - bx0)) // 2 - bx0, py + ph + gap + i * (lh + 1) - by0, t, 1, None, font="small")
     else:
         silhouette(cv, (w - pw) // 2, (h - ph) // 2 + (1 if shape == "arch" else 0), pic, 1, None)
     px = im.load()
@@ -120,12 +129,13 @@ def put_stamp(cv, x0, y0, key, shape, word, earned, w=44, h=34, label=True):
         cv.set(x0 + x, y0 + y, INKS[t])
 
 
-NUDGE = {"cut": (0, 1), "strength": (1, 0), "surf": (-1, 1), "dive": (1, 1), "waterfall": (0, 0)}
+NUDGE = {"cut": (0, 1), "strength": (1, 0), "surf": (-1, 1), "dive": (1, 1), "waterfall": (0, 0), "rocksmash": (0, 1)}
+# look A's spots, one per MOVES entry: in Badge order on the page (Cut, Rock Smash, Strength / Surf, Dive, Waterfall)
+SPOTS_A = [(18, 33), (170, 33), (18, 89), (94, 89), (170, 89), (94, 33)]
 
 
 def draw_A(art, txt, earned):
-    xs = [(18, 33), (94, 33), (170, 33), (56, 89), (132, 89)]
-    for (key, move, who, town, shape), (x, y) in zip(MOVES, xs):
+    for (key, move, who, town, shape), (x, y) in zip(MOVES, SPOTS_A):
         nx, ny = NUDGE[key]
         put_stamp(art, x + nx, y + ny, key, shape, move, key in earned, w=52, h=38)
         s = who if key in earned else "???"

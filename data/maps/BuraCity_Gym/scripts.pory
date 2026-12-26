@@ -78,6 +78,9 @@ script BuraCity_Gym_EventScript_Defeated {
     waitfanfare
     waitmessage
     msgbox(format("The six cats climbed back into the gachapon, and your own Pokémon are back with you."))
+    msgbox(format("Maria: That Badge lets your Pokémon use Rock Smash outside of battle, too, dear. Just not near my cats!"))
+    setvar(VAR_0x8004, 5)
+    call(Common_EventScript_StampPermit)          // the Permit's stamp page: Maria certifies Rock Smash
     msgbox(BuraCity_Gym_Text_Post)
     release
     end
