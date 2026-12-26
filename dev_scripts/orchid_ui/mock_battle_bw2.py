@@ -35,6 +35,8 @@ from PIL import Image
 import kit_ext as K
 import battle_ext as BX
 from gamefont import _font, _charmap, text_width
+import gamefont as _GF
+_GF._FONTS.setdefault("small_narrower", ("latin_small_narrower.png", "gFontSmallNarrowerLatinGlyphWidths"))
 from kit import snap
 
 W, H = 240, 160
@@ -98,6 +100,7 @@ MINI = {
     "R": ["XX.", "X.X", "XX.", "X.X", "X.X"], "S": [".XX", "X..", ".X.", "..X", "XX."],
     "T": ["XXX", ".X.", ".X.", ".X.", ".X."], "X": ["X.X", "X.X", ".X.", "X.X", "X.X"],
     "Z": ["XXX", "..X", ".X.", "X..", "XXX"],
+    "E": ["XXX", "X..", "XX.", "X..", "XXX"], "W": ["X...X", "X...X", "X.X.X", "X.X.X", ".X.X."],
 }
 
 PICTO6 = {  # 6x6 pictograms for the S2 chip
@@ -798,7 +801,23 @@ def pp_colour(pp, maxpp):
     return INK
 
 
-def move_strip(lay, x0, x1, y0, move, selected, who="move"):
+MOVE_FACE, MOVE_SH = c(208, 224, 248), c(160, 184, 232)   # picked up (as the party's moving slot)
+
+
+def new_w():
+    return mini_w("NEW") + 4
+
+
+def new_tag(lay, xr, y):
+    """The learn screen's NEW tag: hp_tag's 7-row gold tag, ending at column xr."""
+    x = xr - new_w() + 1
+    lay.rect(x, y, xr, y + 5, GOLD)
+    lay.hline(x, xr, y + 6, GOLD_DARK)
+    mini(lay, x + 2, y + 1, "NEW", INK)
+    return x
+
+
+def move_strip(lay, x0, x1, y0, move, selected, who="move", new=False):
     """22-row strip (20 interior rows). Navy cap with the Gen 3 type icon, centred; name (small)
     over PP (small, right) as a group centred in the white face, 1 px clear of every edge."""
     name, typ, pp, maxpp = move
@@ -807,8 +826,14 @@ def move_strip(lay, x0, x1, y0, move, selected, who="move"):
         m = round_mask(x0, x1, y0, y1, left=True, right=True)
     else:
         m = poly_mask(x0, x1, y0, y1, left=5, right=5, left_dir="<", right_dir=">")
-    face, sh, ink = (GOLD_LIGHT, GOLD, GOLD_DARK) if selected else (WHITE, PANEL, INK)
-    fill(lay, m, face, ink, WHITE if not selected else GOLD_LIGHT, sh)
+    moving = selected == "moving"
+    if moving:
+        face, sh, ink, light, tsh = MOVE_FACE, MOVE_SH, INK, MOVE_FACE, MOVE_SH
+        selected = False
+    else:
+        face, sh, ink = (GOLD_LIGHT, GOLD, GOLD_DARK) if selected else (WHITE, PANEL, INK)
+        light, tsh = (WHITE if not selected else GOLD_LIGHT), (SHADE if not selected else GOLD)
+    fill(lay, m, face, ink, light, sh)
     seam = x0 + 41
     cap = {p for p in m if p[0] <= seam}
     fill(lay, cap, NAVY, ink, NAVY_LIGHT, NAVY_DARK)
@@ -827,12 +852,18 @@ def move_strip(lay, x0, x1, y0, move, selected, who="move"):
     gy = centre_y(y0 + 1, y1 - 1, 0, gh - 1)
     ny = gy - t
     py = gy + (d - t + 1) - dt
-    fnt = "small" if twidth(name, "small") <= x1 - seam - 12 else "narrow"
+    fnt = "small" if twidth(name, "small") <= x1 - seam - 12 - (new_w() + 3 if new else 0) else "narrow"
     with grab() as pn:
-        text(lay, seam + 4, ny, name, INK, SHADE if not selected else GOLD, font=fnt)
+        text(lay, seam + 4, ny, name, INK, tsh, font=fnt)
+    if new:
+        ct, cb = caps_rows(ny)
+        with grab() as pnew:
+            new_tag(lay, x1 - 8, (ct + cb + 1) // 2 - 3)
+        chk(who + ": NEW tag", face_m, pnew, (gy, gy + gh - 1))
+        apart(who + ": name / NEW", pn, pnew)
     s = "%d/%d" % (pp, maxpp)
     with grab() as ppp:
-        mini_lbl = text(lay, x1 - 8 - twidth(s), py, s, pp_colour(pp, maxpp), SHADE if not selected else GOLD)
+        mini_lbl = text(lay, x1 - 8 - twidth(s), py, s, pp_colour(pp, maxpp), tsh)
         text(lay, x1 - 8 - twidth(s) - 4 - twidth("PP"), py, "PP", INK_SOFT, None)
     chk(who + ": name + PP", face_m, pn | ppp, (gy, gy + gh - 1))
     apart(who + ": name / PP", pn, ppp)
@@ -843,7 +874,8 @@ INK_SOFT = c(112, 112, 136)
 
 def hint_tab(lay, x0, y0, key, label, x1=None, who="hint"):
     """Button hint: 12-row navy chamfered tab, white key disc + label, both centred."""
-    x1 = x1 or x0 + 18 + twidth(label) + 8
+    kw = max(9, mini_w(key) + 6)              # key box: 9 px for one letter, wider for START / SELECT
+    x1 = x1 or x0 + 9 + kw + twidth(label) + 8
     if ROUND_UI:
         m = round_mask(x0, x1, y0, y0 + 11, left=True, right=True)
     else:
@@ -852,14 +884,14 @@ def hint_tab(lay, x0, y0, key, label, x1=None, who="hint"):
     it, ib = y0 + 1, y0 + 10
     with grab() as pk:
         dy = centre_y(it, ib, 0, 7)
-        lay.rect(x0 + 6, dy, x0 + 14, dy + 7, WHITE)
-        for cx, cy in ((x0 + 6, dy), (x0 + 14, dy), (x0 + 6, dy + 7), (x0 + 14, dy + 7)):
+        lay.rect(x0 + 6, dy, x0 + 5 + kw, dy + 7, WHITE)
+        for cx, cy in ((x0 + 6, dy), (x0 + 5 + kw, dy), (x0 + 6, dy + 7), (x0 + 5 + kw, dy + 7)):
             lay.set(cx, cy, NAVY)
-        mini(lay, x0 + 9, dy + 1, key, INK)
+        mini(lay, x0 + 6 + (kw - mini_w(key)) // 2, dy + 1, key, INK)
     chk(who + ": key disc", m, pk)
     ty = caps_y(it, ib)
     with grab() as pt:
-        text(lay, x0 + 18, ty, label, WHITE, INK)
+        text(lay, x0 + 9 + kw, ty, label, WHITE, INK)
     chk(who + ": label", m, pt, caps_rows(ty))
     apart(who + ": key / label", pk, pt)
     return m
@@ -970,7 +1002,7 @@ TAB_W, TAB_GAP, RAIL_H = 62, 6, 22
 CHEVRON = ["...X", "..XX", ".XXX", "XXXX", ".XXX", "..XX", "...X"]
 
 
-def summary_tabs(ui, page, who="summary tabs"):
+def summary_tabs(ui, page, who="summary tabs", labels=TABS, lone=False):
     """INFO / SKILLS / MOVES selector on a navy rail: three equal tabs, evenly spaced and
     centred on the screen. Unselected = dark navy face with a light label; selected = gold
     face, ink label. Labels centred both ways; page chevrons centred on the tabs in the side
@@ -981,7 +1013,9 @@ def summary_tabs(ui, page, who="summary tabs"):
     ty0, ty1 = 3, 17
     total = 3 * TAB_W + 2 * TAB_GAP
     x_start = (W - total) // 2
-    for i, lab in enumerate(TABS):
+    for i, lab in enumerate(labels):
+        if lab is None:
+            continue
         x0 = x_start + i * (TAB_W + TAB_GAP)
         x1 = x0 + TAB_W - 1
         sel = i == page
@@ -1000,7 +1034,7 @@ def summary_tabs(ui, page, who="summary tabs"):
     cy = centre_y(ty0, ty1, 0, len(CHEVRON) - 1)
     for k, (a, b) in enumerate(zones):
         rows = CHEVRON if k == 0 else [r[::-1] for r in CHEVRON]
-        live = (page > 0) if k == 0 else (page < len(TABS) - 1)
+        live = not lone and ((page > 0) if k == 0 else (page < len(TABS) - 1))
         oe = "l" if k == 0 else "r"                  # the margin runs off the screen on its outer side
         zone = poly_mask(a, b, ty0, ty1)
         lo, hi = (a, b - 1) if k == 0 else (a + 1, b)
@@ -1187,81 +1221,173 @@ def category_tag(cat):
     return im.crop((0, i * 16, 16, i * 16 + 16))
 
 
-def summary_moves(cursor=1, mon=None, rnd=False):
-    global ROUND_UI
-    ROUND_UI = rnd
-    mon = mon or PLAYER.but(hp=48)
-    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-    ui = L()
-    weave(ui)
-    summary_tabs(ui, 2)
-    # left column: picture on a navy dais, name strip, HP plate
-    dais = rrect(4, 100, 23, 86, 6) if ROUND_UI else poly_mask(4, 100, 23, 86, right=6, right_dir="/")
-    fill(ui, dais, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
-    for y in range(27, 84, 4):
-        for x in range(9 + (y // 4) % 2 * 2, 94, 4):
-            ui.set(x, y, NAVY_LIGHT)
-    pic = K.mon_front(mon.species)
-    bx0, by0, bx1, by1 = pic.getbbox()
-    px_ = (5 + 96) // 2 - (bx1 - bx0) // 2 - bx0
-    py_ = centre_y(24, 85, by0, by1 - 1)
-    pa = pic.split()[3].load()
-    chk("summary picture in dais", dais, {(px_ + i, py_ + j) for i in range(64) for j in range(64) if pa[i, j]})
-    strip = pm(-1, 100, 89, 102, right=7, right_dir=">")
-    fill(ui, strip, WHITE, INK, None, PANEL, open_edges="l")
-    float_row(ui, ui, 6, caps_y(90, 101), mon, None, "S1", 88, False, None, "summary name", strip, "l")
-    plate = pm(-1, 100, 105, 117, right=6, right_dir="/")
-    fill(ui, plate, NAVY, INK, NAVY_LIGHT, NAVY_DARK, open_edges="l")
-    with grab() as ptag:
-        hp_tag(ui, 13, centre_y(106, 116, 0, TAG_H - 1))
-    with grab() as pbar:
-        hp_bar(ui, 16, centre_y(106, 116, 0, BAR_H - 1), mon)
-    hs = "%d/%d" % (mon.hp, mon.maxhp)
-    with grab() as pnum:
-        text(ui, 92 - twidth(hs), digits_y(106, 116), hs, WHITE, INK)
-    for nm, pts in (("tag", ptag), ("bar", pbar), ("numbers", pnum)):
-        chk("summary HP plate " + nm, plate, pts, open_edges="l")
-    apart("summary HP plate", ptag, pbar, pnum)
-    for i, mv in enumerate(MOVES):
-        move_strip(ui, 106, 237, 22 + i * 24, mv, cursor == i, who="summary move %d" % (i + 1))
-    # move info tray
-    tray_m = rrect(2, 237, 121, 158, 4) if ROUND_UI else poly_mask(2, 237, 121, 158)
+def move_tray(ui, move, x0=2, x1=237, y0=121, y1=158, who="summary"):
+    """Move info tray: category tag, POWER / ACC. navy tags with their values, the description."""
+    tray_m = rrect(x0, x1, y0, y1, 4) if ROUND_UI else poly_mask(x0, x1, y0, y1)
     fill(ui, tray_m, WHITE, INK, WHITE, PANEL)
-    cat, power, acc, desc = MOVE_INFO[MOVES[cursor][0]]
+    cat, power, acc, desc = MOVE_INFO[move[0]]
     tag = category_tag(cat)
     tx0, ty0_, tx1, ty1 = tag.getbbox()
-    cy = centre_y(122, 157, ty0_, ty1 - 1)
-    ui.im.alpha_composite(tag, (6, cy))
+    cy = centre_y(y0 + 1, y1 - 1, ty0_, ty1 - 1)
+    ui.im.alpha_composite(tag, (x0 + 4, cy))
     ta = tag.split()[3].load()
-    pcat = {(6 + i, cy + j) for i in range(16) for j in range(16) if ta[i, j]}
-    chk("summary category tag in tray", tray_m, pcat)
-    lab_y0 = centre_y(122, 157, 0, 13 + 2 + 13 - 1)
+    pcat = {(x0 + 4 + i, cy + j) for i in range(16) for j in range(16) if ta[i, j]}
+    chk(who + " category tag in tray", tray_m, pcat)
+    lab_y0 = centre_y(y0 + 1, y1 - 1, 0, 13 + 2 + 13 - 1)
     allp, vals, labs = set(), set(), set()
     for k, (lab, val) in enumerate((("POWER", power), ("ACC.", acc))):
         y = lab_y0 + k * 15
-        lab_m = pm(26, 68, y, y + 12, right=4, right_dir=">")
+        lab_m = pm(x0 + 24, x0 + 66, y, y + 12, right=4, right_dir=">")
         fill(ui, lab_m, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
         allp |= lab_m
         ty = caps_y(y + 1, y + 11)
         with grab() as pt:
-            text(ui, 30, ty, lab, WHITE, INK)
-        chk("summary label " + lab, lab_m, pt, caps_rows(ty))
+            text(ui, x0 + 28, ty, lab, WHITE, INK)
+        chk(who + " label " + lab, lab_m, pt, caps_rows(ty))
         with grab() as pv:
-            text(ui, 89 - twidth(val), ty, val, INK, SHADE)
+            text(ui, x0 + 87 - twidth(val), ty, val, INK, SHADE)
         vals |= pv
         labs |= lab_m
-    chk("summary labels + values in tray", tray_m, allp | vals, (lab_y0, lab_y0 + 27))
+    chk(who + " labels + values in tray", tray_m, allp | vals, (lab_y0, lab_y0 + 27))
     with grab() as pd:
         t, b, d = FONT_BOX[("normal", False)]
-        y = centre_y(122, 157, t, 16 + d)
+        y = centre_y(y0 + 1, y1 - 1, t, 16 + d)
         for k, line in enumerate(desc):
-            text(ui, 95, y + k * 16, line, INK, SHADE, font="normal" if text_width(line, "normal") <= 138 else "narrow")
-    chk("summary description", tray_m, pd, (y + t, y + 16 + d))
-    apart("summary tray", pcat, labs, vals, pd)
+            text(ui, x0 + 93, y + k * 16, line, INK, SHADE, font="normal" if text_width(line, "normal") <= 138 else "narrow")
+    chk(who + " description", tray_m, pd, (y + t, y + 16 + d))
+    apart(who + " tray", pcat, labs, vals, pd)
+
+
+def hint_w(key, label):
+    return 9 + max(9, mini_w(key) + 6) + twidth(label) + 8
+
+
+def rail_title(ui, title, scroll=None, who="learn rail"):
+    """The learn screen's rail: the question in place of the tabs (normal font, white, centred both ways).
+    scroll = list offset (Learn A): up / down marks in the right margin, dim where the list can't go."""
+    ui.rect(0, 0, W - 1, RAIL_H - 3, NAVY)
+    ui.hline(0, W - 1, RAIL_H - 2, GOLD_DARK)
+    ui.hline(0, W - 1, RAIL_H - 1, INK)
+    band = poly_mask(0, W - 1, 0, RAIL_H - 3)
+    y = caps_y(1, RAIL_H - 4, "normal")
+    with grab() as pt:
+        text(ui, W // 2 - twidth(title, "normal") // 2, y, title, WHITE, INK, font="normal")
+    chk(who + ": title", band, pt, caps_rows(y, "normal"), open_edges="lr")
+    if scroll is not None:
+        total = 3 * TAB_W + 2 * TAB_GAP
+        a = (W + total) // 2
+        cx = a + (W - a - 5) // 2
+        with grab() as pa:
+            tri(ui, cx, 5, True, GOLD if scroll > 0 else NAVY_LIGHT)
+            tri(ui, cx, 12, False, GOLD if scroll == 0 else NAVY_LIGHT)
+        chk(who + ": scroll marks", band, pa, open_edges="lr")
+        apart(who + ": title / marks", pt, pa)
+
+
+LEARN_MOVE = ("Mega Drain", "grass", 15, 15)
+MOVE_INFO["Mega Drain"] = ("special", "40", "100", ("An attack that absorbs", "half the damage inflicted."))
+
+
+def summary_moves(cursor=1, mon=None, rnd=False, view="select", moving=None, scroll=0, relearn=True):
+    """view: 'view' = no cursor (ITEM row and hints, no tray); 'select' = cursor + tray (approved);
+    'swap' = moving is the picked-up move, cursor where it goes; 'learnA' = five moves, four shown,
+    the list scrolled by `scroll`; 'learnB' = all five shown, move info in the left column."""
+    global ROUND_UI
+    ROUND_UI = rnd
+    mon = mon or PLAYER.but(hp=48)
+    who = "summary moves %s" % view
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    ui = L()
+    weave(ui)
+    learn = view.startswith("learn")
+    moves = MOVES + [LEARN_MOVE] if learn else MOVES
+    if learn:
+        rail_title(ui, "Forget which move?", scroll if view == "learnA" else None, who + " rail")
+    else:
+        summary_tabs(ui, 2)
+    if view == "learnB":
+        dais = rrect(4, 100, 23, 86, 6) if ROUND_UI else poly_mask(4, 100, 23, 86, right=6, right_dir="/")
+        fill(ui, dais, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
+        for y in range(27, 84, 4):
+            for x in range(9 + (y // 4) % 2 * 2, 94, 4):
+                ui.set(x, y, NAVY_LIGHT)
+        pic = K.mon_front(mon.species)
+        bx0, by0, bx1, by1 = pic.getbbox()
+        pxy = ((5 + 96) // 2 - (bx1 - bx0) // 2 - bx0, centre_y(24, 85, by0, by1 - 1))
+    else:
+        pic, pxy = summary_left(ui, mon, "summary", item=view == "view")
+    if view == "learnB":
+        ys = [22 + i * 23 for i in range(5)]
+        shown = list(range(5))
+    elif view == "learnA":
+        ys = [22 + i * 24 for i in range(4)]
+        shown = list(range(scroll, scroll + 4))
+    else:
+        ys = [22 + i * 24 for i in range(4)]
+        shown = list(range(4))
+    for y, i in zip(ys, shown):
+        st = "moving" if i == moving else (cursor == i and view != "view")
+        move_strip(ui, 106, 237, y, moves[i], st, who="summary move %d" % (i + 1), new=learn and i == 4)
+    if view == "view":
+        hint_tab(ui, 2, 143, "A", "INFO", 100, who=who + " hint")
+        if relearn:
+            w = hint_w("START", "RELEARN")
+            hint_tab(ui, 237 - w, 143, "START", "RELEARN", who=who + " relearn hint")
+    elif view == "learnB":
+        move_info_left(ui, moves[cursor], who)
+    else:
+        move_tray(ui, moves[cursor])
     out.alpha_composite(ui.im)
-    out.alpha_composite(pic, (px_, py_))
+    out.alpha_composite(pic, pxy)
     return out.convert("RGB")
 
+
+def move_info_left(ui, move, who, x0=2, x1=100, y0=89, y1=158):
+    """Learn B: the move info stacked in the left column under the dais: category tag beside the
+    POWER / ACC. tags, then the description re-broken into three small-font lines."""
+    m = rrect(x0, x1, y0, y1, 4) if ROUND_UI else poly_mask(x0, x1, y0, y1, right=6, right_dir="/")
+    fill(ui, m, WHITE, INK, WHITE, PANEL)
+    cat, power, acc, desc = MOVE_INFO[move[0]]
+    tag = category_tag(cat)
+    t, b, d = FONT_BOX[("small", False)]
+    words, lines, cur = " ".join(desc).split(), [], ""
+    for wd in words:
+        trial = (cur + " " + wd).strip()
+        if twidth(trial) <= x1 - x0 - 15:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = wd
+    lines.append(cur)
+    dh = (len(lines) - 1) * 10 + (d - t + 1)
+    gh = 28 + 4 + dh
+    gy = centre_y(y0 + 1, y1 - 1, 0, gh - 1)
+    tx0, ty0_, tx1, ty1 = tag.getbbox()
+    cy = centre_y(gy, gy + 27, ty0_, ty1 - 1)
+    ui.im.alpha_composite(tag, (x0 + 4, cy))
+    ta = tag.split()[3].load()
+    pcat = {(x0 + 4 + i, cy + j) for i in range(16) for j in range(16) if ta[i, j]}
+    grp = (gy, gy + gh - 1)
+    chk(who + ": category tag", m, pcat, grp)
+    labs, vals = set(), set()
+    for k, (lab, val) in enumerate((("POWER", power), ("ACC.", acc))):
+        y = gy + k * 15
+        lab_m = pm(x0 + 24, x0 + 66, y, y + 12, right=4, right_dir=">")
+        fill(ui, lab_m, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
+        labs |= lab_m
+        ty = caps_y(y + 1, y + 11)
+        with grab() as pt:
+            text(ui, x0 + 28, ty, lab, WHITE, INK)
+        chk(who + ": label " + lab, lab_m, pt, caps_rows(ty))
+        with grab() as pv:
+            text(ui, x0 + 87 - twidth(val), ty, val, INK, SHADE)
+        chk(who + ": " + lab + " value", m, pv, grp)
+        vals |= pv
+    with grab() as pd:
+        for k, line in enumerate(lines):
+            text(ui, x0 + 7, gy + 32 - t + k * 10, line, INK, SHADE)
+    chk(who + ": description", m, pd, grp)
+    apart(who + ": left info", pcat, labs, vals, pd)
 
 
 # ================================================================== doubles / multi: compact boxes
@@ -1663,7 +1789,7 @@ SUM_MON = dict(ot="MEI", ot_gender="F", id_no="04821", types=("grass",), nature=
                stats=dict(atk=30, def_=22, spa=32, spd=27, spe=41), exp=4064, exp_next=4567, exp_frac=0.55)
 
 
-def summary_left(ui, mon, who):
+def summary_left(ui, mon, who, egg=False, item=True):
     dais = rrect(4, 100, 23, 86, 6) if ROUND_UI else poly_mask(4, 100, 23, 86, right=6, right_dir="/")
     fill(ui, dais, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
     for y in range(27, 84, 4):
@@ -1677,19 +1803,26 @@ def summary_left(ui, mon, who):
     chk(who + ": picture in dais", dais, {(px_ + i, py_ + j) for i in range(64) for j in range(64) if pa[i, j]})
     strip = pm(-1, 100, 89, 102, right=7, right_dir=">")
     fill(ui, strip, WHITE, INK, None, PANEL, open_edges="l")
-    float_row(ui, ui, 6, caps_y(90, 101), mon, None, "S1", 88, False, None, who + " name", strip, "l")
+    if egg:
+        with grab() as pn:
+            text(ui, 6, caps_y(90, 101), mon.name, INK, SHADE)
+        chk(who + ": egg name", strip, pn, caps_rows(caps_y(90, 101)), "l")
+        return pic, (px_, py_)
+    float_row(ui, ui, 6, caps_y(90, 101), mon, mon.status, "S1", 88, False, None, who + " name", strip, "l")
     plate = pm(-1, 100, 105, 117, right=6, right_dir="/")
     fill(ui, plate, NAVY, INK, NAVY_LIGHT, NAVY_DARK, open_edges="l")
     with grab() as ptag:
         hp_tag(ui, 13, centre_y(106, 116, 0, TAG_H - 1))
     with grab() as pbar:
-        hp_bar(ui, 16, centre_y(106, 116, 0, BAR_H - 1), mon)
+        hp_bar(ui, 16, centre_y(106, 116, 0, BAR_H - 1), mon, PARTY_ROW_BAR_W)   # as the party rows: "999/999" clears it
     hs = "%d/%d" % (mon.hp, mon.maxhp)
     with grab() as pnum:
         text(ui, 92 - twidth(hs), digits_y(106, 116), hs, WHITE, INK)
     for nm, pts in (("tag", ptag), ("bar", pbar), ("numbers", pnum)):
         chk(who + ": HP plate " + nm, plate, pts, open_edges="l")
     apart(who + ": HP plate", ptag, pbar, pnum)
+    if not item:
+        return pic, (px_, py_)
     face = info_row(ui, 2, 100, 121, "ITEM", who + " item", cap_w=28)
     with grab() as pv:
         text(ui, 2 + 28 + 5, caps_y(122, 121 + ROW_H - 2), SUM_MON["item"], INK, SHADE)
@@ -1753,20 +1886,88 @@ def panel(lay, x0, x1, y0, lines, who):
     return y1
 
 
-def summary_page(page, mon=None, rnd=False):
+def iv_bar(lay, x, y, v, top):
+    """IV / EV bar: the HP bar's frame and trough, a gold fill (light top row) scaled to 48 px."""
+    lay.rect(x, y, x + 49, y + 4, INK)
+    lay.rect(x + 1, y + 1, x + 48, y + 3, TROUGH)
+    lay.hline(x + 1, x + 48, y + 1, TROUGH_HI)
+    n = int(round(48 * v / top))
+    if v and not n:
+        n = 1
+    if n:
+        lay.rect(x + 1, y + 1, x + n, y + 3, GOLD)
+        lay.hline(x + 1, x + n, y + 1, GOLD_LIGHT)
+
+
+def nav_tag(lay, x0, x1, y, label, who):
+    """Navy label tag (as the tray's POWER / ACC.): 13 rows, pointed right end, white caps."""
+    m = pm(x0, x1, y, y + 12, right=4, right_dir=">")
+    fill(lay, m, NAVY, INK, NAVY_LIGHT, NAVY_DARK)
+    ty = caps_y(y + 1, y + 11)
+    with grab() as pt:
+        text(lay, x0 + 4, ty, label, WHITE, INK)
+    chk(who + ": label", m, pt, caps_rows(ty))
+    return m
+
+
+SUM_IVS = dict(hp=24, atk=31, def_=9, spa=27, spd=18, spe=31)
+SUM_EVS = dict(hp=4, atk=0, def_=0, spa=252, spd=0, spe=252)
+EGG = Mon("egg", "EGG", 1, 1, 1, None)
+EGG_TEXT = (("It looks like this EGG will", "take a long time to hatch."),
+            ("A POKéMON EGG received", "in Pinestamp Town."))
+
+
+def panel3(lay, x0, x1, y0, lines, who):
+    """Egg text panel: room for three small-font lines (pitch 10); the lines given are centred as a group."""
+    t, b, d = FONT_BOX[("small", False)]
+    y1 = y0 + 2 * 10 + (d - t + 1) + 5
+    m = rrect(x0, x1, y0, y1, 3) if ROUND_UI else poly_mask(x0, x1, y0, y1, left=3, right=3, left_dir="<", right_dir=">")
+    fill(lay, m, WHITE, INK, WHITE, PANEL)
+    gh = (len(lines) - 1) * 10 + (d - t + 1)
+    gy = centre_y(y0 + 1, y1 - 1, 0, gh - 1)
+    with grab() as pt:
+        for k, line in enumerate(lines):
+            text(lay, x0 + 7, gy - t + k * 10, line, INK, SHADE, font="small" if twidth(line) <= x1 - x0 - 15 else "narrow")
+    chk(who + ": text", m, pt, (gy, gy + gh - 1))
+    return y1
+
+
+def summary_page(page, mon=None, rnd=False, mode="stats", egg=False):
+    """page INFO / SKILLS. mode (SKILLS): stats (approved), ivs, evs. egg: the EGG's INFO page."""
     global ROUND_UI
     ROUND_UI = rnd
-    mon = mon or PLAYER.but(hp=48)
-    who = "summary %s%s" % (page, " round" if rnd else "")
+    mon = EGG if egg else (mon or PLAYER.but(hp=48))
+    who = "summary %s%s%s%s" % (page, " round" if rnd else "", "" if mode == "stats" else " " + mode, " egg" if egg else "")
     out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     ui = L()
     weave(ui)
-    summary_tabs(ui, {"INFO": 0, "SKILLS": 1}[page], who + " tabs")
-    pic, pxy = summary_left(ui, mon, who)
+    if egg:
+        summary_tabs(ui, 1, who + " tabs", labels=(None, "INFO", None), lone=True)
+    else:
+        labels = ("INFO", {"stats": "SKILLS", "ivs": "IVs", "evs": "EVs"}[mode], "MOVES")
+        summary_tabs(ui, {"INFO": 0, "SKILLS": 1}[page], who + " tabs", labels=labels)
+    pic, pxy = summary_left(ui, mon, who, egg=egg)
     X0, X1 = 106, 237
     sm = SUM_MON
     icons = []
-    if page == "INFO":
+    if egg:
+        y = 22
+        half = (X1 - X0 - 3) // 2
+        f = info_row(ui, X0, X0 + half, y, "OT", who + " OT", cap_w=26)
+        fg, sh = NAME_LIGHT_BG[sm["ot_gender"]]
+        ty = caps_y(y + 1, y + ROW_H - 2)
+        with grab() as pv:
+            text(ui, X0 + half - 7 - twidth(sm["ot"]), ty, sm["ot"], fg, sh)
+        chk(who + ": OT", f, pv, caps_rows(ty))
+        f = info_row(ui, X1 - half, X1, y, "ID", who + " ID", cap_w=26)
+        with grab() as pv:
+            text(ui, X1 - 7 - twidth(sm["id_no"]), digits_y(y + 1, y + ROW_H - 2), sm["id_no"], INK, SHADE)
+        chk(who + ": ID", f, pv)
+        y += ROW_H + 3
+        for lab, lines in zip(("WATCH", "MEMO"), EGG_TEXT):
+            nav_tag(ui, X0, X0 + 44, y, lab, who + " " + lab)
+            y = panel3(ui, X0, X1, y + 14, lines, who + " " + lab + " text") + 4
+    elif page == "INFO":
         y = 22
         half = (X1 - X0 - 3) // 2
         f = info_row(ui, X0, X0 + half, y, "OT", who + " OT", cap_w=26)
@@ -1795,14 +1996,17 @@ def summary_page(page, mon=None, rnd=False):
         f = info_row(ui, X0, X1, y, "NATURE", who + " nature")
         ty = caps_y(y + 1, y + ROW_H - 2)
         names = dict(atk="ATK", def_="DEF", spa="SPA", spd="SPD", spe="SPE")
+        # a long name ("Naughty") and both marks only fit in the small-narrower font (OSum_NatureMarks)
+        marks_w = lambda f: twidth(names[sm["down"]], f) + 7 + 5 + twidth(names[sm["up"]], f) + 7
+        nf = "small" if X0 + CAP_W + 5 + twidth(sm["nature"]) + 1 <= X1 - 7 - marks_w("small") else "small_narrower"
         with grab() as pv:
-            text(ui, X0 + CAP_W + 5, ty, sm["nature"], INK, SHADE)
+            text(ui, X0 + CAP_W + 5, ty, sm["nature"], INK, SHADE, font=nf)
         xr = X1 - 7
         with grab() as pm_:
             for up, key, col in ((False, sm["down"], NAT_DOWN), (True, sm["up"], NAT_UP)):
                 s = names[key]
-                xr -= twidth(s)
-                text(ui, xr, ty, s, col[0], col[1])
+                xr -= twidth(s, nf)
+                text(ui, xr, ty, s, col[0], col[1], font=nf)
                 xr -= 7
                 tri(ui, xr, (ct := caps_rows(ty))[0] + (ct[1] - ct[0] + 1) // 2 - 2, up, col[0])
                 xr -= 5
@@ -1822,6 +2026,43 @@ def summary_page(page, mon=None, rnd=False):
         chk(who + ": met Lv", f, pv)
         y = panel(ui, X0 + 4, X1 - 4, y + ROW_H + 1, (sm["met_place"],), who + " met place")
         hint_tab(ui, 2, 143, "A", "RENAME", 100, who=who + " hint")
+    elif mode != "stats":
+        vals_ = SUM_IVS if mode == "ivs" else SUM_EVS
+        top = 31 if mode == "ivs" else 252
+        y = 22
+        for lab, key, cw in [("HP", "hp", 24)] + [(l_, k_, CAP_W) for l_, k_ in STAT_ROWS]:
+            f = info_row(ui, X0, X1, y, lab, who + " " + lab, cap_w=cw)
+            with grab() as pb:
+                iv_bar(ui, X0 + cw + 5, centre_y(y + 1, y + ROW_H - 2, 0, BAR_H - 1), vals_[key], top)
+            v = str(vals_[key])
+            with grab() as pv:
+                text(ui, X1 - 7 - twidth(v), digits_y(y + 1, y + ROW_H - 2), v, INK, SHADE)
+            chk(who + ": " + lab + " bar", f, pb)
+            chk(who + ": " + lab, f, pv)
+            apart(who + ": " + lab + " bar / value", pb, pv)
+            y += ROW_H + (4 if key == "hp" else 2)
+        y += 2
+        f = info_row(ui, X0, X1, y, "EXP", who + " EXP")
+        s = "{:,}".format(sm["exp"])
+        with grab() as pv:
+            text(ui, X1 - 7 - twidth(s), digits_y(y + 1, y + ROW_H - 2), s, INK, SHADE)
+        chk(who + ": EXP", f, pv)
+        y += ROW_H + 2
+        f = info_row(ui, X0, X1, y, "NEXT", who + " NEXT")
+        bx, by = X0 + CAP_W + 5, centre_y(y + 1, y + ROW_H - 2, 0, BAR_H - 1)
+        with grab() as pb:
+            ui.rect(bx, by, bx + 49, by + 4, INK)
+            ui.rect(bx + 1, by + 1, bx + 48, by + 3, NAVY_DARK)
+            n = int(48 * sm["exp_frac"])
+            if n:
+                ui.hline(bx + 1, bx + n, by + 1, EXP1)
+                ui.rect(bx + 1, by + 2, bx + n, by + 3, EXP2)
+        s = str(sm["exp_next"] - sm["exp"])
+        with grab() as pv:
+            text(ui, X1 - 7 - twidth(s), digits_y(y + 1, y + ROW_H - 2), s, INK, SHADE)
+        chk(who + ": EXP bar", f, pb)
+        chk(who + ": NEXT", f, pv)
+        hint_tab(ui, 2, 143, "A", "EVs" if mode == "ivs" else "STATS", 100, who=who + " hint")
     else:
         y = 22
         f = info_row(ui, X0, X1, y, "HP", who + " HP", cap_w=24)
@@ -1861,8 +2102,9 @@ def summary_page(page, mon=None, rnd=False):
             ui.rect(bx, by, bx + 49, by + 4, INK)
             ui.rect(bx + 1, by + 1, bx + 48, by + 3, NAVY_DARK)
             n = int(48 * sm["exp_frac"])
-            ui.hline(bx + 1, bx + n, by + 1, EXP1)
-            ui.rect(bx + 1, by + 2, bx + n, by + 3, EXP2)
+            if n:
+                ui.hline(bx + 1, bx + n, by + 1, EXP1)
+                ui.rect(bx + 1, by + 2, bx + n, by + 3, EXP2)
         s = str(sm["exp_next"] - sm["exp"])
         with grab() as pv:
             text(ui, X1 - 7 - twidth(s), digits_y(y + 1, y + ROW_H - 2), s, INK, SHADE)

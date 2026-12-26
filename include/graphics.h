@@ -1849,8 +1849,6 @@ extern const u16 gSatchelMale_Pal[];
 extern const u16 gSatchelFemale_Pal[];
 extern const u32 gSatchelPocketIcons_Gfx[];
 extern const u16 gSatchelPocketIcons_Pal[];
-extern const u32 gOrchidStatusIcons_Gfx[];
-extern const u16 gOrchidStatusIcons_Pal[];
 // Orchid UI: battle
 extern const u32 gOrchidHealthboxPlayer_Gfx[];
 extern const u32 gOrchidHealthboxOpponent_Gfx[];
@@ -1909,8 +1907,7 @@ extern const u16 gTextWindowFrameOrchid_Pal[];
 // Orchid UI: summary
 extern const u32 gOrchidSummaryTiles_Gfx[];
 extern const u8 gOrchidSummaryBars_Gfx[];
-extern const u16 gOrchidSummaryMale_Pal[];
-extern const u16 gOrchidSummaryFemale_Pal[];
+extern const u16 gOrchidSummary_Pal[];
 extern const u32 gOrchidSummaryCategory_Gfx[];
 extern const u16 gOrchidSummaryCategory_Pal[];
 extern const u32 gOrchidSummaryShinyStar_Gfx[];
@@ -2202,23 +2199,11 @@ extern const u16 gPokenavRibbonsSummaryBg_Pal[];
 extern const u32 gPokenavRibbonsSummaryBg_Gfx[];
 extern const u32 gPokenavRibbonsSummaryBg_Tilemap[];
 
-extern const u32 gSummaryScreen_Gfx[];
-extern const u16 gSummaryScreen_Pal[];
-extern const u32 gSummaryPage_Info_Tilemap[];
-extern const u32 gSummaryPage_InfoEgg_Tilemap[];
-extern const u32 gSummaryPage_Skills_Tilemap[];
-extern const u32 gSummaryPage_BattleMoves_Tilemap[];
-extern const u32 gSummaryPage_ContestMoves_Tilemap[];
 extern const u16 gPPTextPalette[];
 extern const u16 gMoveTypes_Pal[];
 
-extern const u16 gSummaryScreen_MoveEffect_Battle_Tilemap[];
-extern const u16 gSummaryScreen_MoveEffect_Contest_Tilemap[];
-extern const u16 gSummaryScreen_MoveEffect_Cancel_Tilemap[];
 
 extern const u32 gMoveTypes_Gfx[];
-extern const u32 gSummaryMoveSelect_Gfx[];
-extern const u16 gSummaryMoveSelect_Pal[];
 extern const u32 gStatusGfx_Icons[];
 extern const u16 gStatusPal_Icons[];
 extern const u16 gCategoryIcons_Pal[];

@@ -336,7 +336,7 @@ U1f Pokédex; U1g the Bag (owner 2026-12-26: after U1a; mock it in the V3 style 
 **Old UI goes when the new lands** (owner 2026-12-26): each phase deletes the art, code paths and exporters it
 replaces. U1a removed the vanilla healthboxes (art, element table, bar font, HP-text swap, `B_HP_PERCENTAGE_DISPLAY`),
 the unused vanilla windows and bars, the vanilla lineup art and the direction-B healthbox export. The enemy shadow
-keeps its palette as `enemy_mon_shadow.pal`. The 16x16 status icons stay until U1c (party and summary use them); U1b
+keeps its palette as `enemy_mon_shadow.pal`. The 16x16 status icons went with U1c; U1b
 removed the round-3 tray.
 
 **U1b as built** (`export_tray_bw2.py`, imports `mock_battle_bw2` and `mock_msgbox_bw2` with `T.BUILD`): BG0 keeps
@@ -366,3 +366,22 @@ tile, instead of scrolling BG2 (tested in the North Face battle beside Haru, `g1
 the mockup checks that worst case. Removed with it: round 3's `orchid_slots/buttons/grid.png`, `export_party.py`,
 `mock_party.py`, `anim_party.py`, `mock_party_fixes.py`, the vanilla party background, Poké Ball sprites and
 slot tilemaps, and 52 unused vanilla tables. ROM: +9,760 bytes against U1b (the summary half is still to come).
+
+**U1c summary as built** (`export_summary_bw2.py`, renders `mock_battle_bw2.summary_page` / `summary_moves` with
+the runtime pieces stubbed and records where they go; `--check DIR` rebuilds all 9 screens from the tilemaps and
+compares them with the mockup): BG1 holds the rail (tabs, or "Forget which move?" with its scroll marks), the left
+column and the button hints (patched over rows 17-19); BG2 the right-hand page, which still slides 136 px under
+WIN0; BG3 the still navy weave; BG0 five windows. One palette set (`screen.pal`: art, bars, text) replaces the
+male / female themes. The SKILLS page cycles STATS / IVs / EVs with A; IV and EV bars are gold, HP takes its green /
+yellow / red ramp from the 48 px scale. Move strips are 4 slots; the learn screen (option A) scrolls the five
+moves by one and marks the new one with a gold NEW tag. The front pic is centred on the dais by its drawn box.
+The left plate's HP bar is 38 px like the party rows, so "999/999" clears it; a long nature name ("Naughty")
+and both marks only fit in small-narrower, so that row steps down as a whole (`OSum_PrintNature`; the mockup
+checks all 25 natures). Text lines are placed one by one at the mockup's pitch, so AddTextPrinter's u8 line
+spacing never comes into it. 695 tiles of 704 at char base 2. With `P_CAN_FORGET_HIDDEN_MOVE` TRUE the HM
+message never shows (the tray still has a place for it). Removed with it: round 3's `export_summary.py`,
+`mock_summary.py`, `summary_ext.py`, `summary_extras.py`, `anim_summary.py`, the male / female palettes, the Poké
+Ball, item icon and arrow sprites, the markings, every vanilla summary graphic (tiles, page tilemaps, move-effect
+tilemaps, move selector, A/B buttons) and the 16x16 status icons with `export_status.py` (the pills replaced them
+everywhere). `voyages/delta/ui_mocks.py` imports the old party / summary / PC / Pokédex mocks; it goes with U1f.
+ROM: -18,176 bytes against the U1c party build, so U1c as a whole is -8,416 bytes against U1b.
