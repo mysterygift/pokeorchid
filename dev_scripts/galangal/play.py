@@ -31,6 +31,27 @@ DIRS = {(0, -1): 'UP', (0, 1): 'DOWN', (-1, 0): 'LEFT', (1, 0): 'RIGHT'}
 BATTLES = []
 
 
+def measure(exprs):
+    """C expressions -> their values, by the compiler (each one an array size), as dev_scripts/g10_tiksi/play.py does.
+    Needs a built checkout (the harness does anyway)"""
+    import subprocess, tempfile
+    src = '#include "global.h"\n#include "battle.h"\n#include "pokemon.h"\n' + ''.join('char a%d[(%s) + 1];\n' % (i, x) for i, x in enumerate(exprs))
+    with tempfile.TemporaryDirectory() as d:
+        open(d + '/c.c', 'w').write(src)
+        subprocess.run(('arm-none-eabi-gcc -iquote include -iquote . -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DIS_FRLG=0 -DEMERALD '
+                        '-std=gnu17 -mthumb -mabi=apcs-gnu -mtune=arm7tdmi -march=armv4t -fcommon -S -o %s/c.s %s/c.c' % (d, d)).split(),
+                       cwd=WT, check=True, capture_output=True)
+        out = {}
+        for line in open(d + '/c.s'):
+            if '.comm' in line:
+                n, size = line.split('.comm')[1].split(',')[:2]; out[int(n.strip()[1:])] = int(size) - 1
+    return [out[i] for i in range(len(exprs))]
+
+
+BMON, B_HP, B_MAXHP, B_STATUS, B_PP, B_SPECIES = measure(['sizeof(struct BattlePokemon)'] + ['offsetof(struct BattlePokemon, %s)' % f for f in
+                                                          ('hp', 'maxHP', 'status1', 'pp', 'species')])
+
+
 class Map:
     """a map's cells as the game reads them: collision, elevation, behaviour"""
     def __init__(s, folder):
@@ -73,16 +94,42 @@ class Map:
 
 
 class Game(G2.Game):
+    def prop_up(self, low=1):
+        """in a battle: their Pokemon down to 1 HP, ours full with PP (dev_scripts/changu_gym/play.py does the same). The walk and the
+        battles' hooks are under test here, not how hard they are"""
+        if not self.inbattle(): return
+        mons = self.e.sym('gBattleMons')
+        for b in (1, 3):
+            m = mons + b * BMON
+            if struct.unpack('<H', self.e.read(m + B_HP, 2))[0] > low: self.e.write(m + B_HP, struct.pack('<H', low))
+        for b in (0, 2):
+            m = mons + b * BMON
+            mx = self.e.read(m + B_MAXHP, 2)
+            if mx != bytes(2): self.e.write(m + B_HP, mx); self.e.write(m + B_STATUS, bytes(4)); self.e.write(m + B_PP, bytes([5] * 4))
+
     def fight(self, presses=1200):
         for _ in range(presses):
+            self.prop_up(1 if _ < 200 else 0)                     # past 200 presses our moves can't touch it (Ground on Flying): 0 HP
             if os.environ.get('GAL_DEBUG') and _ % 25 == 0:
                 print('      press %d: cb2 %#x busy %s beaten +%s' % (_, self.cb2(), self.busy(), sorted(self.beaten() - getattr(self, 'b0', set()))), flush=True)
                 if _ % 100 == 0: shot(self, 'dbg_fight_%04d' % _)
             if self.on('CB2_Overworld') and not self.busy(): return True
-            if self.on('CB2_UpdatePartyMenu'):
-                for k in ('B', 'B', 'DOWN', 'A', 'A'): self.press(k, after=20)
+            if self.on('CB2_UpdatePartyMenu'): self.party_menu(); continue
+            if self.inbattle(): self.e.write(self.e.sym('gActionSelectionCursor'), bytes([0, 0, 0, 0]))        # Fight
             self.press('A', after=30)
         return self.on('CB2_Overworld') and not self.busy()
+
+    def party_menu(self):
+        """the party screen in a battle: A said yes to "Will you switch?", so back out (B) and keep the one out; only when the
+        lead has fainted does B not get out, and then the next one in the list goes in"""
+        for _ in range(6):
+            self.press('B', after=40)
+            if not self.on('CB2_UpdatePartyMenu'): self.e.frames(60); return
+        for i in range(1, 6):
+            for k in ['DOWN'] * i + ['A']: self.press(k, after=20)
+            self.press('A', after=60)                                # SHIFT
+            if not self.on('CB2_UpdatePartyMenu'): self.e.frames(60); return
+            for _ in range(3): self.press('B', after=20)
 
     def inbattle(self): return self.on('BattleMainCB2')
 
@@ -98,12 +145,17 @@ class Game(G2.Game):
         before = self.beaten(); self.b0 = before; self.e.frames(120); sp = self.lead()
         trainer = bool(self.e.r32(self.e.sym('gBattleTypeFlags')) & BATTLE_TYPE_TRAINER)
         if not trainer:                                         # Repel can't stop wild Pokemon above the lead's level: run (bottom right)
-            for _ in range(60):
+            how = 'ran'
+            for _ in range(30):
                 if self.on('CB2_Overworld') and not self.busy(): break
-                for k in ('B', 'RIGHT', 'DOWN', 'A'): self.press(k, after=20)
+                if self.on('CB2_UpdatePartyMenu'): self.party_menu(); continue
+                self.prop_up(); self.press('B', after=20)
+                self.e.write(self.e.sym('gActionSelectionCursor'), bytes([3])); self.press('A', after=20)   # Run (Orchid's menu isn't 2 x 2)
                 self.e.frames(40)
+            else:
+                how = 'fought'; self.fight()                         # it won't let us go (or keeps us from the menu)
             self.idle(); where = self.pos(); ok = self.on('CB2_Overworld')
-            WILD.append(sp); log(ok, 'a wild Pokemon (species %d): ran, back on the field at %s' % (sp, where[:2])); return True
+            WILD.append(sp); log(ok, 'a wild Pokemon (species %d): %s, back on the field at %s' % (sp, how, where[:2])); return True
         ok = self.fight(); self.idle(); self.e.frames(30); self.idle(); new = sorted(self.beaten() - before); where = self.pos()
         name = 'Trainer %s (their lead: species %d)' % ('/'.join(map(str, new)) or '?', sp); ok = ok and bool(new)
         BATTLES.append((where, name, ok)); log(ok, 'battled %s, won, and came back to the field at %s' % (name, where[:2]))
@@ -114,33 +166,43 @@ class Game(G2.Game):
         b = self.e.read(self.sb1() + G2.FLAGS + TRAINER_FLAGS // 8, 160)
         return {i for i in range(160 * 8) if b[i // 8] >> (i & 7) & 1}
 
-    def lead(self): return struct.unpack('<H', self.e.read(self.e.sym('gBattleMons') + 0x8C, 2))[0]   # gBattleMons[1].species (it read Nur's Lucario)
+    def lead(self): return struct.unpack('<H', self.e.read(self.e.sym('gBattleMons') + BMON + B_SPECIES, 2))[0]   # gBattleMons[1].species
 
     def menu_up(self):
-        f = {self.e.sym(n) & ~1 for n in ('Task_HandleMultichoiceInput', 'Task_HandleScrollingMultichoiceInput')}
+        f = {self.e.sym(n) & ~1 for n in ('Task_HandleMultichoiceInput', 'Task_HandleScrollingMultichoiceInput', 'Task_HandleYesNoInput')}
         base = self.e.sym('gTasks')
         return any(struct.unpack('<I', self.e.read(base + 40 * i, 4))[0] & ~1 in f and self.e.r8(base + 40 * i + 4) for i in range(16))
 
     def live_people(self): return {(x, y) for _, x, y in self.objects()}
 
     def climb(self, d):
-        """face the chain, say yes, ride it"""
-        self.face(d); self.press('A', after=40)
-        for _ in range(30):
-            if 'Climb' in self.text(): break
-            self.press('A', after=30)
-        self.e.frames(30); self.press('A', after=30)          # YES
-        if not getattr(self, 'chain_shot', 0): self.chain_shot = 1; self.e.frames(16); shot(self, 'chain_climb')
-        for _ in range(80):
-            if not self.busy(): break
-            self.e.frames(20)
+        """face the chain, read its two pages, say yes in the yes/no box, ride it to the far end. A page-turning A can land as the
+        box opens and say yes itself, so it counts as done when the player ends up somewhere else and is free again"""
+        x0, y0, *_ = self.pos(); self.face(d); self.press('A', after=40)
+        for _ in range(60):
+            here = self.pos()[:2]
+            if here != (x0, y0) and not self.busy(): break
+            if self.menu_up():
+                self.press('A', after=30)                         # YES
+                if not getattr(self, 'chain_shot', 0): self.chain_shot = 1; self.e.frames(16); shot(self, 'chain_climb')
+            elif self.busy() and not self.on_ride(): self.press('A', after=40)
+            else: self.e.frames(30)
+        else:
+            log(False, 'the chain from %s: still at %s' % ((x0, y0), self.pos()[:2]))
         self.e.frames(20)
+
+    def on_ride(self):
+        base = self.e.sym('gTasks'); f = self.e.sym('Task_UseRockClimb') & ~1
+        return any(struct.unpack('<I', self.e.read(base + 40 * k, 4))[0] & ~1 == f and self.e.r8(base + 40 * k + 4) for k in range(16))
 
     def walk(self, m, goal, tries=400):
         """walk to goal on map m, fighting whoever stops us; True when standing on goal"""
-        for _ in range(tries):
+        for n in range(tries):
             x, y, *_ = self.pos()
             if (x, y) == goal: return True
+            if os.environ.get('GAL_DEBUG') and n % 25 == 0:
+                print('      walk %d: at %s, cb2 %#x, busy %s, text %r' % (n, (x, y), self.cb2(), self.busy(), self.text()[:60]), flush=True)
+                shot(self, 'dbg_walk_%03d' % n)
             if self.spotted(): continue
             p = m.path((x, y), goal, self.live_people() - {goal})
             if p is None: p = m.path((x, y), goal)
@@ -166,11 +228,15 @@ class Game(G2.Game):
             if self.pos()[2:] == G2.WHERE[folder] and not self.busy(): break
             self.e.frames(15)
         self.idle(); self.e.frames(30); self.idle()
-        self.e.write(self.sb1() + G2.VARS + 2 * 0x21, struct.pack('<H', 999))          # Repel (wild ones above the lead still come)
-        for i in range(6):                                     # a rest between floors: HP and status back (struct Pokemon: status 80, hp 86, maxHP 88)
-            m = self.e.sym('gParties') + 100 * i; mx = struct.unpack('<H', self.e.read(m + 88, 2))[0]
-            if mx: self.e.write(m + 80, bytes(4)); self.e.write(m + 86, struct.pack('<H', mx))
+        self.rest()
         ok = self.pos()[2:] == G2.WHERE[folder]; log(ok, '%s: now on %s at %s' % (label, folder, self.pos()[:2])); return ok
+
+    def rest(self):
+        self.e.write(self.sb1() + G2.VARS + 2 * 0x21, struct.pack('<H', 999))          # Repel (wild ones above the lead still come)
+        for i in range(6):                                     # a rest between floors, and a party strong in more than name: every stat
+            m = self.e.sym('gParties') + 100 * i              # 999 (struct Pokemon: status 80, hp 86, maxHP 88, then the five stats), so
+            if struct.unpack('<H', self.e.read(m + 88, 2))[0]:  # it always gets away from wild ones and battles end; difficulty isn't tested here
+                self.e.write(m + 80, bytes(4)); self.e.write(m + 86, struct.pack('<7H', *[999] * 7))
 
     def count(self, item): return sum(q for i, q in self.pocket(G2.B_ITEMS, 30) if i == item)
 
@@ -269,7 +335,7 @@ def t_down(g):
 
 def t_dbg(g):
     """one leg on its own, for looking into a failure (GAL_DEBUG=1 logs each battle); not part of the proof"""
-    g.warpto(os.environ.get('GAL_DBG_MAP', 'ChallengersTrail_2F'), int(os.environ.get('GAL_DBG_WARP', 1))); g.idle(); print('    at', g.pos())
+    g.warpto(os.environ.get('GAL_DBG_MAP', 'ChallengersTrail_2F'), int(os.environ.get('GAL_DBG_WARP', 1))); g.idle(); g.rest(); print('    at', g.pos())
     leg = os.environ.get('GAL_DBG_LEGS', 'down:2:'); r, a, b = leg.split(':'); R = ROUTE_UP if r == 'up' else ROUTE_DOWN
     run(g, R[int(a or 0):int(b) if b else None], 'dbg')
 
