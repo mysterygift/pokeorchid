@@ -31,7 +31,7 @@ from scenes_tosa_towns import autofit, keep_pads, put_back
 from world import fbm
 
 # The League's blue wall, lamps and emblem door: the same in every room (gTileset_EliteFour)
-WALL = dict(wl="417ba4", wd="414a6a", wm="316a7b", lc="4ab4d5", ll="7bc5f6", lw="ffffff", lg="cddeee",
+WALL = dict(wl="417ba4", wd="414a6a", wm="316a7b", wb="5a98c4", wc="80bce0", ws="52688c", lc="4ab4d5", ll="7bc5f6", lw="ffffff", lg="cddeee",
             rd="f66231", em="94bdb4", ey="eee600", ep="ffac8b", eg="949c9c")
 
 S = 1.6                                                           # one map square in world units
@@ -48,10 +48,40 @@ def ground_at(c, X, Y):
     return c.pos[0] + d[0] * t, c.pos[2] + d[2] * t
 
 
-def back_wall(a, c, wall_h=4.8):
+LAMP_TOP = 1.0                                                    # where each uplighter's light leaves its cap
+
+
+def lamp_xs(skip=()):
+    return [k * S + S / 2 for k in range(-14, 16) if not any(abs(k * S + S / 2 - q) < r for q, r in skip)]
+
+
+def cone(x, t, xs):
+    """How an uplighter lights the wall at (x, t): 2 in the bright core just above the lamp, 1 in the cone widening up
+    the wall, 0 outside."""
+    if t < LAMP_TOP:
+        return 0
+    lx = min(xs, key=lambda q: abs(q - x))
+    dx, h = abs(x - lx), t - LAMP_TOP
+    w = .1 + .24 * h                                              # the cone opens as it climbs
+    if h > 2.3 or dx > w:
+        return 0
+    return 2 if dx < w * .5 and h < 1.1 else 1
+
+
+def back_wall(a, c, wall_h=4.8, lamps_at=()):
     """The blue wall: two-square panels, a dark seam with red lights between each, a column of dark slots in each
-    panel, the light-blue trim with its red line at the top, and the ceiling above."""
+    panel, the light-blue trim with its red line at the top, and the ceiling above. Each uplighter (lamps_at) throws a
+    cone of light up it: the panels go lighter inside it, and the seams a little lighter."""
     def wall(s_, t, px):
+        k = base(s_, t, px)
+        lit = cone(s_ - 60.0, t, lamps_at) if lamps_at else 0
+        if lit and k == "wl":
+            return "wc" if lit == 2 else "wb"
+        if lit and k in ("wd", "wm") and t < wall_h - .5:
+            return "ws" if lit == 2 or k == "wm" else k
+        return k
+
+    def base(s_, t, px):
         x = s_ - 60.0
         u = (x + 100 * S) % (2 * S)
         if t > wall_h - .35:
@@ -430,7 +460,7 @@ def elite_room(key, name):
     a = BArt(pal)
     c = B.cam(a, CAM_H, HZ, 150)
     a.cam = c
-    back_wall(a, c)
+    back_wall(a, c, lamps_at=lamp_xs(((DOOR_X, 1.8),)))
     emblem_door(a, c, DOOR_X)
     lamps(a, c, skip=((DOOR_X, 1.8),))
     # the court: its far line just in front of the enemy, its middle between the two pads
