@@ -33,6 +33,7 @@ script @HEART@_EventScript_Ring {
     fadescreenswapbuffers(FADE_TO_WHITE)
 @REMOVE@
     setflag(FLAG_RECEIVED_ALPH_KEY)
+    setmetatile(8, 6, 0x3C9, FALSE)    // the light goes out: the chambers' plain floor
     special(DrawWholeMapView)
     clearflag(FLAG_TEMP_13)
     addobject(LOCALID_HEART_KEY)

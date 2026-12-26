@@ -50,6 +50,12 @@ CHAMBERS = [  # east to west, as the Ruins run; the order the test wakes them in
     ("Monean", "A?"), ("Liptoo", "CDHOU"), ("Weepth", "NSEI"), ("Dilford", "PLJRQ"),
     ("Scufib", "YTGFK"), ("Rixy", "VWXMB"), ("Viapois", "Z!"),
 ]
+CONST = open(os.path.join(WT, "include/constants/tanoby_unown.h")).read()
+MT = {n: int(v, 16) for n, v in re.findall(r"METATILE_TANOBY_(\w+)\s+(0x[0-9A-Fa-f]+)", CONST)}
+_SRC = open(os.path.join(WT, "src/tanoby_delta.c")).read()
+NICHE_X = [int(v) for v in re.search(r"sNicheX\[\] = \{([^}]*)\}", _SRC).group(1).split(",")]
+TABLETS = [[tuple(map(int, p)) for p in re.findall(r"\{(\d+), (\d+)\}", l)] for l in
+           re.search(r"sTabletCells\[NUM_SEVII_CHAMBERS\]\[5\]\[2\] =\s*\{(.*?)\n\};", _SRC, re.S).group(1).splitlines() if "//" in l]
 TALKS = ["Alph", "Solaceon", "wish", "grandmother", "hum", "oldest", "west end", "middle slab"]
 log = ES.log
 
@@ -206,6 +212,11 @@ def main(rom):
         g.e.frames(60)
         log(not g.busy() and not g.flag("FLAG_UNOWN_%s_AWAKE" % name.upper()) and cy in g.ids(),
             "%s with %d of %d letters: asleep, Cynthia here" % (name, len(letters) - 1, len(letters)))
+        k = ((len(letters) - 1) * 6 + len(letters) // 2) // len(letters)
+        lit = [g.metatile(x, 1) & 0x3FF == MT["NICHE_LIT_FIRST"] + n for x in NICHE_X]
+        log(lit == [True] * k + [False] * (6 - k) and all(g.metatile(x, 0) & 0x3FF == MT["NICHE_LIT_TOP"] for x in NICHE_X[:k])
+            and not any(g.metatile(x, y) & 0x3FF == MT["TABLET_FIRST"] + L[c] for (x, y), c in zip(TABLETS[n], letters)),
+            "%s: %d of 6 niches lit, no tablets yet" % (name, k))
         g.put_unown(letters, slot)
         slot += len(letters)
         g.warpto(f, 0)
@@ -220,13 +231,16 @@ def main(rom):
         g.warpto(f, 0)
         e.frames(60)
         log(not g.busy(), "%s doesn't wake twice" % name)
+        log(all(g.metatile(x, 1) & 0x3FF == MT["NICHE_LIT_FIRST"] + n for x in NICHE_X)
+            and all(g.metatile(x, y) & 0x3FF == MT["TABLET_FIRST"] + L[c] for (x, y), c in zip(TABLETS[n], letters)),
+            "%s awake: every niche lit, a tablet for each of %s" % (name, letters))
         if name == "Monean":
             g.warpto("SevenIsland_TanobyRuins", 0)
             log(C not in g.ids(), "Cynthia has left the Ruins' doorstep for the chambers")
 
     # ---- Viapois: the slab has sunk; walk down it
     f = chamber("Viapois")
-    log(g.metatile(11, 7) & 0x3FF == 0x3A6, "Viapois's middle slab has sunk (%#x)" % g.metatile(11, 7))
+    log(g.metatile(11, 7) & 0x3FF == MT["WAY_DOWN"], "Viapois's middle slab has sunk (%#x)" % g.metatile(11, 7))
     g.shot("05_viapois")
     g.warp_at(f, (11, 8))
     g.press("UP", hold=16, after=20)
@@ -235,6 +249,7 @@ def main(rom):
             break
         e.frames(20)
     log(g.at("SevenIsland_TanobyRuins_Heart"), "the steps lead down to the Heart")
+    log(g.metatile(8, 6) & 0x3FF == MT["LIGHT"], "the light shines in the middle of the Heart (%#x)" % g.metatile(8, 6))
 
     # ---- the Heart: the ring
     for _ in range(20):
@@ -249,6 +264,7 @@ def main(rom):
     ids = g.ids()
     log(g.flag("FLAG_RECEIVED_ALPH_KEY") and g.has_key(), "the ring leaves the Alph Key: " + t[-200:])
     log(not any(u in ids for u in unown), "the Unown have gone (%s)" % ids)
+    log(g.metatile(8, 6) & 0x3FF == 0x3C9, "and the light has gone out (%#x)" % g.metatile(8, 6))
     log(localid("SevenIsland_TanobyRuins_Heart", "LOCALID_HEART_CYNTHIA") not in ids, "Cynthia has gone back")
     log("Delta" in t, "Cynthia points at Tanoby Delta")
     g.warpto("SevenIsland_TanobyRuins_Heart", 0)
