@@ -66,7 +66,7 @@ By the owner, in `TODO.md`, the region map tagger or on 16 December 2026:
   after Holon and after Choi.
 - Pak, the Battle Park, Villa de Pula and Battle Resort are all in Tosa, so none of them is in this plan. The ribbon syndicate and contests go to Battle Resort, so Tiksi gets neither.
 - The Battle Park opens after Tiksi.
-- Regigigas sleeps in Snowpoint Temple, in Sinnoh itself.
+- Regigigas sleeps under the Tiksi Temple, and is met in its hall after Matt, with all five giants in the party (the owner's go-ahead, 26 December 2026; this used to say Snowpoint Temple, in Sinnoh).
 - The designs of the four towns and the five Regi rooms were approved earlier. This plan keeps them and builds round them.
 - The new dungeons, Mt. Drake's purple caves, the dry look and "Outsider" (see "Choices for the owner").
 
@@ -715,7 +715,9 @@ The story from `story_plan.md` section 6 (Matt, Shelly and the giants), over pha
 Check before rerunning a phase installer on the maps G10 touched (Route 401, Mt. Drake 1F, 2F, 4F, the North Face, the Peak,
 Drake Base Camp, Ube City, the West Face, Rimba Wood, Route 403, the Mural Hall, the Lodge and the Temple): their
 scripts and objects were edited by hand. The Ines and Peak scenes run on arrival (ON_FRAME with a position check),
-because a door warp walks the player off the square a coord event would sit on.
+because a door warp walks the player off the square a coord event would sit on. Regigigas was added afterwards, in the
+Temple hall (Lv 78, `FLAG_CAUGHT_REGIGIGAS`), and the five giants now come back until caught (`FLAG_CAUGHT_REGI*`); see
+"As built in G10". `dev_scripts/tiksi_maps/gen_tiksi_maps.py` is out of date for the giants' chambers: don't rerun it.
 
 ## Smaller questions
 

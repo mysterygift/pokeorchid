@@ -309,17 +309,24 @@ def install():
     print({k: hex(x) for k, x in d.names.items() if not k.startswith('dune') or k == 'dune 0000'})
 
 
+def installed_room(n, N=None):
+    """room n as installed, objects and all: -> (floor, people, item balls, cracks, dunes, boulders, way in, square below the far door, soft)"""
+    import json
+    from tk import ROOT, layout
+    N = N or tiles().installed('regolis_shrine'); lo = N['dune 0000']
+    l, v = layout(f'RegolisShrine_Room{n}'); w = l['width']; m = json.load(open(f'{ROOT}/data/maps/RegolisShrine_Room{n}/map.json')); at = {(i % w, i // w): c for i, c in enumerate(v)}
+    floor = {p for p, c in at.items() if not c >> 10 & 3 and c >> 12 == 3}; dunes = {p: ((at[p] & 1023) - lo) for p in floor if lo <= at[p] & 1023 < lo + CHANNELS * 12}; dunes = {p: (k // 12, bool(k // 6 % 2)) for p, k in dunes.items()}
+    cracks = {p: (at[p] & 1023) - N['crack 0'] for p in floor if N['crack 0'] <= at[p] & 1023 < N['crack 0'] + CHANNELS}; soft = {p for p in floor if at[p] & 1023 == N['soft']}
+    obs = m['object_events']; b = [(o['x'], o['y']) for o in obs if o['graphics_id'].endswith('PUSHABLE_BOULDER')]; still = {(o['x'], o['y']) for o in obs} - set(b); balls = {(o['x'], o['y']) for o in obs if o['graphics_id'].endswith('ITEM_BALL')}
+    out, door = [(e['x'], e['y']) for e in m['warp_events']][:2]; goal = (door[0], door[1] + 1)
+    return floor, still, balls, cracks, dunes, b, out, goal, soft
+
+
 def check():
     """reads the installed maps, objects and all, and proves them"""
-    import json, struct
-    from tk import ROOT, layout
-    N = tiles().names; lo = N['dune 0000']
+    N = tiles().installed('regolis_shrine')
     for n in PICK:
-        l, v = layout(f'RegolisShrine_Room{n}'); w = l['width']; m = json.load(open(f'{ROOT}/data/maps/RegolisShrine_Room{n}/map.json')); at = {(i % w, i // w): c for i, c in enumerate(v)}
-        floor = {p for p, c in at.items() if not c >> 10 & 3 and c >> 12 == 3}; dunes = {p: ((at[p] & 1023) - lo) for p in floor if lo <= at[p] & 1023 < lo + CHANNELS * 12}; dunes = {p: (k // 12, bool(k // 6 % 2)) for p, k in dunes.items()}
-        cracks = {p: (at[p] & 1023) - N['crack 0'] for p in floor if N['crack 0'] <= at[p] & 1023 < N['crack 0'] + CHANNELS}; soft = {p for p in floor if at[p] & 1023 == N['soft']}
-        obs = m['object_events']; b = [(o['x'], o['y']) for o in obs if o['graphics_id'].endswith('PUSHABLE_BOULDER')]; still = {(o['x'], o['y']) for o in obs} - set(b); balls = {(o['x'], o['y']) for o in obs if o['graphics_id'].endswith('ITEM_BALL')}
-        out, door = [(e['x'], e['y']) for e in m['warp_events']][:2]; goal = (door[0], door[1] + 1)
+        floor, still, balls, cracks, dunes, b, out, goal, soft = installed_room(n, N)
         for k in (still, still - balls):
             z = Maze(floor, k, cracks, dunes, b, out, goal, soft); a = z.solve(200000)
             assert a and a[3], (n, 'could trap somebody'); assert out in z.region(goal, z.open, z.boulders), (n, 'no way back'); print(f'room {n}: {a[0]} pushes, the sand turns {sum(x[2] for x in a[1])} times, {a[2]} positions, none of them a trap')

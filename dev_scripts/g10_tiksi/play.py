@@ -1,5 +1,7 @@
 """G10 headless proof: Matt, Shelly and the giants (story_plan.md, section 6, Tiksi beats 1 to 16), in the order the
-player meets them; then G14 (section 9, "How you find it"): Stern's invitation, his map, and his voyages to Holon and back.
+player meets them; then G14 (section 9, "How you find it"): Stern's invitation, his map, and his voyages to Holon and back; then Regigigas in the Temple hall (b21), with five party Pokemon turned into the
+giants by hand and a Master Ball put in the bag; then each of the five giants beaten, met again, and caught (b22); then
+Regolis Shrine room 1 and Frigo Cave room 2 played in the game as their checkers (dev_scripts/tiksi/regolis.py, frigo.py) answer them (b23, b24).
 FROM=n starts at the n-th beat, ONLY=b3,b14 runs only those (the skipped beats' flags are set). Build a harness ROM in an APFS clone (see dev_scripts/g9_silph_office/play.py), then with the Pillow venv:
 
     G10_ROOT=<built clone> <venv python> dev_scripts/g10_tiksi/play.py <dir>/h
@@ -56,8 +58,9 @@ FLAGS = ["FLAG_HIDE_ROUTE401_CRATE_GRUNTS", "FLAG_TIKSI_INES_TOLD", "FLAG_TIKSI_
          "FLAG_HIDE_MT_DRAKE_1F_GRUNTS", "FLAG_TEAM_TORRENT_FINISHED", "FLAG_SYS_TIKSI_STORY_CLEAR", "FLAG_CAUGHT_MERAPURA",
          "FLAG_DEFEATED_REGIELEKI", "FLAG_DEFEATED_REGISTEEL", "FLAG_DEFEATED_REGIROCK", "FLAG_DEFEATED_REGICE",
          "FLAG_DEFEATED_REGIDRAGO", "FLAG_TIKSI_LENT_SNEASLER", "FLAG_UBE_SILPH_IMPOSTOR_FLED", "FLAG_LODGE_PRESIDENT_FREED",
-         "FLAG_TIKSI_SAW_MURALS", "FLAG_SYS_POKEDEX_GET", "FLAG_STERN_INVITED", "FLAG_VOYAGE_HOLON", "FLAG_SYS_GAME_CLEAR"]
-TRAINERS = ["TRAINER_GUARDIAN_GAVANI", "TRAINER_GUARDIAN_FERRUM", "TRAINER_GUARDIAN_REGOLIS", "TRAINER_GUARDIAN_FRIGO",
+         "FLAG_TIKSI_SAW_MURALS", "FLAG_SYS_POKEDEX_GET", "FLAG_STERN_INVITED", "FLAG_VOYAGE_HOLON", "FLAG_SYS_GAME_CLEAR",
+         "FLAG_CAUGHT_REGIGIGAS"] + ["FLAG_%s_REGI%s" % (k, n) for k in ("CAUGHT", "HIDE") for n in ("ROCK", "CE", "STEEL", "ELEKI", "DRAGO")]
+TRAINERS = ["TRAINER_BODIL", "TRAINER_ROLF", "TRAINER_GUARDIAN_GAVANI", "TRAINER_GUARDIAN_FERRUM", "TRAINER_GUARDIAN_REGOLIS", "TRAINER_GUARDIAN_FRIGO",
             "TRAINER_GUARDIAN_DRAKE", "TRAINER_TORRENT_DRAKE_1", "TRAINER_TORRENT_DRAKE_2", "TRAINER_TORRENT_DRAKE_3",
             "TRAINER_TORRENT_DRAKE_4", "TRAINER_TORRENT_DRAKE_5", "TRAINER_TORRENT_DRAKE_9", "TRAINER_TORRENT_DRAKE_10",
             "TRAINER_BRINE", "TRAINER_SILPH_IMPOSTOR_UBE", "TRAINER_SILPH_IMPOSTOR_LODGE", "TRAINER_TORRENT_NORTH_1",
@@ -66,7 +69,9 @@ OTHER = ["sizeof(struct Pokemon)", "sizeof(struct BattlePokemon)", "offsetof(str
          "offsetof(struct BattlePokemon, status1)", "offsetof(struct BattlePokemon, pp)", "offsetof(struct BattlePokemon, species)",
          "SPECIES_MERAPURA", "offsetof(struct SaveBlock1, vars)", "VAR_TIKSI_STORY - VARS_START", "VAR_REPEL_STEP_COUNT - VARS_START",
          "offsetof(struct SaveBlock1, bag.keyItems)", "BAG_KEYITEMS_COUNT", "offsetof(struct SaveBlock2, encryptionKey)",
-         "ITEM_IMPORT_LICENSE"] + ["FLAG_BADGE0%d_GET" % i for i in range(1, 9)]
+         "ITEM_IMPORT_LICENSE", "SPECIES_REGIROCK", "SPECIES_REGICE", "SPECIES_REGISTEEL", "SPECIES_REGIELEKI",
+         "SPECIES_REGIDRAGO", "SPECIES_REGIGIGAS", "ITEM_MASTER_BALL", "offsetof(struct SaveBlock1, bag.pokeBalls)",
+         "BAG_POKEBALLS_COUNT", "B_OUTCOME_WON", "B_OUTCOME_RAN", "B_OUTCOME_CAUGHT"] + ["FLAG_BADGE0%d_GET" % i for i in range(1, 9)]
 NAMES = FLAGS + ["TRAINER_FLAGS_START + " + t for t in TRAINERS] + OTHER
 C = dict(zip(NAMES, constants(NAMES)))
 F = lambda n: C[n]
@@ -265,6 +270,77 @@ def key_item(item, give=True):
         e.write(a + 4 * slots.index(0), struct.pack("<HH", item, 1 ^ k))
     elif not give and item in slots:
         e.write(a + 4 * slots.index(item), struct.pack("<HH", 0, k))
+
+
+def pocket_item(item, n, pocket="pokeBalls"):
+    """n of item into a pocket"""
+    k = struct.unpack("<H", e.read(e.r32("gSaveBlock2Ptr") + C["offsetof(struct SaveBlock2, encryptionKey)"], 2))[0]
+    a = g.sb1() + C["offsetof(struct SaveBlock1, bag.%s)" % pocket]
+    slots = [struct.unpack_from("<H", e.read(a + 4 * i, 2))[0] for i in range(C["BAG_POKEBALLS_COUNT"])]
+    i = slots.index(item) if item in slots else slots.index(0)
+    e.write(a + 4 * i, struct.pack("<HH", item, n ^ k))
+
+
+# the order of a box Pokemon's four 12-byte blocks, by personality % 24 (block 0 holds the species)
+SUBOFF0 = [0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 2, 3, 1, 1, 2, 3, 2, 3, 1, 1, 2, 3, 2, 3]
+PARTY0 = []
+
+
+def party(species):
+    """the party as it was, then a copy of its first Pokemon as each of species (decrypted, species set, re-encrypted)"""
+    base = e.sym("gParties")
+    if not PARTY0:
+        PARTY0.append(e.r8("gPartiesCount"))
+        PARTY0.append(e.read(base, MON))
+    b0 = bytearray(PARTY0[1])
+    pid, ot = struct.unpack_from("<II", b0, 0)
+    key = pid ^ ot
+    words = [struct.unpack_from("<I", b0, 32 + 4 * i)[0] ^ key for i in range(12)]
+    w0 = SUBOFF0[pid % 24] * 3
+    for n, sp in enumerate(species):
+        w = list(words)
+        w[w0] = (w[w0] & ~0x7FF) | sp
+        b = bytearray(b0)
+        struct.pack_into("<H", b, 28, sum((x & 0xFFFF) + (x >> 16) for x in w) & 0xFFFF)
+        for i, x in enumerate(w):
+            struct.pack_into("<I", b, 32 + 4 * i, x ^ key)
+        e.write(base + (1 + n) * MON, bytes(b))
+    e.w8("gPartiesCount", 1 + len(species))
+
+
+def in_battle():
+    return e.r32("gMain+4") & ~1 == e.sym("BattleMainCB2") & ~1
+
+
+def action_menu():
+    """the player's action menu (as dev_scripts/g17_legends/play.py tells it)"""
+    return e.r32("gBattlerControllerFuncs") & ~1 == e.sym("OrchidActionCursorMove") + 0x3C
+
+
+def battle_menu(n=120):
+    """A until the battle's action menu is up; the text on the way is kept in SEEN"""
+    del SEEN[:]
+    for _ in range(n):
+        t = g.text()
+        if t and (not SEEN or SEEN[-1] != t):
+            SEEN.append(t)
+        if in_battle() and action_menu():
+            e.frames(10)
+            return True
+        e.press("A" if not in_battle() else "B", after=20)
+    return False
+
+
+def battle_out(n=300):
+    """B through the end of a battle and what follows it, until the field is free; the text is kept in SEEN"""
+    for _ in range(n):
+        t = g.text()
+        if t and (not SEEN or SEEN[-1] != t):
+            SEEN.append(t)
+        if overworld() and not locked():
+            return True
+        e.press("B", after=20)
+    return False
 
 
 def menu_up():
@@ -704,7 +780,288 @@ def b20():
     log(ok and here("WavebreakTown") and not said("a house in Corral City"), "from Furong again, straight to Wavebreak: no second invitation")
 
 
-BEATS = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b14, b15, b17, b18, b19, b20]
+# ---------------------------------------------------------------- Regigigas (the owner's go-ahead, 26 Dec 2026)
+GIANTS = ["SPECIES_REGIROCK", "SPECIES_REGICE", "SPECIES_REGISTEEL", "SPECIES_REGIELEKI", "SPECIES_REGIDRAGO"]
+KING = (12, 4)
+
+
+def king():
+    """Regigigas is out this visit (FLAG_TEMP_16 clear)"""
+    return not g.flag(0x16)
+
+
+def rings():
+    """read the five rings from the south (the follower behind), already facing them: A only, as a step would walk on"""
+    ok = walk("TiksiTemple_Hall", (12, 23))
+    g.step("UP")
+    ok = ok and at() == (12, 22)
+    g.press("A", after=40)
+    drive("rings", lambda: True)
+    return ok, " | ".join(dict.fromkeys(" ".join(t.split()) for t in SEEN))
+
+
+def b21():
+    """Regigigas at the back of the hall, after Matt, only with all five giants in the party"""
+    warp("TiksiTemple_Hall", 0)
+    ok, t = rings()
+    log(ok and "If all five wake together, the king wakes" in t, "the five rings in the floor: %r" % t[:90])
+    log(not king() and not said("Balls began to shake"), "your own party: no king")
+    party([C[s] for s in GIANTS[:4]])
+    warp("TiksiTemple_Hall", 0)
+    log(not king() and not said("Balls began to shake"), "four of the five giants: still no king (party %d)" % e.r8("gPartiesCount"))
+    party([C[s] for s in GIANTS])
+    setflag(F("FLAG_SYS_TIKSI_STORY_CLEAR"), False)
+    warp("TiksiTemple_Hall", 0)
+    log(not king() and not said("Balls began to shake"), "all five, but Matt not yet beaten: no king")
+    setflag(F("FLAG_SYS_TIKSI_STORY_CLEAR"))
+    warp("TiksiTemple_Hall", 0)
+    log(king() and said("Balls began to shake", "beyond the pool"), "all five: your Poke Balls shake, and the king is there (%s)" % SEEN)
+    ok = walk("TiksiTemple_Hall", (12, 5))
+    log(ok and obj_at(*KING), "Regigigas beyond the pool")
+    g.shot("21_regigigas")
+    DRIVE_SPECIES[:] = []
+    talk_to("UP")
+    n = drive("regigigas", lambda: True, limit=3000, quiet=60)
+    log(ok and n == 1 and DRIVE_SPECIES[:1] == [C["SPECIES_REGIGIGAS"]] and e.r8("gBattleOutcome") == C["B_OUTCOME_WON"],
+        "it can be battled: Regigigas, Lv 78 (%s, outcome %d)" % (DRIVE_SPECIES, e.r8("gBattleOutcome")))
+    log(said("sank back down under the hall") and not obj_at(*KING) and not g.flag(F("FLAG_CAUGHT_REGIGIGAS")),
+        "beaten: it sinks away, not caught")
+    warp("TiksiTemple_Hall", 0)
+    log(king() and walk("TiksiTemple_Hall", (12, 5)) and obj_at(*KING), "and it's back on the next visit")
+    talk_to("UP")
+    up = battle_menu()
+    g.shot("21_regigigas_battle")
+    for _ in range(300):                          # Run, again if it fails, until the field is back
+        t = g.text()
+        if t and (not SEEN or SEEN[-1] != t):
+            SEEN.append(t)
+        if overworld() and not locked():
+            break
+        if in_battle() and action_menu():
+            e.w8("gActionSelectionCursor", 3)
+            e.frames(4)
+            e.press("A", after=60)
+        else:
+            e.press("B", after=20)
+    log(up and e.r8("gBattleOutcome") == C["B_OUTCOME_RAN"] and said("sank back down") and not obj_at(*KING)
+        and not g.flag(F("FLAG_CAUGHT_REGIGIGAS")), "run from: it sinks away (outcome %d)" % e.r8("gBattleOutcome"))
+    warp("TiksiTemple_Hall", 0)
+    log(king() and walk("TiksiTemple_Hall", (12, 5)) and obj_at(*KING), "and it's back again on the next visit")
+    pocket_item(C["ITEM_MASTER_BALL"], 1)
+    talk_to("UP")
+    up = battle_menu()
+    e.w16("gLastUsedBall", C["ITEM_MASTER_BALL"])
+    e.press("R", after=60)
+    battle_out(600)
+    log(up and e.r8("gBattleOutcome") == C["B_OUTCOME_CAUGHT"] and g.flag(F("FLAG_CAUGHT_REGIGIGAS")) and not obj_at(*KING),
+        "a Master Ball catches it (outcome %d)" % e.r8("gBattleOutcome"))
+    warp("TiksiTemple_Hall", 0)
+    quiet = not king() and not said("Balls began to shake")
+    ok, t = rings()
+    log(quiet and ok and "cold and quiet" in t,
+        "caught: never again, and the rings are quiet: %r" % t[:70])
+    if PARTY0:
+        e.w8("gPartiesCount", PARTY0[0])
+
+
+# ---------------------------------------------------------------- the giants come back (the owner, 26 Dec 2026)
+CHAMBERS = [("RegolisShrine", "ROCK"), ("FrigoCave", "CE"), ("FerrumShrine", "STEEL"), ("GavaniPath", "ELEKI"),
+            ("MtDrakeSummit", "DRAGO")]
+
+
+def regi_square(folder):
+    m = json.load(open(os.path.join(WT, "data", "maps", folder, "map.json")))
+    o = next(o for o in m["object_events"] if "REGI" in o["graphics_id"])
+    return o["x"], o["y"]
+
+
+def face_regi(folder):
+    x, y = regi_square(folder)
+    ok = walk(folder, (x, y + 1))
+    talk_to("UP")
+    return ok
+
+
+def b22():
+    """the five giants: beaten or run from, back next visit; caught, gone for good (Regidrago's way opens once)"""
+    for folder, n in CHAMBERS:
+        sp = "SPECIES_REGI" + n
+        setflag(F("FLAG_DEFEATED_REGI" + n), False)
+        setflag(F("FLAG_CAUGHT_REGI" + n), False)
+        warp(folder, 0)
+        there = lambda: not g.flag(F("FLAG_HIDE_REGI" + n)) and obj_at(*regi_square(folder))
+        ok = walk(folder, (regi_square(folder)[0], regi_square(folder)[1] + 1))
+        log(ok and there(), "%s: Regi%s is there" % (folder, n.lower()))
+        DRIVE_SPECIES[:] = []
+        talk_to("UP")
+        f = drive("regi_" + n, lambda: True, limit=3000, quiet=60)
+        log(f == 1 and DRIVE_SPECIES[:1] == [C[sp]] and e.r8("gBattleOutcome") == C["B_OUTCOME_WON"]
+            and g.flag(F("FLAG_DEFEATED_REGI" + n)) and not g.flag(F("FLAG_CAUGHT_REGI" + n)) and not there(),
+            "beaten: gone for now, faced but not caught (outcome %d)" % e.r8("gBattleOutcome"))
+        if n == "DRAGO":
+            log(said("slid open") and metatile(8, 4) == 0x24E, "the first time, the way to the Temple opens")
+        warp(folder, 0)
+        log(face_regi(folder) and obj_at(*regi_square(folder)), "come back: it's there again")
+        if n in ("ROCK", "DRAGO"):
+            up = battle_menu()
+            for _ in range(300):                      # Run, again if it fails, until the field is back
+                t = g.text()
+                if t and (not SEEN or SEEN[-1] != t):
+                    SEEN.append(t)
+                if overworld() and not locked():
+                    break
+                if in_battle() and action_menu():
+                    e.w8("gActionSelectionCursor", 3)
+                    e.frames(4)
+                    e.press("A", after=60)
+                else:
+                    e.press("B", after=20)
+            log(up and e.r8("gBattleOutcome") == C["B_OUTCOME_RAN"] and not there() and not g.flag(F("FLAG_CAUGHT_REGI" + n)),
+                "run from: gone for now (outcome %d)" % e.r8("gBattleOutcome"))
+            warp(folder, 0)
+            log(face_regi(folder) and obj_at(*regi_square(folder)), "come back: there again")
+        pocket_item(C["ITEM_MASTER_BALL"], 1)
+        up = battle_menu()
+        e.w16("gLastUsedBall", C["ITEM_MASTER_BALL"])
+        e.press("R", after=60)
+        battle_out(600)
+        log(up and e.r8("gBattleOutcome") == C["B_OUTCOME_CAUGHT"] and g.flag(F("FLAG_CAUGHT_REGI" + n)) and not there()
+            and (n != "DRAGO" or not said("slid open")), "a Master Ball catches it (outcome %d)%s" %
+            (e.r8("gBattleOutcome"), ", and the way doesn't open twice" if n == "DRAGO" else ""))
+        warp(folder, 0)
+        walk(folder, (regi_square(folder)[0], regi_square(folder)[1] + 2))
+        log(not there() and g.flag(F("FLAG_DEFEATED_REGI" + n)) and (n != "DRAGO" or metatile(8, 4) == 0x24E),
+            "caught: never comes back%s" % (" and the way stays open" if n == "DRAGO" else ""))
+
+
+# ---------------------------------------------------------------- the puzzle rooms, as their checkers answer them (26 Dec 2026)
+DIR = {(0, -1): "UP", (0, 1): "DOWN", (-1, 0): "LEFT", (1, 0): "RIGHT"}
+
+
+def settle(n=40):
+    """wait for the player to stop: sliding, pushing, the sand moving"""
+    last, same = None, 0
+    for _ in range(n * 4):
+        e.frames(6)
+        p = at()
+        same = same + 1 if p == last and not locked() else 0
+        last = p
+        if same >= 4:
+            return p
+    return last
+
+
+def bfs(ground, a, b):
+    """the steps from a to b over ground"""
+    prev, q = {a: None}, [a]
+    while q:
+        c = q.pop(0)
+        if c == b:
+            break
+        for d in DIR:
+            n = (c[0] + d[0], c[1] + d[1])
+            if n in ground and n not in prev:
+                prev[n] = (c, d)
+                q.append(n)
+    if b not in prev:
+        return None
+    out = []
+    while prev[b]:
+        b, d = prev[b]
+        out.append(d)
+    return out[::-1]
+
+
+def b23():
+    """Regolis Shrine room 1, walked in the game: the checker's answer, push by push, then out by the far door"""
+    sys.path.insert(0, os.path.join(WT, "dev_scripts", "tiksi"))
+    import regolis
+    floor, still, balls, cracks, dunes, b, out, goal, soft = regolis.installed_room(1)
+    z = regolis.Maze(floor, still, cracks, dunes, b, out, goal, soft)
+    pushes, answer, states, safe = z.solve(200000)
+    setvar("VAR_REPEL_STEP_COUNT", 250)
+    setflag(T("TRAINER_BODIL"))                       # beaten, so he doesn't walk over
+    ok = warp("RegolisShrine_Room1", 0) and at() == out
+    stones = set(b)
+    for p, to, turned in answer:
+        d = (to[0] - p[0], to[1] - p[1])
+        me = (p[0] - d[0], p[1] - d[1])
+        way = bfs(z.walls(frozenset(stones))[1] - stones, at(), me)
+        for step in way or []:
+            g.step(DIR[step])
+            settle()
+        g.step(DIR[d])
+        settle()
+        stones = stones - {p} | {to}
+        ok = ok and way is not None and obj_at(*to) and at() == me       # the game leaves you where you pushed from
+        if not ok:
+            log(False, "push %s -> %s: at %s, boulder there %s" % (p, to, at(), obj_at(*to)))
+            g.shot("23_regolis_stuck")
+            break
+    way = bfs(z.walls(frozenset(stones))[1] - stones, at(), goal) if ok else None
+    for step in way or []:
+        g.step(DIR[step])
+        settle()
+    g.shot("23_regolis_door")
+    drive("regolis_door", lambda: True)                # the room's last square: the sand runs out for good
+    ran_out = said("last of the sand runs out")
+    g.step("UP")
+    settle()
+    e.frames(120)
+    g.idle()
+    log(ok and way is not None and ran_out and here("RegolisShrine_Room2"),
+        "Regolis room 1: the checker's %d pushes work in the game, the sand runs out, and the far door opens on room 2 (%s)" % (pushes, where()))
+
+
+def b24():
+    """Frigo Cave room 2, walked in the game: each pool cracked as its checker answers it, then out by the far door"""
+    sys.path.insert(0, os.path.join(WT, "dev_scripts", "tiksi"))
+    import frigo
+    floor, ice, thin, still, balls, start, goal, gates = frigo.installed_room(2)
+    setvar("VAR_REPEL_STEP_COUNT", 250)
+    setflag(T("TRAINER_ROLF"))
+    ok = warp("FrigoCave_Room2", 0) and at() == start
+    f = set(floor) - set(still) - set(balls)
+    hard = set()
+
+    def go(z, moves):
+        good = True
+        for m in moves:
+            d = {"U": (0, -1), "D": (0, 1), "L": (-1, 0), "R": (1, 0)}[m]
+            here0 = settle()
+            want = z.move(here0, d, frozenset())[0]
+            g.step(DIR[d])
+            got = settle()
+            if got == here0 != want:                  # a press lost while something on the map finished (a gate sinking): once more
+                g.step(DIR[d])
+                got = settle()
+            if got != want:
+                log(False, "Frigo: %s from a slide should stop at %s, stopped at %s (%s)" % (m, want, got, where()))
+                g.shot("24_frigo_stuck")
+                return False
+        return good
+    for k in sorted(set(thin.values())):
+        pool = {p for p, q in thin.items() if q == k}
+        other = {p for p, q in thin.items() if q < k} | {p for p, q in gates.items() if q < k}
+        z = frigo.Slide(f | other, ice, pool)
+        back = frigo.Slide(f | other, ice).solve(at(), start)       # to the room's start, over what has set
+        ok = ok and back is not None and go(frigo.Slide(f | other, ice), back[1])
+        moves = z.solve(start, goal)[1]
+        ok = ok and go(z, moves)
+        hard |= pool
+        log(ok and here("FrigoCave_Room2"), "pool %d: %d moves, every square cracked without falling through" % (k, len(moves)))
+        e.frames(60)
+    z = frigo.Slide(f | set(thin) | set(gates), ice)
+    moves = z.solve(at(), goal)[1] if ok else ""
+    ok = ok and go(z, moves)
+    g.step("UP")
+    settle()
+    e.frames(120)
+    g.idle()
+    log(ok and here("FrigoCave_Room3"), "Frigo room 2: through both pools and out by the far door (%s)" % where())
+
+
+BEATS = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b14, b15, b17, b18, b19, b20, b21, b22, b23, b24]
 # what a skipped beat leaves behind
 SKIP = {b2: ["FLAG_HIDE_ROUTE401_CRATE_GRUNTS"], b3: ["FLAG_DEFEATED_REGIELEKI", "FLAG_TIKSI_INES_TOLD"],
         b5: ["FLAG_UBE_SILPH_IMPOSTOR_FLED", "FLAG_TIKSI_HARU_CALLED"],

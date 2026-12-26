@@ -367,17 +367,28 @@ def install():
     REPLACE.add('FrigoCave'); write_map('FrigoCave', g, col)
 
 
+def installed_room(n, N=None):
+    """room n as installed, with everybody in it: -> (floor, ice, thin {square: pool}, people, item balls, way in, square below the far door,
+    gates {square: pool}), as prove() takes them"""
+    import json
+    from tk import ROOT, layout
+    N = N or tiles().installed('frigo_cave'); T0 = N['thin 0']
+    name = f'FrigoCave_Room{n}'; l, v = layout(name); w = l['width']; m = json.load(open(f'{ROOT}/data/maps/{name}/map.json')); at = {(i % w, i // w): c for i, c in enumerate(v)}
+    walk = {p for p, c in at.items() if not c >> 10 & 3 and c >> 12 == 3}; ice = {p for p in walk if at[p] & 1023 == GLIDE}; thin = {p: (at[p] & 1023) - T0 for p in walk if T0 <= at[p] & 1023 < T0 + LAKES}
+    gates = {p: ((c & 1023) - N['curtain top 0']) // 2 for p, c in at.items() if N['curtain top 0'] <= c & 1023 < N['curtain top 0'] + 2 * LAKES}
+    balls = {(o['x'], o['y']) for o in m['object_events'] if o['graphics_id'].endswith('ITEM_BALL')}; still = {(o['x'], o['y']) for o in m['object_events']} - balls
+    a, b = [(e['x'], e['y']) for e in m['warp_events']][:2]
+    return walk - ice - set(thin), ice, thin, still, balls, a, (b[0], b[1] + 1), gates
+
+
 def check():
     """reads the installed maps, with everybody in them, and proves them"""
-    import json, struct
+    import json
     from tk import ROOT, layout
-    N = tiles().names; T0 = N['thin 0']
+    N = tiles().installed('frigo_cave')
     for n in (1, 2, 3):
-        name = f'FrigoCave_Room{n}'; l, v = layout(name); w = l['width']; m = json.load(open(f'{ROOT}/data/maps/{name}/map.json')); at = {(i % w, i // w): c for i, c in enumerate(v)}
-        walk = {p for p, c in at.items() if not c >> 10 & 3 and c >> 12 == 3}; ice = {p for p in walk if at[p] & 1023 == GLIDE}; thin = {p: (at[p] & 1023) - T0 for p in walk if T0 <= at[p] & 1023 < T0 + LAKES}
-        gates = {p: ((c & 1023) - N['curtain top 0']) // 2 for p, c in at.items() if N['curtain top 0'] <= c & 1023 < N['curtain top 0'] + 2 * LAKES}
-        balls = {(o['x'], o['y']) for o in m['object_events'] if o['graphics_id'].endswith('ITEM_BALL')}; still = {(o['x'], o['y']) for o in m['object_events']} - balls
-        a, b = [(e['x'], e['y']) for e in m['warp_events']][:2]; print(name, prove(name, walk - ice - set(thin), ice, thin, still, balls, a, (b[0], b[1] + 1), gates))
+        name = f'FrigoCave_Room{n}'; l, v = layout(name); w = l['width']
+        floor, ice, thin, still, balls, a, goal, gates = installed_room(n, N); print(name, prove(name, floor, ice, thin, still, balls, a, goal, gates))
         if thin:                                                                             # under every square that can break there must be somewhere to land, and a way up from it
             k, u = layout(f'FrigoCave_Below{n}'); assert (k['width'], k['height']) == (w, l['height']); f = {(i % w, i // w) for i, c in enumerate(u) if not c >> 10 & 3}
             e = json.load(open(f'{ROOT}/data/maps/FrigoCave_Below{n}/map.json')); f -= {(o['x'], o['y']) for o in e['object_events']}; up = e['warp_events'][0]; assert set(thin) <= f, (n, 'no floor under', set(thin) - f)

@@ -133,7 +133,7 @@
 #define FLAG_MET_TEAM_AQUA_HARBOR            0x61
 #define FLAG_MATT_SHIP_DEFEATED              0x62 // Orchid W7: Matt's ship (was FLAG_TV_EXPLAINED)
 #define FLAG_MARLIN_OFFICE_REACHED           0x63 // Orchid W7: the player has been up to Unit 1's office, so its crane stays clear of the stairs (was FLAG_MAUVILLE_GYM_BARRIERS_STATE)
-#define FLAG_MOSSDEEP_GYM_SWITCH_1           0x64 // FREE - vanilla: Leftover from the RS version of Mossdeep Gym, functionally unused
+#define FLAG_CAUGHT_REGIGIGAS                0x64 // Orchid: Regigigas caught in the Tiksi Temple hall, so it never comes back (was FLAG_MOSSDEEP_GYM_SWITCH_1)
 #define FLAG_MARLIN_POWER_LIGHTS             0x65 // Orchid W7: Unit 3's panel: the lights take power (was FLAG_MOSSDEEP_GYM_SWITCH_2)
 #define FLAG_MARLIN_POWER_LIFT               0x66 // Orchid W7: Unit 3's panel: the goods lift takes power (was FLAG_MOSSDEEP_GYM_SWITCH_3)
 #define FLAG_MARLIN_POWER_SHUTTER            0x67 // Orchid W7: Unit 3's panel: the shutter to Unit 1 takes power (was FLAG_MOSSDEEP_GYM_SWITCH_4)
@@ -144,21 +144,21 @@
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A
 #define FLAG_LODGE_PRESIDENT_FREED           0x6B // G9: the real President freed at the Snowbound Lodge (was FLAG_RECEIVED_HM_ROCK_SMASH)
 #define FLAG_WHITEOUT_TO_LAVARIDGE           0x6C // Set after defeating Flannery, so the player can't white out from poison before receiving Go Goggles
-#define FLAG_RECEIVED_HM_FLASH               0x6D // FREE
-#define FLAG_RECEIVED_HM_FLY                 0x6E // FREE
+#define FLAG_CAUGHT_REGIROCK                 0x6D // Orchid: Regirock caught, so it never comes back; beaten or run from, it's back next visit (was FLAG_RECEIVED_HM_FLASH)
+#define FLAG_CAUGHT_REGICE                   0x6E // Orchid: Regice caught, so it never comes back; beaten or run from, it's back next visit (was FLAG_RECEIVED_HM_FLY)
 #define FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT  0x6F
 #define FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE  0x70
-#define FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE 0x71 // FREE - vanilla: Unused Flag. Used in R/S to indicate whether player defeated or caught Groudon/Kyogre in Cave of Origin.
+#define FLAG_CAUGHT_REGISTEEL                0x71 // Orchid: Registeel caught, so it never comes back; beaten or run from, it's back next visit (was FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE)
 #define FLAG_SCOTT_CALL_BATTLE_FRONTIER      0x72 // Used in order to activate a phone call from Scott, inviting the player to the SS Tidal.
 #define FLAG_BURA_LIBRARY_TRADE_DONE         0x73 // Orchid G4: the reader in the Bura library has traded her Natu (was FLAG_RECEIVED_METEORITE)
 #define FLAG_ADVENTURE_STARTED               0x74 // RECEIVED Pokédex.
 #define FLAG_DEFEATED_MAGMA_SPACE_CENTER     0x75 // Set when Team Magma is defeated at Mossdeep's Space Center.
-#define FLAG_MET_HIDDEN_POWER_GIVER          0x76 // FREE
+#define FLAG_CAUGHT_REGIELEKI                0x76 // Orchid: Regieleki caught, so it never comes back; beaten or run from, it's back next visit (was FLAG_MET_HIDDEN_POWER_GIVER)
 
 #define FLAG_CANCEL_BATTLE_ROOM_CHALLENGE    0x77
 
 #define FLAG_LANDMARK_MIRAGE_TOWER           0x78
-#define FLAG_RECEIVED_TM_BRICK_BREAK         0x79 // FREE
+#define FLAG_CAUGHT_REGIDRAGO                0x79 // Orchid: Regidrago caught, so it never comes back; beaten or run from, it's back next visit (was FLAG_RECEIVED_TM_BRICK_BREAK)
 #define FLAG_RECEIVED_HM_SURF                0x7A
 #define FLAG_RECEIVED_HM_DIVE                0x7B
 #define FLAG_REGISTER_RIVAL_POKENAV          0x7C // FREE

@@ -7,6 +7,10 @@
 // until the owner picks one (dev_scripts/g10_tiksi/machine.py).
 // Merapura (X11): when the sea comes back, something turns over in the pool. From the next visit on it's there (FLAG_TEMP_13),
 // until it's caught (FLAG_CAUGHT_MERAPURA). Beaten or run from, it sinks away and is back the next time the player comes up.
+// Regigigas (approved by the owner 26 Dec 2026): once Matt is gone, the king sits at the back of the hall, beyond the pool,
+// on any visit when all five giants are in the party (FLAG_TEMP_16 clear), until it's caught (FLAG_CAUGHT_REGIGIGAS).
+// Beaten or run from, it sinks back under the hall and is there again the next time the player comes up with all five.
+// The five-ring emblem in the floor carries the one nudge, the murals' saying.
 mapscripts TiksiTemple_Hall_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_TEMP_11) // Haru
@@ -20,7 +24,19 @@ mapscripts TiksiTemple_Hall_MapScripts {
         } else {
             setflag(FLAG_TEMP_15) // the dead machine
         }
+        call(TiksiTemple_Hall_EventScript_KingCheck)
     }
+    MAP_SCRIPT_ON_RESUME {
+        if (flag(FLAG_SYS_CTRL_OBJ_DELETE)) {
+            specialvar(VAR_RESULT, GetBattleOutcome)
+            if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+                removeobject(LOCALID_TEMPLE_REGIGIGAS)
+            }
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_3, 0: TiksiTemple_Hall_EventScript_KingNudge
+    ]
     MAP_SCRIPT_ON_LOAD {
         call(TiksiTemple_Hall_EventScript_EmptyPool)
     }
@@ -166,6 +182,88 @@ script TiksiTemple_Hall_EventScript_Pool {
     msgbox(format("It sank back down through the mountain to the sea."))
     closemessage
     releaseall
+}
+
+// Regigigas is there (FLAG_TEMP_16 clear) only after Matt, until it's caught, and only with all five giants in the party.
+script TiksiTemple_Hall_EventScript_KingCheck {
+    setflag(FLAG_TEMP_16)
+    if (!flag(FLAG_SYS_TIKSI_STORY_CLEAR) || flag(FLAG_CAUGHT_REGIGIGAS)) {
+        return
+    }
+    checkspecies(SPECIES_REGIROCK)
+    if (var(VAR_RESULT) == FALSE) {
+        return
+    }
+    checkspecies(SPECIES_REGICE)
+    if (var(VAR_RESULT) == FALSE) {
+        return
+    }
+    checkspecies(SPECIES_REGISTEEL)
+    if (var(VAR_RESULT) == FALSE) {
+        return
+    }
+    checkspecies(SPECIES_REGIELEKI)
+    if (var(VAR_RESULT) == FALSE) {
+        return
+    }
+    checkspecies(SPECIES_REGIDRAGO)
+    if (var(VAR_RESULT) == FALSE) {
+        return
+    }
+    clearflag(FLAG_TEMP_16)
+    return
+}
+
+// On arrival, once a visit: with the king there, the five giants know it.
+script TiksiTemple_Hall_EventScript_KingNudge {
+    setvar(VAR_TEMP_3, 1)
+    if (!flag(FLAG_TEMP_16)) {
+        lockall
+        playse(SE_M_EARTHQUAKE)
+        call(TiksiTemple_Hall_EventScript_Shake)
+        msgbox(format("Your Poké Balls began to shake. Something beyond the pool is answering."))
+        closemessage
+        releaseall
+    }
+}
+
+// The five-ring emblem in the floor of the hall
+script TiksiTemple_Hall_EventScript_Rings {
+    if (flag(FLAG_CAUGHT_REGIGIGAS)) {
+        msgbox(format("Five stone rings, set round a sixth. The stone is cold and quiet now."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Five stone rings, set round a sixth, like the five giants round their king on the mural.\pIf all five wake together, the king wakes."), MSGBOX_SIGN)
+    }
+}
+
+script TiksiTemple_Hall_EventScript_Regigigas {
+    lock
+    faceplayer
+    msgbox(format("A huge figure of stone stands against the back wall, with moss growing over its feet. Your five giants are shaking in their Poké Balls.\pIts eyes lit up, one after another."))
+    closemessage
+    waitse
+    playmoncry(SPECIES_REGIGIGAS, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_REGIGIGAS, 78)
+    setflag(FLAG_SYS_CTRL_OBJ_DELETE)
+    special(StartRegiBattle)
+    waitstate
+    clearflag(FLAG_SYS_CTRL_OBJ_DELETE)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_REGIGIGAS)
+        release
+        end
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_TEMPLE_REGIGIGAS)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    playse(SE_M_EARTHQUAKE)
+    call(TiksiTemple_Hall_EventScript_Shake)
+    msgbox(format("The king's eyes went dark. The floor shook, and it sank back down under the hall to sleep."))
+    closemessage
+    release
 }
 
 script TiksiTemple_Hall_EventScript_Shake {

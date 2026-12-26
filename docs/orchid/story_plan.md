@@ -332,8 +332,21 @@ afterwards). The owner hasn't played it.
 - **The Temple** has Silph's signal machine (V1, Silph's set, the owner's pick). Matt's reason is Regigigas. The pool
   isn't netted any more, but Merapura rises from it exactly as before once Matt is gone; the text only hints at it
   ("something in the pool turned over once").
-- **Not built: Regigigas.** Proposed: met at the Temple hall once you have all five giants in your party, behind the
-  machine's empty place.
+- **Regigigas** (the owner's go-ahead, 26 December: "Regigigas should be added in that manner yes"). After Matt, on any
+  visit with all five giants in your party, the king stands at the back of the hall, beyond the pool and the dead machine
+  (12,4). Your Poké Balls shake as you come in ("Something beyond the pool is answering"). It's a Lv 78 legendary battle
+  (Regi music): above Merapura (75) and the giants (65, Regidrago 70), level with Giratina. Beaten or run from, it sinks
+  back under the hall and is there again next visit; caught, it never comes back (`FLAG_CAUGHT_REGIGIGAS`, 0x64, was
+  `FLAG_MOSSDEEP_GYM_SWITCH_1`). The nudge is the five-ring emblem in the hall floor, which gives the murals' saying,
+  "If all five wake together, the king wakes." No new art: the follower sprite and the expansion's Regigigas. Proof:
+  `dev_scripts/g10_tiksi/play.py`, beat b21.
+- **The giants come back** (the owner, 26 December: "The giants should come back if beaten"). Beaten or run from, each of
+  the five is back in its chamber on the next visit; caught, it's gone for good (`FLAG_CAUGHT_REGIROCK` 0x6D, `_REGICE`
+  0x6E, `_REGISTEEL` 0x71, `_REGIELEKI` 0x76, `_REGIDRAGO` 0x79, all from `// FREE` marks). So Regigigas can't be locked
+  out. `FLAG_DEFEATED_*` still means "faced" (beaten or caught), as the story reads it, and Regidrago's way to the Temple
+  opens only the first time. The rooms before each chamber keep their own state, so nothing there needs solving twice.
+  The giants' scripts also gained the `waitstate` after `StartRegiBattle` that vanilla has: without it the outcome was
+  read before the battle. Proof: `dev_scripts/g10_tiksi/play.py`, beat b22.
 
 ### Where the false President goes (decided: the Snowbound Lodge)
 
@@ -711,7 +724,7 @@ White Rock is Mossdeep's small white rock, recoloured, in a nook.
 | **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings. **Built 25 December**, Ranger corners and the wall's photos too (see "Built: G7" in section 1), proven headless (`dev_scripts/g7_palm_quests/play.py`, 71 checks); the owner hasn't played it | W7 for the findings wall |
 | **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening. **Built 25 December** (see section 5), played headless; the owner hasn't played it | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |
-| **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten. **Built 26 December** (see "As built in G10" in section 6), proven headless (`dev_scripts/g10_tiksi/play.py`); the owner hasn't played it, and the new teams are untested for balance | G9 |
+| **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten. **Built 26 December** (see "As built in G10" in section 6), proven headless (`dev_scripts/g10_tiksi/play.py`); the owner hasn't played it, and the new teams are untested for balance. Regigigas added 26 December (beat b21), and the giants come back until caught (b22) | G9 |
 | **G11** | Tiksi's climbing race. **Built 25 December** (see "Good days in Tiksi"), played in the emulator; the owner hasn't raced it yet | Nothing |
 | **G12** | Tanoby Delta's tiles and sprites | The tile session's mockups |
 | **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then. **Scripting built 25 December** (`g13_unown.md`); art in mockups | G12, and Holon (G16) |
