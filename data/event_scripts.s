@@ -1647,3 +1647,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/ChanguCity_CityHall_1F/scripts.inc"
 	.include "data/maps/ChanguCity_CityHall_2F/scripts.inc"
 	.include "data/maps/ChanguCity_CityHall_3F/scripts.inc"
+	.include "data/maps/SixIsland_MeteorCrater/scripts.inc"

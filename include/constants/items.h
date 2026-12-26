@@ -896,7 +896,7 @@ enum __attribute__((packed)) Item
     ITEM_GO_GOGGLES = 734,
     ITEM_DEVON_SCOPE = 735,
     ITEM_BASEMENT_KEY = 736,
-    ITEM_SCANNER = 737,
+    ITEM_WISH_TAG = 737, // Orchid G17: was Scanner, which nobody gives. The Boardwalk's old woman gives it once the three Tycoons are beaten; Jirachi comes to it at the White Rock
     ITEM_STORAGE_KEY = 738,
     ITEM_ALPH_KEY = 739, // Orchid G13: was Key to Room 1, which nobody gives. Left by the ring of Unown under Tanoby Ruins; opens Tanoby Delta
     ITEM_KEY_TO_ROOM_2 = 740,

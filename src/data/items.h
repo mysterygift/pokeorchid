@@ -14509,20 +14509,20 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldKey,
     },
 
-    [ITEM_SCANNER] =
+    [ITEM_WISH_TAG] =
     {
-        .name = ITEM_NAME("Scanner"),
+        .name = ITEM_NAME("Wish Tag"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A device found\n"
-            "inside the\n"
-            "Abandoned Ship."),
+            "A paper tag for a\n"
+            "wish. They say you\n"
+            "tie it to a rock."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_Scanner,
-        .iconPalette = gItemIconPalette_Scanner,
+        .iconPic = gItemIcon_CleanseTag,
+        .iconPalette = gItemIconPalette_SpellTag,
     },
 
     [ITEM_STORAGE_KEY] =
