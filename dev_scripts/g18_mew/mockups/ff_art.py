@@ -127,7 +127,23 @@ class Pack:
         for i, t in enumerate(b.s.tiles):
             if any(any(r) for r in t):
                 for f, k in enumerate(_flips(t)): self.known.setdefault((k), (i, f))
-        self.new = {}; self.pieces = {}; self.off_palette = 0; self.groups = {}
+        self.new = {}; self.pieces = {}; self.off_palette = 0; self.groups = {}; self.reuse = []; self.reused = 0; self.released = 0
+
+    def release(self, metas):
+        """metatiles a new piece replaces (ids 0x2xx): their ids are reused first, and the tiles only they use go back to the free list"""
+        ids = [m - 512 for m in metas]; use = {}
+        for i, m in enumerate(self.s.meta):
+            for e in m:
+                if e & 1023 >= 512: use.setdefault((e & 1023) - 512, set()).add(i)
+        only = sorted(t for t, ms in use.items() if ms <= set(ids) and 0 < t < 496)
+        for t in only: self.s.tiles[t] = ((0,) * 8,) * 8
+        self.free = only + self.free; self.free0 += len(only); self.released = len(only)
+        self.known = {}
+        for i, t in enumerate(self.s.tiles):
+            if any(any(r) for r in t):
+                for f, k in enumerate(_flips(t)): self.known.setdefault(k, (i, f))
+        self.reuse = sorted(ids); self.metas_released = len(ids)
+        return only
 
     def _tile(self, t, group):
         if not any(any(r) for r in t): return 0
@@ -141,7 +157,7 @@ class Pack:
 
     def add(self, name, img, pal, covered, behaviour=0, group=None, under=GRASS):
         """img: RGBA, a multiple of 16 each way -> rows of metatile ids"""
-        group = group or name; colours = [tuple(c[:3]) for c in self.s.pals[pal]]
+        group = group or name; colours = [tuple(c[:3]) for c in self.pair.pal(pal)]     # 0-5 are General_Holon's
         rows = []
         for my in range(img.height // 16):
             row = []
@@ -160,10 +176,13 @@ class Pack:
                     t = tuple(t); n = self._tile(t, group)
                     top.append(n | pal << 12 if n else 0)
                 cov = covered[my][mx] if isinstance(covered, list) else covered
-                m = list(self.pair.meta(under)[:4]) + top
-                self.s.meta.append(m); self.s.attr.append(behaviour | (1 if cov else 0) << 12)
-                self.groups.setdefault(group, [0, 0])[1] += 1
-                row.append(512 + len(self.s.meta) - 1)
+                m = list(self.pair.meta(under)[:4]) + top; at = behaviour | (1 if cov else 0) << 12
+                if self.reuse:                                              # an id the old piece gave back
+                    i = self.reuse.pop(0); self.s.meta[i] = m; self.s.attr[i] = at; self.reused += 1
+                else:
+                    self.s.meta.append(m); self.s.attr.append(at); i = len(self.s.meta) - 1
+                    self.groups.setdefault(group, [0, 0])[1] += 1
+                row.append(512 + i)
             rows.append(row)
         self.pieces[name] = rows
         return rows

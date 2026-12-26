@@ -1,10 +1,11 @@
 """G18 (Mew in the Faraway Forest): the mockup sheets. Installs nothing.
 
   g18_1_map.png      the Faraway Forest, whole at 1x, and 3x close-ups with the player
-  g18_2_way_in.png   where it joins Mirage Forest: HolonMirageForest_East at 1x, and the gap at 3x (today, look A, look B)
+  g18_2_way_in.png   where it joins Mirage Forest: the Hidden Grotto between two trees (V1, V2), the A-press and YES / NO, the feature's design
   g18_3_scene.png    the scene as a storyboard: the gathering, Mew's look, the change, the scatter, the tell, a wrong pick, the real one
   g18_4_art.png      the one new piece, rock slabs, V1 and V2 (the tree fern is dropped: the owner wants Holon's own trees)
   g18_5_notes.png    the proposals for the owner, the cost, the cells it changes in Mirage Forest, the questions
+  g18_6_power_tree.png  the owner's new Power Tree (cut from their sheet, leaves onto Holon's tree greens) next to today's
 
 usage: .venv/bin/python -B dev_scripts/g18_mew/mockups/make.py
 """
@@ -16,6 +17,7 @@ import ff_art as A                                                              
 import ff_map as F                                                              # noqa: E402
 import kit as K                                                                 # noqa: E402
 import hr                                                                       # noqa: E402
+import ff_tree as T                                                             # noqa: E402
 
 OUT = HERE
 MEW_AS = 'treecko_d'                         # whom Mew copies in the storyboard
@@ -141,38 +143,86 @@ def with_border(cells, w, h, rows=2):
     return top + cells
 
 
+def yesno(im, s, pick=0):
+    """the YES / NO box over the right of the message box"""
+    d = ImageDraw.Draw(im); f = K.font(11 * s, True); w, h = 52 * s, 40 * s
+    x1, y1 = im.width - 4 * s, im.height - 50 * s; x0, y0 = x1 - w, y1 - h
+    d.rounded_rectangle((x0, y0, x1, y1), 4 * s, fill=(248, 248, 248), outline=(56, 72, 96), width=2 * s)
+    for i, t in enumerate(('YES', 'NO')):
+        d.text((x0 + 18 * s, y0 + 6 * s + i * 15 * s), t, font=f, fill=(56, 56, 64))
+    tx, ty = x0 + 7 * s, y0 + 9 * s + pick * 15 * s
+    d.polygon([(tx, ty), (tx, ty + 7 * s), (tx + 5 * s, ty + 3.5 * s)], fill=(56, 56, 64))
+    return im
+
+
 def sheet_way_in():
+    import ff_grotto as Gr
     d, w, h, cells = hr.load(NE)
     objs = [(o['x'], o['y'], K.sprite('ball') if 'ITEM_BALL' in o['graphics_id'] else hr.sprite(o['graphics_id'])) for o in d['object_events']]
-    whole, _, _ = hr.render(cells=cells, w=w, objects=False, extra=[(y, x, s_) for x, y, s_ in objs if s_ is not None])
+    objs = [o for o in objs if o[2] is not None]
+    whole, _, _ = hr.render(cells=cells, w=w, objects=False, extra=[(y, x, s_) for x, y, s_ in objs])
     t = whole.copy()
     K.outline(t, (22, 0, 23, 0), 1, col=(255, 90, 200), width=2)
     K.arrow(t, [(17, 23), (17, 12), (22, 11), (22, 1)], 1, col=(120, 170, 255), width=2)
     tags(t, [(22, 2, 'F', MEW_COL), (18, 5, 'P', SPOT_COL), (17, 24, 'R', (120, 170, 255))], 1, r=7)
-    S = K.Sheet('G18  The way in, from Mirage Forest', 'HolonMirageForest_East (the forest\'s north-east map, G15, on dev at 85623e36a7): '
-                'a gap in the north edge\'s trees behind the Power Tree, at (22,0)-(23,0), the spot G15 kept for G18.', width=2000)
-    S.pic(K.frame(t, '1x: HolonMirageForest_East. F the gap, P the Power Tree, R the gully you Surf up in rain'),
-          'The Power Tree\'s clearing is the forest\'s most hidden place: it is reached only in rain, by Surfing up the flooded gully '
-          '(G15\'s weather paths), and its ledges take you back down in any weather. The gap leads north, off the map\'s top edge.')
-    shots = []
-    for look in ('now', 'A', 'B'):
-        _, w, h, c = ne_cells(look)
-        cc = with_border(c, w, h)
-        ppl = [(x, y + 2, s_) for x, y, s_ in objs if s_ is not None] + [(22, 3, player('up'))]      # +2: the border rows on top
-        im, _, _ = hr.render(cells=cc, w=w, objects=False, extra=[(y, x, s_) for x, y, s_ in ppl])
-        crop = im.crop((13 * 16, 0, 25 * 16, 14 * 16)); crop = K.scale(crop, 3)
-        if look == 'B': K.outline(crop, (22 - 13, 2, 23 - 13, 2), 3, col=(255, 90, 200), width=3, dash=True)
-        shots.append(crop)
-    S.row([K.frame(shots[0], 'today'), K.frame(shots[1], 'look A: an open gap (proposed)'), K.frame(shots[2], 'look B: no gap drawn, the trees can be walked through')],
-          ['The clearing as built in G15. The top two rows are the map\'s border, drawn past its edge.',
-           'One pair of tree feet becomes grass, a dark way into the canopy. You see it once you\'re there; nothing outside the '
-           'clearing shows it. Changes two cells.',
-           'The trees stay as they are, and (22,0)-(23,0) are made walkable: a true secret. The researcher\'s nudge would have to '
-           'carry it, which is closer to a rule than a hint, so A is proposed.'], gap=24)
-    S.text('Cells changed in HolonMirageForest_East (only at the build stage, after the g16-holon-tower session is done with Holon): '
-           '(22,0) and (23,0), today metatiles 0x016 and 0x017 (tree feet), collision 1, become a grass metatile with a north arrow warp '
-           '(a new metatile id that reuses grass\'s tiles), collision 0, elevation 3; plus two warp events there to the Faraway Forest. '
-           'Nothing else in the four Mirage Forest maps moves. Its researcher at (20,10) gets the one nudge.', 16)
+    S = K.Sheet('G18  The way in: a Hidden Grotto between two trees', 'HolonMirageForest_East (the forest\'s north-east map, G15, on dev at '
+                '85623e36a7), at G15\'s spot behind the Power Tree: the seam between the trees at (22,0) and (23,0).', width=2000)
+    S.pic(K.frame(t, '1x: HolonMirageForest_East. F the grotto, P the Power Tree, R the gully you Surf up in rain'),
+          'The Power Tree\'s clearing is the forest\'s most hidden place: you reach it only in rain, by Surfing up the flooded gully (G15\'s '
+          'weather paths), and its ledges take you back down in any weather.')
+
+    def look(v, me, text=None, pick=None, tree=True):
+        cc = list(cells)
+        if v:
+            pk, ids, _ = Gr.build(v); pair = pk.pair
+            for (x, y), m in ids.items(): cc[y * w + x] = m | (cells[y * w + x] & ~1023)
+        else: pair = hr.holon_pair()
+        im, _, _ = hr.render(cells=with_border(cc, w, h), w=w, pair=pair, objects=False, extra=[(y + 2, x, s_) for x, y, s_ in objs + me])
+        return im
+    me = [(22, 1, player('up'))]; aside = [(22, 4, player('up'))]                  # aside: out of the way, so the seam shows
+    reg = (16 * 16, 0, 28 * 16, 9 * 16)                                          # x 16-27, the border's two rows and map rows 0-6
+    shots = [K.scale(look(v, aside).crop(reg), 3) for v in (0, 1, 2)]
+    zo = []
+    for v in (0, 1, 2):
+        im = Gr.pair_image() if v == 0 else Gr.seam(v); zo.append(K.scale(im, 6))
+    S.row([K.frame(shots[0], 'today, 3x'), K.frame(shots[1], 'V1: slightly darker between the two trees, 3x'),
+           K.frame(shots[2], 'V2: the shading pass, 3x (proposed)')],
+          ['The two trees as they are. The seam is the line between (22,0) and (23,0).',
+           'The trees\' own colours one step darker, 4 px either side of the seam, from under the canopy down. 2 new tiles (flips merged), '
+           '2 metatiles.',
+           'Darkest in the middle (two steps), fading out over 5 px, with a faint wedge of shade on the grass in front, as if a path ran back '
+           'under the canopy. 4 new tiles, 4 metatiles. Both stay subtle: a hint, not a door.'], gap=24)
+    S.row([K.frame(z, lab) for z, lab in zip(zo, ('today, 6x', 'V1, 6x', 'V2, 6x'))], gap=24)
+    # the interaction, on V2, at 2x
+    s2 = 2; reg2 = (15 * 16, 0, 30 * 16, 12 * 16)
+    f1 = textbox(K.scale(look(2, me).crop(reg2), s2), ["There's a pathway between the two", 'trees...should you press through it?'], s2)
+    f2 = yesno(textbox(K.scale(look(2, me).crop(reg2), s2), ["There's a pathway between the two", 'trees...should you press through it?'], s2), s2)
+    ids, col, pk = F.layout(); arr = scene(ids, pk.pair, [(x, y, mon(k)) for k, (x, y) in F.GATHER.items()] + [(F.ARRIVE[0], F.ARRIVE[1], player('up'))])
+    f3, _ = view(arr, 22, 34, 15, 12); f3 = K.scale(f3, s2)
+    S.row([K.frame(f1), K.frame(f2), K.frame(f3)],
+          ['1. Facing the seam from (22,1) or (23,1), press A. The owner\'s line comes up.',
+           '2. YES / NO. NO (or B) closes it and nothing happens.',
+           '3. YES: the screen fades and you arrive in the Faraway Forest at (22,38), facing north. Its way back is a plain arrow warp off the '
+           'bottom edge, so leaving is always one step.'], gap=24)
+    S.cols([
+        ('Hidden Grottos (proposed design)',
+         'One shared script and one table, so a new grotto is a table row and a metatile, nothing else. A new metatile behaviour, '
+         'MB_HIDDEN_GROTTO, goes on the darker squares; pressing A while facing one runs EventScript_HiddenGrotto from '
+         'GetInteractedMetatileScript (as PCs and bookshelves already do). A special finds the row for this map and square, shows the '
+         'row\'s text (default: the owner\'s line), asks YES / NO, and on YES warps to the row\'s map and square with a fade.'),
+        ('A row of the table',
+         '{ map, x, y (the two squares, or a span), the map you arrive on, where you stand and face, the flag that must be set first '
+         '(0 for none), the text (NULL for the default) }. The Faraway Forest is the first row: MAP_HOLON_MIRAGE_FOREST_EAST, (22,0) and '
+         '(23,0), to MAP_HOLON_FARAWAY_FOREST (22,38) facing north. Before its flag is set, A at the seam does nothing, as at any tree.'),
+        ('Changes to Mirage Forest',
+         'HolonMirageForest_East only, at the build stage: (22,0) 0x016 and (23,0) 0x017 become the two grotto feet (collision 1 kept: '
+         'they stay trees), and in V2 (22,1) and (23,1) become the shaded grass (walkable, as now). No warp events, no new people. The '
+         'researcher at (20,10) may get the one nudge.'),
+        ('Cost',
+         'V2: 4 tiles and 4 metatiles in gTileset_Holon, about 0.2 KB. The feature: one behaviour id, a small special and table (about '
+         '0.4 KB), one script and its text (about 0.2 KB). It replaces the arrow-warp gap of the first round, so the two arrow-warp grass '
+         'metatiles become one (the forest\'s way out).'),
+    ], 15)
     S.save(os.path.join(OUT, 'g18_2_way_in.png'))
 
 
@@ -295,7 +345,7 @@ def sheet_art():
     r = rows[1][1]
     S.text('Budget, gTileset_Holon as installed on dev: %d free tile slots below 496 and %d free metatile ids. V2 uses %d tiles and %d '
            'metatiles, leaving %d and %d. Every colour is already in palette 06 (%d pixels outside it); one palette per 8x8 tile, so no '
-           'clashes. Two more metatile ids reuse grass\'s tiles for the arrow warps (the gap in Mirage Forest, the way out here): 0 tiles.'
+           'clashes. One more metatile id reuses grass\'s tiles for the arrow warp out: 0 tiles.'
            % (r['tiles_free_before'], r['metas_free_before'], r['tiles_new'], r['metas_new'], r['tiles_free_after'] , r['metas_free_after'] - 2, r['off_palette']), 16)
     S.text('Everything else is already in the tileset: Holon\'s trees, grass and tall grass, its boulders (big and small), and Mirage '
            'Forest\'s dead trees (G15, V3). A tree fern (cycad) was drawn as a second new piece and dropped on the owner\'s word: '
@@ -324,8 +374,8 @@ def sheet_notes():
          'which makes it a coin toss. The owner decides. Each scatter the game picks seven of nine glades, and which species Mew copies.'),
         ('The tell (one nudge)',
          'In the forest: the real six only turn their heads; Mew\'s copy wanders a step and back now and then (an ordinary movement '
-         'type, no new code). Outside: Mirage Forest\'s researcher by the Power Tree says, once, "Through that gap is where Mew lives, '
-         'they say. It can look like anything, but it never keeps still." Nothing else explains it.'),
+         'type, no new code). Outside: Mirage Forest\'s researcher by the Power Tree says, once, "Mew lives past those two trees, they '
+         'say. It can look like anything, but it never keeps still." Nothing else explains it.'),
         ('Mew',
          'Lv 70, as Jirachi, the other mythical one (Heatran, Merapura and Deoxys are 75, Regigigas 78). If it faints or you run, it is '
          'back at the gathering the next time you come in, until caught, as the other legends do. Caught: FLAG_CAUGHT_MEW. After '
@@ -333,9 +383,9 @@ def sheet_notes():
     ], 15)
     S.cols([
         ('When it opens (to settle)',
-         'G15\'s sheets said the gap stays shut until Faba is beaten (G16), and it is reached only in rain, up the gully. Proposed: '
-         'the gap is there from FLAG_HOLON_FABA_DEFEATED on; before that the two cells stay trees. Or open from the start: the owner '
-         'picks.'),
+         'The way in is a Hidden Grotto: a darker seam between two trees behind the Power Tree, reached only in rain, up the gully. '
+         'Proposed: the grotto\'s row needs FLAG_HOLON_FABA_DEFEATED (G16); before that, A at the seam does nothing. The shade is '
+         'drawn either way, as it is only a hint. Or open from the start: the owner picks.'),
         ('Saved state',
          'No new flags: FLAG_CAUGHT_MEW (0x1CA) and FLAG_HIDE_MEW (0x2CE) are vanilla Faraway Island\'s, whose maps are gone; only the '
          'Old Sea Map\'s Mystery Gift script still reads the first. '
@@ -348,29 +398,100 @@ def sheet_notes():
         ('Room',
          'The ROM is 96.96%% full, about 1,019,444 bytes free. This adds about: the map %d B (44 x 40 x 2), border, header and events '
          'about 0.4 KB, scripts and text about 2.5 KB, a small C special for the shuffle about 0.4 KB, %d new tiles %d B, %d metatiles '
-         'and their attributes %d B. About 7 KB in all, under 0.03%% of the ROM.' % (blocks, r['tiles_new'], r['tiles_new'] * 32,
-                                                                                   r['metas_new'] + 2, (r['metas_new'] + 2) * 18)),
+         'and their attributes %d B; the Hidden Grottos code and the grotto about 1 KB; the new Power Tree 68 more tiles (125 new, 57 '
+         'freed), about 2.2 KB. About 10 KB in all, about 0.04%% of the ROM.' % (blocks, r['tiles_new'], r['tiles_new'] * 32,
+                                                                                   r['metas_new'] + 1, (r['metas_new'] + 1) * 18)),
     ], 15)
     S.cols([
         ('Cells changed in Mirage Forest',
-         'HolonMirageForest_East only: (22,0) and (23,0), tree feet 0x016 / 0x017 with collision 1, become grass with a north arrow '
-         'warp, collision 0, elevation 3; two warp events there; the researcher at (20,10) gets the nudge line. Done at the build '
-         'stage, after g16-holon-tower is finished, without rerunning any g15_holon/inst_*.py.'),
+         'HolonMirageForest_East only. (22,0) and (23,0): tree feet 0x016 / 0x017 become the two grotto feet, collision 1 kept; in V2 '
+         '(22,1) and (23,1) become the shaded grass (walkable). No warp events. The Power Tree: its 5 x 5 at (16,3) becomes grass and '
+         'the new 6 x 7 tree goes at (15,2), the gully and ledges untouched. The researcher at (20,10) gets the nudge line. At the '
+         'build stage, after telling g16-holon-tower, without rerunning any g15_holon/inst_*.py.'),
         ('What a build would add',
          'Map HolonFaravayForest in gMapGroup_Holon on gTileset_General_Holon + gTileset_Holon; its scripts (gathering, change, '
-         'scatter, picks, battle); the slabs and two arrow-warp metatiles in gTileset_Holon; the gap in HolonMirageForest_East; a '
-         'headless play-through of the gathering, a wrong pick and a catch.'.replace('Faravay', 'Faraway')),
+         'scatter, picks, battle); the slabs, the grotto, the new Power Tree and one arrow-warp metatile (the way out) in gTileset_Holon; '
+         'the Hidden Grottos feature (MB_HIDDEN_GROTTO, its table, EventScript_HiddenGrotto); a headless play-through of the grotto, '
+         'the gathering, a wrong pick and a catch.'.replace('Faravay', 'Faraway')),
         ('Checks run on these mockups',
          'ff_map.py check: the map fits (3186 of 10240), every one of the 36 ways of placing the seven leaves all of them reachable '
          'and the way out open. ff_art.py: 0 pixels outside palette 06, one palette per tile.'),
         ('Questions for the owner',
          '1. Mew\'s copy replaces the one it copied (seven, all different): yes? 2. The group, the tell, Lv 70, comes back until '
-         'caught. 3. Look A for the gap, opening after Faba? 4. Slabs V1 or V2? 5. A map preview, or none? (Settled by the owner: the '
-         'real one says "Mew: Myuu!!" and the encounter starts.)'),
+         'caught. 3. Grotto V1 or V2, opening after Faba? 4. Slabs V1 or V2? 5. Power Tree shadow one step or two? 6. Prune G15\'s 190 '
+         'unplaced metatiles to make room (64 tiles)? 7. A map preview, or none? (Settled by the owner: the real one says "Mew: '
+         'Myuu!!" and the encounter starts.)'),
     ], 15)
     S.save(os.path.join(OUT, 'g18_5_notes.png'))
 
 
+# ---------------------------------------------------------------- 6. the new Power Tree
+def ne_with_tree(rows, solid, at=T.NEW_AT):
+    """HolonMirageForest_East's cells with G15's Power Tree taken out and the new one in"""
+    d, w, h, cells = hr.load(NE); cells = list(cells); ox, oy = T.OLD_AT
+    for y in range(oy, oy + 5):
+        for x in range(ox, ox + 5): cells[y * w + x] = 0x001 | 3 << 12
+    x0, y0 = at
+    for j, r in enumerate(rows):
+        for i, m in enumerate(r):
+            cells[(y0 + j) * w + x0 + i] = m | ((1 << 10) if solid[j][i] else (3 << 12))
+    return d, w, h, cells
+
+
+def sheet_tree():
+    d, w, h, cells = hr.load(NE)
+    objs = [(o['x'], o['y'], K.sprite('ball') if 'ITEM_BALL' in o['graphics_id'] else hr.sprite(o['graphics_id'])) for o in d['object_events']]
+    objs = [o for o in objs if o[2] is not None]
+    me = [(18, 10, player('up'))]
+    shots, stats = [], []
+    for look in ('today', 1, 2):
+        if look == 'today':
+            pair, cc = hr.holon_pair(), cells
+        else:
+            pk, rows, sol, n = T.build(look); pair = pk.pair; _, _, _, cc = ne_with_tree(rows, sol); stats.append((pk, n, sol))
+        im, _, _ = hr.render(cells=with_border(cc, w, h), w=w, pair=pair, objects=False, extra=[(y + 2, x, s_) for x, y, s_ in objs + me])
+        shots.append(im)
+    reg = (10 * 16, 0, 28 * 16, 15 * 16)                                         # x 10-27, the border's two rows and map rows 0-12
+    S = K.Sheet('G18  The new Power Tree (the owner\'s tree sheet)', 'Cut from the supplied sheet as it is, leaves moved 1:1 onto Holon\'s '
+                'own tree greens. Mockup only: gTileset_Holon is not touched.', width=1860)
+    S.row([K.frame(shots[0].crop(reg), 'today (G15), 1x'), K.frame(shots[1].crop(reg), 'new, shadow one step darker, 1x'),
+           K.frame(shots[2].crop(reg), 'new, shadow two steps darker, 1x')], gap=24)
+    reg3 = (12 * 16, 1 * 16, 26 * 16, 13 * 16)
+    S.row([K.frame(K.scale(shots[0].crop(reg3), 3), 'today, 3x'), K.frame(K.scale(shots[1].crop(reg3), 3), 'new (shadow one step), 3x')],
+          ['G15\'s Power Tree, 5 x 5 at (16,3)-(20,7).',
+           'The new tree, 6 x 7 at (15,2)-(20,8). The researcher stays at (20,10); the grotto\'s two trees at (22,0)-(23,0) stay clear of it.'], gap=24)
+    src = T.cut(); bg = Image.new('RGBA', src.size, (150, 200, 170, 255)); bg.alpha_composite(src)
+    new1 = T.remap(1)[0]; g = Image.new('RGBA', src.size); A_ = __import__('ff_art')
+    gr = Image.new('RGBA', src.size)
+    for y in range(src.height):
+        for x in range(src.width): gr.putpixel((x, y), A_.grass_under(16, 16)[y % 16][x % 16] + (255,))
+    gr.alpha_composite(new1)
+    sw = Image.new('RGBA', (7 * 34 + 2, 2 * 34 + 2), K.BG + (255,)); dd = ImageDraw.Draw(sw)
+    for i, (a, b) in enumerate(list(T.LEAVES.items()) + list(T.TRUNK.items())):
+        dd.rectangle((i * 34 + 2, 2, i * 34 + 30, 30), fill=a); dd.rectangle((i * 34 + 2, 36, i * 34 + 30, 64), fill=b)
+    S.row([K.frame(K.scale(bg, 3), 'as supplied, 3x'), K.frame(K.scale(gr, 3), 'in Holon\'s colours, 3x'),
+           K.frame(K.scale(sw, 2), 'colours: the sheet\'s (top), Holon\'s (bottom)')],
+          ['Its cell on the sheet, 96 x 112 at (96,208), every pixel as supplied. The sheet\'s shadow is see-through grey, so in the game it has to be a real colour.',
+           'Leaves 4 to 4 onto palette 02\'s tree greens, light to dark, outline included. Trunk 3 to 3 onto the nearest Holon browns '
+           'in the same palette, in the same order. The shadow is the grass under it, one step darker.',
+           'Leaves: 4 greens and the outline. Trunk: lit, mid, dark.'], gap=24)
+    pk, n, sol = stats[0]; r = pk.report()
+    pk2 = __import__('ff_art').Pack(); slab_free = 83
+    S.text('Cost (shadow one step): %d new 8x8 tiles, all in palette 02 (General_Holon\'s, already loaded: no palette slot used), so 0 palette '
+           'clashes per 8x8 tile and %d pixels outside the palette. Of its 42 squares, %d reuse the ids of G15\'s Power Tree (0x219-0x232) and '
+           '%d are new metatiles. Taking G15\'s tree out gives back the %d tiles only it used. Two steps of shadow: %d tiles.'
+           % (r['tiles_new'], r['off_palette'], pk.reused, r['metas_new'], pk.released, stats[1][0].report()['tiles_new']), 16)
+    S.text('Budget, gTileset_Holon: 83 tile slots and 96 metatile ids are free today. The new tree is a big picture and costs %d - %d = %d net, which '
+           'with the Faraway Forest\'s rock slabs (12) and the hidden way\'s darker shadows (see g18_2) would leave almost nothing. But 190 of '
+           'gTileset_Holon\'s metatiles are placed on no map and named in no script or C table (0x262-0x31F, mostly the Fortree leftovers G15 '
+           'chose to drop), and 64 tiles are used only by them. Giving those back as well leaves about %d tiles free after all three. '
+           'Nothing is moved: only unused tiles are overwritten, and every placed metatile keeps its id.'
+           % (r['tiles_new'], pk.released, r['tiles_new'] - pk.released, 83 + pk.released + 64 - r['tiles_new'] - 12 - 4), 16)
+    S.text('Solid squares: those the tree covers more than a sixth of; squares with only shadow can be walked on. All are COVERED, like G15\'s tree, '
+           'so the player is drawn over it. The old tree\'s sparkles go with it.', 16)
+    S.save(os.path.join(OUT, 'g18_6_power_tree.png'))
+
+
 if __name__ == '__main__':
     F.check()
-    sheet_map(); sheet_way_in(); sheet_scene(); sheet_art(); sheet_notes()
+    sheet_map(); sheet_way_in(); sheet_scene(); sheet_art(); sheet_notes(); sheet_tree()
