@@ -15,7 +15,8 @@ Ashfall Cave. Each is drawn from its finished map, in the colours of its own til
   in_ashfall      Ashfall Cave in Holon (AshfallCave_1F to B4F, gTileset_Ashfall): pale ash on the floor with darker
                   drifts, mauve-brown rock, and lava in slots at the foot of the rock as on B2F, a lava pool beyond.
 
-All are indoors or underground, so none has a night.
+All are indoors or underground, so none has a night. All four use fork A's camera (scenes_interiors_a.py: eye 2.4,
+horizon 16, the back wall at 13.5), shared by every story interior; props behind the enemy stand flat against the wall.
 """
 import math
 
@@ -27,7 +28,13 @@ from scenes_tosa_more import clearance
 from scenes_tosa_towns import autofit
 from world import fbm
 
-CAM_H, HZ, F = 3.4, 20, 150.0                                     # the League's camera: the court seen from the player's end
+CAM_H, HZ, F = 2.4, 16, 150.0                                     # fork A's camera, shared by every story interior
+S, WZ = 1.6, 13.5                                                 # one map square; the back wall (about 15 squares across)
+
+
+def X(v, z):
+    """The world x that shows at visible-screen x v, at depth z."""
+    return (v - 120) / F * z
 
 
 def tiles(x, z, px, size, grout, face, lit=None, shade=None):
@@ -61,16 +68,16 @@ def power_plant():
                   t0="7b5231", t1="b47341", t2="d58b41", t3="e69c41", t4="eebd8b", t5="f6d5ac",
                   g0="5a9c41", g1="9cd552", g2="d5eea4",
                   c0="6a7b94", c1="94a4bd", c2="bdcdde", rd="d55a41"))
-    c = B.cam(a, CAM_H, 8, F)                                     # looking down more steeply: the hall in three-quarter view
+    c = B.cam(a, CAM_H, HZ, F)
     a.cam = c
-    WZ, WH = 19.0, 6.6                                            # the back wall and its height
+    WH = 3.6                                                      # the back wall's height: two squares and a bit
 
     def wall(s_, t, px):
         x = s_ - 60.0
         if t > WH - .3:
             return "w5" if t > WH - .12 else "w4"                 # the cream top
-        if 3.9 < t < 4.25:
-            return "w5" if t > 4.15 else "w4" if t > 4.0 else "w1"   # the ledge between the lower and upper panels
+        if 2.1 < t < 2.4:
+            return "w5" if t > 2.32 else "w4" if t > 2.2 else "w1"   # the ledge between the lower and upper panels
         if t < .35:
             return "w0" if t < .1 else "w1"                       # the brown skirting
         if t < .45:
@@ -80,9 +87,9 @@ def power_plant():
             return "w1"                                           # a row of rivets in each panel
         if u < max(.06, px * .5):
             return "w1"                                           # the seam between panels
-        return "w3" if t > WH - .55 or 3.6 < t < 3.9 else "w2"
-    c.quad((-60.0, 0, WZ), (120.0, 0, 0), (0, WH, 0), wall)
-    c.quad((-60.0, WH, WZ), (120.0, 0, 0), (0, 3.0, 0), lambda s_, t, px: "n1" if t < .15 else "n0")    # dark above
+        return "w3" if t > WH - .55 or 1.9 < t < 2.1 else "w2"
+    c.quad((-40.0, 0, WZ), (80.0, 0, 0), (0, WH, 0), wall)
+    c.quad((-40.0, WH, WZ), (80.0, 0, 0), (0, 0, -WZ + 2), lambda s_, t, px: "n1" if (WZ - t) % (2 * S) > max(.1, px) else "n0")
 
     def plinth(x0, z0, x1, z1, h=.22):
         def top(s_, t, px):
@@ -100,7 +107,7 @@ def power_plant():
         """Tiers: the wide drum with its dark slots and green lights, a band of panels, a narrower drum, the dome
         rings and the dark hub on top. Lit from the left; each tier's lip is lit and each tier's foot, where it stands
         on the one below, is in shadow, so the tiers part."""
-        k = min(1.0, r / 2.0)                                    # the tiers' heights: never so tall their tops can't be seen
+        k = .78 * min(1.0, r / 2.0)                              # the tiers' heights: kept below the eye so the tiers' tops show
         h0 = .22
         hs = lambda y: h0 + y * k
         side = lambda s_, y, y0, y1: ("t5" if y > y1 - .07 * k and s_ < .3 else "t0" if y < y0 + .06 * k and y0 > h0
@@ -140,14 +147,15 @@ def power_plant():
               lambda s_, t, px: "w3", lambda s_, t, px: "w2", lambda s_, t, px: "w5")
 
     c.ground(0, lambda x, z, px: tiles(x, z, px, .8, "f1", "f2", "f3", "f1") if z < WZ else None, 200)
-    TU = [(-5.6, 9.8, 2.25), (12.6, 16.0, 2.1)]                  # the turbines: near left and far right
-    PL = [(x - 2.75, z - 2.7, x + 2.75, z + 2.5) for x, z, r in TU]
+    TU = [(-5.3, 8.3, 2.0), (-2.4, 11.3, 1.7)]                  # the turbines in a row, receding along the left
+    PL = [(x - r - .5, z - r - .45, x + r + .5, z + r + .45) for x, z, r in TU]
     for p in PL:
-        shadow_on_floor(c, *p, "f1")
-    for x in (3.4, 4.6):
-        canister(x, WZ - .7)
-    desk(5.8, WZ - 1.4, 8.6, WZ - .3)
-    canister(-1.4, WZ - .7)
+        shadow_on_floor(c, *p, "f1", .35, -.3)
+    # against the wall right of the turbines (behind the enemy): canisters and the control desk, backed to the wall
+    for x in (2.2, 3.3):
+        canister(x, WZ - .42, .4, 1.7)
+    desk(4.6, WZ - .55, 7.2, WZ - .02)
+    canister(8.3, WZ - .42, .4, 1.7)
     for p, (x, z, r) in sorted(zip(PL, TU), key=lambda q: -q[1][1]):
         plinth(*p)
         turbine(x, z, r)
@@ -171,12 +179,12 @@ def desal():
                   q0="29418b", q1="39529c", q2="6a83d5", q3="acc5e6",
                   v0="8b94bd", v1="a4acde", v2="d5def6",
                   p0="bd6252", p1="cd837b", p2="deaca4", p3="eed5cd", y0="e6c552"))
-    c = B.cam(a, CAM_H, 8, F)
+    c = B.cam(a, CAM_H, HZ, F)
     a.cam = c
-    WZ, WH = 19.0, 6.6
+    WH = 3.6
 
     def wall(s_, t, px):
-        x = s_ - 60.0
+        x = s_ - 40.0
         if t > WH - .45:
             return "m4" if t > WH - .2 else "m3"                  # the white trim along the top
         if t < .3:
@@ -189,11 +197,12 @@ def desal():
         if u < max(.06, px * .5):
             return "m0"                                           # the seams between the wall's sheets
         return "m2" if t > WH - .7 else "m1"
-    c.quad((-60.0, 0, WZ), (120.0, 0, 0), (0, WH, 0), wall)
+    c.quad((-40.0, 0, WZ), (80.0, 0, 0), (0, WH, 0), wall)
+    c.quad((-40.0, WH, WZ), (80.0, 0, 0), (0, 0, -WZ + 2), lambda s_, t, px: "m2" if (WZ - t) % (2 * S) > max(.1, px) else "m0")
 
     def ribbed(x, z, px):
-        if z > WZ - .9:
-            return "f0" if z > WZ - .25 else "f1"                 # the darker border along the wall
+        if z > WZ - .5:
+            return "f0" if z > WZ - .15 else "f1"                 # the darker border along the wall
         u, v = (x + 200) % .8, (z + 200) % .8
         if px < .4 and (u < max(.05, px * .9) or v < max(.05, px * .9)):
             return "f1"
@@ -203,7 +212,7 @@ def desal():
     c.ground(0, lambda x, z, px: ribbed(x, z, px) if z < WZ else None, 200)
 
     # the control cabinets along the wall, right of the enemy
-    def cabinet(x0, w, d=.6, h=2.0, n=0):
+    def cabinet(x0, w, d=.45, h=2.0, n=0):
         z1 = WZ - .02
         def front(s_, t, px):
             if s_ < max(.05, px) or s_ > w - max(.05, px) or t > h - .1:
@@ -219,11 +228,11 @@ def desal():
                 return "v1" if (t * 8) % 1 > .3 else "v0"         # the vents below
             return "v2"
         c.box(x0, 0, z1 - d, x0 + w, h, z1, front, lambda s_, t, px: "v1", lambda s_, t, px: "v0", lambda s_, t, px: "m3")
-    for k, x in enumerate((7.0, 8.15, 9.3, 15.6, 16.75)):
+    for k, x in enumerate((2.6, 3.75, 4.9, 8.0, 9.15)):
         cabinet(x, 1.1, n=k)
 
     # the railed tank of water on the left, sunk into the floor with a pale rim
-    TX0, TX1, TZ0, TZ1 = -14.0, -3.2, 9.0, 15.4
+    TX0, TX1, TZ0, TZ1 = -9.6, -2.8, 6.4, 9.6
     def water(x, z, px):
         if not (TX0 < x < TX1 and TZ0 < z < TZ1):
             return None
@@ -249,8 +258,8 @@ def desal():
                   lambda s_, t, px: "m3")
 
     # the pressure vessels: white upright drums with grey domed caps, a pipe joining them, a pink panel in front of each
-    VZ = 15.6
-    VX = (-6.2, -3.6, -1.0)
+    VZ = 12.2
+    VX = (-7.2, -4.8, -2.4)
     shadow_on_floor(c, VX[0] - .8, VZ - .9, VX[-1] + .9, VZ + .7, "f1")
     def vessel(s_, y, px):
         if y > 2.0:
@@ -299,10 +308,10 @@ def cold_store():
                   r0="a03830", r1="c85038", r2="e87850",
                   y0="b88830", y1="e0b048", y2="f8d870",
                   o0="8b5a31", o1="c58b52", p0="4070a8", p1="60a0d8"))
-    c = B.cam(a, CAM_H, 8, F)
+    c = B.cam(a, CAM_H, HZ, F)
     a.cam = c
-    WZ, WH = 19.0, 6.6
-    fans = (-4.2, 4.4, 13.0)
+    WH = 3.6
+    fans = (-5.6, 1.6, 8.0)
 
     def wall(s_, t, px):
         x = s_ - 60.0
@@ -310,36 +319,37 @@ def cold_store():
             return "k0" if t > WH - .3 else "k1"                  # the dark band over the wall
         if t < .25:
             return "k2"
-        if 4.3 < t < 4.5:
-            return "w3" if t > 4.4 else "w1"                      # the ledge
-        if 3.9 < t < 4.3 and ((x * 5.3) % 1.7 < .3 or (x * 3.1) % 2.3 < .25) and (4.3 - t) < .3 * (1 + math.sin(x * 9)):
+        if 2.75 < t < 2.92:
+            return "w3" if t > 2.84 else "w1"                     # the ledge
+        if 2.45 < t < 2.75 and ((x * 5.3) % 1.7 < .3 or (x * 3.1) % 2.3 < .25) and (2.75 - t) < .22 * (1 + math.sin(x * 9)):
             return "w3"                                           # icicles under the ledge
-        if 2.4 < t < 3.4 and not any(abs(x - f) < 1.9 for f in fans):
-            if 2.6 < t < 2.8 or 3.0 < t < 3.2:                    # the blue pipes, with their clamps
-                return "p0" if t < 2.66 or 3.0 < t < 3.06 else "p1"
-            if (x + 200) % 2.6 < .25 and 2.5 < t < 3.3:
+        if 1.3 < t < 2.2 and not any(abs(x - f) < 1.6 for f in fans):
+            if 1.45 < t < 1.62 or 1.8 < t < 1.97:                 # the blue pipes, with their clamps
+                return "p0" if t < 1.5 or 1.8 < t < 1.85 else "p1"
+            if (x + 200) % 2.6 < .25 and 1.38 < t < 2.08:
                 return "w1"
         u = (x + 200) % 3.2
         if u < max(.06, px * .5):
             return "w1"
-        return "w2" if t > 1.0 else "w1" if t < .5 else "w2"
-    c.quad((-60.0, 0, WZ), (120.0, 0, 0), (0, WH, 0), wall)
+        return "w2" if t > 1.0 else "w1" if t < .45 else "w2"
+    c.quad((-40.0, 0, WZ), (80.0, 0, 0), (0, WH, 0), wall)
+    c.quad((-40.0, WH, WZ), (80.0, 0, 0), (0, 0, -WZ + 2), lambda s_, t, px: "k1" if (WZ - t) % (2 * S) > max(.1, px) else "k0")
     for fx in fans:                                               # the fan units: white boxes with two dark fans
         def unit(s_, t, px, fx=fx):
-            w, h = 3.4, 1.5
+            w, h = 2.8, 1.2
             if s_ < max(.05, px) or s_ > w - max(.05, px) or t < max(.05, px) or t > h - max(.05, px):
                 return "w0"
-            for cx in (.9, 2.5):
-                d = math.hypot(s_ - cx, t - .78)
-                if d < .58:
-                    return "k2" if d > .46 else "k1" if (math.atan2(t - .78, s_ - cx) * 3 / math.pi + d * 2) % 1 < .5 else "k2"
+            for cx in (.75, 2.05):
+                d = math.hypot(s_ - cx, t - .62)
+                if d < .48:
+                    return "k2" if d > .38 else "k1" if (math.atan2(t - .62, s_ - cx) * 3 / math.pi + d * 2) % 1 < .5 else "k2"
             return "w3" if t > h - .3 else "w2"
-        c.box(fx - 1.7, 2.15, WZ - .5, fx + 1.7, 3.65, WZ - .02, unit, lambda s_, t, px: "w2", lambda s_, t, px: "w1",
+        c.box(fx - 1.4, 1.25, WZ - .35, fx + 1.4, 2.45, WZ - .02, unit, lambda s_, t, px: "w2", lambda s_, t, px: "w1",
               lambda s_, t, px: "w3")
 
     def floor(x, z, px):
         n = noise(x / 3.5, z / 3.5, 21)
-        ice = z < WZ - 2.4 - 1.2 * n and not (x > 9.5 and z > 12.5 + 2 * n)
+        ice = z < WZ - 1.8 - 1.0 * n and not (x > 6.5 and z > 9.5 + 1.5 * n)
         if ice:
             d = (x * .8 + z * 1.9) % 1.6                          # long streaks across the ice
             if d < .1 + .05 * n:
@@ -361,7 +371,7 @@ def cold_store():
         def side(s_, t, px):
             if t > h - .14:
                 return k0                                         # the lip
-            if h - .55 < t < h - .14 and ((s_ * 4.1) % 1.3 < .12 or (s_ * 2.9) % 1.7 < .1) and (h - .14 - t) < .4 * (1 + math.sin(s_ * 7)):
+            if h - .55 < t < h - .14 and ((s_ * 4.1) % 1.3 < .12 or (s_ * 2.9) % 1.7 < .1) and (h - .14 - t) < .16 * (1 + math.sin(s_ * 7)):
                 return "w3"                                       # icicles hanging from the lip
             if t < .18:
                 return k0
@@ -377,9 +387,9 @@ def cold_store():
         shadow_on_floor(c, x0, z0, x1, z1, "i0" if z0 < WZ - 3 else "f0", .5, -.4)
         c.box(x0, 0, z0, x1, h, z1, side, end, lambda s_, t, px: k0, roof)
 
-    container(8.2, WZ - 2.2, 18.5, WZ - .1, ("y0", "y1", "y2"))
-    container(-13.0, 14.8, -3.6, 17.3, ("r0", "r1", "r2"))
-    container(-17.5, 9.4, -6.2, 11.9, ("b0", "b1", "b2"))
+    container(-12.0, 10.4, -3.4, 12.6, ("r0", "r1", "r2"), 2.1)          # the red one at the back
+    container(-11.0, 6.8, -4.4, 8.8, ("b0", "b1", "b2"), 2.1)            # the blue one near
+    container(-1.6, 11.6, .2, 13.48, ("y0", "y1", "y2"), 2.1, False)     # a yellow one end-on against the wall
     def crate(x0, z0, s=.95, y0=0):
         def face(s_, t, px):
             if s_ < max(.06, px) or s_ > s - max(.06, px) or t < max(.06, px) or t > s - max(.06, px) or abs(s_ - t) < max(.05, px * .7):
@@ -387,13 +397,13 @@ def cold_store():
             return "o1"
         c.box(x0, y0, z0, x0 + s, y0 + s, z0 + s, face, lambda s_, t, px: "o1", lambda s_, t, px: "o0",
               lambda s_, t, px: "o1" if s_ < s - .15 else "o0")
-    crate(2.0, WZ - 1.1)
-    crate(3.05, WZ - 1.1)
-    crate(2.5, WZ - 1.1, y0=.95)
+    crate(4.4, WZ - .6, .58)
+    crate(5.05, WZ - .6, .58)
+    crate(4.7, WZ - .6, .58, y0=.58)
     # the cone on the ice: orange and white rings on a square foot
-    cx, cz = -2.0, 11.0
-    c.box(cx - .4, 0, cz - .4, cx + .4, .08, cz + .4, lambda s_, t, px: "r0", None, lambda s_, t, px: "r0", lambda s_, t, px: "r2")
-    c.cyl(cx, cz, .3, .08, .9, lambda s_, y, px: "w3" if .35 < y < .5 or .65 < y < .75 else ("r2" if s_ < 0 else "r1"), "r2")
+    cx, cz = -2.3, 9.2
+    c.box(cx - .3, 0, cz - .3, cx + .3, .06, cz + .3, lambda s_, t, px: "r0", None, lambda s_, t, px: "r0", lambda s_, t, px: "r2")
+    c.cyl(cx, cz, .2, .06, .62, lambda s_, y, px: "w3" if .25 < y < .35 or .45 < y < .52 else ("r2" if s_ < 0 else "r1"), "r2")
 
     B.draw_pads(a, c, ("f0", "f1", "f2", "f3", "w3"))
     B.pad_rims(a, "f0", "f0")
@@ -412,8 +422,8 @@ def ashfall():
                   f0="8b6a52", f1="9c7a5e", f2="ac8b6a", f3="c4a47b", f4="d5bd94",
                   l0="b42900", l1="cd3100", l2="f66a10", l3="f6a441", l4="fcdc8b",
                   h0="8b4a39", h1="b46a4a", h2="d5946a"))           # rock lit by the lava
-    HZ2 = 20
-    c = B.cam(a, 2.4, HZ2, 138)
+    HZ2 = HZ
+    c = B.cam(a, CAM_H, HZ2, F)
     pe, pp = B.pads(c)
     BZ, RW = 30.0, 18.0
     shore = lambda x: max(10.5, 16.0 + .8 * math.sin(x * .4 + 1) + .6 * noise(x * .7, 1, 5) - .5 * max(0, -x - 2))   # the ash ends, the lava begins

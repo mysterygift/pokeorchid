@@ -1,8 +1,8 @@
 """Story interiors (part C): Matt's ship, deck and inside; the Juran casino; Marlin Co.'s units in the Industrial
 Park; the punks' den on Five Island; and Resort Gorgeous. Each drawn from its finished map.
 
-The rooms share one camera: it stands at the challenger's end of the room, looking north at the back wall, which is
-far enough back (WZ) that both pads sit on open floor. Props against the back wall and down the left side give the
+The rooms share fork A's camera (CAM_H 2.4, horizon 16, back wall WZ 13.5): it stands at the challenger's end of the
+room, looking north at the back wall, and both pads sit on open floor. Props against the back wall and down the left side give the
 depth; nothing tall stands between the pads and the wall.
 
   in_ship_deck        the cargo deck, planks and rail, the sea beyond, containers, crane and bridge tower (MattShip_Deck)
@@ -24,11 +24,14 @@ from bbkit import BArt, H, W, _h, noise, sx
 from scenes_tosa_more import clearance
 from scenes_tosa_towns import autofit
 
+# Fork A's camera, shared by every story interior (scenes_interiors_a/b/c): a little above a person's head, the back
+# wall about 13.5 squares off, so props read at their map size.
 S = 1.6                                                           # one map square in world units
-WZ = 21.0                                                         # the back wall
-HZ = 20
-CAM_H = 3.4
+WZ = 13.5                                                         # the back wall
+HZ = 16
+CAM_H = 2.4
 F = 150.0
+WALL_H = 3.6                                                      # the back wall's height: its top just shows
 FONT_PATH = os.path.join(B.ROOT, "dev_scripts", "gateways", "sign_font.txt")
 
 
@@ -141,8 +144,8 @@ def ship_deck():
                       tw0="9c9ca4", tw1="d6d6d6", tw2="f4f4f4", win="94b4de", fu0="294a94", fu1="5a84c4", fu2="1c2c5a"))
     for y in range(H):
         for x in range(W):
-            a.set(x, y, "sky" if y < 9 else "sk2")
-    for cx_, cy_, r in ((40, 9, 6), (60, 7, 4), (200, 10, 6), (224, 8, 5), (252, 11, 4)):
+            a.set(x, y, "sky" if y < 7 else "sk2")
+    for cx_, cy_, r in ((40, 6, 5), (60, 4, 3), (196, 7, 5), (222, 5, 4), (250, 8, 3)):
         for y in range(cy_ - r, cy_ + 2):
             for x in range(cx_ - 3 * r, cx_ + 3 * r):
                 if ((x - cx_) / (3 * r)) ** 2 + ((y - cy_) / r) ** 2 < 1 and 0 <= x < W and 0 <= y < H:
@@ -199,12 +202,12 @@ def ship_deck():
             return k1 if (s_ % .45) > .1 else k0
         c.box(x0, y0, z0, x0 + w, y0 + h, z0 + d, front, None, side,
               lambda s_, t, px: k0 if min(s_, w - s_, t, d - t) < max(.08, px) else k2)
-    container(-16.0, 11.5, 7.5, 2.4, 3.4, 0, ("cb0", "cb1", "cb1"))
-    container(-16.0, 11.5, 7.5, 2.4, 3.4, 2.4, ("cg0", "cg1", "cg2"))
-    container(-15.0, 15.2, 7.5, 2.4, 3.4, 0, ("cr0", "cr1", "cr1"))
-    container(-15.0, 15.2, 7.5, 2.4, 3.4, 2.4, ("cy0", "cy1", "cy2"))
+    container(-13.0, 9.6, 7.5, 2.4, 2.6, 0, ("cb0", "cb1", "cb1"))
+    container(-13.0, 9.6, 7.5, 2.4, 2.6, 2.4, ("cg0", "cg1", "cg2"))
+    container(-14.0, 6.6, 7.5, 2.4, 2.6, 0, ("cr0", "cr1", "cr1"))
+    container(-14.0, 6.6, 7.5, 2.4, 2.6, 2.4, ("cy0", "cy1", "cy2"))
     # the crane: a yellow lattice tower beside the stacks, its cab on top
-    cx0, cz0, cw = -6.4, 17.6, 1.4
+    cx0, cz0, cw = -4.2, 11.6, 1.2
 
     def lattice(s_, t, px):
         if s_ < max(.12, px) or cw - s_ < max(.12, px):
@@ -215,29 +218,25 @@ def ship_deck():
         return None
     c.box(cx0, 0, cz0, cx0 + cw, 8.5, cz0 + cw, lattice, None, lattice, None)
     c.box(cx0 - .4, 8.5, cz0 - .4, cx0 + cw + .4, 9.6, cz0 + cw + .4,
-          lambda s_, t, px: "win" if .3 < t < .8 and .3 < s_ < cw + .4 else "tw1", None,
+          lambda s_, t, px: "sk2" if .3 < t < .8 and .3 < s_ < cw + .4 else "tw1", None,
           lambda *_: "tw0", lambda *_: "tw2")
-    # the bridge tower on the right: white, rows of portholes, a dark band under the roof
-    tx0, tx1, tz0, tz1, th = 13.5, 22.0, 25.0, 31.0, 9.0
+    # the bridge tower on the right, standing on the deck: its white side runs back to the rail, rows of portholes,
+    # a dark band at the foot; we see the side that faces the deck
+    tx0, tx1, tz0, tz1, th = 8.6, 16.0, 6.0, 13.3, 9.0
 
-    def tower(s_, t, px, w=tx1 - tx0):
-        if t > th - .5:
-            return "rl0" if t < th - .25 else "tw1"
+    def tower(s_, t, px, d=tz1 - tz0):
+        if t < .3:
+            return "rl0" if t < .12 else "rl1"
         if s_ < max(.1, px):
             return "tw1"
-        for row in (2.2, 4.0, 5.8):
-            for k in range(1, 7):
-                d = math.hypot(s_ - k * w / 7, t - row)
-                if d < .3:
-                    return "win" if d < .2 else "rl1"
+        for row in (1.35, 2.55, 3.75):
+            for k in range(1, 8):
+                dd = math.hypot(s_ - k * d / 8, t - row)
+                if dd < .3:
+                    return "win" if dd < .2 else "rl1"
         return "tw2"
-    c.box(tx0, 0, tz0, tx1, th, tz1, tower, None, lambda *_: "tw0", lambda *_: "tw1")
-
-    def funnel(s_, y, px):
-        if y > 12.0:
-            return "fu2" if y > 12.5 else "fu0"
-        return "fu0" if s_ > .45 else "fu1"
-    c.cyl(19.5, 34.0, 1.3, 0, 13.0, funnel, "fu2")
+    c.box(tx0, 0, tz0, tx1, th, tz1, None, tower, None, None)
+    c.quad((tx0 - .02, 0, tz1), (tx1 - tx0 + 8, 0, 0), (0, th, 0), lambda *_: "tw1")
     a.glow |= {"win"}
     a.night["win"] = "f0d890"
     return fin(a, c, ("pk0", "pk1", "pk2", "pk3", "tw2"), "pk0", "in_ship_deck",
@@ -256,7 +255,7 @@ def ship_inside():
                       f0="6b6b73", f1="8c8c94", f2="a5a5ad", f3="bdbdc5", fr="d5d5dd",
                       cu0="835a5a", cu1="9c7373", cu2="bd948b", cu3="deb4a4", cu4="f0d4c4",
                       yw="e8c040", yk="5a5a62"))
-    wall_h = 4.4
+    wall_h = WALL_H
 
     def wall(s_, t, px):
         x = s_ - 60.0
@@ -269,15 +268,15 @@ def ship_inside():
             return "wm"
         if u < max(.18, px * 1.6):
             return "w3"
-        if (abs(t - 1.0) < max(.05, px * .6) or abs(t - 3.3) < max(.05, px * .6)) and px < .12:
+        if (abs(t - .9) < max(.05, px * .6) or abs(t - 2.75) < max(.05, px * .6)) and px < .12:
             return "wm"
         return "wl"
     c.quad((-60.0, 0, WZ), (120.0, 0, 0), (0, wall_h, 0), wall)
     c.quad((-60.0, wall_h, WZ), (120.0, 0, 0), (0, 0, -WZ + 1), lambda s_, t, px: "w2" if (t % 3.2) > .12 else "wm")
     # portholes: a pale ring, lit top-left, with blue glass
-    for k in range(-6, 8):
+    for k in range(-5, 5):
         x = k * 3.2 + .8
-        if abs(x - 9.0) < 1.5:
+        if abs(x - 5.0) < 1.5 or abs(x + 1.6) < 1.5:
             continue
 
         def port(ang, r, px):
@@ -286,19 +285,19 @@ def ship_inside():
             if r > .36:
                 return "wt"
             return "g2" if (-.6 < ang - 1.9 < .6 and r > .12) else "gl"
-        ring(c, x, 2.5, WZ - .03, 0, .6, port)
+        ring(c, x, 1.95, WZ - .03, 0, .55, port)
     # the lifebuoy, on a little board, right of the enemy
-    c.box(8.2, 1.6, WZ - .15, 9.8, 3.3, WZ - .03,
-          lambda s_, t, px: "w3" if min(s_, 1.6 - s_, t, 1.7 - t) > .1 else "wm", None, None, None)
-    ring(c, 9.0, 2.45, WZ - .2, .3, .7,
+    c.box(4.2, 1.2, WZ - .15, 5.8, 2.7, WZ - .03,
+          lambda s_, t, px: "w3" if min(s_, 1.6 - s_, t, 1.5 - t) > .1 else "wm", None, None, None)
+    ring(c, 5.0, 1.95, WZ - .2, .28, .65,
          lambda ang, r, px: ("wd" if r > .64 or r < .35 else
                              "lr" if (int((ang + math.pi) / (math.pi / 2) + .5) % 2) else "lw"))
     # the pipes along the top of the wall, their brackets, and a red valve wheel
-    for y_, r_ in ((3.75, .16), (3.35, .12)):
+    for y_, r_ in ((3.22, .14), (2.92, .11)):
         c.tube((-30.0, y_, WZ - .35), (30.0, y_, WZ - .35), r_, r_, ("p0", "p1", "p2"))
-    for x_ in (-6.4, 3.2, 12.8):
-        c.box(x_ - .1, 3.1, WZ - .5, x_ + .1, 4.0, WZ - .2, lambda *_: "wd", None, None, None)
-    ring(c, -1.6, 3.75, WZ - .6, .14, .36, lambda ang, r, px: "lr" if r > .28 or abs(math.sin(2 * ang)) < .25 else None)
+    for x_ in (-6.4, 3.2, 9.6):
+        c.box(x_ - .1, 2.7, WZ - .5, x_ + .1, 3.5, WZ - .2, lambda *_: "wd", None, None, None)
+    ring(c, 2.4, 3.1, WZ - .6, .16, .42, lambda ang, r, px: "lr" if r > .28 or abs(math.sin(2 * ang)) < .25 else None)
 
     # the floor: steel plates two squares wide, seams and rivets; a navy grating along the wall's foot; hazard stripes
     def floor(x, z, px):
@@ -316,7 +315,7 @@ def ship_inside():
         return "f2" if (int((x + 100) / (2 * S)) + int(z / (2 * S))) % 2 else "f1"
     c.ground(0, floor, WZ + .01)
     # a watertight hatch in the wall, left of centre: rounded corners, a lit frame, a wheel
-    hx, hw, hh = -2.6, 2.0, 3.0
+    hx, hw, hh = -2.6, 2.0, 2.6
 
     def hatch(s_, t, px):
         cx_, cy_ = min(max(s_, .5), hw - .5), min(max(t, .5), hh - .5)
@@ -330,13 +329,13 @@ def ship_inside():
         return "w3" if s_ < hw * .3 else "w2"
     c.quad((hx, .05, WZ - .04), (hw, 0, 0), (0, hh, 0), hatch, bias=-.03)
     # a stack of white supply boxes against the wall, right of the lifebuoy
-    for x0, y0 in ((11.4, 0), (12.9, 0), (12.1, 1.0)):
+    for x0, y0 in ((6.6, 0), (8.1, 0), (7.3, 1.0)):
         c.box(x0, y0, WZ - 1.5, x0 + 1.4, y0 + 1.0, WZ - .1,
               lambda s_, t, px: "gl" if abs(s_ - .7) < .3 and abs(t - .5) < .22 else
               ("w3" if min(s_, 1.4 - s_, t, 1.0 - t) < max(.06, px) else "wh"), None,
               lambda *_: "w3", lambda *_: "wt")
     # the copper engine housing on the left, on a pale plinth: a squat drum ringed with bands, a domed top
-    ex, ez = -8.2, 14.5
+    ex, ez = -6.2, 10.4
     c.box(ex - 2.2, 0, ez - 2.2, ex + 2.2, .35, ez + 2.2, lambda s_, t, px: "f3" if t > .1 else "f1", None,
           lambda *_: "f1", lambda s_, t, px: "fr" if min(s_, 4.4 - s_, t, 4.4 - t) < .18 else "f3")
 
@@ -365,7 +364,7 @@ def casino():
                       pu0="312952", pu1="393162", pu2="524a8b", pu3="7a70b0",
                       g0="9c5a39", g1="ac7320", g2="e6b439", g3="ffee8b",
                       sm0="7b7b8b", sm1="9c948b", sm2="decdee", sm3="ffffff", sr="d04a6a", sb="5a84c4"))
-    wall_h = 4.2
+    wall_h = WALL_H
 
     def wall(s_, t, px):
         x = s_ - 60.0
@@ -374,13 +373,13 @@ def casino():
         if t < .3:
             return "g1" if t > .22 else "pu0"
         u = (x + 100) % 3.2
-        if 2.2 < t < 3.6 and (u < .08 or abs(u - 1.6) < .05) and px < .1:
+        if 1.8 < t < 3.2 and (u < .08 or abs(u - 1.6) < .05) and px < .1:
             return "pu0"
-        return "pu2" if t > 2.0 else "pu1"
+        return "pu2" if t > 1.65 else "pu1"
     c.quad((-60.0, 0, WZ), (120.0, 0, 0), (0, wall_h, 0), wall)
     c.quad((-60.0, wall_h, WZ), (120.0, 0, 0), (0, 0, -WZ + 1), lambda s_, t, px: "pu0" if (t % 3.2) < .1 else "pu1")
     # the sign: a gold-edged dark panel with the casino's name, and the suit plaques either side
-    sx0, sx1, sy0, sy1 = -3.6, 3.6, 2.6, 3.8
+    sx0, sx1, sy0, sy1 = -2.8, 2.8, 2.0, 3.1
     c.quad((sx0, sy0, WZ - .05), (sx1 - sx0, 0, 0), (0, sy1 - sy0, 0),
            lambda s_, t, px: "g2" if min(s_, sx1 - sx0 - s_, t, sy1 - sy0 - t) < max(.1, px) else
            ("g1" if min(s_, sx1 - sx0 - s_, t, sy1 - sy0 - t) < .16 else "pu0"))
@@ -408,8 +407,8 @@ def casino():
             on = min(math.hypot(dx, dy - .12), math.hypot(dx - .13, dy - .05), math.hypot(dx + .13, dy - .05)) < .1 or \
                 (abs(dx) < .04 and -.3 < dy < 0)
             return "sm3" if on else "pu0"
-        c.quad((x - .45, 2.75, WZ - .05), (.9, 0, 0), (0, .9, 0), p)
-    for x, sym in ((-5.4, "s"), (-4.3, "h"), (4.3, "d"), (5.4, "c")):
+        c.quad((x - .45, 2.15, WZ - .05), (.9, 0, 0), (0, .9, 0), p)
+    for x, sym in ((-4.45, "s"), (-3.4, "h"), (3.4, "d"), (4.45, "c")):
         plaque(x, sym)
 
     # slot machines along the wall: grey cabinets with a lit screen of three reels and a gold top
@@ -433,12 +432,12 @@ def casino():
             return "sm2" if s_ < w * .55 else "sm1"
         c.box(x0, 0, z0, x0 + w, h, z0 + d, front, lambda *_: "sm2", lambda *_: "sm1", lambda *_: "g2")
     for k in range(5):
-        slot(-12.4 + k * 1.55)
+        slot(-12.8 + k * 1.55)
     for k in range(5):
-        slot(6.6 + k * 1.55)
+        slot(5.4 + k * 1.55)
     # the carpet: a fine weave of diamonds; a gold-framed rug with diamond studs under the enemy
     ex, ez = ground_at(c, sx(176), 63)
-    rx0, rx1, rz0, rz1 = ex - 6.5, ex + 12.0, ez - 5.2, ez + 3.6
+    rx0, rx1, rz0, rz1 = ex - 4.4, ex + 7.8, ez - 3.4, ez + 2.4
 
     def carpet(x, z, px):
         if z > WZ:
@@ -459,7 +458,7 @@ def casino():
         return "c2"
     c.ground(0, carpet, WZ + .01)
     # gold posts and velvet ropes on the left, in a line towards us
-    posts = [(-6.4, 8.5), (-6.0, 12.0), (-5.6, 15.5)]
+    posts = [(-4.7, 6.0), (-4.5, 8.4), (-4.3, 10.8)]
     for x_, z_ in posts:
         c.cyl(x_, z_, .32, 0, .12, lambda *_: "g1", "g2")
         c.cyl(x_, z_, .1, .12, 1.25, lambda s_, y, px: "g3" if s_ < -.2 else "g2" if s_ < .4 else "g1")
@@ -484,7 +483,7 @@ def units():
                       cr0="6b4239", cr1="a56b42", cr2="d6a56b", cr3="e8c08a", gs="4aa86a",
                       dr0="2c5a94", dr1="4a84c4", dr2="7ab4e6", dr3="b4dcf6",
                       yw="ffd65a", yk="42425a", ac="f7f7f7"))
-    wall_h = 4.6
+    wall_h = WALL_H
 
     def wall(s_, t, px):
         x = s_ - 60.0
@@ -501,22 +500,22 @@ def units():
     c.quad((-60.0, 0, WZ), (120.0, 0, 0), (0, wall_h, 0), wall)
     c.quad((-60.0, wall_h, WZ), (120.0, 0, 0), (0, 0, -WZ + 1), lambda s_, t, px: "w0" if (t % 3.2) < .15 else "w1")
     # the roller door, left of centre, with its frame and slats
-    dx0, dw, dh = -3.0, 4.8, 3.4
+    dx0, dw, dh = -3.0, 4.8, 2.7
     c.quad((dx0 - .25, 0, WZ - .04), (dw + .5, 0, 0), (0, dh + .3, 0),
            lambda s_, t, px: "w0" if t > dh + .15 else "rd2")
     c.quad((dx0, 0, WZ - .06), (dw, 0, 0), (0, dh, 0),
            lambda s_, t, px: "rd0" if (t % .3) < max(.05, px * .7) else "rd1" if t > .1 else "rd0")
     # two air conditioners on the wall: white boxes with a dark grille
-    for x_ in (7.0, 12.0):
-        c.box(x_, 3.4, WZ - .6, x_ + 2.0, 4.2, WZ - .02,
-              lambda s_, t, px: "w1" if (s_ % .2) < .06 and .1 < t < .7 and s_ < 1.3 else "ac", None,
+    for x_ in (5.2, 8.4):
+        c.box(x_, 2.6, WZ - .55, x_ + 1.7, 3.25, WZ - .02,
+              lambda s_, t, px: "w1" if (s_ % .2) < .06 and .1 < t < .55 and s_ < 1.1 else "ac", None,
               lambda *_: "w2", lambda *_: "ac")
 
     # the floor: speckled concrete, hazard stripes along the wall's foot in front of the door
     def floor(x, z, px):
         if z > WZ:
             return None
-        if dx0 - .5 < x < dx0 + dw + .5 and WZ - 2.2 < z < WZ - .3:
+        if dx0 - .5 < x < dx0 + dw + .5 and WZ - 1.6 < z < WZ - .3:
             return "yw" if ((x + z) % 1.0) < .5 else "yk"
         sp = _h(int(x * 9), int(z * 9), 3) % 23
         if px < .06 and sp == 0:
@@ -526,14 +525,14 @@ def units():
         return "f2"
     c.ground(0, floor, WZ + .01)
     # crates on the left: two rows, two high, some with green stickers
-    for row, z0 in enumerate((17.0, 12.5)):
+    for row, z0 in enumerate((10.6, 7.6)):
         for k in range(3):
-            x0 = -12.6 + k * 1.7 + row * 1.2
+            x0 = -9.8 + k * 1.7 + row * 1.0
             crate(c, x0, z0, 1.6, 1.6, 1.3, 0, label="gs" if (k + row) % 2 == 0 else None)
             if k < 2:
                 crate(c, x0 + .1, z0 + .1, 1.4, 1.4, 1.2, 1.3, label=None if k else "gs")
     # blue drums against the wall on the right
-    for x_, z_ in ((11.4, 20.2), (12.8, 20.3), (14.2, 20.2), (15.6, 20.3), (12.1, 19.0), (14.9, 19.1)):
+    for x_, z_ in ((6.4, 12.6), (7.8, 12.7), (9.2, 12.6), (10.6, 12.7), (7.1, 11.4), (9.9, 11.5)):
         c.cyl(x_, z_, .66, 0, 1.5, lambda s_, y, px: ("dr0" if abs(y - .45) < .07 or abs(y - 1.0) < .07 else
                                                     "dr3" if s_ < -.55 else "dr2" if s_ < -.1 else
                                                     "dr1" if s_ < .55 else "dr0"), "dr2")
@@ -542,16 +541,36 @@ def units():
 
 
 # ------------------------------------------------------------------ the punks' den
+# The den's own Koffing tag, cut pixel for pixel from gTileset_PunkDen (14x11): k outline, p body, s shade, w eyes
+# and teeth, g the teal gas puffs at its corners. Never redrawn or rescaled.
+KOFFING = (
+    "...kkkkkkk....",
+    "..kppppppsk.g.",
+    ".kppsppppssk.g",
+    "kpppppppppssk.",
+    "kpwwppppwwpsk.",
+    "kpwkppppwkpsk.",
+    "kppppspppppsk.",
+    "kpkwkwkwkwksk.",
+    ".kpkwkwkwkssk.",
+    "g.kpppsppssk..",
+    ".g.kkkkkkkk...",
+)
+KOFFING_COLS = dict(k="kf0", p="tg4", s="kf1", w="kfw", g="tg2")
+
+
 def punk_den():
     """The punks' den: the cream wall with its dark skirting, sprayed tags in the invented script in pink, teal and
-    yellow; the pale grey tiled floor; cardboard boxes scattered, a stack by the wall; the red sofa and an old TV on the
-    left. Map: FiveIsland_RocketWarehouse."""
+    yellow, and the den's own Koffing tag twice, high on the left and low by the boxes on the right; the pale grey
+    tiled floor with its green-grey grout; cardboard boxes scattered, a stack by the wall; the red sofa and an old TV on
+    the left. Map: FiveIsland_RocketWarehouse."""
     a, c = setup(dict(w0="83948b", w1="cdcdb4", w2="eeeede", sk="414a6a",
-                      f0="acbdac", f1="cdcdcd", f2="d5ded5", f3="e6eee6",
+                      f0="acbdac", f1="cdcdcd", f2="d5ded5", f3="e6eee6", f4="bdc5bd", pd0="7b8b83", pd1="94a49c",
                       b1="d5a44a", b2="f6c55a", b3="f6e67b", tp="9c735a",
                       tg1="d85098", tg2="58b8c0", tg3="e6c84a", tg4="785898",
+                      kf0="404868", kf1="903868", kfw="f8f8f8",
                       so0="7b2c2c", so1="b44a42", so2="d87060", tv0="404868", tv1="6a7098", tv2="a8c8e0"))
-    wall_h = 4.2
+    wall_h = WALL_H
 
     def wall(s_, t, px):
         if t > wall_h - .3:
@@ -565,7 +584,7 @@ def punk_den():
     c.quad((-60.0, 0, WZ), (120.0, 0, 0), (0, wall_h, 0), wall)
     c.quad((-60.0, wall_h, WZ), (120.0, 0, 0), (0, 0, -WZ + 1), lambda s_, t, px: "w1" if (t % 3.2) < .12 else "w2")
 
-    # the tags: chunky letters with a dark outline, a dribble or two
+    # the tags: chunky letters with a dark outline, a dribble or two (letters chosen so none reads as a digit)
     def tag(x, y, text, col, out):
         X, Y, _ = c.to((x, y, WZ))
         X, Y = int(X), int(Y)
@@ -579,19 +598,33 @@ def punk_den():
             if a.get(i, Y + 6) == col:
                 for j in range(Y + 7, Y + 9 + (i % 3)):
                     a.set(i, j, col)
-    tag(-13.0, 2.6, "ieoa", "tg1", "tg4")
-    tag(-4.8, 3.2, "oi", "tg2", "sk")
-    tag(5.8, 3.0, "aei", "tg3", "tg4")
-    tag(12.5, 2.4, "oa", "tg1", "sk")
+    tag(-9.6, 2.55, "mkh", "tg1", "tg4")
+    tag(-2.6, 2.75, "nv", "tg2", "sk")
+    tag(1.3, 2.5, "dut", "tg3", "tg4")
+    tag(7.4, 2.35, "km", "tg1", "sk")
 
-    # the floor: pale tiles a square wide, a darker grout
+    # the Koffing, pasted flat on the wall as it is in the tileset
+    rows = KOFFING
+
+    def koffing(x, y):
+        X, Y, _ = c.to((x, y, WZ))
+        for j, row in enumerate(rows):
+            for i, k in enumerate(row):
+                if k in KOFFING_COLS:
+                    a.set(int(X) + i, int(Y) + j, KOFFING_COLS[k])
+    koffing(-5.0, 2.95)
+    koffing(3.9, 1.3)
+
+    # the floor: pale tiles a square wide, green-grey grout, every other tile a shade darker so the floor has depth
     def floor(x, z, px):
         if z > WZ:
             return None
         u, v = (x + 100) % S, z % S
         if (u < max(.06, px) or v < max(.06, px)) and px < .12:
             return "f0"
-        return "f3" if u < .3 and v > S - .3 else "f1"
+        if u < .3 and v > S - .3:
+            return "f3"
+        return "f4" if (int((x + 100) / S) + int(z / S)) % 2 else "f1"
     c.ground(0, floor, WZ + .01)
 
     # cardboard boxes: a stack against the wall, more scattered
@@ -606,22 +639,24 @@ def punk_den():
                 return "tp"
             return "b2" if min(s_, w - s_, t, d - t) < max(.05, px) else "b3"
         c.box(x0, y0, z0, x0 + w, y0 + h, z0 + d, front, None, lambda *_: "b1", top)
-    for x0, z0, y0 in ((7.5, 19.6, 0), (8.7, 19.7, 0), (8.0, 19.65, .95), (-2.0, 19.5, 0), (-11.0, 16.0, 0),
-                       (-9.9, 16.2, 0), (-10.5, 16.1, .95), (-6.6, 9.5, 0), (10.6, 18.2, 0), (-4.8, 12.4, 0)):
+    for x0, z0, y0 in ((5.4, 12.2, 0), (6.6, 12.3, 0), (6.0, 12.25, .95), (-1.6, 12.3, 0), (-7.2, 10.2, 0),
+                       (-6.1, 10.4, 0), (-6.7, 10.3, .95), (-3.4, 8.4, 0), (8.0, 11.2, 0)):
         box_(x0, z0, 1.1, 1.1, .95, y0)
     # the red sofa and an old TV on the left
-    sx0, sz0 = -10.4, 11.2
+    sx0, sz0 = -8.4, 7.4
     c.box(sx0, 0, sz0, sx0 + 3.6, .7, sz0 + 1.4, lambda s_, t, px: "so0" if t < .12 else "so1", None,
           lambda *_: "so0", lambda *_: "so2")
     c.box(sx0, .7, sz0 + 1.0, sx0 + 3.6, 1.5, sz0 + 1.4, lambda *_: "so1", None, lambda *_: "so0", lambda *_: "so2")
     for xx in (sx0 - .05, sx0 + 3.2):
         c.box(xx, .7, sz0, xx + .45, 1.15, sz0 + 1.4, lambda *_: "so1", None, lambda *_: "so0", lambda *_: "so2")
-    tx, tz = -6.2, 15.0
+    tx, tz = -4.9, 11.2
     c.box(tx, 0, tz, tx + 1.5, .5, tz + 1.0, lambda *_: "tv0", None, lambda *_: "tv0", lambda *_: "tv1")
     c.box(tx + .1, .5, tz + .1, tx + 1.4, 1.5, tz + .9,
           lambda s_, t, px: "tv2" if .15 < s_ < 1.0 and .15 < t < .85 else "tv1", None, lambda *_: "tv0",
           lambda *_: "tv1")
-    return fin(a, c, ("f0", "f1", "f2", "f3", "w2"), "f0", "in_punk_den", ("f0", "f1", "f2", "f3"), must=("sk",))
+    # the pads in a deeper green-grey than the floor, so they stand off it
+    return fin(a, c, ("pd0", "pd1", "f0", "f4", "f3"), "pd0", "in_punk_den", ("f0", "f1", "f2", "f3", "f4"),
+               must=("sk",))
 
 
 # ------------------------------------------------------------------ Resort Gorgeous
@@ -632,7 +667,7 @@ def resort_gorgeous():
     a, c = setup(dict(f0="3c3c54", f1="52526a", f2="626a83", f3="737b94",
                       w0="52526a", w1="737b94", w2="949cac", w3="c5cdd5",
                       cr0="6a4139", cr1="a46a41", cr2="d5a46a", cr3="e6c08c", gs="73b46a"))
-    wall_h = 4.4
+    wall_h = WALL_H
 
     def wall(s_, t, px):
         x = s_ - 60.0
@@ -648,10 +683,10 @@ def resort_gorgeous():
     c.quad((-60.0, 0, WZ), (120.0, 0, 0), (0, wall_h, 0), wall)
     c.quad((-60.0, wall_h, WZ), (120.0, 0, 0), (0, 0, -WZ + 1), lambda s_, t, px: "w0" if (t % 3.2) < .12 else "w1")
     # the shelf along the wall, with a row of small crates on it (the map's top row)
-    for x0 in (-14.0, 4.0):
-        c.box(x0, 2.6, WZ - .7, x0 + 10.0, 2.75, WZ - .02, lambda *_: "cr0", None, lambda *_: "cr0", lambda *_: "cr1")
-        for k in range(6):
-            crate(c, x0 + .3 + k * 1.6, WZ - .6, 1.3, .55, .7, 2.75)
+    for x0 in (-11.0, 2.6):
+        c.box(x0, 2.1, WZ - .7, x0 + 8.4, 2.25, WZ - .02, lambda *_: "cr0", None, lambda *_: "cr0", lambda *_: "cr1")
+        for k in range(5):
+            crate(c, x0 + .3 + k * 1.6, WZ - .6, 1.3, .55, .7, 2.25)
 
     # the floor: big blue-grey tiles with dark grout, a dot at each tile's middle
     def floor(x, z, px):
@@ -665,12 +700,12 @@ def resort_gorgeous():
         return "f3" if u < .3 and v > S - .3 else "f2"
     c.ground(0, floor, WZ + .01)
     # crates in pairs down the left, with green stickers; a pair against the wall right of the enemy
-    for z0, x0 in ((17.5, -12.0), (12.5, -10.6)):
+    for z0, x0 in ((10.6, -8.8), (7.6, -7.6)):
         for k in range(2):
             crate(c, x0 + k * 1.7, z0, 1.6, 1.6, 1.4, 0, label="gs")
         crate(c, x0 + .1, z0 + .1, 1.5, 1.4, 1.1, 1.4)
     for k in range(3):
-        crate(c, 10.4 + k * 1.7, 19.0, 1.6, 1.6, 1.4, 0, label="gs" if k != 1 else None)
+        crate(c, 6.4 + k * 1.7, 11.6, 1.6, 1.6, 1.4, 0, label="gs" if k != 1 else None)
     return fin(a, c, ("f0", "f1", "f2", "f3", "w3"), "f0", "in_resort_gorgeous", ("f0", "f1", "f2", "f3"),
                must=("w0",))
 
