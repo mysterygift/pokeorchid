@@ -42,50 +42,10 @@ static void Task_ClearBitWhenSpecialAnimDone(u8 taskId);
 static void ClearSpritesBattlerHealthboxAnimData(void);
 
 // const rom data
-static const struct CompressedSpriteSheet sSpriteSheet_SinglesPlayerHealthbox =
+// The enemy mon shadow's palette (it shares the slot the vanilla healthboxes used)
+const struct SpritePalette gSpritePalette_EnemyShadow =
 {
-    gHealthboxSinglesPlayerGfx, 0x1000, TAG_HEALTHBOX_PLAYER1_TILE
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_SinglesOpponentHealthbox =
-{
-    gHealthboxSinglesOpponentGfx, 0x1000, TAG_HEALTHBOX_OPPONENT1_TILE
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_SinglesOpponentLargeHealthbox =
-{
-    gHealthboxSinglesOpponentLargeGfx, 0x1000, TAG_HEALTHBOX_OPPONENT1_TILE
-};
-
-static const struct CompressedSpriteSheet sSpriteSheets_DoublesPlayerHealthbox[2] =
-{
-    {gHealthboxDoublesPlayerGfx, 0x800, TAG_HEALTHBOX_PLAYER1_TILE},
-    {gHealthboxDoublesPlayerGfx, 0x800, TAG_HEALTHBOX_PLAYER2_TILE}
-};
-
-static const struct CompressedSpriteSheet sSpriteSheets_DoublesOpponentHealthbox[2] =
-{
-    {gHealthboxDoublesOpponentGfx, 0x800, TAG_HEALTHBOX_OPPONENT1_TILE},
-    {gHealthboxDoublesOpponentGfx, 0x800, TAG_HEALTHBOX_OPPONENT2_TILE}
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_SafariHealthbox =
-{
-    gHealthboxSafariGfx, 0x1000, TAG_HEALTHBOX_SAFARI_TILE
-};
-
-static const struct CompressedSpriteSheet sSpriteSheets_HealthBar[MAX_BATTLERS_COUNT] =
-{
-    {gBlankGfxCompressed, 0x0100, TAG_HEALTHBAR_PLAYER1_TILE},
-    {gBlankGfxCompressed, 0x0120, TAG_HEALTHBAR_OPPONENT1_TILE},
-    {gBlankGfxCompressed, 0x0100, TAG_HEALTHBAR_PLAYER2_TILE},
-    {gBlankGfxCompressed, 0x0120, TAG_HEALTHBAR_OPPONENT2_TILE}
-};
-
-const struct SpritePalette sSpritePalettes_HealthBoxHealthBar[2] =
-{
-    {gBattleInterface_BallStatusBarPal, TAG_HEALTHBOX_PAL},
-    {gBattleInterface_BallDisplayPal, TAG_HEALTHBAR_PAL}
+    gEnemyMonShadow_Pal, TAG_SHADOW_PAL
 };
 
 const struct CompressedSpriteSheet gSpriteSheet_EnemyShadow =
@@ -711,150 +671,73 @@ void FreeTrainerFrontPicPalette(enum TrainerPicID trainerPicId)
     FreeSpritePaletteByTag(GetTrainerPicTag(trainerPicId, TRUE));
 }
 
+// Orchid UI: every battler gets an Orchid healthbox (singles, compact doubles or the Safari ball
+// counter) and an HP strip; the art is uncompressed because the text is drawn into it at runtime.
 bool8 BattleLoadAllHealthBoxesGfx(u8 state)
 {
+    static const u8 sDoublesBoxPositions[] = {B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_RIGHT, B_POSITION_OPPONENT_LEFT, B_POSITION_OPPONENT_RIGHT};
+    static const u16 sBoxTags[MAX_BATTLERS_COUNT] =
+    {
+        [B_POSITION_PLAYER_LEFT] = TAG_HEALTHBOX_PLAYER1_TILE, [B_POSITION_OPPONENT_LEFT] = TAG_HEALTHBOX_OPPONENT1_TILE,
+        [B_POSITION_PLAYER_RIGHT] = TAG_HEALTHBOX_PLAYER2_TILE, [B_POSITION_OPPONENT_RIGHT] = TAG_HEALTHBOX_OPPONENT2_TILE,
+    };
+    static const u16 sBarTags[MAX_BATTLERS_COUNT] =
+    {
+        [B_POSITION_PLAYER_LEFT] = TAG_HEALTHBAR_PLAYER1_TILE, [B_POSITION_OPPONENT_LEFT] = TAG_HEALTHBAR_OPPONENT1_TILE,
+        [B_POSITION_PLAYER_RIGHT] = TAG_HEALTHBAR_PLAYER2_TILE, [B_POSITION_OPPONENT_RIGHT] = TAG_HEALTHBAR_OPPONENT2_TILE,
+    };
+    enum BattlerId battler = MAX_BATTLERS_COUNT;
+    bool32 bar = FALSE;
+    struct SpriteSheet sheet;
+
     if (state == 1)
     {
-        u32 i;
-        bool32 anyVanillaBox = FALSE;
-
-        for (i = 0; i < gBattlersCount; i++)
-        {
-            if (!IsOrchidHealthboxBattler(i))
-                anyVanillaBox = TRUE;
-        }
-        LoadSpritePalette(&sSpritePalettes_HealthBoxHealthBar[0]); // also the enemy shadow palette
-        if (anyVanillaBox) // Orchid UI: singles boxes bring their own bar palette, save the slot
-            LoadSpritePalette(&sSpritePalettes_HealthBoxHealthBar[1]);
+        LoadSpritePalette(&gSpritePalette_EnemyShadow);
         LoadOrchidHealthboxGfx();
         CategoryIcons_LoadSpritesGfx();
     }
-
     if (state < 2)
-    {
         return FALSE;
-    }
-
-    // Orchid UI: every battler gets an Orchid healthbox (singles, compact doubles or the Safari
-    // ball counter); the art is uncompressed because the text is drawn into it at runtime
-    if (!B_HP_PERCENTAGE_DISPLAY)
-    {
-        static const u8 sDoublesBoxPositions[] = {B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_RIGHT, B_POSITION_OPPONENT_LEFT, B_POSITION_OPPONENT_RIGHT};
-        static const u16 sBoxTags[MAX_BATTLERS_COUNT] =
-        {
-            [B_POSITION_PLAYER_LEFT] = TAG_HEALTHBOX_PLAYER1_TILE, [B_POSITION_OPPONENT_LEFT] = TAG_HEALTHBOX_OPPONENT1_TILE,
-            [B_POSITION_PLAYER_RIGHT] = TAG_HEALTHBOX_PLAYER2_TILE, [B_POSITION_OPPONENT_RIGHT] = TAG_HEALTHBOX_OPPONENT2_TILE,
-        };
-        enum BattlerId orchidBattler = MAX_BATTLERS_COUNT;
-        bool32 orchidBar = FALSE;
-
-        if (IsDoubleBattle())
-        {
-            if (state >= 2 && state <= 5)
-                orchidBattler = GetBattlerAtPosition(sDoublesBoxPositions[state - 2]);
-            else if (state >= 6 && state <= 9)
-                orchidBattler = state - 6, orchidBar = TRUE;
-        }
-        else
-        {
-            if (state == 2)
-                orchidBattler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
-            else if (state == 3)
-                orchidBattler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-            else if (state == 4 || state == 5)
-                orchidBattler = state - 4, orchidBar = TRUE;
-        }
-
-        if (orchidBattler < MAX_BATTLERS_COUNT && GetOrchidHealthboxGfx(orchidBattler, orchidBar) != NULL)
-        {
-            struct SpriteSheet sheet;
-
-            sheet.data = GetOrchidHealthboxGfx(orchidBattler, orchidBar);
-            if (orchidBar)
-            {
-                sheet.size = OHB_BAR_TILES * TILE_SIZE_4BPP;
-                sheet.tag = sSpriteSheets_HealthBar[GetBattlerPosition(orchidBattler)].tag;
-            }
-            else
-            {
-                sheet.size = OHB_BOX_TILES * TILE_SIZE_4BPP;   // 2x 64x32 + the 8x32 tail
-                if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI) && IsOnPlayerSide(orchidBattler))
-                    sheet.tag = TAG_HEALTHBOX_SAFARI_TILE;
-                else
-                    sheet.tag = sBoxTags[GetBattlerPosition(orchidBattler)];
-            }
-            LoadSpriteSheet(&sheet);
-            return FALSE;
-        }
-    }
-
-    const struct CompressedSpriteSheet *spriteSheet = NULL;
 
     if (IsDoubleBattle())
     {
-        switch (state)
-        {
-        case 2:
-            if (GetBattlerCoordsIndex(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)) == BATTLE_COORDS_SINGLES)
-            {
-                spriteSheet = &sSpriteSheet_SinglesPlayerHealthbox;
-            }
-            else
-            {
-                spriteSheet = &sSpriteSheets_DoublesPlayerHealthbox[0];
-            }
-            break;
-        case 3:
-            spriteSheet = &sSpriteSheets_DoublesPlayerHealthbox[1];
-            break;
-        case 4:
-            if (GetBattlerCoordsIndex(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)) == BATTLE_COORDS_SINGLES)
-            {
-                spriteSheet = B_HP_PERCENTAGE_DISPLAY ? &sSpriteSheet_SinglesOpponentLargeHealthbox : &sSpriteSheet_SinglesOpponentHealthbox;
-            }
-            else
-            {
-                spriteSheet = &sSpriteSheets_DoublesOpponentHealthbox[0];
-            }
-            break;
-        case 5:
-            spriteSheet = &sSpriteSheets_DoublesOpponentHealthbox[1];
-            break;
-        case 6 ... 9:
-            enum BattlerPosition position = GetBattlerPosition((enum BattlerId)(state - 6));
-            spriteSheet = &sSpriteSheets_HealthBar[position];
-            break;
-        default:
+        if (state <= 5)
+            battler = GetBattlerAtPosition(sDoublesBoxPositions[state - 2]);
+        else if (state <= 9)
+            battler = state - 6, bar = TRUE;
+        else
             return TRUE;
-        }
     }
     else
     {
-        switch (state)
-        {
-        case 2:
-            spriteSheet = (gBattleTypeFlags & BATTLE_TYPE_SAFARI) ? &sSpriteSheet_SafariHealthbox : &sSpriteSheet_SinglesPlayerHealthbox;
-            break;
-        case 3:
-            spriteSheet = B_HP_PERCENTAGE_DISPLAY ? &sSpriteSheet_SinglesOpponentLargeHealthbox : &sSpriteSheet_SinglesOpponentHealthbox;
-            break;
-        case 4:
-        case 5:
-            enum BattlerPosition position = GetBattlerPosition((enum BattlerId)(state - 4));
-            spriteSheet = &sSpriteSheets_HealthBar[position];
-            break;
-        default:
+        if (state == 2)
+            battler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+        else if (state == 3)
+            battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        else if (state <= 5)
+            battler = state - 4, bar = TRUE;
+        else
             return TRUE;
-        }
     }
 
-    LoadCompressedSpriteSheet(spriteSheet);
+    sheet.data = GetOrchidHealthboxGfx(battler, bar);
+    if (sheet.data == NULL) // the Safari ball counter has no HP strip
+        return FALSE;
+    if (bar)
+    {
+        sheet.size = OHB_BAR_TILES * TILE_SIZE_4BPP;
+        sheet.tag = sBarTags[GetBattlerPosition(battler)];
+    }
+    else
+    {
+        sheet.size = OHB_BOX_TILES * TILE_SIZE_4BPP;   // 2x 64x32 + the 8x32 tail
+        if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI) && IsOnPlayerSide(battler))
+            sheet.tag = TAG_HEALTHBOX_SAFARI_TILE;
+        else
+            sheet.tag = sBoxTags[GetBattlerPosition(battler)];
+    }
+    LoadSpriteSheet(&sheet);
     return FALSE;
-}
-
-void LoadBattleBarGfx(u8 unused)
-{
-    DecompressDataWithHeaderWram(gBattleInterfaceGfx_BattleBar, gMonSpritesGfxPtr->barFontGfx);
 }
 
 bool8 BattleInitAllSprites(u8 *state1, u8 *battler)
@@ -1471,7 +1354,6 @@ void AllocateMonSpritesGfx(void)
         gMonSpritesGfxPtr->templates[i].images = gMonSpritesGfxPtr->frameImages[i];
     }
 
-    gMonSpritesGfxPtr->barFontGfx = AllocZeroed(0x1000);
 }
 
 void FreeMonSpritesGfx(void)
@@ -1480,7 +1362,6 @@ void FreeMonSpritesGfx(void)
         return;
 
     TRY_FREE_AND_SET_NULL(gMonSpritesGfxPtr->buffer);
-    FREE_AND_SET_NULL(gMonSpritesGfxPtr->barFontGfx);
     FREE_AND_SET_NULL(gMonSpritesGfxPtr->firstDecompressed);
     gMonSpritesGfxPtr->spritesGfx[B_POSITION_PLAYER_LEFT] = NULL;
     gMonSpritesGfxPtr->spritesGfx[B_POSITION_OPPONENT_LEFT] = NULL;
