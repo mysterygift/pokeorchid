@@ -1,6 +1,7 @@
 {
- "meteor": "v2",
- "tiles": [
+ "meteor": "moved",
+ "note": "the crater is on gTileset_MeteorCrater now (install_crater2.py); these Sevii Islands tiles and metatiles were given back",
+ "freed_tiles": [
   445,
   446,
   447,
@@ -29,7 +30,7 @@
   476,
   477
  ],
- "metatiles": [
+ "freed_metatiles": [
   558,
   566,
   567,
@@ -46,23 +47,5 @@
   834,
   840,
   841
- ],
- "cells": {
-  "0,0": 558,
-  "1,0": 566,
-  "2,0": 567,
-  "3,0": 574,
-  "0,1": 578,
-  "1,1": 621,
-  "2,1": 622,
-  "3,1": 637,
-  "0,2": 824,
-  "1,2": 825,
-  "2,2": 826,
-  "3,2": 832,
-  "0,3": 833,
-  "1,3": 834,
-  "2,3": 840,
-  "3,3": 841
- }
+ ]
 }

@@ -588,8 +588,13 @@ the Import License and the receipt in section 9).
 - **The meteorite falls** the first time you are on Six Island or in Ruin Valley after the Sevii arc ends
   (`FLAG_SEVII_ARC_FINISHED`): a streak of light, a crash and a shake. Ruin Valley's south-east dead end (the Sun Stone
   corner, behind Strength boulders as in FireRed) splits open at (42, 30) into its own small map,
-  `SixIsland_MeteorCrater` (26 x 24). The meteorite at the bottom is the owner's pick, **V2, rounded**
-  (`dev_scripts/g17_legends/install.py`, mockups in `dev_scripts/g17_legends/mockups/`).
+  `SixIsland_MeteorCrater` (26 x 26, on its own tileset `gTileset_MeteorCrater`). **Second pass, 26 December** (the
+  owner asked for a more dramatic crater and picked V2): a 3 x 3 meteorite sunk in a pit whose back wall you see, still
+  glowing at its seams and foot; sand thrown up round the pit and scorched darker towards it; dark streaks and cracks;
+  four pieces you can't walk through, each in one of Meteor Falls' craters (shifted half a square up to sit in them, the
+  owner's note), and pebbles to step over (`dev_scripts/g17_legends/crater2.py`, `install_crater2.py`; mockups
+  `g17_5_crater_v1_v2.png`, `g17_6_pit_close.png`). 492 of the tileset's 495 tiles are used. The first rock's tiles went
+  back to gTileset_SeviiIslands.
 - **The triangle** stands on Birth Island's eleven squares (moved two west), with Birth Island's own step limits.
   Walking too far sends it back to the start. On the last touch it breaks and the Attack Form comes down.
 - **Four battles:** Attack, Defense and Speed at Lv 72 refuse every Poké Ball (`FLAG_WILD_NO_CATCHING`, claimed for
@@ -599,8 +604,8 @@ the Import License and the receipt in section 9).
 - **Flags:** 0x14F Wish Tag received, 0x150 Jirachi caught, 0x151 no catching, 0x139 the meteorite fell, 0x137/0x136
   Attack/Defense beaten, 0x11E Speed beaten, 0x11D Deoxys caught. The objects use temp flags. No item-ball flags.
 - **Tests:** `dev_scripts/g17_legends/play.py` (tag, jirachi, fall, fall_rv, crater: 59 checks, all pass). Never rerun
-  G19's `install.py --write`, and don't rerun G17's `install.py --write` after Porymap edits to the crater or Ruin Valley:
-  it rewrites both maps. What it packed into the Sevii tileset is in `dev_scripts/g17_legends/installed.json`.
+  G19's `install.py --write` or G17's first `install.py --write` (it now refuses), and don't rerun `install_crater2.py
+  --write` after Porymap edits to the crater: it rebuilds the crater's map.bin.
 
 ## 11. Mew in the Faraway Forest (G18, decided, 25 December)
 

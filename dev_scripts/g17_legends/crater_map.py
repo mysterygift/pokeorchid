@@ -1,4 +1,7 @@
-"""G17: the meteorite's crater off Ruin Valley (Six Island), as a grid of metatile ids. Read only; install.py writes it.
+"""Since 26 December the crater's map and art are crater2.py's (26 x 26, the 3 x 3 meteorite at (12, 18), its own tileset);
+this file still gives the triangle's squares (SPOTS) and the mouth, which did not move. The grid below is the first version.
+
+G17: the meteorite's crater off Ruin Valley (Six Island), as a grid of metatile ids. Read only; install.py writes it.
 
 Everything is an existing General (0x000-0x1FF) or Sevii Islands (0x200-) metatile, drawn the way Ruin Valley and Outcast Island draw
 their mountain: rock top 0x071 all round, walls 0x075 / 0x07C, a south-facing face 0x0A9 with Altering Cave's mouth (0x09F over 0x0A7).

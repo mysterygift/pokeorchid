@@ -3163,6 +3163,18 @@ const struct Tileset gTileset_NightSafari =
     .callback = NULL,
 };
 
+// The meteorite's crater off Ruin Valley (G17): scorched sand, the pit, the pieces. Written by dev_scripts/g17_legends/install_crater2.py
+const struct Tileset gTileset_MeteorCrater =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MeteorCrater,
+    .palettes = gTilesetPalettes_MeteorCrater,
+    .metatiles = gMetatiles_MeteorCrater,
+    .metatileAttributes = gMetatileAttributes_MeteorCrater,
+    .callback = NULL,
+};
+
 // Galangal Forest: covered copies of the woods trees, the Reserve logs, Drake Base Camp's tent, galangal, the drying rack and the woods' mouth. Written by dev_scripts/galangal/install_forest.py
 const struct Tileset gTileset_Galangal =
 {
