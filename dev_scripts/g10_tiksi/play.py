@@ -1,5 +1,6 @@
 """G10 headless proof: Matt, Shelly and the giants (story_plan.md, section 6, Tiksi beats 1 to 16), in the order the
-player meets them; then G14 (section 9, "How you find it"): Stern's invitation, his map, and his voyages to Holon and back.
+player meets them; then G14 (section 9, "How you find it"): Stern's invitation, his map, and his voyages to Holon and back; then Regigigas in the Temple hall (b21), with five party Pokemon turned into the
+giants by hand and a Master Ball put in the bag.
 FROM=n starts at the n-th beat, ONLY=b3,b14 runs only those (the skipped beats' flags are set). Build a harness ROM in an APFS clone (see dev_scripts/g9_silph_office/play.py), then with the Pillow venv:
 
     G10_ROOT=<built clone> <venv python> dev_scripts/g10_tiksi/play.py <dir>/h
@@ -56,7 +57,8 @@ FLAGS = ["FLAG_HIDE_ROUTE401_CRATE_GRUNTS", "FLAG_TIKSI_INES_TOLD", "FLAG_TIKSI_
          "FLAG_HIDE_MT_DRAKE_1F_GRUNTS", "FLAG_TEAM_TORRENT_FINISHED", "FLAG_SYS_TIKSI_STORY_CLEAR", "FLAG_CAUGHT_MERAPURA",
          "FLAG_DEFEATED_REGIELEKI", "FLAG_DEFEATED_REGISTEEL", "FLAG_DEFEATED_REGIROCK", "FLAG_DEFEATED_REGICE",
          "FLAG_DEFEATED_REGIDRAGO", "FLAG_TIKSI_LENT_SNEASLER", "FLAG_UBE_SILPH_IMPOSTOR_FLED", "FLAG_LODGE_PRESIDENT_FREED",
-         "FLAG_TIKSI_SAW_MURALS", "FLAG_SYS_POKEDEX_GET", "FLAG_STERN_INVITED", "FLAG_VOYAGE_HOLON", "FLAG_SYS_GAME_CLEAR"]
+         "FLAG_TIKSI_SAW_MURALS", "FLAG_SYS_POKEDEX_GET", "FLAG_STERN_INVITED", "FLAG_VOYAGE_HOLON", "FLAG_SYS_GAME_CLEAR",
+         "FLAG_CAUGHT_REGIGIGAS"]
 TRAINERS = ["TRAINER_GUARDIAN_GAVANI", "TRAINER_GUARDIAN_FERRUM", "TRAINER_GUARDIAN_REGOLIS", "TRAINER_GUARDIAN_FRIGO",
             "TRAINER_GUARDIAN_DRAKE", "TRAINER_TORRENT_DRAKE_1", "TRAINER_TORRENT_DRAKE_2", "TRAINER_TORRENT_DRAKE_3",
             "TRAINER_TORRENT_DRAKE_4", "TRAINER_TORRENT_DRAKE_5", "TRAINER_TORRENT_DRAKE_9", "TRAINER_TORRENT_DRAKE_10",
@@ -66,7 +68,9 @@ OTHER = ["sizeof(struct Pokemon)", "sizeof(struct BattlePokemon)", "offsetof(str
          "offsetof(struct BattlePokemon, status1)", "offsetof(struct BattlePokemon, pp)", "offsetof(struct BattlePokemon, species)",
          "SPECIES_MERAPURA", "offsetof(struct SaveBlock1, vars)", "VAR_TIKSI_STORY - VARS_START", "VAR_REPEL_STEP_COUNT - VARS_START",
          "offsetof(struct SaveBlock1, bag.keyItems)", "BAG_KEYITEMS_COUNT", "offsetof(struct SaveBlock2, encryptionKey)",
-         "ITEM_IMPORT_LICENSE"] + ["FLAG_BADGE0%d_GET" % i for i in range(1, 9)]
+         "ITEM_IMPORT_LICENSE", "SPECIES_REGIROCK", "SPECIES_REGICE", "SPECIES_REGISTEEL", "SPECIES_REGIELEKI",
+         "SPECIES_REGIDRAGO", "SPECIES_REGIGIGAS", "ITEM_MASTER_BALL", "offsetof(struct SaveBlock1, bag.pokeBalls)",
+         "BAG_POKEBALLS_COUNT", "B_OUTCOME_WON", "B_OUTCOME_RAN", "B_OUTCOME_CAUGHT"] + ["FLAG_BADGE0%d_GET" % i for i in range(1, 9)]
 NAMES = FLAGS + ["TRAINER_FLAGS_START + " + t for t in TRAINERS] + OTHER
 C = dict(zip(NAMES, constants(NAMES)))
 F = lambda n: C[n]
@@ -265,6 +269,77 @@ def key_item(item, give=True):
         e.write(a + 4 * slots.index(0), struct.pack("<HH", item, 1 ^ k))
     elif not give and item in slots:
         e.write(a + 4 * slots.index(item), struct.pack("<HH", 0, k))
+
+
+def pocket_item(item, n, pocket="pokeBalls"):
+    """n of item into a pocket"""
+    k = struct.unpack("<H", e.read(e.r32("gSaveBlock2Ptr") + C["offsetof(struct SaveBlock2, encryptionKey)"], 2))[0]
+    a = g.sb1() + C["offsetof(struct SaveBlock1, bag.%s)" % pocket]
+    slots = [struct.unpack_from("<H", e.read(a + 4 * i, 2))[0] for i in range(C["BAG_POKEBALLS_COUNT"])]
+    i = slots.index(item) if item in slots else slots.index(0)
+    e.write(a + 4 * i, struct.pack("<HH", item, n ^ k))
+
+
+# the order of a box Pokemon's four 12-byte blocks, by personality % 24 (block 0 holds the species)
+SUBOFF0 = [0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 2, 3, 1, 1, 2, 3, 2, 3, 1, 1, 2, 3, 2, 3]
+PARTY0 = []
+
+
+def party(species):
+    """the party as it was, then a copy of its first Pokemon as each of species (decrypted, species set, re-encrypted)"""
+    base = e.sym("gParties")
+    if not PARTY0:
+        PARTY0.append(e.r8("gPartiesCount"))
+        PARTY0.append(e.read(base, MON))
+    b0 = bytearray(PARTY0[1])
+    pid, ot = struct.unpack_from("<II", b0, 0)
+    key = pid ^ ot
+    words = [struct.unpack_from("<I", b0, 32 + 4 * i)[0] ^ key for i in range(12)]
+    w0 = SUBOFF0[pid % 24] * 3
+    for n, sp in enumerate(species):
+        w = list(words)
+        w[w0] = (w[w0] & ~0x7FF) | sp
+        b = bytearray(b0)
+        struct.pack_into("<H", b, 28, sum((x & 0xFFFF) + (x >> 16) for x in w) & 0xFFFF)
+        for i, x in enumerate(w):
+            struct.pack_into("<I", b, 32 + 4 * i, x ^ key)
+        e.write(base + (1 + n) * MON, bytes(b))
+    e.w8("gPartiesCount", 1 + len(species))
+
+
+def in_battle():
+    return e.r32("gMain+4") & ~1 == e.sym("BattleMainCB2") & ~1
+
+
+def action_menu():
+    """the player's action menu (as dev_scripts/g17_legends/play.py tells it)"""
+    return e.r32("gBattlerControllerFuncs") & ~1 == e.sym("OrchidActionCursorMove") + 0x3C
+
+
+def battle_menu(n=120):
+    """A until the battle's action menu is up; the text on the way is kept in SEEN"""
+    del SEEN[:]
+    for _ in range(n):
+        t = g.text()
+        if t and (not SEEN or SEEN[-1] != t):
+            SEEN.append(t)
+        if in_battle() and action_menu():
+            e.frames(10)
+            return True
+        e.press("A" if not in_battle() else "B", after=20)
+    return False
+
+
+def battle_out(n=300):
+    """B through the end of a battle and what follows it, until the field is free; the text is kept in SEEN"""
+    for _ in range(n):
+        t = g.text()
+        if t and (not SEEN or SEEN[-1] != t):
+            SEEN.append(t)
+        if overworld() and not locked():
+            return True
+        e.press("B", after=20)
+    return False
 
 
 def menu_up():
@@ -704,7 +779,91 @@ def b20():
     log(ok and here("WavebreakTown") and not said("a house in Corral City"), "from Furong again, straight to Wavebreak: no second invitation")
 
 
-BEATS = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b14, b15, b17, b18, b19, b20]
+# ---------------------------------------------------------------- Regigigas (the owner's go-ahead, 26 Dec 2026)
+GIANTS = ["SPECIES_REGIROCK", "SPECIES_REGICE", "SPECIES_REGISTEEL", "SPECIES_REGIELEKI", "SPECIES_REGIDRAGO"]
+KING = (12, 4)
+
+
+def king():
+    """Regigigas is out this visit (FLAG_TEMP_16 clear)"""
+    return not g.flag(0x16)
+
+
+def rings():
+    """read the five rings from the south (the follower behind), already facing them: A only, as a step would walk on"""
+    ok = walk("TiksiTemple_Hall", (12, 23))
+    g.step("UP")
+    ok = ok and at() == (12, 22)
+    g.press("A", after=40)
+    drive("rings", lambda: True)
+    return ok, " | ".join(dict.fromkeys(" ".join(t.split()) for t in SEEN))
+
+
+def b21():
+    """Regigigas at the back of the hall, after Matt, only with all five giants in the party"""
+    warp("TiksiTemple_Hall", 0)
+    ok, t = rings()
+    log(ok and "If all five wake together, the king wakes" in t, "the five rings in the floor: %r" % t[:90])
+    log(not king() and not said("Balls began to shake"), "your own party: no king")
+    party([C[s] for s in GIANTS[:4]])
+    warp("TiksiTemple_Hall", 0)
+    log(not king() and not said("Balls began to shake"), "four of the five giants: still no king (party %d)" % e.r8("gPartiesCount"))
+    party([C[s] for s in GIANTS])
+    setflag(F("FLAG_SYS_TIKSI_STORY_CLEAR"), False)
+    warp("TiksiTemple_Hall", 0)
+    log(not king() and not said("Balls began to shake"), "all five, but Matt not yet beaten: no king")
+    setflag(F("FLAG_SYS_TIKSI_STORY_CLEAR"))
+    warp("TiksiTemple_Hall", 0)
+    log(king() and said("Balls began to shake", "beyond the pool"), "all five: your Poke Balls shake, and the king is there (%s)" % SEEN)
+    ok = walk("TiksiTemple_Hall", (12, 5))
+    log(ok and obj_at(*KING), "Regigigas beyond the pool")
+    g.shot("21_regigigas")
+    DRIVE_SPECIES[:] = []
+    talk_to("UP")
+    n = drive("regigigas", lambda: True, limit=3000, quiet=60)
+    log(ok and n == 1 and DRIVE_SPECIES[:1] == [C["SPECIES_REGIGIGAS"]] and e.r8("gBattleOutcome") == C["B_OUTCOME_WON"],
+        "it can be battled: Regigigas, Lv 78 (%s, outcome %d)" % (DRIVE_SPECIES, e.r8("gBattleOutcome")))
+    log(said("sank back down under the hall") and not obj_at(*KING) and not g.flag(F("FLAG_CAUGHT_REGIGIGAS")),
+        "beaten: it sinks away, not caught")
+    warp("TiksiTemple_Hall", 0)
+    log(king() and walk("TiksiTemple_Hall", (12, 5)) and obj_at(*KING), "and it's back on the next visit")
+    talk_to("UP")
+    up = battle_menu()
+    g.shot("21_regigigas_battle")
+    for _ in range(300):                          # Run, again if it fails, until the field is back
+        t = g.text()
+        if t and (not SEEN or SEEN[-1] != t):
+            SEEN.append(t)
+        if overworld() and not locked():
+            break
+        if in_battle() and action_menu():
+            e.w8("gActionSelectionCursor", 3)
+            e.frames(4)
+            e.press("A", after=60)
+        else:
+            e.press("B", after=20)
+    log(up and e.r8("gBattleOutcome") == C["B_OUTCOME_RAN"] and said("sank back down") and not obj_at(*KING)
+        and not g.flag(F("FLAG_CAUGHT_REGIGIGAS")), "run from: it sinks away (outcome %d)" % e.r8("gBattleOutcome"))
+    warp("TiksiTemple_Hall", 0)
+    log(king() and walk("TiksiTemple_Hall", (12, 5)) and obj_at(*KING), "and it's back again on the next visit")
+    pocket_item(C["ITEM_MASTER_BALL"], 1)
+    talk_to("UP")
+    up = battle_menu()
+    e.w16("gLastUsedBall", C["ITEM_MASTER_BALL"])
+    e.press("R", after=60)
+    battle_out(600)
+    log(up and e.r8("gBattleOutcome") == C["B_OUTCOME_CAUGHT"] and g.flag(F("FLAG_CAUGHT_REGIGIGAS")) and not obj_at(*KING),
+        "a Master Ball catches it (outcome %d)" % e.r8("gBattleOutcome"))
+    warp("TiksiTemple_Hall", 0)
+    quiet = not king() and not said("Balls began to shake")
+    ok, t = rings()
+    log(quiet and ok and "cold and quiet" in t,
+        "caught: never again, and the rings are quiet: %r" % t[:70])
+    if PARTY0:
+        e.w8("gPartiesCount", PARTY0[0])
+
+
+BEATS = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b14, b15, b17, b18, b19, b20, b21]
 # what a skipped beat leaves behind
 SKIP = {b2: ["FLAG_HIDE_ROUTE401_CRATE_GRUNTS"], b3: ["FLAG_DEFEATED_REGIELEKI", "FLAG_TIKSI_INES_TOLD"],
         b5: ["FLAG_UBE_SILPH_IMPOSTOR_FLED", "FLAG_TIKSI_HARU_CALLED"],
