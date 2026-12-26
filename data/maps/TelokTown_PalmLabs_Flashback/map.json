@@ -255,7 +255,7 @@
     },
     {
       "local_id": "LOCALID_FLASHBACK_FERRY",
-      "graphics_id": "OBJ_EVENT_GFX_SS_TIDAL",
+      "graphics_id": "OBJ_EVENT_GFX_SEAGALLOP",
       "x": 16,
       "y": 39,
       "elevation": 0,

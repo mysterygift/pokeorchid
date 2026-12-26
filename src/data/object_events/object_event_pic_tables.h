@@ -2384,18 +2384,6 @@ static const struct SpriteFrameImage sPicTable_LaprasDoll[] = {
     overworld_frame(gObjectEventPic_LaprasDoll, 4, 4, 0),
 };
 
-static const struct SpriteFrameImage sPicTable_Seagallop[] = {
-    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
-    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
-    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
-    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
-    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
-    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
-    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
-    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
-    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
-};
-
 static const struct SpriteFrameImage sPicTable_SSAnne[] = {
     overworld_frame(gObjectEventPic_SSAnne, 8, 16, 0),
     overworld_frame(gObjectEventPic_SSAnne, 8, 16, 0),
@@ -2877,3 +2865,16 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 };
 
 #endif // IS_FRLG
+
+// Orchid: the Seagallop-20 docks at Tosa Port, so its walking sprite is in Emerald too
+static const struct SpriteFrameImage sPicTable_Seagallop[] = {
+    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
+    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
+    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
+    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
+    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
+    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
+    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
+    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
+    overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
+};
