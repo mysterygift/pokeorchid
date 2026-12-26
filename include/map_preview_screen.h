@@ -1,7 +1,7 @@
 #ifndef GUARD_MAP_PREVIEW_SCREEN_H
 #define GUARD_MAP_PREVIEW_SCREEN_H
 
-// Append only: the save remembers which have been seen by their place in this list (SaveBlock3.mapPreviewsSeen)
+// Append only: the save remembers which have been seen by their place in this list (SaveBlock3.mapPreviewsSeen, then mapPreviewsSeen2)
 enum MapPreviewScreenId
 {
     MPS_KANTU_FALLS,
@@ -68,6 +68,9 @@ enum MapPreviewScreenId
     MPS_BATTLE_RESORT,
     MPS_RESORT_BOARDWALK,
     MPS_NIGHT_SAFARI,
+    MPS_MIRAGE_FOREST,      // from here the seen bits are in SaveBlock3.mapPreviewsSeen2
+    MPS_HOLON_LAKE,
+    MPS_ASHFALL_CAVE,
     MPS_COUNT
 };
 

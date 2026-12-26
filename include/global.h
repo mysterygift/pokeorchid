@@ -551,6 +551,7 @@ struct SaveBlock3
     struct Kitakami kitakami;             // Orchid: Carmine's mochi. Phases K3 and K4 have their fields in it already
     u8 mapPreviewsSeen[8];                // Orchid: a bit for each of enum MapPreviewScreenId
     struct Sevii sevii;                   // Orchid: the Sevii League
+    u8 mapPreviewsSeen2[4];               // Orchid: mapPreviewsSeen went full at 64; ids 64 on go here. Last, so no older field moves
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

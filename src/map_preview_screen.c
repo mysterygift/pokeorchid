@@ -224,6 +224,15 @@ static const u8 sNightSafariDayMapPreviewTilemap[] = INCBIN_U8("graphics/map_pre
 static const u8 sNightSafariNightMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/night_safari/tiles.png", ".gbapal");
 static const u8 sNightSafariNightMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/night_safari/tiles.png", ".4bpp.smol");
 static const u8 sNightSafariNightMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/night_safari/tilemap.bin.smolTM");
+static const u8 sMirageForestMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/mirage_forest/tiles.png", ".gbapal");
+static const u8 sMirageForestMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/mirage_forest/tiles.png", ".4bpp.smol");
+static const u8 sMirageForestMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/mirage_forest/tilemap.bin.smolTM");
+static const u8 sHolonLakeMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/holon_lake/tiles.png", ".gbapal");
+static const u8 sHolonLakeMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/holon_lake/tiles.png", ".4bpp.smol");
+static const u8 sHolonLakeMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/holon_lake/tilemap.bin.smolTM");
+static const u8 sAshfallCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/ashfall_cave/tiles.png", ".gbapal");
+static const u8 sAshfallCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/ashfall_cave/tiles.png", ".4bpp.smol");
+static const u8 sAshfallCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/ashfall_cave/tilemap.bin.smolTM");
 
 // Orchid's own previews. The pictures come from dev_scripts/map_previews (install.py). The FRLG ones are kept, out of
 // the ROM, in graphics/map_preview/frlg_originals.
@@ -640,6 +649,24 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .nightTilemapptr = sNightSafariNightMapPreviewTilemap,
         .nightPalptr = sNightSafariNightMapPreviewPalette
     },
+    [MPS_MIRAGE_FOREST] = {     // one picture for the four forest maps (and the Strange Cave, in the same place)
+        .mapsec = MAPSEC_MIRAGE_FOREST,
+        .tilesptr = sMirageForestMapPreviewTiles,
+        .tilemapptr = sMirageForestMapPreviewTilemap,
+        .palptr = sMirageForestMapPreviewPalette
+    },
+    [MPS_HOLON_LAKE] = {        // and its two dome caves
+        .mapsec = MAPSEC_HOLON_LAKE,
+        .tilesptr = sHolonLakeMapPreviewTiles,
+        .tilemapptr = sHolonLakeMapPreviewTilemap,
+        .palptr = sHolonLakeMapPreviewPalette
+    },
+    [MPS_ASHFALL_CAVE] = {
+        .mapsec = MAPSEC_ASHFALL_CAVE,
+        .tilesptr = sAshfallCaveMapPreviewTiles,
+        .tilemapptr = sAshfallCaveMapPreviewTilemap,
+        .palptr = sAshfallCaveMapPreviewPalette
+    },
 };
 
 static const struct WindowTemplate sMapNameWindow = {
@@ -668,7 +695,16 @@ static const struct BgTemplate sMapPreviewBgTemplate[1] = {
     }
 };
 
-STATIC_ASSERT(MPS_COUNT <= 8 * sizeof(((struct SaveBlock3 *)0)->mapPreviewsSeen), MapPreviewsSeenIsBigEnough);
+#define MPS_SEEN_FIRST (8 * sizeof(((struct SaveBlock3 *)0)->mapPreviewsSeen))
+STATIC_ASSERT(MPS_COUNT <= MPS_SEEN_FIRST + 8 * sizeof(((struct SaveBlock3 *)0)->mapPreviewsSeen2), MapPreviewsSeenIsBigEnough);
+
+// The seen bits: the first 64 in mapPreviewsSeen, the rest in mapPreviewsSeen2 at the end of SaveBlock3
+static u8 *MapPreviewSeenByte(u32 id)
+{
+    if (id < MPS_SEEN_FIRST)
+        return &gSaveBlock3Ptr->mapPreviewsSeen[id / 8];
+    return &gSaveBlock3Ptr->mapPreviewsSeen2[(id - MPS_SEEN_FIRST) / 8];
+}
 
 // The preview of any map, or MPS_COUNT. Places that share their city's map section go by the map instead.
 static u32 GetMapPreviewId(u32 mapGroup, u32 mapNum)
@@ -750,7 +786,7 @@ static u32 GetCurrentMapPreviewId(void)
 
 static bool32 HasSeenMapPreview(u32 id)
 {
-    return (gSaveBlock3Ptr->mapPreviewsSeen[id / 8] >> (id % 8)) & 1;
+    return (*MapPreviewSeenByte(id) >> (id % 8)) & 1;
 }
 
 // For the region map, which lights up the places the player has been to
@@ -1230,7 +1266,7 @@ u16 MapPreview_GetDuration(void)
     if (HasSeenMapPreview(id))
         return MPS_DURATION_SHORT;
 
-    gSaveBlock3Ptr->mapPreviewsSeen[id / 8] |= 1 << (id % 8);
+    *MapPreviewSeenByte(id) |= 1 << (id % 8);
     return MPS_DURATION_LONG;
 }
 
