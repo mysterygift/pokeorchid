@@ -351,13 +351,16 @@ script ResortBoardwalk_EventScript_Reporter {
     msgbox(format("I'm writing about the resort. Every time I ask who built it, somebody changes the subject."), MSGBOX_NPC)
 }
 
-// G17: once all three Tycoons are beaten (Lee at Resort Gorgeous, Choi in the sea cave, Pak in the villa), she gives the Wish Tag
+// G17: once all three Tycoons are gone for good, she gives the Wish Tag. G8's checks: Lee has flown once the Juran casino is GONE
+// (or REOPENED, the day after; JuranCasino_GetState also sets VAR_0x8005/6), Choi is finished in the sea cave by Furong Village,
+// and Pak's last battle in the villa is won
 script ResortBoardwalk_EventScript_Expert {
     lock
     faceplayer
+    callnative(JuranCasino_GetState)
     if (flag(FLAG_RECEIVED_WISH_TAG)) {
         msgbox(format("There's a white rock high up on Mt. Batok, near the top. That's where wishes go."))
-    } elif (defeated(TRAINER_TYCOON_LEE) && flag(FLAG_TYCOON_CHOI_FINISHED) && defeated(TRAINER_PAK_LAST)) {
+    } elif (var(VAR_RESULT) >= JURAN_CASINO_GONE && flag(FLAG_TYCOON_CHOI_FINISHED) && defeated(TRAINER_PAK_LAST)) {
         msgbox(format("Lee, Choi and Pak, all three, gone in a year. The yachts are leaving.\pI've kept this since I was a girl. It's for a wish, and I've nothing left to wish for. Take it."))
         giveitem(ITEM_WISH_TAG)
         setflag(FLAG_RECEIVED_WISH_TAG)

@@ -3,7 +3,7 @@
 Build a harness ROM in an APFS clone with two harness-only patches: src/main.c's gHarnessKeys (key input), and NewGameInitData
 giving a Lv 100 Lapras and 20 Master Balls. Then:
 
-    G19_RUNNER=<runner on a free port> G19_PORT=<port> <venv python> -B dev_scripts/g17_legends/play.py <dir>/h [tests]
+    G19_RUNNER=<runner on a free port> G19_PORT=<port> G17_BUILT=<the clone> <venv python> -B dev_scripts/g17_legends/play.py <dir>/h [tests]
 
   tag       the Boardwalk's old woman: the gravel line until Lee, Choi and Pak are beaten, then the Wish Tag once, then the rock
   jirachi   the Tag, then the White Rock: the white flash, Jirachi floating down slowly, the battle; run, and it comes back;
@@ -202,10 +202,36 @@ def setup(g):
     P19.setup(g)
 
 
-def give_tycoons(g):
-    for t in ('TRAINER_TYCOON_LEE', 'TRAINER_PAK_LAST'):
-        g.setflag(DEF('TRAINER_FLAGS_START') + DEF(t))
-    g.setflag(DEF('FLAG_TYCOON_CHOI_FINISHED'))
+def save3_offset(expr):
+    """a compile-time offset from the headers, as dev_scripts/g8_tycoons/play.py finds them"""
+    import subprocess
+    import tempfile
+    src = '#include "global.h"\nchar a[(%s) + 1];\n' % expr
+    with tempfile.TemporaryDirectory() as d:
+        open(d + '/c.c', 'w').write(src)
+        subprocess.run(('arm-none-eabi-gcc -iquote include -iquote . -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DIS_FRLG=0 -DEMERALD '
+                        '-std=gnu17 -mthumb -mabi=apcs-gnu -mtune=arm7tdmi -march=armv4t -fcommon -S -o %s/c.s %s/c.c' % (d, d)).split(),
+                       cwd=os.environ.get('G17_BUILT', WT), check=True, capture_output=True)   # a built tree: generated headers
+        for line in open(d + '/c.s'):
+            if '.comm' in line:
+                return int(line.split('.comm')[1].split(',')[1]) - 1
+
+
+def set_casino(g, state):
+    """the Juran casino's state (JURAN_CASINO_*): bits 25-27 of the allotment's u32 of bitfields after opinionsHeard"""
+    a = g.e.r32('gSaveBlock3Ptr') + ((save3_offset('offsetof(struct SaveBlock3, allotment.opinionsHeard)') + 1 + 3) & ~3)
+    v = g.e.r32(a)
+    g.e.write(a, struct.pack('<I', (v & ~(7 << 25)) | state << 25))
+
+
+def give_tycoons(g, lee=True, choi=True, pak=True):
+    """G8's checks for each Tycoon gone for good: Lee flown (casino GONE), Choi finished, Pak's last battle won"""
+    if lee:
+        set_casino(g, 5)                                  # JURAN_CASINO_GONE (include/constants/juran_casino.h)
+    if pak:
+        g.setflag(DEF('TRAINER_FLAGS_START') + DEF('TRAINER_PAK_LAST'))
+    if choi:
+        g.setflag(DEF('FLAG_TYCOON_CHOI_FINISHED'))
 
 
 def get_tag(g, check=True):
@@ -213,6 +239,10 @@ def get_tag(g, check=True):
     if check:
         t = g.talk('ResortBoardwalk', (41, 27))
         log('gravel' in t and not g.flag(DEF('FLAG_RECEIVED_WISH_TAG')), 'before the Tycoons are beaten: "%s"' % t[:90])
+        give_tycoons(g, lee=False)
+        g.setflag(DEF('TRAINER_FLAGS_START') + DEF('TRAINER_TYCOON_LEE'))   # beaten at Resort Gorgeous, but not yet flown
+        t = g.talk('ResortBoardwalk', (41, 27))
+        log('gravel' in t, 'Choi and Pak done, Lee beaten but the casino not yet gone: still the gravel line')
     give_tycoons(g)
     t = g.talk('ResortBoardwalk', (41, 27), 30)
     log(g.flag(DEF('FLAG_RECEIVED_WISH_TAG')) and 'Wish Tag' in t, 'all three beaten: the Wish Tag: "%s"' % t[:200])

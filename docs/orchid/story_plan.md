@@ -537,8 +537,9 @@ the Import License and the receipt in section 9).
 
 **Built (G17, 26 December; branch `claude/g17-jirachi-deoxys`, proved headless, the owner hasn't played it):**
 - **The Wish Tag** is item 737 (was the Scanner), with the Cleanse Tag's picture in the Spell Tag's colours. The old woman
-  raking gravel on the Boardwalk (41, 27) gives it once Lee and Pak (`TRAINER_PAK_LAST`) are beaten and Choi is finished
-  (`FLAG_TYCOON_CHOI_FINISHED`), the same three checks as City Hall's dinner. After that she only says where the White
+  raking gravel on the Boardwalk (41, 27) gives it once all three are gone for good, by G8's checks: Lee has flown (the Juran
+  casino's state is GONE or later), Choi is finished (`FLAG_TYCOON_CHOI_FINISHED`) and Pak's last battle is won
+  (`TRAINER_PAK_LAST`). After that she only says where the White
   Rock is.
 - **Jirachi:** at the White Rock (Upper Face, 30, 10) with the Tag, yes to "Tie it to the rock?" turns the screen white,
   and Jirachi floats down six squares and battles at Lv 70. If you run, or it faints, it floats away and the Tag blows
