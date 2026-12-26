@@ -891,15 +891,14 @@ enum __attribute__((packed)) Item
     ITEM_MYSTIC_TICKET = 729,
     ITEM_AURORA_TICKET = 730,
     ITEM_OLD_SEA_MAP = 731,
-    ITEM_LETTER = 732,
+    ITEM_RECEIPTS = 732, // Orchid G8: was Letter. The receipts in Tycoon Pak's part one, stamped with his abacus (docs/orchid/tycoon_pak.md)
     ITEM_RELAY = 733, // Orchid: was Devon Parts, which nobody gives. Celio's relay for Ember Spa's counter (Sevii S2)
     ITEM_GO_GOGGLES = 734,
     ITEM_DEVON_SCOPE = 735,
     ITEM_BASEMENT_KEY = 736,
     ITEM_WISH_TAG = 737, // Orchid G17: was Scanner, which nobody gives. The Boardwalk's old woman gives it once the three Tycoons are beaten; Jirachi comes to it at the White Rock
     ITEM_STORAGE_KEY = 738,
-    ITEM_KEY_TO_ROOM_1 = 739,
-    ITEM_RM_1_KEY = ITEM_KEY_TO_ROOM_1, // Pre-Gen VI name
+    ITEM_ALPH_KEY = 739, // Orchid G13: was Key to Room 1, which nobody gives. Left by the ring of Unown under Tanoby Ruins; opens Tanoby Delta
     ITEM_KEY_TO_ROOM_2 = 740,
     ITEM_RM_2_KEY = ITEM_KEY_TO_ROOM_2, // Pre-Gen VI name
     ITEM_KEY_TO_ROOM_4 = 741,

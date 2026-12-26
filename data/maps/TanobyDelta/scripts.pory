@@ -1,4 +1,61 @@
-mapscripts TanobyDelta_MapScripts {}
+// G13: the five doors are sealed until the Alph Key, from the Heart under Seven Island's Tanoby Ruins
+// (docs/orchid/g13_unown.md). The slab is Seven Island's (0x20C), the open door 0x20A.
+mapscripts TanobyDelta_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_TANOBY_DELTA_UNSEALED)) {
+            call(TanobyDelta_EventScript_SetSlabs)
+        }
+    }
+}
+
+script TanobyDelta_EventScript_SetSlabs {
+    setmetatile(9, 17, 0x20C, TRUE)
+    setmetatile(35, 16, 0x20C, TRUE)
+    setmetatile(10, 29, 0x20C, TRUE)
+    setmetatile(34, 29, 0x20C, TRUE)
+    setmetatile(23, 22, 0x20C, TRUE)
+    return
+}
+
+script TanobyDelta_EventScript_Sealed {
+    lockall
+    if (flag(FLAG_TANOBY_DELTA_UNSEALED)) {
+        releaseall
+        end
+    }
+    if (!flag(FLAG_RECEIVED_ALPH_KEY)) {
+        msgbox(format("A slab of carved stone stands in the doorway. In the middle of it there's a hollow, shaped like a key."))
+        releaseall
+        end
+    }
+    msgbox(format("A slab of carved stone stands in the doorway. In the middle of it there's a hollow, shaped like a key.\pThe Alph Key is warm in your Bag."))
+    msgbox(format("Put the Alph Key in the hollow?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        releaseall
+        end
+    }
+    closemessage
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    waitmoncry
+    setflag(FLAG_TANOBY_DELTA_UNSEALED)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    setmetatile(9, 17, 0x20A, FALSE)
+    setmetatile(35, 16, 0x20A, FALSE)
+    setmetatile(10, 29, 0x20A, FALSE)
+    setmetatile(34, 29, 0x20A, FALSE)
+    setmetatile(23, 22, 0x20A, FALSE)
+    special(DrawWholeMapView)
+    playse(SE_M_EARTHQUAKE)
+    setvar(VAR_0x8004, 1)
+    setvar(VAR_0x8005, 1)
+    setvar(VAR_0x8006, 8)
+    setvar(VAR_0x8007, 3)
+    special(ShakeCamera)
+    waitstate
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    msgbox(format("The slab sank into the sand, and across the water, all four of the others went down with it.\pThe Alph Key is still warm. It came back out of the hollow on its own."))
+    releaseall
+}
 
 
 script TanobyDelta_EventScript_Sign1 {
@@ -21,7 +78,11 @@ script TanobyDelta_EventScript_Oriel {
         end
     }
     if (!flag(FLAG_UNOWN_REPORT_10)) {
-        msgbox(format("Oriel: The ones in the ruins, Outsider. Unown. No two kinds have the same shape.\pMy mother tied a knot in this string for each one she'd seen. She got to twenty-one. I've got her string, and I've got bad knees.\pCatch them for me and I'll tie the rest. They live behind the doors, and the doors want a word. Look at who's standing in front of them."))
+        if (!flag(FLAG_TANOBY_DELTA_UNSEALED)) {
+            msgbox(format("Oriel: The ones in the ruins, Outsider. Unown. No two kinds have the same shape.\pMy mother tied a knot in this string for each one she'd seen. She got to twenty-one, before the doors were shut.\pThey've been shut ever since. Stone in every doorway, and a hole in each like somebody lost the key."))
+        } else {
+            msgbox(format("Oriel: The ones in the ruins, Outsider. Unown. No two kinds have the same shape.\pMy mother tied a knot in this string for each one she'd seen. She got to twenty-one. I've got her string, and I've got bad knees.\pCatch them for me and I'll tie the rest. They live behind the doors, and the doors want a word. Look at who's standing in front of them."))
+        }
     }
     if (var(VAR_TEMP_1) == 0) {
         release

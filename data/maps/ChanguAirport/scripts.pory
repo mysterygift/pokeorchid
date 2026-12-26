@@ -308,13 +308,21 @@ script ChanguAirport_EventScript_Farewell {
     closemessage
     applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft)
     waitmovement(0)
+    callnative(Allotment_GetTycoon)
+    copyvar(VAR_0x8009, VAR_RESULT)
     callnative(JuranCasino_GetState)
     buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
+    if (var(VAR_0x8009) == ALLOTMENT_ACT_NONE) {
+        // G8: a player who never met him at Pinestamp's market, and came in with City Hall's card
+        setvar(VAR_0x8005, 0xFF)
+    }
     switch (var(VAR_0x8005)) {
         case ALLOTMENT_CONTRACT_SIGNED:
             msgbox(format("TYCOON {STR_VAR_1}: Keep your copy of that contract, partner. It may be worth something one day.\pIt's the only honest signature I ever collected."))
         case ALLOTMENT_CONTRACT_ENDED:
             msgbox(format("TYCOON {STR_VAR_1}: I never did find all the pieces of that contract.\pIf you come across page four, do frame it."))
+        case 0xFF:
+            msgbox(format("TYCOON {STR_VAR_1}: You never sold me a thing, and you never bought a thing. I don't believe I've met anybody like you.\pI didn't care for it."))
         default:
             msgbox(format("TYCOON {STR_VAR_1}: Not one carrot. You might have sold me one, for old times' sake.\pI hear they're very good."))
     }

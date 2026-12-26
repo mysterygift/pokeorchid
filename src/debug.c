@@ -121,6 +121,7 @@ enum FlagsVarsDebugMenu
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_PLANT_DARK,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_CATCHING,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BAG_USE,
+    DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FABA_BEATEN,   // Orchid G13, last so the menu walks in other tests stay put
 };
 
 enum DebugBattleType
@@ -351,6 +352,7 @@ static void DebugAction_FlagsVars_ToggleBadgeFlags(u8 taskId);
 static void DebugAction_FlagsVars_ToggleGameClear(u8 taskId);
 static void DebugAction_FlagsVars_ToggleFrontierPass(u8 taskId);
 static void DebugAction_FlagsVars_ToggleBattlePark(u8 taskId);
+static void DebugAction_FlagsVars_ToggleFabaBeaten(u8 taskId);
 static void DebugAction_FlagsVars_TogglePowerPlant(u8 taskId);
 static void DebugAction_FlagsVars_ToggleDesalination(u8 taskId);
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId);
@@ -979,6 +981,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Flags[] =
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_PLANT_DARK]    = { COMPOUND_STRING("Toggle {STR_VAR_1}Plant dark"),      DebugAction_ToggleFlag, DebugAction_FlagsVars_TogglePlantDark },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_CATCHING]      = { COMPOUND_STRING("Toggle {STR_VAR_1}Catching OFF"),    DebugAction_ToggleFlag, DebugAction_FlagsVars_CatchingOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BAG_USE]       = { COMPOUND_STRING("Toggle {STR_VAR_1}Bag Use OFF"),     DebugAction_ToggleFlag, DebugAction_FlagsVars_BagUseOnOff },
+    [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FABA_BEATEN]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Faba beaten"),     DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleFabaBeaten },
     { NULL }
 };
 
@@ -1757,6 +1760,9 @@ static u32 Debug_CheckToggleFlags(u8 id)
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BATTLE_PARK:
         result = FlagGet(FLAG_TEAM_TORRENT_FINISHED);
+        break;
+    case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FABA_BEATEN:
+        result = FlagGet(FLAG_HOLON_FABA_DEFEATED);
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_POWER_PLANT:
         result = FlagGet(FLAG_POWER_PLANT_SAVED);
@@ -3279,6 +3285,14 @@ static void DebugAction_FlagsVars_ToggleBattlePark(u8 taskId)
     else
         PlaySE(SE_PC_LOGIN);
     FlagToggle(FLAG_TEAM_TORRENT_FINISHED);
+}
+
+// Orchid G13: Faba beaten in Holon (until G16 builds the tower, Research Tower 2F's Faba sets it). With Cynthia beaten
+// at Holon Lake and Seven Island's chambers open, the Tanoby research team rings the next time you're out of doors
+static void DebugAction_FlagsVars_ToggleFabaBeaten(u8 taskId)
+{
+    PlaySE(FlagGet(FLAG_HOLON_FABA_DEFEATED) ? SE_PC_OFF : SE_PC_LOGIN);
+    FlagToggle(FLAG_HOLON_FABA_DEFEATED);
 }
 
 // Orchid: Inka City goes dark and the road east of it opens, as if Shelly had just been beaten. Leave the map and come back to see it

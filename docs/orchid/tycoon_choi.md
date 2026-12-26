@@ -1,24 +1,24 @@
-# Tycoon Choi, part one: the Twenty-Four Carrot and Eon Island
+# Tycoon Choi, part one: the Meridian Star and Eon Island
 
-Status: built and tested (17 December 2026). This is phase **C1** on the tracker. It ends where Eon Island is unlocked. Part two (**C2**), in Tiksi, unlocks Newmoon and Fullmoon Islands and belongs to `tiksi.md`.
+Status: built and tested (17 December 2026), rewritten in G8 (25 December 2026) with no carrots: see "G8" below. This is phase **C1** on the tracker. It ends where Eon Island is unlocked. Part two (**C2**), in Tiksi, unlocks Newmoon and Fullmoon Islands and belongs to `tiksi.md`.
 
 The story is the owner's, from "For later: Tycoon Pak and Tycoon Choi" in `pinestamp_tycoon.md`. What's there is kept: Choi is a shipping magnate who carried Team Torrent's smuggled Pokémon, is after a pair of Pokémon from an
-island on no chart, is stopped on a ship at Tosa Port, is battled and gets away, and leaves the captain's chart behind with the password on it. The carrots are the running joke, and how the player finds Choi.
+island on no chart, is stopped on a ship at Tosa Port, is battled and gets away, and leaves the captain's chart behind with the password on it. Since G8 the trail is his shipping line's gold star, and he's cold and quiet, not a joke.
 The rest was chosen for the owner, who was away, and is listed under "Assumptions".
 
 ## In short
 
-At the casino, Choi's alibi was "I was in Telok, buying carrots". It was true. The player follows a crate of carrots from Telok Town to a ship at Tosa Port, gets aboard by delivering it, and stops Choi from
-sailing for Latias and Latios. A quiet girl turns up along the way. She never speaks, and she isn't a girl.
+At the casino, Choi's alibi was "I was in Telok all evening, seeing about a ship". It was true. The player follows a crate stamped with Meridian Lines' gold star from Telok Town to his ship, the Meridian
+Star, at Tosa Port, gets aboard by delivering it, and stops Choi from sailing for Latias and Latios. A quiet girl turns up along the way. She never speaks, and she isn't a girl.
 
 ## How it plays out
 
 | Step | Where | What happens | `VAR_CHOI_STORY` after |
 |---|---|---|---|
-| 1 | Telok Town, on the road to Palm's lab | **A quiet girl is standing in a sailor's way.** He's carrying Choi's carrots. The player battles him and he runs. The label on the crate says where it was going. When the player looks up, she's gone | 1, `CHOI_STORY_CARROTS` |
-| 2 | Tosa Port, the gangway | **The guard lets nobody aboard,** until he sees the carrots | 2, `CHOI_STORY_ABOARD` |
+| 1 | Telok Town, on the road to Palm's lab | **A quiet girl is standing in a sailor's way.** He's Bakri, a deckhand, carrying a crate with the star on. The player battles him and he goes, finished. The girl opens the crate: a silk net, for something that flies. When the player looks up, she's gone | 1, `CHOI_STORY_CRATE` |
+| 2 | Tosa Port, the gangway | **The guard lets nobody aboard,** until he sees the star on the crate | 2, `CHOI_STORY_ABOARD` |
 | 3 | The ship's passage and cabins | A sailor to battle or slip past, then the First Mate, who's standing on the stairs to the hold and has to be beaten. The captain is shut in Cabin 1, and says what Choi is after. The other cabins have the cook, two cleaners to battle and some clues | 2 |
-| 4 | The hold | **Tycoon Choi,** among the carrots and two empty cages. Beaten, Choi goes over the side to a waiting boat, and drops the captain's chart. There's a word on it: `SOULDEW` | 3, `CHOI_STORY_CHART` |
+| 4 | The hold | **Tycoon Choi,** among empty crates with air holes and two empty cages. Beaten, Choi goes over the side to a waiting boat, and drops the captain's chart. There's a word on it: `SOULDEW` | 3, `CHOI_STORY_CHART` |
 | 5 | Tosa Port's jetty | **The quiet girl looks at the chart,** gives it back, and flies home. She was Latias. The captain has the ship back, and tells the player about the island | 4, `CHOI_STORY_EON` |
 
 **What has to come first:** the Champion's title, with Tycoon Lee gone and the casino reopened. It doesn't matter how far Pak's story has got.
@@ -34,9 +34,9 @@ Then everybody goes ashore except the two cleaners, and once the player leaves t
 | Sailor Dinesh | The ship's passage | Golduck 59, Poliwrath 59, Barraskewda 60 |
 | Sailor Phillip and Sailor Leonard | Cabin 5, not needed | Tentacruel and Machamp 58; Pelipper and Quagsire 58 |
 | Sailor Osman, the First Mate | On the stairs to the hold | Walrein 60, Toxapex 60, Kingdra 61 |
-| **Tycoon Choi** | The hold | Greedent 62, Tropius 62, Dondozo 63, Lopunny 63, **Diggersby** 65 |
+| **Tycoon Choi** | The hold | Honchkrow 62, Krookodile 62, Gyarados 63, Hydreigon 63, **Kingambit** 65 |
 
-Everybody on Choi's team either eats too much or looks like they'd like a carrot. Greedent, Tropius and Diggersby are from the stand-in team.
+Choi's team is dark and patient, a boss's team (G8). Part two's is the same Pokémon, stronger, with Tyranitar and a Mega Gyarados.
 
 ## What C2 starts from
 
@@ -44,12 +44,13 @@ Everybody on Choi's team either eats too much or looks like they'd like a carrot
   `FLAG_TEAM_TORRENT_FINISHED`.
 - **Choi got away,** by boat, unhurt and still eating. The player has beaten Choi once. `TRAINER_TYCOON_CHOI` is that battle, so the last one needs a slot of its own, and a higher level: this team stops at 65, and Matt's is 70 to 72.
   Take one marked `// FREE` in `opponents.h`, but not 592 to 600: Pak's last battle has those, on `claude/battle-resort-villa`.
-- **Choi has no ship.** The captain took the Twenty-Four Carrot back. Choi said there's always another boat, that Team Torrent has a good many, and that they'll be going cheap before long.
+- **Choi has no ship.** The captain took the Meridian Star back, and sanded the star off her bow. Choi said there's always another boat, that Team Torrent has a good many, and that they'll be going cheap before long.
 - **The player has heard that Choi knows a quiet pier** where nobody asks questions. A letter in Cabin 4 says the same, and is signed "F." Neither says where it is, and nobody has said Furong or Tiksi. The letter can be C2's clue.
 - **Nothing here mentions** bad dreams, Darkrai, Cresselia, or anybody sleeping badly. That's still C2's to tell.
-- **The carrots** still work as the trail. Choi's people buy every carrot in a town, from Telok so far.
+- **The trail** is Meridian Lines' gold star, four points like a compass, on crates and boats. Part two's crates wash up empty in Tiksi.
 - **The quiet girl** is Latias and has flown home to Eon Island. She's free to turn up again, or not to.
-- **What Choi says about the player:** "the farmer", as at the casino.
+- **What Choi says about the player:** "the Champion. Lee's little problem." He never forgets who cost him money.
+- **Bakri,** the deckhand, is ruined afterwards: back in Telok once the story reaches `CHOI_STORY_EON`, the girl gone, his life in pieces. Nobody touched him.
 
 ## For whoever works on this next
 
@@ -84,3 +85,15 @@ The owner asked for this to be built without waiting. **Each is easy to change.*
 - **The ship is the one already at the jetty,** and inside it's the old S.S. Tidal, which nothing in the game led to. No new tiles were needed.
 - **The captain's lines give away** that the red one is there by day and the blue one at night, because the island works that way and nothing else says so.
 - The ship's name, the crew, their teams, the levels and all the words.
+
+## G8: no carrots (25 December 2026)
+
+The owner asked for Choi to be cold and quiet, like Giovanni or Cyrus: charming in public, ruthless in private, and ruinous to anybody who fails him. The farm's carrots stay, as a crop.
+
+- **Meridian Lines** is his company, a gold star with four points like a compass its mark. The ship is the Meridian Star.
+- **The crate** from Telok holds a silk net. The crates in the hold are empty, with air holes. Tosa Port's Vigoroth carries one once (`FLAG_TOSA_PORT_CHOI_CRATES`), before the player's been aboard, and
+  something inside it moves: the foreman hurries it off.
+- **Bakri** (`FLAG_CHOI_BAKRI_TALKED`) is the one Choi ruined: the bank called in his mother's loan, his brother lost his job, his wife left, and nobody at the port will hire him. After C2 he's asking questions.
+- **The script** has no "carrot" left in it. `CHOI_STORY_CARROTS` is `CHOI_STORY_CRATE`, and the hold's sign script is `ChoiStory_EventScript_HoldCrates`.
+- **His battle picture** still holds a carrot. Two versions without it are mocked up in `dev_scripts/g8_tycoons/mockups/`, waiting for the owner's pick; nothing is installed.
+- Tested headless: `dev_scripts/g8_tycoons/play.py` (tests `crates` and `c1`).

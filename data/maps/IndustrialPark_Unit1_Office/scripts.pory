@@ -1,6 +1,7 @@
 // Orchid W7: Marlin Co.'s office, up the stairs in Unit 1 (docs/orchid/water_plant_w7.md, part 1). The foreman is the last Trainer in
 // the warehouses, packing up the ship's papers. Beaten, he leaves them on the desk: the papers send the player to Matt's ship off
 // Wavebreak Town (FLAG_MARLIN_SHIP_PAPERS). The switch by the window raises Unit 1's front shutter onto the park (FLAG_MARLIN_FRONT_OPEN).
+// G8 (docs/orchid/story_plan.md, section 5): the files hold Marlin Co.'s loan, from Tycoon Pak's bank, with his abacus on it.
 
 mapscripts IndustrialPark_Unit1_Office_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
@@ -45,5 +46,18 @@ script IndustrialPark_Unit1_Office_EventScript_Switch {
         }
     }
     closemessage
+    releaseall
+}
+
+// Marlin Co. is Team Torrent's front, and Pak's bank lent it the money. Nobody in Tosa knows the abacus yet: Pak's part one explains it
+script IndustrialPark_Unit1_Office_EventScript_Files {
+    lockall
+    if (!defeated(TRAINER_MARLIN_FOREMAN)) {
+        msgbox(format("The filing cabinets. The foreman is watching you, so you'd better not."), MSGBOX_DEFAULT)
+    } elif (var(VAR_PAK_STORY) >= PAK_STORY_STAMP) {
+        msgbox(format("A loan agreement from the Tosa Mercantile Bank. Marlin Co. borrowed enough for four warehouses and a ship.\pIn the corner there's a tiny abacus. Tycoon Pak lent Team Torrent the money for all of this."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Invoices, delivery notes, and a loan agreement from the Tosa Mercantile Bank. Marlin Co. borrowed enough for four warehouses and a ship.\pIt was approved in a hurry. There's no signature, only a stamp: a tiny abacus."), MSGBOX_DEFAULT)
+    }
     releaseall
 }

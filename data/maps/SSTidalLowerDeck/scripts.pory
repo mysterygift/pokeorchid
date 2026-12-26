@@ -1,4 +1,4 @@
-// Tycoon Choi's ship, the Twenty-Four Carrot. Everything in it is in data/scripts/tycoon_choi.pory
+// Tycoon Choi's ship, the Meridian Star. Everything in it is in data/scripts/tycoon_choi.pory
 mapscripts SSTidalLowerDeck_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         call(ChoiStory_EventScript_PlaceHold)

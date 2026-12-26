@@ -160,7 +160,7 @@ script PalmTrain_EventScript_Ride {
     call(PalmTrain_EventScript_AboutTycoonLee)
     call(PalmTrain_EventScript_AboutPinestamp)
     if (var(VAR_TEMP_3) < 3) {
-        call(PalmTrain_EventScript_AboutCarrots)
+        call(PalmTrain_EventScript_AboutChoisShip)
     }
     if (var(VAR_TEMP_3) == 0) {
         msgbox(format("You've gone from one Gym to the next, haven't you? There's no harm in that. But the best things in Tosa tend to be down a side road."))
@@ -246,9 +246,9 @@ script(local) PalmTrain_EventScript_AboutPinestamp {
     return
 }
 
-script(local) PalmTrain_EventScript_AboutCarrots {
+script(local) PalmTrain_EventScript_AboutChoisShip {
     if (var(VAR_CHOI_STORY) >= CHOI_STORY_CHART) {
-        msgbox(format("Oh, and you can buy carrots in Telok Town again. Nobody will tell me why. They only say to ask you."))
+        msgbox(format("Oh, and there's a ship at Tosa Port that's carrying rice again, with a star sanded off her bow. Nobody will tell me why. They only say to ask you."))
         addvar(VAR_TEMP_3, 1)
     }
     return

@@ -807,6 +807,7 @@ extern const u8 CableClub_EventScript_ShowBattleRecords_Frlg[];
 extern const u8 EventScript_Indigo_UltimateGoal[];
 extern const u8 EventScript_Indigo_HighestAuthority[];
 
+extern const u8 UnownStory_EventScript_Call[];         // Orchid G13: the call from Tanoby Ruins (data/scripts/unown_story.pory)
 extern const u8 PalmQuests_EventScript_Finding[];   // Orchid G7: Palm's calls (data/scripts/palm_quests.pory)
 extern const u8 PalmQuests_EventScript_Intro[];
 extern const u8 PalmQuests_EventScript_SengCall[];

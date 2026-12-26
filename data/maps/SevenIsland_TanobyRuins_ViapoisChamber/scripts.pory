@@ -1,9 +1,21 @@
+// G13: once Cynthia has come, a niche lights for each of this chamber's letters the player owns, and the chamber wakes
+// when they own them all (src/tanoby_delta.c, data/scripts/unown_story.pory).
 mapscripts SevenIsland_TanobyRuins_ViapoisChamber_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        special(Tanoby_DrawChamber)
+    }
     MAP_SCRIPT_ON_TRANSITION {
         if (var(VAR_SEVII_SEVEN) != SEVII_SEVEN_RUINS) {
             setflag(FLAG_TEMP_11)
         }
+        call(UnownStory_EventScript_ChamberTransition)
     }
+    MAP_SCRIPT_ON_RESUME {
+        call(UnownStory_EventScript_ChamberResume)
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: SevenIsland_TanobyRuins_ViapoisChamber_EventScript_Wake
+    ]
 }
 
 script SevenIsland_TanobyRuins_ViapoisChamber_EventScript_Wall {
@@ -28,4 +40,23 @@ script SevenIsland_TanobyRuins_ViapoisChamber_EventScript_Crag {
     fadescreenswapbuffers(FADE_FROM_BLACK)
     release
     end
+}
+
+script SevenIsland_TanobyRuins_ViapoisChamber_EventScript_Wake {
+    setvar(VAR_0x8004, LOCALID_VIAPOIS_CYNTHIA)
+    setvar(VAR_0x8006, TRUE)
+    goto(UnownStory_EventScript_Wake)
+}
+
+script SevenIsland_TanobyRuins_ViapoisChamber_EventScript_Cynthia {
+    setvar(VAR_0x8004, LOCALID_VIAPOIS_CYNTHIA)
+    goto(UnownStory_EventScript_ChamberCynthia)
+}
+
+// The middle eye slab has sunk once all seven are awake (Tanoby_DrawChamber): the steps go down to the Heart
+script SevenIsland_TanobyRuins_ViapoisChamber_EventScript_WayDown {
+    special(Tanoby_CountAwake)
+    if (var(VAR_RESULT) == 7) {
+        warp(MAP_SEVEN_ISLAND_TANOBY_RUINS_HEART, 0)
+    }
 }

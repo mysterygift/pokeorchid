@@ -41,7 +41,7 @@ Three flags have the trail, and the trainers' own flags say who's beaten. `FLAG_
 **What Stern says, in order,** whenever he's talked to:
 
 1. **The papers,** the first time all three are done. Nothing else in that talk but the offer to sail.
-2. **After that:** where to look next for Pak, then the Krabby if it's still with him, then the word in Team Torrent's log if Newmoon Island hasn't been found.
+2. **After that:** where to look next for Pak, then the word in Team Torrent's log if Newmoon Island hasn't been found. (G8 took the Krabby out.)
 3. **Last, always:** shall we sail for Tiksi?
 
 His old line, about keeping an eye open for the abacus, stops once he's shown the papers.
@@ -85,7 +85,7 @@ Matt and Faba are Lv 70 to 72, the café's four guests 68 to 70, and Choi 72 to 
 | Klefki | 74 | It has the villa's keys on it |
 | Sableye | 74 | Eats gems |
 | Carbink | 74 | Is one |
-| **Delta Persian** | 75 | The steel Persian from part one was sold. He kept the better one |
+| **Delta Persian** | 75 | Kept since part one. G8 took the sold one out, and this one, after Holon, stays |
 | Grimmsnarl | 75 | His last Pokémon in the casino |
 | **Gholdengo** | 76 | A thousand coins that stood up and walked |
 
@@ -126,7 +126,7 @@ Plain, short and a little sad. He isn't Matt: he never hurt anybody himself, he 
 ## Tested in the emulator
 
 - **The whole story,** from Stern's papers to the keys, without the debug menu's steps, on a save where Holon, Faba and Choi are finished. With any one of those missing, it doesn't start.
-- Everything Stern says, before, during and after, with and without the Krabby and the log.
+- Everything Stern says, before, during and after, with and without the Krabby and the log. (The Krabby is gone since G8.)
 - Every step of the trail, and the bridge, the steps and the villa's rooms visited too early.
 - All eight guards and Pak beaten. The hall as a double battle, and one after the other with one Pokémon.
 - The garden guard seeing the player. The poolside guard told no, then yes.

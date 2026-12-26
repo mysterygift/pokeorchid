@@ -100,9 +100,20 @@ static void Task_FallOffBeam(u8 taskId);
 
 #define sPlayer (&gObjectEvents[gPlayerAvatar.objectEventId])
 
+// A beam cell at elevation 15 is a bridge over a path (the Night Safari's): a beam only to someone up on the deck, who
+// is at BEAM_DECK_ELEVATION (the deck's other cells; its landings are 0). Anyone on the path walks on underneath
+bool32 Beams_IsPassingUnder(const struct ObjectEvent *objectEvent, s16 x, s16 y)
+{
+    return MapGridGetElevationAt(x, y) == 15 && objectEvent->currentElevation != BEAM_DECK_ELEVATION
+        && MetatileBehavior_IsBeam(MapGridGetMetatileBehaviorAt(x, y));
+}
+
 static u32 GetBeamAt(s16 x, s16 y)
 {
     u32 behavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    if (Beams_IsPassingUnder(sPlayer, x, y))
+        return MB_NORMAL;
 
     return MetatileBehavior_IsBeam(behavior) ? behavior : MB_NORMAL;
 }

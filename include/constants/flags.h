@@ -330,8 +330,8 @@
 #define FLAG_MARLIN_UNIT1_DOOR       0x11A // Orchid W7: code 3 keyed in: Unit 3's fire door to Unit 1 is open (was FLAG_RECEIVED_CLEANSE_TAG)
 #define FLAG_MARLIN_SHIP_PAPERS      0x11B // Orchid W7: the foreman in Unit 1's office is beaten and the ship's papers are found (was FLAG_RECEIVED_FOCUS_BAND)
 #define FLAG_MARLIN_FRONT_OPEN       0x11C // Orchid W7: Unit 1's front shutter has been raised from inside, onto the Industrial Park (was FLAG_DECLINED_WALLY_BATTLE_MAUVILLE)
-#define FLAG_RECEIVED_DEVON_SCOPE            0x11D // FREE
-#define FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE  0x11E // FREE
+#define FLAG_CAUGHT_DEOXYS                   0x11D // Orchid G17: Normal Form caught. Until then it comes back to the crater (was FLAG_RECEIVED_DEVON_SCOPE)
+#define FLAG_DEOXYS_BEAT_SPEED               0x11E // Orchid G17: Speed Form beaten: Normal Form next, which can be caught (was FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE)
 #define FLAG_MET_DEVON_EMPLOYEE              0x11F // FREE
 #define FLAG_MET_RIVAL_RUSTBORO              0x120 // FREE
 #define FLAG_RECEIVED_SILK_SCARF             0x121 // FREE
@@ -352,9 +352,9 @@
 #define FLAG_ADDED_MATCH_CALL_TO_POKENAV     0x130
 #define FLAG_REGISTERED_STEVEN_POKENAV       0x131
 #define FLAG_ENABLE_NORMAN_MATCH_CALL        0x132
-#define FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN 0x133 // FREE - vanilla: Set after you follow Steven to the entrance of the Cave of Origin.
-#define FLAG_CAUGHT_DEOXYS 0x134 // Orchid G17: Normal Form caught. Until then it comes back to the crater (was FLAG_MET_ARCHIE_SOOTOPOLIS)
-#define FLAG_DEOXYS_BEAT_SPEED 0x135 // Orchid G17: Speed Form beaten: Normal Form next, which can be caught (was FLAG_MET_MAXIE_SOOTOPOLIS)
+#define FLAG_UNOWN_VIAPOIS_AWAKE             0x133 // Orchid G13: Viapois Chamber has woken (Z and !) (was FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN)
+#define FLAG_RECEIVED_ALPH_KEY               0x134 // Orchid G13: the ring of Unown in the Heart left the Alph Key (was FLAG_MET_ARCHIE_SOOTOPOLIS)
+#define FLAG_TANOBY_DELTA_UNSEALED           0x135 // Orchid G13: the Alph Key has sunk the five slabs at Tanoby Delta (was FLAG_MET_MAXIE_SOOTOPOLIS)
 #define FLAG_DEOXYS_BEAT_DEFENSE 0x136 // Orchid G17: Defense Form beaten: Speed next (was FLAG_MET_SCOTT_RUSTBORO)
 #define FLAG_DEOXYS_BEAT_ATTACK 0x137 // Orchid G17: Deoxys's Attack Form beaten in the crater: it comes back as Defense (was FLAG_WALLACE_GOES_TO_SKY_PILLAR)
 #define FLAG_RECEIVED_HM_WATERFALL           0x138
@@ -505,11 +505,11 @@
 #define FLAG_DEFEATED_REGISTEEL              0x1BD
 #define FLAG_DEFEATED_KYOGRE                 0x1BE
 #define FLAG_DEFEATED_GROUDON                0x1BF
-#define FLAG_DEFEATED_RAYQUAZA               0x1C0 // FREE
-#define FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE 0x1C1 // FREE
-#define FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE 0x1C2 // FREE
-#define FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE 0x1C3 // FREE
-#define FLAG_DEFEATED_ELECTRODE_1_AQUA_HIDEOUT 0x1C4 // FREE
+#define FLAG_CHOI_BAKRI_TALKED               0x1C0 // Orchid G8: the deckhand who lost Choi's crate has told the player what became of him (was FLAG_DEFEATED_RAYQUAZA)
+#define FLAG_TOSA_PORT_CHOI_CRATES           0x1C1 // Orchid G8: the crate that moved, on the quay at Tosa Port (was FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE)
+#define FLAG_BURA_LEE_HAWKER_SCENE           0x1C2 // Orchid G8: Tycoon Lee has tried to buy Bura's hawker centre from his mother (was FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE)
+#define FLAG_TIMAH_BANK_UMBRELLA             0x1C3 // Orchid G8: the man from the bank has lent the player his umbrella in Timah City (was FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE)
+#define FLAG_TIMAH_BANK_UMBRELLA_BILL        0x1C4 // Orchid G8: and the bill for it has caught up with the player (was FLAG_DEFEATED_ELECTRODE_1_AQUA_HIDEOUT)
 #define FLAG_DEFEATED_ELECTRODE_2_AQUA_HIDEOUT 0x1C5 // FREE
 #define FLAG_DEFEATED_SUDOWOODO              0x1C6
 #define FLAG_DEFEATED_MEW                    0x1C7
@@ -543,7 +543,7 @@
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_POKE_BALL    0x1E0 // Railway Tunnels B1F item ball (south hall) (was FLAG_UNUSED_0x1E0)
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_SUPER_POTION 0x1E1 // Railway Tunnels B1F item ball (north-west pocket, needs Surf) (was FLAG_UNUSED_0x1E1)
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_ETHER        0x1E2 // Railway Tunnels B1F item ball (south pocket, needs Surf) (was FLAG_UNUSED_0x1E2)
-#define FLAG_PAK_STORY_RECEIVED_KRABBY       0x1E3 // Orchid: Captain Stern has handed over the Delta Krabby (was FLAG_UNUSED_0x1E3)
+#define FLAG_UNUSED_0x1E3                    0x1E3 // FREE - Orchid: was FLAG_PAK_STORY_RECEIVED_KRABBY, until G8 took the Delta Krabby out of Pak's part one
 
 // Mystery Gift Flags (Unknown)
 #define FLAG_MYSTERY_GIFT_DONE               0x1E4
@@ -1014,14 +1014,14 @@
 #define FLAG_HIDE_RUSTBORO_CITY_DEVON_CORP_3F_EMPLOYEE              0x3B5 // FREE
 #define FLAG_HIDE_SS_TIDAL_CORRIDOR_MR_BRINEY                       0x3B6
 #define FLAG_HIDE_SS_TIDAL_ROOMS_SNATCH_GIVER                       0x3B7 // FREE
-#define FLAG_RECEIVED_SHOAL_SALT_1                                  0x3B8 // FREE
-#define FLAG_RECEIVED_SHOAL_SALT_2                                  0x3B9 // FREE
-#define FLAG_RECEIVED_SHOAL_SALT_3                                  0x3BA // FREE
-#define FLAG_RECEIVED_SHOAL_SALT_4                                  0x3BB // FREE
-#define FLAG_RECEIVED_SHOAL_SHELL_1                                 0x3BC // FREE
-#define FLAG_RECEIVED_SHOAL_SHELL_2                                 0x3BD // FREE
-#define FLAG_RECEIVED_SHOAL_SHELL_3                                 0x3BE // FREE
-#define FLAG_RECEIVED_SHOAL_SHELL_4                                 0x3BF // FREE
+#define FLAG_UNOWN_CALL                                             0x3B8 // Orchid G13: the Tanoby research team rang and the call cut off (was FLAG_RECEIVED_SHOAL_SALT_1)
+#define FLAG_UNOWN_CYNTHIA_JOINED                                   0x3B9 // Orchid G13: Cynthia left the Battle Cafe for Tanoby Ruins (was FLAG_RECEIVED_SHOAL_SALT_2)
+#define FLAG_UNOWN_MONEAN_AWAKE                                     0x3BA // Orchid G13: Monean Chamber has woken (A and ?) (was FLAG_RECEIVED_SHOAL_SALT_3)
+#define FLAG_UNOWN_LIPTOO_AWAKE                                     0x3BB // Orchid G13: Liptoo Chamber has woken (CDHOU) (was FLAG_RECEIVED_SHOAL_SALT_4)
+#define FLAG_UNOWN_WEEPTH_AWAKE                                     0x3BC // Orchid G13: Weepth Chamber has woken (NSEI) (was FLAG_RECEIVED_SHOAL_SHELL_1)
+#define FLAG_UNOWN_DILFORD_AWAKE                                    0x3BD // Orchid G13: Dilford Chamber has woken (PLJRQ) (was FLAG_RECEIVED_SHOAL_SHELL_2)
+#define FLAG_UNOWN_SCUFIB_AWAKE                                     0x3BE // Orchid G13: Scufib Chamber has woken (YTGFK) (was FLAG_RECEIVED_SHOAL_SHELL_3)
+#define FLAG_UNOWN_RIXY_AWAKE                                       0x3BF // Orchid G13: Rixy Chamber has woken (VWXMB) (was FLAG_RECEIVED_SHOAL_SHELL_4)
 #define FLAG_HIDE_ROUTE_111_SECRET_POWER_MAN                        0x3C0 // FREE
 #define FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION                       0x3C1
 #define FLAG_HIDE_LILYCOVE_DEPARTMENT_STORE_ROOFTOP_SALE_WOMAN      0x3C2 // FREE

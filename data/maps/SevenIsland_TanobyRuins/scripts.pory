@@ -1,4 +1,7 @@
 mapscripts SevenIsland_TanobyRuins_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(UnownStory_EventScript_RuinsTransition)
+    }
     MAP_SCRIPT_ON_LOAD {
         if (flag(FLAG_SEVII_TANOBY_OPEN)) {
             setmetatile(120, 10, 0x20A, FALSE)

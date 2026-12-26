@@ -36,6 +36,7 @@ KEEP = (0x32E, 0x32F, 0x336, 0x337, 0x2DC, 0x251)   # the Grove's crates, and th
 ANIMATED = {*range(432, 462), *range(464, 474), *range(480, 490), *range(496, 502), *range(508, 512)}
 NORMAL, COVERED = 0, 1
 MB_BEAM_ACROSS, MB_BEAM_ACROSS_WINDY = 0xD7, 0xD8
+BEAM_DECK_ELEVATION = 4      # include/beams.h
 OVER = {"lamp_head", "feeder_top", "feeder_top_full", "bridge_ew_below"}      # new pieces drawn over people
 OVER_BORROWED = {("tr", 0x355), ("tr", 0x356)}                                 # the trail map's top row
 BLANK = ((0,) * 8,) * 8
@@ -238,19 +239,44 @@ class Packer:
                 return NORMAL
         return COVERED
 
+    @staticmethod
+    def crossings(b, cells):
+        """bridge cells with walkable path on both sides, across the bridge: people on the path go underneath"""
+        def walk(x, y):
+            return 0 <= y < len(cells) and 0 <= x < len(cells[0]) and cells[y][x][1] == ns.WALK \
+                and not str(b.notes.get((x, y), "")).startswith("beam")
+        out = set()
+        for d, a0, a1, fixed, windy in getattr(b, "beams", []):
+            for t in range(a0, a1 + 1):
+                x, y = (t, fixed) if d == "ew" else (fixed, t)
+                side = [(x, y - 1), (x, y + 1)] if d == "ew" else [(x - 1, y), (x + 1, y)]
+                if all(walk(*c) for c in side):
+                    assert t not in (a0, a1), (b.name, "a crossing next to a landing", x, y)
+                    out.add((x, y))
+        return out
+
     def compile(self, b):
         rows = []
-        for y, row in enumerate(b.cells()):
+        cells = b.cells()
+        crossing = self.crossings(b, cells)
+        b.crossings = crossing
+        for y, row in enumerate(cells):
             out = []
             for x, (stack, kind) in enumerate(row):
                 self.where = (b.name, x, y)
                 stack = [r for r in stack if r != "+"]
                 coll, elev = {ns.WALK: (0, 3), ns.BLOCK: (1, 3), ns.WATER: (0, 1)}.get(kind, (0, 3))
+                note = b.notes.get((x, y))
+                # bridges: off the landings (0) up on to the deck (4); over a path, 15, so the path's walkers pass under
+                if note == "landing":
+                    elev = 0
+                elif note in ("beam", "beam_windy"):
+                    elev = 15 if (x, y) in crossing else BEAM_DECK_ELEVATION
                 if len(stack) == 1 and stack[0][0] == "g" and (stack[0][1] < 512 or stack[0][1] in KEEP):
                     mid = stack[0][1]
                 else:
-                    note = b.notes.get((x, y))
-                    attr = self.behaviour(stack, note) | self.layer_type(stack) << 12
+                    layer = NORMAL if (x, y) in crossing else self.layer_type(stack)
+                    attr = self.behaviour(stack, note) | layer << 12
                     mid = self.block(stack, attr)
                 out.append(mid | coll << 10 | elev << 12)
             rows.append(out)

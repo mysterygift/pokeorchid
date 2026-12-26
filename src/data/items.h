@@ -14426,14 +14426,15 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldSeaMap,
     },
 
-    [ITEM_LETTER] =
+    [ITEM_RECEIPTS] = // Orchid G8: was Letter, which nobody gives
     {
-        .name = ITEM_NAME("Letter"),
+        .name = ITEM_NAME("Receipts"),
+        .pluralName = ITEM_PLURAL_NAME("Receipts"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A letter to Steven\n"
-            "from the President\n"
-            "of the Devon Corp."),
+            "Paid in cash, with\n"
+            "no names. Each has\n"
+            "a tiny abacus on it."),
         .importance = 2,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -14540,15 +14541,15 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldKey,
     },
 
-    [ITEM_KEY_TO_ROOM_1] =
+    [ITEM_ALPH_KEY] = // Orchid G13: was Key to Room 1, which nobody gives. Its icon too, for now (dev_scripts/g13_unown, option A)
     {
-        .name = ITEM_NAME("Key to Room 1"),
-        .pluralName = ITEM_PLURAL_NAME("Keys to Room 1"),
+        .name = ITEM_NAME("Alph Key"),
+        .pluralName = ITEM_PLURAL_NAME("Alph Keys"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A key that opens a\n"
-            "door inside the\n"
-            "Abandoned Ship."),
+            "Left by the Unown\n"
+            "in Tanoby's Heart.\n"
+            "It's always warm."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,

@@ -3995,46 +3995,49 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Greedent @ Sitrus Berry
+Honchkrow @ Scope Lens
+Ability: Super Luck
 Level: 62
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Stuff Cheeks
-- Body Slam
-- Crunch
+- Night Slash
+- Brave Bird
+- Sucker Punch
+- Heat Wave
+
+Krookodile @ Sitrus Berry
+Ability: Intimidate
+Level: 62
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Earthquake
-
-Tropius @ Leftovers
-Level: 62
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Air Slash
-- Energy Ball
-- Dragon Pulse
-- Synthesis
-
-Dondozo
-Level: 63
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Wave Crash
-- Heavy Slam
 - Crunch
-- Body Press
+- Stone Edge
+- Bulk Up
 
-Lopunny
+Gyarados @ Leftovers
+Ability: Intimidate
 Level: 63
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Fake Out
-- High Jump Kick
-- Ice Punch
-- Body Slam
+- Waterfall
+- Crunch
+- Ice Fang
+- Dragon Dance
 
-Diggersby @ Silk Scarf
-Ability: Huge Power
+Hydreigon
+Level: 63
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Dark Pulse
+- Dragon Pulse
+- Flamethrower
+- Earth Power
+
+Kingambit @ Black Glasses
+Ability: Supreme Overlord
 Level: 65
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Earthquake
-- Body Slam
-- Quick Attack
-- U-turn
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
 
 === TRAINER_JURAN_CASINO_FLOOR_GRUNT ===
 Name: Grunt
@@ -16161,13 +16164,13 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Thunderbolt
 - Sing
 
-SPECIES_PERSIAN_DELTA @ Sitrus Berry
+Probopass @ Sitrus Berry
 Level: 59
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Iron Head
-- Foul Play
-- Fake Out
-- Swift
+- Power Gem
+- Flash Cannon
+- Earth Power
+- Thunder Wave
 
 === TRAINER_PAK_STORY_PRISCILLA ===
 Name: Priscilla
@@ -16194,12 +16197,12 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Shadow Ball
 - Synthesis
 
-SPECIES_EEVEE_DELTA @ Eviolite
+Sylveon @ Pixie Plate
 Level: 58
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Iron Head
-- Quick Attack
-- Bite
+- Moonblast
+- Shadow Ball
+- Calm Mind
 - Baby-Doll Eyes
 
 === TRAINER_PAK_STORY_LIM ===
@@ -16227,46 +16230,46 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Shadow Ball
 - Ice Beam
 
-SPECIES_DRAGONAIR_DELTA
+Magnezone
 Level: 59
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Thunderbolt
-- Aqua Tail
+- Flash Cannon
 - Thunder Wave
-- Slam
+- Tri Attack
 
 === TRAINER_PAK_STORY_SOREN ===
 Name: Soren
-Class: Holon Researcher
+Class: Scientist Frlg
 Pic: Holon Researcher
 Gender: Male
-Music: Holon
+Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-SPECIES_FLYGON_DELTA
+Klinklang
 Level: 62
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Earthquake
-- Dragon Claw
-- Crunch
-- Rock Slide
+- Gear Grind
+- Wild Charge
+- Shift Gear
+- Magnet Rise
 
-SPECIES_GOLDUCK_DELTA
+Porygon-Z
 Level: 62
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Surf
+- Tri Attack
+- Thunderbolt
 - Psychic
-- Ice Beam
-- Calm Mind
+- Nasty Plot
 
-SPECIES_METAGROSS_DELTA @ Sitrus Berry
+Metagross @ Sitrus Berry
 Level: 63
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Meteor Mash
 - Zen Headbutt
 - Bullet Punch
-- Hammer Arm
+- Earthquake
 
 === TRAINER_TYCOON_CHOI_TIKSI ===
 Name: Choi
@@ -16278,59 +16281,59 @@ Items: Full Restore / Full Restore
 Double Battle: No
 AI: Basic Trainer / Smart Switching / Ace Pokemon
 
-Greedent @ Sitrus Berry
+Honchkrow @ Scope Lens
 Level: 72
-Ability: Cheek Pouch
+Ability: Super Luck
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Stuff Cheeks
-- Body Press
+- Night Slash
+- Brave Bird
+- Sucker Punch
+- Heat Wave
+
+Krookodile @ Choice Scarf
+Level: 72
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Knock Off
+- Stone Edge
+- Close Combat
+
+Hydreigon @ Life Orb
+Level: 73
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Draco Meteor
+- Flamethrower
+- Earth Power
+
+Tyranitar @ Chople Berry
+Level: 73
+Ability: Sand Stream
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
 - Crunch
-- Body Slam
-
-Tropius @ Leftovers
-Level: 72
-Ability: Harvest
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Leech Seed
-- Substitute
-- Air Slash
-- Protect
-
-Dondozo @ Chesto Berry
-Level: 73
-Ability: Unaware
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Curse
-- Wave Crash
-- Rest
-- Avalanche
-
-Snorlax @ Figy Berry
-Level: 73
-Ability: Gluttony
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Curse
-- Double-Edge
 - Earthquake
-- Heavy Slam
+- Dragon Dance
 
-Lopunny @ Lopunnite
+Gyarados @ Gyaradosite
 Level: 73
-Ability: Limber
+Ability: Intimidate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Fake Out
-- Return
-- High Jump Kick
-- Ice Punch
+- Waterfall
+- Crunch
+- Ice Fang
+- Dragon Dance
 
-Diggersby @ Choice Band
+Kingambit @ Black Glasses
 Level: 74
-Ability: Huge Power
+Ability: Supreme Overlord
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Double-Edge
-- Quick Attack
-- U-turn
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
 
 === TRAINER_TORRENT_COVE_3 ===
 Name: Grunt

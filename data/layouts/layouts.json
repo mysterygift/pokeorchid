@@ -9970,6 +9970,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_SEVEN_ISLAND_TANOBY_RUINS_HEART",
+      "name": "SevenIsland_TanobyRuins_Heart_Layout",
+      "width": 17,
+      "height": 12,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TanobyChamber",
+      "border_filepath": "data/layouts/SevenIsland_TanobyRuins_Heart/border.bin",
+      "blockdata_filepath": "data/layouts/SevenIsland_TanobyRuins_Heart/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_SIX_ISLAND_METEOR_CRATER",
       "name": "SixIsland_MeteorCrater_Layout",
       "width": 26,
