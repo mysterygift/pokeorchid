@@ -9984,9 +9984,9 @@
       "id": "LAYOUT_SIX_ISLAND_METEOR_CRATER",
       "name": "SixIsland_MeteorCrater_Layout",
       "width": 26,
-      "height": 24,
+      "height": 26,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_SeviiIslands",
+      "secondary_tileset": "gTileset_MeteorCrater",
       "border_filepath": "data/layouts/SixIsland_MeteorCrater/border.bin",
       "blockdata_filepath": "data/layouts/SixIsland_MeteorCrater/map.bin",
       "layout_version": "emerald"
