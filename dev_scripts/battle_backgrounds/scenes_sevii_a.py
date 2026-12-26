@@ -900,7 +900,7 @@ PLACES = [("sa_one_island", "One Island", one_island), ("sa_kindle_road", "Kindl
           ("sa_four_island", "Four Island", four_island), ("sa_icefall_cave", "Icefall Cave", icefall_cave)]
 
 WHERE = dict(sa_one_island=["MAPSEC_ONE_ISLAND"], sa_kindle_road=["MAPSEC_KINDLE_ROAD"], sa_treasure_beach=["MAPSEC_TREASURE_BEACH"],
-             sa_mt_ember_exterior=["MAP_MT_EMBER_EXTERIOR"], sa_mt_ember=["MAPSEC_MT_EMBER"],
+             sa_mt_ember_exterior=["MAP_MT_EMBER_EXTERIOR", "MAP_MT_EMBER_SUMMIT"], sa_mt_ember=["MAPSEC_MT_EMBER"],
              sa_two_island=["MAPSEC_TWO_ISLAND"], sa_cape_brink=["MAPSEC_CAPE_BRINK"], sa_three_island=["MAPSEC_THREE_ISLAND"],
              sa_three_isle_port=["MAPSEC_THREE_ISLE_PORT"], sa_dunsparce_tunnel=["MAP_THREE_ISLAND_DUNSPARCE_TUNNEL"],
              sa_bond_bridge=["MAPSEC_BOND_BRIDGE"], sa_berry_forest=["MAPSEC_BERRY_FOREST"], sa_four_island=["MAPSEC_FOUR_ISLAND"],
