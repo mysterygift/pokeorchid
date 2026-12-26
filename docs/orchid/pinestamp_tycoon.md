@@ -186,7 +186,7 @@ The owner wants all three of the men drawn for him in the game (16 December 2026
 |---|---|---|---|
 | The hotelier: linen suit, Panama hat, jade cane | `TRAINER_PIC_HOTELIER` | `OBJ_EVENT_GFX_HOTELIER` | Tycoon Lee |
 | The banker: bottle-green suit, gold tie, silver hair | `TRAINER_PIC_BANKER` | `OBJ_EVENT_GFX_BANKER` | Tycoon Pak, `TRAINER_TYCOON_PAK`. Battle 9, in the counting room |
-| The big boss: cream suit, batik shirt, sunglasses, a carrot (the battle picture only; a version without it waits for the owner's pick, `dev_scripts/g8_tycoons/mockups/`) | `TRAINER_PIC_BIG_BOSS` | `OBJ_EVENT_GFX_BIG_BOSS` | Tycoon Choi, `TRAINER_TYCOON_CHOI`. Seen leaving Lee's office, then battled aboard a ship at Tosa Port (`tycoon_choi.md`) |
+| The big boss: cream suit, batik shirt, sunglasses; in the battle picture he holds up a gold token with Meridian Lines' star (V2 of `dev_scripts/g8_tycoons/mockups/`, the owner's pick, installed 26 December) | `TRAINER_PIC_BIG_BOSS` | `OBJ_EVENT_GFX_BIG_BOSS` | Tycoon Choi, `TRAINER_TYCOON_CHOI`. Seen leaving Lee's office, then battled aboard a ship at Tosa Port (`tycoon_choi.md`) |
 
 They're drawn by `dev_scripts/pinestamp_allotments/tycoon.py` and put in by `install_tycoons.py`. `TRAINER_CLASS_TYCOON` ("Tycoon") is new, and all three use it.
 Pak has a real team since T2 (Sableye, Klefki, Carbink and Grimmsnarl, Lv 44 to 46). Choi has had a real team since C1: five, Lv 62 to 65.

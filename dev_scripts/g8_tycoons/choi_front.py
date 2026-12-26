@@ -2,7 +2,10 @@
 Mockups only, for the owner to pick from; nothing here writes into graphics/. Works on the installed picture as it is, pixel by pixel.
   V1  the carrot's gone, and the hand is raised and empty, as if he's stopping somebody
   V2  he holds up a gold token with Meridian Lines' four-pointed star on it
-Run from the repo root: <venv python> dev_scripts/g8_tycoons/choi_front.py"""
+Run from the repo root: <venv python> dev_scripts/g8_tycoons/choi_front.py
+
+V2 was the owner's pick and is installed (26 Dec 2026), so big_boss.png has no carrot any more: don't rerun this, it would
+work on the new picture. The carrot version is in git history, before the commit that installed V2."""
 from PIL import Image, ImageDraw
 
 SRC = "graphics/trainers/front_pics/big_boss.png"

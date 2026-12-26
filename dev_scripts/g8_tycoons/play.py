@@ -227,7 +227,10 @@ def play(steps=300, no_on=(), shots=None):
                 if not in_battle:
                     battles += 1
                     turns = 0
-                    g.wait(160)
+                    for n in (30, 50, 80):         # the Trainer's picture slides in, before the first Pokémon is sent out
+                        g.wait(n)
+                        if shots:
+                            g.shot("%s_battle%d_intro%d" % (shots, battles, n))
                     if shots:
                         g.shot("%s_battle%d" % (shots, battles))
                 in_battle = True

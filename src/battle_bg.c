@@ -16,6 +16,7 @@
 #include "link.h"
 #include "main.h"
 #include "menu.h"
+#include "field_player_avatar.h"
 #include "overworld.h"
 #include "palette.h"
 #include "rtc.h"
@@ -1011,9 +1012,10 @@ static u8 GetBattleEnvironmentOverride(void)
 }
 
 // Orchid: the picture of the place the battle is in, or NULL to use the environment's.
-// Only where the environment's own background would have been used: the Frontier,
-// link, legendary, Gym Leader, Champion, Battle Club, debug and test battles keep
-// theirs, and so do battles on or under water.
+// Every battle in a place with a picture uses it (legendary, Gym Leader and Champion
+// battles too, though Gyms and the League's rooms are indoor and have none), except:
+// link, recorded, secret base, Battle Club, debug-floor and test battles, Groudon,
+// Kyogre and Rayquaza, and battles on or under water.
 static const struct BattleBackdrop *GetBattleBackdrop(void)
 {
     u32 i;
@@ -1022,18 +1024,27 @@ static const struct BattleBackdrop *GetBattleBackdrop(void)
      || (gIsDebugBattle && gDebugBattleEnvironment != 0)
      || OrchidClubFx_UseBackdrop())
         return NULL;
-    if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK
-                          | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_LEGENDARY | BATTLE_TYPE_SECRET_BASE))
+    // Frontier facility rooms are indoor, so they keep theirs below; the Battle Garden's
+    // facility battles are outdoors and get the garden's picture.
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK
+                          | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_SECRET_BASE))
         return NULL;
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
     {
-        u32 trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
-        if (trainerClass == TRAINER_CLASS_LEADER || trainerClass == TRAINER_CLASS_CHAMPION)
-            return NULL;
+        switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
+        {
+        case SPECIES_GROUDON:
+        case SPECIES_KYOGRE:
+        case SPECIES_RAYQUAZA:
+            return NULL; // their own backgrounds
+        }
     }
-    if (gBattleEnvironment == BATTLE_ENVIRONMENT_WATER
-     || gBattleEnvironment == BATTLE_ENVIRONMENT_POND
-     || gBattleEnvironment == BATTLE_ENVIRONMENT_UNDERWATER)
+    if (gBattleEnvironment == BATTLE_ENVIRONMENT_UNDERWATER)
+        return NULL;
+    // On or by the water. A map whose battle scene is the lake (the rice terraces) is a pond
+    // for every battle there, so on that map only a surfing battle keeps the lake.
+    if ((gBattleEnvironment == BATTLE_ENVIRONMENT_WATER || gBattleEnvironment == BATTLE_ENVIRONMENT_POND)
+     && (GetCurrentMapBattleScene() != MAP_BATTLE_SCENE_LAKE || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)))
         return NULL;
 
     for (i = 0; i < ARRAY_COUNT(sBattleBackdropsByMap); i++)
