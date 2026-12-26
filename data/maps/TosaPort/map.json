@@ -460,6 +460,24 @@
     },
     {
       "type": "trigger",
+      "x": 10,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_TOSA_PORT_STATE",
+      "var_value": "1",
+      "script": "TosaPort_PassAide"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_TOSA_PORT_STATE",
+      "var_value": "1",
+      "script": "TosaPort_PassAide"
+    },
+    {
+      "type": "trigger",
       "x": 16,
       "y": 35,
       "elevation": 3,
