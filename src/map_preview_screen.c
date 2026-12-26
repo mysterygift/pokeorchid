@@ -56,36 +56,6 @@ static const u8 sControlTowerMapPreviewTilemap[] = INCBIN_U8("graphics/map_previ
 static const u8 sColdStorageMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/cold_storage/tiles.png", ".gbapal");
 static const u8 sColdStorageMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/cold_storage/tiles.png", ".4bpp.smol");
 static const u8 sColdStorageMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/cold_storage/tilemap.bin.smolTM");
-static const u8 sRoute401MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route401/tiles.png", ".gbapal");
-static const u8 sRoute401MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route401/tiles.png", ".4bpp.smol");
-static const u8 sRoute401MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route401/tilemap.bin.smolTM");
-static const u8 sRoute402MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route402/tiles.png", ".gbapal");
-static const u8 sRoute402MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route402/tiles.png", ".4bpp.smol");
-static const u8 sRoute402MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route402/tilemap.bin.smolTM");
-static const u8 sRoute403MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route403/tiles.png", ".gbapal");
-static const u8 sRoute403MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route403/tiles.png", ".4bpp.smol");
-static const u8 sRoute403MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route403/tilemap.bin.smolTM");
-static const u8 sRoute404MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route404/tiles.png", ".gbapal");
-static const u8 sRoute404MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route404/tiles.png", ".4bpp.smol");
-static const u8 sRoute404MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route404/tilemap.bin.smolTM");
-static const u8 sRoute405MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route405/tiles.png", ".gbapal");
-static const u8 sRoute405MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route405/tiles.png", ".4bpp.smol");
-static const u8 sRoute405MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route405/tilemap.bin.smolTM");
-static const u8 sRoute406MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route406/tiles.png", ".gbapal");
-static const u8 sRoute406MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route406/tiles.png", ".4bpp.smol");
-static const u8 sRoute406MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route406/tilemap.bin.smolTM");
-static const u8 sRoute407MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route407/tiles.png", ".gbapal");
-static const u8 sRoute407MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route407/tiles.png", ".4bpp.smol");
-static const u8 sRoute407MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route407/tilemap.bin.smolTM");
-static const u8 sRoute408MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route408/tiles.png", ".gbapal");
-static const u8 sRoute408MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route408/tiles.png", ".4bpp.smol");
-static const u8 sRoute408MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route408/tilemap.bin.smolTM");
-static const u8 sRoute409MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route409/tiles.png", ".gbapal");
-static const u8 sRoute409MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route409/tiles.png", ".4bpp.smol");
-static const u8 sRoute409MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route409/tilemap.bin.smolTM");
-static const u8 sRoute410MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route410/tiles.png", ".gbapal");
-static const u8 sRoute410MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route410/tiles.png", ".4bpp.smol");
-static const u8 sRoute410MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route410/tilemap.bin.smolTM");
 static const u8 sMtDrakeMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/mt_drake/tiles.png", ".gbapal");
 static const u8 sMtDrakeMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/mt_drake/tiles.png", ".4bpp.smol");
 static const u8 sMtDrakeMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/mt_drake/tilemap.bin.smolTM");
@@ -300,66 +270,16 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .tilemapptr = sColdStorageMapPreviewTilemap,
         .palptr = sColdStorageMapPreviewPalette
     },
-    [MPS_ROUTE_401] = {
-        .mapsec = MAPSEC_ROUTE_401,
-        .tilesptr = sRoute401MapPreviewTiles,
-        .tilemapptr = sRoute401MapPreviewTilemap,
-        .palptr = sRoute401MapPreviewPalette
-    },
-    [MPS_ROUTE_402] = {
-        .mapsec = MAPSEC_ROUTE_402,
-        .tilesptr = sRoute402MapPreviewTiles,
-        .tilemapptr = sRoute402MapPreviewTilemap,
-        .palptr = sRoute402MapPreviewPalette
-    },
-    [MPS_ROUTE_403] = {
-        .mapsec = MAPSEC_ROUTE_403,
-        .tilesptr = sRoute403MapPreviewTiles,
-        .tilemapptr = sRoute403MapPreviewTilemap,
-        .palptr = sRoute403MapPreviewPalette
-    },
-    [MPS_ROUTE_404] = {
-        .mapsec = MAPSEC_ROUTE_404,
-        .tilesptr = sRoute404MapPreviewTiles,
-        .tilemapptr = sRoute404MapPreviewTilemap,
-        .palptr = sRoute404MapPreviewPalette
-    },
-    [MPS_ROUTE_405] = {
-        .mapsec = MAPSEC_ROUTE_405,
-        .tilesptr = sRoute405MapPreviewTiles,
-        .tilemapptr = sRoute405MapPreviewTilemap,
-        .palptr = sRoute405MapPreviewPalette
-    },
-    [MPS_ROUTE_406] = {
-        .mapsec = MAPSEC_ROUTE_406,
-        .tilesptr = sRoute406MapPreviewTiles,
-        .tilemapptr = sRoute406MapPreviewTilemap,
-        .palptr = sRoute406MapPreviewPalette
-    },
-    [MPS_ROUTE_407] = {
-        .mapsec = MAPSEC_ROUTE_407,
-        .tilesptr = sRoute407MapPreviewTiles,
-        .tilemapptr = sRoute407MapPreviewTilemap,
-        .palptr = sRoute407MapPreviewPalette
-    },
-    [MPS_ROUTE_408] = {
-        .mapsec = MAPSEC_ROUTE_408,
-        .tilesptr = sRoute408MapPreviewTiles,
-        .tilemapptr = sRoute408MapPreviewTilemap,
-        .palptr = sRoute408MapPreviewPalette
-    },
-    [MPS_ROUTE_409] = {
-        .mapsec = MAPSEC_ROUTE_409,
-        .tilesptr = sRoute409MapPreviewTiles,
-        .tilemapptr = sRoute409MapPreviewTilemap,
-        .palptr = sRoute409MapPreviewPalette
-    },
-    [MPS_ROUTE_410] = {
-        .mapsec = MAPSEC_ROUTE_410,
-        .tilesptr = sRoute410MapPreviewTiles,
-        .tilemapptr = sRoute410MapPreviewTilemap,
-        .palptr = sRoute410MapPreviewPalette
-    },
+    [MPS_ROUTE_401] = { .mapsec = MAPSEC_NONE, .byMap = TRUE },  // picture removed (owner, 26 Dec 2026); the slot stays for the save's seen bits
+    [MPS_ROUTE_402] = { .mapsec = MAPSEC_NONE, .byMap = TRUE },  // picture removed (owner, 26 Dec 2026); the slot stays for the save's seen bits
+    [MPS_ROUTE_403] = { .mapsec = MAPSEC_NONE, .byMap = TRUE },  // picture removed (owner, 26 Dec 2026); the slot stays for the save's seen bits
+    [MPS_ROUTE_404] = { .mapsec = MAPSEC_NONE, .byMap = TRUE },  // picture removed (owner, 26 Dec 2026); the slot stays for the save's seen bits
+    [MPS_ROUTE_405] = { .mapsec = MAPSEC_NONE, .byMap = TRUE },  // picture removed (owner, 26 Dec 2026); the slot stays for the save's seen bits
+    [MPS_ROUTE_406] = { .mapsec = MAPSEC_NONE, .byMap = TRUE },  // picture removed (owner, 26 Dec 2026); the slot stays for the save's seen bits
+    [MPS_ROUTE_407] = { .mapsec = MAPSEC_NONE, .byMap = TRUE },  // picture removed (owner, 26 Dec 2026); the slot stays for the save's seen bits
+    [MPS_ROUTE_408] = { .mapsec = MAPSEC_NONE, .byMap = TRUE },  // picture removed (owner, 26 Dec 2026); the slot stays for the save's seen bits
+    [MPS_ROUTE_409] = { .mapsec = MAPSEC_NONE, .byMap = TRUE },  // picture removed (owner, 26 Dec 2026); the slot stays for the save's seen bits
+    [MPS_ROUTE_410] = { .mapsec = MAPSEC_NONE, .byMap = TRUE },  // picture removed (owner, 26 Dec 2026); the slot stays for the save's seen bits
     [MPS_MT_DRAKE] = {
         .mapsec = MAPSEC_MT_DRAKE,
         .tilesptr = sMtDrakeMapPreviewTiles,

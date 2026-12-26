@@ -983,7 +983,6 @@ def old_tunnels():
     return a
 
 
-PLACES = [("route401", "Route 401"), ("route402", "Route 402"), ("route403", "Route 403"), ("route404", "Route 404"), ("route405", "Route 405"),
-          ("route406", "Route 406"), ("route407", "Route 407"), ("route408", "Route 408"), ("route409", "Route 409"), ("route410", "Route 410"),
-          ("gavani_path", "Gavani Path"), ("ferrum_shrine", "Ferrum Shrine"), ("regolis_shrine", "Regolis Shrine"), ("rimba_wood", "Rimba Wood"),
+# Routes 401 to 410 lost their pictures (owner, 26 Dec 2026): their scenes stay above, but they are no longer exported
+PLACES = [("gavani_path", "Gavani Path"), ("ferrum_shrine", "Ferrum Shrine"), ("regolis_shrine", "Regolis Shrine"), ("rimba_wood", "Rimba Wood"),
           ("tanoby_delta", "Tanoby Delta"), ("old_tunnels", "Old Tunnels"), ("lake_rasa", "Lake Rasa"), ("lake_ingat", "Lake Ingat"), ("lake_tekad", "Lake Tekad")]
