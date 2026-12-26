@@ -161,7 +161,7 @@
 #define FLAG_CAUGHT_REGIDRAGO                0x79 // Orchid: Regidrago caught, so it never comes back; beaten or run from, it's back next visit (was FLAG_RECEIVED_TM_BRICK_BREAK)
 #define FLAG_RECEIVED_HM_SURF                0x7A
 #define FLAG_RECEIVED_HM_DIVE                0x7B
-#define FLAG_REGISTER_RIVAL_POKENAV          0x7C // FREE
+#define FLAG_GALANGAL_BERRIES_PLANTED        0x07C // Galangal Forest: its three berry trees have had their first berries (was FLAG_REGISTER_RIVAL_POKENAV)
 #define FLAG_DEFEATED_RIVAL_ROUTE_104        0x7D // FREE
 #define FLAG_DEFEATED_WALLY_VICTORY_ROAD     0x7E
 #define FLAG_MET_PRETTY_PETAL_SHOP_OWNER     0x7F // FREE
@@ -812,7 +812,7 @@
 #define FLAG_HIDE_SAFARI_ZONE_SOUTH_EAST_EXPANSION                  0x2EB
 #define FLAG_HIDE_LILYCOVE_HARBOR_EVENT_TICKET_TAKER                0x2EC
 #define FLAG_HIDE_SLATEPORT_CITY_SCOTT                              0x2ED
-#define FLAG_HIDE_SOUTH_TOSA_RESERVE_ZIGZAGOON                               0x2EE // FREE
+#define FLAG_HIDDEN_ITEM_GALANGAL_FOREST_HEAL_POWDER 0x2EE // Galangal Forest (was FLAG_HIDE_SOUTH_TOSA_RESERVE_ZIGZAGOON)
 #define FLAG_HIDE_VICTORY_ROAD_EXIT_WALLY                           0x2EF
 #define FLAG_HIDE_TOSA_PORT_MOM_OUTSIDE                       0x2F0
 #define FLAG_TIKSI_TORRENT_PASS                                     0x2F1 // G10: the impostor dropped his Torrent pass at the Snowbound Lodge (was FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN)
@@ -826,7 +826,7 @@
 #define FLAG_HIDE_TOSA_PORT_BRENDANS_HOUSE_TRUCK              0x2F9
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_TRUCK                  0x2FA
 #define FLAG_HIDE_DEOXYS                                            0x2FB
-#define FLAG_HIDE_BIRTH_ISLAND_DEOXYS_TRIANGLE                      0x2FC // FREE
+#define FLAG_HIDDEN_ITEM_GALANGAL_FOREST_BIG_ROOT 0x2FC // Galangal Forest (was FLAG_HIDE_BIRTH_ISLAND_DEOXYS_TRIANGLE)
 #define FLAG_HIDE_MAUVILLE_CITY_SCOTT                               0x2FD
 #define FLAG_HIDE_VERDANTURF_TOWN_SCOTT                             0x2FE
 #define FLAG_HIDE_FALLARBOR_TOWN_BATTLE_TENT_SCOTT                  0x2FF
@@ -835,7 +835,7 @@
 #define FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE                          0x302
 #define FLAG_HIDE_ROUTE_111_VICKY_WINSTRATE                         0x303
 #define FLAG_TIKSI_SHELLY_RIMBA                                     0x304 // G10: Shelly and the grunts who walked out have let Rimba Wood's Pokemon go (was FLAG_HIDE_PETALBURG_GYM_NORMAN)
-#define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA                           0x305 // FREE
+#define FLAG_HIDDEN_ITEM_GALANGAL_FOREST_ENERGY_ROOT 0x305 // Galangal Forest (was FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA)
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_CONTEST_ATTENDANT_1         0x306
 #define FLAG_TIKSI_SHELLY_PEAK                                      0x307 // G10: Shelly has told the player on the Peak how the signal machine works (was FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR)
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_1                          0x308
@@ -844,13 +844,13 @@
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_4                          0x30B
 #define FLAG_HIDE_LILYCOVE_MUSEUM_TOURISTS                          0x30C
 #define FLAG_HIDE_PETALBURG_GYM_GREETER                             0x30D
-#define FLAG_HIDE_MARINE_CAVE_KYOGRE                                0x30E // FREE
-#define FLAG_HIDE_TERRA_CAVE_GROUDON                                0x30F // FREE
+#define FLAG_HIDDEN_ITEM_CHALLENGERS_TRAIL_CLIFFS_MAX_ETHER 0x30E // Challenger's Trail cliff (was FLAG_HIDE_MARINE_CAVE_KYOGRE)
+#define FLAG_HIDDEN_ITEM_CHALLENGERS_TRAIL_CLIFFS_REVIVE 0x30F // Challenger's Trail cliff (was FLAG_HIDE_TERRA_CAVE_GROUDON)
 #define FLAG_HIDE_TOSA_PORT_BRENDANS_HOUSE_RIVAL_MOM          0x310
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_RIVAL_MOM              0x311
 #define FLAG_HIDE_ROUTE_119_SCOTT                                   0x312
-#define FLAG_HIDE_LILYCOVE_MOTEL_SCOTT                              0x313 // FREE
-#define FLAG_HIDE_MOSSDEEP_CITY_SCOTT                               0x314 // FREE
+#define FLAG_HIDDEN_ITEM_CHALLENGERS_TRAIL_1F_ULTRA_BALL 0x313 // Challenger's Trail 1F (was FLAG_HIDE_LILYCOVE_MOTEL_SCOTT)
+#define FLAG_HIDDEN_ITEM_CHALLENGERS_TRAIL_2F_MAX_ELIXIR 0x314 // Challenger's Trail 2F (was FLAG_HIDE_MOSSDEEP_CITY_SCOTT)
 #define FLAG_HIDE_FANCLUB_OLD_LADY                                  0x315
 #define FLAG_HIDE_FANCLUB_BOY                                       0x316
 #define FLAG_HIDE_FANCLUB_LITTLE_BOY                                0x317
@@ -862,7 +862,7 @@
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_1                          0x31D
 #define FLAG_HIDE_ROUTE_120_GABBY_AND_TY_1                          0x31E
 #define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2                          0x31F
-#define FLAG_HIDE_LUGIA                                             0x320 // FREE
+#define FLAG_HIDDEN_ITEM_CHALLENGERS_TRAIL_3F_FULL_RESTORE 0x320 // Challenger's Trail 3F (was FLAG_HIDE_LUGIA)
 #define FLAG_HIDE_HO_OH                                             0x321 // FREE
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER                    0x322
 #define FLAG_HIDE_SLATEPORT_CITY_CONTEST_REPORTER                   0x323
@@ -1088,21 +1088,21 @@
 #define FLAG_ITEM_SEVII_SEA_ROUTE_A_PEARL                           0x3FD // Sevii (was FLAG_ITEM_ROUTE_116_HP_UP)
 #define FLAG_ITEM_SEVII_SEA_ROUTE_B_STAR_PIECE                      0x3FE // Sevii (was FLAG_ITEM_ROUTE_117_GREAT_BALL)
 #define FLAG_ITEM_SOUTH_TOSA_RESERVE_REVIVE                         0x3FF // South Tosa Reserve item ball (east bank, needs Surf)
-#define FLAG_ITEM_ROUTE_119_SUPER_REPEL                             0x400 // FREE
-#define FLAG_ITEM_ROUTE_119_ZINC                                    0x401 // FREE
-#define FLAG_ITEM_ROUTE_119_ELIXIR_1                                0x402 // FREE
-#define FLAG_ITEM_ROUTE_119_LEAF_STONE                              0x403 // FREE
-#define FLAG_ITEM_ROUTE_119_RARE_CANDY                              0x404 // FREE
-#define FLAG_ITEM_ROUTE_119_HYPER_POTION_1                          0x405 // FREE
-#define FLAG_ITEM_ROUTE_120_NUGGET                                  0x406 // FREE
-#define FLAG_ITEM_ROUTE_120_FULL_HEAL                               0x407 // FREE
-#define FLAG_ITEM_ROUTE_123_CALCIUM                                 0x408 // FREE
+#define FLAG_ITEM_GALANGAL_FOREST_BIG_ROOT   0x400 // Galangal Forest (was FLAG_ITEM_ROUTE_119_SUPER_REPEL)
+#define FLAG_ITEM_GALANGAL_FOREST_REVIVAL_HERB_1 0x401 // Galangal Forest (was FLAG_ITEM_ROUTE_119_ZINC)
+#define FLAG_ITEM_GALANGAL_FOREST_ENERGY_ROOT_1 0x402 // Galangal Forest (was FLAG_ITEM_ROUTE_119_ELIXIR_1)
+#define FLAG_ITEM_GALANGAL_FOREST_ENERGY_ROOT_2 0x403 // Galangal Forest (was FLAG_ITEM_ROUTE_119_LEAF_STONE)
+#define FLAG_ITEM_GALANGAL_FOREST_HEAL_POWDER 0x404 // Galangal Forest (was FLAG_ITEM_ROUTE_119_RARE_CANDY)
+#define FLAG_ITEM_GALANGAL_FOREST_REVIVAL_HERB_2 0x405 // Galangal Forest (was FLAG_ITEM_ROUTE_119_HYPER_POTION_1)
+#define FLAG_ITEM_GALANGAL_FOREST_ENERGY_POWDER 0x406 // Galangal Forest (was FLAG_ITEM_ROUTE_120_NUGGET)
+#define FLAG_ITEM_CHALLENGERS_TRAIL_CLIFFS_RARE_CANDY 0x407 // Challenger's Trail cliff (was FLAG_ITEM_ROUTE_120_FULL_HEAL)
+#define FLAG_ITEM_CHALLENGERS_TRAIL_CLIFFS_MAX_REVIVE 0x408 // Challenger's Trail cliff (was FLAG_ITEM_ROUTE_123_CALCIUM)
 #define FLAG_ITEM_SEVII_SEA_ROUTE_C_BIG_PEARL                       0x409 // Sevii (was FLAG_ITEM_ROUTE_123_RARE_CANDY)
-#define FLAG_ITEM_ROUTE_127_ZINC                                    0x40A // FREE
-#define FLAG_ITEM_ROUTE_127_CARBOS                                  0x40B // FREE
-#define FLAG_ITEM_ROUTE_132_RARE_CANDY                              0x40C // FREE
-#define FLAG_ITEM_ROUTE_133_BIG_PEARL                               0x40D // FREE
-#define FLAG_ITEM_ROUTE_133_STAR_PIECE                              0x40E // FREE
+#define FLAG_ITEM_CHALLENGERS_TRAIL_CLIFFS_FULL_RESTORE 0x40A // Challenger's Trail cliff (was FLAG_ITEM_ROUTE_127_ZINC)
+#define FLAG_ITEM_CHALLENGERS_TRAIL_1F_FULL_HEAL 0x40B // Challenger's Trail 1F (was FLAG_ITEM_ROUTE_127_CARBOS)
+#define FLAG_ITEM_CHALLENGERS_TRAIL_1F_MAX_REPEL 0x40C // Challenger's Trail 1F (was FLAG_ITEM_ROUTE_132_RARE_CANDY)
+#define FLAG_ITEM_CHALLENGERS_TRAIL_2F_PP_UP 0x40D // Challenger's Trail 2F (was FLAG_ITEM_ROUTE_133_BIG_PEARL)
+#define FLAG_ITEM_CHALLENGERS_TRAIL_2F_FULL_RESTORE 0x40E // Challenger's Trail 2F (was FLAG_ITEM_ROUTE_133_STAR_PIECE)
 #define FLAG_ITEM_SEVII_SIX_ISLAND_RUIN_VALLEY_HP_UP                0x40F // Sevii (was FLAG_ITEM_PETALBURG_CITY_MAX_REVIVE)
 #define FLAG_ITEM_SEVII_SIX_ISLAND_RUIN_VALLEY_FULL_RESTORE         0x410 // Sevii (was FLAG_ITEM_PETALBURG_CITY_ETHER)
 #define FLAG_ITEM_SEVII_SIX_ISLAND_RUIN_VALLEY_SUN_STONE            0x411 // Sevii (was FLAG_ITEM_RUSTBORO_CITY_X_DEFEND)
@@ -1111,8 +1111,8 @@
 #define FLAG_ITEM_SEVII_THREE_ISLAND_ZINC                           0x414 // Sevii (was FLAG_ITEM_METEOR_FALLS_1F_1R_TM_IRON_TAIL)
 #define FLAG_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_FULL_HEAL         0x415 // Sevii (was FLAG_ITEM_METEOR_FALLS_1F_1R_FULL_HEAL)
 #define FLAG_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_MAX_ELIXIR        0x416 // Sevii (was FLAG_ITEM_METEOR_FALLS_1F_1R_MOON_STONE)
-#define FLAG_ITEM_METEOR_FALLS_1F_1R_PP_UP                          0x417 // FREE
-#define FLAG_ITEM_RUSTURF_TUNNEL_POKE_BALL                          0x418 // FREE
+#define FLAG_ITEM_CHALLENGERS_TRAIL_3F_MAX_REVIVE 0x417 // Challenger's Trail 3F (was FLAG_ITEM_METEOR_FALLS_1F_1R_PP_UP)
+#define FLAG_ITEM_CHALLENGERS_TRAIL_3F_RARE_CANDY 0x418 // Challenger's Trail 3F (was FLAG_ITEM_RUSTURF_TUNNEL_POKE_BALL)
 #define FLAG_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_MAX_ETHER         0x419 // Sevii (was FLAG_ITEM_RUSTURF_TUNNEL_MAX_ETHER)
 #define FLAG_ITEM_MT_BATOK_1F_POTION                                0x41A // MtBatok_1F item ball (was FLAG_ITEM_GRANITE_CAVE_1F_ESCAPE_ROPE)
 #define FLAG_ITEM_MT_BATOK_1F_GREAT_BALL                            0x41B // MtBatok_1F item ball (was FLAG_ITEM_GRANITE_CAVE_B1F_POKE_BALL)
@@ -1720,7 +1720,7 @@
 #define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)
-#define FLAG_UNUSED_0x923                           (DAILY_FLAGS_START + 0x3)  // Unused Flag
+#define FLAG_DAILY_GALANGAL_HEAL_POWDER     (DAILY_FLAGS_START + 0x3)  // Galangal Forest: the root gatherer's Heal Powder (was FLAG_UNUSED_0x923)
 #define FLAG_UNUSED_0x924                           (DAILY_FLAGS_START + 0x4)  // Unused Flag
 #define FLAG_UNUSED_0x925                           (DAILY_FLAGS_START + 0x5)  // Unused Flag
 #define FLAG_UNUSED_0x926                           (DAILY_FLAGS_START + 0x6)  // Unused Flag

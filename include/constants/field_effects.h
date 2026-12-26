@@ -80,6 +80,7 @@
 #define FLDEFF_USE_ROCK_CLIMB            75
 #define FLDEFF_ROCK_CLIMB_DUST           76
 #define ROCK_CLIMB_LENT_SNEASLER         6 // Orchid: instead of a party slot, the Sneasler lent to the player in Tiksi
+#define ROCK_CLIMB_CHAIN                 7 // Orchid: Challenger's Trail's chains, climbed hand over hand: no Pokemon, no pose
 #define FLDEFF_ORAS_DOWSE                77
 #define FLDEFF_SMILEY_FACE_ICON          78
 #define FLDEFF_HALL_OF_FAME_RECORD_FRLG  79

@@ -623,6 +623,11 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
         SetMsgSignPostAndVarFacing(direction);
         return Common_EventScript_ShowPokemonCenterSign;
     }
+    // Orchid: Challenger's Trail's chains, climbed up or down without a Pokemon
+    if (MetatileBehavior_IsClimbChain(metatileBehavior) && (direction == DIR_NORTH || direction == DIR_SOUTH) && !IsRockClimbActive())
+        return ChallengersTrail_EventScript_Chain;
+    if (MetatileBehavior_IsClimbChain(metatileBehavior))
+        return NULL;
     if (IsFieldMoveUnlocked(FIELD_MOVE_ROCK_CLIMB) && MetatileBehavior_IsRockClimbable(metatileBehavior) == TRUE && !IsRockClimbActive())
         return EventScript_UseRockClimb;
     // Orchid: handholds in Tiksi. A Guardian lends the player a Sneasler to climb them with

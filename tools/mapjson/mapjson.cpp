@@ -193,7 +193,11 @@ string generate_map_header_text(Json map_data, Json layouts_data) {
             text << "write_specialvar_iseffect=" << json_to_string(map_data, "write_specialvar_iseffect") << ", ";
         else
             text  << "write_specialvar_iseffect=FALSE" << ", ";
-        text << "requires_flash=" << json_to_string(map_data, "requires_flash") << "\n";
+        text << "requires_flash=" << json_to_string(map_data, "requires_flash");
+        // Orchid: a forest canopy over the map (src/orchid_canopy.c). A custom attribute in Porymap
+        if (map_data.object_items().find("canopy") != map_data.object_items().end())
+            text << ", canopy=" << json_to_string(map_data, "canopy");
+        text << "\n";
     }
 
      text << "\t.byte " << json_to_string(map_data, "battle_scene") << "\n\n";

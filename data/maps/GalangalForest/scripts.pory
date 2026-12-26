@@ -1,7 +1,165 @@
-mapscripts GalangalForest_MapScripts {}
+mapscripts GalangalForest_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_GALANGAL_BERRIES_PLANTED)) {
+            setberrytree(BERRY_TREE_GALANGAL_1, BERRY_ID_RAWST, BERRY_STAGE_BERRIES)
+            setberrytree(BERRY_TREE_GALANGAL_2, BERRY_ID_PECHA, BERRY_STAGE_BERRIES)
+            setberrytree(BERRY_TREE_GALANGAL_3, BERRY_ID_CHESTO, BERRY_STAGE_BERRIES)
+            setflag(FLAG_GALANGAL_BERRIES_PLANTED)
+        }
+    }
+}
 
-script GalangalForest_EventScript_PlaceholderSign {
-    msgbox(format("Galangal Forest: a range of medicinal plants grow here. Placeholder map."), MSGBOX_SIGN)
+// Ama the apothecary turns the forest's roots into medicines (the owner's recipes, 26 Dec 2026)
+script GalangalForest_EventScript_Apothecary {
+    lock
+    faceplayer
+    msgbox(format("I'm Ama. I've made medicine from this forest's roots for fifty years.\pBring me a root and I'll make you something better. Which one have you got?"))
+    dynmultichoice(0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, "Energy Powder", "Energy Root", "Heal Powder", "Revival Herb", "Nothing today")
+    switch (var(VAR_RESULT)) {
+        case 0:
+            setvar(VAR_0x8004, ITEM_ENERGY_POWDER)
+            setvar(VAR_0x8005, ITEM_SUPER_POTION)
+            setvar(VAR_0x8006, 1)
+        case 1:
+            setvar(VAR_0x8004, ITEM_ENERGY_ROOT)
+            setvar(VAR_0x8005, ITEM_HYPER_POTION)
+            setvar(VAR_0x8006, 1)
+        case 2:
+            setvar(VAR_0x8004, ITEM_HEAL_POWDER)
+            setvar(VAR_0x8005, ITEM_FULL_HEAL)
+            setvar(VAR_0x8006, 1)
+        case 3:
+            setvar(VAR_0x8004, ITEM_REVIVAL_HERB)
+            setvar(VAR_0x8005, ITEM_REVIVE)
+            setvar(VAR_0x8006, 2)
+        default:
+            msgbox(format("Come back when your Bag smells of roots, dear."))
+            release
+            end
+    }
+    checkitem(VAR_0x8004)
+    if (var(VAR_RESULT) == FALSE) {
+        bufferitemname(STR_VAR_1, VAR_0x8004)
+        msgbox(format("You've no {STR_VAR_1} on you. They grow all over this forest, if you look."))
+        release
+        end
+    }
+    checkitemspace(VAR_0x8005, VAR_0x8006)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Your Bag's too full to carry it. Make some room first."))
+        release
+        end
+    }
+    removeitem(VAR_0x8004)
+    msgbox(format("Grind it, steep it, strain it... There!"))
+    giveitem(VAR_0x8005, VAR_0x8006)
+    msgbox(format("Bitter roots make the best medicine. Always have."))
+    release
+}
+
+script GalangalForest_EventScript_Nurse {
+    msgbox(format("I'm from the Pokémon Centre at Challenger Gate. Before the League season we gather galangal for the Centre's tea.\pEvery Trainer on the Trail comes through us first, and they all arrive exhausted."), MSGBOX_NPC)
+}
+
+script GalangalForest_EventScript_Gatherer {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_GALANGAL_HEAL_POWDER)) {
+        msgbox(format("That's all I've dried today. Come back tomorrow and there'll be more."))
+        release
+        end
+    }
+    msgbox(format("I dig roots here every morning and dry them by the tent. Here, take a bag of powder."))
+    giveitem(ITEM_HEAL_POWDER)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_DAILY_GALANGAL_HEAL_POWDER)
+        msgbox(format("It's bitter, so your Pokémon won't thank you. But it'll cure what ails them."))
+    }
+    release
+}
+
+script GalangalForest_EventScript_MeiLan {
+    trainerbattle_single(TRAINER_MEI_LAN_GALANGAL, GalangalForest_Text_MeiLanIntro, GalangalForest_Text_MeiLanDefeat)
+    msgbox(format("Galangal settles a Pokémon's stomach. My Roselia won't battle without a sniff of it first."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text GalangalForest_Text_MeiLanIntro {
+    format("Smell that? Galangal, crushed underfoot. It's the best smell in Tosa.")
+}
+
+text GalangalForest_Text_MeiLanDefeat {
+    format("Oh! You've knocked the scent right out of me.")
+}
+
+script GalangalForest_EventScript_Siti {
+    trainerbattle_single(TRAINER_SITI_GALANGAL, GalangalForest_Text_SitiIntro, GalangalForest_Text_SitiDefeat)
+    msgbox(format("Nan says the bitter roots are the ones that work. She's never wrong."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text GalangalForest_Text_SitiIntro {
+    format("I came to pick roots for my nan, but a battle's more fun!")
+}
+
+text GalangalForest_Text_SitiDefeat {
+    format("Aiyoh, I should've stuck to the roots.")
+}
+
+script GalangalForest_EventScript_Priya {
+    trainerbattle_single(TRAINER_PRIYA_GALANGAL, GalangalForest_Text_PriyaIntro, GalangalForest_Text_PriyaDefeat)
+    msgbox(format("Comfey's flowers keep longer than any I pick. I've no idea how it does it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text GalangalForest_Text_PriyaIntro {
+    format("The Centre's nurse buys my flowers for her calming tea. Want to see why?")
+}
+
+text GalangalForest_Text_PriyaDefeat {
+    format("Well, that was anything but calming.")
+}
+
+script GalangalForest_EventScript_Hana {
+    trainerbattle_single(TRAINER_HANA_GALANGAL, GalangalForest_Text_HanaIntro, GalangalForest_Text_HanaDefeat)
+    msgbox(format("Pull a root and leave its runners in the ground, and it's back by next season."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text GalangalForest_Text_HanaIntro {
+    format("The Rangers keep an eye on this wood. Dig what you need, but leave the rest growing.")
+}
+
+text GalangalForest_Text_HanaDefeat {
+    format("You've a light touch. The wood likes that.")
+}
+
+script GalangalForest_EventScript_WeiJie {
+    trainerbattle_single(TRAINER_WEI_JIE_GALANGAL, GalangalForest_Text_WeiJieIntro, GalangalForest_Text_WeiJieDefeat)
+    msgbox(format("Old folk boil Parasect's cast-off mushroom caps into a tonic. Don't try it. Trust me."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text GalangalForest_Text_WeiJieIntro {
+    format("Parasect's mushroom is medicine too, you know. Want a closer look?")
+}
+
+text GalangalForest_Text_WeiJieDefeat {
+    format("My Bugs need a lie-down.")
+}
+
+script GalangalForest_EventScript_Halimah {
+    trainerbattle_single(TRAINER_HALIMAH_GALANGAL, GalangalForest_Text_HalimahIntro, GalangalForest_Text_HalimahDefeat)
+    msgbox(format("Revival Herb tastes awful, but a fainted Pokémon wakes up for it. Bitterness is half the cure."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text GalangalForest_Text_HalimahIntro {
+    format("I learnt every remedy in this forest from my mother. Let me teach you one more lesson.")
+}
+
+text GalangalForest_Text_HalimahDefeat {
+    format("Hah! The pupil teaches the teacher.")
 }
 
 // --- route_people.py (generated) ---

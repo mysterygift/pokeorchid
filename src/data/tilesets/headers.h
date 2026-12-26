@@ -3162,3 +3162,27 @@ const struct Tileset gTileset_NightSafari =
     .metatileAttributes = gMetatileAttributes_NightSafari,
     .callback = NULL,
 };
+
+// Galangal Forest: covered copies of the woods trees, the Reserve logs, Drake Base Camp's tent, galangal, the drying rack and the woods' mouth. Written by dev_scripts/galangal/install_forest.py
+const struct Tileset gTileset_Galangal =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Galangal,
+    .palettes = gTilesetPalettes_Galangal,
+    .metatiles = gMetatiles_Galangal,
+    .metatileAttributes = gMetatileAttributes_Galangal,
+    .callback = NULL,
+};
+
+// Challenger's Trail's cliff: chains V3 down General's rock faces, climbed by ChallengersTrail_EventScript_Chain. Written by dev_scripts/galangal/install_trail.py
+const struct Tileset gTileset_ChallengersCliff =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChallengersCliff,
+    .palettes = gTilesetPalettes_ChallengersCliff,
+    .metatiles = gMetatiles_ChallengersCliff,
+    .metatileAttributes = gMetatileAttributes_ChallengersCliff,
+    .callback = NULL,
+};

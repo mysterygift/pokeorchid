@@ -92,8 +92,8 @@
 #define TRAINER_SEVII_MILO                   66
 #define TRAINER_SILPH_IMPOSTOR_UBE           67 // G9: the false President, Silph 3F (was TRAINER_RICKY_2)
 #define TRAINER_SILPH_IMPOSTOR_LODGE         68 // G9: the false President again, Snowbound Lodge (was TRAINER_RICKY_3)
-#define TRAINER_RICKY_4                      69 // FREE
-#define TRAINER_RICKY_5                      70 // FREE
+#define TRAINER_MEI_LAN_GALANGAL             69 // Galangal Forest (was TRAINER_RICKY_4)
+#define TRAINER_SITI_GALANGAL                70 // Galangal Forest (was TRAINER_RICKY_5)
 #define TRAINER_RANDALL                      71
 #define TRAINER_PARKER                       72
 #define TRAINER_GEORGE                       73
@@ -107,10 +107,10 @@
 #define TRAINER_SEVII_SAMIR                  81
 #define TRAINER_SEVII_DENISE                 82
 #define TRAINER_SEVII_EARL                   83
-#define TRAINER_WILTON_2                     84 // FREE
-#define TRAINER_WILTON_3                     85 // FREE
-#define TRAINER_WILTON_4                     86 // FREE
-#define TRAINER_WILTON_5                     87 // FREE
+#define TRAINER_PRIYA_GALANGAL               84 // Galangal Forest (was TRAINER_WILTON_2)
+#define TRAINER_HANA_GALANGAL                85 // Galangal Forest (was TRAINER_WILTON_3)
+#define TRAINER_WEI_JIE_GALANGAL             86 // Galangal Forest (was TRAINER_WILTON_4)
+#define TRAINER_HALIMAH_GALANGAL             87 // Galangal Forest (was TRAINER_WILTON_5)
 #define TRAINER_SEVII_STANLY                 88
 #define TRAINER_MARY                         89
 #define TRAINER_ALEXIA                       90
@@ -124,29 +124,29 @@
 #define TRAINER_SEVII_JACKSON                98
 #define TRAINER_SEVII_LEROY                  99
 #define TRAINER_SEVII_MICHELLE               100
-#define TRAINER_BROOKE_2                    101 // FREE
-#define TRAINER_BROOKE_3                    102 // FREE
-#define TRAINER_BROOKE_4                    103 // FREE
-#define TRAINER_BROOKE_5                    104 // FREE
+#define TRAINER_BAKAR_TRAIL                  101 // Challenger's Trail cliff (was TRAINER_BROOKE_2)
+#define TRAINER_RAZAK_TRAIL                  102 // Challenger's Trail cliff (was TRAINER_BROOKE_3)
+#define TRAINER_YUSOF_TRAIL                  103 // Challenger's Trail cliff (was TRAINER_BROOKE_4)
+#define TRAINER_TEO_TRAIL                    104 // Challenger's Trail cliff (was TRAINER_BROOKE_5)
 #define TRAINER_SEVII_BRANDON                105
 #define TRAINER_SEVII_CLIFFORD               106
 #define TRAINER_HOLON_FABA                  107
 #define TRAINER_VALERIE_1                   108
 #define TRAINER_KUMAR                 109  // Railway Tunnels (was TRAINER_TASHA)
-#define TRAINER_VALERIE_2                   110 // FREE
-#define TRAINER_VALERIE_3                   111 // FREE
-#define TRAINER_VALERIE_4                   112 // FREE
-#define TRAINER_VALERIE_5                   113 // FREE
+#define TRAINER_DARIUS_TRAIL                 110 // Challenger's Trail cliff (was TRAINER_VALERIE_2)
+#define TRAINER_NUR_TRAIL                    111 // Challenger's Trail cliff (was TRAINER_VALERIE_3)
+#define TRAINER_CELESTE_TRAIL                112 // Challenger's Trail cliff (was TRAINER_VALERIE_4)
+#define TRAINER_GOPAL_TRAIL                  113 // Challenger's Trail 1F (was TRAINER_VALERIE_5)
 #define TRAINER_CINDY_1                     114
 #define TRAINER_DAPHNE                      115
 #define TRAINER_DESMOND               116  // Railway Tunnels (was TRAINER_GRUNT_SPACE_CENTER_2)
 #define TRAINER_HAFIZ                 117  // Railway Tunnels (was TRAINER_CINDY_2)
 #define TRAINER_BRIANNA                     118
 #define TRAINER_NAOMI                       119
-#define TRAINER_CINDY_3                     120 // FREE
-#define TRAINER_CINDY_4                     121 // FREE
-#define TRAINER_CINDY_5                     122 // FREE
-#define TRAINER_CINDY_6                     123 // FREE
+#define TRAINER_MARCUS_TRAIL                 120 // Challenger's Trail 1F (was TRAINER_CINDY_3)
+#define TRAINER_HAFIZ_TRAIL                  121 // Challenger's Trail 1F (was TRAINER_CINDY_4)
+#define TRAINER_SHIRIN_TRAIL                 122 // Challenger's Trail 2F (was TRAINER_CINDY_5)
+#define TRAINER_ONG_TRAIL                    123 // Challenger's Trail 2F (was TRAINER_CINDY_6)
 #define TRAINER_MARCUS                124  // Railway Tunnels (was TRAINER_MELISSA)
 #define TRAINER_WEI_JIE               125  // Railway Tunnels (was TRAINER_SHEILA)
 #define TRAINER_ZUL                   126  // Railway Tunnels (was TRAINER_SHIRLEY)
@@ -155,10 +155,10 @@
 #define TRAINER_BRIDGET                     129
 #define TRAINER_OLIVIA                      130
 #define TRAINER_TIFFANY                     131
-#define TRAINER_JESSICA_2                   132 // FREE
-#define TRAINER_JESSICA_3                   133 // FREE
-#define TRAINER_JESSICA_4                   134 // FREE
-#define TRAINER_JESSICA_5                   135 // FREE
+#define TRAINER_ARJUN_TRAIL                  132 // Challenger's Trail 2F (was TRAINER_JESSICA_2)
+#define TRAINER_ZHI_HAO_TRAIL                133 // Challenger's Trail 3F (was TRAINER_JESSICA_3)
+#define TRAINER_RIZAL_TRAIL                  134 // Challenger's Trail 3F (was TRAINER_JESSICA_4)
+#define TRAINER_GHANI_TRAIL                  135 // Challenger's Trail 3F (was TRAINER_JESSICA_5)
 #define TRAINER_WINSTON_1                   136
 #define TRAINER_RAILWAY_TUNNELS_GRUNT 137  // Railway Tunnels (was TRAINER_MOLLIE)
 #define TRAINER_GARRET                      138

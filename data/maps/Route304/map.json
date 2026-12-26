@@ -17,11 +17,6 @@
       "map": "MAP_KANTU_FALLS",
       "offset": -26,
       "direction": "left"
-    },
-    {
-      "map": "MAP_GALANGAL_FOREST",
-      "offset": -6,
-      "direction": "right"
     }
   ],
   "object_events": [
@@ -39,7 +34,22 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 49,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_GALANGAL_FOREST",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 49,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_GALANGAL_FOREST",
+      "dest_warp_id": "3"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {
