@@ -1555,6 +1555,22 @@ static const struct SpriteFrameImage sPicTable_FarmerF[] = {
     overworld_ascending_frames(gObjectEventPic_FarmerF, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_HolonFarmer[] = {
+    overworld_ascending_frames(gObjectEventPic_HolonFarmer, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_HolonMentor[] = {
+    overworld_ascending_frames(gObjectEventPic_HolonMentor, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_HolonFieldworker[] = {
+    overworld_ascending_frames(gObjectEventPic_HolonFieldworker, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_HolonAdventurer[] = {
+    overworld_ascending_frames(gObjectEventPic_HolonAdventurer, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_OldSailor[] = {
     overworld_ascending_frames(gObjectEventPic_OldSailor, 2, 4),
 };

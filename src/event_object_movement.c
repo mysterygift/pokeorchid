@@ -578,6 +578,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_BigBoss,               OBJ_EVENT_PAL_TAG_BIG_BOSS},
     {gObjectEventPal_PrivateJet,            OBJ_EVENT_PAL_TAG_PRIVATE_JET},
     {gObjectEventPal_NpcFarmer,             OBJ_EVENT_PAL_TAG_NPC_FARMER},
+    {gObjectEventPal_NpcHolon,              OBJ_EVENT_PAL_TAG_NPC_HOLON}, // Orchid: the four Holon people
     {gObjectEventPal_NpcOldSailor,          OBJ_EVENT_PAL_TAG_NPC_OLD_SAILOR},
     {gObjectEventPal_Carmine,               OBJ_EVENT_PAL_TAG_CARMINE},
     {gObjectEventPal_Lostelle,              OBJ_EVENT_PAL_TAG_LOSTELLE},

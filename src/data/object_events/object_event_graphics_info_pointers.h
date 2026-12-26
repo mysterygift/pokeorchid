@@ -422,6 +422,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BigBoss;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FarmerM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OldSailor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FarmerF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HolonFarmer;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HolonMentor;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HolonFieldworker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HolonAdventurer;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Carmine;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lostelle;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Janine;
@@ -903,6 +907,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BIG_BOSS] = &gObjectEventGraphicsInfo_BigBoss,
     [OBJ_EVENT_GFX_FARMER_M] = &gObjectEventGraphicsInfo_FarmerM,
     [OBJ_EVENT_GFX_FARMER_F] = &gObjectEventGraphicsInfo_FarmerF,
+    [OBJ_EVENT_GFX_HOLON_FARMER] = &gObjectEventGraphicsInfo_HolonFarmer,
+    [OBJ_EVENT_GFX_HOLON_MENTOR] = &gObjectEventGraphicsInfo_HolonMentor,
+    [OBJ_EVENT_GFX_HOLON_FIELDWORKER] = &gObjectEventGraphicsInfo_HolonFieldworker,
+    [OBJ_EVENT_GFX_HOLON_ADVENTURER] = &gObjectEventGraphicsInfo_HolonAdventurer,
     [OBJ_EVENT_GFX_OLD_SAILOR] = &gObjectEventGraphicsInfo_OldSailor,
     [OBJ_EVENT_GFX_CARMINE] = &gObjectEventGraphicsInfo_Carmine,
     [OBJ_EVENT_GFX_LOSTELLE] = &gObjectEventGraphicsInfo_Lostelle,
