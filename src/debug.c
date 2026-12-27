@@ -4511,7 +4511,8 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_SEQ_D_GINLOBBY) \
     X(MUS_SEQ_BA_AKAGI) \
     X(MUS_SEQ_EYE_DANCER) \
-    X(MUS_INKA_CITY)
+    X(MUS_INKA_CITY) \
+    X(MUS_GSCUNIONCAVE)
 
 #define SOUND_LIST_SE               \
     X(SE_USE_ITEM)                  \

@@ -501,6 +501,13 @@ enum
     OBJ_EVENT_GFX_HOLON_ADVENTURER,
     OBJ_EVENT_GFX_NOSEPASS_STATUE, // Orchid G15: the Dragons' Hollow's stone Nosepass (Nosepass's overworld sprite in a stone palette)
     OBJ_EVENT_GFX_PROF_PALM,      // Orchid: Professor Palm, after his intro picture (dev_scripts/palm_sprite/palm.py, V1)
+    OBJ_EVENT_GFX_OFFICE_LADY, // Orchid: this and the next six, new trainer classes (dev_scripts/trainer_classes/gen45)
+    OBJ_EVENT_GFX_ROAD_HOG,
+    OBJ_EVENT_GFX_ROCKER_DP, // not OBJ_EVENT_GFX_ROCKER, which is FRLG-only
+    OBJ_EVENT_GFX_BURGLAR,
+    OBJ_EVENT_GFX_CUTE_COUPLE_M,
+    OBJ_EVENT_GFX_CUTE_COUPLE_F,
+    OBJ_EVENT_GFX_MEDIUM,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -748,6 +755,12 @@ enum
 #define OBJ_EVENT_PAL_TAG_MAGMA_STONE             0x117C // Orchid G15: the Magma Stone (dev_scripts/g15_holon/inst_drake.py)
 #define OBJ_EVENT_PAL_TAG_NOSEPASS_STATUE         0x117D // Orchid G15: the Dragons' Hollow's stone Nosepass (V1)
 #define OBJ_EVENT_PAL_TAG_PROF_PALM               0x1182 // Orchid: Professor Palm (dev_scripts/palm_sprite/palm.py)
+#define OBJ_EVENT_PAL_TAG_OFFICE_LADY             0x1183 // Orchid: office lady (dev_scripts/trainer_classes/gen45)
+#define OBJ_EVENT_PAL_TAG_ROAD_HOG                0x1184 // Orchid: road hog (dev_scripts/trainer_classes/gen45)
+#define OBJ_EVENT_PAL_TAG_ROCKER_DP               0x1185 // Orchid: rocker dp (dev_scripts/trainer_classes/gen45)
+#define OBJ_EVENT_PAL_TAG_BURGLAR                 0x1186 // Orchid: burglar (dev_scripts/trainer_classes/gen45)
+#define OBJ_EVENT_PAL_TAG_CUTE_COUPLE             0x1187 // Orchid: cute couple (dev_scripts/trainer_classes/gen45)
+#define OBJ_EVENT_PAL_TAG_MEDIUM                  0x1188 // Orchid: medium (dev_scripts/trainer_classes/gen45)
 #define OBJ_EVENT_PAL_TAG_FABA                    0x1181 // Orchid: Faba, by Beliot and bigboycrow (dev_scripts/faba_sprite/install.py)
 #define OBJ_EVENT_PAL_TAG_NPC_HOLON               0x1180 // Orchid: the four Holon people (dev_scripts/trainer_classes/holon); 0x1180 leaves G15's next tags free
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF

@@ -1719,6 +1719,34 @@ static const struct SpriteFrameImage sPicTable_Faba[] = {
     overworld_ascending_frames(gObjectEventPic_Faba, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_OfficeLady[] = {
+    overworld_ascending_frames(gObjectEventPic_OfficeLady, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RoadHog[] = {
+    overworld_ascending_frames(gObjectEventPic_RoadHog, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RockerDp[] = {
+    overworld_ascending_frames(gObjectEventPic_RockerDp, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Burglar[] = {
+    overworld_ascending_frames(gObjectEventPic_Burglar, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_CuteCoupleM[] = {
+    overworld_ascending_frames(gObjectEventPic_CuteCoupleM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_CuteCoupleF[] = {
+    overworld_ascending_frames(gObjectEventPic_CuteCoupleF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Medium[] = {
+    overworld_ascending_frames(gObjectEventPic_Medium, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_ProfPalm[] = {
     overworld_ascending_frames(gObjectEventPic_ProfPalm, 2, 4),
 };
