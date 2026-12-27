@@ -1,12 +1,108 @@
-mapscripts Route303_MapScripts {}
-
-script Route303_EventScript_PlaceholderSign {
-    msgbox(format("Route 303 Placeholder map."), MSGBOX_SIGN)
+mapscripts Route303_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_FABER_RELAID_SEEN) // src/overworld.c
+        // The sages queue at the gatehouse until Tork's Badge. Anybody who comes out of it from the falls finds the way clear
+        getplayerxy(VAR_TEMP_0, VAR_TEMP_1)
+        if (flag(FLAG_BADGE04_GET) || var(VAR_TEMP_1) <= 6) {
+            setflag(FLAG_TEMP_ROUTE303_HIDE_SAGES)
+        }
+    }
 }
 
-// --- route_people.py (generated) ---
-
-script Route303_EventScript_Route1 {
-    msgbox(format("Watch your step in the tall grass. You never know what'll jump out."), MSGBOX_NPC)
+script Route303_EventScript_Goh {
+    trainerbattle_single(TRAINER_GOH_ROUTE303, Route303_Text_GohIntro, Route303_Text_GohDefeat)
+    msgbox(format("Going down's the easy part. It's coming home to Faber Town that gets my knees."), MSGBOX_AUTOCLOSE)
+    end
 }
-// --- end route_people.py ---
+
+text Route303_Text_GohIntro {
+    format("Mind the steps! It's a long way down to the falls.")
+}
+
+text Route303_Text_GohDefeat {
+    format("I've gone and slipped.")
+}
+
+script Route303_EventScript_Hakim {
+    trainerbattle_single(TRAINER_HAKIM_ROUTE303, Route303_Text_HakimIntro, Route303_Text_HakimDefeat)
+    msgbox(format("There's a set of steps down to the woods from here. Not everybody spots them."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route303_Text_HakimIntro {
+    format("I train up here so nobody sees me fall over.")
+}
+
+text Route303_Text_HakimDefeat {
+    format("And now somebody has.")
+}
+
+script Route303_EventScript_Danish {
+    trainerbattle_single(TRAINER_DANISH_ROUTE303, Route303_Text_DanishIntro, Route303_Text_DanishDefeat)
+    msgbox(format("The road's just over that ledge. You'd never know, would you?"), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route303_Text_DanishIntro {
+    format("This is my glade! Well, I got here first.")
+}
+
+text Route303_Text_DanishDefeat {
+    format("All right, you can share it.")
+}
+
+script Route303_EventScript_KaiJie {
+    trainerbattle_single(TRAINER_KAI_JIE_ROUTE303, Route303_Text_KaiJieIntro, Route303_Text_KaiJieDefeat)
+    msgbox(format("I've stood here since breakfast, and a Hoppip landed on my head. Best day ever."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route303_Text_KaiJieIntro {
+    format("Shh. I'm being a tree. …You saw me, didn't you?")
+}
+
+text Route303_Text_KaiJieDefeat {
+    format("I need better leaves.")
+}
+
+script Route303_EventScript_NurAini {
+    trainerbattle_single(TRAINER_NUR_AINI_ROUTE303, Route303_Text_NurAiniIntro, Route303_Text_NurAiniDefeat)
+    msgbox(format("Those sages haven't moved since I sat down. I admire it, really."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route303_Text_NurAiniIntro {
+    format("Everybody up at the gate's queueing. I brought lunch instead.")
+}
+
+text Route303_Text_NurAiniDefeat {
+    format("You can have a sandwich.")
+}
+
+script Route303_EventScript_OldPilgrim {
+    msgbox(format("I used to queue. Now I stand by the bench and let the shrine come to me."), MSGBOX_NPC)
+}
+
+script Route303_EventScript_Sage1 {
+    msgbox(format("Sage: The gate is just there. We are nearly in.\pSage: We have been nearly in for some time."), MSGBOX_NPC)
+}
+
+script Route303_EventScript_Sage2 {
+    msgbox(format("Sage: We have come on a pilgrimage to Kantu Shrine. Patience is a virtue."), MSGBOX_NPC)
+}
+
+script Route303_EventScript_Sage3 {
+    msgbox(format("Sage: A young Trainer once asked me how long the queue takes.\pSage: They came back with four Badges, and we had all gone in."), MSGBOX_NPC)
+}
+
+script Route303_EventScript_Sage4 {
+    msgbox(format("Sage: The one in front of me is humming. Patience is a virtue."), MSGBOX_NPC)
+}
+
+script Route303_EventScript_Sage5 {
+    msgbox(format("Sage: Is this the end of the queue? Good. I should like to be at the end of something."), MSGBOX_NPC)
+}
+
+script Route303_EventScript_RouteSign {
+    msgbox(format("Route 303\nNorth: Kantu Falls\lSouth: Faber Town"), MSGBOX_SIGN)
+}

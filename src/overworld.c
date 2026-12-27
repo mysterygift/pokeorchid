@@ -2175,6 +2175,27 @@ static void MtBatok_RescueOldSave(void)
     }
 }
 
+// The same for Faber Town, Route 303 and Route 307, which were laid again on 27 December 2026. Each sets the flag on entry
+static void Faber_RescueOldSave(void)
+{
+    static const u16 sRelaid[] = {MAP_FABER_TOWN, MAP_ROUTE303, MAP_ROUTE307};
+    u16 here = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    u32 i;
+
+    if (FlagGet(FLAG_FABER_RELAID_SEEN))
+        return;
+    for (i = 0; i < ARRAY_COUNT(sRelaid); i++)
+    {
+        if (here == sRelaid[i])
+        {
+            SetWarpData(&gSaveBlock1Ptr->continueGameWarp, sRelaid[i] >> 8, sRelaid[i] & 0xFF, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            FlagSet(FLAG_FABER_RELAID_SEEN);
+            return;
+        }
+    }
+}
+
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
@@ -2211,6 +2232,7 @@ void CB2_ContinueSavedGame(void)
     gExitStairsMovementDisabled = TRUE;
     InitMatchCallCounters();
     MtBatok_RescueOldSave();
+    Faber_RescueOldSave();
     if (UseContinueGameWarp() == TRUE)
     {
         ClearContinueGameWarpStatus();

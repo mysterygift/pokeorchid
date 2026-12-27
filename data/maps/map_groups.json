@@ -675,7 +675,8 @@
     "SixIsland_SeviiSeaRouteD_Gateway",
     "SixIsland_WaterPath_Gateway",
     "SevenIsland_SevaultCanyon_Entrance_Gateway",
-    "SevenIsland_SeviiSeaRouteD_Gateway"
+    "SevenIsland_SeviiSeaRouteD_Gateway",
+    "KantuFalls_Route303_Gateway"
   ],
   "gMapGroup_ChanguAirport": [
     "ChanguAirport_TowerFloors",
@@ -880,6 +881,7 @@
     "MtBatok_East_4F",
     "MtBatok_UpperFace",
     "MtBatok_Crevice",
-    "MtBatok_Summit"
+    "MtBatok_Summit",
+    "Route316"
   ]
 }

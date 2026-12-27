@@ -1921,6 +1921,7 @@ static const struct { u16 mapSec; const struct BattleBackdrop *backdrop; } sBatt
     { MAPSEC_ROUTE_310, &sBattleBackdrop_TrRoute310 },
     { MAPSEC_ROUTE_311, &sBattleBackdrop_TrRoute311 },
     { MAPSEC_ROUTE_315, &sBattleBackdrop_Route315 },
+    { MAPSEC_ROUTE_316, &sBattleBackdrop_TrRoute302 },
     { MAPSEC_ROUTE_401, &sBattleBackdrop_KrRoute401 },
     { MAPSEC_ROUTE_402, &sBattleBackdrop_KrRoute402 },
     { MAPSEC_ROUTE_403, &sBattleBackdrop_Route403 },

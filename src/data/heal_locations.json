@@ -229,8 +229,8 @@
     {
       "id": "HEAL_LOCATION_FABER_TOWN",
       "map": "MAP_FABER_TOWN",
-      "x": 21,
-      "y": 23,
+      "x": 13,
+      "y": 16,
       "respawn_map": "MAP_FABER_TOWN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_FABER_TOWN_NURSE"
     },

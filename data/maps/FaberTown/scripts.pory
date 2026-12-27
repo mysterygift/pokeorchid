@@ -1,6 +1,7 @@
 mapscripts FaberTown_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_FABER_TOWN) // Fly
+        setflag(FLAG_FABER_RELAID_SEEN) // src/overworld.c
     }
 }
 
@@ -9,7 +10,7 @@ script FaberTown_EventScript_TownSign {
 }
 
 script FaberTown_EventScript_GymSign {
-    msgbox(format("Faber Town Pokémon Gym\nLeader: Meru. Fighting-type Pokémon."), MSGBOX_SIGN)
+    msgbox(format("West: Faber Town Pokémon Gym\nLeader: Meru. Fighting-type Pokémon."), MSGBOX_SIGN)
 }
 
 script FaberTown_EventScript_Npc1 {
@@ -44,4 +45,20 @@ script FaberTown_EventScript_Npc4 {
 
 script FaberTown_EventScript_Npc5 {
     msgbox(format("From up here you can see all the way to Kantu Falls. Folk bathe in the mineral water there once or twice a year."), MSGBOX_NPC)
+}
+
+script FaberTown_EventScript_Stall {
+    msgbox(format("Buns, bandages and bootlaces! Everything a climber forgets."), MSGBOX_NPC)
+}
+
+script FaberTown_EventScript_BridgeGirl {
+    msgbox(format("I've counted the bridges twice. There are six of them, and I've waved from every one."), MSGBOX_NPC)
+}
+
+script FaberTown_EventScript_WaySign {
+    msgbox(format("West: Mt. Batok, and down to Route 302\nEast: Mt. Batok, and down to Route 307\lNorth: Route 303"), MSGBOX_SIGN)
+}
+
+script FaberTown_EventScript_LanternSign {
+    msgbox(format("The stonecutters' lantern. It was cut from the first rock they moved."), MSGBOX_SIGN)
 }

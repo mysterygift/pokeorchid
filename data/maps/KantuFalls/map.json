@@ -665,6 +665,20 @@
       "elevation": 0,
       "dest_map": "MAP_KANTU_FALLS_VISITOR_CENTRE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 83,
+      "elevation": 0,
+      "dest_map": "MAP_KANTU_FALLS_ROUTE303_GATEWAY",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 17,
+      "y": 83,
+      "elevation": 0,
+      "dest_map": "MAP_KANTU_FALLS_ROUTE303_GATEWAY",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [

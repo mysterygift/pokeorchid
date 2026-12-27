@@ -1,0 +1,103 @@
+mapscripts Route316_MapScripts {}
+
+script Route316_EventScript_Rizwan {
+    trainerbattle_single(TRAINER_RIZWAN_ROUTE316, Route316_Text_RizwanIntro, Route316_Text_RizwanDefeat)
+    msgbox(format("Everybody stops here before the climb. Nobody wants to be tired by the first cave."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route316_Text_RizwanIntro {
+    format("Are you here to train for Mt. Batok too?")
+}
+
+text Route316_Text_RizwanDefeat {
+    format("Back to the warm-ups.")
+}
+
+script Route316_EventScript_UncleBok {
+    trainerbattle_single(TRAINER_UNCLE_BOK_ROUTE316, Route316_Text_UncleBokIntro, Route316_Text_UncleBokDefeat)
+    msgbox(format("Climbing can wait. The mountain's not going anywhere."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route316_Text_UncleBokIntro {
+    format("I came to get fit for the mountain. Then I found the pond.")
+}
+
+text Route316_Text_UncleBokDefeat {
+    format("Ah well. Back to fishing.")
+}
+
+script Route316_EventScript_Jayden {
+    trainerbattle_single(TRAINER_JAYDEN_ROUTE316, Route316_Text_JaydenIntro, Route316_Text_JaydenDefeat)
+    msgbox(format("OK, it was twelve laps. But they were big ones."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route316_Text_JaydenIntro {
+    format("Fifty laps! I've done fifty laps! Fight me!")
+}
+
+text Route316_Text_JaydenDefeat {
+    format("Can't… breathe…")
+}
+
+script Route316_EventScript_Prakash {
+    trainerbattle_single(TRAINER_PRAKASH_ROUTE316, Route316_Text_PrakashIntro, Route316_Text_PrakashDefeat)
+    msgbox(format("Mt. Batok's full of Rock types. Practise on mine, and theirs won't surprise you."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route316_Text_PrakashIntro {
+    format("Rule one of climbing: know the rock. Meet the rock!")
+}
+
+text Route316_Text_PrakashDefeat {
+    format("The rock has met you.")
+}
+
+script Route316_EventScript_MeiFen {
+    trainerbattle_single(TRAINER_MEI_FEN_ROUTE316, Route316_Text_MeiFenIntro, Route316_Text_MeiFenDefeat)
+    msgbox(format("He punches a tree. My Riolu punches a tree. I hold the towels."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route316_Text_MeiFenIntro {
+    format("My Riolu's been copying the Black Belt all week.")
+}
+
+text Route316_Text_MeiFenDefeat {
+    format("It's still learning.")
+}
+
+script Route316_EventScript_Suhaimi {
+    trainerbattle_single(TRAINER_SUHAIMI_ROUTE316, Route316_Text_SuhaimiIntro, Route316_Text_SuhaimiDefeat)
+    msgbox(format("If you get stuck up there, come back down here. There's no shame in it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route316_Text_SuhaimiIntro {
+    format("I turned back at the second cave last year. Not this time!")
+}
+
+text Route316_Text_SuhaimiDefeat {
+    format("Maybe next year.")
+}
+
+script Route316_EventScript_SenseiKoh {
+    trainerbattle_single(TRAINER_SENSEI_KOH_ROUTE316, Route316_Text_SenseiKohIntro, Route316_Text_SenseiKohDefeat)
+    msgbox(format("What's behind me took me ten years to learn. Take it. I know it by heart."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route316_Text_SenseiKohIntro {
+    format("You've come to the end of the road. So this is your last lesson.")
+}
+
+text Route316_Text_SenseiKohDefeat {
+    format("The student is ready.")
+}
+
+script Route316_EventScript_RouteSign {
+    msgbox(format("Route 316\nThe foot of Mt. Batok. There is no way through."), MSGBOX_SIGN)
+}

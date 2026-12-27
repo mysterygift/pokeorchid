@@ -59,7 +59,7 @@ static const u8 sHabCells_Tosa[][2] = {
     {15, 10}, {9, 10}, {21, 8}, {5, 8}, {3, 8}, {17, 6}, {15, 4}, {17, 2}, {15, 2}, {26, 14}, {27, 12}, {27, 13},
     {16, 14}, {17, 14}, {17, 13}, {8, 12}, {8, 8}, {9, 8}, {10, 8}, {11, 8}, {11, 9}, {10, 10}, {11, 10}, {9, 11},
     {11, 5}, {11, 6}, {11, 7}, {21, 5}, {21, 6}, {23, 6}, {24, 6}, {25, 6}, {26, 6}, {21, 7}, {23, 7}, {22, 8},
-    {23, 8}, {14, 14},
+    {23, 8}, {14, 14}, {12, 5},
 };
 static const struct OrchidHabitat sHabitats_Tosa[] = {
     {MAPSEC_TOSA_PORT, 4, 7, 12, 0, 1}, // Tosa Port
@@ -112,6 +112,7 @@ static const struct OrchidHabitat sHabitats_Tosa[] = {
     {MAPSEC_NORTH_TOSA_RESERVE, 1, 11, 6, 84, 3}, // North Tosa Reserve
     {MAPSEC_EAST_TOSA_RESERVE, 2, 23, 6, 87, 10}, // East Tosa Reserve
     {MAPSEC_INKA_SEAWALL, 0, 14, 14, 97, 1}, // Inka Seawall
+    {MAPSEC_ROUTE_316, 1, 12, 5, 98, 1}, // Route 316
 };
 static const u8 sHabZoneGrid_Tosa[HAB_ROWS][HAB_COLS] = {
     {4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0},

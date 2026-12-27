@@ -200,17 +200,17 @@
 #define TRAINER_JURAN_CASINO_FLOOR_SUIT     174  // Juran casino, the secret floor (was TRAINER_CHAD)
 #define TRAINER_YUSOF_TRAIL                  175 // Challenger's Trail cliff (was TRAINER_TONY_2)
 #define TRAINER_TEO_TRAIL                    176 // Challenger's Trail cliff (was TRAINER_TONY_3)
-#define TRAINER_TONY_4                      177 // FREE
-#define TRAINER_TONY_5                      178 // FREE
+#define TRAINER_GOH_ROUTE303                        177  // Route 303 (was TRAINER_TONY_4)
+#define TRAINER_HAKIM_ROUTE303                      178  // Route 303 (was TRAINER_TONY_5)
 #define TRAINER_AH_SENG                     179
 #define TRAINER_JURAN_CASINO_MACHINES_GRUNT_1 180  // Juran casino, the rigged machines (was TRAINER_HITOSHI)
 #define TRAINER_JURAN_CASINO_MACHINES_SUIT  181  // Juran casino, the rigged machines (was TRAINER_KIYO)
 #define TRAINER_JURAN_CASINO_MACHINES_GRUNT_2 182  // Juran casino, the rigged machines (was TRAINER_KOICHI)
 #define TRAINER_NOB_1                       183
-#define TRAINER_NOB_2                       184 // FREE
-#define TRAINER_NOB_3                       185 // FREE
-#define TRAINER_NOB_4                       186 // FREE
-#define TRAINER_NOB_5                       187 // FREE
+#define TRAINER_DANISH_ROUTE303                     184  // Route 303 (was TRAINER_NOB_2)
+#define TRAINER_KAI_JIE_ROUTE303                    185  // Route 303 (was TRAINER_NOB_3)
+#define TRAINER_NUR_AINI_ROUTE303                   186  // Route 303 (was TRAINER_NOB_4)
+#define TRAINER_RIZWAN_ROUTE316                     187  // Route 316 (was TRAINER_NOB_5)
 #define TRAINER_JURAN_CASINO_STORES_GRUNT_1 188  // Juran casino, the stores (was TRAINER_YUJI)
 #define TRAINER_JURAN_CASINO_STORES_GRUNT_2 189  // Juran casino, the stores (was TRAINER_DAISUKE)
 #define TRAINER_JURAN_CASINO_STORES_SUIT    190  // Juran casino, the stores (was TRAINER_ATSUSHI)
@@ -220,20 +220,20 @@
 #define TRAINER_SHAWN                       194
 #define TRAINER_FERNANDO_1                  195
 #define TRAINER_DALTON_1                    196
-#define TRAINER_DALTON_2                    197 // FREE
-#define TRAINER_DALTON_3                    198 // FREE
-#define TRAINER_DALTON_4                    199 // FREE
-#define TRAINER_DALTON_5                    200 // FREE
+#define TRAINER_UNCLE_BOK_ROUTE316                  197  // Route 316 (was TRAINER_DALTON_2)
+#define TRAINER_JAYDEN_ROUTE316                     198  // Route 316 (was TRAINER_DALTON_3)
+#define TRAINER_PRAKASH_ROUTE316                    199  // Route 316 (was TRAINER_DALTON_4)
+#define TRAINER_MEI_FEN_ROUTE316                    200  // Route 316 (was TRAINER_DALTON_5)
 #define TRAINER_AZIZ                        201
 #define TRAINER_JEFF                        202
 #define TRAINER_BOON_KENG                   203
 #define TRAINER_JACE                        204
 #define TRAINER_DAMINI                      205
 #define TRAINER_BERNIE_1                    206
-#define TRAINER_BERNIE_2                    207 // FREE
-#define TRAINER_BERNIE_3                    208 // FREE
-#define TRAINER_BERNIE_4                    209 // FREE
-#define TRAINER_BERNIE_5                    210 // FREE
+#define TRAINER_SUHAIMI_ROUTE316                    207  // Route 316 (was TRAINER_BERNIE_2)
+#define TRAINER_SENSEI_KOH_ROUTE316                 208  // Route 316 (was TRAINER_BERNIE_3)
+#define TRAINER_ONG_ROUTE307                        209  // Route 307 (was TRAINER_BERNIE_4)
+#define TRAINER_FIRDAUS_ROUTE307                    210  // Route 307 (was TRAINER_BERNIE_5)
 #define TRAINER_SAMAD                       211  // Pinestamp Terraces (was TRAINER_DREW)
 #define TRAINER_KIM_HOCK                    212  // Pokétopia coast road (was TRAINER_BEAU)
 #define TRAINER_SHALINI                     213  // Pokétopia coast road (was TRAINER_LARRY)
@@ -242,19 +242,19 @@
 #define TRAINER_ETHAN_1                     216
 #define TRAINER_BEE_LIAN                    217  // Pinestamp Terraces (was TRAINER_AUTUMN)
 #define TRAINER_BOGDAN                      218
-#define TRAINER_ETHAN_2                     219 // FREE
-#define TRAINER_ETHAN_3                     220 // FREE
-#define TRAINER_ETHAN_4                     221 // FREE
-#define TRAINER_ETHAN_5                     222 // FREE
+#define TRAINER_SHU_FEN_ROUTE307                    219  // Route 307 (was TRAINER_ETHAN_2)
+#define TRAINER_AIDIL_ROUTE307                      220  // Route 307 (was TRAINER_ETHAN_3)
+#define TRAINER_KAVITHA_ROUTE307                    221  // Route 307 (was TRAINER_ETHAN_4)
+#define TRAINER_MDM_YAP_ROUTE307                    222  // Route 307 (was TRAINER_ETHAN_5)
 #define TRAINER_TAREK                       223
 #define TRAINER_LEONID                      224
 #define TRAINER_EVANDER                     225
 #define TRAINER_JEFFREY_1                   226
 #define TRAINER_ADELINE                     227  // Resort boardwalk (was TRAINER_DEREK)
-#define TRAINER_JEFFREY_2                   228 // FREE
-#define TRAINER_JEFFREY_3                   229 // FREE
-#define TRAINER_JEFFREY_4                   230 // FREE
-#define TRAINER_JEFFREY_5                   231 // FREE
+#define TRAINER_ROSALIND_ROUTE307                   228  // Route 307 (was TRAINER_JEFFREY_2)
+#define TRAINER_XIU_LING_ROUTE307                   229  // Route 307 (was TRAINER_JEFFREY_3)
+#define TRAINER_HUI_MIN_ROUTE307                    230  // Route 307 (was TRAINER_JEFFREY_4)
+#define TRAINER_JASMINE_ROUTE307                    231  // Route 307 (was TRAINER_JEFFREY_5)
 #define TRAINER_MAARTEN                     232  // Resort boardwalk (was TRAINER_EDWARD)
 #define TRAINER_PRESTON                     233
 #define TRAINER_VIRGIL                      234

@@ -1,0 +1,5 @@
+mapscripts KantuFalls_Route303_Gateway_MapScripts {}
+
+script KantuFalls_Route303_Gateway_EventScript_Attendant {
+    msgbox(format("Kantu Falls is just through here. Please leave the pools as you found them."), MSGBOX_NPC)
+}

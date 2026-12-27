@@ -2,15 +2,191 @@ mapscripts Route307_MapScripts {
     MAP_SCRIPT_ON_LOAD {
         callnative(RanchTown_DrawEdge) // what can be seen of Pinestamp from here
     }
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_FABER_RELAID_SEEN) // src/overworld.c
+    }
 }
 
-script Route307_EventScript_PlaceholderSign {
-    msgbox(format("Route 307 Placeholder map."), MSGBOX_SIGN)
+script Route307_EventScript_Ong {
+    trainerbattle_single(TRAINER_ONG_ROUTE307, Route307_Text_OngIntro, Route307_Text_OngDefeat)
+    msgbox(format("Follow the road down, and it turns into farms before you know it."), MSGBOX_AUTOCLOSE)
+    end
 }
 
-// --- route_people.py (generated) ---
-
-script Route307_EventScript_Route1 {
-    msgbox(format("The east side of Mt. Batok comes out just north of here. Took me all day."), MSGBOX_NPC)
+text Route307_Text_OngIntro {
+    format("The mountain comes out just here. Took me all day!")
 }
-// --- end route_people.py ---
+
+text Route307_Text_OngDefeat {
+    format("I should have sat down first.")
+}
+
+script Route307_EventScript_Firdaus {
+    trainerbattle_single(TRAINER_FIRDAUS_ROUTE307, Route307_Text_FirdausIntro, Route307_Text_FirdausDefeat)
+    msgbox(format("It gets tidier the further down you go. I like this end."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route307_Text_FirdausIntro {
+    format("No road, no signs, no people. Perfect! …Oh. Hello.")
+}
+
+text Route307_Text_FirdausDefeat {
+    format("It's still nearly perfect.")
+}
+
+script Route307_EventScript_ShuFen {
+    trainerbattle_single(TRAINER_SHU_FEN_ROUTE307, Route307_Text_ShuFenIntro, Route307_Text_ShuFenDefeat)
+    msgbox(format("The Deerling knows the way. I just have to ask it nicely."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route307_Text_ShuFenIntro {
+    format("I followed a Deerling here, and now I don't know where I am.")
+}
+
+text Route307_Text_ShuFenDefeat {
+    format("At least I've got company.")
+}
+
+script Route307_EventScript_Aidil {
+    trainerbattle_single(TRAINER_AIDIL_ROUTE307, Route307_Text_AidilIntro, Route307_Text_AidilDefeat)
+    msgbox(format("Farmers don't like Bugs in their crops. Up here, nobody minds them."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route307_Text_AidilIntro {
+    format("Look under that log! No, not now, I'm busy. Battle!")
+}
+
+text Route307_Text_AidilDefeat {
+    format("The log was better.")
+}
+
+script Route307_EventScript_Kavitha {
+    trainerbattle_single(TRAINER_KAVITHA_ROUTE307, Route307_Text_KavithaIntro, Route307_Text_KavithaDefeat)
+    msgbox(format("It's quiet out here. The Pokémon grow up calm, and so did I."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route307_Text_KavithaIntro {
+    format("These Pokémon have never been in a hurry in their lives. Watch!")
+}
+
+text Route307_Text_KavithaDefeat {
+    format("They're still not in a hurry.")
+}
+
+script Route307_EventScript_MdmYap {
+    trainerbattle_single(TRAINER_MDM_YAP_ROUTE307, Route307_Text_MdmYapIntro, Route307_Text_MdmYapDefeat)
+    msgbox(format("Up at four, in bed by eight. I wouldn't swap it for all of Changu City."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route307_Text_MdmYapIntro {
+    format("You're not standing on my seedlings, are you?")
+}
+
+text Route307_Text_MdmYapDefeat {
+    format("Mind the rows on your way out.")
+}
+
+script Route307_EventScript_Rosalind {
+    trainerbattle_single(TRAINER_ROSALIND_ROUTE307, Route307_Text_RosalindIntro, Route307_Text_RosalindDefeat)
+    msgbox(format("I pick the flowers before sunrise, when they smell strongest."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route307_Text_RosalindIntro {
+    format("Breathe in. That's jasmine. Breathe out. That's a battle.")
+}
+
+text Route307_Text_RosalindDefeat {
+    format("Such a fresh scent of defeat.")
+}
+
+script Route307_EventScript_XiuLing {
+    trainerbattle_single(TRAINER_XIU_LING_ROUTE307, Route307_Text_XiuLingIntro, Route307_Text_XiuLingDefeat)
+    msgbox(format("You have to go in and out of all the gardens. That's how they get you to look at them."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route307_Text_XiuLingIntro {
+    format("I'm making a flower crown. You can have it if you win!")
+}
+
+text Route307_Text_XiuLingDefeat {
+    format("I ran out of daisies anyway.")
+}
+
+script Route307_EventScript_HuiMin {
+    trainerbattle_single(TRAINER_HUI_MIN_ROUTE307, Route307_Text_HuiMinIntro, Route307_Text_HuiMinDefeat)
+    msgbox(format("It's hay fever. I love flowers. They just don't love me back."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route307_Text_HuiMinIntro {
+    format("Our teacher said to draw a flower. I've got… ah… ah-CHOO!")
+}
+
+text Route307_Text_HuiMinDefeat {
+    format("By dose is all blocked.")
+}
+
+script Route307_EventScript_Jasmine {
+    trainerbattle_single(TRAINER_JASMINE_ROUTE307, Route307_Text_JasmineIntro, Route307_Text_JasmineDefeat)
+    msgbox(format("The shop's in Changu City, but I'd much rather be out here."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route307_Text_JasmineIntro {
+    format("Every flower in my shop comes from this field. Come and see!")
+}
+
+text Route307_Text_JasmineDefeat {
+    format("I'll put you together a bunch.")
+}
+
+script Route307_EventScript_Cottage {
+    msgbox(format("The last house before the mountain, that's mine. The Teddiursa come to the window at night."), MSGBOX_NPC)
+}
+
+script Route307_EventScript_Rancher {
+    msgbox(format("Everything here was wild once. We only put the fences up so they'd know where dinner is."), MSGBOX_NPC)
+}
+
+script Route307_EventScript_FarmerWest {
+    msgbox(format("Rain, sun, rain, sun. That's all the news we get out here, and it's all I want."), MSGBOX_NPC)
+}
+
+script Route307_EventScript_FarmerEast {
+    msgbox(format("My grandmother planted the first row, and I'll plant the next. There's no hurry."), MSGBOX_NPC)
+}
+
+script Route307_EventScript_Scarecrow {
+    msgbox(format("That scarecrow does a terrible job. The Murkrow perch on it while they pick out which of my crops to eat!"), MSGBOX_NPC)
+}
+
+script Route307_EventScript_SniffingGirl {
+    msgbox(format("Sniff, sniff. This one smells like soap! Sniff. This one smells like Mum!"), MSGBOX_NPC)
+}
+
+script Route307_EventScript_SneezingBoy {
+    msgbox(format("Ah… ah… ah-CHOO! …I did that on purpose. The petals go everywhere!"), MSGBOX_NPC)
+}
+
+script Route307_EventScript_GardenVisitor {
+    msgbox(format("Pinestamp Town's just down the road. I've been saying I'll go for an hour now."), MSGBOX_NPC)
+}
+
+script Route307_EventScript_RouteSign {
+    msgbox(format("Route 307\nNorth: Mt. Batok\lSouth: Pinestamp Town"), MSGBOX_SIGN)
+}
+
+script Route307_EventScript_FarmSign {
+    msgbox(format("Please shut the gate behind you.\nIf there is no gate, please think about shutting it."), MSGBOX_SIGN)
+}
+
+script Route307_EventScript_CottageDoor {
+    msgbox(format("Nobody's in. There's a smell of baking."), MSGBOX_SIGN)
+}

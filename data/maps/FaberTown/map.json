@@ -19,22 +19,17 @@
       "direction": "left"
     },
     {
-      "map": "MAP_ROUTE307",
-      "offset": 30,
-      "direction": "right"
-    },
-    {
       "map": "MAP_ROUTE303",
-      "offset": 7,
+      "offset": 15,
       "direction": "up"
     }
   ],
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 21,
-      "y": 13,
-      "elevation": 3,
+      "x": 27,
+      "y": 18,
+      "elevation": 4,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -45,8 +40,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 10,
-      "y": 14,
+      "x": 5,
+      "y": 27,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -58,10 +53,10 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
-      "x": 10,
-      "y": 27,
+      "x": 44,
+      "y": 41,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -71,8 +66,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PORT_WORKER",
-      "x": 27,
-      "y": 14,
+      "x": 41,
+      "y": 18,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -84,10 +79,10 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_CAMPER",
-      "x": 31,
-      "y": 23,
+      "x": 57,
+      "y": 38,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -97,8 +92,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PETITION_CLERK",
-      "x": 24,
-      "y": 8,
+      "x": 28,
+      "y": 25,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -110,8 +105,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MERU",
-      "x": 22,
-      "y": 10,
+      "x": 26,
+      "y": 27,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -123,8 +118,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
-      "x": 25,
-      "y": 11,
+      "x": 29,
+      "y": 28,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
@@ -136,8 +131,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PETITION_TABLE",
-      "x": 24,
-      "y": 9,
+      "x": 28,
+      "y": 26,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -149,8 +144,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PETITION_BOARD",
-      "x": 23,
-      "y": 8,
+      "x": 27,
+      "y": 25,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -159,75 +154,114 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "WaterPetition_EventScript_Board",
       "flag": "FLAG_TEMP_PETITION_HIDE_CROWD"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 34,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FaberTown_EventScript_Stall",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GIRL_1",
+      "x": 26,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FaberTown_EventScript_BridgeGirl",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 1,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_NUGGET",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_FABER_TOWN_NUGGET"
     }
   ],
   "warp_events": [
     {
-      "x": 30,
-      "y": 11,
+      "x": 43,
+      "y": 16,
       "elevation": 0,
       "dest_map": "MAP_FABER_TOWN_STATION",
       "dest_warp_id": "0"
     },
     {
-      "x": 29,
-      "y": 11,
+      "x": 42,
+      "y": 16,
       "elevation": 0,
       "dest_map": "MAP_FABER_TOWN_STATION",
       "dest_warp_id": "0"
     },
     {
-      "x": 8,
-      "y": 12,
+      "x": 3,
+      "y": 23,
       "elevation": 0,
       "dest_map": "MAP_MT_BATOK_3F",
       "dest_warp_id": "0"
     },
     {
-      "x": 33,
-      "y": 20,
+      "x": 56,
+      "y": 25,
       "elevation": 0,
       "dest_map": "MAP_MT_BATOK_EAST_2F",
       "dest_warp_id": "0"
     },
     {
-      "x": 18,
-      "y": 19,
+      "x": 13,
+      "y": 15,
       "elevation": 0,
       "dest_map": "MAP_FABER_TOWN_POKEMON_CENTER_1F",
       "dest_warp_id": "0"
     },
     {
-      "x": 26,
-      "y": 23,
+      "x": 19,
+      "y": 17,
       "elevation": 0,
       "dest_map": "MAP_FABER_TOWN_MART",
       "dest_warp_id": "0"
     },
     {
-      "x": 17,
-      "y": 12,
+      "x": 14,
+      "y": 36,
       "elevation": 0,
       "dest_map": "MAP_FABER_TOWN_GYM",
       "dest_warp_id": "0"
     },
     {
-      "x": 13,
-      "y": 23,
+      "x": 47,
+      "y": 36,
       "elevation": 0,
       "dest_map": "MAP_FABER_TOWN_HOUSE1",
       "dest_warp_id": "0"
     },
     {
-      "x": 8,
-      "y": 23,
+      "x": 42,
+      "y": 38,
       "elevation": 0,
       "dest_map": "MAP_FABER_TOWN_HOUSE2",
       "dest_warp_id": "0"
     },
     {
-      "x": 31,
-      "y": 11,
+      "x": 44,
+      "y": 16,
       "elevation": 0,
       "dest_map": "MAP_FABER_TOWN_STATION",
       "dest_warp_id": "0"
@@ -237,67 +271,83 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 20,
-      "y": 7,
+      "x": 28,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "FaberTown_EventScript_TownSign"
     },
     {
       "type": "sign",
-      "x": 22,
-      "y": 23,
+      "x": 14,
+      "y": 15,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Common_EventScript_ShowPokemonCenterSign"
     },
     {
       "type": "sign",
-      "x": 23,
-      "y": 23,
+      "x": 15,
+      "y": 15,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Common_EventScript_ShowPokemonCenterSign"
     },
     {
       "type": "sign",
-      "x": 27,
-      "y": 23,
+      "x": 20,
+      "y": 17,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Common_EventScript_ShowPokemartSign"
     },
     {
       "type": "sign",
-      "x": 28,
-      "y": 23,
+      "x": 21,
+      "y": 17,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Common_EventScript_ShowPokemartSign"
     },
     {
       "type": "sign",
-      "x": 13,
-      "y": 12,
+      "x": 34,
+      "y": 48,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "FaberTown_EventScript_GymSign"
     },
     {
       "type": "sign",
-      "x": 23,
-      "y": 9,
+      "x": 27,
+      "y": 26,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "WaterPetition_EventScript_Table"
     },
     {
       "type": "sign",
-      "x": 25,
-      "y": 9,
+      "x": 29,
+      "y": 26,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "WaterPetition_EventScript_Table"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FaberTown_EventScript_WaySign"
+    },
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 36,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FaberTown_EventScript_LanternSign"
     }
   ],
   "region": "REGION_HOENN"

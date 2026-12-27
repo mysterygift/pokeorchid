@@ -22,6 +22,11 @@
       "map": "MAP_FABER_TOWN",
       "offset": 0,
       "direction": "right"
+    },
+    {
+      "map": "MAP_ROUTE316",
+      "offset": 50,
+      "direction": "down"
     }
   ],
   "object_events": [

@@ -76,14 +76,17 @@ Protected land south of Timah City, with three ponds. The Rangers here work to k
 ### Route 302 (MAPSEC_ROUTE_302)
 A gentle road from Timah City to Faber Town and Mt. Batok. Its wild Pokémon are calm, so it is a favourite place to train.
 
+### Route 316 (MAPSEC_ROUTE_316)
+Woods and clearings at Mt. Batok's west foot. Trainers come here to practise before the climb. There is no way through.
+
 ### Mt. Batok (MAPSEC_MT_BATOK)
 A mountain of caves and cliff faces rising above Faber Town. A small white rock stands at the summit.
 
 ### Faber Town (MAPSEC_FABER_TOWN)
-A town carved from the cliffs, with houses built into the rock. Mt. Batok rises above it to the west.
+A town in a dip in Mt. Batok, ringed by rock. Its houses stand on separate hilltops, joined by wooden bridges.
 
 ### Route 303 (MAPSEC_ROUTE_303)
-A grassy route that leads north from Faber Town up to Kantu Falls.
+A path down from the mountains around Faber Town, across a wooded plain to the gatehouse at Kantu Falls.
 
 ### Kantu Falls (MAPSEC_KANTU_FALLS)
 A chain of waterfalls and pools in the north of Tosa. People from Faber Town come here to bathe in the mineral water.
@@ -107,7 +110,7 @@ A long climb through caves and up open cliffs to Victory Village. Trainers are a
 A village beneath the Pokémon League, at the top of Challenger's Trail. Trainers rest here before facing the Elite Four.
 
 ### Route 307 (MAPSEC_ROUTE_307)
-A road from Faber Town south to Pinestamp Town. The east side of Mt. Batok comes out just north of it.
+A quiet road from Mt. Batok's east foot to Pinestamp Town. It starts out wild, and ends among farms and flower gardens.
 
 ### Pinestamp Town (MAPSEC_PINESTAMP_TOWN)
 A quiet town among the pines, built around a village green. The pine trees draw Bug Pokémon from all around.

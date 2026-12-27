@@ -6394,8 +6394,8 @@
     {
       "id": "LAYOUT_FABER_TOWN",
       "name": "FaberTown_Layout",
-      "width": 42,
-      "height": 38,
+      "width": 60,
+      "height": 56,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_TosaPort",
       "border_filepath": "data/layouts/FaberTown/border.bin",
@@ -6551,7 +6551,7 @@
       "width": 30,
       "height": 100,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_TosaReserveShrines",
       "border_filepath": "data/layouts/Route303/border.bin",
       "blockdata_filepath": "data/layouts/Route303/map.bin",
       "layout_version": "emerald"
@@ -6592,10 +6592,10 @@
     {
       "id": "LAYOUT_ROUTE307",
       "name": "Route307_Layout",
-      "width": 30,
-      "height": 50,
+      "width": 44,
+      "height": 132,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_PinestampAllotments",
       "border_filepath": "data/layouts/Route307/border.bin",
       "blockdata_filepath": "data/layouts/Route307/map.bin",
       "layout_version": "emerald"
@@ -10132,6 +10132,17 @@
       "secondary_tileset": "gTileset_HolonLab",
       "border_filepath": "data/layouts/HolonResearchTower_1F/border.bin",
       "blockdata_filepath": "data/layouts/HolonResearchTower_1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE316",
+      "name": "Route316_Layout",
+      "width": 82,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserveShrines",
+      "border_filepath": "data/layouts/Route316/border.bin",
+      "blockdata_filepath": "data/layouts/Route316/map.bin",
       "layout_version": "emerald"
     }
   ]
