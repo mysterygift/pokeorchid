@@ -221,6 +221,12 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_MORTY,
     TRAINER_PIC_CASSIA,
     TRAINER_PIC_LINDEN,
+    TRAINER_PIC_OFFICE_LADY, // Orchid: this and the next five, from the Gen 4-5 pack (dev_scripts/trainer_classes/gen45)
+    TRAINER_PIC_ROAD_HOG,
+    TRAINER_PIC_ROCKER,
+    TRAINER_PIC_BURGLAR,
+    TRAINER_PIC_CUTE_COUPLE,
+    TRAINER_PIC_MEDIUM,
     TRAINER_PIC_COUNT,
 };
 
@@ -590,6 +596,12 @@ enum TrainerClassID
     TRAINER_CLASS_ELECTRICIAN,
     TRAINER_CLASS_TAROT_QUEEN, // Orchid: Cassia (dev_scripts/cassia_table/install.py)
     TRAINER_CLASS_CROUPIER,    // Orchid: her staff
+    TRAINER_CLASS_OFFICE_LADY,
+    TRAINER_CLASS_ROAD_HOG,
+    TRAINER_CLASS_ROCKER,
+    TRAINER_CLASS_BURGLAR,
+    TRAINER_CLASS_CUTE_COUPLE,
+    TRAINER_CLASS_MEDIUM,
 
     TRAINER_CLASS_COUNT,
 };

@@ -10,7 +10,7 @@ for st in ('PEGS', 'DIGGING', 'BUILDING', 'WARM_RIVER', 'STOPPED', 'CENTRE'):
     print(st, 'props/trees clash', sorted(c), 'bank cells to redo', len(b))
 ev = d['object_events']; print('people standing on something of mine', [(o['x'], o['y'], o['script']) for o in ev if k.solid[o['y']][o['x']] and (o['x'], o['y']) in mine])
 wet = [(x, y) for y in range(84) for x in range(65) if k.g[y][x] in WET]
-start = (28, 80)
+start = (30, 80)
 for w in wet: k.solid[w[1]][w[0]] = 1
 seen, par = k.walk(start); print('road east', (64, 40) in seen, 'gap', (64, 48) in seen)
 seen2, _ = k.walk(start, blocked=kantu.TRIGGERS); print('past Haru without meeting them:', (37, 57) in seen2, (64, 40) in seen2)

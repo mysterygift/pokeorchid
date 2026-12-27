@@ -273,7 +273,7 @@
 #define TRAINER_TECK_WAH                    247  // Resort boardwalk (was TRAINER_KAYLA)
 #define TRAINER_SWEE_KENG                   248  // Resort boardwalk (was TRAINER_ALEXIS)
 #define TRAINER_JACKI_1                     249
-#define TRAINER_JACKI_2                     250 // FREE
+#define TRAINER_HARU_KANTU_FALLS                    250  // Kantu Falls (was TRAINER_JACKI_2)
 #define TRAINER_JACKI_3                     251 // FREE
 #define TRAINER_JACKI_4                     252 // FREE
 #define TRAINER_JACKI_5                     253 // FREE
@@ -488,10 +488,10 @@
 #define TRAINER_CHUA                        462  // Power Plant (was TRAINER_KAYLEE)
 #define TRAINER_JAX                         463  // Power Plant (was TRAINER_LAUREL)
 #define TRAINER_NADIR                       464  // Power Plant (was TRAINER_CARLEE)
-#define TRAINER_JENNY_2                     465 // FREE
-#define TRAINER_JENNY_3                     466 // FREE
-#define TRAINER_JENNY_4                     467 // FREE
-#define TRAINER_JENNY_5                     468 // FREE
+#define TRAINER_ROSLI_KANTU                         465  // Kantu Falls (was TRAINER_JENNY_2)
+#define TRAINER_DARREN_KANTU                        466  // Kantu Falls (was TRAINER_JENNY_3)
+#define TRAINER_AISHAH_KANTU                        467  // Kantu Falls (was TRAINER_JENNY_4)
+#define TRAINER_JUN_WEI_KANTU                       468  // Kantu Falls (was TRAINER_JENNY_5)
 #define TRAINER_TAN                         469  // Power Plant (was TRAINER_HEIDI)
 #define TRAINER_GRUNT_POWER_PLANT_1         470  // Power Plant (was TRAINER_BECKY)
 #define TRAINER_GRUNTS_POWER_PLANT          471  // Power Plant (was TRAINER_CAROL)
@@ -500,10 +500,10 @@
 #define TRAINER_DIANA_1                     474
 #define TRAINER_GRUNT_POWER_PLANT_4         475  // Power Plant (was TRAINER_CEDRIC)
 #define TRAINER_GRUNT_POWER_PLANT_5         476  // Power Plant (was TRAINER_IRENE)
-#define TRAINER_DIANA_2                     477 // FREE
-#define TRAINER_DIANA_3                     478 // FREE
-#define TRAINER_DIANA_4                     479 // FREE
-#define TRAINER_DIANA_5                     480 // FREE
+#define TRAINER_FAIZAL_ROUTE304                     477  // Route 304 (was TRAINER_DIANA_2)
+#define TRAINER_RYAN_ROUTE304                       478  // Route 304 (was TRAINER_DIANA_3)
+#define TRAINER_BALA_ROUTE304                       479  // Route 304 (was TRAINER_DIANA_4)
+#define TRAINER_ASHWIN_ROUTE304                     480  // Route 304 (was TRAINER_DIANA_5)
 #define TRAINER_AMY_AND_LIV_1               481
 #define TRAINER_AMY_AND_LIV_2               482 // FREE
 #define TRAINER_GRUNT_POWER_PLANT_6         483  // Power Plant (was TRAINER_GINA_AND_MIA_1)
@@ -520,8 +520,8 @@
 #define TRAINER_PHILLIP                     494
 #define TRAINER_LEONARD                     495
 #define TRAINER_DUNCAN                      496  // FREE
-#define TRAINER_ERNEST_2                    497 // FREE
-#define TRAINER_ERNEST_3                    498 // FREE
+#define TRAINER_XIN_YI_ROUTE304                     497  // Route 304 (was TRAINER_ERNEST_2)
+#define TRAINER_MR_LIM_ROUTE304                     498  // Route 304 (was TRAINER_ERNEST_3)
 #define TRAINER_ERNEST_4                    499 // FREE
 #define TRAINER_ERNEST_5                    500 // FREE
 #define TRAINER_ELI                         501

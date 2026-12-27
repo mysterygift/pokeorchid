@@ -863,28 +863,28 @@
 #define FLAG_HIDE_ROUTE_120_GABBY_AND_TY_1                          0x31E
 #define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2                          0x31F
 #define FLAG_HIDDEN_ITEM_CHALLENGERS_TRAIL_3F_FULL_RESTORE 0x320 // Challenger's Trail 3F (was FLAG_HIDE_LUGIA)
-#define FLAG_HIDE_HO_OH                                             0x321 // FREE
+#define FLAG_ITEM_KANTU_FALLS_MYSTIC_WATER                          0x321 // Orchid: item ball (was FLAG_HIDE_HO_OH)
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER                    0x322
 #define FLAG_HIDE_SLATEPORT_CITY_CONTEST_REPORTER                   0x323
 #define FLAG_HIDE_MAUVILLE_CITY_WALLY                               0x324
-#define FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE                        0x325 // FREE
+#define FLAG_ITEM_KANTU_FALLS_SUPER_POTION                          0x325 // Orchid: item ball (was FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE)
 #define FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLY                0x326
 #define FLAG_HIDE_RUSTURF_TUNNEL_WANDAS_BOYFRIEND                   0x327
 #define FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WANDAS_BOYFRIEND     0x328
 #define FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLYS_UNCLE         0x329
-#define FLAG_HIDE_SS_TIDAL_CORRIDOR_SCOTT                           0x32A // FREE
+#define FLAG_ITEM_KANTU_FALLS_NET_BALL                              0x32A // Orchid: item ball (was FLAG_HIDE_SS_TIDAL_CORRIDOR_SCOTT)
 #define FLAG_HIDE_TOSA_PORT_BIRCHS_LAB_POKEBALL_CYNDAQUIL     0x32B
 #define FLAG_HIDE_TOSA_PORT_BIRCHS_LAB_POKEBALL_TOTODILE      0x32C
-#define FLAG_HIDE_ROUTE_116_DROPPED_GLASSES_MAN                     0x32D // FREE
+#define FLAG_ITEM_KANTU_FALLS_PEARL_STRING                          0x32D // Orchid: item ball (was FLAG_HIDE_ROUTE_116_DROPPED_GLASSES_MAN)
 #define FLAG_HIDE_RUSTBORO_CITY_RIVAL                               0x32E
 #define FLAG_HIDE_TOSA_PORT_BRENDANS_HOUSE_2F_SWABLU_DOLL     0x32F
 #define FLAG_HIDE_SOOTOPOLIS_CITY_WALLACE                           0x330
 #define FLAG_HIDE_TOSA_PORT_BRENDANS_HOUSE_2F_POKE_BALL       0x331
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_2F_POKE_BALL           0x332
-#define FLAG_HIDE_ROUTE_112_TEAM_MAGMA                              0x333 // FREE
-#define FLAG_HIDE_CAVE_OF_ORIGIN_B1F_WALLACE                        0x334 // FREE
-#define FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_1_BLOCKING_ENTRANCE         0x335 // FREE
-#define FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_2_BLOCKING_ENTRANCE         0x336 // FREE
+#define FLAG_ITEM_ROUTE304_MIRACLE_SEED                             0x333 // Orchid: item ball (was FLAG_HIDE_ROUTE_112_TEAM_MAGMA)
+#define FLAG_ITEM_ROUTE304_HYPER_POTION                             0x334 // Orchid: item ball (was FLAG_HIDE_CAVE_OF_ORIGIN_B1F_WALLACE)
+#define FLAG_ITEM_ROUTE304_REVIVE                                   0x335 // Orchid: item ball (was FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_1_BLOCKING_ENTRANCE)
+#define FLAG_ITEM_ROUTE304_SUPER_REPEL                              0x336 // Orchid: item ball (was FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_2_BLOCKING_ENTRANCE)
 #define FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA                          0x337
 #define FLAG_HIDE_PETALBURG_GYM_WALLYS_DAD                          0x338
 #define FLAG_HIDE_LEGEND_MON_CAVE_OF_ORIGIN                         0x339 // FREE - vanilla: Unused, leftover from R/S
@@ -1852,6 +1852,7 @@
 #define FLAG_TEMP_WATER_SITE_HIDE_5             FLAG_TEMP_15
 #define FLAG_TEMP_WATER_SITE_HIDE_6             FLAG_TEMP_16
 #define FLAG_TEMP_WATER_SITE_HIDE_7             FLAG_TEMP_17 // WATER_PLANT_OPEN
+#define FLAG_TEMP_KANTU_HIDE_HARU_BATTLE        FLAG_TEMP_8 // Orchid: hides Haru on the last islet, except between Tork's Badge and the warm river
 #define FLAG_TEMP_KANTU_SPRING_HIDE_HELP        FLAG_TEMP_1  // Orchid: hides Meru and the two Rangers in Kantu Cave's Spring until Courtney is beaten (W6)
 #define FLAG_TEMP_MARLIN_TURNED                 FLAG_TEMP_1  // Orchid: a Marlin Co. room's lever is pulled (Unit 4's belts turned round, W7); a map change puts it back
 

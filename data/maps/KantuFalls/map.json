@@ -538,6 +538,124 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
       "flag": "FLAG_TEMP_WATER_SITE_HIDE_7"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 49,
+      "y": 77,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "KantuFalls_EventScript_Rosli",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 50,
+      "y": 68,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "KantuFalls_EventScript_Darren",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 52,
+      "y": 65,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "KantuFalls_EventScript_Aishah",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "x": 60,
+      "y": 57,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "KantuFalls_EventScript_JunWei",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 47,
+      "y": 78,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MYSTIC_WATER",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_KANTU_FALLS_MYSTIC_WATER"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 48,
+      "y": 64,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_SUPER_POTION",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_KANTU_FALLS_SUPER_POTION"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 58,
+      "y": 59,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_NET_BALL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_KANTU_FALLS_NET_BALL"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 57,
+      "y": 78,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_PEARL_STRING",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_KANTU_FALLS_PEARL_STRING"
+    },
+    {
+      "local_id": "LOCALID_KANTU_FALLS_HARU_ISLET",
+      "graphics_id": "OBJ_EVENT_GFX_WALLY",
+      "x": 39,
+      "y": 63,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "KantuFalls_EventScript_HaruIslet",
+      "flag": "FLAG_TEMP_KANTU_HIDE_HARU_BATTLE"
     }
   ],
   "warp_events": [
@@ -585,6 +703,51 @@
       "var": "VAR_TEMP_E",
       "var_value": "1",
       "script": "KantuFalls_EventScript_HaruPoolside"
+    },
+    {
+      "type": "trigger",
+      "x": 41,
+      "y": 61,
+      "elevation": 3,
+      "var": "VAR_TEMP_A",
+      "var_value": "1",
+      "script": "KantuFalls_EventScript_HaruIsletNorth"
+    },
+    {
+      "type": "trigger",
+      "x": 41,
+      "y": 63,
+      "elevation": 3,
+      "var": "VAR_TEMP_A",
+      "var_value": "1",
+      "script": "KantuFalls_EventScript_HaruIsletMiddle"
+    },
+    {
+      "type": "trigger",
+      "x": 41,
+      "y": 64,
+      "elevation": 3,
+      "var": "VAR_TEMP_A",
+      "var_value": "1",
+      "script": "KantuFalls_EventScript_HaruIsletSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 41,
+      "y": 65,
+      "elevation": 3,
+      "var": "VAR_TEMP_A",
+      "var_value": "1",
+      "script": "KantuFalls_EventScript_HaruIsletBridge"
+    },
+    {
+      "type": "trigger",
+      "x": 37,
+      "y": 61,
+      "elevation": 3,
+      "var": "VAR_TEMP_A",
+      "var_value": "1",
+      "script": "KantuFalls_EventScript_HaruIsletCrossing"
     }
   ],
   "bg_events": [

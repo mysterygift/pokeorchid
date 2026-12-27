@@ -79,7 +79,7 @@ class Map:
                     if v in (G, FLOW): s.put(x + i, y - 1, 0x1CE + i)
                     elif v == TALL: s.put(x + i, y - 1, 0x1C6 + i)
                     elif 0x1D0 <= (v if isinstance(v, int) else 0) <= 0x1E2 and v not in (0x1D4, 0x1D5, 0x1DC, 0x1DD): s.put(x + i, y - 1, 0x1CE + i)
-                    elif v == WATER: s.put(x + i, y - 1, 0x1F6 + i)
+                    elif isinstance(v, tuple) and v[0] == 'mouth': s.put(x + i, y - 1, ('mouth', v[1], 'tipL' if i == 0 else 'tipR', v[3]))
                     else: s.err.append(('no tip piece for', x + i, y - 1, v))
     def small(s, x, y, n=1):
         """n narrow trees in a column, the first crown on row y"""
@@ -121,8 +121,8 @@ class Map:
         for y in range(s.H):
             for x in range(s.W):
                 v = g[y][x]
-                if v in (0x1D4, 0x1D6) and y and I(x, y - 1) not in (0x1CE, 0x1C6, 0x1E4, 0x1F2, 0x1F6): e.append(('crown with no tip', x, y))
-                if v in (0x1D4, 0x1D6) and y + 1 < s.H and I(x, y + 1) not in (0x1DC, 0x1E4, 0x1F3, 0x1F2): e.append(('crown with no trunk', x, y))
+                if v in (0x1D4, 0x1D6) and y and I(x, y - 1) not in (0x1CE, 0x1C6, 0x1E4, 0x1F2) and not isinstance(I(x, y - 1), tuple): e.append(('crown with no tip', x, y))
+                if v in (0x1D4, 0x1D6) and y + 1 < s.H and not (isinstance(I(x, y + 1), tuple) and I(x, y + 1)[2] == 'footL') and I(x, y + 1) not in (0x1DC, 0x1E4, 0x1F3, 0x1F2): e.append(('crown with no trunk', x, y))
                 if v == 0x1CE and I(x, y + 1) not in (0x1D4, 0x1D6): e.append(('tip with no crown', x, y))
                 # ledges: every open end is a cap or a corner
                 if v == 0x087:
@@ -151,12 +151,36 @@ def route(par, end):
     return o[::-1]
 
 
+_mouth = {}
+def mouth_img(k):
+    """('mouth', shade 0-3, part, warp): the dark gap, plain or with a tree's tip in front ('tipL/R') a tree's trunk behind ('footL/R') or the crowns below it ('crownL/R'), or the skirts of the crowns above it ('underL/R')"""
+    import art
+    if not _mouth: art.make(2); _mouth.update({i: art.NEW['mouth%d' % i].convert('RGBA') for i in range(4)})
+    im = _mouth[k[1]].copy()
+    if k[2] == 'plain': return im
+    t = KR.TS('gTileset_Galangal'); m = {'tipL': 0x1CE, 'tipR': 0x1CF, 'footL': 0x1DC, 'footR': 0x1DD, 'crownL': 0x1D4, 'crownR': 0x1D5, 'underL': 0x1D4, 'underR': 0x1D5}[k[2]]
+    src = t.img(m).load(); px = im.load(); lit = {t.pal[2][i] for i in (12, 13, 14, 15)[:1 + max(1, k[1])]} if k[2][:4] == 'foot' else {t.pal[2][13]}
+    if k[2][:3] == 'tip':                       # only the crown, which is that piece's upper layer
+        for q, e in enumerate(t.mt[m][4:]):
+            if not e & 1023: continue
+            tl = t.tiles[e & 1023]
+            for y in range(8):
+                for x in range(8):
+                    v = tl[7 - y if e & 2048 else y][7 - x if e & 1024 else x]
+                    if v: px[(q & 1) * 8 + x, (q >> 1) * 8 + y] = t.pal[e >> 12][v] + (255,)
+        return im
+    for y in range(16):
+        for x in range(16):
+            if src[x, y] not in lit or k[2][:5] == 'crown' and y > 8 or k[2][:5] == 'under' and y < 8: px[x, y] = src[x, y] + (255,)
+    return im
+
+
 def draw(g, tsname, scale=1):
     t = KR.TS(tsname); H, W = len(g), len(g[0]); im = Image.new('RGBA', (W * 16, H * 16)); c = {}
     for y in range(H):
         for x in range(W):
             k = g[y][x]
-            if k not in c: c[k] = (t.img(k) if isinstance(k, int) else kit.cell_img(k)).convert('RGBA')
+            if k not in c: c[k] = (t.img(k) if isinstance(k, int) else mouth_img(k) if k[0] == 'mouth' else kit.cell_img(k)).convert('RGBA')
             im.paste(c[k], (x * 16, y * 16))
     return im if scale == 1 else im.resize((im.width * scale, im.height * scale), 0)
 

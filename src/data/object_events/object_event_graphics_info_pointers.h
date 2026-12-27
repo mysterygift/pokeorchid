@@ -468,6 +468,13 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HolonResear
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cynthia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Faba;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ProfPalm;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OfficeLady;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RoadHog;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RockerDp;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Burglar;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CuteCoupleM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CuteCoupleF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Medium;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ConstructionWorker;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokemonBreederM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokemonBreederF;
@@ -934,6 +941,13 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MAGMA_STONE] = &gObjectEventGraphicsInfo_MagmaStone, // Orchid G15: Mt. Drake B1F
     [OBJ_EVENT_GFX_NOSEPASS_STATUE] = &gObjectEventGraphicsInfo_NosepassStatue, // Orchid G15: the Dragons' Hollow
     [OBJ_EVENT_GFX_PROF_PALM] = &gObjectEventGraphicsInfo_ProfPalm,
+    [OBJ_EVENT_GFX_OFFICE_LADY] = &gObjectEventGraphicsInfo_OfficeLady,
+    [OBJ_EVENT_GFX_ROAD_HOG] = &gObjectEventGraphicsInfo_RoadHog,
+    [OBJ_EVENT_GFX_ROCKER_DP] = &gObjectEventGraphicsInfo_RockerDp,
+    [OBJ_EVENT_GFX_BURGLAR] = &gObjectEventGraphicsInfo_Burglar,
+    [OBJ_EVENT_GFX_CUTE_COUPLE_M] = &gObjectEventGraphicsInfo_CuteCoupleM,
+    [OBJ_EVENT_GFX_CUTE_COUPLE_F] = &gObjectEventGraphicsInfo_CuteCoupleF,
+    [OBJ_EVENT_GFX_MEDIUM] = &gObjectEventGraphicsInfo_Medium,
     [OBJ_EVENT_GFX_PURPLE_MOCHI] = &gObjectEventGraphicsInfo_PurpleMochi,
     [OBJ_EVENT_GFX_TRACTOR] = &gObjectEventGraphicsInfo_Tractor,
     [OBJ_EVENT_GFX_WAGON] = &gObjectEventGraphicsInfo_Wagon,

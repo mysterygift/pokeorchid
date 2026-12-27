@@ -2,6 +2,13 @@
 // and the people of each stage behind FLAG_TEMP_WATER_SITE_HIDE_1 to _7, which src/water_plant.c sets. See docs/orchid/water_plant_build.md
 mapscripts KantuFalls_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_BADGE04_GET) && !defeated(TRAINER_HARU_KANTU_FALLS) && var(VAR_WATER_PLANT_STATE) < WATER_PLANT_WARM_RIVER) {
+            clearflag(FLAG_TEMP_KANTU_HIDE_HARU_BATTLE)
+            setvar(VAR_TEMP_A, 1)
+        } else {
+            setflag(FLAG_TEMP_KANTU_HIDE_HARU_BATTLE)
+            setvar(VAR_TEMP_A, 0)
+        }
         switch (var(VAR_WATER_PLANT_STATE)) {
             case WATER_PLANT_APPROVED:
                 setmaplayoutindex(LAYOUT_KANTU_FALLS_PEGS)
@@ -384,4 +391,201 @@ script KantuFalls_EventScript_CentrePicnicker {
 
 script KantuFalls_EventScript_CentreCamper {
     msgbox(format("They dug those ponds for us, but the Pokémon got here first!"), MSGBOX_NPC)
+}
+
+script KantuFalls_EventScript_Rosli {
+    trainerbattle_single(TRAINER_ROSLI_KANTU, KantuFalls_Text_RosliIntro, KantuFalls_Text_RosliDefeat)
+    msgbox(format("The best fishing is where the river comes in. The best view's two bridges up."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text KantuFalls_Text_RosliIntro {
+    format("Shh! You'll scare the fish! …Too late. Battle me instead.")
+}
+
+text KantuFalls_Text_RosliDefeat {
+    format("The big one got away.")
+}
+
+script KantuFalls_EventScript_Darren {
+    trainerbattle_single(TRAINER_DARREN_KANTU, KantuFalls_Text_DarrenIntro, KantuFalls_Text_DarrenDefeat)
+    msgbox(format("The left bridge is quicker. The right one's got more Pokémon."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text KantuFalls_Text_DarrenIntro {
+    format("You took the long way round! I like that in a Trainer.")
+}
+
+text KantuFalls_Text_DarrenDefeat {
+    format("I should've taken the other bridge.")
+}
+
+script KantuFalls_EventScript_Aishah {
+    trainerbattle_single(TRAINER_AISHAH_KANTU, KantuFalls_Text_AishahIntro, KantuFalls_Text_AishahDefeat)
+    msgbox(format("You can hop down that ledge, but you can't hop back up."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text KantuFalls_Text_AishahIntro {
+    format("I found a spot with nobody in it, and now there's you!")
+}
+
+text KantuFalls_Text_AishahDefeat {
+    format("Oh well. It's a good spot for two.")
+}
+
+script KantuFalls_EventScript_JunWei {
+    trainerbattle_single(TRAINER_JUN_WEI_KANTU, KantuFalls_Text_JunWeiIntro, KantuFalls_Text_JunWeiDefeat)
+    msgbox(format("It only gets thicker from here. By Galangal Forest you can't see the sky."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text KantuFalls_Text_JunWeiIntro {
+    format("The trees start here, and so do the Bug Pokémon!")
+}
+
+text KantuFalls_Text_JunWeiDefeat {
+    format("Squashed!")
+}
+
+// --- Haru on the last islet (dev_scripts/kantu_haru): from Tork's Badge until he is beaten, or until the river turns warm ---
+// Everybody has to cross one of these squares. VAR_TEMP_A is 1 while Haru is there. The scene and his lines are the owner's (27 Dec 2026)
+script KantuFalls_EventScript_HaruIsletNorth {
+    lockall
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(face_right, delay_16, emote_exclamation_mark, delay_16))
+    waitmovement(0)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_up * 2, walk_right))
+    waitmovement(0)
+    turnobject(LOCALID_PLAYER, DIR_WEST)
+    msgbox(format("Haru: {PLAYER}! Fancy seeing you here. Aren't the falls magnificent?"))
+    closemessage
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(face_left, delay_16, walk_left))
+    waitmovement(0)
+    call(KantuFalls_EventScript_HaruHarmony)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_right))
+    waitmovement(0)
+    call(KantuFalls_EventScript_HaruBattle)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_left * 3, walk_up * 4, walk_left, walk_up * 4))
+    waitmovement(0)
+    removeobject(LOCALID_KANTU_FALLS_HARU_ISLET)
+    releaseall
+}
+
+script KantuFalls_EventScript_HaruIsletMiddle {
+    lockall
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(face_right, delay_16, emote_exclamation_mark, delay_16))
+    waitmovement(0)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_right))
+    waitmovement(0)
+    turnobject(LOCALID_PLAYER, DIR_WEST)
+    msgbox(format("Haru: {PLAYER}! Fancy seeing you here. Aren't the falls magnificent?"))
+    closemessage
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(face_left, delay_16, walk_left))
+    waitmovement(0)
+    call(KantuFalls_EventScript_HaruHarmony)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_right))
+    waitmovement(0)
+    call(KantuFalls_EventScript_HaruBattle)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_left * 3, walk_up * 2, walk_up * 4, walk_left, walk_up * 4))
+    waitmovement(0)
+    removeobject(LOCALID_KANTU_FALLS_HARU_ISLET)
+    releaseall
+}
+
+script KantuFalls_EventScript_HaruIsletSouth {
+    lockall
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(face_right, delay_16, emote_exclamation_mark, delay_16))
+    waitmovement(0)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_down, walk_right))
+    waitmovement(0)
+    turnobject(LOCALID_PLAYER, DIR_WEST)
+    msgbox(format("Haru: {PLAYER}! Fancy seeing you here. Aren't the falls magnificent?"))
+    closemessage
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(face_left, delay_16, walk_left))
+    waitmovement(0)
+    call(KantuFalls_EventScript_HaruHarmony)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_right))
+    waitmovement(0)
+    call(KantuFalls_EventScript_HaruBattle)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_left * 3, walk_up * 3, walk_up * 4, walk_left, walk_up * 4))
+    waitmovement(0)
+    removeobject(LOCALID_KANTU_FALLS_HARU_ISLET)
+    releaseall
+}
+
+script KantuFalls_EventScript_HaruIsletBridge {
+    lockall
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(face_down, delay_16, emote_exclamation_mark, delay_16))
+    waitmovement(0)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_down, walk_right * 2, face_down))
+    waitmovement(0)
+    turnobject(LOCALID_PLAYER, DIR_NORTH)
+    msgbox(format("Haru: {PLAYER}! Fancy seeing you here. Aren't the falls magnificent?"))
+    closemessage
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(face_left, delay_16, walk_left))
+    waitmovement(0)
+    call(KantuFalls_EventScript_HaruHarmony)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_right, face_down))
+    waitmovement(0)
+    call(KantuFalls_EventScript_HaruBattle)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_left * 4, walk_up * 3, walk_up * 4, walk_left, walk_up * 4))
+    waitmovement(0)
+    removeobject(LOCALID_KANTU_FALLS_HARU_ISLET)
+    releaseall
+}
+
+script KantuFalls_EventScript_HaruIsletCrossing {
+    lockall
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(face_left, delay_16, emote_exclamation_mark, delay_16))
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, moves(walk_right))
+    waitmovement(0)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_up, walk_left, face_up))
+    waitmovement(0)
+    turnobject(LOCALID_PLAYER, DIR_SOUTH)
+    msgbox(format("Haru: {PLAYER}! Fancy seeing you here. Aren't the falls magnificent?"))
+    closemessage
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(face_left, delay_16, walk_left))
+    waitmovement(0)
+    call(KantuFalls_EventScript_HaruHarmony)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_right, face_up))
+    waitmovement(0)
+    call(KantuFalls_EventScript_HaruBattle)
+    applymovement(LOCALID_KANTU_FALLS_HARU_ISLET, moves(walk_left, walk_up, walk_up * 4, walk_left, walk_up * 4))
+    waitmovement(0)
+    removeobject(LOCALID_KANTU_FALLS_HARU_ISLET)
+    releaseall
+}
+
+
+// only if somebody gets to him without crossing a trigger
+script KantuFalls_EventScript_HaruIslet {
+    lock
+    faceplayer
+    msgbox(format("Haru: {PLAYER}! Fancy seeing you here. Aren't the falls magnificent?"))
+    release
+}
+
+script KantuFalls_EventScript_HaruHarmony {
+    msgbox(format("Haru: It's a prime example of people and Pokémon living harmoniously. It can be done!"))
+    closemessage
+    delay(48)
+    return
+}
+
+script KantuFalls_EventScript_HaruBattle {
+    setvar(VAR_TEMP_A, 0)
+    msgbox(format("Haru: I've been training a lot since we last spoke outside Tosa {PLAYER}. I hope you have been too. Show me what you've got!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_HARU_KANTU_FALLS, KantuFalls_Text_HaruIsletDefeat)
+    msgbox(format("Haru: The bond between you and your Pokémon is something else {PLAYER}. I think you're going to make an incredible trainer."))
+    msgbox(format("Haru: That said, remember there's more to life than battle - speak and connect with the people around you, you'll never know how your relationships will bear fruit!"))
+    msgbox(format("Haru: I'll see you around {PLAYER}. Hopefully soon."))
+    closemessage
+    return
+}
+
+text KantuFalls_Text_HaruIsletDefeat {
+    format("What strength!")
 }
