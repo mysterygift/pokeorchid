@@ -446,6 +446,12 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_ELECTRICIAN] =          { _("Electrician"), 10 },
     [TRAINER_CLASS_TAROT_QUEEN] =          { _("Tarot Queen"), 20, BALL_LUXURY },
     [TRAINER_CLASS_CROUPIER] =             { _("Croupier"), 12, BALL_LUXURY },
+    [TRAINER_CLASS_OFFICE_LADY] =          { _("Office Lady"), 10 },
+    [TRAINER_CLASS_ROAD_HOG] =             { _("Road Hog"), 8 },
+    [TRAINER_CLASS_ROCKER] =               { _("Rocker"), 6 },
+    [TRAINER_CLASS_BURGLAR] =              { _("Burglar"), 22 },
+    [TRAINER_CLASS_CUTE_COUPLE] =          { _("Cute Couple"), 8 },
+    [TRAINER_CLASS_MEDIUM] =               { _("Medium"), 8 },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =
