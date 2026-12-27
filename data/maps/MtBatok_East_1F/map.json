@@ -3,7 +3,6 @@
   "name": "MtBatok_East_1F",
   "layout": "LAYOUT_MT_BATOK_EAST_1F",
   "music": "MUS_MT_PYRE",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MT_BATOK",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -250,5 +249,6 @@
       "item": "ITEM_NUGGET",
       "flag": "FLAG_HIDDEN_ITEM_MT_BATOK_EAST_1F_NUGGET"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }

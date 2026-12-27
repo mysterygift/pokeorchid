@@ -3,7 +3,6 @@
   "name": "CorralCity_Gym",
   "layout": "LAYOUT_CORRAL_CITY_GYM",
   "music": "MUS_GYM",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_CORRAL_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -136,5 +135,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "CorralCity_Gym_EventScript_Statue"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }
