@@ -1,7 +1,7 @@
 mapscripts Route304_MapScripts {}
 
 script Route304_EventScript_PlaceholderSign {
-    msgbox(format("Route 304 Placeholder map."), MSGBOX_SIGN)
+    msgbox(format("Route 304\nWest: Kantu Falls\lEast: Galangal Forest"), MSGBOX_SIGN)
 }
 
 // --- route_people.py (generated) ---
@@ -10,3 +10,87 @@ script Route304_EventScript_Route1 {
     msgbox(format("I packed kaya toast for the walk. Want to share? …Oh, I already ate it."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+script Route304_EventScript_Faizal {
+    trainerbattle_single(TRAINER_FAIZAL_ROUTE304, Route304_Text_FaizalIntro, Route304_Text_FaizalDefeat)
+    msgbox(format("Just hop off the ledge to get down. Everybody does."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route304_Text_FaizalIntro {
+    format("I climbed all the way up here for the tall grass. It's worth it!")
+}
+
+text Route304_Text_FaizalDefeat {
+    format("My Bugs want to go home.")
+}
+
+script Route304_EventScript_Ryan {
+    trainerbattle_single(TRAINER_RYAN_ROUTE304, Route304_Text_RyanIntro, Route304_Text_RyanDefeat)
+    msgbox(format("This way comes out right by the forest. You haven't missed anything."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route304_Text_RyanIntro {
+    format("Nobody comes this way! Are you lost, or are you brave?")
+}
+
+text Route304_Text_RyanDefeat {
+    format("Brave, then.")
+}
+
+script Route304_EventScript_Bala {
+    trainerbattle_single(TRAINER_BALA_ROUTE304, Route304_Text_BalaIntro, Route304_Text_BalaDefeat)
+    msgbox(format("Which way's Mt. Batok? …That way? But I've just come from there!"), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route304_Text_BalaIntro {
+    format("I came for the mountains, and I've been stuck in these trees for an hour!")
+}
+
+text Route304_Text_BalaDefeat {
+    format("Now I'm lost AND beaten.")
+}
+
+script Route304_EventScript_Ashwin {
+    trainerbattle_single(TRAINER_ASHWIN_ROUTE304, Route304_Text_AshwinIntro, Route304_Text_AshwinDefeat)
+    msgbox(format("The road stops here. After this you've got to follow the worn bits of grass."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route304_Text_AshwinIntro {
+    format("Last one to the forest's a rotten Exeggcute!")
+}
+
+text Route304_Text_AshwinDefeat {
+    format("You're fast AND strong. That's not fair.")
+}
+
+script Route304_EventScript_XinYi {
+    trainerbattle_single(TRAINER_XIN_YI_ROUTE304, Route304_Text_XinYiIntro, Route304_Text_XinYiDefeat)
+    msgbox(format("Follow the trees round, and look for where it goes dark. That's the forest."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route304_Text_XinYiIntro {
+    format("It's so quiet in here. Shall we make some noise?")
+}
+
+text Route304_Text_XinYiDefeat {
+    format("That was loud enough for me.")
+}
+
+script Route304_EventScript_MrLim {
+    trainerbattle_single(TRAINER_MR_LIM_ROUTE304, Route304_Text_MrLimIntro, Route304_Text_MrLimDefeat)
+    msgbox(format("Tropius grows the fruit and I bring the plates. It's a good arrangement."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route304_Text_MrLimIntro {
+    format("My Tropius and I come here for a picnic every weekend. Care to join us?")
+}
+
+text Route304_Text_MrLimDefeat {
+    format("Well, that's lunch over.")
+}
