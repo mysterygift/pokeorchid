@@ -3,7 +3,6 @@
   "name": "DampPath",
   "layout": "LAYOUT_DAMP_PATH",
   "music": "MUS_SEALED_CHAMBER",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_DAMP_PATH",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -69,5 +68,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "DampPath_EventScript_PlaceholderSign"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }

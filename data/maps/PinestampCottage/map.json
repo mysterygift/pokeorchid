@@ -3,7 +3,6 @@
   "name": "PinestampCottage",
   "layout": "LAYOUT_PINESTAMP_COTTAGE",
   "music": "MUS_BW_NUVEMA",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_PINESTAMP_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -215,5 +214,6 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_HOENN"
 }

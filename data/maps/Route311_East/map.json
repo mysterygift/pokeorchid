@@ -46,6 +46,13 @@
       "elevation": 0,
       "dest_map": "MAP_DAMP_PATH",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 48,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_TELOK_TOWN_ROUTE311_EAST_GATEWAY",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

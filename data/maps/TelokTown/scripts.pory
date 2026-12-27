@@ -93,11 +93,11 @@ script TelokTown_EventScript_ProfessorGuy {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Aide intro: Prof. Palm's aide waits at (19,9) and walks the player to Palm Labs (door 31,6).
+// Aide intro: Prof. Palm's aide waits at (25,9) and walks the player to Palm Labs (door 37,6).
 // Three ways in, all ending in TelokTown_EventScript_AideLeadsToLab:
-//   trigger (19,10)  - player is already under the aide, just looks up
-//   trigger (19,11)  - player looks up, then steps up one tile to (19,10)
-//   talking to aide  - from (18,9) or (19,8); the trigger tiles cover every way to (19,10)
+//   trigger (25,10)  - player is already under the aide, just looks up
+//   trigger (25,11)  - player looks up, then steps up one tile to (25,10)
+//   talking to aide  - from (24,9) or (25,8); the trigger tiles cover every way to (25,10)
 // ---------------------------------------------------------------------------------------------
 
 script TelokTown_EventScript_AideTrigger_NoStep {
@@ -137,13 +137,13 @@ script TelokTown_EventScript_AideLeadsToLab {
 	msgbox(format("Ah, you must be {PLAYER}. Professor Palm told me you were coming. If you just follow me..."), MSGBOX_DEFAULT)
 	closemessage
 
-	// Line up: player at (18,10), aide steps down to (19,10), both facing the lab
+	// Line up: player at (24,10), aide steps down to (25,10), both facing the lab
 	getplayerxy(VAR_TEMP_1, VAR_TEMP_2)
-	if (var(VAR_TEMP_2) == 8) {          // talked from above (19,8)
+	if (var(VAR_TEMP_2) == 8) {          // talked from above (25,8)
 		applymovement(LOCALID_PLAYER, moves(walk_left walk_down * 2 face_right))
-	} elif (var(VAR_TEMP_1) == 18) {     // talked from the left (18,9)
+	} elif (var(VAR_TEMP_1) == 24) {     // talked from the left (24,9)
 		applymovement(LOCALID_PLAYER, moves(walk_down face_right))
-	} else {                             // standing under the aide (19,10)
+	} else {                             // standing under the aide (25,10)
 		applymovement(LOCALID_PLAYER, moves(walk_left face_right))
 	}
 	waitmovement(0)

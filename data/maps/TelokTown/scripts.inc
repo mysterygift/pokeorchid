@@ -255,7 +255,7 @@ TelokTown_EventScript_AideLeadsToLab::
 	compare VAR_TEMP_2, 8
 	goto_if_eq TelokTown_EventScript_AideLeadsToLab_2
 # 144 "data/maps/TelokTown/scripts.pory"
-	compare VAR_TEMP_1, 18
+	compare VAR_TEMP_1, 24
 	goto_if_eq TelokTown_EventScript_AideLeadsToLab_3
 # 147 "data/maps/TelokTown/scripts.pory"
 	applymovement LOCALID_PLAYER, TelokTown_EventScript_AideLeadsToLab_Movement_2

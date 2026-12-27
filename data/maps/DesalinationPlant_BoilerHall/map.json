@@ -3,7 +3,6 @@
   "name": "DesalinationPlant_BoilerHall",
   "layout": "LAYOUT_DESALINATION_PLANT_BOILER_HALL",
   "music": "MUS_AQUA_MAGMA_HIDEOUT",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_DESALINATION_PLANT",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -126,5 +125,6 @@
       "script": "DesalinationPlant_BoilerHall_EventScript_UpTheSteps12"
     }
   ],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_HOENN"
 }

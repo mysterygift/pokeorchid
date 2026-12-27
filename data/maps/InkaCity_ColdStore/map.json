@@ -3,7 +3,6 @@
   "name": "InkaCity_ColdStore",
   "layout": "LAYOUT_INKA_CITY_COLD_STORE",
   "music": "MUS_RUSTBORO",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_INKA_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -160,5 +159,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "InkaCity_ColdStore_EventScript_Console"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }

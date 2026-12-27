@@ -3,7 +3,6 @@
   "name": "DesalinationPlant_ValveHall",
   "layout": "LAYOUT_DESALINATION_PLANT_VALVE_HALL",
   "music": "MUS_AQUA_MAGMA_HIDEOUT",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_DESALINATION_PLANT",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -212,5 +211,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "DesalinationPlant_ValveHall_EventScript_Shutter"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }

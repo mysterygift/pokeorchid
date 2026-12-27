@@ -3,7 +3,6 @@
   "name": "DesalinationPlant_FilterHall",
   "layout": "LAYOUT_DESALINATION_PLANT_FILTER_HALL",
   "music": "MUS_AQUA_MAGMA_HIDEOUT",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_DESALINATION_PLANT",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -164,5 +163,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "DesalinationPlant_FilterHall_EventScript_Console"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }

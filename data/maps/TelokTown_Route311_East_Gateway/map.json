@@ -34,14 +34,14 @@
       "y": 5,
       "elevation": 3,
       "dest_map": "MAP_OLDALE_TOWN",
-      "dest_warp_id": "0"
+      "dest_warp_id": "4"
     },
     {
       "x": 1,
       "y": 5,
       "elevation": 3,
       "dest_map": "MAP_ROUTE311_EAST",
-      "dest_warp_id": "0"
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

@@ -3,7 +3,6 @@
   "name": "LakeRasa",
   "layout": "LAYOUT_LAKE_RASA",
   "music": "MUS_DP_ROUTE209",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_LAKE_RASA",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -80,5 +79,6 @@
       "item": "ITEM_HEART_SCALE",
       "flag": "FLAG_HIDDEN_ITEM_LAKE_RASA_HEART_SCALE"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }

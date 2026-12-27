@@ -3,7 +3,6 @@
   "name": "PinestampTown_Bakery",
   "layout": "LAYOUT_PINESTAMP_TOWN_BAKERY",
   "music": "MUS_BW_NUVEMA",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_PINESTAMP_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -125,5 +124,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "PinestampTown_Bakery_EventScript_Counter"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }
