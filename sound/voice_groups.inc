@@ -242,3 +242,4 @@
 .include "sound/voicegroups/mus_gate.inc"
 .include "sound/voicegroups/mus_seq_d_ginlobby.inc"
 .include "sound/voicegroups/mus_seq_eye_dancer.inc"
+.include "sound/voicegroups/mus_gscunioncave.inc"
