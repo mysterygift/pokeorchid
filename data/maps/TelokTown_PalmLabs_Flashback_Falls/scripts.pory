@@ -1,0 +1,25 @@
+// The second place in Prof. Palm's flashback: see TelokTown_PalmLabs_Flashback
+mapscripts TelokTown_PalmLabs_Flashback_Falls_MapScripts {
+	MAP_SCRIPT_ON_TRANSITION {
+		special(FieldGrayscaleOn)
+	}
+	MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+		VAR_TEMP_1, 0 {
+			special(CutsceneHidePlayer)
+			setvar(VAR_TEMP_1, 1)
+		}
+	]
+	MAP_SCRIPT_ON_FRAME_TABLE [
+		VAR_TELOK_TOWN_STATE, 2: TelokTown_PalmLabs_Flashback_Falls_EventScript_Narration
+	]
+}
+
+script TelokTown_PalmLabs_Flashback_Falls_EventScript_Narration {
+	call(Cutscene_EventScript_Start)
+
+	applymovement(LOCALID_CAMERA, moves(walk_slow_up * 30))
+	message(format("In all my 20 years living in Tosa I've never seen such dramatic changes in species, and it's no coincidence that as the region has developed, Pokémon numbers have dwindled."))
+	call(Cutscene_EventScript_Read)
+	call(Cutscene_EventScript_Finish)
+	warpsilent(MAP_TELOK_TOWN_PALM_LABS_FLASHBACK_RESERVE, 45, 12)
+}

@@ -201,7 +201,7 @@ TelokTown_PalmLabs_EventScript_AideIntro::
 # 112 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	setvar VAR_TELOK_TOWN_STATE, 2
 # 113 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	warp MAP_TELOK_TOWN_PALM_LABS_FLASHBACK, 12, 14
+	warpsilent MAP_TELOK_TOWN_PALM_LABS_FLASHBACK, 9, 30
 	return
 
 
@@ -274,73 +274,67 @@ TelokTown_PalmLabs_EventScript_ProfBriefing::
 	setflag FLAG_ENABLE_PROF_PALM_MATCH_CALL
 # 156 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	closemessage
+# 158 "data/maps/TelokTown_PalmLabs/scripts.pory"
+	delay 20
 # 159 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	applymovement LOCALID_PLAYER, TelokTown_PalmLabs_EventScript_ProfBriefing_Movement_1
+	msgbox TelokTown_PalmLabs_EventScript_ProfBriefing_Text_5, MSGBOX_DEFAULT
 # 160 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	waitmovement 0
+	closemessage
 # 161 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	applymovement LOCALID_PALM_LABS_PROF, TelokTown_PalmLabs_EventScript_AideIntro_Movement_3
+	applymovement LOCALID_PALM_LABS_PROF, TelokTown_PalmLabs_EventScript_ProfBriefing_Movement_1
 # 162 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	waitmovement 0
 # 163 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	msgbox TelokTown_PalmLabs_EventScript_ProfBriefing_Text_5, MSGBOX_DEFAULT
-# 164 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	closemessage
-# 165 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	applymovement LOCALID_PALM_LABS_PROF, TelokTown_PalmLabs_EventScript_ProfBriefing_Movement_2
-# 166 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	waitmovement 0
-# 167 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	setobjectmovementtype LOCALID_PALM_LABS_PROF, MOVEMENT_TYPE_FACE_RIGHT
-# 168 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 164 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	setvar VAR_TELOK_TOWN_STATE, 4
-# 169 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 165 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	releaseall
 	return
 
 
 TelokTown_PalmLabs_EventScript_Prof::
-# 174 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 170 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	goto PalmQuests_EventScript_Prof
 	return
 
 
 TelokTown_PalmLabs_EventScript_Aide::
-# 179 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 175 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	lock
-# 180 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 176 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	faceplayer
-# 181 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 177 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	msgbox TelokTown_PalmLabs_EventScript_Aide_Text_0, MSGBOX_DEFAULT
 TelokTown_PalmLabs_EventScript_Aide_2:
-# 183 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 179 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	message TelokTown_PalmLabs_EventScript_Aide_Text_1
-# 184 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 180 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	waitmessage
-# 185 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 181 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	dynmultichoice 19, 1, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TelokTown_PalmLabs_EventScript_Aide_Text_2, TelokTown_PalmLabs_EventScript_Aide_Text_3, TelokTown_PalmLabs_EventScript_Aide_Text_4, TelokTown_PalmLabs_EventScript_Aide_Text_5, TelokTown_PalmLabs_EventScript_Aide_Text_6
-# 186 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 182 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	compare VAR_RESULT, 4
 	goto_if_eq TelokTown_PalmLabs_EventScript_Aide_5
-# 186 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 182 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_eq TelokTown_PalmLabs_EventScript_Aide_5
-# 189 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 185 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	switch VAR_RESULT
-# 190 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 186 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	case 0, TelokTown_PalmLabs_EventScript_Aide_10
-# 192 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 188 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	case 1, TelokTown_PalmLabs_EventScript_Aide_11
-# 194 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 190 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	case 2, TelokTown_PalmLabs_EventScript_Aide_12
-# 196 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 192 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	case 3, TelokTown_PalmLabs_EventScript_Aide_13
 	goto TelokTown_PalmLabs_EventScript_Aide_2
 
 TelokTown_PalmLabs_EventScript_Aide_1:
-# 200 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 196 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	msgbox TelokTown_PalmLabs_EventScript_Aide_Text_11, MSGBOX_DEFAULT
-# 201 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 197 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	release
 	return
 
@@ -348,24 +342,30 @@ TelokTown_PalmLabs_EventScript_Aide_5:
 	goto TelokTown_PalmLabs_EventScript_Aide_1
 
 TelokTown_PalmLabs_EventScript_Aide_10:
-# 191 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 187 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	msgbox TelokTown_PalmLabs_EventScript_Aide_Text_7, MSGBOX_DEFAULT
 	goto TelokTown_PalmLabs_EventScript_Aide_2
 
 TelokTown_PalmLabs_EventScript_Aide_11:
-# 193 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 189 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	msgbox TelokTown_PalmLabs_EventScript_Aide_Text_8, MSGBOX_DEFAULT
 	goto TelokTown_PalmLabs_EventScript_Aide_2
 
 TelokTown_PalmLabs_EventScript_Aide_12:
-# 195 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 191 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	msgbox TelokTown_PalmLabs_EventScript_Aide_Text_9, MSGBOX_DEFAULT
 	goto TelokTown_PalmLabs_EventScript_Aide_2
 
 TelokTown_PalmLabs_EventScript_Aide_13:
-# 197 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 193 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	msgbox TelokTown_PalmLabs_EventScript_Aide_Text_10, MSGBOX_DEFAULT
 	goto TelokTown_PalmLabs_EventScript_Aide_2
+
+
+TelokTown_PalmLabs_EventScript_DataAide::
+# 202 "data/maps/TelokTown_PalmLabs/scripts.pory"
+	msgbox TelokTown_PalmLabs_EventScript_DataAide_Text_0, MSGBOX_NPC
+	return
 
 
 # 90 "data/maps/TelokTown_PalmLabs/scripts.pory"
@@ -448,23 +448,9 @@ TelokTown_PalmLabs_EventScript_ProfBriefing_Movement_0:
 	walk_in_place_faster_down
 	step_end
 
-# 159 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 161 "data/maps/TelokTown_PalmLabs/scripts.pory"
 TelokTown_PalmLabs_EventScript_ProfBriefing_Movement_1:
-# 159 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	walk_left
-# 159 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	walk_left
-# 159 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	walk_left
-# 159 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	walk_up
-# 159 "data/maps/TelokTown_PalmLabs/scripts.pory"
-	face_right
-	step_end
-
-# 165 "data/maps/TelokTown_PalmLabs/scripts.pory"
-TelokTown_PalmLabs_EventScript_ProfBriefing_Movement_2:
-# 165 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 161 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	face_right
 	step_end
 
@@ -533,7 +519,7 @@ TelokTown_PalmLabs_EventScript_ProfBriefing_Text_4:
 	.string "Phone.$"
 
 TelokTown_PalmLabs_EventScript_ProfBriefing_Text_5:
-# 163 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 159 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "My assistant should be able to answer\n"
 	.string "any questions you have, I've got to get\l"
 	.string "back to work.\p"
@@ -541,36 +527,36 @@ TelokTown_PalmLabs_EventScript_ProfBriefing_Text_5:
 	.string "you!$"
 
 TelokTown_PalmLabs_EventScript_Aide_Text_0:
-# 181 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 177 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "Palm has asked me to answer any\n"
 	.string "questions you may have, so please do!$"
 
 TelokTown_PalmLabs_EventScript_Aide_Text_1:
-# 183 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 179 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "What would you like to know?$"
 
 TelokTown_PalmLabs_EventScript_Aide_Text_2:
-# 185 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 181 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "Region$"
 
 TelokTown_PalmLabs_EventScript_Aide_Text_3:
-# 185 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 181 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "License$"
 
 TelokTown_PalmLabs_EventScript_Aide_Text_4:
-# 185 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 181 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "Tosa Reserve$"
 
 TelokTown_PalmLabs_EventScript_Aide_Text_5:
-# 185 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 181 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "Metro$"
 
 TelokTown_PalmLabs_EventScript_Aide_Text_6:
-# 185 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 181 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "Bye!$"
 
 TelokTown_PalmLabs_EventScript_Aide_Text_7:
-# 191 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 187 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "The Tosa region is mostly tropical, with\n"
 	.string "steep mountains to the north.\p"
 	.string "Being so close to Hoenn, it used to be\n"
@@ -579,7 +565,7 @@ TelokTown_PalmLabs_EventScript_Aide_Text_7:
 	.string "have dwindled.$"
 
 TelokTown_PalmLabs_EventScript_Aide_Text_8:
-# 193 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 189 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "Because of the dramatic changes in\n"
 	.string "Pokémon populations, the Tosa League\l"
 	.string "has put tiered restrictions on\l"
@@ -593,7 +579,7 @@ TelokTown_PalmLabs_EventScript_Aide_Text_8:
 	.string "much hope, to be honest.$"
 
 TelokTown_PalmLabs_EventScript_Aide_Text_9:
-# 195 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 191 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "The Reserve has been part of the island\n"
 	.string "since it was founded. It's meant to\l"
 	.string "preserve the unique ecosystems of the\l"
@@ -607,7 +593,7 @@ TelokTown_PalmLabs_EventScript_Aide_Text_9:
 	.string "here!$"
 
 TelokTown_PalmLabs_EventScript_Aide_Text_10:
-# 197 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 193 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "Very few people are certified to the\n"
 	.string "level where they can ride their Pokémon,\l"
 	.string "so everyone relies on public transport\l"
@@ -617,6 +603,12 @@ TelokTown_PalmLabs_EventScript_Aide_Text_10:
 	.string "non-stop!$"
 
 TelokTown_PalmLabs_EventScript_Aide_Text_11:
-# 200 "data/maps/TelokTown_PalmLabs/scripts.pory"
+# 196 "data/maps/TelokTown_PalmLabs/scripts.pory"
 	.string "If you need any clarification, you can\n"
 	.string "ask me anytime, {PLAYER}.$"
+
+TelokTown_PalmLabs_EventScript_DataAide_Text_0:
+# 202 "data/maps/TelokTown_PalmLabs/scripts.pory"
+	.string "I've been poring over migration data\n"
+	.string "from the last 20 years. These patterns\l"
+	.string "just don't make any sense...$"

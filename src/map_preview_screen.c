@@ -687,6 +687,10 @@ static u32 GetMapPreviewId(u32 mapGroup, u32 mapNum)
         return MPS_SEVII_LAB;
     // The Battle Park's attractions, each from its lobby on (the rooms behind it are indoors and keep the lobby's picture)
     case MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY:
+    case MAP_TELOK_TOWN_PALM_LABS_FLASHBACK: // cutscenes aren't visits (docs/orchid/cutscenes.md)
+    case MAP_TELOK_TOWN_PALM_LABS_FLASHBACK_FALLS:
+    case MAP_TELOK_TOWN_PALM_LABS_FLASHBACK_RESERVE:
+        return MPS_COUNT;
     case MAP_BATTLE_SPIRE_FLOOR_01:
         return MPS_BATTLE_SPIRE;
     case MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY:

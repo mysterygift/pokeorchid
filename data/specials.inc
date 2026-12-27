@@ -658,6 +658,7 @@ gSpecials::
 	def_special Voyage_Depart, waitstate=1
 	def_special FieldGrayscaleOn
 	def_special FieldGrayscaleOff
+	def_special CutsceneHidePlayer
 	def_special UnfreezeObjectsKeepLock
 	def_special TextAutoScrollOn
 	def_special TextAutoScrollOff

@@ -5821,7 +5821,7 @@ bool8 CheckAddCoins(void)
         return TRUE;
 }
 
-// Orchid: flashback cutscene helpers (TelokTown_PalmLabs intro). FieldGrayscaleOn goes in the flashback map's
+// Orchid: cutscene helpers, see docs/orchid/cutscenes.md. FieldGrayscaleOn goes in the flashback map's
 // ON_TRANSITION so the map fades in already grey; the off switch runs on the way back.
 void FieldGrayscaleOn(void)
 {
@@ -5831,6 +5831,13 @@ void FieldGrayscaleOn(void)
 void FieldGrayscaleOff(void)
 {
     gFieldGrayscale = FALSE;
+}
+
+// For a cutscene map's ON_WARP_INTO_MAP_TABLE: the camera starts from the player, who shouldn't be seen
+void CutsceneHidePlayer(void)
+{
+    SetObjectInvisibility(LOCALID_PLAYER, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, TRUE);
+    SetObjectInvisibility(OBJ_EVENT_ID_FOLLOWER, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, TRUE);
 }
 
 // Keeps the player's controls locked (lockall) but lets the townsfolk keep wandering during a cutscene.

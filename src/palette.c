@@ -70,7 +70,7 @@ void FillPalette(u32 value, u32 offset, u32 size)
 
 // Orchid: black-and-white field filter (flashback cutscenes). The overworld CB2 builds a grayscale copy of
 // gPlttBufferFaded at the end of each frame and VBlank sends that instead, so every BG/OBJ palette and every
-// fade or weather blend is covered. Falls back to the colour buffer on any frame the copy wasn't built.
+// fade or weather blend is covered. A frame without a new copy keeps the last one, so colour never shows.
 EWRAM_DATA bool8 gFieldGrayscale = FALSE;
 static EWRAM_DATA bool8 sGrayPlttReady = FALSE;
 static EWRAM_DATA ALIGNED(4) u16 sGrayPltt[PLTT_BUFFER_SIZE] = {0};
@@ -79,6 +79,7 @@ void PrepareFieldGrayscalePltt(void)
 {
     if (!gFieldGrayscale)
         return;
+    sGrayPlttReady = FALSE;
     CpuFastCopy(gPlttBufferFaded, sGrayPltt, PLTT_SIZE);
     TintPalette_GrayScale(sGrayPltt, PLTT_BUFFER_SIZE);
     sGrayPlttReady = TRUE;
@@ -88,9 +89,11 @@ void TransferPlttBuffer(void)
 {
     if (!gPaletteFade.bufferTransferDisabled)
     {
-        if (gFieldGrayscale && sGrayPlttReady)
+        if (gFieldGrayscale)
         {
-            DmaCopy16Defvars(3, sGrayPltt, (void *)PLTT, PLTT_SIZE);
+            // Not built when a frame runs long: leave the grey colours on screen as they are
+            if (sGrayPlttReady)
+                DmaCopy16Defvars(3, sGrayPltt, (void *)PLTT, PLTT_SIZE);
             sGrayPlttReady = FALSE;
         }
         else
@@ -165,7 +168,8 @@ bool32 BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targ
 
         temp = gPaletteFade.bufferTransferDisabled;
         gPaletteFade.bufferTransferDisabled = FALSE;
-        CpuCopy32(gPlttBufferFaded, (void *)PLTT, PLTT_SIZE);
+        if (!gFieldGrayscale) // the grey copy goes at the next VBlank
+            CpuCopy32(gPlttBufferFaded, (void *)PLTT, PLTT_SIZE);
         sPlttBufferTransferPending = FALSE;
         if (gPaletteFade.mode == HARDWARE_FADE && gPaletteFade.active)
             UpdateBlendRegisters();
@@ -212,7 +216,8 @@ bool32 BeginTimeOfDayPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 t
 
     temp = gPaletteFade.bufferTransferDisabled;
     gPaletteFade.bufferTransferDisabled = 0;
-    CpuCopy32(gPlttBufferFaded, (void *)PLTT, PLTT_SIZE);
+    if (!gFieldGrayscale) // the grey copy goes at the next VBlank
+        CpuCopy32(gPlttBufferFaded, (void *)PLTT, PLTT_SIZE);
     sPlttBufferTransferPending = 0;
     if (gPaletteFade.mode == HARDWARE_FADE && gPaletteFade.active)
         UpdateBlendRegisters();

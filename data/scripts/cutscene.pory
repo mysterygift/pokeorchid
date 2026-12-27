@@ -1,0 +1,28 @@
+// Narrated cutscenes with a moving camera. How to build one: docs/orchid/cutscenes.md
+// In use: Prof. Palm's flashback (TelokTown_PalmLabs_Flashback, _Falls and _Reserve).
+
+// First line of a scene. Holds the player's controls and lets everyone else move, puts the camera (LOCALID_CAMERA)
+// where the player stands, and makes the narration page itself.
+// lockall has to come first: without it the map's ON_FRAME script would start again every frame.
+script Cutscene_EventScript_Start {
+	lockall
+	special(UnfreezeObjectsKeepLock)
+	special(SpawnCameraObject)
+	special(TextAutoScrollOn)
+	return
+}
+
+// After each message(...): prints it to the end, then leaves it up long enough to read.
+script Cutscene_EventScript_Read {
+	waitmessage
+	delay(150)
+	return
+}
+
+// Before leaving a scene with warpsilent: waits for the camera to arrive, then takes the message box away.
+script Cutscene_EventScript_Finish {
+	waitmovement(LOCALID_CAMERA)
+	closemessage
+	special(TextAutoScrollOff)
+	return
+}

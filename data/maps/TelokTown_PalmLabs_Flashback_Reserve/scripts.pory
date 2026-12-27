@@ -1,0 +1,29 @@
+// The last place in Prof. Palm's flashback: see TelokTown_PalmLabs_Flashback
+mapscripts TelokTown_PalmLabs_Flashback_Reserve_MapScripts {
+	MAP_SCRIPT_ON_TRANSITION {
+		special(FieldGrayscaleOn)
+	}
+	MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+		VAR_TEMP_1, 0 {
+			special(CutsceneHidePlayer)
+			setvar(VAR_TEMP_1, 1)
+		}
+	]
+	MAP_SCRIPT_ON_FRAME_TABLE [
+		VAR_TELOK_TOWN_STATE, 2: TelokTown_PalmLabs_Flashback_Reserve_EventScript_Narration
+	]
+}
+
+script TelokTown_PalmLabs_Flashback_Reserve_EventScript_Narration {
+	call(Cutscene_EventScript_Start)
+
+	applymovement(LOCALID_CAMERA, moves(walk_slow_diag_southeast * 31))
+	message(format("The League have had to crack down on Trainer licensing and imports. The entire ecosystem is on the cusp of collapse."))
+	call(Cutscene_EventScript_Read)
+	message(format("That's why I'm so glad you're here. There is simply too much data to collect and analyse..."))
+	call(Cutscene_EventScript_Read)
+	call(Cutscene_EventScript_Finish)
+	delay(30)
+	setvar(VAR_TELOK_TOWN_STATE, 3)
+	warpsilent(MAP_TELOK_TOWN_PALM_LABS, 9, 8)
+}

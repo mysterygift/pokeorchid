@@ -110,7 +110,7 @@ script TelokTown_PalmLabs_EventScript_AideIntro {
 	closemessage
 	delay(20)
 	setvar(VAR_TELOK_TOWN_STATE, 2)
-	warp(MAP_TELOK_TOWN_PALM_LABS_FLASHBACK, 12, 14)
+	warpsilent(MAP_TELOK_TOWN_PALM_LABS_FLASHBACK, 9, 30)
 }
 
 // Part 2: back from the flashback (player at 9,8 under the professor).
@@ -155,11 +155,7 @@ script TelokTown_PalmLabs_EventScript_ProfBriefing {
 	setflag(FLAG_ENABLE_PROF_PALM_MATCH_CALL)
 	closemessage
 
-	// Player steps back to the centre of the room, facing the professor across the floor
-	applymovement(LOCALID_PLAYER, moves(walk_left * 3 walk_up face_right))
-	waitmovement(0)
-	applymovement(LOCALID_PALM_LABS_PROF, moves(face_left))
-	waitmovement(0)
+	delay(20)
 	msgbox(format("My assistant should be able to answer any questions you have, I've got to get back to work.\pWe'll speak soon {PLAYER}, and thank you!"), MSGBOX_DEFAULT)
 	closemessage
 	applymovement(LOCALID_PALM_LABS_PROF, moves(face_right))
@@ -199,4 +195,9 @@ script TelokTown_PalmLabs_EventScript_Aide {
 	}
 	msgbox(format("If you need any clarification, you can ask me anytime, {PLAYER}."), MSGBOX_DEFAULT)
 	release
+}
+
+// The other aide, at the computer on the left
+script TelokTown_PalmLabs_EventScript_DataAide {
+	msgbox(format("I've been poring over migration data from the last 20 years. These patterns just don't make any sense..."), MSGBOX_NPC)
 }

@@ -52,7 +52,9 @@
     "TelokTown_PokemonCenter_1F",
     "TelokTown_PokemonCenter_2F",
     "TelokTown_Mart",
-    "TelokTown_PalmLabs"
+    "TelokTown_PalmLabs",
+    "TelokTown_PalmLabs_Flashback_Falls",
+    "TelokTown_PalmLabs_Flashback_Reserve"
   ],
   "gMapGroup_PokemonLeague": [
     "EverGrandeCity_SidneysRoom",
