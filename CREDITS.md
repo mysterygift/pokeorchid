@@ -136,6 +136,8 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 - Boncielart: the design for Merapura (the sprites are a stand-in drawn from it, to be replaced)
 - Pokémon Heart and Soul 2.0: Sage and Sage Leader trainer and overworld sprites
 - Beliot and bigboycrow: Faba trainer and overworld sprites (the overworld cut down to RSE proportions)
+- Mashirosakura
+- Young-Dante
 
 ### Pokémon Orchid Tileset Credits:
 - Dawn Bronze, Heartlessdragoon, TheDeadHeroAlistair, Calis Projects, Cilerba, Magiscarf, DaNerdyDude, XDinky and KyleDove: tilesets used in the Sevii Islands and their underwater areas (`dev_scripts/supplied_art/sevii_tilesets_2026-12-25/`)
