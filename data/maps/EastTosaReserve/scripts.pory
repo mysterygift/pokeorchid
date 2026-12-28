@@ -1,7 +1,7 @@
 mapscripts EastTosaReserve_MapScripts {}
 
 script EastTosaReserve_EventScript_PlaceholderSign {
-    msgbox(format("East Tosa Reserve. A sprawling nature reserve at the heart of the Tosa region, home to all manner of species. Pokémon Rangers watch over it; invasive species from other regions are a growing problem. Placeholder map."), MSGBOX_SIGN)
+    msgbox(format("East Tosa Reserve. A sprawling nature reserve at the heart of the Tosa region, home to all manner of species. Pokémon Rangers watch over it; invasive species from other regions are a growing problem."), MSGBOX_SIGN)
 }
 
 // --- route_people.py (generated) ---
@@ -14,3 +14,8 @@ script EastTosaReserve_EventScript_Route2 {
     msgbox(format("When I was a boy, every Pokémon in this reserve was native to Tosa. Not any more."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+// The shut wood (dev_scripts/tosa_routes/woods.py)
+script EastTosaReserve_EventScript_WoodRanger {
+    msgbox(format("The savannah lot out here love the sun. The ones in that wood really don't."), MSGBOX_NPC)
+}

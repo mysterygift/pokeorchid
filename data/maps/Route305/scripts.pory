@@ -1,9 +1,5 @@
 mapscripts Route305_MapScripts {}
 
-script Route305_EventScript_PlaceholderSign {
-    msgbox(format("Route 305 Placeholder map."), MSGBOX_SIGN)
-}
-
 // --- route_people.py (generated) ---
 
 script Route305_EventScript_Route1 {
@@ -14,3 +10,151 @@ script Route305_EventScript_Route2 {
     msgbox(format("I've seen Pokémon here that aren't in any of my books. Invasive, the Rangers said."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+script Route305_EventScript_Iskandar {
+    trainerbattle_single(TRAINER_ISKANDAR_ROUTE305, Route305_Text_IskandarIntro, Route305_Text_IskandarDefeat)
+    msgbox(format("Somebody in a big coat was looking for it as well. We didn't talk about it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route305_Text_IskandarIntro {
+    format("Did you see it? The rare one, in the forest? No? Then battle me!")
+}
+
+text Route305_Text_IskandarDefeat {
+    format("I'll go back in and look again.")
+}
+
+script Route305_EventScript_Rohan {
+    trainerbattle_single(TRAINER_ROHAN_ROUTE305, Route305_Text_RohanIntro, Route305_Text_RohanDefeat)
+    msgbox(format("The river goes off the edge just along there. Look, but don't lean."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route305_Text_RohanIntro {
+    format("You came over the top? Good. The bottom's for people in a hurry.")
+}
+
+text Route305_Text_RohanDefeat {
+    format("You'd do well further up.")
+}
+
+script Route305_EventScript_Mariam {
+    trainerbattle_single(TRAINER_MARIAM_ROUTE305, Route305_Text_MariamIntro, Route305_Text_MariamDefeat)
+    msgbox(format("People keep telling me how hard this road is. I just take it slowly."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route305_Text_MariamIntro {
+    format("There's a lovely breeze up here. My Pokémon won't come down.")
+}
+
+text Route305_Text_MariamDefeat {
+    format("That blew us over.")
+}
+
+script Route305_EventScript_Bryan {
+    trainerbattle_single(TRAINER_BRYAN_ROUTE305, Route305_Text_BryanIntro, Route305_Text_BryanDefeat)
+    msgbox(format("I can hear the waterfall from my sleeping bag. It makes me need the loo."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route305_Text_BryanIntro {
+    format("This is the best pitch on the route. Nobody comes down here!")
+}
+
+text Route305_Text_BryanDefeat {
+    format("Well, you did.")
+}
+
+script Route305_EventScript_Deepa {
+    trainerbattle_single(TRAINER_DEEPA_ROUTE305, Route305_Text_DeepaIntro, Route305_Text_DeepaDefeat)
+    msgbox(format("They count your Badges at the Challenger Gate. They count them twice."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route305_Text_DeepaIntro {
+    format("One more hill, and one more river, and one more Trainer. That's me.")
+}
+
+text Route305_Text_DeepaDefeat {
+    format("And you're through.")
+}
+
+script Route305_EventScript_Jeremy {
+    trainerbattle_single(TRAINER_JEREMY_ROUTE305, Route305_Text_JeremyIntro, Route305_Text_JeremyDefeat)
+    msgbox(format("I've got seven Badges. I came to look at the Gate, just to annoy myself."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route305_Text_JeremyIntro {
+    format("Everyone on this road thinks they'll be Champion. Show me why you do!")
+}
+
+text Route305_Text_JeremyDefeat {
+    format("Now I can see it.")
+}
+
+script Route305_EventScript_OldTeo {
+    trainerbattle_single(TRAINER_OLD_TEO_ROUTE305, Route305_Text_OldTeoIntro, Route305_Text_OldTeoDefeat)
+    msgbox(format("Everybody's looking at the League. Nobody looks behind them. It's a very good view."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route305_Text_OldTeoIntro {
+    format("I've been up on this rock since before you were born. Come and learn something.")
+}
+
+text Route305_Text_OldTeoDefeat {
+    format("Then I've learnt something, too.")
+}
+
+script Route305_EventScript_Farah {
+    trainerbattle_single(TRAINER_FARAH_ROUTE305, Route305_Text_FarahIntro, Route305_Text_FarahDefeat)
+    msgbox(format("Round the back of the hill, and mind the long grass."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route305_Text_FarahIntro {
+    format("Running round is quicker than climbing over! I've timed it!")
+}
+
+text Route305_Text_FarahDefeat {
+    format("You slowed me down a lot.")
+}
+
+script Route305_EventScript_Kelvin {
+    trainerbattle_single(TRAINER_KELVIN_ROUTE305, Route305_Text_KelvinIntro, Route305_Text_KelvinDefeat)
+    msgbox(format("The lake's very calm. It's the only thing on this road that is."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route305_Text_KelvinIntro {
+    format("I can feel you're about to have a battle.")
+}
+
+text Route305_Text_KelvinDefeat {
+    format("I ought to have felt the rest of it.")
+}
+
+script Route305_EventScript_ShuMin {
+    trainerbattle_single(TRAINER_SHU_MIN_ROUTE305, Route305_Text_ShuMinIntro, Route305_Text_ShuMinDefeat)
+    msgbox(format("Heal up first. Everybody forgets."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route305_Text_ShuMinIntro {
+    format("You can see the Gate's flags from here. Shall we give them something to look at?")
+}
+
+text Route305_Text_ShuMinDefeat {
+    format("You'll look good under those flags.")
+}
+
+script Route305_EventScript_Nearly {
+    msgbox(format("My brother went through the Gate this morning. I said I'd wait here so I wouldn't have to watch."), MSGBOX_NPC)
+}
+
+script Route305_EventScript_RouteSign {
+    msgbox(format("Route 305\nWest: Galangal Forest\lSouth: Challenger Gate, for the Pokémon League"), MSGBOX_SIGN)
+}

@@ -305,6 +305,12 @@ void Research_Update(void)
 static const struct { u16 map; u8 x0, y0, x1, y1; } sCorners[] = {
     { MAP_NORTH_TOSA_RESERVE, 4, 89, 15, 97 },
     { MAP_SOUTHTOSARESERVE, 32, 39, 45, 47 },
+    // the shut woods behind a field move (dev_scripts/tosa_routes/woods.py); North Reserve's shares the hollow's table
+    { MAP_SOUTH_TOSA_RESERVE2, 46, 0, 87, 17 },
+    { MAP_NORTH_TOSA_RESERVE, 22, 56, 39, 93 },
+    { MAP_SOUTH_TOSA_RESERVE3, 32, 46, 63, 79 },
+    { MAP_EAST_TOSA_RESERVE3, 26, 28, 99, 49 },
+    { MAP_EAST_TOSA_RESERVE, 54, 0, 89, 29 },
 };
 
 bool32 PalmQuests_InCorner(void)

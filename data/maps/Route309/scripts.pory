@@ -5,13 +5,147 @@ mapscripts Route309_MapScripts {
     }
 }
 
-script Route309_EventScript_PlaceholderSign {
-    msgbox(format("Route 309 Placeholder map."), MSGBOX_SIGN)
-}
-
 // --- route_people.py (generated) ---
 
 script Route309_EventScript_Route1 {
     msgbox(format("Such a long route! I keep stopping to look at the flowers."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+script Route309_EventScript_Farid {
+    trainerbattle_single(TRAINER_FARID_ROUTE309, Route309_Text_FaridIntro, Route309_Text_FaridDefeat)
+    msgbox(format("The Gym Leader's got cats as well. Lots of cats. More than you're thinking of."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route309_Text_FaridIntro {
+    format("Bura City's full of cats, so I've brought two big ones!")
+}
+
+text Route309_Text_FaridDefeat {
+    format("They only wanted a nap.")
+}
+
+script Route309_EventScript_HuiWen {
+    trainerbattle_single(TRAINER_HUI_WEN_ROUTE309, Route309_Text_HuiWenIntro, Route309_Text_HuiWenDefeat)
+    msgbox(format("Hop down that ledge if you're in a hurry. I never am."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route309_Text_HuiWenIntro {
+    format("You took the long way as well! It's much nicer up here.")
+}
+
+text Route309_Text_HuiWenDefeat {
+    format("Still worth the walk.")
+}
+
+script Route309_EventScript_Yasmin {
+    trainerbattle_single(TRAINER_YASMIN_ROUTE309, Route309_Text_YasminIntro, Route309_Text_YasminDefeat)
+    msgbox(format("The cats come here to roll in the flowers. I've stopped trying to grow anything tall."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route309_Text_YasminIntro {
+    format("These beds are all in bloom at once. Smell that!")
+}
+
+text Route309_Text_YasminDefeat {
+    format("I'll go back to my watering.")
+}
+
+script Route309_EventScript_SengHuat {
+    trainerbattle_single(TRAINER_SENG_HUAT_ROUTE309, Route309_Text_SengHuatIntro, Route309_Text_SengHuatDefeat)
+    msgbox(format("It sits behind that log and waits. I've started catching one extra."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route309_Text_SengHuatIntro {
+    format("A Meowth's had every fish I've caught today. You'll have to do.")
+}
+
+text Route309_Text_SengHuatDefeat {
+    format("It's looking at you now.")
+}
+
+script Route309_EventScript_MdmLim {
+    trainerbattle_single(TRAINER_MDM_LIM_ROUTE309, Route309_Text_MdmLimIntro, Route309_Text_MdmLimDefeat)
+    msgbox(format("You don't choose a cat. It walks into your house and that's that."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route309_Text_MdmLimIntro {
+    format("One of them wants to battle, and the other two want lunch.")
+}
+
+text Route309_Text_MdmLimDefeat {
+    format("Lunch it is.")
+}
+
+script Route309_EventScript_Imran {
+    trainerbattle_single(TRAINER_IMRAN_ROUTE309, Route309_Text_ImranIntro, Route309_Text_ImranDefeat)
+    msgbox(format("The flowers bring the Bug types, and the Bug types bring the birds. It's a busy place, a flower bed."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route309_Text_ImranIntro {
+    format("Don't scare them! They've only just landed on the flowers!")
+}
+
+text Route309_Text_ImranDefeat {
+    format("And off they go.")
+}
+
+script Route309_EventScript_BeeHoon {
+    trainerbattle_single(TRAINER_BEE_HOON_ROUTE309, Route309_Text_BeeHoonIntro, Route309_Text_BeeHoonDefeat)
+    msgbox(format("I'd got to four hundred and six. Or five hundred and six."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route309_Text_BeeHoonIntro {
+    format("I'm meant to be counting flowers for homework. Quick, battle me!")
+}
+
+text Route309_Text_BeeHoonDefeat {
+    format("I've lost count.")
+}
+
+script Route309_EventScript_Azlan {
+    trainerbattle_single(TRAINER_AZLAN_ROUTE309, Route309_Text_AzlanIntro, Route309_Text_AzlanDefeat)
+    msgbox(format("It was white, and it went up that hill over there. I didn't follow it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route309_Text_AzlanIntro {
+    format("I sleep out here to hear the Pokémon. Last night something walked past my head!")
+}
+
+text Route309_Text_AzlanDefeat {
+    format("It wasn't that strong.")
+}
+
+script Route309_EventScript_Rosnah {
+    trainerbattle_single(TRAINER_ROSNAH_ROUTE309, Route309_Text_RosnahIntro, Route309_Text_RosnahDefeat)
+    msgbox(format("Brush your Pokémon before you see Maria. She notices."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route309_Text_RosnahIntro {
+    format("Nobody goes into Bura City looking like that. Let me see your Pokémon!")
+}
+
+text Route309_Text_RosnahDefeat {
+    format("Fine. You'll do very well.")
+}
+
+script Route309_EventScript_CatBoy {
+    msgbox(format("I followed a Skitty from Bura City and now I don't know which of us is lost."), MSGBOX_NPC)
+}
+
+script Route309_EventScript_RouteSign {
+    msgbox(format("Route 309\nWest: Route 308\lEast: Bura City"), MSGBOX_SIGN)
+}
+
+script Route309_EventScript_BedSign {
+    msgbox(format("Please walk between the flowers.\nPokémon may walk wherever they like."), MSGBOX_SIGN)
+}

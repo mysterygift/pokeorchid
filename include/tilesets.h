@@ -192,5 +192,6 @@ extern const struct Tileset gTileset_HolonStrange;
 extern const struct Tileset gTileset_Ashfall;
 extern const struct Tileset gTileset_Galangal;
 extern const struct Tileset gTileset_ChallengersCliff;
+extern const struct Tileset gTileset_TosaRoutes;
 
 #endif //GUARD_tilesets_H

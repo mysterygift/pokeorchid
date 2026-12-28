@@ -1,9 +1,5 @@
 mapscripts Route302_MapScripts {}
 
-script Route302_EventScript_PlaceholderSign {
-    msgbox(format("Route 302 Placeholder map."), MSGBOX_SIGN)
-}
-
 // --- route_people.py (generated) ---
 
 script Route302_EventScript_Route1 {
@@ -14,3 +10,113 @@ script Route302_EventScript_Route2 {
     msgbox(format("Route 302's my favourite place to train. The wild Pokémon here are gentle."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+script Route302_EventScript_ShelfHiker {
+    msgbox(format("I went into the tunnel down there, and I came out up here. There's more to that mountain than the way through."), MSGBOX_NPC)
+}
+
+script Route302_EventScript_Haziq {
+    trainerbattle_single(TRAINER_HAZIQ_ROUTE302, Route302_Text_HaziqIntro, Route302_Text_HaziqDefeat)
+    msgbox(format("Hana's Gym is hard, isn't it? This is the first time I've breathed out since."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route302_Text_HaziqIntro {
+    format("I've only just got out of Timah City, and I've already found a battle!")
+}
+
+text Route302_Text_HaziqDefeat {
+    format("And I've already lost one.")
+}
+
+script Route302_EventScript_ZhiHao {
+    trainerbattle_single(TRAINER_ZHI_HAO_ROUTE302, Route302_Text_ZhiHaoIntro, Route302_Text_ZhiHaoDefeat)
+    msgbox(format("Everybody rushes off down the road. They don't know what they're missing."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route302_Text_ZhiHaoIntro {
+    format("You found my clearing! Nobody ever looks behind the gatehouse.")
+}
+
+text Route302_Text_ZhiHaoDefeat {
+    format("It's still a good clearing.")
+}
+
+script Route302_EventScript_Nadia {
+    trainerbattle_single(TRAINER_NADIA_ROUTE302, Route302_Text_NadiaIntro, Route302_Text_NadiaDefeat)
+    msgbox(format("It looks even bigger when you're standing next to it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route302_Text_NadiaIntro {
+    format("I can see Mt. Batok from up here. I can see you, too!")
+}
+
+text Route302_Text_NadiaDefeat {
+    format("I didn't see that coming.")
+}
+
+script Route302_EventScript_UncleSeng {
+    trainerbattle_single(TRAINER_UNCLE_SENG_ROUTE302, Route302_Text_UncleSengIntro, Route302_Text_UncleSengDefeat)
+    msgbox(format("My wife thinks I come out here to fish. I come out here to sit down."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route302_Text_UncleSengIntro {
+    format("Six hours, and not one bite. You'll do!")
+}
+
+text Route302_Text_UncleSengDefeat {
+    format("Back to the pond, then.")
+}
+
+script Route302_EventScript_Priya {
+    trainerbattle_single(TRAINER_PRIYA_ROUTE302, Route302_Text_PriyaIntro, Route302_Text_PriyaDefeat)
+    msgbox(format("There's a nice quiet spot by the pond, if yours has better manners."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route302_Text_PriyaIntro {
+    format("My Skiddo ate the sandwiches, so we've got time for a battle.")
+}
+
+text Route302_Text_PriyaDefeat {
+    format("It's having the cake now.")
+}
+
+script Route302_EventScript_Tan {
+    trainerbattle_single(TRAINER_TAN_ROUTE302, Route302_Text_TanIntro, Route302_Text_TanDefeat)
+    msgbox(format("There's a bit of ground south of here where people train for the climb. Good place to sort yourself out."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route302_Text_TanIntro {
+    format("Hold on! Nobody goes up Mt. Batok without warming up first.")
+}
+
+text Route302_Text_TanDefeat {
+    format("You're warm enough.")
+}
+
+script Route302_EventScript_Ethan {
+    trainerbattle_single(TRAINER_ETHAN_ROUTE302, Route302_Text_EthanIntro, Route302_Text_EthanDefeat)
+    msgbox(format("It went over that rock. Or possibly over the mountain."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route302_Text_EthanIntro {
+    format("I pitched my tent, and the wind took it. Battle me while I wait for it to come back!")
+}
+
+text Route302_Text_EthanDefeat {
+    format("Still no tent.")
+}
+
+script Route302_EventScript_PondMan {
+    msgbox(format("I've sat by this pond every morning for thirty years. The mountain hasn't moved once."), MSGBOX_NPC)
+}
+
+script Route302_EventScript_RouteSign {
+    msgbox(format("Route 302\nWest: Timah City\lEast: Mt. Batok, for Faber Town\lSouth: Route 316"), MSGBOX_SIGN)
+}

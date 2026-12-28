@@ -598,6 +598,12 @@ gStdScripts_End::
 	.include "data/maps/AshfallCave_B3F/scripts.inc" @ holon-maps (G15)
 	.include "data/maps/AshfallCave_B4F/scripts.inc" @ holon-maps (G15)
 	.include "data/maps/HolonFarawayForest/scripts.inc" @ Orchid G18
+	.include "data/maps/SouthTosaReserve2_Grotto/scripts.inc" @ Orchid: the Tosa Reserve's Hidden Grottos
+	.include "data/maps/NorthTosaReserve_Grotto/scripts.inc" @ Orchid: the Tosa Reserve's Hidden Grottos
+	.include "data/maps/SouthTosaReserve3_Grotto/scripts.inc" @ Orchid: the Tosa Reserve's Hidden Grottos
+	.include "data/maps/EastTosaReserve_Grotto/scripts.inc" @ Orchid: the Tosa Reserve's Hidden Grottos
+	.include "data/maps/EastTosaReserve2_Grotto/scripts.inc" @ Orchid: the Tosa Reserve's Hidden Grottos
+	.include "data/maps/EastTosaReserve3_Grotto/scripts.inc" @ Orchid: the Tosa Reserve's Hidden Grottos
 	.include "data/maps/OneIsland/scripts.inc" @ sevii-maps
 	.include "data/maps/TwoIsland/scripts.inc" @ sevii-maps
 	.include "data/maps/ThreeIsland/scripts.inc" @ sevii-maps

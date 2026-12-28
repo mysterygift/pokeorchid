@@ -12,3 +12,8 @@ script EastTosaReserve3_EventScript_Npc1 {
 script EastTosaReserve3_EventScript_Npc2 {
     msgbox(format("I'm walking the whole reserve, end to end. Bura City to Senoko City! My feet hate me."), MSGBOX_NPC)
 }
+
+// The shut wood (dev_scripts/tosa_routes/woods.py)
+script EastTosaReserve3_EventScript_WoodRanger {
+    msgbox(format("That pond runs back a long way, right under the trees. I've heard things calling from the far side."), MSGBOX_NPC)
+}

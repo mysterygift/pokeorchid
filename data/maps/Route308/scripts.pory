@@ -4,13 +4,151 @@ mapscripts Route308_MapScripts {
     }
 }
 
-script Route308_EventScript_PlaceholderSign {
-    msgbox(format("Route 308 Placeholder map."), MSGBOX_SIGN)
-}
-
 // --- route_people.py (generated) ---
 
 script Route308_EventScript_Route1 {
     msgbox(format("I'm camping out to watch for rare Pokémon. Day three. Nothing yet."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+script Route308_EventScript_MdmGoh {
+    trainerbattle_single(TRAINER_MDM_GOH_ROUTE308, Route308_Text_MdmGohIntro, Route308_Text_MdmGohDefeat)
+    msgbox(format("Changu City eats what we grow, and Pinestamp Town argues about the price."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route308_Text_MdmGohIntro {
+    format("You came in by the gate and shut it behind you? Then you can stay for a battle.")
+}
+
+text Route308_Text_MdmGohDefeat {
+    format("Manners and muscle. Good.")
+}
+
+script Route308_EventScript_Ravi {
+    trainerbattle_single(TRAINER_RAVI_ROUTE308, Route308_Text_RaviIntro, Route308_Text_RaviDefeat)
+    msgbox(format("It's always the Lechonk. I don't know why I ask anybody else."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route308_Text_RaviIntro {
+    format("If your Pokémon's been at my wheat, we'll settle it here!")
+}
+
+text Route308_Text_RaviDefeat {
+    format("All right, it wasn't you.")
+}
+
+script Route308_EventScript_Wayne {
+    trainerbattle_single(TRAINER_WAYNE_ROUTE308, Route308_Text_WayneIntro, Route308_Text_WayneDefeat)
+    msgbox(format("Turn left at the crossroads and it's flowers all the way to Bura City."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route308_Text_WayneIntro {
+    format("Pinestamp Town to Bura City before lunch! You're my rest stop!")
+}
+
+text Route308_Text_WayneDefeat {
+    format("That wasn't restful at all.")
+}
+
+script Route308_EventScript_Amirah {
+    trainerbattle_single(TRAINER_AMIRAH_ROUTE308, Route308_Text_AmirahIntro, Route308_Text_AmirahDefeat)
+    msgbox(format("I've got the whole meadow to myself, and there's only a road over there to spoil it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route308_Text_AmirahIntro {
+    format("This path doesn't go anywhere quickly. Isn't it nice?")
+}
+
+text Route308_Text_AmirahDefeat {
+    format("Oh, well. Still nice.")
+}
+
+script Route308_EventScript_BoonKiat {
+    trainerbattle_single(TRAINER_BOON_KIAT_ROUTE308, Route308_Text_BoonKiatIntro, Route308_Text_BoonKiatDefeat)
+    msgbox(format("The stream comes down from the farms. That's why the fish here are so well fed."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route308_Text_BoonKiatIntro {
+    format("Don't throw stones in. They remember who does it.")
+}
+
+text Route308_Text_BoonKiatDefeat {
+    format("They'll have seen that, too.")
+}
+
+script Route308_EventScript_Dinesh {
+    trainerbattle_single(TRAINER_DINESH_ROUTE308, Route308_Text_DineshIntro, Route308_Text_DineshDefeat)
+    msgbox(format("You can see four places from up here. Five, if you count the camper."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route308_Text_DineshIntro {
+    format("It's a small hill, but it's my hill!")
+}
+
+text Route308_Text_DineshDefeat {
+    format("It's a bit your hill now.")
+}
+
+script Route308_EventScript_Kenji {
+    trainerbattle_single(TRAINER_KENJI_ROUTE308, Route308_Text_KenjiIntro, Route308_Text_KenjiDefeat)
+    msgbox(format("Mind out for the lorries on the way in. They won't mind out for you."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route308_Text_KenjiIntro {
+    format("I load lorries all day at the Industrial Park. Then I do this!")
+}
+
+text Route308_Text_KenjiDefeat {
+    format("I should've stayed on the lorries.")
+}
+
+script Route308_EventScript_AhBeng {
+    trainerbattle_single(TRAINER_AH_BENG_ROUTE308, Route308_Text_AhBengIntro, Route308_Text_AhBengDefeat)
+    msgbox(format("Look in the tall grass, both sides of the road. You won't see it. It'll see you."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route308_Text_AhBengIntro {
+    format("I've been after a Scyther here for a year. Then I got one!")
+}
+
+text Route308_Text_AhBengDefeat {
+    format("I might need another year.")
+}
+
+script Route308_EventScript_Sarah {
+    trainerbattle_single(TRAINER_SARAH_ROUTE308, Route308_Text_SarahIntro, Route308_Text_SarahDefeat)
+    msgbox(format("I told her to turn at the crossroads. I didn't tell her which way."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route308_Text_SarahIntro {
+    format("I'm waiting for my friend, but she's gone the wrong way. Battle?")
+}
+
+text Route308_Text_SarahDefeat {
+    format("She'd have won that.")
+}
+
+script Route308_EventScript_Lost {
+    msgbox(format("North, south, east, west… I've been down three of them, and I only wanted a sandwich."), MSGBOX_NPC)
+}
+
+script Route308_EventScript_Worker {
+    msgbox(format("The verge is closed. Nobody knows why. They gave me two cones and a barrier, and off they went."), MSGBOX_NPC)
+}
+
+script Route308_EventScript_RouteSign {
+    msgbox(format("Route 308\nNorth: Pinestamp Town\lSouth: Industrial Park\lWest: Changu City\lEast: Route 309, for Bura City"), MSGBOX_SIGN)
+}
+
+script Route308_EventScript_Tent {
+    msgbox(format("It's a tent. There's snoring coming from inside, but there's nobody in it."), MSGBOX_SIGN)
+}

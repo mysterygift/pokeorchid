@@ -265,7 +265,7 @@
 #define TRAINER_TORRENT_NORTH_1             239 // G10: Torrent guard at the North Face cave, beside Haru (was TRAINER_CAMERON_2)
 #define TRAINER_TORRENT_NORTH_2             240 // G10: the other North Face guard (was TRAINER_CAMERON_3)
 #define TRAINER_TORRENT_RIMBA               241 // G10: the grunt still loyal to Matt in Rimba Wood (was TRAINER_CAMERON_4)
-#define TRAINER_CAMERON_5                   242 // FREE
+#define TRAINER_HAZIQ_ROUTE302                      242  // Route 302 (was TRAINER_CAMERON_5)
 #define TRAINER_SULAIMAN                    243  // Resort boardwalk (was TRAINER_JACLYN)
 #define TRAINER_HANNAH                      244
 #define TRAINER_SAMANTHA                    245
@@ -274,16 +274,16 @@
 #define TRAINER_SWEE_KENG                   248  // Resort boardwalk (was TRAINER_ALEXIS)
 #define TRAINER_JACKI_1                     249
 #define TRAINER_HARU_KANTU_FALLS                    250  // Kantu Falls (was TRAINER_JACKI_2)
-#define TRAINER_JACKI_3                     251 // FREE
-#define TRAINER_JACKI_4                     252 // FREE
-#define TRAINER_JACKI_5                     253 // FREE
+#define TRAINER_ZHI_HAO_ROUTE302                    251  // Route 302 (was TRAINER_JACKI_3)
+#define TRAINER_NADIA_ROUTE302                      252  // Route 302 (was TRAINER_JACKI_4)
+#define TRAINER_UNCLE_SENG_ROUTE302                 253  // Route 302 (was TRAINER_JACKI_5)
 #define TRAINER_WALTER_1                    254
 #define TRAINER_CHOI_STORY_DINESH           255  // Orchid: Tycoon Choi, part one. the ship (was TRAINER_MICAH)
 #define TRAINER_CHOI_STORY_OSMAN            256  // Orchid: Tycoon Choi, part one. the ship, on the stairs to the hold (was TRAINER_THOMAS)
-#define TRAINER_WALTER_2                    257 // FREE
-#define TRAINER_WALTER_3                    258 // FREE
-#define TRAINER_WALTER_4                    259 // FREE
-#define TRAINER_WALTER_5                    260 // FREE
+#define TRAINER_PRIYA_ROUTE302                      257  // Route 302 (was TRAINER_WALTER_2)
+#define TRAINER_TAN_ROUTE302                        258  // Route 302 (was TRAINER_WALTER_3)
+#define TRAINER_ETHAN_ROUTE302                      259  // Route 302 (was TRAINER_WALTER_4)
+#define TRAINER_MDM_GOH_ROUTE308                    260  // Route 308 (was TRAINER_WALTER_5)
 #define TRAINER_SIYA                        261
 #define TRAINER_FUE                         262
 #define TRAINER_STERN                       263
@@ -299,7 +299,7 @@
 #define TRAINER_JERRY_1                     273
 #define TRAINER_AISYAH                      274  // Corral Gym (was TRAINER_TED)
 #define TRAINER_WEI_LUN                     275  // Corral Gym (was TRAINER_PAUL)
-#define TRAINER_JERRY_2                     276 // FREE
+#define TRAINER_RAVI_ROUTE308                       276  // Route 308 (was TRAINER_JERRY_2)
 #define TRAINER_RAHIM                       277 // Mt. Batok 1F (G19) (was TRAINER_JERRY_3)
 #define TRAINER_DARREN_BATOK                278 // Mt. Batok 1F (G19) (was TRAINER_JERRY_4)
 #define TRAINER_MEI_LING_BATOK              279 // Mt. Batok 1F (G19) (was TRAINER_JERRY_5)
@@ -505,25 +505,25 @@
 #define TRAINER_BALA_ROUTE304                       479  // Route 304 (was TRAINER_DIANA_4)
 #define TRAINER_ASHWIN_ROUTE304                     480  // Route 304 (was TRAINER_DIANA_5)
 #define TRAINER_AMY_AND_LIV_1               481
-#define TRAINER_AMY_AND_LIV_2               482 // FREE
+#define TRAINER_WAYNE_ROUTE308                      482  // Route 308 (was TRAINER_AMY_AND_LIV_2)
 #define TRAINER_GRUNT_POWER_PLANT_6         483  // Power Plant (was TRAINER_GINA_AND_MIA_1)
 #define TRAINER_GRUNT_POWER_PLANT_7         484  // Power Plant (was TRAINER_MIU_AND_YUKI)
 #define TRAINER_GRUNT_POWER_PLANT_8         485  // Power Plant (was TRAINER_AMY_AND_LIV_3)
 #define TRAINER_GRUNT_POWER_PLANT_9         486  // Power Plant (was TRAINER_GINA_AND_MIA_2)
-#define TRAINER_AMY_AND_LIV_4               487 // FREE
-#define TRAINER_AMY_AND_LIV_5               488 // FREE
-#define TRAINER_AMY_AND_LIV_6               489 // FREE
+#define TRAINER_AMIRAH_ROUTE308                     487  // Route 308 (was TRAINER_AMY_AND_LIV_4)
+#define TRAINER_BOON_KIAT_ROUTE308                  488  // Route 308 (was TRAINER_AMY_AND_LIV_5)
+#define TRAINER_DINESH_ROUTE308                     489  // Route 308 (was TRAINER_AMY_AND_LIV_6)
 #define TRAINER_GRUNT_POWER_PLANT_10        490  // Power Plant (was TRAINER_HUEY)
 #define TRAINER_GRUNT_POWER_PLANT_11        491  // Power Plant (was TRAINER_EDMOND)
 #define TRAINER_ERNEST_1                    492
 #define TRAINER_POWER_PLANT_SHELLY          493  // Power Plant (was TRAINER_DWAYNE)
 #define TRAINER_PHILLIP                     494
 #define TRAINER_LEONARD                     495
-#define TRAINER_DUNCAN                      496  // FREE
+#define TRAINER_KENJI_ROUTE308                      496  // Route 308 (was TRAINER_DUNCAN)
 #define TRAINER_XIN_YI_ROUTE304                     497  // Route 304 (was TRAINER_ERNEST_2)
 #define TRAINER_MR_LIM_ROUTE304                     498  // Route 304 (was TRAINER_ERNEST_3)
-#define TRAINER_ERNEST_4                    499 // FREE
-#define TRAINER_ERNEST_5                    500 // FREE
+#define TRAINER_AH_BENG_ROUTE308                    499  // Route 308 (was TRAINER_ERNEST_4)
+#define TRAINER_SARAH_ROUTE308                      500  // Route 308 (was TRAINER_ERNEST_5)
 #define TRAINER_ELI                         501
 #define TRAINER_ANNIKA                      502
 #define TRAINER_LEADER_CELIO                503  // Sevii: One Island Gym (was TRAINER_JAZMYN)
@@ -538,10 +538,10 @@
 #define TRAINER_EDWIN_1                     512
 #define TRAINER_TILDA                       513  // Sevii: Three Island Gym (was TRAINER_HECTOR)
 #define TRAINER_BARNEY                      514  // Sevii: Three Island Gym (was TRAINER_TABITHA_MOSSDEEP) (its party has "Multi Party: Half": drop that line)
-#define TRAINER_EDWIN_2                     515 // FREE
-#define TRAINER_EDWIN_3                     516 // FREE
-#define TRAINER_EDWIN_4                     517 // FREE
-#define TRAINER_EDWIN_5                     518 // FREE
+#define TRAINER_FARID_ROUTE309                      515  // Route 309 (was TRAINER_EDWIN_2)
+#define TRAINER_HUI_WEN_ROUTE309                    516  // Route 309 (was TRAINER_EDWIN_3)
+#define TRAINER_YASMIN_ROUTE309                     517  // Route 309 (was TRAINER_EDWIN_4)
+#define TRAINER_SENG_HUAT_ROUTE309                  518  // Route 309 (was TRAINER_EDWIN_5)
 #define TRAINER_SHONA                       519  // Sevii: Three Island Gym (was TRAINER_WALLY_VR_1)
 #define TRAINER_JIRO                        520  // Sevii: Three Island Gym (was TRAINER_BRENDAN_ROUTE_103_MUDKIP)
 #define TRAINER_DINO                        521  // Sevii: the road on Three Island (was TRAINER_BRENDAN_ROUTE_110_MUDKIP)
@@ -564,30 +564,30 @@
 #define TRAINER_ISAAC_1                     538
 #define TRAINER_MAVIS                       539  // Sevii: Lost Cave (was TRAINER_DAVIS)
 #define TRAINER_DOYLE                       540  // Sevii: the punks in the Rocket Warehouse (was TRAINER_MITCHELL)
-#define TRAINER_ISAAC_2                     541 // FREE
-#define TRAINER_ISAAC_3                     542 // FREE
-#define TRAINER_ISAAC_4                     543 // FREE
-#define TRAINER_ISAAC_5                     544 // FREE
+#define TRAINER_MDM_LIM_ROUTE309                    541  // Route 309 (was TRAINER_ISAAC_2)
+#define TRAINER_IMRAN_ROUTE309                      542  // Route 309 (was TRAINER_ISAAC_3)
+#define TRAINER_BEE_HOON_ROUTE309                   543  // Route 309 (was TRAINER_ISAAC_4)
+#define TRAINER_AZLAN_ROUTE309                      544  // Route 309 (was TRAINER_ISAAC_5)
 #define TRAINER_LYDIA_1                     545
 #define TRAINER_KAZ                         546  // Sevii: the punks in the Rocket Warehouse (was TRAINER_HALLE)
 #define TRAINER_MOSS                        547  // Sevii: the punks in the Rocket Warehouse (was TRAINER_GARRISON)
-#define TRAINER_LYDIA_2                     548 // FREE
-#define TRAINER_LYDIA_3                     549 // FREE
-#define TRAINER_LYDIA_4                     550 // FREE
-#define TRAINER_LYDIA_5                     551 // FREE
+#define TRAINER_ROSNAH_ROUTE309                     548  // Route 309 (was TRAINER_LYDIA_2)
+#define TRAINER_SIEW_LAN_ROUTE310                   549  // Route 310 (was TRAINER_LYDIA_3)
+#define TRAINER_HASSAN_ROUTE310                     550  // Route 310 (was TRAINER_LYDIA_4)
+#define TRAINER_WEI_MING_ROUTE310                   551  // Route 310 (was TRAINER_LYDIA_5)
 #define TRAINER_JACKSON_1                   552
 #define TRAINER_RUDI                        553  // Sevii: the punks in the Rocket Warehouse (was TRAINER_LORENZO)
 #define TRAINER_ZED                         554  // Sevii: the punks in the Rocket Warehouse (was TRAINER_SEBASTIAN)
-#define TRAINER_JACKSON_2                   555 // FREE
-#define TRAINER_JACKSON_3                   556 // FREE
-#define TRAINER_JACKSON_4                   557 // FREE
-#define TRAINER_JACKSON_5                   558 // FREE
+#define TRAINER_UNCLE_BALA_ROUTE310                 555  // Route 310 (was TRAINER_JACKSON_2)
+#define TRAINER_JUNAID_ROUTE310                     556  // Route 310 (was TRAINER_JACKSON_3)
+#define TRAINER_MEI_FONG_ROUTE310                   557  // Route 310 (was TRAINER_JACKSON_4)
+#define TRAINER_VINCENT_ROUTE310                    558  // Route 310 (was TRAINER_JACKSON_5)
 #define TRAINER_CATHERINE_1                 559
 #define TRAINER_BERTRAM                     560  // Sevii: Ember Vents (was TRAINER_JENNA)
 #define TRAINER_SORA                        561  // Sevii: Ember Vents (was TRAINER_SOPHIA)
-#define TRAINER_CATHERINE_2                 562 // FREE
-#define TRAINER_CATHERINE_3                 563 // FREE
-#define TRAINER_CATHERINE_4                 564 // FREE
+#define TRAINER_GRACE_ROUTE310                      562  // Route 310 (was TRAINER_CATHERINE_2)
+#define TRAINER_ISKANDAR_ROUTE305                   563  // Route 305 (was TRAINER_CATHERINE_3)
+#define TRAINER_ROHAN_ROUTE305                      564  // Route 305 (was TRAINER_CATHERINE_4)
 #define TRAINER_DUNSTAN                     565  // Sevii: Ember Vents (was TRAINER_CATHERINE_5)
 #define TRAINER_JORY                        566  // Route 407 (was TRAINER_JULIO)
 #define TRAINER_MORWENNA                    567  // Sevii: the sea between Six and Seven Island, in the lagoon (was TRAINER_GRUNT_SEAFLOOR_CAVERN_5)
@@ -838,25 +838,25 @@
 #define TRAINER_MATT_SHIP                  812 // Orchid: Matt's ship, the bridge: Matt, the last Tosa battle with him (water_plant.md), W7 (was TRAINER_ANDRES_2)
 #define TRAINER_GRUNT_MATT_SHIP_8          813 // Orchid: Matt's ship, the deck, on watch by the ship's ladder, W7 (was TRAINER_ANDRES_3)
 #define TRAINER_GRUNT_MATT_SHIP_9          814 // Orchid: Matt's ship, the deck, up on the containers, W7 (was TRAINER_ANDRES_4)
-#define TRAINER_ANDRES_5                    815 // FREE
-#define TRAINER_CORY_2                      816 // FREE
-#define TRAINER_CORY_3                      817 // FREE
-#define TRAINER_CORY_4                      818 // FREE
-#define TRAINER_CORY_5                      819 // FREE
-#define TRAINER_PABLO_2                     820 // FREE
-#define TRAINER_PABLO_3                     821 // FREE
-#define TRAINER_PABLO_4                     822 // FREE
-#define TRAINER_PABLO_5                     823 // FREE
-#define TRAINER_KOJI_2                      824 // FREE
-#define TRAINER_KOJI_3                      825 // FREE
-#define TRAINER_KOJI_4                      826 // FREE
-#define TRAINER_KOJI_5                      827 // FREE
-#define TRAINER_CRISTIN_2                   828 // FREE
-#define TRAINER_CRISTIN_3                   829 // FREE
-#define TRAINER_CRISTIN_4                   830 // FREE
-#define TRAINER_CRISTIN_5                   831 // FREE
-#define TRAINER_FERNANDO_2                  832 // FREE
-#define TRAINER_FERNANDO_3                  833 // FREE
+#define TRAINER_MARIAM_ROUTE305                     815  // Route 305 (was TRAINER_ANDRES_5)
+#define TRAINER_BRYAN_ROUTE305                      816  // Route 305 (was TRAINER_CORY_2)
+#define TRAINER_DEEPA_ROUTE305                      817  // Route 305 (was TRAINER_CORY_3)
+#define TRAINER_JEREMY_ROUTE305                     818  // Route 305 (was TRAINER_CORY_4)
+#define TRAINER_OLD_TEO_ROUTE305                    819  // Route 305 (was TRAINER_CORY_5)
+#define TRAINER_FARAH_ROUTE305                      820  // Route 305 (was TRAINER_PABLO_2)
+#define TRAINER_KELVIN_ROUTE305                     821  // Route 305 (was TRAINER_PABLO_3)
+#define TRAINER_SHU_MIN_ROUTE305                    822  // Route 305 (was TRAINER_PABLO_4)
+#define TRAINER_JOANNE_ROUTE306                     823  // Route 306 (was TRAINER_PABLO_5)
+#define TRAINER_ADRIAN_ROUTE306                     824  // Route 306 (was TRAINER_KOJI_2)
+#define TRAINER_ZARA_ROUTE306                       825  // Route 306 (was TRAINER_KOJI_3)
+#define TRAINER_KUMAR_DAMP_PATH                     826  // DampPath (was TRAINER_KOJI_4)
+#define TRAINER_JAMAL_DAMP_PATH                     827  // DampPath (was TRAINER_KOJI_5)
+#define TRAINER_DESMOND_DAMP_PATH                   828  // DampPath (was TRAINER_CRISTIN_2)
+#define TRAINER_BIG_TAN_DAMP_PATH                   829  // DampPath (was TRAINER_CRISTIN_3)
+#define TRAINER_MARCUS_DAMP_PATH                    830  // DampPath (was TRAINER_CRISTIN_4)
+#define TRAINER_RICKY_DAMP_PATH                     831  // DampPath (was TRAINER_CRISTIN_5)
+#define TRAINER_HAFIZ_DAMP_PATH                     832  // DampPath (was TRAINER_FERNANDO_2)
+#define TRAINER_ZUL_DAMP_PATH                       833  // DampPath (was TRAINER_FERNANDO_3)
 #define TRAINER_FERNANDO_4                  834 // FREE
 #define TRAINER_FERNANDO_5                  835 // FREE
 #define TRAINER_SAWYER_2                    836 // FREE

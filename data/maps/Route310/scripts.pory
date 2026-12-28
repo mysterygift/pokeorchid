@@ -1,12 +1,128 @@
 mapscripts Route310_MapScripts {}
 
-script Route310_EventScript_PlaceholderSign {
-    msgbox(format("Route 310 Placeholder map."), MSGBOX_SIGN)
-}
-
 // --- route_people.py (generated) ---
 
 script Route310_EventScript_Route1 {
     msgbox(format("I run this route every morning. Builds the legs!"), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+script Route310_EventScript_SiewLan {
+    trainerbattle_single(TRAINER_SIEW_LAN_ROUTE310, Route310_Text_SiewLanIntro, Route310_Text_SiewLanDefeat)
+    msgbox(format("The Rangers let you wander in there all day. Take a drink with you."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route310_Text_SiewLanIntro {
+    format("You've come out of the Reserve? You've got leaves in your hair.")
+}
+
+text Route310_Text_SiewLanDefeat {
+    format("I'll tell you about the leaves, then.")
+}
+
+script Route310_EventScript_Hassan {
+    trainerbattle_single(TRAINER_HASSAN_ROUTE310, Route310_Text_HassanIntro, Route310_Text_HassanDefeat)
+    msgbox(format("On a clear day you can see the hotel roofs in Juran City."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route310_Text_HassanIntro {
+    format("Best view on the whole road, and I'm standing in it!")
+}
+
+text Route310_Text_HassanDefeat {
+    format("All right. We can share it.")
+}
+
+script Route310_EventScript_WeiMing {
+    trainerbattle_single(TRAINER_WEI_MING_ROUTE310, Route310_Text_WeiMingIntro, Route310_Text_WeiMingDefeat)
+    msgbox(format("The good Bug types all like high ground. I don't blame them."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route310_Text_WeiMingIntro {
+    format("Top of the hill, top of the hill! I was here first!")
+}
+
+text Route310_Text_WeiMingDefeat {
+    format("Second place is still a place.")
+}
+
+script Route310_EventScript_UncleBala {
+    trainerbattle_single(TRAINER_UNCLE_BALA_ROUTE310, Route310_Text_UncleBalaIntro, Route310_Text_UncleBalaDefeat)
+    msgbox(format("There's a deep patch under the footbridge. That's where the old ones sit."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route310_Text_UncleBalaIntro {
+    format("Mind my line. And mind my lunch. And mind my Pokémon!")
+}
+
+text Route310_Text_UncleBalaDefeat {
+    format("You minded all of it but the last bit.")
+}
+
+script Route310_EventScript_Junaid {
+    trainerbattle_single(TRAINER_JUNAID_ROUTE310, Route310_Text_JunaidIntro, Route310_Text_JunaidDefeat)
+    msgbox(format("Everybody goes flat out along the water and then remembers the hills."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route310_Text_JunaidIntro {
+    format("I'm not lost. I'm training!")
+}
+
+text Route310_Text_JunaidDefeat {
+    format("I might be a bit lost.")
+}
+
+script Route310_EventScript_MeiFong {
+    trainerbattle_single(TRAINER_MEI_FONG_ROUTE310, Route310_Text_MeiFongIntro, Route310_Text_MeiFongDefeat)
+    msgbox(format("There's an old man who runs all the way up to the Reserve. He passes me twice."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route310_Text_MeiFongIntro {
+    format("One lap of the lamps, then breakfast. Can you keep up?")
+}
+
+text Route310_Text_MeiFongDefeat {
+    format("I'll need a bigger breakfast.")
+}
+
+script Route310_EventScript_Vincent {
+    trainerbattle_single(TRAINER_VINCENT_ROUTE310, Route310_Text_VincentIntro, Route310_Text_VincentDefeat)
+    msgbox(format("He said he'd be five minutes at the casino. That was yesterday."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route310_Text_VincentIntro {
+    format("My father's staying at the Grand Juran. I'm staying outdoors.")
+}
+
+text Route310_Text_VincentDefeat {
+    format("I'm going back to the pool.")
+}
+
+script Route310_EventScript_Grace {
+    trainerbattle_single(TRAINER_GRACE_ROUTE310, Route310_Text_GraceIntro, Route310_Text_GraceDefeat)
+    msgbox(format("I walk to the first bench, and then I turn round. Today I'd like to keep going."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route310_Text_GraceIntro {
+    format("It's my lunch hour, and I plan to win something in it.")
+}
+
+text Route310_Text_GraceDefeat {
+    format("I'll put it down as a meeting.")
+}
+
+script Route310_EventScript_Bench {
+    msgbox(format("They put these lamps in so people could walk home from Juran City at night. Mostly people walk to it."), MSGBOX_NPC)
+}
+
+script Route310_EventScript_RouteSign {
+    msgbox(format("Route 310\nNorth: East Tosa Reserve\lSouth: Juran City"), MSGBOX_SIGN)
+}

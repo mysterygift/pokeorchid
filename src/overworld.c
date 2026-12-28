@@ -2199,6 +2199,57 @@ static void Faber_RescueOldSave(void)
     }
 }
 
+// Tosa's in-between routes and Damp Path were laid again from 28 December 2026. No flag this time: the save keeps the squares that were
+// round the player, so if most of them are not what the map has there now, the save is from before. It goes on from the same square if
+// that is still open ground, or else from the road, with the map loaded fresh.
+static void Routes_RescueOldSave(void)
+{
+    // each map, a square on its road, and in the Reserve the wood that has grown up since and is shut without a field move
+    static const struct { u16 map; s8 x, y, x0, y0, x1, y1; } sRelaid[] = {
+        {MAP_ROUTE302, 8, 14}, {MAP_ROUTE305, 96, 61}, {MAP_ROUTE306, 19, 3}, {MAP_ROUTE308, 52, 3}, {MAP_ROUTE309, 3, 20}, {MAP_ROUTE310, 20, 3}, {MAP_DAMP_PATH, 12, 40},
+        {MAP_SOUTH_TOSA_RESERVE2, 60, 21, 46, 0, 87, 17}, {MAP_NORTH_TOSA_RESERVE, 20, 60, 22, 56, 39, 93}, {MAP_SOUTH_TOSA_RESERVE3, 11, 60, 32, 46, 63, 79},
+        {MAP_EAST_TOSA_RESERVE3, 60, 13, 26, 28, 99, 49}, {MAP_EAST_TOSA_RESERVE, 50, 30, 54, 0, 89, 29},
+    };
+    u16 here = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    s32 px = gSaveBlock1Ptr->pos.x, py = gSaveBlock1Ptr->pos.y, x, y;
+    u32 i, id, inside = 0, changed = 0;
+    bool32 open = FALSE;
+    u16 block;
+
+    for (id = 0; id < ARRAY_COUNT(sRelaid); id++)
+        if (here == sRelaid[id].map)
+            break;
+    if (id == ARRAY_COUNT(sRelaid))
+        return;
+    for (i = 0; i < MAP_OFFSET_W * MAP_OFFSET_H; i++) // as SaveMapView wrote them
+    {
+        x = px + (s32)(i % MAP_OFFSET_W) - MAP_OFFSET;
+        y = py + (s32)(i / MAP_OFFSET_W) - MAP_OFFSET;
+        if (x < 0 || y < 0 || x >= layout->width || y >= layout->height)
+            continue;
+        inside++;
+        if ((layout->map[x + y * layout->width] ^ gSaveBlock1Ptr->mapView[i]) & MAPGRID_METATILE_ID_MASK)
+            changed++;
+    }
+    if (px >= 0 && py >= 0 && px < layout->width && py < layout->height)
+    {
+        block = layout->map[px + py * layout->width];
+        open = !(block & MAPGRID_COLLISION_MASK) && (block >> MAPGRID_ELEVATION_SHIFT) != 1;
+    }
+    if (sRelaid[id].x1 != 0 && px >= sRelaid[id].x0 && px <= sRelaid[id].x1 && py >= sRelaid[id].y0 && py <= sRelaid[id].y1)
+    {
+        if (changed * 12 >= inside)
+            open = FALSE; // the wood has grown up round them
+    }
+    if (inside != 0 && changed * 3 < inside && open)
+        return;
+    if (!open)
+        px = sRelaid[id].x, py = sRelaid[id].y;
+    SetWarpData(&gSaveBlock1Ptr->continueGameWarp, here >> 8, here & 0xFF, WARP_ID_NONE, px, py);
+    SetContinueGameWarpStatus();
+}
+
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
@@ -2236,6 +2287,7 @@ void CB2_ContinueSavedGame(void)
     InitMatchCallCounters();
     MtBatok_RescueOldSave();
     Faber_RescueOldSave();
+    Routes_RescueOldSave();
     if (UseContinueGameWarp() == TRUE)
     {
         ClearContinueGameWarpStatus();

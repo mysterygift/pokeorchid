@@ -20,7 +20,7 @@ mapscripts NorthTosaReserve_MapScripts {
 }
 
 script NorthTosaReserve_EventScript_PlaceholderSign {
-    msgbox(format("North Tosa Reserve. A sprawling nature reserve at the heart of the Tosa region, home to all manner of species. Pokémon Rangers watch over it; invasive species from other regions are a growing problem. Placeholder map."), MSGBOX_SIGN)
+    msgbox(format("North Tosa Reserve. A sprawling nature reserve at the heart of the Tosa region, home to all manner of species. Pokémon Rangers watch over it; invasive species from other regions are a growing problem."), MSGBOX_SIGN)
 }
 
 script NorthTosaReserve_EventScript_Ranger {
@@ -181,4 +181,9 @@ script NorthTosaReserve_EventScript_Linden {
         msgbox(format("Pokémon from all over keep turning up here. We don't chase them off. We just make sure they and the visitors get along."))
     }
     release
+}
+
+// The shut wood (dev_scripts/tosa_routes/woods.py)
+script NorthTosaReserve_EventScript_WoodRanger {
+    msgbox(format("A rockfall shut that wood off years ago. Everything in there's got quite used to not being bothered."), MSGBOX_NPC)
 }

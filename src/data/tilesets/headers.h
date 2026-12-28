@@ -3258,3 +3258,15 @@ const struct Tileset gTileset_ChallengersCliff =
     .metatileAttributes = gMetatileAttributes_ChallengersCliff,
     .callback = NULL,
 };
+
+// The routes between Tosa's towns: dev_scripts/tosa_routes/make_tileset.py
+const struct Tileset gTileset_TosaRoutes =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TosaRoutes,
+    .palettes = gTilesetPalettes_TosaRoutes,
+    .metatiles = gMetatiles_TosaRoutes,
+    .metatileAttributes = gMetatileAttributes_TosaRoutes,
+    .callback = NULL,
+};

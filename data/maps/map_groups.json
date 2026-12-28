@@ -29,7 +29,8 @@
     "gMapGroup_SeviiLeague",
     "gMapGroup_MarlinCo",
     "gMapGroup_BuraTVStudio",
-    "gMapGroup_MtBatok"
+    "gMapGroup_MtBatok",
+    "gMapGroup_ReserveGrottos"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -883,5 +884,13 @@
     "MtBatok_Crevice",
     "MtBatok_Summit",
     "Route316"
+  ],
+  "gMapGroup_ReserveGrottos": [
+    "SouthTosaReserve2_Grotto",
+    "NorthTosaReserve_Grotto",
+    "SouthTosaReserve3_Grotto",
+    "EastTosaReserve_Grotto",
+    "EastTosaReserve2_Grotto",
+    "EastTosaReserve3_Grotto"
   ]
 }

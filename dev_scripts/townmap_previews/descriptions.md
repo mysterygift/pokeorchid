@@ -98,7 +98,7 @@ A road from Kantu Falls east to Galangal Forest. The weather up here can change 
 A forest where many medicinal plants grow, galangal among them. A rare Bug Pokémon is said to hide in the undergrowth.
 
 ### Route 305 (MAPSEC_ROUTE_305)
-A long, rainy route from Galangal Forest down to Challenger Gate. Some of the Pokémon here did not come from Tosa.
+A long route from Galangal Forest over the hills to Challenger Gate. Some of the Pokémon here did not come from Tosa.
 
 ### Challenger Gate (MAPSEC_CHALLENGER_GATE)
 The last stop before the Pokémon League. Only Trainers with every Tosa Badge may go any further.

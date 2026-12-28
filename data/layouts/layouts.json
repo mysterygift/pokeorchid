@@ -6573,7 +6573,7 @@
       "width": 110,
       "height": 64,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_TosaRoutes",
       "border_filepath": "data/layouts/Route305/border.bin",
       "blockdata_filepath": "data/layouts/Route305/map.bin",
       "layout_version": "emerald"
@@ -6581,10 +6581,10 @@
     {
       "id": "LAYOUT_ROUTE306",
       "name": "Route306_Layout",
-      "width": 30,
-      "height": 40,
+      "width": 40,
+      "height": 46,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_TosaRoutes",
       "border_filepath": "data/layouts/Route306/border.bin",
       "blockdata_filepath": "data/layouts/Route306/map.bin",
       "layout_version": "emerald"
@@ -6606,7 +6606,7 @@
       "width": 70,
       "height": 100,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_TosaRoutes",
       "border_filepath": "data/layouts/Route308/border.bin",
       "blockdata_filepath": "data/layouts/Route308/map.bin",
       "layout_version": "emerald"
@@ -6628,7 +6628,7 @@
       "width": 40,
       "height": 120,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_TosaRoutes",
       "border_filepath": "data/layouts/Route310/border.bin",
       "blockdata_filepath": "data/layouts/Route310/map.bin",
       "layout_version": "emerald"
@@ -6746,8 +6746,8 @@
     {
       "id": "LAYOUT_DAMP_PATH",
       "name": "DampPath_Layout",
-      "width": 40,
-      "height": 24,
+      "width": 66,
+      "height": 54,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/DampPath/border.bin",
@@ -10143,6 +10143,28 @@
       "secondary_tileset": "gTileset_TosaReserveShrines",
       "border_filepath": "data/layouts/Route316/border.bin",
       "blockdata_filepath": "data/layouts/Route316/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TOSA_RESERVE_GROTTO_A",
+      "name": "TosaReserve_GrottoA_Layout",
+      "width": 24,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserve",
+      "border_filepath": "data/layouts/TosaReserve_GrottoA/border.bin",
+      "blockdata_filepath": "data/layouts/TosaReserve_GrottoA/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TOSA_RESERVE_GROTTO_B",
+      "name": "TosaReserve_GrottoB_Layout",
+      "width": 24,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserve",
+      "border_filepath": "data/layouts/TosaReserve_GrottoB/border.bin",
+      "blockdata_filepath": "data/layouts/TosaReserve_GrottoB/map.bin",
       "layout_version": "emerald"
     }
   ]

@@ -19,8 +19,8 @@
       "direction": "right"
     },
     {
-      "map": "MAP_CHANGU_AIRPORT",
-      "offset": -4,
+      "map": "MAP_ROUTE306",
+      "offset": 2,
       "direction": "down"
     }
   ],

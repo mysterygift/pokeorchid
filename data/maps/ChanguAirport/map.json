@@ -14,8 +14,8 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_CHANGU_CITY",
-      "offset": 4,
+      "map": "MAP_ROUTE306",
+      "offset": -5,
       "direction": "up"
     }
   ],

@@ -6,5 +6,8 @@
 const u8 *HiddenGrotto_GetInteractedScript(s32 x, s32 y);
 void HiddenGrotto_BufferText(void);
 void HiddenGrotto_Warp(void);
+void HiddenGrotto_BufferPokemon(void);
+void HiddenGrotto_SetCaught(void);
+void HiddenGrotto_WarpOut(void);
 
 #endif // GUARD_HIDDEN_GROTTO_H

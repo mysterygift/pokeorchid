@@ -1,12 +1,8 @@
-// Orchid G7: Palm's Galarian Stunfisk lies in the mud here (data/scripts/palm_quests.pory)
 mapscripts DampPath_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         call(PalmQuests_EventScript_PlaceStunfisk)
+        call(DampPath_EventScript_PlaceGang)
     }
-}
-
-script DampPath_EventScript_PlaceholderSign {
-    msgbox(format("Damp Path: a wet, abandoned path through the hills of West Tosa. Filled with rowdy thugs and ne'er-do-wells now. And Zubat. Placeholder map."), MSGBOX_SIGN)
 }
 
 // --- route_people.py (generated) ---
@@ -15,3 +11,287 @@ script DampPath_EventScript_Route1 {
     msgbox(format("Oi, this is our path! Pay the toll or turn back!\p…Just kidding. The Zubat are the real problem down here."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+// The Drainpipes: the bikers who lost the Railway Tunnels (VAR_RAILWAY_TUNNELS_STATE 3 and on), left here without their boss or their money.
+// FLAG_TEMP_2 hides them until then. VAR_TEMP_A and VAR_TEMP_B are 1 while the toll is still to be paid at the west and the east mouth;
+// it's asked again on every visit until that end's man has been beaten, or Zul has. Beating Zul sends the whole gang straight.
+script DampPath_EventScript_PlaceGang {
+    if (var(VAR_RAILWAY_TUNNELS_STATE) < 3) {
+        setflag(FLAG_TEMP_2)
+        return
+    }
+    if (defeated(TRAINER_ZUL_DAMP_PATH)) {
+        return
+    }
+    if (!defeated(TRAINER_KUMAR_DAMP_PATH)) {
+        setvar(VAR_TEMP_A, 1)
+    }
+    if (!defeated(TRAINER_HAFIZ_DAMP_PATH)) {
+        setvar(VAR_TEMP_B, 1)
+    }
+    return
+}
+
+script DampPath_EventScript_TollWest {
+    lockall
+    setvar(VAR_TEMP_A, 0)
+    if (!defeated(TRAINER_KUMAR_DAMP_PATH)) {
+        call(DampPath_EventScript_AskToll)
+        if (var(VAR_RESULT) == FALSE) {
+            trainerbattle_no_intro(TRAINER_KUMAR_DAMP_PATH, DampPath_Text_KumarDefeat)
+            msgbox(format("Go on, then. Go through. Don't tell Zul."))
+        }
+    }
+    closemessage
+    releaseall
+    end
+}
+
+script DampPath_EventScript_TollEast {
+    lockall
+    setvar(VAR_TEMP_B, 0)
+    if (!defeated(TRAINER_HAFIZ_DAMP_PATH)) {
+        call(DampPath_EventScript_AskToll)
+        if (var(VAR_RESULT) == FALSE) {
+            trainerbattle_no_intro(TRAINER_HAFIZ_DAMP_PATH, DampPath_Text_HafizDefeat)
+            msgbox(format("Go on, then. Go through. Don't tell Zul."))
+        }
+    }
+    closemessage
+    releaseall
+    end
+}
+
+// VAR_RESULT: TRUE if the toll was paid
+script(local) DampPath_EventScript_AskToll {
+    playse(SE_PIN)
+    showmoneybox(0, 0)
+    msgbox(format("Oi! This is Drainpipes' ground. It's ¥200 to walk on it.\pAre you paying?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        checkmoney(200)
+        if (var(VAR_RESULT) == TRUE) {
+            removemoney(200)
+            updatemoneybox
+            playse(SE_SHOP)
+            msgbox(format("Pleasure doing business. See you on the way back!"))
+            hidemoneybox
+            setvar(VAR_RESULT, TRUE)
+            return
+        }
+        hidemoneybox
+        msgbox(format("That's not two hundred! Are you having me on?"))
+        setvar(VAR_RESULT, FALSE)
+        return
+    }
+    hidemoneybox
+    msgbox(format("Then we'll take it out of your Pokémon!"))
+    setvar(VAR_RESULT, FALSE)
+    return
+}
+
+script DampPath_EventScript_ZulBeaten {
+    settrainerflag(TRAINER_KUMAR_DAMP_PATH)
+    settrainerflag(TRAINER_JAMAL_DAMP_PATH)
+    settrainerflag(TRAINER_DESMOND_DAMP_PATH)
+    settrainerflag(TRAINER_BIG_TAN_DAMP_PATH)
+    settrainerflag(TRAINER_MARCUS_DAMP_PATH)
+    settrainerflag(TRAINER_RICKY_DAMP_PATH)
+    settrainerflag(TRAINER_HAFIZ_DAMP_PATH)
+    setvar(VAR_TEMP_A, 0)
+    setvar(VAR_TEMP_B, 0)
+    msgbox(format("ZUL: The boss used to say nobody gives people like us a job. We never asked. We just believed him.\pThere's a lady down there with no shopping, and a man with no takings. I did that.\pRight. Everybody! It all goes back, tonight. And no more tolls!"))
+    closemessage
+    release
+    end
+}
+
+text DampPath_Text_ZulStraight {
+    format("ZUL: Tosa Rail need people who know the tunnels. I went and asked. They said they'd think about it, which isn't no.\pThe boss once got paid to tip a crate out in the mud here, and not ask what was in it. If anybody asks you about that, tell them it wasn't us. It was him.")
+}
+
+script DampPath_EventScript_Auntie {
+    lock
+    faceplayer
+    if (!defeated(TRAINER_ZUL_DAMP_PATH)) {
+        msgbox(format("I only went to Telok Town for fish. They've had my purse, and they've had the fish.\pThe one in charge is up the steps. He looks hungrier than I am."), MSGBOX_NPC)
+    } elif (!flag(FLAG_DAMP_PATH_AUNTIE_THANKS)) {
+        msgbox(format("That big lad brought my purse back himself! He'd ironed the notes.\pI've been baking. Take some of these, and don't argue."))
+        giveitem(ITEM_LAVA_COOKIE, 3)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Your Bag's full! Come back for them."))
+        } else {
+            setflag(FLAG_DAMP_PATH_AUNTIE_THANKS)
+        }
+    } else {
+        msgbox(format("They carry my bags through now, both ways. I still count the fish."), MSGBOX_NPC)
+    }
+    release
+    end
+}
+
+script DampPath_EventScript_Hawker {
+    if (defeated(TRAINER_ZUL_DAMP_PATH)) {
+        msgbox(format("I got every coin back, and an apology. One of them's asked me how you make a good laksa."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I push my cart to Wavebreak Town every day. It's two hundred there, and two hundred back! I'm selling noodles to pay for selling noodles."), MSGBOX_NPC)
+    }
+    end
+}
+
+script DampPath_EventScript_Nabil {
+    if (defeated(TRAINER_ZUL_DAMP_PATH)) {
+        msgbox(format("I've been told to make the sign after all. It's going to say, Mind Your Head."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I don't battle. I do the hair."), MSGBOX_NPC)
+    }
+    end
+}
+
+script DampPath_EventScript_Fatty {
+    if (defeated(TRAINER_ZUL_DAMP_PATH)) {
+        msgbox(format("That's the store up there. We're giving it all back, but nobody's come for the shiny things. Help yourself."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I'm guarding the store. What store? There's no store. Don't look up those steps."), MSGBOX_NPC)
+    }
+    end
+}
+
+script DampPath_EventScript_Kumar {
+    trainerbattle_single(TRAINER_KUMAR_DAMP_PATH, DampPath_Text_KumarIntro, DampPath_Text_KumarDefeat)
+    if (defeated(TRAINER_ZUL_DAMP_PATH)) {
+        msgbox(format("No toll. Not any more. Mind the step, it's slippery."), MSGBOX_AUTOCLOSE)
+        end
+    }
+    msgbox(format("The boss took my fuel money as well. Do you know how far I've had to push this bike?"), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text DampPath_Text_KumarIntro {
+    format("No tresspassers! That's what it says on the sign I haven't made yet!")
+}
+
+text DampPath_Text_KumarDefeat {
+    format("I've stalled again!")
+}
+
+script DampPath_EventScript_Jamal {
+    trainerbattle_single(TRAINER_JAMAL_DAMP_PATH, DampPath_Text_JamalIntro, DampPath_Text_JamalDefeat)
+    if (defeated(TRAINER_ZUL_DAMP_PATH)) {
+        msgbox(format("Zul says we're going straight. I'd only just learnt to go crooked!"), MSGBOX_AUTOCLOSE)
+        end
+    }
+    msgbox(format("I joined up last week. Nobody told me it'd be this wet."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text DampPath_Text_JamalIntro {
+    format("This is Drainpipes' ground! I've got a badge that says so!")
+}
+
+text DampPath_Text_JamalDefeat {
+    format("I made the badge myself.")
+}
+
+script DampPath_EventScript_Desmond {
+    trainerbattle_single(TRAINER_DESMOND_DAMP_PATH, DampPath_Text_DesmondIntro, DampPath_Text_DesmondDefeat)
+    if (defeated(TRAINER_ZUL_DAMP_PATH)) {
+        msgbox(format("I'm carrying shopping through for people now. Grimer isn't allowed to help."), MSGBOX_AUTOCLOSE)
+        end
+    }
+    msgbox(format("Grimer's having a lovely time. I'm the only one who minds."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text DampPath_Text_DesmondIntro {
+    format("The water's ours, the bank's ours, and that puddle's ours!")
+}
+
+text DampPath_Text_DesmondDefeat {
+    format("All right, have the puddle.")
+}
+
+script DampPath_EventScript_BigTan {
+    trainerbattle_single(TRAINER_BIG_TAN_DAMP_PATH, DampPath_Text_BigTanIntro, DampPath_Text_BigTanDefeat)
+    if (defeated(TRAINER_ZUL_DAMP_PATH)) {
+        msgbox(format("They want me to clear the rocks out, so people can get a pram through. Me! I said yes."), MSGBOX_AUTOCLOSE)
+        end
+    }
+    msgbox(format("I've got the biggest bike on the whole coast, and I can't get it up those steps."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text DampPath_Text_BigTanIntro {
+    format("Beep beep! You're in the fast lane!")
+}
+
+text DampPath_Text_BigTanDefeat {
+    format("I'll have that on my licence.")
+}
+
+script DampPath_EventScript_Marcus {
+    trainerbattle_single(TRAINER_MARCUS_DAMP_PATH, DampPath_Text_MarcusIntro, DampPath_Text_MarcusDefeat)
+    if (defeated(TRAINER_ZUL_DAMP_PATH)) {
+        msgbox(format("If the boss comes back, he can pay the toll. Just him."), MSGBOX_AUTOCLOSE)
+        end
+    }
+    msgbox(format("The boss rode off from the tunnels with all the money. He waved, too."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text DampPath_Text_MarcusIntro {
+    format("Up the steps without knocking? That's how you meet Marcus!")
+}
+
+text DampPath_Text_MarcusDefeat {
+    format("Spun out again.")
+}
+
+script DampPath_EventScript_Ricky {
+    trainerbattle_single(TRAINER_RICKY_DAMP_PATH, DampPath_Text_RickyIntro, DampPath_Text_RickyDefeat)
+    if (defeated(TRAINER_ZUL_DAMP_PATH)) {
+        msgbox(format("I'm playing in Wavebreak Town on Saturday. I've been told to keep it down."), MSGBOX_AUTOCLOSE)
+        end
+    }
+    msgbox(format("I write songs about being let down. The boss gave me an album's worth."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text DampPath_Text_RickyIntro {
+    format("Hear that echo? Best stage in Tosa! And you're the crowd!")
+}
+
+text DampPath_Text_RickyDefeat {
+    format("Boo. That's what the crowd said.")
+}
+
+script DampPath_EventScript_Hafiz {
+    trainerbattle_single(TRAINER_HAFIZ_DAMP_PATH, DampPath_Text_HafizIntro, DampPath_Text_HafizDefeat)
+    if (defeated(TRAINER_ZUL_DAMP_PATH)) {
+        msgbox(format("I'm respraying the bike. White, so it looks honest."), MSGBOX_AUTOCLOSE)
+        end
+    }
+    msgbox(format("The damp's got into my paint. I'll never get it out."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text DampPath_Text_HafizIntro {
+    format("Two hundred, or you go home the long way. There isn't a long way!")
+}
+
+text DampPath_Text_HafizDefeat {
+    format("Fine. I hate it down here anyway.")
+}
+
+script DampPath_EventScript_Zul {
+    trainerbattle_single(TRAINER_ZUL_DAMP_PATH, DampPath_Text_ZulIntro, DampPath_Text_ZulDefeat, DampPath_EventScript_ZulBeaten)
+    msgbox(DampPath_Text_ZulStraight, MSGBOX_AUTOCLOSE)
+    end
+}
+
+text DampPath_Text_ZulIntro {
+    format("You again! We lost the tunnels because of you. Then the boss took the money and left us in a drain!\pWe've got to eat somehow. So we take a toll. What are you going to do about it?")
+}
+
+text DampPath_Text_ZulDefeat {
+    format("That's it. We're finished.")
+}

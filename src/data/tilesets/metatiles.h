@@ -825,3 +825,6 @@ const u16 gMetatileAttributes_Galangal[] = INCBIN_U16("data/tilesets/secondary/g
 
 const u16 gMetatiles_ChallengersCliff[] = INCBIN_U16("data/tilesets/secondary/challengers_cliff/metatiles.bin");
 const u16 gMetatileAttributes_ChallengersCliff[] = INCBIN_U16("data/tilesets/secondary/challengers_cliff/metatile_attributes.bin");
+
+const u16 gMetatiles_TosaRoutes[] = INCBIN_U16("data/tilesets/secondary/tosa_routes/metatiles.bin");
+const u16 gMetatileAttributes_TosaRoutes[] = INCBIN_U16("data/tilesets/secondary/tosa_routes/metatile_attributes.bin");

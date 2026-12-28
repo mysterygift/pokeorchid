@@ -707,6 +707,9 @@ gSpecials::
 	def_special NightSafari_StockFeeder
 	def_special HiddenGrotto_BufferText
 	def_special HiddenGrotto_Warp
+	def_special HiddenGrotto_BufferPokemon
+	def_special HiddenGrotto_SetCaught
+	def_special HiddenGrotto_WarpOut
 	def_special FarawayForest_OnTransition
 	def_special FarawayForest_Transform
 	def_special FarawayForest_Scatter

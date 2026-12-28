@@ -1,0 +1,7 @@
+// A Hidden Grotto in the Tosa Reserve: data/scripts/hidden_grotto.inc, src/hidden_grotto.c
+mapscripts EastTosaReserve3_Grotto_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: HiddenGrotto_EventScript_OnTransition
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_4, 0: HiddenGrotto_EventScript_FaceNorth
+    ]
+}
