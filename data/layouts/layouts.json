@@ -6691,10 +6691,10 @@
     {
       "id": "LAYOUT_MOONGROVE_MARSH",
       "name": "MoongroveMarsh_Layout",
-      "width": 40,
-      "height": 40,
+      "width": 70,
+      "height": 62,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_MoongroveMarsh",
       "border_filepath": "data/layouts/MoongroveMarsh/border.bin",
       "blockdata_filepath": "data/layouts/MoongroveMarsh/map.bin",
       "layout_version": "emerald"
@@ -10330,6 +10330,39 @@
       "secondary_tileset": "gTileset_AbandonedHouseInside",
       "border_filepath": "data/layouts/AbandonedManor_LockedRoom/border.bin",
       "blockdata_filepath": "data/layouts/AbandonedManor_LockedRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MOONGROVE_MARSH_SPRING_GROVE",
+      "name": "MoongroveMarsh_SpringGrove_Layout",
+      "width": 20,
+      "height": 15,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MoongroveMarsh",
+      "border_filepath": "data/layouts/MoongroveMarsh_SpringGrove/border.bin",
+      "blockdata_filepath": "data/layouts/MoongroveMarsh_SpringGrove/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MOONGROVE_MARSH_WRECK_GROVE",
+      "name": "MoongroveMarsh_WreckGrove_Layout",
+      "width": 20,
+      "height": 15,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MoongroveMarsh",
+      "border_filepath": "data/layouts/MoongroveMarsh_WreckGrove/border.bin",
+      "blockdata_filepath": "data/layouts/MoongroveMarsh_WreckGrove/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MOONGROVE_MARSH_HOLLOW_GROVE",
+      "name": "MoongroveMarsh_HollowGrove_Layout",
+      "width": 20,
+      "height": 15,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MoongroveMarsh",
+      "border_filepath": "data/layouts/MoongroveMarsh_HollowGrove/border.bin",
+      "blockdata_filepath": "data/layouts/MoongroveMarsh_HollowGrove/map.bin",
       "layout_version": "emerald"
     },
     {

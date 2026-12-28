@@ -801,6 +801,13 @@
 #define METATILE_MeteorFalls_CaveEntrance_Right   0x24F
 #define METATILE_MeteorFalls_CaveEntrance_Top     0x246
 
+// gTileset_MoongroveMarsh
+#define METATILE_MoongroveMarsh_Current_East   0x204
+#define METATILE_MoongroveMarsh_Current_North  0x201
+#define METATILE_MoongroveMarsh_Current_South  0x202
+#define METATILE_MoongroveMarsh_Current_West   0x203
+#define METATILE_MoongroveMarsh_Shoal          0x200
+
 // gTileset_Mossdeep
 #define METATILE_Mossdeep_Door              0x2A1
 #define METATILE_Mossdeep_Door_SpaceCenter  0x2ED

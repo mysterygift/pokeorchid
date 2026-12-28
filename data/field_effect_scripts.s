@@ -96,7 +96,7 @@ gFieldEffectScript_Humidify::
 	field_eff_end
 
 gFieldEffectScript_SnowDrift::
-	field_eff_loadfadedpal_callnative gSpritePalette_SnowDrift, FldEff_SnowDrift
+	field_eff_callnative FldEff_SnowDrift @ loads its own palette: snow or mud
 	field_eff_end
 
 gFieldEffectScript_ExclamationMarkIcon1::

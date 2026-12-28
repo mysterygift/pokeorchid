@@ -5576,22 +5576,32 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Aqua Jet
 - Swords Dance
 
-=== TRAINER_HAZIQ_ROUTE302 ===
-Name: Haziq
-Class: Youngster
-Pic: Youngster
+=== TRAINER_KELVIN_MARSH ===
+Name: Kelvin
+Class: Fisherman
+Pic: Fisherman
 Gender: Male
-Music: Male
+Music: Hiker
 Double Battle: No
 AI: Basic Trainer
 
-Skwovet
-Level: 12
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Barboach
+Level: 30
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Oblivious
+- Muddy Water
+- Magnitude
+- Amnesia
+- Aqua Tail
 
-Taillow
-Level: 12
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Quagsire
+Level: 31
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Water Absorb
+- Mud Bomb
+- Aqua Tail
+- Yawn
+- Amnesia
 
 === TRAINER_SULAIMAN ===
 Name: Sulaiman
@@ -5773,43 +5783,68 @@ Fraxure (M) @ Sitrus Berry
 Level: 33
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-=== TRAINER_ZHI_HAO_ROUTE302 ===
-Name: Zhi Hao
-Class: Bug Catcher
-Pic: Bug Catcher
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-Wurmple
-Level: 11
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Ledyba
-Level: 12
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Pineco
-Level: 12
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-=== TRAINER_NADIA_ROUTE302 ===
-Name: Nadia
-Class: Lass
-Pic: Lass
+=== TRAINER_SURIA_MARSH ===
+Name: Suria
+Class: Pkmn Ranger
+Pic: Pokemon Ranger F
 Gender: Female
-Music: Girl
+Music: Cool
 Double Battle: No
 AI: Basic Trainer
 
-Pidgey
-Level: 12
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Lombre
+Level: 31
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Rain Dish
+- Bubble Beam
+- Mega Drain
+- Fake Out
+- Nature Power
 
-Buneary
-Level: 13
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Yanma
+Level: 31
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Speed Boost
+- Air Slash
+- Ancient Power
+- Hypnosis
+- Uproar
+
+Croagunk
+Level: 32
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Dry Skin
+- Poison Jab
+- Sucker Punch
+- Revenge
+- Mud Bomb
+
+=== TRAINER_BAKAR_MARSH ===
+Name: Bakar
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+Palpitoad
+Level: 32
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Water Absorb
+- Mud Shot
+- Bubble Beam
+- Uproar
+- Aqua Ring
+
+Stunfisk
+Level: 33
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Static
+- Discharge
+- Mud Bomb
+- Bounce
+- Sucker Punch
 
 === TRAINER_UNCLE_SENG_ROUTE302 ===
 Name: Uncle Seng
@@ -22317,64 +22352,60 @@ Buneary
 Level: 20
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 
-=== TRAINER_SAWYER_2 ===
-Name: Sawyer
-Class: Hiker
-Pic: Hiker
+=== TRAINER_HAZIQ_ROUTE302 ===
+Name: Haziq
+Class: Youngster
+Pic: Youngster
 Gender: Male
-Music: Hiker
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Geodude
-Level: 26
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Skwovet
+Level: 12
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-Numel
-Level: 26
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Taillow
+Level: 12
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-=== TRAINER_SAWYER_3 ===
-Name: Sawyer
-Class: Hiker
-Pic: Hiker
+=== TRAINER_ZHI_HAO_ROUTE302 ===
+Name: Zhi Hao
+Class: Bug Catcher
+Pic: Bug Catcher
 Gender: Male
-Music: Hiker
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Machop
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Wurmple
+Level: 11
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-Numel
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Ledyba
+Level: 12
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-Graveler
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Pineco
+Level: 12
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-=== TRAINER_SAWYER_4 ===
-Name: Sawyer
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Hiker
+=== TRAINER_NADIA_ROUTE302 ===
+Name: Nadia
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Girl
 Double Battle: No
 AI: Basic Trainer
 
-Machop
-Level: 30
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Pidgey
+Level: 12
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-Numel
-Level: 30
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-Graveler
-Level: 30
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Buneary
+Level: 13
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 === TRAINER_SAWYER_5 ===
 Name: Sawyer

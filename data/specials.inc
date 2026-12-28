@@ -721,5 +721,7 @@ gSpecials::
 	def_special OrchidIntro_HidePlayer
 	def_special OrchidIntro_HopOffShip
 	def_special IsRotomNight
+	def_special MoongroveMarsh_ReadTide
+	def_special MoongroveMarsh_Flood
 	def_special IsRotomInParty
 	def_special ChooseRotomForAppliance, waitstate=1

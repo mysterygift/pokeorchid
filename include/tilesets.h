@@ -103,6 +103,7 @@ extern const struct Tileset gTileset_ChanguGym;
 extern const struct Tileset gTileset_BuraGymPrimary;
 extern const struct Tileset gTileset_BuraGym;
 extern const struct Tileset gTileset_MoongroveGym;
+extern const struct Tileset gTileset_MoongroveMarsh;
 extern const struct Tileset gTileset_KantuPeak;
 extern const struct Tileset gTileset_Desert;
 extern const struct Tileset gTileset_Pinestamp;

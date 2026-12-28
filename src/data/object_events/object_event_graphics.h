@@ -346,6 +346,7 @@ const u32 gFieldEffectObjectPic_SandDisguisePlaceholder[] = INCGFX_U32("graphics
 const u32 gFieldEffectObjectPic_HotSpringsWater[] = INCGFX_U32("graphics/field_effects/pics/hot_springs_water.png", ".4bpp");
 const u32 gFieldEffectObjectPic_SnowDrift[] = INCGFX_U32("graphics/field_effects/pics/snow_drift.png", ".4bpp"); // Orchid
 const u16 gFieldEffectPal_SnowDrift[] = INCGFX_U16("graphics/field_effects/palettes/snow_drift.pal", ".gbapal"); // Orchid
+const u16 gFieldEffectPal_MudDrift[] = INCGFX_U16("graphics/field_effects/palettes/mud_drift.pal", ".gbapal"); // Orchid
 const u16 gFieldEffectPal_Ash[] = INCGFX_U16("graphics/field_effects/palettes/ash.pal", ".gbapal");
 const u16 gFieldEffectPal_DustCloud[] = INCGFX_U16("graphics/field_effects/palettes/big_dust.pal", ".gbapal");
 const u32 gFieldEffectObjectPic_AshPuff[] = INCGFX_U32("graphics/field_effects/pics/ash_puff.png", ".4bpp", "-mwidth 2 -mheight 2");

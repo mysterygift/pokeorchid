@@ -18,6 +18,7 @@ LEGS = {'302': [((8, 14), [(34, 10), (59, 29)], 'DOWN', 'Route316')],
 
 def walks(n):
     def t(g):
+        badges(g, 8)                                                        # or the story's guards turn it back
         for tr in re.findall(r'(TRAINER_\w+_ROUTE_*%s)\s' % n, open(WT + '/include/constants/opponents.h').read()): const('opponents.h', [tr]); g.setflag(GP.TRAINER_FLAGS + C[tr])
         N = 'Route' + n; M = mk(N)
         for i, (start, stops, d, to) in enumerate(LEGS[n]):
@@ -34,8 +35,8 @@ def walks(n):
         if n == '305':
             g.warp_at(N, (2, 16)); g.rest(); g.walk(M, (0, 16)); g.cross('LEFT', 'GalangalForest', 'into the forest'); g.cross('RIGHT', N, 'and out')
     return t
-def fights(n): return lambda g: trainers(g, 'Route' + n, START[n])
-def things(n): return lambda g: (items(g, 'Route' + n, START[n]), talkers(g, 'Route' + n))
+def fights(n): return lambda g: (badges(g, 8), trainers(g, 'Route' + n, START[n]))
+def things(n): return lambda g: (badges(g, 8), items(g, 'Route' + n, START[n]), talkers(g, 'Route' + n))
 for n in START: globals()['t_walk' + n], globals()['t_fight' + n], globals()['t_things' + n] = walks(n), fights(n), things(n)
 
 

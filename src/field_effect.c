@@ -3387,7 +3387,7 @@ static void SurfFieldEffect_JumpOnSurfBlob(struct Task *task)
         gFieldEffectArguments[2] = gPlayerAvatar.objectEventId;
         objectEvent->fieldEffectSpriteId = FieldEffectStart(FLDEFF_SURF_BLOB);
         if (IsRowboatMap()) // Orchid: the moored boat is now the one the player is in (this sets FLAG_MOONGROVE_GYM_IN_BOAT)
-            RemoveObjectEventByLocalIdAndMap(LOCALID_MOONGROVE_GYM_BOAT, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+            RemoveObjectEventByLocalIdAndMap(GetRowboatLocalId(), gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
         task->tState++;
     }
 }

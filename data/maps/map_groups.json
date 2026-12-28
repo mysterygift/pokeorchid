@@ -31,6 +31,7 @@
     "gMapGroup_BuraTVStudio",
     "gMapGroup_MtBatok",
     "gMapGroup_AbandonedManor",
+    "gMapGroup_MoongroveMarsh",
     "gMapGroup_ReserveGrottos"
   ],
   "gMapGroup_TosaPortArea": [
@@ -904,6 +905,11 @@
     "AbandonedManor_Attic",
     "AbandonedManor_Cellar",
     "AbandonedManor_LockedRoom"
+  ],
+  "gMapGroup_MoongroveMarsh": [
+    "MoongroveMarsh_SpringGrove",
+    "MoongroveMarsh_WreckGrove",
+    "MoongroveMarsh_HollowGrove"
   ],
   "gMapGroup_ReserveGrottos": [
     "SouthTosaReserve2_Grotto",

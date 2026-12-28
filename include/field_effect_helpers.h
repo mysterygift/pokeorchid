@@ -41,6 +41,7 @@ void UpdateHotSpringsWaterFieldEffect(struct Sprite *sprite);
 void UpdateSnowDriftFieldEffect(struct Sprite *sprite);
 void UpdateRowboatFrontFieldEffect(struct Sprite *sprite);
 bool32 IsRowboatMap(void);
+u32 GetRowboatLocalId(void);
 void MoorRowboat(struct ObjectEvent *playerObj);
 void UpdateBubblesFieldEffect(struct Sprite *sprite);
 void UpdateSparkleFieldEffect(struct Sprite *sprite);

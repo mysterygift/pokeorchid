@@ -265,7 +265,7 @@
 #define TRAINER_TORRENT_NORTH_1             239 // G10: Torrent guard at the North Face cave, beside Haru (was TRAINER_CAMERON_2)
 #define TRAINER_TORRENT_NORTH_2             240 // G10: the other North Face guard (was TRAINER_CAMERON_3)
 #define TRAINER_TORRENT_RIMBA               241 // G10: the grunt still loyal to Matt in Rimba Wood (was TRAINER_CAMERON_4)
-#define TRAINER_HAZIQ_ROUTE302                      242  // Route 302 (was TRAINER_CAMERON_5)
+#define TRAINER_KELVIN_MARSH                242
 #define TRAINER_SULAIMAN                    243  // Resort boardwalk (was TRAINER_JACLYN)
 #define TRAINER_HANNAH                      244
 #define TRAINER_SAMANTHA                    245
@@ -274,8 +274,8 @@
 #define TRAINER_SWEE_KENG                   248  // Resort boardwalk (was TRAINER_ALEXIS)
 #define TRAINER_JACKI_1                     249
 #define TRAINER_HARU_KANTU_FALLS                    250  // Kantu Falls (was TRAINER_JACKI_2)
-#define TRAINER_ZHI_HAO_ROUTE302                    251  // Route 302 (was TRAINER_JACKI_3)
-#define TRAINER_NADIA_ROUTE302                      252  // Route 302 (was TRAINER_JACKI_4)
+#define TRAINER_SURIA_MARSH                 251
+#define TRAINER_BAKAR_MARSH                 252
 #define TRAINER_UNCLE_SENG_ROUTE302                 253  // Route 302 (was TRAINER_JACKI_5)
 #define TRAINER_WALTER_1                    254
 #define TRAINER_CHOI_STORY_DINESH           255  // Orchid: Tycoon Choi, part one. the ship (was TRAINER_MICAH)
@@ -859,9 +859,9 @@
 #define TRAINER_ZUL_DAMP_PATH                       833  // DampPath (was TRAINER_FERNANDO_3)
 #define TRAINER_BENEDICT_BATOK_TUNNEL               834  // Mt. Batok, the tunnel (was TRAINER_FERNANDO_4)
 #define TRAINER_LAILA_BATOK_TUNNEL                  835  // Mt. Batok, the tunnel (was TRAINER_FERNANDO_5)
-#define TRAINER_SAWYER_2                    836 // FREE
-#define TRAINER_SAWYER_3                    837 // FREE
-#define TRAINER_SAWYER_4                    838 // FREE
+#define TRAINER_HAZIQ_ROUTE302                      836  // Route 302 (was TRAINER_SAWYER_2)
+#define TRAINER_ZHI_HAO_ROUTE302                    837  // Route 302 (was TRAINER_SAWYER_3)
+#define TRAINER_NADIA_ROUTE302                      838  // Route 302 (was TRAINER_SAWYER_4)
 #define TRAINER_SAWYER_5                    839 // FREE
 #define TRAINER_GABRIELLE_2                 840 // FREE
 #define TRAINER_GABRIELLE_3                 841 // FREE

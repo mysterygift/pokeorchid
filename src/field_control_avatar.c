@@ -679,7 +679,7 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *position, u8 metat
     {
         // Orchid: the moored boat is down on the water, a lower elevation than the boards, so talking to it can't find it
         u32 objectEventId = GetObjectEventIdByPosition(position->x, position->y, 0);
-        if (objectEventId != OBJECT_EVENTS_COUNT && gObjectEvents[objectEventId].localId == LOCALID_MOONGROVE_GYM_BOAT)
+        if (objectEventId != OBJECT_EVENTS_COUNT && gObjectEvents[objectEventId].localId == GetRowboatLocalId())
             return MoongroveCity_Gym_EventScript_Boat;
         return NULL;
     }

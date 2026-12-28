@@ -1,16 +1,115 @@
-mapscripts MoongroveMarsh_MapScripts {}
-
-script MoongroveMarsh_EventScript_PlaceholderSign {
-    msgbox(format("Moongrove Marsh: marshlands and mangroves around Moongrove City. Great for fishing up elusive Pokémon, and haunting ghosts come out at night. Placeholder map."), MSGBOX_SIGN)
+// Moongrove Marsh: a mangrove labyrinth, crossed in the rowboat of Tork's Gym, with strong currents and tides (src/moongrove_marsh.c).
+// The tide's read on the way in and holds until the player leaves. The three groves are Hidden Grottos (src/hidden_grotto.c).
+// Art, maze and installer: dev_scripts/moongrove_marsh
+mapscripts MoongroveMarsh_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        special(MoongroveMarsh_ReadTide)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        special(MoongroveMarsh_Flood)
+    }
 }
 
-// --- route_people.py (generated) ---
+script MoongroveMarsh_EventScript_Boat {
+    lockall
+    msgbox(format("A little wooden rowboat, tied to a root.\pGet in?"), MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        dofieldeffect(FLDEFF_USE_SURF)
+        waitfieldeffect(FLDEFF_USE_SURF)
+    }
+    releaseall
+}
+
+script MoongroveMarsh_EventScript_Sign {
+    msgbox(format("Moongrove Marsh\pPlease bring the boat back."), MSGBOX_SIGN)
+}
+
+script MoongroveMarsh_EventScript_TideBoard {
+    lockall
+    msgbox(format("Tide table\pHigh water: 9 AM to 3 PM, and 9 PM to 3 AM.\nLow water: 3 to 9, morning and evening."), MSGBOX_DEFAULT)
+    if (flag(FLAG_TEMP_MARSH_LOW_TIDE)) {
+        msgbox(format("Underneath, somebody has chalked “OUT”."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Underneath, somebody has chalked “IN”."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
 
 script MoongroveMarsh_EventScript_Route1 {
-    msgbox(format("The catfish here are elusive. Tork says patience is everything."), MSGBOX_NPC)
+    lock
+    faceplayer
+    msgbox(format("The catfish here are elusive. Tork says patience is everything."), MSGBOX_DEFAULT)
+    if (flag(FLAG_TEMP_MARSH_LOW_TIDE)) {
+        msgbox(format("The water's out, so there's mud where I'd usually row. You can walk on it, if you don't mind losing a shoe."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("The water's in. There are places I can only get to when it's like this, and others only when it isn't."), MSGBOX_DEFAULT)
+    }
+    release
 }
 
 script MoongroveMarsh_EventScript_Route2 {
-    msgbox(format("Come back after dark… that's when the marsh ghosts come out to play."), MSGBOX_NPC)
+    lock
+    faceplayer
+    gettimeofday
+    if (var(VAR_0x8000) == TIME_NIGHT) {
+        msgbox(format("Listen. That's the marsh ghosts, out to play.\pThey come and go between the willows, where the leaves hang darkest."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Come back after dark… that's when the marsh ghosts come out to play."), MSGBOX_DEFAULT)
+    }
+    release
 }
-// --- end route_people.py ---
+
+script MoongroveMarsh_EventScript_Kelvin {
+    trainerbattle_single(TRAINER_KELVIN_MARSH, MoongroveMarsh_Text_KelvinIntro, MoongroveMarsh_Text_KelvinDefeat)
+    msgbox(MoongroveMarsh_Text_KelvinPost, MSGBOX_AUTOCLOSE)
+    end
+}
+
+script MoongroveMarsh_EventScript_Suria {
+    trainerbattle_single(TRAINER_SURIA_MARSH, MoongroveMarsh_Text_SuriaIntro, MoongroveMarsh_Text_SuriaDefeat)
+    msgbox(MoongroveMarsh_Text_SuriaPost, MSGBOX_AUTOCLOSE)
+    end
+}
+
+script MoongroveMarsh_EventScript_Bakar {
+    trainerbattle_single(TRAINER_BAKAR_MARSH, MoongroveMarsh_Text_BakarIntro, MoongroveMarsh_Text_BakarDefeat)
+    msgbox(MoongroveMarsh_Text_BakarPost, MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MoongroveMarsh_Text_KelvinIntro {
+    format("Nothing's biting. You'll have to do.")
+}
+
+text MoongroveMarsh_Text_KelvinDefeat {
+    format("Off the hook again.")
+}
+
+text MoongroveMarsh_Text_KelvinPost {
+    format("I've fished here for thirty years, and I still couldn't draw you a map.")
+}
+
+text MoongroveMarsh_Text_SuriaIntro {
+    format("You're a long way in. Show me you can get yourself out again.")
+}
+
+text MoongroveMarsh_Text_SuriaDefeat {
+    format("All right. I won't send out a search party.")
+}
+
+text MoongroveMarsh_Text_SuriaPost {
+    format("If you see a gap in the willows, look twice. Some of them go somewhere.")
+}
+
+text MoongroveMarsh_Text_BakarIntro {
+    format("I came in on foot when the water was out. Then it came back.")
+}
+
+text MoongroveMarsh_Text_BakarDefeat {
+    format("Sunk!")
+}
+
+text MoongroveMarsh_Text_BakarPost {
+    format("Somebody lent me this boat. They didn't say which way was out.")
+}

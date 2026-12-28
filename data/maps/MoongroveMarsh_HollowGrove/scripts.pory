@@ -1,0 +1,39 @@
+mapscripts MoongroveMarsh_HollowGrove_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_CAUGHT_MARSH_TREVENANT)) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_0, 0: MoongroveMarsh_HollowGrove_EventScript_FaceNorth
+    ]
+}
+
+script MoongroveMarsh_HollowGrove_EventScript_FaceNorth {
+    setvar(VAR_TEMP_0, 1)
+    turnobject(LOCALID_PLAYER, DIR_NORTH)
+}
+
+// There until it's caught: beaten or left, it's back the next time the player comes
+script MoongroveMarsh_HollowGrove_EventScript_Trevenant {
+    lock
+    faceplayer
+    msgbox(format("A dead tree, up to its knees in the mud. None of the others have grown near it.\pIt has one eye, and it's open."), MSGBOX_DEFAULT)
+    closemessage
+    playmoncry(SPECIES_TREVENANT, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_TREVENANT, 36)
+    dowildbattle
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_MARSH_TREVENANT)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_HOLLOW_GROVE_TREVENANT)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (!flag(FLAG_CAUGHT_MARSH_TREVENANT)) {
+        msgbox(format("There's no tree there now. There are no tracks, either."), MSGBOX_DEFAULT)
+    }
+    release
+}

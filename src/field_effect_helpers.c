@@ -1290,7 +1290,12 @@ static EWRAM_DATA u8 sRowboatFrontSpriteId = 0;
 
 bool32 IsRowboatMap(void)
 {
-    return gMapHeader.mapLayoutId == LAYOUT_MOONGROVE_CITY_GYM;
+    return gMapHeader.mapLayoutId == LAYOUT_MOONGROVE_CITY_GYM || gMapHeader.mapLayoutId == LAYOUT_MOONGROVE_MARSH;
+}
+
+u32 GetRowboatLocalId(void)
+{
+    return gMapHeader.mapLayoutId == LAYOUT_MOONGROVE_MARSH ? LOCALID_MOONGROVE_MARSH_BOAT : LOCALID_MOONGROVE_GYM_BOAT;
 }
 
 static bool32 IsRowboat(struct Sprite *sprite)
@@ -1351,10 +1356,10 @@ void MoorRowboat(struct ObjectEvent *playerObj)
     s16 y = playerObj->currentCoords.y;
 
     MoveCoords(GetOppositeDirection(playerObj->movementDirection), &x, &y);
-    SetObjEventTemplateCoords(LOCALID_MOONGROVE_GYM_BOAT, x - MAP_OFFSET, y - MAP_OFFSET);
-    SetObjEventTemplateMovementType(LOCALID_MOONGROVE_GYM_BOAT, playerObj->movementDirection == DIR_NORTH ? MOVEMENT_TYPE_FACE_UP : MOVEMENT_TYPE_FACE_DOWN);
+    SetObjEventTemplateCoords(GetRowboatLocalId(), x - MAP_OFFSET, y - MAP_OFFSET);
+    SetObjEventTemplateMovementType(GetRowboatLocalId(), playerObj->movementDirection == DIR_NORTH ? MOVEMENT_TYPE_FACE_UP : MOVEMENT_TYPE_FACE_DOWN);
     FlagClear(FLAG_MOONGROVE_GYM_IN_BOAT);
-    TrySpawnObjectEvent(LOCALID_MOONGROVE_GYM_BOAT, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+    TrySpawnObjectEvent(GetRowboatLocalId(), gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
 }
 
 #undef sBackSpriteId
@@ -2059,6 +2064,9 @@ static const u8 sSnowDriftLevels[] =
     [SNOW_DEPTH_VERY_DEEP] = 6, // 12 px: waist
 };
 
+extern const struct SpritePalette gSpritePalette_SnowDrift;
+extern const struct SpritePalette gSpritePalette_MudDrift;
+
 u32 FldEff_SnowDrift(void)
 {
     u32 i;
@@ -2083,6 +2091,12 @@ u32 FldEff_SnowDrift(void)
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
+        const struct SpritePalette *palette = objectEvent->currentMetatileBehavior == MB_MARSH_MUD ? &gSpritePalette_MudDrift : &gSpritePalette_SnowDrift;
+
+        // Lit like the ground it's part of: blended into the marsh's fog, as other effects are, it'd be a white bar
+        sprite->oam.paletteNum = LoadSpritePalette(palette);
+        SetPaletteColorMapType(sprite->oam.paletteNum + 16, COLOR_MAP_DARK_CONTRAST);
+        UpdateSpritePaletteWithWeather(sprite->oam.paletteNum, FALSE);
         sprite->coordOffsetEnabled = TRUE;
         sprite->oam.priority = gSprites[objectEvent->spriteId].oam.priority;
         sprite->sLocalId = gFieldEffectArguments[0];

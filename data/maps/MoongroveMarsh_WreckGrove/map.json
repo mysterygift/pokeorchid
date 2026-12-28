@@ -1,0 +1,77 @@
+{
+  "id": "MAP_MOONGROVE_MARSH_WRECK_GROVE",
+  "name": "MoongroveMarsh_WreckGrove",
+  "layout": "LAYOUT_MOONGROVE_MARSH_WRECK_GROVE",
+  "music": "MUS_PETALBURG_WOODS",
+  "region_map_section": "MAPSEC_MOONGROVE_MARSH",
+  "requires_flash": false,
+  "weather": "WEATHER_FOG_HORIZONTAL",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_WRECK_GROVE_DHELMISE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(DHELMISE)",
+      "x": 10,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MoongroveMarsh_WreckGrove_EventScript_Dhelmise",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 6,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_REAPER_CLOTH",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_WRECK_GROVE_REAPER_CLOTH"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ROWBOAT",
+      "x": 12,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MoongroveMarsh_WreckGrove_EventScript_Wreck",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 9,
+      "y": 14,
+      "elevation": 3,
+      "dest_map": "MAP_MOONGROVE_MARSH",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 10,
+      "y": 14,
+      "elevation": 3,
+      "dest_map": "MAP_MOONGROVE_MARSH",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "region": "REGION_HOENN"
+}
