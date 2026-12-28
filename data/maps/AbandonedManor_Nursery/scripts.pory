@@ -1,0 +1,27 @@
+mapscripts AbandonedManor_Nursery_MapScripts {}
+
+script AbandonedManor_Nursery_EventScript_Girl {
+    lockall
+    msgbox(format("“…ninety-seven. Ninety-eight. Ninety-nine.”\p“You're not hiding.”"), MSGBOX_DEFAULT)
+    closemessage
+    delay(40)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_MANOR_GIRL)
+    delay(80)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    delay(40)
+    msgbox(format("“A hundred.”"), MSGBOX_DEFAULT)
+    releaseall
+}
+
+script AbandonedManor_Nursery_EventScript_Bed {
+    msgbox(format("The bed's too short for the shape in it."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Nursery_EventScript_DollsHouse {
+    msgbox(format("A doll's house. It's this house. There's a light on in the study, and a doll in every room.\pOne of them's standing in the nursery."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Nursery_EventScript_Marks {
+    msgbox(format("A child's height, marked up the wall in pencil. It stops at seven years old.\pThere's one more mark, a long way above your head. It's dated today."), MSGBOX_SIGN)
+}

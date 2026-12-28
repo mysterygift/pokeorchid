@@ -1,0 +1,59 @@
+mapscripts AbandonedManor_Gallery_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_HIDE_MANOR_GALLERY_WOMAN)) {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_HIDE_MANOR_DINERS)) {
+            call(AbandonedManor_Gallery_Watch)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: AbandonedManor_Gallery_EventScript_Woman
+    ]
+}
+
+// She has her back to the stairs, and she doesn't walk
+script AbandonedManor_Gallery_EventScript_Woman {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    delay(50)
+    applymovement(LOCALID_MANOR_GALLERY_WOMAN, AbandonedManor_Gallery_Movement_Glide)
+    waitmovement(0)
+    removeobject(LOCALID_MANOR_GALLERY_WOMAN)
+    delay(30)
+    playse(SE_DOOR)
+    waitse
+    delay(20)
+    releaseall
+}
+
+movement AbandonedManor_Gallery_Movement_Glide {
+    lock_anim
+    walk_slow_right * 7
+    set_invisible
+    unlock_anim
+}
+
+script AbandonedManor_Gallery_EventScript_Portraits {
+    lockall
+    if (flag(FLAG_HIDE_MANOR_DINERS)) {
+        msgbox(format("You're sure the eyes were painted shut."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("A portrait. The eyes have been painted shut."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script AbandonedManor_Gallery_Watch {
+    setmetatile(4, 0, METATILE_AbandonedManor_Gallery_PortraitWatching_0, TRUE)
+    setmetatile(4, 1, METATILE_AbandonedManor_Gallery_PortraitWatching, TRUE)
+    setmetatile(8, 0, METATILE_AbandonedManor_Gallery_PortraitWatching_0, TRUE)
+    setmetatile(8, 1, METATILE_AbandonedManor_Gallery_PortraitWatching, TRUE)
+    setmetatile(12, 0, METATILE_AbandonedManor_Gallery_PortraitWatching_0, TRUE)
+    setmetatile(12, 1, METATILE_AbandonedManor_Gallery_PortraitWatching, TRUE)
+    setmetatile(16, 0, METATILE_AbandonedManor_Gallery_PortraitWatching_0, TRUE)
+    setmetatile(16, 1, METATILE_AbandonedManor_Gallery_PortraitWatching, TRUE)
+    return
+}

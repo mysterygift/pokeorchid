@@ -1,0 +1,21 @@
+mapscripts AbandonedManor_DrawingRoom_MapScripts {}
+
+script AbandonedManor_DrawingRoom_EventScript_Chair {
+    msgbox(format("An armchair under a dust sheet."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_DrawingRoom_EventScript_ChairSat {
+    msgbox(format("The dust sheet has settled round the shape of somebody sitting down.\pThere's nobody under it. The seat's warm."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_DrawingRoom_EventScript_Portrait {
+    msgbox(format("A wedding portrait. Only the bride has been painted. The groom's half is bare canvas."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_DrawingRoom_EventScript_Window {
+    msgbox(format("The window's been boarded up from the inside."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_DrawingRoom_EventScript_Drawers {
+    msgbox(format("Spectacles, dozens of pairs, all folded and all different."), MSGBOX_SIGN)
+}

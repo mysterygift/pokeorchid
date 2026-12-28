@@ -41,5 +41,6 @@ bool32 CheckPartyHasSpecies(enum Species);
 bool8 CutMoveRuinValleyCheck(void);
 bool8 IsCynthiaCafeRematchAvailable(void);
 void CutMoveOpenDottedHoleDoor(void);
+bool32 TryManorLockedDoor(u32 mapGroup, u32 mapNum);
 
 #endif // GUARD_FIELD_SPECIALS_H

@@ -1,0 +1,25 @@
+mapscripts AbandonedManor_BootRoom_MapScripts {}
+
+script AbandonedManor_BootRoom_EventScript_Mower {
+    lockall
+    msgbox(format("There's fresh grass on the lawnmower's blades. Nobody's cut the lawn here for years."), MSGBOX_DEFAULT)
+    specialvar(VAR_RESULT, IsRotomInParty)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Rotom is staring at the lawnmower. Let it in?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            setvar(VAR_0x8004, 5)
+            special(ChooseRotomForAppliance)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script AbandonedManor_BootRoom_EventScript_Shoes {
+    msgbox(format("Visitors' shoes, lined up in pairs. Some of them are very old."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_BootRoom_EventScript_ShoesWet {
+    msgbox(format("The last pair's still wet from outside. They're your size."), MSGBOX_SIGN)
+}

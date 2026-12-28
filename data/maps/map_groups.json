@@ -30,6 +30,7 @@
     "gMapGroup_MarlinCo",
     "gMapGroup_BuraTVStudio",
     "gMapGroup_MtBatok",
+    "gMapGroup_AbandonedManor",
     "gMapGroup_ReserveGrottos"
   ],
   "gMapGroup_TosaPortArea": [
@@ -884,6 +885,24 @@
     "MtBatok_Crevice",
     "MtBatok_Summit",
     "Route316"
+  ],
+  "gMapGroup_AbandonedManor": [
+    "AbandonedManor_DrawingRoom",
+    "AbandonedManor_Library",
+    "AbandonedManor_DiningRoom",
+    "AbandonedManor_Kitchen",
+    "AbandonedManor_Scullery",
+    "AbandonedManor_BootRoom",
+    "AbandonedManor_Ballroom",
+    "AbandonedManor_Gallery",
+    "AbandonedManor_MasterBedroom",
+    "AbandonedManor_Nursery",
+    "AbandonedManor_Bathroom",
+    "AbandonedManor_GuestRoom",
+    "AbandonedManor_Study",
+    "AbandonedManor_Attic",
+    "AbandonedManor_Cellar",
+    "AbandonedManor_LockedRoom"
   ],
   "gMapGroup_ReserveGrottos": [
     "SouthTosaReserve2_Grotto",

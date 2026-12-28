@@ -177,7 +177,7 @@ MAPS = [
     M('AbandonedHouse', TOSA, 'STR3 - STR4', '26-29', 'Haunted house from the early days of Tosa; lights seen from Moongrove at night.',
       land((26, 29),
            'RATICATE GASTLY ARIADOS SHUPPET DUSKULL MURKROW LITWICK SINISTEA PHANTUMP MISDREAVUS GREAVARD MIMIKYU',
-           'HAUNTER GASTLY SHUPPET DUSKULL LITWICK MISDREAVUS SINISTEA RATICATE PHANTUMP GREAVARD MIMIKYU ROTOM',
+           'HAUNTER GASTLY SHUPPET DUSKULL LITWICK MISDREAVUS SINISTEA RATICATE PHANTUMP GREAVARD MIMIKYU BANETTE',
            night_rate=25)),
 
     M('SouthTosaReserve4', TOSA, 'Abandoned House - Moongrove', '26-30 / surf 28', 'Mangrove fringe pond; invasive Paldean Wooper outcompete the natives. Lumewt hunt moths at night.',

@@ -30,6 +30,7 @@ ROOT = os.path.join(HERE, "..", "..")
 BLACK = (0, 0, 0)
 BACKDROP = (115, 197, 164)                               # what vanilla palettes keep in slot 0
 DOOR, COVERED, NORMAL = 0x60, 1, 0                       # MB_NON_ANIMATED_DOOR; METATILE_LAYER_TYPE_*
+SOUTH_ARROW, EAST_ARROW, WEST_ARROW = 0x65, 0x62, 0x63   # MB_*_ARROW_WARP
 DOOR_TILES = 496                                         # the game draws opening doors in the last tiles
 SHADE = {(213, 189, 131): (180, 139, 90), (180, 139, 90): (148, 106, 57), (148, 106, 57): (123, 82, 49),
          (205, 131, 123): (164, 98, 90), (164, 98, 90): (131, 74, 65)}                    # floorboards and carpet in shadow
@@ -152,6 +153,11 @@ def haunted_rows():
     rows += [(PLANKS, low, 0, COVERED) for _, low in stand] + [dark[1]]
     rows += [(WOOD[0], up, 0, COVERED) for up, _ in hang] + [(PLANKS, stand[k][0], 0, NORMAL) for k in (0, 2, 3, 4, 5)]
     return rows + [(WOOD[1], low, 0, COVERED) for _, low in hang]
+
+
+def ways():
+    """last of the inside set: basement floor that leads out at the foot of a room (the manor's cellar)"""
+    return [(FLOOR, None, SOUTH_ARROW, COVERED)]
 
 
 def outside():
@@ -288,7 +294,7 @@ def verify(folder, metas):
 
 
 if __name__ == "__main__":
-    for NAME, METAS in (("abandoned_house", outside()), ("abandoned_house_inside", inside() + haunted_rows())):
+    for NAME, METAS in (("abandoned_house", outside()), ("abandoned_house_inside", inside() + haunted_rows() + ways())):
         write(NAME, METAS, NAME.endswith("inside"))
         SHEET = verify(NAME, METAS)
         if len(sys.argv) > 1:

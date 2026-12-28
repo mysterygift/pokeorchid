@@ -1,0 +1,71 @@
+mapscripts AbandonedManor_Study_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_CAUGHT_ROTOM) && !flag(FLAG_TEMP_11)) {
+            specialvar(VAR_RESULT, IsRotomNight)
+            if (var(VAR_RESULT) == TRUE) {
+                setmetatile(5, 2, METATILE_AbandonedManor_Study_TV_On, TRUE)
+            }
+        }
+    }
+}
+
+// The set in the study. Rotom's in it on Thursday nights until it's caught (IsRotomNight, src/field_specials.c). Beaten or left, it's back the
+// next time the room's loaded on one of those nights. FLAG_TEMP_11: it's been fought since the player came in
+script AbandonedManor_Study_EventScript_TV {
+    lockall
+    if (flag(FLAG_CAUGHT_ROTOM)) {
+        specialvar(VAR_RESULT, IsRotomInParty)
+        if (var(VAR_RESULT) == TRUE) {
+            msgbox(format("Rotom is staring at the television. Call it out of whatever it's in?"), MSGBOX_YESNO)
+            if (var(VAR_RESULT) == YES) {
+                closemessage
+                setvar(VAR_0x8004, 0)
+                special(ChooseRotomForAppliance)
+                waitstate
+            }
+        } else {
+            msgbox(format("An old television. It isn't plugged in."), MSGBOX_DEFAULT)
+        }
+        releaseall
+        end
+    }
+    specialvar(VAR_RESULT, IsRotomNight)
+    if (var(VAR_RESULT) == FALSE || flag(FLAG_TEMP_11)) {
+        msgbox(format("An old television. It isn't plugged in."), MSGBOX_DEFAULT)
+        releaseall
+        end
+    }
+    setmetatile(5, 2, METATILE_AbandonedManor_Study_TV_On, TRUE)
+    special(DrawWholeMapView)
+    playse(SE_M_THUNDER_WAVE)
+    msgbox(format("The television isn't plugged in. It's on.\pSomething in the picture turns round."), MSGBOX_DEFAULT)
+    closemessage
+    playmoncry(SPECIES_ROTOM, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setflag(FLAG_TEMP_11)
+    setwildbattle(SPECIES_ROTOM, 32)
+    dowildbattle
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_ROTOM)
+    }
+    setmetatile(5, 2, METATILE_AbandonedManor_Study_TV_Off, TRUE)
+    special(DrawWholeMapView)
+    if (!flag(FLAG_CAUGHT_ROTOM)) {
+        msgbox(format("The picture shrinks to a dot and goes out."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script AbandonedManor_Study_EventScript_Log {
+    msgbox(format("A notebook, in a careful hand.\p“The set came on again after dark. Thursday, as always. I pulled the plug out in the spring.”"), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Study_EventScript_Chair {
+    msgbox(format("The chairs have been turned away from the television."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Study_EventScript_Shelves {
+    msgbox(format("Manuals for a fridge, an oven, a washing machine, a fan and a lawnmower. Somebody's underlined every mention of a noise."), MSGBOX_SIGN)
+}

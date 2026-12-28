@@ -120,6 +120,7 @@ extern const struct Tileset gTileset_ChanguTower;
 extern const struct Tileset gTileset_ChanguBase;
 extern const struct Tileset gTileset_AbandonedHouse;
 extern const struct Tileset gTileset_AbandonedHouseInside;
+extern const struct Tileset gTileset_AbandonedManor;
 extern const struct Tileset gTileset_TanobyDelta;
 extern const struct Tileset gTileset_UbeCity;
 extern const struct Tileset gTileset_General_Tiksi;

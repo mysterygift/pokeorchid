@@ -1,0 +1,23 @@
+mapscripts AbandonedManor_LockedRoom_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // whoever's in here looks familiar from behind
+        checkplayergender
+        if (var(VAR_RESULT) == MALE) {
+            setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL)
+        } else {
+            setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL)
+        }
+    }
+}
+
+script AbandonedManor_LockedRoom_EventScript_Tally {
+    msgbox(format("Tally marks, hundreds of them, in fives. The last five isn't finished."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_LockedRoom_EventScript_Wall {
+    msgbox(format("The plaster's cracked where somebody has been leaning on it. For years, by the look of it."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_LockedRoom_EventScript_Bolt {
+    msgbox(format("There used to be a door here. The bolt was on the inside."), MSGBOX_SIGN)
+}

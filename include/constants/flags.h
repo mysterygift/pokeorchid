@@ -240,9 +240,9 @@
 #define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_4   0xC5 // FREE
 #define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_5   0xC6 // FREE
 #define FLAG_RUSTURF_TUNNEL_OPENED           0xC7
-#define FLAG_RECEIVED_RED_SCARF              0xC8 // FREE
-#define FLAG_RECEIVED_BLUE_SCARF             0xC9 // FREE
-#define FLAG_RECEIVED_PINK_SCARF             0xCA // FREE
+#define FLAG_CAUGHT_ROTOM                    0xC8 // Abandoned House: the Rotom in the study's television (was FLAG_RECEIVED_RED_SCARF)
+#define FLAG_MANOR_ANSWERED_PHONE            0xC9 // Abandoned House: the telephone in the hall has rung (was FLAG_RECEIVED_BLUE_SCARF)
+#define FLAG_MANOR_READ_DIARY                0xCA // Abandoned House: the library's diary has been read (was FLAG_RECEIVED_PINK_SCARF)
 #define FLAG_RECEIVED_GREEN_SCARF            0xCB // FREE
 #define FLAG_RECEIVED_YELLOW_SCARF           0xCC // FREE
 #define FLAG_INTERACTED_WITH_STEVEN_SPACE_CENTER    0xCD // FREE
@@ -986,25 +986,25 @@
 #define FLAG_HIDE_CHAMPIONS_ROOM_BIRCH                              0x399
 #define FLAG_HIDE_ROUTE_110_RIVAL_ON_BIKE                           0x39A
 #define FLAG_HIDE_ROUTE_119_RIVAL_ON_BIKE                           0x39B
-#define FLAG_ITEM_ROUTE310_QUICK_CLAW                               0x39C // Orchid: item ball (was FLAG_HIDE_AQUA_HIDEOUT_GRUNTS)
+#define FLAG_HIDE_MANOR_HALL_GUEST                                  0x39C // Abandoned House: seen once, never again (was FLAG_HIDE_AQUA_HIDEOUT_GRUNTS)
 #define FLAG_HIDE_LILYCOVE_MOTEL_GAME_DESIGNERS                     0x39D
-#define FLAG_ITEM_ROUTE310_HYPER_POTION                             0x39E // Orchid: item ball (was FLAG_HIDE_MT_CHIMNEY_TEAM_AQUA)
-#define FLAG_ITEM_ROUTE310_RARE_CANDY                               0x39F // Orchid: item ball (was FLAG_HIDE_MT_CHIMNEY_TEAM_MAGMA)
+#define FLAG_HIDE_MANOR_DRAWING_ROOM_MAN                            0x39E // Abandoned House: seen once, never again (was FLAG_HIDE_MT_CHIMNEY_TEAM_AQUA)
+#define FLAG_HIDE_MANOR_DINERS                                      0x39F // Abandoned House: seen once, never again (was FLAG_HIDE_MT_CHIMNEY_TEAM_MAGMA)
 #define FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO                        0x3A0
 #define FLAG_HIDE_LAVARIDGE_TOWN_RIVAL                              0x3A1
 #define FLAG_HIDE_LAVARIDGE_TOWN_RIVAL_ON_BIKE                      0x3A2
 #define FLAG_HIDE_RUSTURF_TUNNEL_ROCK_1                             0x3A3
 #define FLAG_HIDE_RUSTURF_TUNNEL_ROCK_2                             0x3A4
-#define FLAG_ITEM_ROUTE310_ULTRA_BALL                               0x3A5 // Orchid: item ball (was FLAG_HIDE_FORTREE_CITY_HOUSE_4_WINGULL)
+#define FLAG_HIDE_MANOR_GALLERY_WOMAN                               0x3A5 // Abandoned House: seen once, never again (was FLAG_HIDE_FORTREE_CITY_HOUSE_4_WINGULL)
 #define FLAG_HIDE_MOSSDEEP_CITY_HOUSE_2_WINGULL                     0x3A6
 #define FLAG_HIDE_REGIROCK                                          0x3A7
 #define FLAG_HIDE_REGICE                                            0x3A8
 #define FLAG_HIDE_REGISTEEL                                         0x3A9
 #define FLAG_HIDE_METEOR_FALLS_TEAM_AQUA                            0x3AA
-#define FLAG_ITEM_ROUTE305_RAZOR_CLAW                               0x3AB // Orchid: item ball (was FLAG_HIDE_METEOR_FALLS_TEAM_MAGMA)
+#define FLAG_HIDE_MANOR_BEDROOM_PAIR                                0x3AB // Abandoned House: seen once, never again (was FLAG_HIDE_METEOR_FALLS_TEAM_MAGMA)
 #define FLAG_HIDE_DEWFORD_HALL_SLUDGE_BOMB_MAN                      0x3AC
-#define FLAG_ITEM_ROUTE305_PP_UP                                    0x3AD // Orchid: item ball (was FLAG_HIDE_SEAFLOOR_CAVERN_ENTRANCE_AQUA_GRUNT)
-#define FLAG_ITEM_ROUTE305_MAX_REVIVE                               0x3AE // Orchid: item ball (was FLAG_HIDE_METEOR_FALLS_1F_1R_COZMO)
+#define FLAG_HIDE_MANOR_NURSERY_GIRL                                0x3AD // Abandoned House: seen once, never again (was FLAG_HIDE_SEAFLOOR_CAVERN_ENTRANCE_AQUA_GRUNT)
+#define FLAG_HIDE_MANOR_LOCKED_ROOM_FIGURE                          0x3AE // Abandoned House: seen once, never again (was FLAG_HIDE_METEOR_FALLS_1F_1R_COZMO)
 #define FLAG_ITEM_ROUTE305_FULL_HEAL                                0x3AF // Orchid: item ball (was FLAG_HIDE_AQUA_HIDEOUT_B2F_SUBMARINE_SHADOW)
 #define FLAG_HIDE_ROUTE_128_ARCHIE                                  0x3B0
 #define FLAG_HIDE_ROUTE_128_MAXIE                                   0x3B1
@@ -1048,20 +1048,20 @@
 #define FLAG_HIDE_RUSTURF_TUNNEL_WANDA                              0x3D7
 #define FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WANDA                0x3D8
 #define FLAG_HIDE_ROUTE_120_KECLEON_2                               0x3D9 // FREE
-#define FLAG_HIDE_ROUTE_120_KECLEON_3                               0x3DA // FREE
-#define FLAG_HIDE_ROUTE_120_KECLEON_4                               0x3DB // FREE
-#define FLAG_HIDE_ROUTE_120_KECLEON_5                               0x3DC // FREE
-#define FLAG_HIDE_ROUTE_119_KECLEON_1                               0x3DD // FREE
-#define FLAG_HIDE_ROUTE_119_KECLEON_2                               0x3DE // FREE
+#define FLAG_ITEM_ROUTE305_MAX_REVIVE                               0x3DA // Orchid: item ball (was FLAG_HIDE_ROUTE_120_KECLEON_3)
+#define FLAG_ITEM_ROUTE305_PP_UP                                    0x3DB // Orchid: item ball (was FLAG_HIDE_ROUTE_120_KECLEON_4)
+#define FLAG_ITEM_ROUTE305_RAZOR_CLAW                               0x3DC // Orchid: item ball (was FLAG_HIDE_ROUTE_120_KECLEON_5)
+#define FLAG_ITEM_ROUTE310_ULTRA_BALL                               0x3DD // Orchid: item ball (was FLAG_HIDE_ROUTE_119_KECLEON_1)
+#define FLAG_ITEM_ROUTE310_RARE_CANDY                               0x3DE // Orchid: item ball (was FLAG_HIDE_ROUTE_119_KECLEON_2)
 #define FLAG_HIDE_SOUTH_TOSA_RESERVE_BOY                                     0x3DF
 #define FLAG_HIDE_WEATHER_INSTITUTE_2F_AQUA_GRUNT_M                 0x3E0
-#define FLAG_HIDE_LILYCOVE_POKEMON_CENTER_CONTEST_LADY_MON          0x3E1 // FREE
+#define FLAG_ITEM_ROUTE310_HYPER_POTION                             0x3E1 // Orchid: item ball (was FLAG_HIDE_LILYCOVE_POKEMON_CENTER_CONTEST_LADY_MON)
 #define FLAG_HIDE_MT_CHIMNEY_LAVA_COOKIE_LADY                       0x3E2
 #define FLAG_HIDE_PETALBURG_CITY_SCOTT                              0x3E3
 #define FLAG_HIDE_SOOTOPOLIS_CITY_RAYQUAZA                          0x3E4
 #define FLAG_HIDE_SOOTOPOLIS_CITY_KYOGRE                            0x3E5
 #define FLAG_HIDE_SOOTOPOLIS_CITY_GROUDON                           0x3E6
-#define FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT                0x3E7 // FREE
+#define FLAG_ITEM_ROUTE310_QUICK_CLAW                               0x3E7 // Orchid: item ball (was FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT)
 
 // Item Ball Flags
 #define FLAG_ITEM_SOUTH_TOSA_RESERVE_POTION                         0x3E8 // South Tosa Reserve item ball (west bank)
