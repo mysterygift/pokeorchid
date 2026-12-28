@@ -12,7 +12,7 @@ script Route302_EventScript_Route2 {
 // --- end route_people.py ---
 
 script Route302_EventScript_ShelfHiker {
-    msgbox(format("I went into the tunnel down there, and I came out up here. There's more to that mountain than the way through."), MSGBOX_NPC)
+    msgbox(format("I crossed the lake inside the mountain, and I came out up here. There's more to Mt. Batok than the way through."), MSGBOX_NPC)
 }
 
 script Route302_EventScript_Haziq {

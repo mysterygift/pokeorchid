@@ -198,7 +198,7 @@ def t_gateroads(g):
         g.idle(); log(not g.busy() and (not g.at(n) or (g.pos()[ax] - far[ax]) * s <= -3), '  and coming back with %d, nobody stops you: %s' % (need - 1, g.pos()[:2]))
 def t_surfaide(g): talkers(g, 'SenokoCity')
 
-# Route 302's upper shelf: nothing inside Mt. Batok comes out on it yet, so the Hard Stone and the hiker are tried from the shelf itself
+# Route 302's upper shelf is reached through Mt. Batok 1F, by Surf (t_shelf); here the TM and the hiker are tried from the shelf itself
 def t_things302(g):
     n = len([o for o in mk('Route302').j['object_events'] if 'ITEM_BALL' in o['graphics_id'] and (o['x'], o['y']) != (85, 10)]); O = P4.GP.DIRS
     keep = P4.mk
@@ -207,8 +207,26 @@ def t_things302(g):
     P4.mk = mk_
     try: items(g, 'Route302', START['302']); talkers(g, 'Route302')
     finally: P4.mk = keep
-    for x, y, w in ((85, 10, 'Hard Stone'), (81, 9, 'hiker')):
+    for x, y, w in ((85, 10, 'TM'), (81, 9, 'hiker')):
         M = mk('Route302'); (dx, dy), d = next(((a, b), d) for (a, b), d in O.items() if not M.cell(x - a, y - b)[0]); g.warp_at('Route302', (x - dx, y - dy)); g.rest(); g.e.frames(20); g.face(d); said = g.talk(); log(bool(said), 'on the shelf, the %s: %s' % (w, said[:80])); g.idle()
+
+def t_shelf(g):
+    """Mt. Batok 1F's top-left chamber, over the upper lake, and out on Route 302's shelf; and back the same way"""
+    A = 'MtBatok_1F'; M = mk(A); g.party_moves(0, [MV['SURF']])
+    badges(g, 4); g.warp_at(A, (33, 11)); g.rest(); g.walk(M, (31, 11)); g.face('LEFT'); g.press('A', after=60); g.idle(); g.step('LEFT'); log(g.pos()[0] == 31, 'four Badges: the lake stops you, at %s' % (g.pos()[:2],)); badges(g, 8)
+    g.warp_at(A, (33, 11)); g.rest(); log(g.walk(M, (31, 11)), 'to the upper lake'); g.face('LEFT'); g.press('A', after=60)
+    for _ in range(20):
+        if not g.busy(): break
+        g.press('A', after=40)
+    g.e.frames(60)
+    for _ in range(14):
+        if g.pos()[0] <= 20: break
+        g.step('LEFT')
+    log(g.pos()[0] <= 21, '  over it by Surf, at %s' % (g.pos()[:2],)); log(g.walk(M, (15, 13)), '  to the way out'); shot(g, 'shelf_in')
+    g.step('DOWN'); g.cross('DOWN', 'Route302', '  out on the shelf'); shot(g, 'shelf_out'); N = mk('Route302')
+    log(g.walk(N, (84, 10)), '  beside the TM'); g.face('RIGHT'); said = g.talk(); log('TM' in said and g.flag(GP.measure(['FLAG_ITEM_ROUTE302_TM_EARTHQUAKE'])[0]), '  %s' % said[:60]); g.idle()
+    log(g.walk(N, (82, 9)), '  beside the hiker'); g.face('LEFT'); log(bool(g.talk()), '  who has something to say'); g.idle()
+    log(g.walk(N, (84, 9)), '  back to the hole'); g.cross('UP', A, '  and in'); log(g.walk(M, (18, 11)), '  and not shut in, at %s' % (g.pos()[:2],))
 
 
 

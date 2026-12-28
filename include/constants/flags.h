@@ -1228,7 +1228,7 @@
 #define FLAG_ITEM_CHALLENGERS_TRAIL_1F_MAX_REPEL 0x489 // Challenger's Trail 1F (was FLAG_ITEM_ROUTE_115_PP_UP)
 #define FLAG_ITEM_CHALLENGERS_TRAIL_2F_PP_UP 0x48A // Challenger's Trail 2F (was FLAG_ITEM_ARTISAN_CAVE_B1F_HP_UP)
 #define FLAG_ITEM_CHALLENGERS_TRAIL_2F_FULL_RESTORE 0x48B // Challenger's Trail 2F (was FLAG_ITEM_ARTISAN_CAVE_1F_CARBOS)
-#define FLAG_ITEM_ROUTE302_HARD_STONE                               0x48C // Orchid: item ball (was FLAG_ITEM_MAGMA_HIDEOUT_2F_2R_MAX_ELIXIR)
+#define FLAG_ITEM_ROUTE302_TM_EARTHQUAKE                            0x48C // Orchid: item ball (was FLAG_ITEM_MAGMA_HIDEOUT_2F_2R_MAX_ELIXIR)
 #define FLAG_ITEM_ROUTE302_GREAT_BALL                               0x48D // Orchid: item ball (was FLAG_ITEM_MAGMA_HIDEOUT_2F_2R_FULL_RESTORE)
 #define FLAG_ITEM_ROUTE302_POTION                                   0x48E // Orchid: item ball (was FLAG_ITEM_MAGMA_HIDEOUT_3F_1R_NUGGET)
 #define FLAG_ITEM_ROUTE302_QUICK_BALL                               0x48F // Orchid: item ball (was FLAG_ITEM_MAGMA_HIDEOUT_3F_2R_PP_MAX)

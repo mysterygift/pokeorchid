@@ -769,6 +769,8 @@ count and prints what opens; run it again after changing a map join, a gatehouse
   go: the sages want the fourth, the Rangers the third, and Mt. Batok's east side the fifth. The tunnel is that road.
 - A guard lets you by with their Badge or any later one. The Senoko and Juran guards also let by anybody who has already
   been to that city, so an old save isn't held up. Nobody is stopped coming back the other way.
+- **Route 302's upper shelf** is for coming back to: over the upper lake in Mt. Batok 1F by Surf, and out of the top-left
+  chamber. TM26 Earthquake lies there (the owner, 28 December).
 - **Palm's aide with Surf** stood in a Senoko gatehouse that no door led to any more. The aide now waits inside Senoko
   City, by the road from the Reserve.
 

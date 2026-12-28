@@ -65,9 +65,9 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_HARD_STONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_EARTHQUAKE",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_ROUTE302_HARD_STONE"
+      "flag": "FLAG_ITEM_ROUTE302_TM_EARTHQUAKE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
@@ -258,8 +258,8 @@
       "x": 84,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE302",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_MT_BATOK_1F",
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],

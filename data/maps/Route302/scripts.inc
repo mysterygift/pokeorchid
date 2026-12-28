@@ -100,9 +100,9 @@ Route302_EventScript_Route2_Text_0:
 
 Route302_EventScript_ShelfHiker_Text_0:
 # 15 "data/maps/Route302/scripts.pory"
-	.string "I went into the tunnel down there, and I\n"
-	.string "came out up here. There's more to that\l"
-	.string "mountain than the way through.$"
+	.string "I crossed the lake inside the mountain,\n"
+	.string "and I came out up here. There's more to\l"
+	.string "Mt. Batok than the way through.$"
 
 Route302_EventScript_Haziq_Text_0:
 # 20 "data/maps/Route302/scripts.pory"
