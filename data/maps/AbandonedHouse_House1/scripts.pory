@@ -1,9 +1,74 @@
-mapscripts AbandonedHouse_House1_MapScripts {}
+// The manor's hall (dev_scripts/abandoned_house_tileset/manor.py). FLAG_HIDE_MANOR_* people are seen once and never again
+mapscripts AbandonedHouse_House1_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // the telephone starts after the girl in the nursery has finished counting
+        if (flag(FLAG_HIDE_MANOR_NURSERY_GIRL) && !flag(FLAG_MANOR_ANSWERED_PHONE)) {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: AbandonedHouse_House1_EventScript_PhoneRings
+    ]
+}
+
+script AbandonedHouse_House1_EventScript_PhoneRings {
+    lockall
+    setvar(VAR_TEMP_1, 2)
+    delay(40)
+    playse(SE_PIN)
+    delay(16)
+    playse(SE_PIN)
+    delay(50)
+    playse(SE_PIN)
+    delay(16)
+    playse(SE_PIN)
+    waitse
+    msgbox(format("The telephone in the hall is ringing."), MSGBOX_DEFAULT)
+    releaseall
+}
 
 script AbandonedHouse_House1_EventScript_Npc1 {
+    // gone the next time the hall's loaded
+    setflag(FLAG_HIDE_MANOR_HALL_GUEST)
     msgbox(format("…Hello? Is someone there?\p…Oh. It's only you. I thought I heard footsteps upstairs. There is no upstairs."), MSGBOX_NPC)
 }
 
 script AbandonedHouse_House1_EventScript_Npc2 {
     msgbox(format("…\p(It stares at you without blinking.)"), MSGBOX_NPC)
+}
+
+script AbandonedHouse_House1_EventScript_Clock {
+    msgbox(format("The clock's stopped. The pendulum is still swinging."), MSGBOX_SIGN)
+}
+
+script AbandonedHouse_House1_EventScript_VisitorsBook {
+    lockall
+    if (flag(FLAG_HIDE_MANOR_DINERS)) {
+        msgbox(format("The visitors' book. There's a new name at the bottom of the page: {PLAYER}.\pIt's your handwriting."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("A visitors' book. One name for every night, going back years.\pThere's a column for the day each guest left. Nobody has filled it in."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script AbandonedHouse_House1_EventScript_Telephone {
+    lockall
+    if (var(VAR_TEMP_1) == 2) {
+        setvar(VAR_TEMP_1, 0)
+        setflag(FLAG_MANOR_ANSWERED_PHONE)
+        msgbox(format("You pick it up. Somebody's breathing on the other end.\p“…Hello? Is someone there?”\pIt's your voice."), MSGBOX_DEFAULT)
+        delay(30)
+        msgbox(format("The line's dead. The cord was cut a long time ago. There's dust on the end of it."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("A telephone. Its cord's been cut, and there's dust on the end of it."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script AbandonedHouse_House1_EventScript_Portrait {
+    msgbox(format("A portrait of the master of the house. He looks as if he's trying to remember who you are."), MSGBOX_SIGN)
+}
+
+script AbandonedHouse_House1_EventScript_Hole {
+    msgbox(format("The boards have given way. It's a long way down to where the cellar ought to be."), MSGBOX_SIGN)
 }

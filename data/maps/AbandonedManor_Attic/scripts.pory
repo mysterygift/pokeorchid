@@ -1,0 +1,29 @@
+mapscripts AbandonedManor_Attic_MapScripts {}
+
+script AbandonedManor_Attic_EventScript_Fan {
+    lockall
+    msgbox(format("The electric fan's still turning, very slowly, as if somebody's only just switched it off."), MSGBOX_DEFAULT)
+    specialvar(VAR_RESULT, IsRotomInParty)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Rotom is staring at the fan. Let it in?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            setvar(VAR_0x8004, 4)
+            special(ChooseRotomForAppliance)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script AbandonedManor_Attic_EventScript_Suitcases {
+    msgbox(format("Guests' suitcases. None of them has been collected."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Attic_EventScript_Wardrobe {
+    msgbox(format("It's locked. Something inside leans against the door when you do."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Attic_EventScript_Chair {
+    msgbox(format("An armchair, facing the stairs."), MSGBOX_SIGN)
+}

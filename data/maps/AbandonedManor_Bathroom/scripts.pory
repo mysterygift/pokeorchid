@@ -1,0 +1,13 @@
+mapscripts AbandonedManor_Bathroom_MapScripts {}
+
+script AbandonedManor_Bathroom_EventScript_Bath {
+    msgbox(format("The bath's full to the brim. The water's still warm."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Bathroom_EventScript_Basin {
+    msgbox(format("Four toothbrushes. One of them's new."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Bathroom_EventScript_Mirror {
+    msgbox(format("The mirror's steamed up. Somebody has wiped a patch clear, at about the height of a child."), MSGBOX_SIGN)
+}

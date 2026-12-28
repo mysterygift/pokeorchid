@@ -5,6 +5,21 @@
 #define METATILE_AbandonedHouseInside_TV_Off  0x330
 #define METATILE_AbandonedHouseInside_TV_On   0x331
 
+// gTileset_AbandonedManor
+#define METATILE_AbandonedManor_DiningRoom_Stain_0           0x2D6
+#define METATILE_AbandonedManor_DiningRoom_Stain_1           0x2D7
+#define METATILE_AbandonedManor_DiningRoom_Stain_2           0x2D8
+#define METATILE_AbandonedManor_DiningRoom_Stain_3           0x2D9
+#define METATILE_AbandonedManor_DiningRoom_Stain_4           0x2DA
+#define METATILE_AbandonedManor_DiningRoom_Stain_5           0x2DB
+#define METATILE_AbandonedManor_Gallery_PortraitWatching     0x2C0
+#define METATILE_AbandonedManor_Gallery_PortraitWatching_0   0x2EE
+#define METATILE_AbandonedManor_Library_BookcaseWatching     0x2D5
+#define METATILE_AbandonedManor_Library_BookcaseWatching_0   0x2D4
+#define METATILE_AbandonedManor_Study_TV_Off                 0x304
+#define METATILE_AbandonedManor_Study_TV_On                  0x305
+#define METATILE_AbandonedManor_Study_TV_On_0                0x303
+
 // gTileset_BattleArena
 #define METATILE_BattleArena_Door  0x21B
 

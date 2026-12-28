@@ -10144,6 +10144,193 @@
       "border_filepath": "data/layouts/Route316/border.bin",
       "blockdata_filepath": "data/layouts/Route316/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_HOUSE_HOUSE1",
+      "name": "AbandonedHouse_House1_Layout",
+      "width": 17,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedHouse_House1/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedHouse_House1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_DRAWING_ROOM",
+      "name": "AbandonedManor_DrawingRoom_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_DrawingRoom/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_DrawingRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_LIBRARY",
+      "name": "AbandonedManor_Library_Layout",
+      "width": 15,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_Library/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_Library/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_DINING_ROOM",
+      "name": "AbandonedManor_DiningRoom_Layout",
+      "width": 13,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_DiningRoom/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_DiningRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_KITCHEN",
+      "name": "AbandonedManor_Kitchen_Layout",
+      "width": 11,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_Kitchen/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_Kitchen/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_SCULLERY",
+      "name": "AbandonedManor_Scullery_Layout",
+      "width": 8,
+      "height": 7,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_Scullery/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_Scullery/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_BOOT_ROOM",
+      "name": "AbandonedManor_BootRoom_Layout",
+      "width": 8,
+      "height": 7,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_BootRoom/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_BootRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_BALLROOM",
+      "name": "AbandonedManor_Ballroom_Layout",
+      "width": 19,
+      "height": 13,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_Ballroom/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_Ballroom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_GALLERY",
+      "name": "AbandonedManor_Gallery_Layout",
+      "width": 21,
+      "height": 6,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_Gallery/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_Gallery/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_MASTER_BEDROOM",
+      "name": "AbandonedManor_MasterBedroom_Layout",
+      "width": 11,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_MasterBedroom/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_MasterBedroom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_NURSERY",
+      "name": "AbandonedManor_Nursery_Layout",
+      "width": 10,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_Nursery/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_Nursery/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_BATHROOM",
+      "name": "AbandonedManor_Bathroom_Layout",
+      "width": 8,
+      "height": 7,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_Bathroom/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_Bathroom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_GUEST_ROOM",
+      "name": "AbandonedManor_GuestRoom_Layout",
+      "width": 9,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_GuestRoom/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_GuestRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_STUDY",
+      "name": "AbandonedManor_Study_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_Study/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_Study/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_ATTIC",
+      "name": "AbandonedManor_Attic_Layout",
+      "width": 15,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedManor",
+      "border_filepath": "data/layouts/AbandonedManor_Attic/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_Attic/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_CELLAR",
+      "name": "AbandonedManor_Cellar_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedHouseInside",
+      "border_filepath": "data/layouts/AbandonedManor_Cellar/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_Cellar/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABANDONED_MANOR_LOCKED_ROOM",
+      "name": "AbandonedManor_LockedRoom_Layout",
+      "width": 9,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AbandonedHouseInside",
+      "border_filepath": "data/layouts/AbandonedManor_LockedRoom/border.bin",
+      "blockdata_filepath": "data/layouts/AbandonedManor_LockedRoom/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

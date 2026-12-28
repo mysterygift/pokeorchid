@@ -6980,6 +6980,48 @@ bool32 TryMultichoiceFormChange(u8 taskId)
     }
 }
 
+// Orchid: Rotom and the appliances in the Abandoned House. The same change as the Rotom Catalog, with the appliance already chosen:
+// gSpecialVar_0x8004 is the catalog's number for it, 0 (out of them all) to 5
+static void ItemUseCB_ManorAppliance(u8 taskId, TaskFunc task)
+{
+    PlaySE(SE_SELECT);
+    gSpecialVar_Result = gSpecialVar_0x8004;
+    gSpecialVar_0x8000 = gSpecialVar_0x8004 == 0 ? ROTOM_BASE_MOVE : sRotomFormChangeMoves[gSpecialVar_0x8004 - 1];
+    TryMultichoiceFormChange(taskId);
+}
+
+static void Task_ChooseRotomForAppliance(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        gSpecialVar_ItemId = ITEM_ROTOM_CATALOG;
+        gItemUseCB = ItemUseCB_ManorAppliance;
+        InitPartyMenu(PARTY_MENU_TYPE_FIELD, PARTY_LAYOUT_SINGLE, PARTY_ACTION_USE_ITEM, FALSE, PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, CB2_ReturnToFieldContinueScriptPlayMapMusic);
+        DestroyTask(taskId);
+    }
+}
+
+void ChooseRotomForAppliance(void)
+{
+    LockPlayerFieldControls();
+    FadeScreen(FADE_TO_BLACK, 0);
+    CreateTask(Task_ChooseRotomForAppliance, 10);
+}
+
+bool8 IsRotomInParty(void)
+{
+    u32 i;
+
+    for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+    {
+        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG);
+        if (species != SPECIES_EGG && GET_BASE_SPECIES_ID(species) == SPECIES_ROTOM)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static void CursorCb_CatalogBulb(u8 taskId)
 {
     gSpecialVar_Result = 0;

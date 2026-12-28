@@ -141,6 +141,7 @@ static void ObjectEventExecHeldMovementAction(struct ObjectEvent *, struct Sprit
 static void UpdateObjectEventSpriteAnimPause(struct ObjectEvent *, struct Sprite *);
 static bool8 IsCoordOutsideObjectEventMovementRange(struct ObjectEvent *, s16, s16);
 static bool8 DoesObjectCollideWithObjectAt(struct ObjectEvent *, s16, s16);
+static bool32 HasDrifterGone(struct ObjectEvent *);
 static void UpdateObjectEventOffscreen(struct ObjectEvent *, struct Sprite *);
 static void UpdateObjectEventSpriteVisibility(struct ObjectEvent *, struct Sprite *);
 static void ObjectEventUpdateMetatileBehaviors(struct ObjectEvent *);
@@ -360,6 +361,8 @@ static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
     [MOVEMENT_TYPE_APPROACH_PLAYER_OWE] = MovementType_OverworldWildEncounter_ApproachPlayer,
     [MOVEMENT_TYPE_DESPAWN_OWE] = MovementType_OverworldWildEncounter_Despawn,
     [MOVEMENT_TYPE_COPY_PLAYER_MIRROR] = MovementType_CopyPlayer,
+    [MOVEMENT_TYPE_DRIFT] = MovementType_Drift,
+    [MOVEMENT_TYPE_DRIFT_FACE_UP] = MovementType_Drift,
 };
 
 static const bool8 sMovementTypeHasRange[NUM_MOVEMENT_TYPES] = {
@@ -496,6 +499,8 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
     [MOVEMENT_TYPE_APPROACH_PLAYER_OWE] = DIR_SOUTH,
     [MOVEMENT_TYPE_DESPAWN_OWE] = DIR_SOUTH,
     [MOVEMENT_TYPE_COPY_PLAYER_MIRROR] = DIR_NORTH,
+    [MOVEMENT_TYPE_DRIFT] = DIR_SOUTH,
+    [MOVEMENT_TYPE_DRIFT_FACE_UP] = DIR_NORTH,
 };
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -6182,6 +6187,88 @@ bool8 MovementType_Invisible_Step2(struct ObjectEvent *objectEvent, struct Sprit
     return FALSE;
 }
 
+// Orchid: the figures in the Abandoned House (dev_scripts/abandoned_house_tileset/manor.py). They keep whichever way they first
+// faced and never take a step. Nobody gets within two cells of one: it goes, and can be walked through. With a flag it's hidden
+// for good; without one it's back when its map is next loaded, or once it has been off the screen.
+#define DRIFTER_SHYNESS 2
+
+static bool32 IsDrifter(struct ObjectEvent *objectEvent)
+{
+    return objectEvent->movementType == MOVEMENT_TYPE_DRIFT || objectEvent->movementType == MOVEMENT_TYPE_DRIFT_FACE_UP;
+}
+
+static bool32 HasDrifterGone(struct ObjectEvent *objectEvent)
+{
+    return IsDrifter(objectEvent) && objectEvent->invisible;
+}
+
+static void DrifterLeaveIfPlayerNear(struct ObjectEvent *objectEvent)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 flag;
+
+    if (objectEvent->invisible
+     || abs(objectEvent->currentCoords.x - player->currentCoords.x) + abs(objectEvent->currentCoords.y - player->currentCoords.y) > DRIFTER_SHYNESS)
+        return;
+
+    objectEvent->invisible = TRUE;
+    flag = GetObjectEventFlagIdByObjectEventId(objectEvent - gObjectEvents);
+    if (flag != 0)
+        FlagSet(flag);
+}
+
+static bool32 CanDriftTo(struct ObjectEvent *objectEvent, enum Direction direction)
+{
+    s16 x = objectEvent->currentCoords.x, y = objectEvent->currentCoords.y;
+
+    MoveCoords(direction, &x, &y);
+    // unlike the usual range check, 0 means it stays on its line
+    return abs(x - objectEvent->initialCoords.x) <= objectEvent->range.rangeX
+        && abs(y - objectEvent->initialCoords.y) <= objectEvent->range.rangeY
+        && !DoesObjectCollideWithObjectAt(objectEvent, x, y);
+}
+
+static u8 MovementType_Drift_Callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    enum Direction direction;
+
+    DrifterLeaveIfPlayerNear(objectEvent);
+    switch (sprite->sTypeFuncId)
+    {
+    case 0:
+        ClearObjectEventMovement(objectEvent, sprite);
+        objectEvent->inanimate = TRUE; // no step animation
+        objectEvent->facingDirectionLocked = TRUE;
+        sprite->sTypeFuncId = 1;
+        // fallthrough
+    case 1:
+        if (objectEvent->invisible)
+            return FALSE;
+        // mostly straight on
+        direction = objectEvent->movementDirection;
+        if (direction < DIR_SOUTH || direction > DIR_EAST || Random() % 4 == 0 || !CanDriftTo(objectEvent, direction))
+            direction = DIR_SOUTH + Random() % 4;
+        if (!CanDriftTo(objectEvent, direction))
+            return FALSE;
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkSlowMovementAction(direction));
+        sprite->sTypeFuncId = 2;
+        return TRUE;
+    case 2:
+        if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
+        {
+            objectEvent->singleMovementActive = FALSE;
+            sprite->sTypeFuncId = 1;
+        }
+        return FALSE;
+    }
+    return FALSE;
+}
+
+void MovementType_Drift(struct Sprite *sprite)
+{
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_Drift_Callback);
+}
+
 void ClearObjectEventMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     objectEvent->singleMovementActive = FALSE;
@@ -6636,6 +6723,7 @@ u32 GetObjectObjectCollidesWith(struct ObjectEvent *objectEvent, s16 x, s16 y, b
         curObject = &gObjectEvents[i];
         if (curObject->active && (curObject->movementType != MOVEMENT_TYPE_FOLLOW_PLAYER || objectEvent != &gObjectEvents[gPlayerAvatar.objectEventId]) && curObject != objectEvent
          && !FollowerNPC_IsCollisionExempt(curObject, objectEvent)
+         && !HasDrifterGone(curObject)
          )
         {
             // check for collision if curObject is active, not the object in question, and not exempt from collisions

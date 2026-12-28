@@ -1,0 +1,17 @@
+mapscripts AbandonedManor_MasterBedroom_MapScripts {}
+
+script AbandonedManor_MasterBedroom_EventScript_Bed {
+    msgbox(format("The beds have been made. There's a hollow in each mattress, and a third between them, where there isn't a bed."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_MasterBedroom_EventScript_Mirror {
+    msgbox(format("The mirror's been turned to face the wall. Somebody has scratched at the back of it."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_MasterBedroom_EventScript_Wardrobe {
+    msgbox(format("Mourning clothes, for a man, a woman and a child. They've been worn a great deal."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_MasterBedroom_EventScript_Drawers {
+    msgbox(format("Letters of condolence, all sent to this address. None of them says who died."), MSGBOX_SIGN)
+}

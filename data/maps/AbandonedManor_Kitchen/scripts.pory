@@ -1,0 +1,41 @@
+mapscripts AbandonedManor_Kitchen_MapScripts {}
+
+script AbandonedManor_Kitchen_EventScript_Fridge {
+    lockall
+    msgbox(format("The light comes on when you open the fridge. It's empty, and very clean."), MSGBOX_DEFAULT)
+    specialvar(VAR_RESULT, IsRotomInParty)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Rotom is staring at the fridge. Let it in?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            setvar(VAR_0x8004, 3)
+            special(ChooseRotomForAppliance)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script AbandonedManor_Kitchen_EventScript_Oven {
+    lockall
+    msgbox(format("The oven's cold. The timer has four minutes left on it."), MSGBOX_DEFAULT)
+    specialvar(VAR_RESULT, IsRotomInParty)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Rotom is staring at the oven. Let it in?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            setvar(VAR_0x8004, 1)
+            special(ChooseRotomForAppliance)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script AbandonedManor_Kitchen_EventScript_Sink {
+    msgbox(format("The tap's dripping. It stops when you look at it."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Kitchen_EventScript_Larder {
+    msgbox(format("The larder door won't quite shut. The tins inside have had their labels taken off."), MSGBOX_SIGN)
+}

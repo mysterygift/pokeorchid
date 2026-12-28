@@ -1,0 +1,41 @@
+mapscripts AbandonedManor_Library_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MANOR_READ_DIARY)) {
+            call(AbandonedManor_Library_Watch)
+        }
+    }
+}
+
+script AbandonedManor_Library_EventScript_Shelves {
+    msgbox(format("Every book has been shelved with its spine to the wall."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Library_EventScript_Stack {
+    lockall
+    if (flag(FLAG_MANOR_READ_DIARY)) {
+        msgbox(format("There's a gap between the books. You have the feeling you've interrupted something."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Household accounts. The same week, written out again and again."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script AbandonedManor_Library_EventScript_Diary {
+    lockall
+    msgbox(format("A diary, left open.\p“I count us every night before I put the lamps out. There ought to be three.”\p“Last night there were four. I haven't said anything. I don't want to know which of us noticed.”"), MSGBOX_DEFAULT)
+    if (!flag(FLAG_MANOR_READ_DIARY)) {
+        setflag(FLAG_MANOR_READ_DIARY)
+        call(AbandonedManor_Library_Watch)
+        special(DrawWholeMapView)
+        playse(SE_CLICK)
+    }
+    releaseall
+}
+
+script AbandonedManor_Library_Watch {
+    setmetatile(5, 5, METATILE_AbandonedManor_Library_BookcaseWatching_0, FALSE)
+    setmetatile(5, 6, METATILE_AbandonedManor_Library_BookcaseWatching, TRUE)
+    setmetatile(9, 5, METATILE_AbandonedManor_Library_BookcaseWatching_0, FALSE)
+    setmetatile(9, 6, METATILE_AbandonedManor_Library_BookcaseWatching, TRUE)
+    return
+}

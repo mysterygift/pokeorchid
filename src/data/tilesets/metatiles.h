@@ -188,6 +188,9 @@ const u16 gMetatileAttributes_AbandonedHouse[] = INCBIN_U16("data/tilesets/secon
 const u16 gMetatiles_AbandonedHouseInside[] = INCBIN_U16("data/tilesets/secondary/abandoned_house_inside/metatiles.bin");
 const u16 gMetatileAttributes_AbandonedHouseInside[] = INCBIN_U16("data/tilesets/secondary/abandoned_house_inside/metatile_attributes.bin");
 
+const u16 gMetatiles_AbandonedManor[] = INCBIN_U16("data/tilesets/secondary/abandoned_manor/metatiles.bin");
+const u16 gMetatileAttributes_AbandonedManor[] = INCBIN_U16("data/tilesets/secondary/abandoned_manor/metatile_attributes.bin");
+
 const u16 gMetatiles_ColdStorage[] = INCBIN_U16("data/tilesets/secondary/cold_storage/metatiles.bin");
 const u16 gMetatileAttributes_ColdStorage[] = INCBIN_U16("data/tilesets/secondary/cold_storage/metatile_attributes.bin");
 

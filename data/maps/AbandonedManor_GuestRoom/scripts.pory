@@ -1,0 +1,17 @@
+mapscripts AbandonedManor_GuestRoom_MapScripts {}
+
+script AbandonedManor_GuestRoom_EventScript_Bed {
+    msgbox(format("The covers have been turned down for you."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_GuestRoom_EventScript_Card {
+    msgbox(format("A card on the bedside table.\p“Breakfast is at eight. Please don't answer if we knock before then.”"), MSGBOX_SIGN)
+}
+
+script AbandonedManor_GuestRoom_EventScript_Suitcase {
+    msgbox(format("A suitcase, packed and never opened. The label has your name on it, and an address you haven't lived at yet."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_GuestRoom_EventScript_Wardrobe {
+    msgbox(format("Empty, except for the hangers. They're moving."), MSGBOX_SIGN)
+}

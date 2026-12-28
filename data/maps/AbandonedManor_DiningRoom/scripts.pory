@@ -1,0 +1,76 @@
+mapscripts AbandonedManor_DiningRoom_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_HIDE_MANOR_DINERS)) {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_HIDE_MANOR_DINERS)) {
+            call(AbandonedManor_DiningRoom_Stain)
+        }
+    }
+}
+
+// Supper. They look up, the lights go, and that's the last anyone sees of them
+script AbandonedManor_DiningRoom_EventScript_Sit {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    delay(50)
+    applymovement(LOCALID_MANOR_DINER_1, AbandonedManor_DiningRoom_Movement_LookUp)
+    applymovement(LOCALID_MANOR_DINER_2, AbandonedManor_DiningRoom_Movement_LookUp)
+    applymovement(LOCALID_MANOR_DINER_3, AbandonedManor_DiningRoom_Movement_LookUp)
+    applymovement(LOCALID_MANOR_DINER_4, AbandonedManor_DiningRoom_Movement_LookUp)
+    waitmovement(0)
+    delay(70)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_MANOR_DINER_1)
+    removeobject(LOCALID_MANOR_DINER_2)
+    removeobject(LOCALID_MANOR_DINER_3)
+    removeobject(LOCALID_MANOR_DINER_4)
+    call(AbandonedManor_DiningRoom_Stain)
+    special(DrawWholeMapView)
+    delay(60)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    delay(30)
+    releaseall
+}
+
+script AbandonedManor_DiningRoom_EventScript_Diner {
+    goto(AbandonedManor_DiningRoom_EventScript_Sit)
+}
+
+script AbandonedManor_DiningRoom_Stain {
+    setmetatile(5, 5, METATILE_AbandonedManor_DiningRoom_Stain_0, TRUE)
+    setmetatile(6, 5, METATILE_AbandonedManor_DiningRoom_Stain_1, TRUE)
+    setmetatile(7, 5, METATILE_AbandonedManor_DiningRoom_Stain_2, TRUE)
+    setmetatile(5, 6, METATILE_AbandonedManor_DiningRoom_Stain_3, TRUE)
+    setmetatile(6, 6, METATILE_AbandonedManor_DiningRoom_Stain_4, TRUE)
+    setmetatile(7, 6, METATILE_AbandonedManor_DiningRoom_Stain_5, TRUE)
+    setmetatile(5, 8, 0x2B0, TRUE)
+    setmetatile(6, 8, 0x2B1, TRUE)
+    setmetatile(7, 8, 0x2B2, TRUE)
+    return
+}
+
+movement AbandonedManor_DiningRoom_Movement_LookUp {
+    face_player
+    delay_16
+}
+
+script AbandonedManor_DiningRoom_EventScript_Table {
+    lockall
+    if (flag(FLAG_HIDE_MANOR_DINERS)) {
+        msgbox(format("Four plates, scraped clean. The cloth's still wet."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("The table's laid for supper."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script AbandonedManor_DiningRoom_EventScript_Card {
+    msgbox(format("A fifth place has been laid, at the end nearest the door. There's a card on the plate.\p“{PLAYER}”"), MSGBOX_SIGN)
+}
+
+script AbandonedManor_DiningRoom_EventScript_Portrait {
+    msgbox(format("A family portrait. Father, mother and daughter, and a hand on the daughter's shoulder that doesn't belong to either of them."), MSGBOX_SIGN)
+}

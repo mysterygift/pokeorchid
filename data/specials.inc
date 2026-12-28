@@ -717,3 +717,6 @@ gSpecials::
 	def_special OrchidIntro_IsArrival
 	def_special OrchidIntro_HidePlayer
 	def_special OrchidIntro_HopOffShip
+	def_special IsRotomNight
+	def_special IsRotomInParty
+	def_special ChooseRotomForAppliance, waitstate=1

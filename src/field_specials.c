@@ -5865,3 +5865,13 @@ u16 Script_GetDayOfWeek(void)
 {
     return GetDayOfWeek();
 }
+
+// Thursday night, when the set in the Abandoned House's study comes on. The night runs on into Friday morning
+bool8 IsRotomNight(void)
+{
+    enum Weekday day = GetDayOfWeek();
+
+    if (GetTimeOfDay() != TIME_NIGHT)
+        return FALSE;
+    return day == (gLocalTime.hours < 12 ? WEEKDAY_FRI : WEEKDAY_THU);
+}

@@ -1,0 +1,13 @@
+mapscripts AbandonedManor_Cellar_MapScripts {}
+
+script AbandonedManor_Cellar_EventScript_Toolbox {
+    msgbox(format("A toolbox. The hammer's missing."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Cellar_EventScript_Bars {
+    msgbox(format("Behind the bars there's a camp bed, a plate and a cup. Both of them have been washed."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Cellar_EventScript_Drain {
+    msgbox(format("The water's running uphill, into the wall."), MSGBOX_SIGN)
+}

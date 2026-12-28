@@ -1,0 +1,25 @@
+mapscripts AbandonedManor_Scullery_MapScripts {}
+
+script AbandonedManor_Scullery_EventScript_Washer {
+    lockall
+    msgbox(format("There's a load in the washing machine, still damp. Children's clothes, all one size, going back about a hundred years."), MSGBOX_DEFAULT)
+    specialvar(VAR_RESULT, IsRotomInParty)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Rotom is staring at the washing machine. Let it in?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            setvar(VAR_0x8004, 2)
+            special(ChooseRotomForAppliance)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script AbandonedManor_Scullery_EventScript_Basin {
+    msgbox(format("There's a ring round the basin. It isn't soap."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Scullery_EventScript_Linen {
+    msgbox(format("Pressed napkins, each with a name sewn into the corner. The top one's half finished. It starts with the same letter as yours."), MSGBOX_SIGN)
+}

@@ -1,0 +1,9 @@
+mapscripts AbandonedManor_Ballroom_MapScripts {}
+
+script AbandonedManor_Ballroom_EventScript_Chairs {
+    msgbox(format("Chairs for the ones who aren't dancing."), MSGBOX_SIGN)
+}
+
+script AbandonedManor_Ballroom_EventScript_Window {
+    msgbox(format("It's too dark to see out. In the glass, the room behind you is full."), MSGBOX_SIGN)
+}

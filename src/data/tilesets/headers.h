@@ -875,6 +875,18 @@ const struct Tileset gTileset_AbandonedHouseInside =
     .callback = NULL,
 };
 
+// The manor's wooden rooms, with their furniture. See dev_scripts/abandoned_house_tileset/manor.py.
+const struct Tileset gTileset_AbandonedManor =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AbandonedManor,
+    .palettes = gTilesetPalettes_AbandonedManor,
+    .metatiles = gMetatiles_AbandonedManor,
+    .metatileAttributes = gMetatileAttributes_AbandonedManor,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_ColdStorage =
 {
     .isCompressed = TRUE,

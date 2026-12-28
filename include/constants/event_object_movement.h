@@ -92,7 +92,9 @@
 #define MOVEMENT_TYPE_APPROACH_PLAYER_OWE              0x57
 #define MOVEMENT_TYPE_DESPAWN_OWE                      0x58
 #define MOVEMENT_TYPE_COPY_PLAYER_MIRROR               0x59 // Orchid: left for right, for Two Island's Mirror Hall
-#define NUM_MOVEMENT_TYPES                             0x5A
+#define MOVEMENT_TYPE_DRIFT                            0x5A // Orchid: the Abandoned House's figures. Glide without walking, through furniture, inside their range (0: don't move that way); gone when the player comes near, for good if they have a flag
+#define MOVEMENT_TYPE_DRIFT_FACE_UP                    0x5B // Orchid: the same, with their back to the player
+#define NUM_MOVEMENT_TYPES                             0x5C
 
 #define MOVEMENT_ACTION_FACE_DOWN                       0x0
 #define MOVEMENT_ACTION_FACE_UP                         0x1
