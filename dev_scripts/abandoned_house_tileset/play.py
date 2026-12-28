@@ -5,6 +5,7 @@ Harness ROM: harness_build.sh, with NewGameInitData also giving a Lv 100 Lapras 
     G19_RUNNER=<runner on a free port> G19_PORT=<port> G19_SHOTS=<folder> <venv python> -B .../play.py <dir>/h <part> ...
 
   doors0 doors1 doors2   every door, stair and side exit, both ways (a third each)
+  lock      the front door: shut by day, open from 8 p.m. to 6 a.m., also when the hour turns with the player on the step; never shut from inside
   scares    the hall's guest, supper, the woman on the landing, the nursery and the telephone: once each, and never again
   drift     the figures: they move without turning or stepping, go when approached, and flagged ones stay gone
   rotom     off on the wrong nights, on from Thursday 8 p.m. to Friday 6 a.m.; run or win and it's back; caught and it never is
@@ -107,7 +108,51 @@ SPRITE_ID = offset('spriteId')
 ARROWS = {0x65: 'DOWN', 0x62: 'RIGHT', 0x63: 'LEFT'}
 
 
+def lock(g):
+    def shut():
+        for _ in range(40):
+            if not g.busy():
+                return
+            g.press('B', after=24)
+        log(False, 'the message never closed')
+
+    def step(hour):
+        g.clock(WED, hour)
+        g.wait(30)
+        g.e.press('UP', hold=20, after=6)
+        g.wait(110)
+        t = g.text().replace('\n', ' ') if g.busy() else ''
+        inside = g.where()[2] == P19.GROUP_OF[HALL]
+        shut()
+        return inside, t
+    g.go('AbandonedHouse')
+    g.walk('AbandonedHouse', (9, 11))
+    for hour, opens in ((6, False), (12, False), (19, False), (20, True), (0, True), (5, True)):   # 19 to 20: nobody leaves the step
+        inside, t = step(hour)
+        log(inside == opens and (opens or 'locked' in t), '%02d:00: %s %r' % (hour, 'open' if inside else 'locked', t[:60]))
+        if inside:
+            g.clock(WED, 12)                                              # day breaks indoors: the way out still works
+            g.walk(HALL, (8, 10))
+            g.e.press('DOWN', hold=20, after=6)
+            g.wait(110)
+            x, y, mp = g.where()
+            log(mp == P19.GROUP_OF['AbandonedHouse'], 'out again by day, at (%d,%d)' % (x, y))
+            g.walk('AbandonedHouse', (9, 11))
+    g.clock(WED, 12)
+    g.walk('AbandonedHouse', (9, 13))                                     # and at a run-up, with UP held all the way
+    g.e.press('UP', hold=90, after=6)
+    g.wait(60)
+    log(g.where()[2] == P19.GROUP_OF['AbandonedHouse'] and g.where()[1] == 11, 'a run at it by day: at %s' % (g.where()[:2],))
+    g.shot('locked')
+    shut()
+    log('by day' in g.talk('AbandonedHouse', (15, 22)), 'the Hex Maniac by day')
+    g.clock(WED, 21)
+    g.wait(30)
+    log('see lights' in g.talk('AbandonedHouse', (15, 22)), 'and by night')
+
+
 def doors(g, part):
+    g.clock(WED, 21)                                                      # the front door's locked by day
     g.on(*SCENES)
     n = 0
     for folder in [HALL] + P19.G['gMapGroup_AbandonedManor']:
@@ -138,6 +183,7 @@ def scares(g):
     log('no upstairs' in t, 'the guest in the hall: %r' % t[:70])
     g.go(M + 'Kitchen'), g.go(HALL)
     log(1 not in g.people(), 'and she is never there again')
+    g.clock(WED, 21)
     t = g.talk('AbandonedHouse', (15, 22)) if g.go('AbandonedHouse') else ''
     log('hour ago' in t, 'outside, nobody saw her: %r' % t[-60:])
     # supper

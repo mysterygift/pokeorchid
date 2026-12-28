@@ -5,10 +5,20 @@ script AbandonedHouse_EventScript_TownSign {
     msgbox(format("Abandoned House\n“…”"), MSGBOX_SIGN)
 }
 
+// TryManorLockedDoor (src/field_specials.c): the front door by day
+script AbandonedHouse_EventScript_LockedDoor {
+    lockall
+    msgbox(format("It's locked.\pThe handle turns a little, from the other side."), MSGBOX_DEFAULT)
+    releaseall
+}
+
 script AbandonedHouse_EventScript_Npc1 {
     lock
     faceplayer
-    if (flag(FLAG_HIDE_MANOR_HALL_GUEST)) {
+    gettimeofday
+    if (var(VAR_0x8000) != TIME_NIGHT) {
+        msgbox(format("It's locked. It always is by day.\pCome back after dark and it'll be open. I've never seen who opens it."), MSGBOX_DEFAULT)
+    } elif (flag(FLAG_HIDE_MANOR_HALL_GUEST)) {
         msgbox(format("Somebody else in there? No. I've been here since it got dark, and nobody's gone in but you.\pAnd you left an hour ago. I watched you go."), MSGBOX_DEFAULT)
     } else {
         msgbox(format("People in Moongrove see lights in that house at night.\pNobody has lived there since the early days of Tosa…"), MSGBOX_DEFAULT)

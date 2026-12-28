@@ -5866,6 +5866,17 @@ u16 Script_GetDayOfWeek(void)
     return GetDayOfWeek();
 }
 
+// The Abandoned House's front door is locked except at night. The way out never is, so nobody's shut in at dawn
+bool32 TryManorLockedDoor(u32 mapGroup, u32 mapNum)
+{
+    extern const u8 AbandonedHouse_EventScript_LockedDoor[];
+
+    if ((mapGroup << 8 | mapNum) != MAP_ABANDONED_HOUSE_HOUSE1 || GetTimeOfDay() == TIME_NIGHT)
+        return FALSE;
+    ScriptContext_SetupScript(AbandonedHouse_EventScript_LockedDoor);
+    return TRUE;
+}
+
 // Thursday night, when the set in the Abandoned House's study comes on. The night runs on into Friday morning
 bool8 IsRotomNight(void)
 {

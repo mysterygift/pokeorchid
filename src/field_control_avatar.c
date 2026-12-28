@@ -1165,6 +1165,14 @@ static bool8 TryDoorWarp(struct MapPosition *position, u16 metatileBehavior, enu
             return TRUE;
         }
 
+        if (MetatileBehavior_IsNonAnimDoor(metatileBehavior) == TRUE) // walked onto, so it's stopped here, a step before
+        {
+            warpEventId = GetWarpEventAtMapPosition(&gMapHeader, position);
+            if (warpEventId != WARP_ID_NONE
+             && TryManorLockedDoor(gMapHeader.events->warps[warpEventId].mapGroup, gMapHeader.events->warps[warpEventId].mapNum))
+                return TRUE;
+        }
+
         if (MetatileBehavior_IsWarpDoor(metatileBehavior) == TRUE)
         {
             warpEventId = GetWarpEventAtMapPosition(&gMapHeader, position);
