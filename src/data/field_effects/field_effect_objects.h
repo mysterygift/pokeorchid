@@ -1378,6 +1378,7 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_ShinySparkle = {
 
 // Orchid snow: the snow around an object's legs, one frame per 2 px of depth (2-12 px)
 const struct SpritePalette gSpritePalette_SnowDrift = {gFieldEffectPal_SnowDrift, FLDEFF_PAL_TAG_SNOW_DRIFT};
+const struct SpritePalette gSpritePalette_MudDrift = {gFieldEffectPal_MudDrift, FLDEFF_PAL_TAG_MUD_DRIFT}; // the same, in a marsh's mud
 
 static const struct SpriteFrameImage sPicTable_SnowDrift[] = {
     overworld_frame(gFieldEffectObjectPic_SnowDrift, 2, 2, 0),

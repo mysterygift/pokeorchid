@@ -30,7 +30,8 @@
     "gMapGroup_MarlinCo",
     "gMapGroup_BuraTVStudio",
     "gMapGroup_MtBatok",
-    "gMapGroup_AbandonedManor"
+    "gMapGroup_AbandonedManor",
+    "gMapGroup_MoongroveMarsh"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -902,5 +903,10 @@
     "AbandonedManor_Attic",
     "AbandonedManor_Cellar",
     "AbandonedManor_LockedRoom"
+  ],
+  "gMapGroup_MoongroveMarsh": [
+    "MoongroveMarsh_SpringGrove",
+    "MoongroveMarsh_WreckGrove",
+    "MoongroveMarsh_HollowGrove"
   ]
 }

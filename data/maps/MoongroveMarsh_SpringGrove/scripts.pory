@@ -1,0 +1,39 @@
+mapscripts MoongroveMarsh_SpringGrove_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_CAUGHT_MARSH_SLIGGOO)) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_0, 0: MoongroveMarsh_SpringGrove_EventScript_FaceNorth
+    ]
+}
+
+script MoongroveMarsh_SpringGrove_EventScript_FaceNorth {
+    setvar(VAR_TEMP_0, 1)
+    turnobject(LOCALID_PLAYER, DIR_NORTH)
+}
+
+// There until it's caught: beaten or left, it's back the next time the player comes
+script MoongroveMarsh_SpringGrove_EventScript_Sliggoo {
+    lock
+    faceplayer
+    msgbox(format("Sliggoo is drinking from the pool. It lifts its head."), MSGBOX_DEFAULT)
+    closemessage
+    playmoncry(SPECIES_SLIGGOO, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_SLIGGOO, 34)
+    dowildbattle
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_MARSH_SLIGGOO)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_SPRING_GROVE_SLIGGOO)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (!flag(FLAG_CAUGHT_MARSH_SLIGGOO)) {
+        msgbox(format("It slid under the lily pads."), MSGBOX_DEFAULT)
+    }
+    release
+}

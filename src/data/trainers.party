@@ -5576,22 +5576,32 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Aqua Jet
 - Swords Dance
 
-=== TRAINER_CAMERON_5 ===
-Name: Cameron
-Class: Psychic
-Pic: Psychic M
+=== TRAINER_KELVIN_MARSH ===
+Name: Kelvin
+Class: Fisherman
+Pic: Fisherman
 Gender: Male
-Music: Intense
+Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Solrock
-Level: 45
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Barboach
+Level: 30
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Oblivious
+- Muddy Water
+- Magnitude
+- Amnesia
+- Aqua Tail
 
-Alakazam
-Level: 45
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Quagsire
+Level: 31
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Water Absorb
+- Mud Bomb
+- Aqua Tail
+- Yawn
+- Amnesia
 
 === TRAINER_SULAIMAN ===
 Name: Sulaiman
@@ -5773,39 +5783,68 @@ Fraxure (M) @ Sitrus Berry
 Level: 33
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-=== TRAINER_JACKI_3 ===
-Name: Jacki
-Class: Psychic
-Pic: Psychic F
+=== TRAINER_SURIA_MARSH ===
+Name: Suria
+Class: Pkmn Ranger
+Pic: Pokemon Ranger F
 Gender: Female
-Music: Intense
+Music: Cool
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Kadabra
-Level: 37
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Lombre
+Level: 31
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Rain Dish
+- Bubble Beam
+- Mega Drain
+- Fake Out
+- Nature Power
 
-Lunatone
-Level: 37
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Yanma
+Level: 31
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Speed Boost
+- Air Slash
+- Ancient Power
+- Hypnosis
+- Uproar
 
-=== TRAINER_JACKI_4 ===
-Name: Jacki
-Class: Psychic
-Pic: Psychic F
-Gender: Female
-Music: Intense
+Croagunk
+Level: 32
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Dry Skin
+- Poison Jab
+- Sucker Punch
+- Revenge
+- Mud Bomb
+
+=== TRAINER_BAKAR_MARSH ===
+Name: Bakar
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Kadabra
-Level: 40
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Palpitoad
+Level: 32
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Water Absorb
+- Mud Shot
+- Bubble Beam
+- Uproar
+- Aqua Ring
 
-Lunatone
-Level: 40
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Stunfisk
+Level: 33
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Static
+- Discharge
+- Mud Bomb
+- Bounce
+- Sucker Punch
 
 === TRAINER_JACKI_5 ===
 Name: Jacki

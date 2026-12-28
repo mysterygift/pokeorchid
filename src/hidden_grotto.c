@@ -32,6 +32,10 @@ static const struct HiddenGrotto sHiddenGrottos[] =
 {
     // Mirage Forest, behind the Power Tree: the Faraway Forest, where Mew lives. Opens once Faba is beaten (G16).
     {MAP_HOLON_MIRAGE_FOREST_EAST, 22, 0, 23, 0, MAP_HOLON_FARAWAY_FOREST, 22, 38, FLAG_HOLON_FABA_DEFEATED, NULL},
+    // Moongrove Marsh: three groves in the willows (dev_scripts/moongrove_marsh), always open
+    {MAP_MOONGROVE_MARSH, 40, 29, 41, 29, MAP_MOONGROVE_MARSH_SPRING_GROVE, 9, 13, 0, NULL},
+    {MAP_MOONGROVE_MARSH, 20, 54, 21, 54, MAP_MOONGROVE_MARSH_WRECK_GROVE, 9, 13, 0, NULL},
+    {MAP_MOONGROVE_MARSH, 52, 9, 53, 9, MAP_MOONGROVE_MARSH_HOLLOW_GROVE, 9, 13, 0, NULL},
 };
 
 static EWRAM_DATA u8 sCurrentGrotto = 0;

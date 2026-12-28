@@ -221,7 +221,7 @@ enum {
     MB_BEAM_ACROSS_WINDY,
     MB_BEAM_UP_DOWN,
     MB_HIDDEN_GROTTO,      // Orchid G18: a darker seam between two trees; A asks to press through (src/hidden_grotto.c)
-    MB_UNUSED_DB,
+    MB_MARSH_MUD,          // Orchid: a mudflat at low tide, knee-deep and slow, wild encounters (src/moongrove_marsh.c)
     MB_UNUSED_DC,
     MB_UNUSED_DD,
     MB_CLIMB_CHAIN, // Orchid: a chain bolted down a cliff (Challenger's Trail), climbed without a Pokemon

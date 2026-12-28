@@ -190,13 +190,13 @@
 #define FLAG_RECEIVED_CONTEST_PASS           0x96 // FREE - vanilla: Unused, leftover from R/S
 #define FLAG_RECEIVED_CASTFORM               0x97
 #define FLAG_RECEIVED_SUPER_ROD              0x98 // FREE
-#define FLAG_RUSTBORO_NPC_TRADE_COMPLETED    0x99 // FREE
+#define FLAG_ITEM_HOLLOW_GROVE_SWAMPERTITE           0x99 // Orchid: Moongrove Marsh
 #define FLAG_NIGHT_SAFARI_TRADE_DONE         0x9A
 #define FLAG_NIGHT_SAFARI_BERRIES_PLANTED    0x9B
 #define FLAG_BATTLE_FRONTIER_TRADE_DONE      0x9C
 #define FLAG_FORCE_MIRAGE_TOWER_VISIBLE      0x9D
-#define FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE   0x9E // FREE
-#define FLAG_INTERACTED_WITH_DEVON_EMPLOYEE_GOODS_STOLEN 0x9F // FREE
+#define FLAG_ITEM_SPRING_GROVE_LEFTOVERS             0x9E // Orchid: Moongrove Marsh
+#define FLAG_ITEM_WRECK_GROVE_REAPER_CLOTH           0x9F // Orchid: Moongrove Marsh
 #define FLAG_COOL_PAINTING_MADE              0xA0
 #define FLAG_BEAUTY_PAINTING_MADE            0xA1
 #define FLAG_CUTE_PAINTING_MADE              0xA2
@@ -230,21 +230,21 @@
 #define FLAG_DECORATION_14                   0xBB
 #define FLAG_RECEIVED_POKENAV                0xBC
 #define FLAG_DELIVERED_STEVEN_LETTER         0xBD
-#define FLAG_DEFEATED_WALLY_MAUVILLE         0xBE // FREE
-#define FLAG_DEFEATED_GRUNT_SPACE_CENTER_1F  0xBF // FREE
-#define FLAG_RECEIVED_SUN_STONE_MOSSDEEP     0xC0 // FREE
-#define FLAG_WALLY_SPEECH                    0xC1 // FREE
-#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_1   0xC2 // FREE - vanilla: Leftover from the RS version of Puzzle Room 7, functionally unused
-#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_2   0xC3 // FREE
-#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_3   0xC4 // FREE
-#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_4   0xC5 // FREE
-#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_5   0xC6 // FREE
+#define FLAG_CAUGHT_MARSH_SLIGGOO                    0xBE // Orchid: Moongrove Marsh
+#define FLAG_CAUGHT_MARSH_DHELMISE                   0xBF // Orchid: Moongrove Marsh
+#define FLAG_CAUGHT_MARSH_TREVENANT                  0xC0 // Orchid: Moongrove Marsh
+#define FLAG_ITEM_MOONGROVE_MARSH_DAMP_ROCK          0xC1 // Orchid: Moongrove Marsh
+#define FLAG_ITEM_MOONGROVE_MARSH_DUSK_STONE         0xC2 // Orchid: Moongrove Marsh
+#define FLAG_ITEM_MOONGROVE_MARSH_BLACK_SLUDGE       0xC3 // Orchid: Moongrove Marsh
+#define FLAG_ITEM_MOONGROVE_MARSH_PRISM_SCALE        0xC4 // Orchid: Moongrove Marsh
+#define FLAG_ITEM_MOONGROVE_MARSH_TOXIC_ORB          0xC5 // Orchid: Moongrove Marsh
+#define FLAG_ITEM_MOONGROVE_MARSH_ABILITY_CAPSULE    0xC6 // Orchid: Moongrove Marsh
 #define FLAG_RUSTURF_TUNNEL_OPENED           0xC7
 #define FLAG_CAUGHT_ROTOM                    0xC8 // Abandoned House: the Rotom in the study's television (was FLAG_RECEIVED_RED_SCARF)
 #define FLAG_MANOR_ANSWERED_PHONE            0xC9 // Abandoned House: the telephone in the hall has rung (was FLAG_RECEIVED_BLUE_SCARF)
 #define FLAG_MANOR_READ_DIARY                0xCA // Abandoned House: the library's diary has been read (was FLAG_RECEIVED_PINK_SCARF)
-#define FLAG_RECEIVED_GREEN_SCARF            0xCB // FREE
-#define FLAG_RECEIVED_YELLOW_SCARF           0xCC // FREE
+#define FLAG_ITEM_MOONGROVE_MARSH_SHINY_STONE        0xCB // Orchid: Moongrove Marsh
+#define FLAG_ITEM_MOONGROVE_MARSH_PP_MAX             0xCC // Orchid: Moongrove Marsh
 #define FLAG_INTERACTED_WITH_STEVEN_SPACE_CENTER    0xCD // FREE
 #define FLAG_ENCOUNTERED_LATIAS_OR_LATIOS    0xCE
 #define FLAG_MET_ARCHIE_METEOR_FALLS         0xCF
@@ -1806,6 +1806,7 @@
 #define FLAG_TEMP_REGICE_PUZZLE_FAILED          FLAG_TEMP_3
 #define FLAG_TEMP_HIDE_FOLLOWER                 FLAG_TEMP_E
 #define FLAG_MOONGROVE_GYM_IN_BOAT              FLAG_TEMP_5 // Orchid: hides the moored rowboat while the player is in it
+#define FLAG_TEMP_MARSH_LOW_TIDE                FLAG_TEMP_6 // Orchid: Moongrove Marsh, the tide as it was on the way in (src/moongrove_marsh.c)
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
 #define FLAG_TEMP_INKA_HIDE_DARK                FLAG_TEMP_5 // Orchid: hides the people who are only about while Inka City is dark
 #define FLAG_TEMP_DESALINATION_HIDE_HARU         FLAG_TEMP_5 // Orchid: hides Haru, and whoever else isn't there yet, at the Desalination Plant

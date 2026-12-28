@@ -265,7 +265,7 @@
 #define TRAINER_TORRENT_NORTH_1             239 // G10: Torrent guard at the North Face cave, beside Haru (was TRAINER_CAMERON_2)
 #define TRAINER_TORRENT_NORTH_2             240 // G10: the other North Face guard (was TRAINER_CAMERON_3)
 #define TRAINER_TORRENT_RIMBA               241 // G10: the grunt still loyal to Matt in Rimba Wood (was TRAINER_CAMERON_4)
-#define TRAINER_CAMERON_5                   242 // FREE
+#define TRAINER_KELVIN_MARSH                242
 #define TRAINER_SULAIMAN                    243  // Resort boardwalk (was TRAINER_JACLYN)
 #define TRAINER_HANNAH                      244
 #define TRAINER_SAMANTHA                    245
@@ -274,8 +274,8 @@
 #define TRAINER_SWEE_KENG                   248  // Resort boardwalk (was TRAINER_ALEXIS)
 #define TRAINER_JACKI_1                     249
 #define TRAINER_HARU_KANTU_FALLS                    250  // Kantu Falls (was TRAINER_JACKI_2)
-#define TRAINER_JACKI_3                     251 // FREE
-#define TRAINER_JACKI_4                     252 // FREE
+#define TRAINER_SURIA_MARSH                 251
+#define TRAINER_BAKAR_MARSH                 252
 #define TRAINER_JACKI_5                     253 // FREE
 #define TRAINER_WALTER_1                    254
 #define TRAINER_CHOI_STORY_DINESH           255  // Orchid: Tycoon Choi, part one. the ship (was TRAINER_MICAH)

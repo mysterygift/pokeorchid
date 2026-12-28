@@ -13,6 +13,7 @@ static const u8 sTileBitAttributes[NUM_METATILE_BEHAVIORS] =
     [MB_LONG_GRASS]                         = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
     [MB_SNOW_SHALLOW]                       = TILE_FLAG_UNUSED,
     [MB_SNOW_DEEP]                          = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
+    [MB_MARSH_MUD]                          = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
     [MB_SNOW_VERY_DEEP]                     = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
     [MB_DEEP_SAND]                          = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
     [MB_SHORT_GRASS]                        = TILE_FLAG_UNUSED,
@@ -224,6 +225,7 @@ u32 MetatileBehavior_GetSnowDepth(u8 metatileBehavior)
     case MB_SNOW_SHALLOW:
         return SNOW_DEPTH_SHALLOW;
     case MB_SNOW_DEEP:
+    case MB_MARSH_MUD: // Orchid: Moongrove Marsh's flats
         return SNOW_DEPTH_DEEP;
     case MB_SNOW_VERY_DEEP:
         return SNOW_DEPTH_VERY_DEEP;

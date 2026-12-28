@@ -1,0 +1,56 @@
+mapscripts MoongroveMarsh_WreckGrove_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // Only at night. By day there's just the boat
+        gettimeofday
+        if (var(VAR_0x8000) != TIME_NIGHT || flag(FLAG_CAUGHT_MARSH_DHELMISE)) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_0, 0: MoongroveMarsh_WreckGrove_EventScript_FaceNorth
+    ]
+}
+
+script MoongroveMarsh_WreckGrove_EventScript_FaceNorth {
+    setvar(VAR_TEMP_0, 1)
+    turnobject(LOCALID_PLAYER, DIR_NORTH)
+}
+
+// There until it's caught: beaten or left, it's back the next time the player comes
+script MoongroveMarsh_WreckGrove_EventScript_Dhelmise {
+    lock
+    faceplayer
+    msgbox(format("An anchor, wrapped in weed. It's heavier than anything a rowboat would carry.\pIt turns to face you."), MSGBOX_DEFAULT)
+    closemessage
+    playmoncry(SPECIES_DHELMISE, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_DHELMISE, 36)
+    dowildbattle
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_MARSH_DHELMISE)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_WRECK_GROVE_DHELMISE)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (!flag(FLAG_CAUGHT_MARSH_DHELMISE)) {
+        msgbox(format("The weed drags the anchor back into the water."), MSGBOX_DEFAULT)
+    }
+    release
+}
+
+script MoongroveMarsh_WreckGrove_EventScript_Wreck {
+    lockall
+    if (flag(FLAG_CAUGHT_MARSH_DHELMISE)) {
+        msgbox(format("An old rowboat, pulled up on the bank. There's a rope at the bow, with nothing on the end of it."), MSGBOX_DEFAULT)
+    } else {
+        gettimeofday
+        if (var(VAR_0x8000) == TIME_NIGHT) {
+            msgbox(format("An old rowboat. The rope at the bow has been pulled tight."), MSGBOX_DEFAULT)
+        } else {
+            msgbox(format("An old rowboat, pulled up on the bank. The rope at the bow runs down into the water.\pWhatever's on the end is asleep, or it's waiting for dark."), MSGBOX_DEFAULT)
+        }
+    }
+    releaseall
+}
