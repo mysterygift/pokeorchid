@@ -133,6 +133,8 @@ something new, so most come from the Gym Leader who checks you. City Hall shows 
   so before then players take the long way round. Once the player has the fifth Badge, the rock Pokémon are gone and
   that half of the mountain opens, which is where Strength's hiker waits. Both ends must be blocked, so neither side
   can be used to slip in.
+  *28 December: a tunnel (`MtBatok_Tunnel`) now runs along the foot of the mountain from Faber Town to Route 307, and
+  the rock Pokémon sleep inside it, in front of the doorways up to both halves. See "The road through the story".*
 - Also in this phase: Mt. Drake's boulders move without Strength, as the ones in Tiksi's shrines do, and the gap that skips
   them is closed. Marina's guide checks for Mo's Badge.
 
@@ -745,6 +747,30 @@ The tools are in `dev_scripts/kantu_haru/` (never rerun `install_batok.py` or `i
 - **Jirachi** comes down at the White Rock's new square, (41, 15) on the Upper Face.
 - **Old saves** made inside the mountain before this continue at that map's first way in (`FLAG_BATOK_RELAID_SEEN`, a new number).
 - **The Lower Face's falls under the bridge can't be ridden,** because a rider would come out on the deck.
+
+## The road through the story (28 December)
+
+Each Badge opens the way to the next Gym. `dev_scripts/tosa_routes/gates.py` walks the whole of Tosa at every Badge
+count and prints what opens; run it again after changing a map join, a gatehouse or a guard.
+
+| Badges | Next Gym | What this Badge opens | What stops you until then |
+|---|---|---|---|
+| 0 | Hana, Timah City | Timah City, by the train from Tosa Port | A hiker in the Route 302 gatehouse |
+| 1 | Meru, Faber Town | Route 302, Mt. Batok 1F to 3F, Faber Town, Route 303 | One of Meru's students at the cave mouth in Faber Town |
+| 2 | Maria, Bura City | The tunnel, Routes 307 to 309, Pinestamp, Bura. Changu City, Route 306 and the Industrial Park can be visited early | The Reserve's permit Rangers, at Timah and in the South Reserve |
+| 3 | Tork, Moongrove City | The North and South Reserves, Moongrove | The sages below Kantu Falls; a fallen cable on the Senoko road (East Tosa Reserve 3); a Ranger at the foot of Route 305 |
+| 4 | Mo, Senoko City | Senoko City, the Power Plant, Kantu Falls, Route 304, Galangal Forest, Route 305 | A Ranger at the top of Route 310; the rock Pokémon in the tunnel |
+| 5 | Marina, Corral City | Juran City, Mt. Batok's east side, Surf, Inka City by train, then Palm's train to Corral | Larry's assistant outside Changu Gym |
+| 6 | Larry, Changu City | Changu Gym, the airport's control tower | Frea's guide, until Matt's ship |
+| 7 | Frea, Inka City | City Hall, Orchard Avenue, Kantu Peak, Matt's ship, then Inka Gym | The Challenger's Trail |
+| 8 | The League | The Challenger's Trail | |
+
+- **Faber Town had no road to Bura.** Since Faber Town was relaid on 27 December, a player with two Badges had nowhere to
+  go: the sages want the fourth, the Rangers the third, and Mt. Batok's east side the fifth. The tunnel is that road.
+- A guard lets you by with their Badge or any later one. The Senoko and Juran guards also let by anybody who has already
+  been to that city, so an old save isn't held up. Nobody is stopped coming back the other way.
+- **Palm's aide with Surf** stood in a Senoko gatehouse that no door led to any more. The aide now waits inside Senoko
+  City, by the road from the Reserve.
 
 ## Order of building
 

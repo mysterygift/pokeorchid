@@ -55,20 +55,32 @@ def t_damptoll(g):
     for end, x, who in (('west', 12, 'KUMAR'), ('east', 56, 'HAFIZ')):
         damp_reset(g); g.warp_at('DampPath', (x, 43)); g.rest(); g.e.frames(30); log(gang(g) >= 1, 'the %s toll man is there' % end); g.step('UP'); g.e.frames(30); shot(g, 'damp_toll_' + end); t = g.answer('paying', 'A'); g.idle(); g.e.frames(30)
         log(g.pos()[1] <= 42 and int(names['TRAINER_%s_DAMP_PATH' % who]) not in g.beaten(), 'paid at the %s end: %s' % (end, str(t)[-120:])); g.step('UP'); log(g.pos()[1] < 42, '  and through, at %s' % (g.pos()[:2],))
-        damp_reset(g); g.warp_at('DampPath', (x, 43)); g.rest(); g.e.frames(30); g.step('UP'); g.e.frames(30); g.answer('paying', 'B')
+        damp_reset(g); g.warp_at('DampPath', (x, 43)); g.rest(); g.e.frames(30); g.step('UP'); g.e.frames(30)
+        for _ in range(9):                                                                 # B turns the pages, then says no
+            if g.inbattle(): break
+            g.press('B', after=50)
+        shot(g, 'damp_no_' + end)
         for _ in range(12):
             if int(names['TRAINER_%s_DAMP_PATH' % who]) in g.beaten(): break
             if not g.spotted(): g.press('A', after=30)
         g.idle(); log(int(names['TRAINER_%s_DAMP_PATH' % who]) in g.beaten(), 'refused at the %s end: battled him and won' % end); g.warp_at('DampPath', (x, 43)); g.step('UP'); g.e.frames(20); log(not g.busy(), '  no toll after that')
 def t_dampgang(g): damp_reset(g, beaten=('KUMAR', 'HAFIZ')); trainers(g, 'DampPath', (11, 41), ['JAMAL', 'DESMOND', 'BIG_TAN', 'MARCUS', 'RICKY'])
 def t_dampzul(g):
-    damp_reset(g, beaten=('KUMAR', 'HAFIZ')); trainers(g, 'DampPath', (11, 41), ['ZUL']); g.idle(); log(all(int(n) in g.beaten() for n in damp_trainers().values()), 'beating Zul sends all eight straight'); shot(g, 'damp_zul')
+    damp_reset(g, beaten=('KUMAR', 'HAFIZ')); M = mk('DampPath'); o = next(o for o in M.j['object_events'] if o['script'].endswith('_Zul')); z = (o['x'], o['y'])
+    n, k = next(((z[0] - a, z[1] - b), k) for (a, b), k in GP.DIRS.items() if not M.cell(z[0] - a, z[1] - b)[0]); g.warp_at('DampPath', (11, 41)); g.rest(); log(g.walk(M, n), 'up to Zul at %s' % (n,)); g.face(k); g.press('A', after=30)
+    for _ in range(14):
+        if int(damp_trainers()['TRAINER_ZUL_DAMP_PATH']) in g.beaten(): break
+        if not g.spotted(): g.press('A', after=30)
+    for _ in range(14):
+        if not g.busy(): break
+        g.press('A', after=40)
+    g.idle(); log(all(int(n) in g.beaten() for n in damp_trainers().values()), 'beating Zul sends all eight straight'); shot(g, 'damp_zul')
     items(g, 'DampPath', (12, 40)); talkers(g, 'DampPath')
 
 
 # ---- the Reserve's shut woods and Hidden Grottos ----
 MV = {'CUT': 15, 'ROCK_SMASH': 249, 'STRENGTH': 70, 'SURF': 57}
-WOODS = {'cut': ('SouthTosaReserve2', (56, 17), 'UP', (82, 7), 'CUT', 0, (60, 21)), 'smash': ('NorthTosaReserve', (24, 64), 'RIGHT', (30, 87), 'ROCK_SMASH', 2, (20, 60)),
+WOODS = {'cut': ('SouthTosaReserve2', (56, 16), 'UP', (82, 7), 'CUT', 0, (60, 21)), 'smash': ('NorthTosaReserve', (24, 64), 'RIGHT', (30, 87), 'ROCK_SMASH', 2, (20, 60)),
          'strength': ('SouthTosaReserve3', (34, 54), 'RIGHT', (52, 73), 'STRENGTH', 3, (11, 60)), 'cuteast': ('EastTosaReserve', (62, 28), 'UP', (64, 8), 'CUT', 0, (50, 30)), 'surf': ('EastTosaReserve3', (81, 19), 'DOWN', (35, 39), 'SURF', 4, (60, 13))}
 def woods(k):
     def t(g):
@@ -104,6 +116,7 @@ def t_grottos(g, only=None):
     ids = {json.load(open(WT + '/data/maps/%s/map.json' % n))['id'][4:]: n for n in ('SouthTosaReserve2', 'NorthTosaReserve', 'SouthTosaReserve3', 'EastTosaReserve', 'EastTosaReserve2', 'EastTosaReserve3')}
     AB, OUTC, SP = GP.measure(['offsetof(struct BattlePokemon, ability)', 'B_OUTCOME_CAUGHT', 'offsetof(struct BattlePokemon, level)'])
     for i, (m, x, y, dx, dy, sp, lv, fl) in enumerate(rows):
+        if only is not None and i != only: continue
         N = ids[m]; F = N + '_Grotto'; x, y = int(x), int(y); spn, flag, *ha = GP.measure([sp, fl]); g.setflag(flag, False)
         def go(k=0):
             g.warp_at(N, (x + k, y + 1)); g.rest(); g.e.frames(20); g.face('UP'); g.press('A', after=60); q = g.text()
@@ -123,7 +136,7 @@ def t_grottos(g, only=None):
             g.prop_up(); g.press('B', after=20); g.e.write(g.e.sym('gActionSelectionCursor'), bytes([3])); g.press('A', after=20); g.e.frames(30)
         g.idle(); g.e.frames(60); g.idle(); log(len([o for o in g.objects() if o[1:] == (12, 9)]) == 0 and not g.flag(flag), '  ran: gone for now, not marked as caught')
         log(g.walk(M, (11, 20)), '  back down'); g.step('DOWN'); g.e.frames(150); g.idle(); log(g.pos() [2:] == GP.G2.WHERE[N] and g.pos()[:2] == (x, y + 1), '  out in front of the trees at %s' % (g.pos()[:2],))
-        go(1); log(any(o[1:] == (12, 9) for o in g.objects()), '  it is back on the next visit (through the other tree)')
+        go(1); g.walk(M, (12, 11)); g.e.frames(20); log(any(o[1:] == (12, 9) for o in g.objects()), '  it is back on the next visit (through the other tree)')
         if i == 0:                                                                        # as if the ball had held
             g.walk(M, (12, 10)); g.face('UP'); g.press('A', after=120)
             for _ in range(40):
@@ -135,8 +148,67 @@ def t_grottos(g, only=None):
                 g.press('B', after=2); g.e.write(g.e.sym('gActionSelectionCursor'), bytes([3])); g.press('A', after=2)
                 for _ in range(20): g.e.frames(1); g.e.write(g.e.sym('gBattleOutcome'), bytes([OUTC])) if not g.inbattle() else None
             g.idle(); g.e.frames(60); g.idle(); log(g.flag(flag), '  caught: remembered')
-        g.setflag(flag); go(); log(not any(o[1:] == (12, 9) for o in g.objects()), '  once caught, the glade is empty'); g.setflag(flag, False)
+        g.setflag(flag); go(); log(g.walk(M, (12, 9)), '  and its square can be walked on'); log(not any(o[1:] == (12, 9) for o in g.objects()), '  once caught, the glade is empty'); g.setflag(flag, False)
 HA = dict(zip(('EEVEE', 'RIOLU', 'ABSOL', 'LARVITAR', 'HAWLUCHA', 'SLIGGOO'), GP.measure(['ABILITY_' + a for a in ('ANTICIPATION', 'PRANKSTER', 'JUSTIFIED', 'SAND_VEIL', 'MOLD_BREAKER', 'GOOEY')])))
+
+for n in range(6): globals()['t_grotto%d' % n] = lambda g, n=n: t_grottos(g, n)
+
+# ---- the tunnel and the story gates ----
+def badges(g, n):
+    for i, f in enumerate(GP.BADGES): g.setflag(f, i < n)
+VIS = GP.measure(['FLAG_VISITED_MAUVILLE_CITY', 'FLAG_VISITED_LILYCOVE_CITY'])
+def unvisit(g): [g.setflag(f, False) for f in VIS]
+def t_tunnel(g):
+    M = mk('MtBatok_Tunnel'); F = mk('FaberTown'); badges(g, 1); unvisit(g)
+    g.warp_at('FaberTown', (50, 27)); g.rest(); log(any(o[1:] == (56, 26) for o in g.objects()), "one Badge: somebody stands at Faber's cave mouth"); shot(g, 'gate_faber')
+    badges(g, 2); g.warp_at('FaberTown', (50, 27)); g.rest(); log(not any(o[1:] == (56, 26) for o in g.objects()), 'two Badges: gone'); log(g.walk(F, (56, 26)), 'up to the mouth'); g.cross('UP', 'MtBatok_Tunnel', 'into the tunnel'); shot(g, 'tunnel_west')
+    for t in re.findall(r'TRAINER_\w+_BATOK_TUNNEL', open(WT + '/include/constants/opponents.h').read()): const('opponents.h', [t]); g.setflag(GP.TRAINER_FLAGS + C[t])
+    log(g.walk(M, (13, 12)), '  up the steps'); shot(g, 'tunnel_rocks'); r = [o for o in g.objects() if o[1:] in ((12, 8), (13, 9), (14, 8))]; log(len(r) == 3, '  three rock Pokemon before the west doorway'); g.walk(M, (13, 10)); g.step('UP'); log(g.pos()[1] == 10, '  and nobody gets by')
+    log(g.walk(M, (48, 26)), '  on to the far end'); shot(g, 'tunnel_east'); g.walk(M, (48, 27)); g.cross('DOWN', 'Route307', 'out on Route 307'); shot(g, 'tunnel_307'); g.cross('UP', 'MtBatok_Tunnel', 'and back in'); g.walk(M, (10, 27)); g.cross('DOWN', 'FaberTown', 'back to Faber Town')
+    badges(g, 1); g.warp_at('MtBatok_Tunnel', (10, 26)); g.rest(); g.walk(M, (10, 27)); g.cross('DOWN', 'FaberTown', 'one Badge, coming home through the tunnel'); g.step('DOWN'); g.step('DOWN'); log(g.pos()[1] >= 27, '  nobody in the way, at %s' % (g.pos()[:2],))
+def t_tunneldoors(g):
+    M = mk('MtBatok_Tunnel'); badges(g, 5); unvisit(g)
+    for x, n in ((13, 'MtBatok_East_2F'), (43, 'MtBatok_East_1F')):
+        g.warp_at('MtBatok_Tunnel', (x, 10)); g.rest(); g.step('UP'); g.step('UP'); g.cross('UP', n, 'five Badges: into %s' % n); g.cross('DOWN', 'MtBatok_Tunnel', '  and out')
+    badges(g, 3)
+    for x, n, c in ((13, 'MtBatok_East_2F', (12, 45)), (43, 'MtBatok_East_1F', (44, 46))):
+        g.warp_at(n, c); g.rest(); g.cross('DOWN', 'MtBatok_Tunnel', 'three Badges, an old save inside %s: out' % n); log(g.walk(M, (x, 14)), '  and not shut in, at %s' % (g.pos()[:2],))
+def t_fighttunnel(g): badges(g, 5); trainers(g, 'MtBatok_Tunnel', (10, 26)); talkers(g, 'MtBatok_Tunnel')
+def t_gatedoors(g):
+    unvisit(g); badges(g, 0); g.warp_at('TimahCity_Route302_Gateway', (2, 5)); g.rest(); g.walk(mk('TimahCity_Route302_Gateway'), (10, 5)); shot(g, 'gate_timah'); g.step('RIGHT'); g.step('RIGHT'); log(g.at('TimahCity_Route302_Gateway') and g.pos()[0] == 10, 'no Badge: Route 302 is shut')
+    badges(g, 1); g.warp_at('TimahCity_Route302_Gateway', (2, 5)); g.rest(); g.walk(mk('TimahCity_Route302_Gateway'), (11, 5)); g.cross('RIGHT', 'Route302', "Hana's Badge: open"); badges(g, 0); g.warp_at('Route302', (7, 15)); g.rest(); g.cross('LEFT', 'TimahCity_Route302_Gateway', 'and with none, back in from Route 302'); log(g.walk(mk('TimahCity_Route302_Gateway'), (2, 5)), '  and through')
+    badges(g, 5); g.warp_at('ChanguCity', (15, 16)); g.rest(); g.step('UP'); g.step('UP'); g.step('UP'); shot(g, 'gate_changu'); log(g.at('ChanguCity') and g.pos()[1] == 15, "five Badges: Larry's diary is full")
+    badges(g, 6); g.warp_at('ChanguCity', (15, 16)); g.rest(); g.step('UP'); g.step('UP'); g.cross('UP', 'ChanguCity_Gym', 'six: in to see Larry'); badges(g, 5); g.cross('DOWN', 'ChanguCity', 'and out again with five'); g.step('DOWN'); g.step('DOWN'); log(g.pos()[1] >= 14, '  nobody in the way')
+def t_gateroads(g):
+    for n, at, d, need, to in (('EastTosaReserve3', (95, 14), 'RIGHT', 4, 'SenokoCity'), ('Route310', (18, 0), 'DOWN', 5, None), ('Route305', (95, 63), 'UP', 4, None)):
+        back = {'RIGHT': 'LEFT', 'DOWN': 'UP', 'UP': 'DOWN'}[d]; ax = 0 if d == 'RIGHT' else 1; s = -1 if d == 'UP' else 1
+        for b in (need - 1, need):
+            unvisit(g); badges(g, b); g.warp_at(n, at); g.rest()
+            for _ in range(4):
+                g.step(d); g.e.frames(20)
+                for _ in range(12):
+                    if not g.busy(): break
+                    g.press('A', after=40)
+                g.idle()
+                if to and g.at(to): break
+            shot(g, 'gate_%s_%d' % (n, b)); gone = (to and g.at(to)) or (g.pos()[ax] - at[ax]) * s >= 3; log(bool(gone) == (b == need), '%s with %d Badges: %s at %s' % (n, b, 'through' if gone else 'turned back', g.pos()[:2]))
+        far = {'EastTosaReserve3': (99, 14), 'Route310': (18, 4), 'Route305': (95, 60)}[n]; unvisit(g); badges(g, need - 1); g.warp_at(n, far); g.rest()
+        for _ in range(4): g.step(back)
+        g.idle(); log(not g.busy() and (not g.at(n) or (g.pos()[ax] - far[ax]) * s <= -3), '  and coming back with %d, nobody stops you: %s' % (need - 1, g.pos()[:2]))
+def t_surfaide(g): talkers(g, 'SenokoCity')
+
+# Route 302's upper shelf: nothing inside Mt. Batok comes out on it yet, so the Hard Stone and the hiker are tried from the shelf itself
+def t_things302(g):
+    n = len([o for o in mk('Route302').j['object_events'] if 'ITEM_BALL' in o['graphics_id'] and (o['x'], o['y']) != (85, 10)]); O = P4.GP.DIRS
+    keep = P4.mk
+    def mk_(name):
+        M = keep(name); M.j = dict(M.j, object_events=[o for o in M.j['object_events'] if (o['x'], o['y']) not in ((85, 10), (81, 9))]); return M
+    P4.mk = mk_
+    try: items(g, 'Route302', START['302']); talkers(g, 'Route302')
+    finally: P4.mk = keep
+    for x, y, w in ((85, 10, 'Hard Stone'), (81, 9, 'hiker')):
+        M = mk('Route302'); (dx, dy), d = next(((a, b), d) for (a, b), d in O.items() if not M.cell(x - a, y - b)[0]); g.warp_at('Route302', (x - dx, y - dy)); g.rest(); g.e.frames(20); g.face(d); said = g.talk(); log(bool(said), 'on the shelf, the %s: %s' % (w, said[:80])); g.idle()
+
 
 
 TESTS = {k[2:]: v for k, v in globals().items() if k.startswith('t_')}

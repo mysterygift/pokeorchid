@@ -6,7 +6,7 @@ import tslib
 from tslib import MB
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); rd = lambda p: open(os.path.join(ROOT, p)).read()
 L = {l['id']: l for l in json.loads(rd('data/layouts/layouts.json'))['layouts'] if l}; M = {}
-for p in glob.glob(ROOT + '/data/maps/*/map.json'): d = json.load(open(p)); d['f'] = p.split('/')[-2]; M[d['id']] = d
+for p in glob.glob(ROOT + '/data/maps/*/map.json'): d = json.load(open(p)); d.setdefault('warp_events', []); d.setdefault('object_events', []); d['f'] = p.split('/')[-2]; M[d['id']] = d
 NAME = {v: k for k, v in MB.items()}; SETS = {}
 hd = rd('src/data/tilesets/headers.h'); gh = rd('src/data/tilesets/metatiles.h')
 def attrs(ts):
@@ -47,7 +47,8 @@ def flood(starts, flags, surf=False, shut=(), clear=(), trains=None, off=()):
     while q:
         c = m, x, y, h = q.pop(); W, H, g = grid(m); d = M[m]
         for w in d['warp_events']:
-            if abs(w['x'] - x) + abs(w['y'] - y) <= 1 and w['dest_map'] in M:
+            k = abs(w['x'] - x) + abs(w['y'] - y); on = w['y'] * W + w['x']                             # on the mat, or in front of a solid door
+            if (k == 0 or k == 1 and on < len(g) and g[on][0]) and w['dest_map'] in M:
                 t = M[w['dest_map']]['warp_events']; i = str(w['dest_warp_id'])
                 if i.isdigit() and int(i) < len(t):
                     a, b = t[int(i)]['x'], t[int(i)]['y']; W2, H2, g2 = grid(w['dest_map'])

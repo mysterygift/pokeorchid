@@ -1,5 +1,6 @@
 mapscripts ChanguCity_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        call(ChanguCity_EventScript_GatePlace)
         setflag(FLAG_VISITED_SLATEPORT_CITY)
         call(PakStory_EventScript_PlaceOwner)
         call(PalmTrain_EventScript_ReadyCall)
@@ -61,4 +62,19 @@ script ChanguCity_EventScript_CafeSign {
 
 script ChanguCity_EventScript_CafeTerracePatron {
     msgbox(format("Best seat in Changu. You can watch the planes come in over the rooftops."), MSGBOX_NPC)
+}
+
+// --- Story gate: dev_scripts/tosa_routes/install_gates.py ---
+script ChanguCity_EventScript_GatePlace {
+    getplayerxy(VAR_TEMP_7, VAR_TEMP_8)
+    if (flag(FLAG_BADGE06_GET) || flag(FLAG_BADGE07_GET) || flag(FLAG_BADGE08_GET)) {
+        setflag(FLAG_TEMP_9)
+    } elif (var(VAR_TEMP_7) == 15 && var(VAR_TEMP_8) <= 14) {
+        setflag(FLAG_TEMP_9)    // on the way out: nobody is ever shut in
+    }
+    return
+}
+
+script ChanguCity_EventScript_GatePerson {
+    msgbox(format("I look after Larry's diary, and it's full. He only sees Trainers who've beaten Marina in Corral City.\pHe'd rather not see anybody, if I'm honest."), MSGBOX_NPC)
 }

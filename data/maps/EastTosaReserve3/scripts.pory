@@ -1,4 +1,8 @@
-mapscripts EastTosaReserve3_MapScripts {}
+mapscripts EastTosaReserve3_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(EastTosaReserve3_EventScript_GatePlace)
+    }
+}
 
 
 script EastTosaReserve3_EventScript_Sign {
@@ -16,4 +20,39 @@ script EastTosaReserve3_EventScript_Npc2 {
 // The shut wood (dev_scripts/tosa_routes/woods.py)
 script EastTosaReserve3_EventScript_WoodRanger {
     msgbox(format("That pond runs back a long way, right under the trees. I've heard things calling from the far side."), MSGBOX_NPC)
+}
+
+// --- Story gate: dev_scripts/tosa_routes/install_gates.py ---
+// VAR_TEMP_7 is 1 while the way east is shut. Coming back the other way is never stopped
+script EastTosaReserve3_EventScript_GatePlace {
+    if (flag(FLAG_BADGE04_GET) || flag(FLAG_BADGE05_GET) || flag(FLAG_BADGE06_GET) || flag(FLAG_BADGE07_GET) || flag(FLAG_BADGE08_GET) || flag(FLAG_VISITED_MAUVILLE_CITY)) {
+        setvar(VAR_TEMP_7, 0)
+    } else {
+        setvar(VAR_TEMP_7, 1)
+    }
+    return
+}
+
+script EastTosaReserve3_EventScript_Gate {
+    specialvar(VAR_RESULT, GetPlayerFacingDirection)    // VAR_FACING is only set by talking to something
+    if (var(VAR_RESULT) != DIR_EAST) {
+        end
+    }
+    lockall
+    playse(SE_PIN)
+    msgbox(format("Whoa, stop there! The wind's brought a cable down on the Senoko road, and it's live.\pAnybody Tork has trained knows how to get past one of those. Have you got his Badge? No? Then not today."))
+    closemessage
+    applymovement(LOCALID_PLAYER, moves(walk_left face_right))
+    waitmovement(0)
+    releaseall
+    end
+}
+
+script EastTosaReserve3_EventScript_GatePerson {
+    if (var(VAR_TEMP_7) == 1) {
+        msgbox(format("Whoa, stop there! The wind's brought a cable down on the Senoko road, and it's live.\pAnybody Tork has trained knows how to get past one of those. Have you got his Badge? No? Then not today."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Tork's lot can walk past anything. Senoko City's just ahead."), MSGBOX_NPC)
+    }
+    end
 }

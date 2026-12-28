@@ -1,4 +1,8 @@
-mapscripts Route310_MapScripts {}
+mapscripts Route310_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(Route310_EventScript_GatePlace)
+    }
+}
 
 // --- route_people.py (generated) ---
 
@@ -125,4 +129,39 @@ script Route310_EventScript_Bench {
 
 script Route310_EventScript_RouteSign {
     msgbox(format("Route 310\nNorth: East Tosa Reserve\lSouth: Juran City"), MSGBOX_SIGN)
+}
+
+// --- Story gate: dev_scripts/tosa_routes/install_gates.py ---
+// VAR_TEMP_7 is 1 while the way south is shut. Coming back the other way is never stopped
+script Route310_EventScript_GatePlace {
+    if (flag(FLAG_BADGE05_GET) || flag(FLAG_BADGE06_GET) || flag(FLAG_BADGE07_GET) || flag(FLAG_BADGE08_GET) || flag(FLAG_VISITED_LILYCOVE_CITY)) {
+        setvar(VAR_TEMP_7, 0)
+    } else {
+        setvar(VAR_TEMP_7, 1)
+    }
+    return
+}
+
+script Route310_EventScript_Gate {
+    specialvar(VAR_RESULT, GetPlayerFacingDirection)    // VAR_FACING is only set by talking to something
+    if (var(VAR_RESULT) != DIR_SOUTH) {
+        end
+    }
+    lockall
+    playse(SE_PIN)
+    msgbox(format("Hold on! There are some very big Pokémon on the Juran road this season.\pWe're only letting Trainers through once they've got five Badges."))
+    closemessage
+    applymovement(LOCALID_PLAYER, moves(walk_up face_down))
+    waitmovement(0)
+    releaseall
+    end
+}
+
+script Route310_EventScript_GatePerson {
+    if (var(VAR_TEMP_7) == 1) {
+        msgbox(format("Hold on! There are some very big Pokémon on the Juran road this season.\pWe're only letting Trainers through once they've got five Badges."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Straight on for Juran City. Keep to the path if you're tired."), MSGBOX_NPC)
+    }
+    end
 }

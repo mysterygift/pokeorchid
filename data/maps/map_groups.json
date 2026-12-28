@@ -884,7 +884,8 @@
     "MtBatok_UpperFace",
     "MtBatok_Crevice",
     "MtBatok_Summit",
-    "Route316"
+    "Route316",
+    "MtBatok_Tunnel"
   ],
   "gMapGroup_AbandonedManor": [
     "AbandonedManor_DrawingRoom",

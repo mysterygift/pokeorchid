@@ -857,8 +857,8 @@
 #define TRAINER_RICKY_DAMP_PATH                     831  // DampPath (was TRAINER_CRISTIN_5)
 #define TRAINER_HAFIZ_DAMP_PATH                     832  // DampPath (was TRAINER_FERNANDO_2)
 #define TRAINER_ZUL_DAMP_PATH                       833  // DampPath (was TRAINER_FERNANDO_3)
-#define TRAINER_FERNANDO_4                  834 // FREE
-#define TRAINER_FERNANDO_5                  835 // FREE
+#define TRAINER_BENEDICT_BATOK_TUNNEL               834  // Mt. Batok, the tunnel (was TRAINER_FERNANDO_4)
+#define TRAINER_LAILA_BATOK_TUNNEL                  835  // Mt. Batok, the tunnel (was TRAINER_FERNANDO_5)
 #define TRAINER_SAWYER_2                    836 // FREE
 #define TRAINER_SAWYER_3                    837 // FREE
 #define TRAINER_SAWYER_4                    838 // FREE

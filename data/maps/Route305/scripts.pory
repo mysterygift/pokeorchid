@@ -1,4 +1,8 @@
-mapscripts Route305_MapScripts {}
+mapscripts Route305_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(Route305_EventScript_GatePlace)
+    }
+}
 
 // --- route_people.py (generated) ---
 
@@ -157,4 +161,39 @@ script Route305_EventScript_Nearly {
 
 script Route305_EventScript_RouteSign {
     msgbox(format("Route 305\nWest: Galangal Forest\lSouth: Challenger Gate, for the Pokémon League"), MSGBOX_SIGN)
+}
+
+// --- Story gate: dev_scripts/tosa_routes/install_gates.py ---
+// VAR_TEMP_7 is 1 while the way north is shut. Coming back the other way is never stopped
+script Route305_EventScript_GatePlace {
+    if (flag(FLAG_BADGE04_GET) || flag(FLAG_BADGE05_GET) || flag(FLAG_BADGE06_GET) || flag(FLAG_BADGE07_GET) || flag(FLAG_BADGE08_GET)) {
+        setvar(VAR_TEMP_7, 0)
+    } else {
+        setvar(VAR_TEMP_7, 1)
+    }
+    return
+}
+
+script Route305_EventScript_Gate {
+    specialvar(VAR_RESULT, GetPlayerFacingDirection)    // VAR_FACING is only set by talking to something
+    if (var(VAR_RESULT) != DIR_NORTH) {
+        end
+    }
+    lockall
+    playse(SE_PIN)
+    msgbox(format("Sorry, not this way! It gets wild from here to Galangal Forest.\pCome back with four Badges, and I'll wave you through."))
+    closemessage
+    applymovement(LOCALID_PLAYER, moves(walk_down face_up))
+    waitmovement(0)
+    releaseall
+    end
+}
+
+script Route305_EventScript_GatePerson {
+    if (var(VAR_TEMP_7) == 1) {
+        msgbox(format("Sorry, not this way! It gets wild from here to Galangal Forest.\pCome back with four Badges, and I'll wave you through."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Galangal Forest's at the far end. Don't wander off the path in there!"), MSGBOX_NPC)
+    }
+    end
 }

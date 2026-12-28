@@ -189,8 +189,8 @@
       "x": 12,
       "y": 45,
       "elevation": 3,
-      "dest_map": "MAP_FABER_TOWN",
-      "dest_warp_id": "3"
+      "dest_map": "MAP_MT_BATOK_TUNNEL",
+      "dest_warp_id": "2"
     },
     {
       "x": 50,

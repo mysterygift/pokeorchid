@@ -20,6 +20,12 @@ EastTosaReserve_EventScript_Route2::
 	return
 
 
+EastTosaReserve_EventScript_WoodRanger::
+# 20 "data/maps/EastTosaReserve/scripts.pory"
+	msgbox EastTosaReserve_EventScript_WoodRanger_Text_0, MSGBOX_NPC
+	return
+
+
 EastTosaReserve_EventScript_PlaceholderSign_Text_0:
 # 4 "data/maps/EastTosaReserve/scripts.pory"
 	.string "East Tosa Reserve. A sprawling nature\n"
@@ -27,7 +33,7 @@ EastTosaReserve_EventScript_PlaceholderSign_Text_0:
 	.string "region, home to all manner of species.\l"
 	.string "Pokémon Rangers watch over it; invasive\l"
 	.string "species from other regions are a\l"
-	.string "growing problem. Placeholder map.$"
+	.string "growing problem.$"
 
 EastTosaReserve_EventScript_Route1_Text_0:
 # 10 "data/maps/EastTosaReserve/scripts.pory"
@@ -41,3 +47,8 @@ EastTosaReserve_EventScript_Route2_Text_0:
 	.string "When I was a boy, every Pokémon in this\n"
 	.string "reserve was native to Tosa. Not any\l"
 	.string "more.$"
+
+EastTosaReserve_EventScript_WoodRanger_Text_0:
+# 20 "data/maps/EastTosaReserve/scripts.pory"
+	.string "The savannah lot out here love the sun.\n"
+	.string "The ones in that wood really don't.$"

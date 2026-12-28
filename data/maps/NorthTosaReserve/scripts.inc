@@ -391,6 +391,12 @@ NorthTosaReserve_EventScript_Linden_2:
 	goto NorthTosaReserve_EventScript_Linden_1
 
 
+NorthTosaReserve_EventScript_WoodRanger::
+# 188 "data/maps/NorthTosaReserve/scripts.pory"
+	msgbox NorthTosaReserve_EventScript_WoodRanger_Text_0, MSGBOX_NPC
+	return
+
+
 NorthTosaReserve_EventScript_PlaceholderSign_Text_0:
 # 23 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "North Tosa Reserve. A sprawling nature\n"
@@ -398,7 +404,7 @@ NorthTosaReserve_EventScript_PlaceholderSign_Text_0:
 	.string "region, home to all manner of species.\l"
 	.string "Pokémon Rangers watch over it; invasive\l"
 	.string "species from other regions are a\l"
-	.string "growing problem. Placeholder map.$"
+	.string "growing problem.$"
 
 NorthTosaReserve_EventScript_Ranger_Text_0:
 # 31 "data/maps/NorthTosaReserve/scripts.pory"
@@ -604,3 +610,9 @@ NorthTosaReserve_EventScript_Linden_Text_2:
 	.string "here. We don't chase them off. We just\l"
 	.string "make sure they and the visitors get\l"
 	.string "along.$"
+
+NorthTosaReserve_EventScript_WoodRanger_Text_0:
+# 188 "data/maps/NorthTosaReserve/scripts.pory"
+	.string "A rockfall shut that wood off years\n"
+	.string "ago. Everything in there's got quite\l"
+	.string "used to not being bothered.$"

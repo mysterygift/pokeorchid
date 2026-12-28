@@ -1,0 +1,48 @@
+// The road from Faber Town to Route 307. Mt. Batok's east side opens off it through two doorways, and the rock Pokémon sleep in front of
+// both until the fifth Badge. They're only there for a player who comes in from outside, so nobody walking out of the mountain is shut in.
+mapscripts MtBatok_Tunnel_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_1)
+        getplayerxy(VAR_TEMP_2, VAR_TEMP_3)
+        if (!flag(FLAG_BADGE05_GET) && var(VAR_TEMP_3) > 15) {
+            clearflag(FLAG_TEMP_1)
+        }
+    }
+}
+
+script MtBatok_Tunnel_EventScript_Hiker {
+    if (flag(FLAG_BADGE05_GET)) {
+        msgbox(format("Those Gigalith got up and moved over! I've never seen them do that for anybody."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Keep to the low road and you'll come out on Route 307. Up the steps it's all rock Pokémon, fast asleep."), MSGBOX_NPC)
+    }
+    end
+}
+
+script MtBatok_Tunnel_EventScript_Benedict {
+    trainerbattle_single(TRAINER_BENEDICT_BATOK_TUNNEL, MtBatok_Tunnel_Text_BenedictIntro, MtBatok_Tunnel_Text_BenedictDefeat)
+    msgbox(format("The road drops down to the farms on the far side. My knees prefer going that way."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_Tunnel_Text_BenedictIntro {
+    format("They say it took ten years to cut this tunnel. Give me ten minutes!")
+}
+
+text MtBatok_Tunnel_Text_BenedictDefeat {
+    format("It took you about two.")
+}
+
+script MtBatok_Tunnel_EventScript_Laila {
+    trainerbattle_single(TRAINER_LAILA_BATOK_TUNNEL, MtBatok_Tunnel_Text_LailaIntro, MtBatok_Tunnel_Text_LailaDefeat)
+    msgbox(format("It's all grass and flowers outside. After that, it's Pinestamp Town."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_Tunnel_Text_LailaIntro {
+    format("You're squinting! You've come from Faber Town, haven't you?")
+}
+
+text MtBatok_Tunnel_Text_LailaDefeat {
+    format("I'm the one squinting now.")
+}

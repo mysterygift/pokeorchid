@@ -253,6 +253,19 @@
       "trainer_sight_or_berry_tree_id": "ITEM_RARE_CANDY",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE305_RARE_CANDY"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_POKEMON_RANGER_F",
+      "x": 96,
+      "y": 62,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route305_EventScript_GatePerson",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -271,7 +284,53 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 94,
+      "y": 62,
+      "elevation": 3,
+      "var": "VAR_TEMP_7",
+      "var_value": "1",
+      "script": "Route305_EventScript_Gate"
+    },
+    {
+      "type": "trigger",
+      "x": 95,
+      "y": 62,
+      "elevation": 3,
+      "var": "VAR_TEMP_7",
+      "var_value": "1",
+      "script": "Route305_EventScript_Gate"
+    },
+    {
+      "type": "trigger",
+      "x": 97,
+      "y": 62,
+      "elevation": 3,
+      "var": "VAR_TEMP_7",
+      "var_value": "1",
+      "script": "Route305_EventScript_Gate"
+    },
+    {
+      "type": "trigger",
+      "x": 98,
+      "y": 62,
+      "elevation": 3,
+      "var": "VAR_TEMP_7",
+      "var_value": "1",
+      "script": "Route305_EventScript_Gate"
+    },
+    {
+      "type": "trigger",
+      "x": 99,
+      "y": 62,
+      "elevation": 3,
+      "var": "VAR_TEMP_7",
+      "var_value": "1",
+      "script": "Route305_EventScript_Gate"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

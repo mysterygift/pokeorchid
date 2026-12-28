@@ -258,6 +258,7 @@ gStdScripts_End::
 	.include "data/maps/MtBatok_East_4F/scripts.inc"
 	.include "data/maps/MtBatok_UpperFace/scripts.inc"
 	.include "data/maps/MtBatok_Crevice/scripts.inc"
+	.include "data/maps/MtBatok_Tunnel/scripts.inc"
 	.include "data/maps/MtBatok_Summit/scripts.inc"
 	.include "data/maps/Route316/scripts.inc"
 	.include "data/maps/KantuFalls_Route303_Gateway/scripts.inc"

@@ -130,6 +130,12 @@ SouthTosaReserve2_EventScript_Route1::
 	return
 
 
+SouthTosaReserve2_EventScript_WoodRanger::
+# 77 "data/maps/SouthTosaReserve2/scripts.pory"
+	msgbox SouthTosaReserve2_EventScript_WoodRanger_Text_0, MSGBOX_NPC
+	return
+
+
 # 17 "data/maps/SouthTosaReserve2/scripts.pory"
 SouthTosaReserve2_EventScript_PermitTrigger_Movement_0:
 # 17 "data/maps/SouthTosaReserve2/scripts.pory"
@@ -201,7 +207,7 @@ SouthTosaReserve2_EventScript_PlaceholderSign_Text_0:
 	.string "region, home to all manner of species.\l"
 	.string "Pokémon Rangers watch over it; invasive\l"
 	.string "species from other regions are a\l"
-	.string "growing problem. Placeholder map.$"
+	.string "growing problem.$"
 
 SouthTosaReserve2_EventScript_Route1_Text_0:
 # 71 "data/maps/SouthTosaReserve2/scripts.pory"
@@ -209,3 +215,10 @@ SouthTosaReserve2_EventScript_Route1_Text_0:
 	.string "protect the native Pokémon. Lately we\l"
 	.string "spend most of our time tracking\l"
 	.string "invasive species.$"
+
+SouthTosaReserve2_EventScript_WoodRanger_Text_0:
+# 77 "data/maps/SouthTosaReserve2/scripts.pory"
+	.string "We let these trees close up so the shy\n"
+	.string "ones get some peace. If the Rangers\l"
+	.string "have signed for your Cut, you're\l"
+	.string "welcome in.$"

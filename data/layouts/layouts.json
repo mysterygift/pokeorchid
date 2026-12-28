@@ -10353,6 +10353,17 @@
       "border_filepath": "data/layouts/TosaReserve_GrottoB/border.bin",
       "blockdata_filepath": "data/layouts/TosaReserve_GrottoB/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_BATOK_TUNNEL",
+      "name": "MtBatok_Tunnel_Layout",
+      "width": 58,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtBatok_Tunnel/border.bin",
+      "blockdata_filepath": "data/layouts/MtBatok_Tunnel/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
