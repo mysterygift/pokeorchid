@@ -172,7 +172,7 @@
 #define FLAG_FABER_RELAID_SEEN                                      0x84 // Orchid: a save made since Faber Town, Route 303 and Route 307 were laid again (was FLAG_RECEIVED_POTION_OLDALE)
 #define FLAG_RECEIVED_HM_ROCK_SMASH          0x85 // Rock Smash: the Machop boy on Corral City's beach gave HM06 (was FLAG_RECEIVED_AMULET_COIN)
 #define FLAG_PENDING_DAYCARE_EGG             0x86
-#define FLAG_THANKED_FOR_PLAYING_WITH_WALLY  0x87 // FREE
+#define FLAG_BATOK_RELAID_SEEN                                      0x87 // Orchid: a save made since the whole of Mt. Batok was laid again (was FLAG_THANKED_FOR_PLAYING_WITH_WALLY)
 #define FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL 0x88 // Set after defeating Wally outside Mauville Gym. Will activate a call later to register Wally.
 #define FLAG_RECEIVED_HM_CUT                 0x89 // FREE
 #define FLAG_SCOTT_CALL_FORTREE_GYM          0x8A // Triggers call from Scott after defeating Winona
@@ -391,7 +391,7 @@
 #define FLAG_MET_BATTLE_FRONTIER_BREEDER     0x153
 #define FLAG_MET_BATTLE_FRONTIER_MANIAC      0x154
 #define FLAG_ENTERED_CONTEST                 0x155
-#define FLAG_BATOK_RELAID_SEEN               0x156 // G19: set in Batok's five re-laid caves; a save there without it predates G19 (was FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN)
+#define FLAG_BATOK_G19_SEEN                  0x156 // not free: old saves have it set (it was FLAG_BATOK_RELAID_SEEN until 28 December 2026)
 #define FLAG_MET_BATTLE_FRONTIER_GAMBLER     0x157
 #define FLAG_ENABLE_MR_STONE_POKENAV         0x158
 #define FLAG_NURSE_MENTIONS_GOLD_CARD        0x159

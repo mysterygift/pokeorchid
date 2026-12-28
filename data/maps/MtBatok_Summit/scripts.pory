@@ -1,5 +1,9 @@
 // Mt. Batok (G19, plan A): Summit. Built by dev_scripts/g19_batok/plan_a (stage.py draws the map, install.py the events).
-mapscripts MtBatok_Summit_MapScripts {}
+mapscripts MtBatok_Summit_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_BATOK_RELAID_SEEN)    // an older save is moved to a way in (src/overworld.c)
+    }
+}
 
 // --- G19: dev_scripts/g19_batok/plan_a/install.py (generated) ---
 

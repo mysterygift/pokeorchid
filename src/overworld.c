@@ -2152,12 +2152,15 @@ static void FieldCB_FadeTryShowMapPopup(void)
     FieldCB_WarpExitFadeFromBlack();
 }
 
-// G19: Mt. Batok's five caves were re-laid over the old placeholder boxes, so a save made in one before G19 can stand the
-// player in what is now rock or water. Saves made since carry FLAG_BATOK_RELAID_SEEN (each cave sets it on entry); one
-// without it continues at that cave's first warp, with the cave loaded fresh.
+// All of Mt. Batok was laid again on 28 December 2026, so a save made inside before that can stand the player in what is now rock
+// or water. Saves made since carry FLAG_BATOK_RELAID_SEEN (each map sets it on entry); one without it continues at that map's
+// first warp, with the map loaded fresh. The Summit has no warp, so that one comes up in the middle, on the stairs to the top.
 static void MtBatok_RescueOldSave(void)
 {
-    static const u16 sRelaid[] = {MAP_MT_BATOK_1F, MAP_MT_BATOK_2F, MAP_MT_BATOK_3F, MAP_MT_BATOK_EAST_1F, MAP_MT_BATOK_EAST_2F};
+    static const u16 sRelaid[] = {
+        MAP_MT_BATOK_1F, MAP_MT_BATOK_2F, MAP_MT_BATOK_3F, MAP_MT_BATOK_EAST_1F, MAP_MT_BATOK_EAST_2F, MAP_MT_BATOK_EAST_3F,
+        MAP_MT_BATOK_EAST_4F, MAP_MT_BATOK_CREVICE, MAP_MT_BATOK_LOWER_FACE, MAP_MT_BATOK_UPPER_FACE, MAP_MT_BATOK_SUMMIT
+    };
     u16 here = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
     u32 i;
 

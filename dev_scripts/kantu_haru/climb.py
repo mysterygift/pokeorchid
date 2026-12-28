@@ -4,9 +4,31 @@ Each terrace is an outline at a height. Its south side falls one row of cliff fo
 the shape of the land makes the cliffs: close outlines are a tall face, distant ones a broad shelf.
 """
 from lib import *
-from route303 import terrain
-import random
+import hollow, random
 FALL = {'lip': (0x0BB, 0x0B3, 0x0BC), 'face': 0x0B9, 'foot': 0x0C1}
+
+
+def cliffs(m, L):
+    """every cliff piece from the heights, inner corners too: rock on grass, or rock on rock"""
+    on0 = {'NW': 0x068, 'N': 0x069, 'NE': 0x06A, 'W': 0x070, 'E': 0x072, 'SW': 0x078, 'S': 0x079, 'SE': 0x07A}
+    on1 = {'NW': 0x06B, 'N': 0x06C, 'NE': 0x06D, 'W': 0x073, 'E': 0x075, 'SW': 0x07B, 'S': 0x07C, 'SE': 0x07D}
+    e = lambda x, y: L[min(max(y, 0), m.H - 1)][min(max(x, 0), m.W - 1)]
+    def l(x, y):                                                              # a face that runs off the bottom of the map goes on falling
+        if y < m.H or (min(max(x, 0), m.W - 1), m.H - 1) in m.name: return e(x, y)
+        return max(0, max(e(x + i, y) for i in (-1, 0, 1)) - 1)
+    for y in range(m.H):
+        for x in range(m.W):
+            n = L[y][x]
+            if not n: continue
+            lo = {k: l(x + dx, y + dy) for k, dx, dy in (('N', 0, -1), ('S', 0, 1), ('W', -1, 0), ('E', 1, 0)) if l(x + dx, y + dy) < n}
+            if 'N' in lo and 'S' in lo or 'W' in lo and 'E' in lo: m.err.append(('rock one wide', x, y))
+            k = ('N' if 'N' in lo else 'S' if 'S' in lo else '') + ('W' if 'W' in lo else 'E' if 'E' in lo else '')
+            if k: m.put(x, y, (on1 if min(lo.values()) else on0)[k], 1)
+            elif l(x - 1, y + 1) < n: m.put(x, y, 0x089, 1)                 # inner corners, one for each way the rock can turn
+            elif l(x + 1, y + 1) < n: m.put(x, y, 0x074, 1)
+            elif l(x - 1, y - 1) < n: m.put(x, y, 0x0BE, 1)
+            elif l(x + 1, y - 1) < n: m.put(x, y, 0x0BF, 1)
+            else: m.put(x, y, 0x071, 0)
 
 
 class Climb(Map):
@@ -17,24 +39,28 @@ class Climb(Map):
             c = {(x + i, y + j) for x, y in c for i in (0, 1) for j in (0, 1) if False} | s.open(c)
             for q in c:
                 if h >= s.L[q[1]][q[0]]: s.L[q[1]][q[0]] = h; s.name[q] = n
-        base = [r[:] for r in s.L]
-        for x in range(W):
-            for y in range(H):
-                for k in range(1, 30):
-                    if y - k >= 0 and base[y - k][x] - k > s.L[y][x]: s.L[y][x] = base[y - k][x] - k; s.name.pop((x, y), None)
-        for x in range(W):                                                    # a terrace runs right up to the foot of the face behind it
-            for y in range(H - 2, 0, -1):
-                if s.L[y][x] < s.L[y + 1][x] and any(s.L[y - k][x] > s.L[y][x] for k in range(1, 4) if y - k >= 0) and (x, y + 1) in s.name: s.L[y][x] = s.L[y + 1][x]; s.name[x, y] = s.name[x, y + 1]
-        for _ in range(6): s.tidy()
-        for x in range(W):                                                    # the last step of a face, level with the ground, is ground
-            for y in range(H - 2, -1, -1):
-                if (x, y) not in s.name and s.L[y][x] == s.L[y + 1][x] and (x, y + 1) in s.name: s.name[x, y] = s.name[x, y + 1]
-        terrain(s, s.L); s.floor = {(x, y) for y in range(H) for x in range(W) if s.g[y][x] in (0x071, G) and (x, y) in s.name}
-        for x in range(W):                                                    # a face that runs off the bottom of the map goes on
-            if (x, H - 1) not in s.name and s.g[H - 1][x] == 0x071: s.g[H - 1][x] = s.g[H - 2][x]
+        s.settle(); cliffs(s, s.L)
+        s.floor = {(x, y) for y in range(H) for x in range(W) if s.g[y][x] in (0x071, G) and (x, y) in s.name}
+        q = sorted(s.floor)                                                   # flat rock level with a floor and open to it is part of it
+        while q:
+            x, y = q.pop()
+            for c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= c[0] < W and 0 <= c[1] < H and c not in s.floor and s.g[c[1]][c[0]] == 0x071 and s.L[c[1]][c[0]] == s.L[y][x]: s.floor.add(c); s.name[c] = s.name[x, y]; q.append(c)
         for y in range(H):
             for x in range(W):
                 if (x, y) not in s.floor: s.solid[y][x] = 1
+    def at(s, x, y): return s.L[min(max(y, 0), s.H - 1)][min(max(x, 0), s.W - 1)]
+    settle = hollow.Hollow.settle                                             # as in the caves: a step at a time on every side, so corners stack as Emerald's do
+    def odd(s):
+        """neighbouring cliff pieces that Emerald's own maps never have"""
+        P = hollow.json.load(open(os.path.join(HERE, 'cliff_pairs.json'))); h, v = {tuple(p) for p in P['across']}, {tuple(p) for p in P['down']}; o = []
+        K = {0x68, 0x69, 0x6A, 0x6B, 0x6C, 0x6D, 0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x78, 0x79, 0x7A, 0x7B, 0x7C, 0x7D, 0x89, 0xBE, 0xBF}
+        for y in range(s.H):
+            for x in range(s.W):
+                a = s.g[y][x]
+                for b, k, t in ((s.g[y][x + 1] if x + 1 < s.W else None, h, 'across'), (s.g[y + 1][x] if y + 1 < s.H else None, v, 'down')):
+                    if a in K and b in K and (a, b) not in k: o.append((t, x, y, '%X' % a, '%X' % b))
+        return o
     def open(s, c):
         """nothing narrower than three squares either way"""
         k = {(x, y) for x, y in c if all(((x + i, y + j) in c or not (0 <= x + i < s.W and 0 <= y + j < s.H)) for i in range(3) for j in range(3))}

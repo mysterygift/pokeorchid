@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 13,
-      "y": 12,
+      "x": 49,
+      "y": 24,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -30,8 +30,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 26,
-      "y": 16,
+      "x": 9,
+      "y": 32,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -43,10 +43,10 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
-      "x": 24,
-      "y": 5,
+      "x": 44,
+      "y": 26,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
@@ -56,10 +56,10 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 6,
-      "y": 6,
+      "x": 16,
+      "y": 16,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
@@ -70,15 +70,15 @@
   ],
   "warp_events": [
     {
-      "x": 14,
-      "y": 22,
+      "x": 28,
+      "y": 48,
       "elevation": 3,
       "dest_map": "MAP_MT_BATOK_LOWER_FACE",
       "dest_warp_id": "1"
     },
     {
-      "x": 5,
-      "y": 2,
+      "x": 33,
+      "y": 15,
       "elevation": 3,
       "dest_map": "MAP_MT_BATOK_UPPER_FACE",
       "dest_warp_id": "0"
@@ -88,8 +88,8 @@
   "bg_events": [
     {
       "type": "hidden_item",
-      "x": 3,
-      "y": 17,
+      "x": 20,
+      "y": 46,
       "elevation": 3,
       "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_HIDDEN_ITEM_MT_BATOK_EAST_4F_STAR_PIECE"

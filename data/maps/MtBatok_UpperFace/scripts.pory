@@ -2,6 +2,7 @@
 mapscripts MtBatok_UpperFace_MapScripts {
     // G17: Jirachi (FLAG_TEMP_11) is only out during its scene at the White Rock
     MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_BATOK_RELAID_SEEN)    // an older save is moved to a way in (src/overworld.c)
         setflag(FLAG_TEMP_11)
     }
 }
@@ -52,7 +53,7 @@ text MtBatok_UpperFace_Text_GohDefeat {
 
 script MtBatok_UpperFace_EventScript_Zainal {
     trainerbattle_single(TRAINER_ZAINAL, MtBatok_UpperFace_Text_ZainalIntro, MtBatok_UpperFace_Text_ZainalDefeat)
-    msgbox(format("There's a quiet spot at the east end of the top shelf."), MSGBOX_AUTOCLOSE)
+    msgbox(format("There's a quiet spot over the bridge, at the east end of the top shelf."), MSGBOX_AUTOCLOSE)
     end
 }
 
@@ -101,7 +102,7 @@ script MtBatok_UpperFace_EventScript_WhiteRock {
     delay(20)
     addobject(LOCALID_BATOK_JIRACHI)
     getplayerxy(VAR_0x8004, VAR_0x8005)
-    if (var(VAR_0x8005) == 9) {
+    if (var(VAR_0x8005) == 14) {
         // you're standing just above the rock: it stops a square higher, in front of you
         applymovement(LOCALID_BATOK_JIRACHI, MtBatok_UpperFace_Movement_JirachiDown5)
     } else {

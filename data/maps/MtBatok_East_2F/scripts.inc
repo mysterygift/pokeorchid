@@ -7,9 +7,9 @@ MtBatok_East_2F_MapScripts_MAP_SCRIPT_ON_TRANSITION:
 # 4 "data/maps/MtBatok_East_2F/scripts.pory"
 	setflag FLAG_BATOK_RELAID_SEEN
 # 5 "data/maps/MtBatok_East_2F/scripts.pory"
-	setvar VAR_0x8004, 6
+	setvar VAR_0x8004, 12
 # 6 "data/maps/MtBatok_East_2F/scripts.pory"
-	setvar VAR_0x8005, 28
+	setvar VAR_0x8005, 45
 # 7 "data/maps/MtBatok_East_2F/scripts.pory"
 	call MtBatok_East_EventScript_PlaceRockPokemon
 	return

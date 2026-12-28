@@ -722,6 +722,30 @@ White Rock is Mossdeep's small white rock, recoloured, in a nook.
   - `no_traps.py` finds no trap on any of the eleven maps, with Surf or on foot.
 - **Not yet:** the owner hasn't played it, so battle difficulty is untested by hand.
 
+**Laid again as one climb (28 December).** The owner asked for the caves, crag and cliffs to feel like a climb, wilder and less
+like a grid. All eleven maps were drawn again; their Trainers, items, wild Pokémon, ways in and out and scripts carried over.
+The tools are in `dev_scripts/kantu_haru/` (never rerun `install_batok.py` or `install_cave_pieces.py` with `--write`).
+
+| Map | Size | What it is now |
+|---|---|---|
+| 1F | 56 × 56 | A lake under a waterfall, a bridge over it, up to a gallery |
+| 2F | 52 × 58 | Up and round a shaft, and over it |
+| 3F | 56 × 50 | Up a lake shore to a balcony over Faber Town; a bridge to a lost ledge |
+| East 1F | 58 × 54 | An underground lake; boulders shut two side caves |
+| East 2F | 64 × 54 | A gorge under a bridge; the way up is behind boulders, so it needs Strength |
+| East 3F | 62 × 58 | A stream falling through the middle, crossed above the water |
+| East 4F | 56 × 60 | A tall chimney |
+| Crevice | 62 × 36 | Two short climbs through the Upper Face's spurs |
+| Lower Face | 44 × 62 | Woods, a gorge with a bridge across the falls, two ways up |
+| Upper Face | 44 × 57 | Rock stacks joined by bridges; the White Rock has a top of its own |
+| Summit | 44 × 34 | The top of the mountain, with nothing above it |
+
+- **Heights do the bridges:** 4 on a deck, 15 on a deck over floor or water (over and under), 0 on the rock at each end, 3 elsewhere.
+- **The rock Pokémon** now sit left of, above and right of each doorway, since the floor there is wider.
+- **Jirachi** comes down at the White Rock's new square, (41, 15) on the Upper Face.
+- **Old saves** made inside the mountain before this continue at that map's first way in (`FLAG_BATOK_RELAID_SEEN`, a new number).
+- **The Lower Face's falls under the bridge can't be ridden,** because a rider would come out on the deck.
+
 ## Order of building
 
 | Phase | What | Waits for |
