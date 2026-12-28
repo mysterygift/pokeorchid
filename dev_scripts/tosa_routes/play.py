@@ -232,6 +232,7 @@ def t_shelf(g):
 
 TESTS = {k[2:]: v for k, v in globals().items() if k.startswith('t_')}
 if __name__ == '__main__':
+    sys.modules['play'] = sys.modules['__main__']; import play_sea; TESTS.update({k[2:]: v for k, v in vars(play_sea).items() if k.startswith('t_')})
     g = G4(sys.argv[1], int(os.environ['KH_PORT']))
     try:
         g.e.frames(400); g.e.press('START', after=120); g.e.press('SELECT', after=500); g.idle(); g.club_party()

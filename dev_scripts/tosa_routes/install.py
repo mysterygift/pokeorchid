@@ -10,7 +10,7 @@ WRITE = '--write' in sys.argv; mod = importlib.import_module(sys.argv[1]); N = m
 FACE = {'N': 'UP', 'S': 'DOWN', 'E': 'RIGHT', 'W': 'LEFT'}; DIR = {'N': (0, -1), 'S': (0, 1), 'E': (1, 0), 'W': (-1, 0)}
 get = lambda *n: [getattr(mod, k, d) for k, d in n]
 TR, TALK, BALLS, SIGNS, WILD, IV, HEAD, SCRIPTS, KEEP = get(('TR', []), ('TALK', []), ('BALLS', []), ('SIGNS', []), ('WILD', {}), ('IV', 8), ('HEAD', 'mapscripts %s_MapScripts {}\n' % N), ('SCRIPTS', ''), ('KEEP', {}))
-CLS = {'fisherman': ('Fisherman', 'Male', 'Hiker'), 'camper': ('Camper', 'Male', 'Male'), 'picnicker': ('Picnicker', 'Female', 'Girl'), 'bug_catcher': ('Bug Catcher', 'Male', 'Male'), 'youngster': ('Youngster', 'Male', 'Male'),
+CLS = {'fisherman': ('Fisherman', 'Male', 'Hiker'), 'swimmer_m': ('Swimmer M', 'Male', 'Swimmer'), 'swimmer_f': ('Swimmer F', 'Female', 'Swimmer'), 'camper': ('Camper', 'Male', 'Male'), 'picnicker': ('Picnicker', 'Female', 'Girl'), 'bug_catcher': ('Bug Catcher', 'Male', 'Male'), 'youngster': ('Youngster', 'Male', 'Male'),
        'lass': ('Lass', 'Female', 'Girl'), 'hiker': ('Hiker', 'Male', 'Hiker'), 'black_belt': ('Black Belt', 'Male', 'Intense'), 'pokemon_breeder_f': ('Pkmn Breeder', 'Female', 'Female'), 'farmer_f': ('Farmer', 'Female', 'Female'),
        'farmer_m': ('Farmer', 'Male', 'Hiker'), 'beauty': ('Beauty', 'Female', 'Female'), 'woman_2': ('Aroma Lady', 'Female', 'Female'), 'school_kid_f': ('School Kid', 'Female', 'Female'), 'school_kid_m': ('School Kid', 'Male', 'Male'),
        'man_3': ('Cooltrainer', 'Male', 'Cool'), 'woman_5': ('Cooltrainer', 'Female', 'Cool'), 'psychic_m': ('Psychic', 'Male', 'Intense'), 'expert_m': ('Expert', 'Male', 'Intense'), 'expert_f': ('Expert', 'Female', 'Intense'),
@@ -40,6 +40,7 @@ def obj(gfx, x, y, move, script, flag='0', tt='TRAINER_TYPE_NONE', sight='0', h=
     h = w[y][x] >> 12 if h is None else h
     return {**k, 'graphics_id': 'OBJ_EVENT_GFX_' + gfx.upper(), 'x': x, 'y': y, 'elevation': 3 if h in (0, 15) else h, 'movement_type': 'MOVEMENT_TYPE_' + move, 'movement_range_x': 0, 'movement_range_y': 0, 'trainer_type': tt, 'trainer_sight_or_berry_tree_id': str(sight), 'script': script, 'flag': flag}
 slots = [int(x) for x in re.findall(r'^#define TRAINER_\w+\s+(\d+)\s+// FREE', opp, re.M)]; F_ = lambda k: re.findall(r'^#define (%s\w+)\s+0x\w+\s+// FREE' % k, flags, re.M); balls = F_('FLAG_ITEM_') + F_('FLAG_HIDE_'); story = [f for f in F_('FLAG_') if f not in balls]
+if getattr(mod, 'STORY', 0): balls = story = [f for f in story if 'ITEM_' not in f]                    # the item ball flags have run out
 def claim(name):
     global opp
     n = slots.pop(0); q = re.search(r'^#define (TRAINER_\w+)(\s+)%d\s+// FREE.*$' % n, opp, re.M); opp = opp.replace(q.group(0), '#define %-43s %d  // %s (was %s)' % (name, n, re.sub(r'(\d+)', r' \1', N) if 'Route' in N else J['name'], q.group(1))); return q.group(1)
@@ -50,6 +51,8 @@ def entry(old, name, shown, cls, pic, gender, music, team):
 def claim_flag(name, old, note):
     global flags
     q = re.search(r'^#define %s\s+(0x\w+)\s+// FREE.*$' % old, flags, re.M); flags = flags.replace(q.group(0), '#define %-59s %s // Orchid: %s (was %s)' % (name, q.group(1), note, old))
+
+for f_ in getattr(mod, 'FLAGS', []): claim_flag(f_[0], story.pop(0), f_[1])
 
 
 def settle(x, y, f=None, sight=0, item=0):
@@ -141,11 +144,12 @@ def flood(start, h=3, block=()):
             s = (a, b, k if e(a, b) == 15 or e(x, y) == 15 else e(a, b))
             if s not in seen: seen.add(s); q.append(s)
     return seen
+if hasattr(m, 'sea'): flood = lambda start, h=3, block=(): m.flood(start, block=block)
 got = flood(mod.START); at = {c[:2] for c in got}; want = [(o['x'], o['y']) for o in ev] + [(a['x'], a['y']) for a in J['warp_events']] + list(getattr(mod, 'WANT', []))
 near = lambda c: c in at or any((c[0] + a, c[1] + b) in at for a, b in DIR.values()) or any((c[0] + 2 * a, c[1] + 2 * b) in at for a, b in DIR.values())
 print(N, m.W, m.H, 'walked', len(at), 'of', sum(not sol(x, y) and m.g[y][x] not in WET for y in range(m.H) for x in range(m.W)), 'missed', [c for c in want if not near(c)])
 ppl = {(o['x'], o['y']) for o in ev if o['flag'] == '0' or 'ITEM' in o['flag']}; thru = {c[:2] for c in flood(mod.START, block=ppl)}; print('shut in by people', [c for c in getattr(mod, 'WANT', []) if c not in thru])
-print('trapped', [c for c in trap(m, mod.START) if c not in raw][:5]); print('checks', m.prove(mod.START)); print('odd rock', [o for o in m.odd_rock() if (o[1], o[2]) not in raw][:10]); print('BAD', BAD)
+print('trapped', [c for c in ([] if hasattr(m, 'sea') else trap(m, mod.START)) if c not in raw][:5]); print('checks', m.prove(mod.START)); print('odd rock', [o for o in m.odd_rock() if (o[1], o[2]) not in raw][:10]); print('BAD', BAD)
 bad_ = [i for i in {o['graphics_id'] for o in ev} if i + ',' not in rd('include/constants/event_objects.h') and i not in rd('include/constants/event_objects.h')]; print('unknown sprites', [i for i in bad_ if 'SPECIES' not in i])
 print('left: trainers', len(slots), 'item flags', len(balls), 'story', len(story))
 m.picture([(o['graphics_id'][14:].lower(), o['x'], o['y'], {'UP': 'N', 'DOWN': 'S', 'LEFT': 'W', 'RIGHT': 'E'}.get(o['movement_type'].split('_')[-1], 'S')) for o in ev if 'ITEM_BALL' not in o['graphics_id'] and 'SPECIES' not in o['graphics_id']], [(o['x'], o['y']) for o in ev if 'ITEM_BALL' in o['graphics_id']]).convert('RGB').save(OUT_ := os.path.join(HERE, 'mockups', mod.__name__ + '.png'))

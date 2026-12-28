@@ -250,26 +250,26 @@
 #define FLAG_MET_ARCHIE_METEOR_FALLS         0xCF
 #define FLAG_CAUGHT_GROTTO_HAWLUCHA          0xD0 // Orchid: the Tosa Reserve grotto's Pokemon (was FLAG_GOT_BASEMENT_KEY_FROM_WATTSON)
 #define FLAG_CAUGHT_GROTTO_SLIGGOO           0xD1 // Orchid: the Tosa Reserve grotto's Pokemon (was FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON)
-#define FLAG_FAN_CLUB_STRENGTH_SHARED        0xD2 // FREE - vanilla: Set when you rate the strength of another trainer in Lilycove's Trainer Fan Club.
-#define FLAG_DEFEATED_RIVAL_RUSTBORO         0xD3 // FREE
+#define FLAG_ITEM_ROUTE311_WEST_GREAT_BALL                          0xD2 // Orchid: item ball (was FLAG_FAN_CLUB_STRENGTH_SHARED)
+#define FLAG_ITEM_ROUTE311_WEST_SUPER_POTION                        0xD3 // Orchid: item ball (was FLAG_DEFEATED_RIVAL_RUSTBORO)
 #define FLAG_RECEIVED_RED_OR_BLUE_ORB        0xD4
-#define FLAG_RECEIVED_PREMIER_BALL_RUSTBORO  0xD5 // FREE
+#define FLAG_ITEM_ROUTE311_WEST_REPEL                               0xD5 // Orchid: item ball (was FLAG_RECEIVED_PREMIER_BALL_RUSTBORO)
 #define FLAG_ENABLE_WALLY_MATCH_CALL         0xD6
 #define FLAG_ENABLE_SCOTT_MATCH_CALL         0xD7
 #define FLAG_ENABLE_MOM_MATCH_CALL           0xD8
-#define FLAG_MET_DIVING_TREASURE_HUNTER      0xD9 // FREE
-#define FLAG_MET_WAILMER_TRAINER             0xDA // FREE
-#define FLAG_EVIL_LEADER_PLEASE_STOP         0xDB // FREE
+#define FLAG_ITEM_ROUTE311_EAST_QUICK_CLAW                          0xD9 // Orchid: item ball (was FLAG_MET_DIVING_TREASURE_HUNTER)
+#define FLAG_ITEM_ROUTE311_EAST_GREAT_BALL                          0xDA // Orchid: item ball (was FLAG_MET_WAILMER_TRAINER)
+#define FLAG_ITEM_ROUTE311_EAST_POTION                              0xDB // Orchid: item ball (was FLAG_EVIL_LEADER_PLEASE_STOP)
 
 #define FLAG_NEVER_SET_0x0DC                 0xDC // This flag is read, but never written to
 
-#define FLAG_RECEIVED_GO_GOGGLES             0xDD // FREE
-#define FLAG_WINGULL_SENT_ON_ERRAND          0xDE // FREE
-#define FLAG_RECEIVED_MENTAL_HERB            0xDF // FREE
-#define FLAG_WINGULL_DELIVERED_MAIL          0xE0 // FREE
+#define FLAG_RECEIVED_MYSTIC_WATER_ROUTE_312                        0xDD // Orchid: the quiet swimmer's gift, Route 312 (was FLAG_RECEIVED_GO_GOGGLES)
+#define FLAG_ITEM_ROUTE312_WATER_STONE                              0xDE // Orchid: item ball (was FLAG_WINGULL_SENT_ON_ERRAND)
+#define FLAG_ITEM_ROUTE312_BIG_PEARL                                0xDF // Orchid: item ball (was FLAG_RECEIVED_MENTAL_HERB)
+#define FLAG_ITEM_ROUTE312_SHELL_BELL                               0xE0 // Orchid: item ball (was FLAG_WINGULL_DELIVERED_MAIL)
 #define FLAG_RECEIVED_20_COINS               0xE1
 #define FLAG_RECEIVED_STARTER_DOLL           0xE2
-#define FLAG_RECEIVED_GOOD_ROD               0xE3 // FREE
+#define FLAG_ITEM_ROUTE313_FIRE_STONE                               0xE3 // Orchid: item ball (was FLAG_RECEIVED_GOOD_ROD)
 #define FLAG_PALM_SIGNED                     0xE4 // Orchid G7: Professor Palm has signed for the League (four of his six quests, the evening in the lab)
 #define FLAG_PALM_MET_OFF_BOAT               0xE5 // Orchid G7: Palm has met the player at Wavebreak dock, back from Tiksi
 #define FLAG_EIGHT_BILLY_PALMS                0xE6 // Eight Island: Billy has told you about his palms (was FLAG_RECEIVED_TM_SLUDGE_BOMB)
@@ -279,18 +279,18 @@
 #define FLAG_HIDE_FULLMOON_CRESSELIA 0xE9 // Orchid voyages: Cresselia gone until the next voyage
 
 #define FLAG_RECEIVED_TM_REST                0xEA // Used in Changu Airport.
-#define FLAG_RECEIVED_TM_ATTRACT             0xEB // FREE
-#define FLAG_RECEIVED_GLASS_ORNAMENT         0xEC // FREE
+#define FLAG_ITEM_ROUTE313_HEAT_ROCK                                0xEB // Orchid: item ball (was FLAG_RECEIVED_TM_ATTRACT)
+#define FLAG_ITEM_ROUTE313_NET_BALL                                 0xEC // Orchid: item ball (was FLAG_RECEIVED_GLASS_ORNAMENT)
 #define FLAG_RECEIVED_SILVER_SHIELD          0xED
 #define FLAG_RECEIVED_GOLD_SHIELD            0xEE
-#define FLAG_USED_STORAGE_KEY                0xEF // FREE
-#define FLAG_USED_ROOM_1_KEY                 0xF0 // FREE
-#define FLAG_USED_ROOM_2_KEY                 0xF1 // FREE
-#define FLAG_USED_ROOM_4_KEY                 0xF2 // FREE
+#define FLAG_ITEM_ROUTE313_STAR_PIECE                               0xEF // Orchid: item ball (was FLAG_USED_STORAGE_KEY)
+#define FLAG_ITEM_ROUTE313_HYPER_POTION                             0xF0 // Orchid: item ball (was FLAG_USED_ROOM_1_KEY)
+#define FLAG_ITEM_ROUTE314_SPLASH_PLATE                             0xF1 // Orchid: item ball (was FLAG_USED_ROOM_2_KEY)
+#define FLAG_ITEM_ROUTE314_MAX_REVIVE                               0xF2 // Orchid: item ball (was FLAG_USED_ROOM_4_KEY)
 #define FLAG_RECEIVED_BLACK_BELT_BATOK       0xF3 // Mt. Batok: Meru gave the Black Belt at the summit (was FLAG_USED_ROOM_6_KEY)
 #define FLAG_STERN_INVITED                   0xF4 // Orchid G14: after Matt, Stern has taken the player home to Corral City (was FLAG_MET_PROF_COZMO)
-#define FLAG_RECEIVED_WAILMER_DOLL           0xF5 // FREE
-#define FLAG_RECEIVED_CHESTO_BERRY_ROUTE_104 0xF6 // FREE
+#define FLAG_ITEM_ROUTE314_DIVE_BALL                                0xF5 // Orchid: item ball (was FLAG_RECEIVED_WAILMER_DOLL)
+#define FLAG_ITEM_ROUTE314_PEARL                                    0xF6 // Orchid: item ball (was FLAG_RECEIVED_CHESTO_BERRY_ROUTE_104)
 #define FLAG_DEFEATED_SS_TIDAL_TRAINERS      0xF7 // FREE
 #define FLAG_RECEIVED_SPELON_BERRY           0xF8 // FREE
 #define FLAG_RECEIVED_PAMTRE_BERRY           0xF9 // FREE

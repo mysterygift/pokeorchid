@@ -2207,6 +2207,7 @@ static void Routes_RescueOldSave(void)
     // each map, a square on its road, and in the Reserve the wood that has grown up since and is shut without a field move
     static const struct { u16 map; s8 x, y, x0, y0, x1, y1; } sRelaid[] = {
         {MAP_ROUTE302, 8, 14}, {MAP_ROUTE305, 96, 61}, {MAP_ROUTE306, 19, 3}, {MAP_ROUTE308, 52, 3}, {MAP_ROUTE309, 3, 20}, {MAP_ROUTE310, 20, 3}, {MAP_DAMP_PATH, 12, 40},
+        {MAP_ROUTE311_WEST, 2, 18}, {MAP_ROUTE311_EAST, 55, 14}, {MAP_ROUTE312, 20, 4}, {MAP_ROUTE313, 13, 17}, {MAP_ROUTE314, 26, 20},
         {MAP_SOUTH_TOSA_RESERVE2, 60, 21, 46, 0, 87, 17}, {MAP_NORTH_TOSA_RESERVE, 20, 60, 22, 56, 39, 93}, {MAP_SOUTH_TOSA_RESERVE3, 11, 60, 32, 46, 63, 79},
         {MAP_EAST_TOSA_RESERVE3, 60, 13, 26, 28, 99, 49}, {MAP_EAST_TOSA_RESERVE, 50, 30, 54, 0, 89, 29},
     };
@@ -2214,7 +2215,7 @@ static void Routes_RescueOldSave(void)
     const struct MapLayout *layout = gMapHeader.mapLayout;
     s32 px = gSaveBlock1Ptr->pos.x, py = gSaveBlock1Ptr->pos.y, x, y;
     u32 i, id, inside = 0, changed = 0;
-    bool32 open = FALSE;
+    bool32 open = FALSE, sea = (here == MAP_ROUTE312 || here == MAP_ROUTE313 || here == MAP_ROUTE314); // out there open water will do
     u16 block;
 
     for (id = 0; id < ARRAY_COUNT(sRelaid); id++)
@@ -2235,7 +2236,7 @@ static void Routes_RescueOldSave(void)
     if (px >= 0 && py >= 0 && px < layout->width && py < layout->height)
     {
         block = layout->map[px + py * layout->width];
-        open = !(block & MAPGRID_COLLISION_MASK) && (block >> MAPGRID_ELEVATION_SHIFT) != 1;
+        open = !(block & MAPGRID_COLLISION_MASK) && ((block >> MAPGRID_ELEVATION_SHIFT) != 1 || sea);
     }
     if (sRelaid[id].x1 != 0 && px >= sRelaid[id].x0 && px <= sRelaid[id].x1 && py >= sRelaid[id].y0 && py <= sRelaid[id].y1)
     {

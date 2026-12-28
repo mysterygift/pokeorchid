@@ -6,3 +6,51 @@ script Route314_EventScript_Route1 {
     msgbox(format("Ahoy! Tosa's waters are full of Pokémon you won't see anywhere else."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+script Route314_EventScript_HockLam {
+    trainerbattle_single(TRAINER_HOCK_LAM_ROUTE314, Route314_Text_HockLamIntro, Route314_Text_HockLamDefeat)
+    msgbox(format("They'll be back for me by tea time. They need me. I do the tea."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route314_Text_HockLamIntro {
+    format("I've lost my ship! It was here this morning, I swear!")
+}
+
+text Route314_Text_HockLamDefeat {
+    format("And now I've lost this as well.")
+}
+
+script Route314_EventScript_XinYi {
+    trainerbattle_single(TRAINER_XIN_YI_ROUTE314, Route314_Text_XinYiIntro, Route314_Text_XinYiDefeat)
+    msgbox(format("The Seawall's just along there. You'll hear the city before you see it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route314_Text_XinYiIntro {
+    format("You're standing in my sun.")
+}
+
+text Route314_Text_XinYiDefeat {
+    format("Fine. I was about to turn over anyway.")
+}
+
+script Route314_EventScript_Shells {
+    msgbox(format("I've got ninety-nine shells. If I find one more I'm allowed to stop and have lunch."), MSGBOX_NPC)
+}
+
+script Route314_EventScript_Shade {
+    msgbox(format("It took us all morning to get here, and now nobody wants to carry the umbrella back."), MSGBOX_NPC)
+}
+
+script Route314_EventScript_HighIsle {
+    msgbox(format("I climbed all the way up here for the view.\pIt's trees. The view's trees."), MSGBOX_NPC)
+}
+
+script Route314_EventScript_Dig {
+    msgbox(format("I'm digging to the other side of the world. It's mostly wet."), MSGBOX_NPC)
+}
+
+script Route314_EventScript_Seawall {
+    msgbox(format("I swim out from the Seawall after work. By the time I get back, I've stopped being cross."), MSGBOX_NPC)
+}

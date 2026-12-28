@@ -6,3 +6,35 @@ script Route313_EventScript_Route1 {
     msgbox(format("I'm swimming all the way to Pokétopia! …Eventually."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+script Route313_EventScript_DrWee {
+    trainerbattle_single(TRAINER_DR_WEE_ROUTE313, Route313_Text_DrWeeIntro, Route313_Text_DrWeeDefeat)
+    msgbox(format("This was the rim. The rest of the mountain fell in on itself, and then the sea came in after it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route313_Text_DrWeeIntro {
+    format("Careful! You're standing on a volcano. Isn't it marvellous?")
+}
+
+text Route313_Text_DrWeeDefeat {
+    format("Oh, it's quite dead. I think.")
+}
+
+script Route313_EventScript_Nadia {
+    trainerbattle_single(TRAINER_NADIA_ROUTE313, Route313_Text_NadiaIntro, Route313_Text_NadiaDefeat)
+    msgbox(format("The water's warm between the rocks. I try not to think about why."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route313_Text_NadiaIntro {
+    format("These rocks are my favourite place in the whole sea!")
+}
+
+text Route313_Text_NadiaDefeat {
+    format("You swim like you've done this before.")
+}
+
+script Route313_EventScript_Lost {
+    msgbox(format("I'm heading for Inka City. The sea wall's off to the east, isn't it?\pI've been past this rock twice."), MSGBOX_NPC)
+}

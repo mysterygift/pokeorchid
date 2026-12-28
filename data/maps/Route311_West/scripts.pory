@@ -1,12 +1,38 @@
 mapscripts Route311_West_MapScripts {}
 
-script Route311_West_EventScript_PlaceholderSign {
-    msgbox(format("Route 311 (west of the Damp Path) Placeholder map."), MSGBOX_SIGN)
-}
-
 // --- route_people.py (generated) ---
 
 script Route311_West_EventScript_Route1 {
     msgbox(format("The Damp Path's crawling with thugs these days. Go round if you can."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+script Route311_West_EventScript_Rafael {
+    trainerbattle_single(TRAINER_RAFAEL_ROUTE311_WEST, Route311_West_Text_RafaelIntro, Route311_West_Text_RafaelDefeat)
+    msgbox(format("They want money to let you through, those thugs. Money! It's a cave!"), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route311_West_Text_RafaelIntro {
+    format("I'd have camped nearer the cave, but have you heard what goes on in there?")
+}
+
+text Route311_West_Text_RafaelDefeat {
+    format("I'm better at tents.")
+}
+
+script Route311_West_EventScript_Lagoon {
+    msgbox(format("The sea gets in under the rocks somewhere. The fish get in as well, and then they can't find the way out.\pI know how they feel."), MSGBOX_NPC)
+}
+
+script Route311_West_EventScript_Lookout {
+    msgbox(format("On a clear day you can see all of Wavebreak Town from up here. It doesn't take long."), MSGBOX_NPC)
+}
+
+script Route311_West_EventScript_RouteSign {
+    msgbox(format("Route 311\nWest: Wavebreak Town\lEast: Damp Path"), MSGBOX_SIGN)
+}
+
+script Route311_West_EventScript_CaveSign {
+    msgbox(format("The Damp Path\nThrough here to Telok Town."), MSGBOX_SIGN)
+}

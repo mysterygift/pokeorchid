@@ -11801,6 +11801,71 @@
                 "species": "SPECIES_MAWLUSC"
               }
             ]
+          },
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_WATTREL"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_PIDGEOTTO"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_EXEGGCUTE"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_DODRIO"
+              },
+              {
+                "min_level": 32,
+                "max_level": 35,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 32,
+                "max_level": 35,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 32,
+                "max_level": 35,
+                "species": "SPECIES_TROPIUS"
+              },
+              {
+                "min_level": 32,
+                "max_level": 35,
+                "species": "SPECIES_TROPIUS"
+              }
+            ]
           }
         },
         {
@@ -11888,6 +11953,71 @@
                 "min_level": 45,
                 "max_level": 50,
                 "species": "SPECIES_MAWLUSC"
+              }
+            ]
+          },
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_RATICATE"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_EXEGGCUTE"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_SANDYGAST"
+              },
+              {
+                "min_level": 32,
+                "max_level": 35,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 32,
+                "max_level": 35,
+                "species": "SPECIES_SANDYGAST"
+              },
+              {
+                "min_level": 32,
+                "max_level": 35,
+                "species": "SPECIES_TROPIUS"
+              },
+              {
+                "min_level": 32,
+                "max_level": 35,
+                "species": "SPECIES_PALOSSAND"
               }
             ]
           }
@@ -11979,6 +12109,71 @@
                 "species": "SPECIES_MAWLUSC"
               }
             ]
+          },
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_WATTREL"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_EXEGGCUTE"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_TROPIUS"
+              },
+              {
+                "min_level": 36,
+                "max_level": 40,
+                "species": "SPECIES_KILOWATTREL"
+              },
+              {
+                "min_level": 36,
+                "max_level": 40,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 36,
+                "max_level": 40,
+                "species": "SPECIES_TROPIUS"
+              },
+              {
+                "min_level": 36,
+                "max_level": 40,
+                "species": "SPECIES_TORKOAL"
+              }
+            ]
           }
         },
         {
@@ -12066,6 +12261,71 @@
                 "min_level": 45,
                 "max_level": 50,
                 "species": "SPECIES_MAWLUSC"
+              }
+            ]
+          },
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_KRABBY"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_SANDYGAST"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_EXEGGCUTE"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 36,
+                "max_level": 40,
+                "species": "SPECIES_PALOSSAND"
+              },
+              {
+                "min_level": 36,
+                "max_level": 40,
+                "species": "SPECIES_SANDYGAST"
+              },
+              {
+                "min_level": 36,
+                "max_level": 40,
+                "species": "SPECIES_TROPIUS"
+              },
+              {
+                "min_level": 36,
+                "max_level": 40,
+                "species": "SPECIES_TORKOAL"
               }
             ]
           }
@@ -12157,6 +12417,71 @@
                 "species": "SPECIES_MAWLUSC"
               }
             ]
+          },
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_TROPIUS"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_EXEGGCUTE"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_KILOWATTREL"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_TROPIUS"
+              },
+              {
+                "min_level": 41,
+                "max_level": 45,
+                "species": "SPECIES_EXEGGUTOR"
+              },
+              {
+                "min_level": 41,
+                "max_level": 45,
+                "species": "SPECIES_KILOWATTREL"
+              },
+              {
+                "min_level": 41,
+                "max_level": 45,
+                "species": "SPECIES_TOUCANNON"
+              },
+              {
+                "min_level": 41,
+                "max_level": 45,
+                "species": "SPECIES_TOUCANNON"
+              }
+            ]
           }
         },
         {
@@ -12244,6 +12569,71 @@
                 "min_level": 45,
                 "max_level": 50,
                 "species": "SPECIES_MAWLUSC"
+              }
+            ]
+          },
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_PALOSSAND"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_EXEGGCUTE"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 39,
+                "max_level": 43,
+                "species": "SPECIES_SANDYGAST"
+              },
+              {
+                "min_level": 41,
+                "max_level": 45,
+                "species": "SPECIES_PALOSSAND"
+              },
+              {
+                "min_level": 41,
+                "max_level": 45,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 41,
+                "max_level": 45,
+                "species": "SPECIES_EXEGGUTOR"
+              },
+              {
+                "min_level": 41,
+                "max_level": 45,
+                "species": "SPECIES_TROPIUS"
               }
             ]
           }

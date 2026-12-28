@@ -4,7 +4,7 @@ halves.py            1. pairs of neighbouring squares found on no other map in t
 """
 from wild import *
 import subprocess, struct, collections
-MAPS = ['Route302', 'Route305', 'Route306', 'Route308', 'Route309', 'Route310', 'DampPath', 'NorthTosaReserve', 'SouthTosaReserve2', 'SouthTosaReserve3', 'EastTosaReserve', 'EastTosaReserve3']
+MAPS = ['Route302', 'Route305', 'Route306', 'Route308', 'Route309', 'Route310', 'DampPath', 'NorthTosaReserve', 'SouthTosaReserve2', 'SouthTosaReserve3', 'EastTosaReserve', 'EastTosaReserve3', 'Route311_West', 'Route311_East', 'Route312', 'Route313', 'Route314']
 BASE = 'a5e3530b65'; show = lambda p: subprocess.run(['git', 'show', '%s:%s' % (BASE, p)], cwd=ROOT, capture_output=True).stdout
 Lo = [l for l in json.loads(show('data/layouts/layouts.json'))['layouts'] if l]; Ln = {l['id']: l for l in json.load(open(ROOT + '/data/layouts/layouts.json'))['layouts'] if l}
 mine = {json.load(open(ROOT + '/data/maps/%s/map.json' % n))['layout']: n for n in MAPS}

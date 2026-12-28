@@ -862,14 +862,14 @@
 #define TRAINER_HAZIQ_ROUTE302                      836  // Route 302 (was TRAINER_SAWYER_2)
 #define TRAINER_ZHI_HAO_ROUTE302                    837  // Route 302 (was TRAINER_SAWYER_3)
 #define TRAINER_NADIA_ROUTE302                      838  // Route 302 (was TRAINER_SAWYER_4)
-#define TRAINER_SAWYER_5                    839 // FREE
-#define TRAINER_GABRIELLE_2                 840 // FREE
-#define TRAINER_GABRIELLE_3                 841 // FREE
-#define TRAINER_GABRIELLE_4                 842 // FREE
-#define TRAINER_GABRIELLE_5                 843 // FREE
-#define TRAINER_THALIA_2                    844 // FREE
-#define TRAINER_THALIA_3                    845 // FREE
-#define TRAINER_THALIA_4                    846 // FREE
+#define TRAINER_RAFAEL_ROUTE311_WEST                839  // Route 311_West (was TRAINER_SAWYER_5)
+#define TRAINER_PEI_SHAN_ROUTE311_EAST              840  // Route 311_East (was TRAINER_GABRIELLE_2)
+#define TRAINER_BENG_HUAT_ROUTE312                  841  // Route 312 (was TRAINER_GABRIELLE_3)
+#define TRAINER_ISAAC_ROUTE312                      842  // Route 312 (was TRAINER_GABRIELLE_4)
+#define TRAINER_DR_WEE_ROUTE313                     843  // Route 313 (was TRAINER_GABRIELLE_5)
+#define TRAINER_NADIA_ROUTE313                      844  // Route 313 (was TRAINER_THALIA_2)
+#define TRAINER_HOCK_LAM_ROUTE314                   845  // Route 314 (was TRAINER_THALIA_3)
+#define TRAINER_XIN_YI_ROUTE314                     846  // Route 314 (was TRAINER_THALIA_4)
 #define TRAINER_THALIA_5                    847 // FREE
 #define TRAINER_VICTORY_ACE_WEI             848
 #define TRAINER_VICTORY_ACE_PRIYA           849

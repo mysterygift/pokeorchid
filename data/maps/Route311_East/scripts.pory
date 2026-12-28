@@ -1,12 +1,38 @@
 mapscripts Route311_East_MapScripts {}
 
-script Route311_East_EventScript_PlaceholderSign {
-    msgbox(format("Route 311 (east of the Damp Path) Placeholder map."), MSGBOX_SIGN)
-}
-
 // --- route_people.py (generated) ---
 
 script Route311_East_EventScript_Route1 {
     msgbox(format("You came through the Damp Path? Brave. Or foolish."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+script Route311_East_EventScript_PeiShan {
+    trainerbattle_single(TRAINER_PEI_SHAN_ROUTE311_EAST, Route311_East_Text_PeiShanIntro, Route311_East_Text_PeiShanDefeat)
+    msgbox(format("My brother went through on his bike once. They took the bike."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route311_East_Text_PeiShanIntro {
+    format("Are you going to the cave? Battle me first, just in case!")
+}
+
+text Route311_East_Text_PeiShanDefeat {
+    format("You'll be all right, I think.")
+}
+
+script Route311_East_EventScript_Brook {
+    msgbox(format("I drop a leaf in on that side, then I run across and wait for it.\pIt always wins."), MSGBOX_NPC)
+}
+
+script Route311_East_EventScript_OldRoad {
+    msgbox(format("That cave used to be the short way to Wavebreak Town. We took our lunch through it."), MSGBOX_NPC)
+}
+
+script Route311_East_EventScript_CaveSign {
+    msgbox(format("The Damp Path\nThrough here to Wavebreak Town."), MSGBOX_SIGN)
+}
+
+script Route311_East_EventScript_RouteSign {
+    msgbox(format("Route 311\nWest: Damp Path\lEast: Telok Town"), MSGBOX_SIGN)
+}

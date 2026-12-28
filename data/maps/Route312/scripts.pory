@@ -6,3 +6,74 @@ script Route312_EventScript_Route1 {
     msgbox(format("The current's strong out here. Keep swimming!"), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+script Route312_EventScript_Laps {
+    msgbox(format("Forty-one! Forty-two!\pI'm running round this sandbar until the tide comes in. Then I'm going to swim round it."), MSGBOX_NPC)
+}
+
+script Route312_EventScript_Beauty {
+    msgbox(format("He said it'd be quiet out here, just the two of us and the sea.\pHe's been on his phone since we arrived."), MSGBOX_NPC)
+}
+
+script Route312_EventScript_Influencer {
+    msgbox(format("Hold on, the light's perfect. One more. One more!\pIsn't it lovely, getting away from everything?"), MSGBOX_NPC)
+}
+
+script Route312_EventScript_Ducking {
+    msgbox(format("I can swim! Look! I'm swimming!\pDon't let go!"), MSGBOX_NPC)
+}
+
+script Route312_EventScript_BigSister {
+    msgbox(format("I let go ages ago. Don't tell him."), MSGBOX_NPC)
+}
+
+script Route312_EventScript_Artist {
+    msgbox(format("I've painted this same bit of sea every day for a month. It's never once been the same colour."), MSGBOX_NPC)
+}
+
+script Route312_EventScript_QuietSwimmer {
+    lock
+    faceplayer
+    if (flag(FLAG_RECEIVED_MYSTIC_WATER_ROUTE_312)) {
+        msgbox(format("Listen to that. Nothing at all."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    msgbox(format("Oh! Nobody ever finds me in here, behind the rocks.\pI picked this up off the bottom. You look as if you're out on the water a lot, so you have it."), MSGBOX_DEFAULT)
+    giveitem(ITEM_MYSTIC_WATER)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Your Bag's full. I'll be here. I'm always here."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    setflag(FLAG_RECEIVED_MYSTIC_WATER_ROUTE_312)
+    release
+}
+
+script Route312_EventScript_BengHuat {
+    trainerbattle_single(TRAINER_BENG_HUAT_ROUTE312, Route312_Text_BengHuatIntro, Route312_Text_BengHuatDefeat)
+    msgbox(format("This is the best spot south of Wavebreak. Don't tell the lot on the pier."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route312_Text_BengHuatIntro {
+    format("Shh. They can hear you coming from miles off.")
+}
+
+text Route312_Text_BengHuatDefeat {
+    format("Well, they've all gone now.")
+}
+
+script Route312_EventScript_Isaac {
+    trainerbattle_single(TRAINER_ISAAC_ROUTE312, Route312_Text_IsaacIntro, Route312_Text_IsaacDefeat)
+    msgbox(format("There's a mountain out there, under the water. You can swim right into the middle of it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text Route312_Text_IsaacIntro {
+    format("I've been out here since breakfast. Race me, or battle me!")
+}
+
+text Route312_Text_IsaacDefeat {
+    format("I should have had more breakfast.")
+}

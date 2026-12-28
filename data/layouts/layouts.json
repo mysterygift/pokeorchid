@@ -6636,8 +6636,8 @@
     {
       "id": "LAYOUT_ROUTE311_WEST",
       "name": "Route311_West_Layout",
-      "width": 50,
-      "height": 30,
+      "width": 64,
+      "height": 34,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_TosaPort",
       "border_filepath": "data/layouts/Route311_West/border.bin",
@@ -6647,7 +6647,7 @@
     {
       "id": "LAYOUT_ROUTE311_EAST",
       "name": "Route311_East_Layout",
-      "width": 50,
+      "width": 60,
       "height": 30,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_TosaPort",
@@ -6683,7 +6683,7 @@
       "width": 200,
       "height": 30,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_SeviiSea",
       "border_filepath": "data/layouts/Route314/border.bin",
       "blockdata_filepath": "data/layouts/Route314/map.bin",
       "layout_version": "emerald"

@@ -771,6 +771,11 @@ count and prints what opens; run it again after changing a map join, a gatehouse
   been to that city, so an old save isn't held up. Nobody is stopped coming back the other way.
 - **Route 302's upper shelf** is for coming back to: over the upper lake in Mt. Batok 1F by Surf, and out of the top-left
   chamber. TM26 Earthquake lies there (the owner, 28 December).
+- **Routes 311 to 314** were redrawn the same day, the last of the plain ones (`dev_scripts/tosa_routes/`). Route 311 West runs
+  from Wavebreak Town round a lagoon and a headland to the Damp Path; its East half comes out by a waterfall and a brook on the
+  way to Telok Town. Route 312 goes south past sandbanks, a wooded island and rocky islets; Route 313 circles a drowned crater
+  whose rim you can climb in three places; Route 314 has a beach island, shallows and a wood. The people, scripts, reefs and
+  sandbanks already placed there were kept. Played headless with `play.py` (tests in `play_sea.py`); how hard the battles are is untested.
 - **Palm's aide with Surf** stood in a Senoko gatehouse that no door led to any more. The aide now waits inside Senoko
   City, by the road from the Reserve.
 
