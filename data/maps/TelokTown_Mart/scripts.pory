@@ -7,7 +7,7 @@ TelokTown_Mart_EventScript_Clerk::
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
-	goto_if_set FLAG_ADVENTURE_STARTED, TelokTown_Mart_ExpandedItems
+	goto_if_set FLAG_SYS_POKEDEX_GET, TelokTown_Mart_ExpandedItems
 	pokemart TelokTown_Mart_Pokemart_Basic
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
@@ -21,25 +21,17 @@ TelokTown_Mart_Pokemart_Basic:
 	.2byte ITEM_AWAKENING
 	pokemartlistend
 
+@ Orchid: once Professor Palm has given the player the Pokédex, the stock goes by Badges (data/scripts/mart_clerk.inc). Tosa's other Marts use this clerk
 TelokTown_Mart_ExpandedItems::
-	pokemart TelokTown_Mart_Pokemart_Expanded
+	call Common_EventScript_PokemartByBadges
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
 
-	.align 2
-TelokTown_Mart_Pokemart_Expanded:
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	pokemartlistend
-
 TelokTown_Mart_EventScript_Woman::
 	lock
 	faceplayer
-	goto_if_set FLAG_ADVENTURE_STARTED, TelokTown_Mart_EventScript_PokeBallsInStock
+	goto_if_set FLAG_SYS_POKEDEX_GET, TelokTown_Mart_EventScript_PokeBallsInStock
 	msgbox TelokTown_Mart_Text_PokeBallsAreSoldOut, MSGBOX_DEFAULT
 	release
 	end
